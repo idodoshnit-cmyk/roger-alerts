@@ -651,7 +651,7 @@
     var pos = 0;
     var step = 0;
     var holds = { hover: false, focus: false, view: true, page: false, user: false, drag: false, near: false };
-    var DUR = 2000;                 /* time on each picture */
+    var DUR = 1500;                 /* time on each picture */
     var elapsed = 0;
     slider.style.setProperty('--dur', DUR + 'ms');
 

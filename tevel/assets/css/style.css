@@ -4948,3 +4948,55 @@ body::after {
 .hero__frames {
   transition: opacity 0.15s linear;
 }
+
+/* ======================= v22: gallery without arrows over the photos, quicker ======================= */
+
+/* the photo stays clean: change it by swiping (or by the bar underneath).
+   The arrows stay for keyboard users and appear only when they are focused,
+   and softly when a mouse rests on the gallery. */
+.slider__nav {
+  width: 40px;
+  height: 40px;
+  opacity: 0;
+  pointer-events: none;
+  background: rgba(251, 248, 242, 0.55);
+  box-shadow: none;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  transition: opacity 0.3s var(--ease);
+}
+
+.slider__nav svg {
+  width: 14px;
+  height: 14px;
+}
+
+.slider__nav:focus-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .slider:hover .slider__nav {
+    opacity: 0.85;
+    pointer-events: auto;
+  }
+}
+
+/* quicker change between photos */
+.slide.is-active {
+  transition: opacity 0.7s var(--ease);
+}
+
+.slide,
+.slide:not(.is-active) {
+  transition: opacity 0s linear 0.7s;
+}
+
+.slide.is-active img {
+  transition: transform 2.4s var(--ease-out);
+}
+
+.slide img {
+  transition: transform 0s linear 0.7s;
+}
