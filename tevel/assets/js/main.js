@@ -197,7 +197,9 @@
       return rest.slice();
     }
 
-    fetch(url, { priority: 'low' }).then(function (res) {
+    var early = window.__tevelStream;
+    window.__tevelStream = null;
+    (early || fetch(url)).then(function (res) {
       if (!res.ok) throw new Error('fetch ' + res.status);
       if (!res.body || !res.body.getReader) {
         return res.arrayBuffer().then(function (ab) { split(new Uint8Array(ab), true); loaded = true; });
@@ -251,9 +253,7 @@
       frames.set(!userPaused && heroVisible);
       setToggle(userPaused);
     };
-    /* the catalogue photos go first; the clip starts streaming right after them */
-    if (document.readyState === 'complete') begin();
-    else window.addEventListener('load', begin, { once: true });
+    begin();
   }
 
   if (video) {
@@ -1125,8 +1125,8 @@
         countEls.forEach(bump);
         setEmbNote('');
         if (embAddLabel) {
-          embAddLabel.textContent = 'נוספה לסל';
-          window.setTimeout(function () { embAddLabel.textContent = 'הוספת רקמה לסל'; }, 1800);
+          embAddLabel.textContent = 'נוסף לסל';
+          window.setTimeout(function () { embAddLabel.textContent = 'הוספה לסל'; }, 1800);
         }
         announce('רקמה אישית נוספה ל' + products[target.id].name + '. ' + countLabel(count()));
         openCart();

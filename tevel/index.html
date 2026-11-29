@@ -58,6 +58,7 @@
           <img src="assets/video/hero-d-poster.jpg" alt="גולשת על גל" width="1920" height="1080" fetchpriority="high" decoding="async">
         </picture>
         <video class="hero__video" data-base="assets/video/hero-" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+        <script>/* start the clip right away, before anything else on the page */(function(){var v=document.currentScript.previousElementSibling;if(!v)return;var ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);var b=v.getAttribute('data-base');if(ios){if(window.fetch&&window.VideoDecoder){try{window.__tevelStream=fetch(b+'m-stream.mp4');}catch(e){}}return;}var k=window.matchMedia('(max-width: 767px)').matches?'m':'d';var s=document.createElement('source');s.src=b+k+'.mp4';s.type='video/mp4';v.appendChild(s);v.setAttribute('data-loaded','1');v.muted=true;v.preload='auto';try{v.load();var p=v.play();if(p&&p.catch)p.catch(function(){});}catch(e){}})();</script>
         <div class="hero__shade"></div>
       </div>
       <div class="hero__inner">
@@ -183,7 +184,7 @@
           <h2 class="sec-title display" id="emb-title" tabindex="-1" data-reveal="mask"><span>רקמה אישית</span></h2>
           <svg class="stitch" viewBox="0 0 220 14" aria-hidden="true" data-reveal="stitch"><path d="M2 8c22-6 40 6 62 0s40-6 62 0 40 6 62 0 20-4 30-2"/></svg>
           <p class="emb__price display" data-reveal style="--i:1">בתוספת 40&nbsp;₪</p>
-          <div class="emb__add" data-reveal style="--i:2"><button class="btn btn--sea emb__btn" type="button" data-emb-add><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg><span data-emb-add-label>הוספת רקמה לסל</span></button><p class="emb__note" data-emb-note role="status" aria-live="polite"></p></div>
+          <div class="emb__add" data-reveal style="--i:2"><button class="btn btn--sea emb__btn" type="button" data-emb-add aria-label="הוספת רקמה אישית לסל"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg><span data-emb-add-label>הוספה לסל</span></button><p class="emb__note" data-emb-note role="status" aria-live="polite"></p></div>
         </div>
       </div>
     </section>

@@ -4942,3 +4942,9 @@ body::after {
     height: 26px;
   }
 }
+
+
+/* the first frame equals the still picture, so the clip can take over without a fade */
+.hero__frames {
+  transition: opacity 0.15s linear;
+}
