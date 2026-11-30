@@ -1,6 +1,6 @@
 {
  "date": "2026-11-30",
- "day_r": 0.0,
+ "day_r": 1.09,
  "stopped": false,
  "trades": [
   {
@@ -10,15 +10,18 @@
    "stop": 6.9435,
    "target": 9.258,
    "i": 3,
-   "open": true,
-   "r": null,
+   "open": false,
+   "r": 0.65,
    "p": 0.5299292430266187,
    "plan": "tp20",
    "shares": 6,
-   "k": 42,
+   "k": 75,
    "half": false,
    "bank": 0.0,
-   "risk": 0.7714999999999996
+   "risk": 0.7714999999999996,
+   "warned": true,
+   "how": "close",
+   "pct": 0.06543097801974898
   },
   {
    "ticker": "APMD",
@@ -27,16 +30,19 @@
    "stop": 13.4865,
    "target": 17.982,
    "i": 16,
-   "open": true,
-   "r": null,
+   "open": false,
+   "r": 0.44,
    "p": 0.5270742661745963,
    "plan": "tp20",
    "shares": 3,
-   "k": 41,
+   "k": 71,
    "half": false,
    "bank": 0.0,
-   "risk": 1.4985
+   "risk": 1.4985,
+   "warned": true,
+   "how": "close",
+   "pct": 0.044377685587605874
   }
  ],
- "done": false
+ "done": true
 }
