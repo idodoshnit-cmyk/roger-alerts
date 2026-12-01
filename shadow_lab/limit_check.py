@@ -32,7 +32,7 @@ def result(b, start, entry):
         if r.High >= entry * (1 + TP): return TP * 100 - FEE, "target", ts.strftime("%H:%M")
     return (x.Close.iloc[-1] / entry - 1) * 100 - FEE, "close", x.index[-1].strftime("%H:%M")
 
-its = requests.get("https://api.github.com/repos/idodoshnit-cmyk/roger-alerts/issues", headers={"User-Agent": "roger-shadow"}, timeout=20,
+its = requests.get("https://api.github.com/repos/idodoshnit-cmyk/roger-alerts/issues", headers={"User-Agent": "roger-shadow", **({"Authorization": "Bearer " + os.environ["GH_READ_TOKEN"]} if os.environ.get("GH_READ_TOKEN") else {})}, timeout=20,
                    params={"state": "all", "per_page": 100, "since": day + "T00:00:00Z"}).json()
 rows = []
 for i in sorted(its, key=lambda i: i["created_at"]):

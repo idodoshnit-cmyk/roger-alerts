@@ -209,7 +209,7 @@ def live_list():
     import requests
     try:
         its = requests.get("https://api.github.com/repos/idodoshnit-cmyk/roger-alerts/issues", timeout=20,
-                           params={"state": "all", "per_page": 30, "since": today + "T00:00:00Z"}, headers={"User-Agent": "roger-shadow"}).json()
+                           params={"state": "all", "per_page": 30, "since": today + "T00:00:00Z"}, headers={"User-Agent": "roger-shadow", **({"Authorization": "Bearer " + os.environ["GH_READ_TOKEN"]} if os.environ.get("GH_READ_TOKEN") else {})}).json()
         for i in its:
             if i["title"].startswith("רוג׳ר התחיל"):
                 line = [l for l in i["body"].splitlines() if l.startswith("המניות:")][0]
