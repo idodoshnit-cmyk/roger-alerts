@@ -1,0 +1,58 @@
+#!/bin/bash
+# George 2026-12-01 (user approved): the SHADOW LAB on GitHub, so it never dies with the chat container.
+# SENDS NOTHING: this job gets no secrets and no issues permission; shadow_live.py also disables live.send.
+# The mode follows the New York clock, so any extra/queued run just does the right thing:
+#   before 13:30 ET -> morning: watch live until 14:00 ET (GitHub stops a job after 6 h), then save
+#   13:30-16:30 ET  -> afternoon: resume (missed candles are replayed), watch to the last entry,
+#                      after 16:10 ET backfill + end-of-day scoring (shadow_eod, limit_check, board_eod)
+# Results live on branch shadow-data under shadow/YYYY-MM-DD/ and are pushed every 10 minutes.
+set -u
+REPO=$(pwd)
+DAY=$(TZ=America/New_York date +%F)
+DOW=$(TZ=America/New_York date +%u)
+HM=$(TZ=America/New_York date +%H%M)
+[ "$DOW" -ge 6 ] && { echo "weekend, nothing to do"; exit 0; }
+BASE=/mnt/project-files/trading-bot
+sudo mkdir -p $BASE/shadow $BASE/research /tmp/claude-0 && sudo chown -R "$(id -u)" /mnt/project-files /tmp/claude-0
+cp shadow_lab/*.py $BASE/shadow/ && cp shadow_lab/news_feed.py $BASE/research/
+ln -sfn "$REPO" /tmp/claude-0/ra
+mkdir -p $BASE/research/data/news $BASE/data/news
+
+# results branch, checked out in its own folder
+DATA=/tmp/shadow-data
+git config --global user.name "roger-shadow"; git config --global user.email "roger-shadow@users.noreply.github.com"
+if git ls-remote --exit-code --heads origin shadow-data >/dev/null 2>&1; then
+  git worktree add -q $DATA origin/shadow-data && git -C $DATA checkout -q -B shadow-data
+else
+  git worktree add -q --orphan -b shadow-data $DATA 2>/dev/null || { git worktree add -q -b shadow-data $DATA && git -C $DATA rm -rq . ; }
+fi
+OUT=$BASE/shadow/$DAY
+mkdir -p $DATA/shadow/$DAY && rm -rf $OUT && ln -sfn $DATA/shadow/$DAY $OUT
+if [ -f $OUT/board.csv ]; then echo "today's board is already done"; exit 0; fi
+
+save() {
+  cd $DATA && git add -A shadow && git commit -qm "shadow $DAY $(TZ=America/New_York date +%H:%M) ET" || true
+  for i in 1 2 3 4; do git pull -q --rebase -X theirs origin shadow-data 2>/dev/null; git push -q origin shadow-data && break; sleep $((i*5)); done
+  cd $REPO
+}
+( while true; do sleep 600; save; done ) &
+SAVER=$!
+
+if [ "$HM" -lt 1330 ]; then
+  STOP=$(( $(TZ=America/New_York date -d "$DAY 14:00" +%s) - $(date +%s) ))
+  MAXS=$(( 350*60 ))
+  [ $STOP -gt $MAXS ] && STOP=$MAXS
+  echo "morning mode: watch for $((STOP/60)) min"
+  timeout $STOP python3 $BASE/shadow/shadow_live.py $REPO
+else
+  echo "afternoon mode"
+  [ "$HM" -lt 1530 ] && python3 $BASE/shadow/shadow_live.py $REPO
+  while [ "$(TZ=America/New_York date +%H%M)" -lt 1610 ]; do sleep 60; done
+  python3 $BASE/shadow/backfill_day.py
+  python3 $BASE/shadow/shadow_eod.py $REPO
+  (cd /tmp && python3 $BASE/shadow/limit_check.py)
+  (cd /tmp && python3 $BASE/shadow/board_eod.py)
+fi
+kill $SAVER 2>/dev/null
+save
+echo "saved"

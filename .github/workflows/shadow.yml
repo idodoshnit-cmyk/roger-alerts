@@ -1,0 +1,37 @@
+name: Shadow lab (sends nothing)
+
+# George 2026-12-01, user approved: the shadow brains run here so they never stop.
+# This job has NO secrets and NO issues permission, so it cannot email anyone. Results -> branch shadow-data.
+on:
+  schedule:
+    # morning start (winter 09:10 ET / summer 10:10 ET) and afternoon resume; the script picks the mode by NY time
+    - cron: "10 14 * * 1-5"
+    - cron: "10 13 * * 1-5"
+    - cron: "45 18 * * 1-5"
+    - cron: "45 17 * * 1-5"
+  workflow_dispatch:
+
+concurrency:
+  group: shadow-lab
+  cancel-in-progress: false
+
+permissions:
+  contents: write   # only to push results to the shadow-data branch
+
+jobs:
+  shadow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 358
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pandas numpy requests
+      - name: Shadow lab
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: bash shadow_lab/gh_run.sh

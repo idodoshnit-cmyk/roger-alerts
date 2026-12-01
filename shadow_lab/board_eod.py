@@ -1,0 +1,148 @@
+"""BOARD (Hans + user 2026-11-30): 10 shadow brains + baseline, scored after the close on today's candidates.csv.
+SHADOW ONLY: sends nothing; live Roger is the only emailer. Pre-registered BEFORE the open on 11-30.
+All brains sit on top of today's candidates, same ticker once a day, with replacement (a skipped signal frees the slot).
+Entry = live entry price (signal candle close) at delay 0, or the open of the 1m bar starting at bar_close+D min (D=1,3).
+Exit on Yahoo 1m bars from the entry minute: stop first, then target, else the close of the 15:54 bar (sell 15:55 ET;
+half days: the last bar). Fee 0.2%. Grid: stop {8,10,12}% x target {15,20,25}% x delay {0,1,3}.
+If today's 1m bars are missing for a ticker, its delay/NOCHASE rows are marked missing (never estimated).
+Usage: python3 board_eod.py [YYYY-MM-DD]  ->  shadow/DAY/board.csv + board_trades.csv"""
+import csv, json, math, os, sys, requests
+from datetime import datetime, timedelta, time
+from zoneinfo import ZoneInfo
+import pandas as pd
+
+ET = ZoneInfo("America/New_York")
+day = sys.argv[1] if len(sys.argv) > 1 else datetime.now(ET).strftime("%Y-%m-%d")
+D = f"/mnt/project-files/trading-bot/shadow/{day}"
+REPO = "/tmp/claude-0/ra"
+rows = list(csv.DictReader(open(os.path.join(D, "candidates.csv"))))
+f = lambda r, k: float(r.get(k) or 0)
+has = lambda r, k: r.get(k, "") not in ("", None)
+cuts = json.load(open(os.path.join(REPO, "data", "sure_freeze", "nightly_roger.json")))["linear"]["score_cuts"]
+C9 = float(cuts["9"])
+base = lambda r: not int(r["wide_stop"]) and not int(r["early"]) and not r["thin"]
+live = lambda r: int(r["live_take"])
+ne3 = lambda r: live(r) and has(r, "first_bar_ret") and f(r, "first_bar_ret") <= 0 and f(r, "minutes_in") <= 40
+ne4 = lambda r: ne3(r) and has(r, "vwap_hold") and f(r, "vwap_hold") <= 0.75 + 1e-9
+notext3 = lambda r: live(r) and has(r, "vwap_hold") and f(r, "vwap_hold") <= 4 / 6 + 1e-9 and has(r, "first_bar_ret") and f(r, "first_bar_ret") <= 0
+# name: (rule, max picks/day, chase limit at +3 min or None [skip if price 3 min after > entry*(1+x); entry = that price])
+BOARD = {
+    "B0 LIVE": (live, None, None),
+    "B1 NE4": (ne4, None, None),
+    "B2 NE3": (ne3, None, None),
+    "B3 K1": (live, 1, None),
+    "B4 NE4K1": (ne4, 1, None),
+    "B5 NOCHASE2": (live, None, 0.02),
+    "B6 NOTEXT3": (notext3, None, 0.05),
+    "B7 SCORE9": (lambda r: live(r) and f(r, "p") >= C9, None, None),
+    "B8 PMHB": (lambda r: live(r) and f(r, "pm_high_dist") >= 0 and f(r, "minutes_in") <= 60, None, None),
+    "B9 LIQ5M": (lambda r: live(r) and f(r, "log_dollar_vol") >= 15.4249, None, None),
+    "B10 SCORE7": (lambda r: base(r) and int(float(r.get("score") or 0)) >= 7, None, None),
+    # 12-01: 25-brain board (Hans, shadow/specs/board25_1201.md, pre-registered 11-30 18:30Z)
+    "B11 NE4_NOCHASE2": (ne4, None, 0.02),
+    "B12 NE3_K2": (ne3, 2, None),
+    "B13 EARLY40": (lambda r: live(r) and f(r, "minutes_in") <= 40, None, None),
+    "B14 REDOPEN": (lambda r: live(r) and has(r, "first_bar_ret") and f(r, "first_bar_ret") <= 0, None, None),
+    "B15 VWAPHOLD": (lambda r: live(r) and has(r, "vwap_hold") and f(r, "vwap_hold") <= 0.75 + 1e-9, None, None),
+    "B16 NOT_AT_HOD": (lambda r: live(r) and has(r, "hod_dist") and f(r, "hod_dist") <= -0.005, None, None),
+    "B17 ROOM": (lambda r: live(r) and f(r, "day_range") >= 0.0818, None, None),
+    "B18 BVOL": (lambda r: live(r) and f(r, "recent_vol_ratio") >= 0.7274, None, None),
+    "B19 VOLUP_TIGHT": (lambda r: live(r) and f(r, "vol_trend") >= 1.0 and f(r, "tight3") >= 0.0425, None, None),
+    "B20 RET3UP": (lambda r: live(r) and f(r, "ret3") >= 0.0176, None, None),
+    "B21 NEWS_ANY_NOBAD": (lambda r: live(r) and f(r, "news_today_any") > 0 and f(r, "news_offering") == 0 and f(r, "news_reverse_split") == 0 and f(r, "news_delisting") == 0, None, None),
+    "B22 CHEAP_LT5": (lambda r: live(r) and f(r, "log_price") < math.log(5), None, None),
+    "B23 LOWFLOAT20M": (lambda r: live(r) and has(r, "float_best") and 0 < f(r, "float_best") < 20e6, None, None),
+    "B24 SCORE8_NE3": (lambda r: base(r) and int(float(r.get("score") or 0)) >= 8 and has(r, "first_bar_ret") and f(r, "first_bar_ret") <= 0 and f(r, "minutes_in") <= 40, None, None),
+    "B25 COMBO3": (lambda r: ne3(r) and has(r, "hod_dist") and f(r, "hod_dist") <= -0.005, None, 0.02),
+}
+STOPS, TPS, DELAYS = (0.08, 0.10, 0.12), (0.15, 0.20, 0.25), (0, 1, 3)
+
+_b = {}
+def bars1m(t):
+    if t not in _b:
+        p = os.path.join(D, "bars1m", f"{t}.csv")
+        try:
+            if os.path.exists(p):
+                b = pd.read_csv(p, index_col=0, parse_dates=True); b.index = pd.to_datetime(b.index, utc=True).tz_convert(ET)
+            else:
+                d0 = datetime.strptime(day, "%Y-%m-%d").replace(tzinfo=ET)
+                j = requests.get(f"https://query2.finance.yahoo.com/v8/finance/chart/{t}", timeout=20,
+                                 headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120 Safari/537.36"},
+                                 params={"interval": "1m", "period1": int(d0.timestamp()), "period2": int((d0 + timedelta(days=1)).timestamp())}).json()
+                res = j["chart"]["result"][0]; q = res["indicators"]["quote"][0]
+                b = pd.DataFrame({"Open": q["open"], "High": q["high"], "Low": q["low"], "Close": q["close"], "Volume": q["volume"]},
+                                 index=pd.to_datetime(res["timestamp"], unit="s", utc=True).tz_convert(ET)).dropna(subset=["Close"])
+                os.makedirs(os.path.dirname(p), exist_ok=True); b.to_csv(p)
+            b = b[(b.index.time >= time(9, 30)) & (b.index.time < time(15, 55))]
+            _b[t] = b if len(b) else None
+        except Exception as e:
+            print("1m bars failed", t, e); _b[t] = None
+    return _b[t]
+
+def t0(r):
+    return datetime.strptime(f"{day} {r['bar_close']}", "%Y-%m-%d %H:%M").replace(tzinfo=ET)
+
+def entry_at(r, delay):
+    """(entry price, first minute of the path) or None if 1m bars are missing."""
+    b = bars1m(r["ticker"])
+    if b is None:
+        return None
+    if delay == 0:
+        return f(r, "entry"), t0(r)
+    m = b[b.index >= t0(r) + timedelta(minutes=delay)]
+    return (float(m["Open"].iloc[0]), m.index[0]) if len(m) else None
+
+def outcome(r, entry, start, sl, tp):
+    b = bars1m(r["ticker"])
+    reg = b[b.index >= start]
+    if not len(reg):
+        return None
+    for ts, x in reg.iterrows():
+        if x["Low"] <= entry * (1 - sl):
+            return -sl * 100 - 0.2, "stop", ts.strftime("%H:%M")
+        if x["High"] >= entry * (1 + tp):
+            return tp * 100 - 0.2, "target", ts.strftime("%H:%M")
+    return (float(reg["Close"].iloc[-1]) / entry - 1) * 100 - 0.2, "close", reg.index[-1].strftime("%H:%M")
+
+rows.sort(key=lambda r: (r["bar_close"], -f(r, "gap_pct")))
+board, trades = [], []
+for name, (rule, cap, chase) in BOARD.items():
+    for delay in DELAYS:
+        # picks depend on delay only through the chase rule; outcomes on (sl, tp)
+        picks, missing, taken = [], 0, set()
+        for r in rows:
+            if r["ticker"] in taken or not rule(r) or (cap and len(picks) >= cap):
+                continue
+            if chase is not None:
+                e3 = entry_at(r, 3)
+                if e3 is None:
+                    missing += 1; continue
+                if e3[0] / f(r, "entry") - 1 > chase:
+                    continue                              # skip, slot stays free (replacement)
+                e = e3 if delay <= 3 else entry_at(r, delay)
+            else:
+                e = entry_at(r, delay)
+                if e is None:
+                    missing += 1; continue
+            taken.add(r["ticker"]); picks.append((r, e))
+        for sl in STOPS:
+            for tp in TPS:
+                res = []
+                for r, (en, st) in picks:
+                    o = outcome(r, en, st, sl, tp)
+                    if o is None:
+                        continue
+                    res.append((r, en, o))
+                    trades.append({"brain": name, "stop": sl, "tp": tp, "delay": delay, "ticker": r["ticker"], "signal": r["bar_close"],
+                                   "entry": round(en, 4), "result_pct": round(o[0], 2), "exit": o[1], "exit_et": o[2]})
+                n = len(res); w = sum(o[0] > 0 for _, _, o in res); s = sum(o[0] for _, _, o in res)
+                board.append({"date": day, "brain": name, "stop": sl, "tp": tp, "delay": delay, "n": n, "wins": w,
+                              "win_pct": round(100 * w / n, 1) if n else "", "avg_pct": round(s / n, 3) if n else "",
+                              "sum_pct": round(s, 2), "missing_1m": missing,
+                              "tickers": " ".join(r["ticker"] for r, _, _ in res)})
+pd.DataFrame(board).to_csv(os.path.join(D, "board.csv"), index=False)
+pd.DataFrame(trades).to_csv(os.path.join(D, "board_trades.csv"), index=False)
+main = pd.DataFrame(board)
+main = main[(main.stop == 0.10) & (main.tp == 0.20) & (main.delay == 0)]
+print(f"BOARD {day}: {len(rows)} candidate rows | stop10/tp20/delay0:")
+print(main[["brain", "n", "wins", "win_pct", "avg_pct", "sum_pct", "missing_1m", "tickers"]].to_string(index=False))
