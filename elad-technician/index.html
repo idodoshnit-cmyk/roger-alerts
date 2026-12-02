@@ -416,12 +416,12 @@ html[dir="ltr"].js .kicker::before{transform-origin:left}
 .tag{position:absolute;z-index:3;top:10px;inset-inline-start:10px;padding:3px 14px;border-radius:999px;font:700 17px/1.5 var(--head);background:var(--ink);color:var(--paper)}
 .tag.after{background:var(--go);color:var(--ink)}
 
-/* before / after taken from the same spot: one frame, the "after" photo is uncovered from the top as the page scrolls.
+/* before / after taken from the same spot: one frame, the "after" photo rises from the bottom over the "before" photo as the page scrolls.
    --p: 0 = all before, 1 = all after. Without scripts it rests half and half. */
 .scan{--p:.5}
-.scan .scan-a{clip-path:inset(0 0 min(99.4%,calc((1 - var(--p)) * 100%)) 0)}
-.scan .seam{position:absolute;z-index:2;inset-inline:0;top:calc(var(--p) * 100% - 2px);height:4px;background:linear-gradient(90deg,var(--go),var(--blue));box-shadow:0 0 0 1.5px var(--ink)}
-.scan .tag.before{top:auto;bottom:10px}
+.scan .scan-a{clip-path:inset(min(99.4%,calc((1 - var(--p)) * 100%)) 0 0 0)}
+.scan .seam{position:absolute;z-index:2;inset-inline:0;top:calc((1 - var(--p)) * 100% - 2px);height:4px;background:linear-gradient(90deg,var(--go),var(--blue));box-shadow:0 0 0 1.5px var(--ink)}
+.scan .tag.after{top:auto;bottom:10px}
 .scan .tag{transition:transform .3s var(--ease-back)}
 .scan.is-b .tag.after,.scan.is-a .tag.before{transform:scale(0)}
 /* before / after that do not share a framing: two photos stacked in one frame */
