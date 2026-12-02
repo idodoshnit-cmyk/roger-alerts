@@ -17,6 +17,7 @@ concurrency:
 
 permissions:
   contents: write   # only to push results to the shadow-data branch
+  actions: write    # the morning run queues the afternoon run itself
   issues: read      # read today's buy emails (issues) without hitting the anonymous rate limit; read-only, cannot post
 
 jobs:
@@ -35,5 +36,6 @@ jobs:
       - name: Shadow lab
         env:
           PYTHONUNBUFFERED: "1"
+          DISPATCH_TOKEN: ${{ github.token }}
           GH_READ_TOKEN: ${{ github.token }}   # read-only use (issues: read); shadow_live also drops GITHUB_TOKEN/GH_TOKEN
         run: bash shadow_lab/gh_run.sh

@@ -44,6 +44,9 @@ if [ "$HM" -lt 1330 ]; then
   [ $STOP -gt $MAXS ] && STOP=$MAXS
   echo "morning mode: watch for $((STOP/60)) min"
   timeout $STOP python3 $BASE/shadow/shadow_live.py $REPO
+  # queue the afternoon run ourselves (GitHub crons are unreliable); concurrency makes it start when this one ends
+  curl -s -o /dev/null -w "afternoon run queued: HTTP %{http_code}\n" -X POST -H "Authorization: Bearer $DISPATCH_TOKEN" \
+    -H "Accept: application/vnd.github+json" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/workflows/shadow.yml/dispatches" -d '{"ref":"main"}'
 else
   echo "afternoon mode"
   [ "$HM" -lt 1530 ] && python3 $BASE/shadow/shadow_live.py $REPO
