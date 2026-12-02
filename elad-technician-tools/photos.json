@@ -1,0 +1,211 @@
+{
+ "_about": "Crop boxes for the client's original photos. Boxes are [left, top, right, bottom] in original pixels. Pairs marked 'size' were aligned to each other (same framing) so they can sit under a compare slider. Entries named pretty-* are the four decorative pictures the client supplied (not his own job photos); they are only cropped to a square and scaled, nothing is removed from them.",
+ "photos": [
+  {
+   "src": "w2-condenser-before.jpg",
+   "out": "condenser-before",
+   "crop": [
+    100,
+    500,
+    1300,
+    2000
+   ],
+   "size": [
+    1200,
+    1500
+   ]
+  },
+  {
+   "src": "w2-condenser-after.jpg",
+   "out": "condenser-after",
+   "crop": [
+    166,
+    392,
+    1094,
+    1552
+   ],
+   "rotate": -2.57,
+   "size": [
+    1200,
+    1500
+   ]
+  },
+  {
+   "src": "w3-gas-leak-spot-circled.jpg",
+   "out": "ac-leak-1",
+   "crop": [
+    15,
+    320,
+    1191,
+    1790
+   ]
+  },
+  {
+   "src": "w3-gas-leak-close-up-circled.jpg",
+   "out": "ac-leak-2",
+   "crop": [
+    15,
+    480,
+    1176,
+    2110
+   ]
+  },
+  {
+   "src": "w4-sharp-fridge-voltage-test.jpg",
+   "out": "fridge-test",
+   "crop": [
+    0,
+    250,
+    1206,
+    1584
+   ]
+  },
+  {
+   "src": "w5-ac-control-board-replacement.jpg",
+   "out": "ac-board",
+   "crop": [
+    0,
+    0,
+    1206,
+    1320
+   ]
+  },
+  {
+   "src": "w6-dryer-heater-removed.jpg",
+   "out": "dryer-heater-1",
+   "crop": [
+    215,
+    430,
+    1415,
+    1930
+   ]
+  },
+  {
+   "src": "w6-dryer-heater-connector.jpg",
+   "out": "dryer-heater-2",
+   "crop": [
+    150,
+    330,
+    1500,
+    1480
+   ]
+  },
+  {
+   "src": "w7-miele-washer-repair.jpg",
+   "out": "washer-miele",
+   "crop": [
+    60,
+    215,
+    1206,
+    1575
+   ]
+  },
+  {
+   "src": "w8-bosch-washer-door-replaced.jpg",
+   "out": "washer-door",
+   "crop": [
+    278,
+    150,
+    1206,
+    1500
+   ]
+  },
+  {
+   "src": "w9-dryer-motor-capacitor-pulley-out.jpg",
+   "out": "dryer-1",
+   "crop": [
+    0,
+    200,
+    1500,
+    2000
+   ]
+  },
+  {
+   "src": "w9-dryer-pulley-new-part-packaged.jpg",
+   "out": "dryer-2",
+   "crop": [
+    80,
+    330,
+    1330,
+    1830
+   ]
+  },
+  {
+   "src": "w9-dryer-motor-shaft-closeup-2.jpg",
+   "out": "dryer-shaft-before",
+   "crop": [
+    477,
+    805,
+    1225,
+    1740
+   ],
+   "size": [
+    960,
+    1200
+   ]
+  },
+  {
+   "src": "w9-dryer-motor-shaft-closeup.jpg",
+   "out": "dryer-shaft-after",
+   "crop": [
+    267,
+    500,
+    1227,
+    1700
+   ],
+   "rotate": 6.61,
+   "size": [
+    960,
+    1200
+   ]
+  },
+  {
+   "src": "w9-dryer-motor-open-tools.jpg",
+   "out": "dryer-5",
+   "crop": [
+    0,
+    230,
+    1500,
+    2000
+   ]
+  },
+  {
+   "src": "w1-stock-3f4763a2.jpg",
+   "out": "pretty-1",
+   "crop": [
+    70,
+    35,
+    352,
+    317
+   ],
+   "square": 300
+  },
+  {
+   "src": "w1-stock-b1334246.jpg",
+   "out": "pretty-2",
+   "square": 300
+  },
+  {
+   "src": "w1-stock-111e0648.jpg",
+   "out": "pretty-3",
+   "crop": [
+    12,
+    16,
+    708,
+    712
+   ],
+   "square": 300
+  },
+  {
+   "src": "w1-stock-f48eecb3.jpg",
+   "out": "pretty-4",
+   "crop": [
+    202,
+    0,
+    1004,
+    802
+   ],
+   "square": 300
+  }
+ ]
+}

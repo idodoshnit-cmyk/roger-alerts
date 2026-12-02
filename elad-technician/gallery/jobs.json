@@ -1,0 +1,226 @@
+{
+  "jobs": [
+    {
+      "id": "fridge-condenser",
+      "date": "2026-12-02",
+      "title_he": "ניקוי מעבה של מקרר, לפני ואחרי",
+      "title_en": "Fridge condenser cleaning, before and after",
+      "device": "fridge",
+      "photos": [
+        {
+          "src": "gallery/condenser-before.webp",
+          "thumb": "gallery/condenser-before-640.webp",
+          "w": 1200,
+          "h": 1500,
+          "tag": "before",
+          "aligned": true,
+          "alt_he": "מעבה של מקרר מכוסה בשכבת אבק עבה, לפני הניקוי",
+          "alt_en": "Fridge condenser covered in a thick layer of dust, before cleaning"
+        },
+        {
+          "src": "gallery/condenser-after.webp",
+          "thumb": "gallery/condenser-after-640.webp",
+          "w": 1200,
+          "h": 1500,
+          "tag": "after",
+          "aligned": true,
+          "alt_he": "אותו מעבה אחרי הניקוי, צלעות המתכת נקיות",
+          "alt_en": "The same condenser after cleaning, with clean metal fins"
+        }
+      ]
+    },
+    {
+      "id": "dryer-overhaul",
+      "date": "2026-12-02",
+      "title_he": "שיפוץ מייבש כביסה",
+      "title_en": "Dryer overhaul",
+      "device": "dryer",
+      "photos": [
+        {
+          "src": "gallery/dryer-1.webp",
+          "thumb": "gallery/dryer-1-640.webp",
+          "w": 1333,
+          "h": 1600,
+          "fx": 48,
+          "fy": 42,
+          "alt_he": "מייבש כביסה פתוח: המנוע חשוף, ועל הרצפה קבל וגלגלת שפורקו לצד כלי עבודה",
+          "alt_en": "Open dryer: the motor is exposed; a capacitor and a pulley that were taken out lie on the floor next to tools"
+        },
+        {
+          "src": "gallery/dryer-2.webp",
+          "thumb": "gallery/dryer-2-640.webp",
+          "w": 1250,
+          "h": 1500,
+          "fx": 50,
+          "fy": 55,
+          "alt_he": "יד בכפפה מחזיקה חלק חדש באריזה מקורית של Electrolux AEG, לצד הגלגלת הישנה",
+          "alt_en": "A gloved hand holds a new part in its original Electrolux AEG bag, next to the old pulley"
+        },
+        {
+          "src": "gallery/dryer-shaft-before.webp",
+          "thumb": "gallery/dryer-shaft-before-640.webp",
+          "w": 960,
+          "h": 1200,
+          "tag": "before",
+          "aligned": true,
+          "alt_he": "ציר במנוע המייבש לפני הניקוי, עם חלודה",
+          "alt_en": "Shaft on the dryer motor before cleaning, rusty"
+        },
+        {
+          "src": "gallery/dryer-shaft-after.webp",
+          "thumb": "gallery/dryer-shaft-after-640.webp",
+          "w": 960,
+          "h": 1200,
+          "tag": "after",
+          "aligned": true,
+          "alt_he": "אותו ציר אחרי הניקוי, מתכת נקייה",
+          "alt_en": "The same shaft after cleaning, clean metal"
+        },
+        {
+          "src": "gallery/dryer-5.webp",
+          "thumb": "gallery/dryer-5-640.webp",
+          "w": 1356,
+          "h": 1600,
+          "fx": 50,
+          "fy": 32,
+          "alt_he": "מנוע המייבש אחרי ההרכבה, עם גלגלת חדשה ורצועה במקומה",
+          "alt_en": "The dryer motor reassembled, with a new pulley and the belt in place"
+        }
+      ]
+    },
+    {
+      "id": "ac-gas-leak",
+      "date": "2026-12-02",
+      "title_he": "איתור דלף גז במזגן ותיקון",
+      "title_en": "Finding and fixing a gas leak in an air conditioner",
+      "device": "ac",
+      "photos": [
+        {
+          "src": "gallery/ac-leak-1.webp",
+          "thumb": "gallery/ac-leak-1-640.webp",
+          "w": 1176,
+          "h": 1470,
+          "fx": 54,
+          "fy": 62,
+          "alt_he": "צינורות נחושת של מזגן, ועיגול ירוק מסמן את מקום הדלף על אחד הצינורות",
+          "alt_en": "Copper pipes of an air conditioner; a green circle marks the leak spot on one pipe"
+        },
+        {
+          "src": "gallery/ac-leak-2.webp",
+          "thumb": "gallery/ac-leak-2-640.webp",
+          "w": 1140,
+          "h": 1600,
+          "fx": 54,
+          "fy": 55,
+          "alt_he": "תקריב של צינור הנחושת: עיגול סגול מסמן חור קטן בדופן הצינור",
+          "alt_en": "Close-up of the copper pipe: a purple circle marks a small hole in the pipe wall"
+        }
+      ]
+    },
+    {
+      "id": "dryer-heater",
+      "date": "2026-12-02",
+      "title_he": "החלפת גוף חימום במייבש כביסה",
+      "title_en": "Dryer heating element replacement",
+      "device": "dryer",
+      "photos": [
+        {
+          "src": "gallery/dryer-heater-1.webp",
+          "thumb": "gallery/dryer-heater-1-640.webp",
+          "w": 1200,
+          "h": 1500,
+          "fx": 48,
+          "fy": 39,
+          "alt_he": "גוף חימום שהוצא ממייבש כביסה, מונח ליד חלק חזית של Zanussi",
+          "alt_en": "Heating element removed from a dryer, lying next to a Zanussi front panel part"
+        },
+        {
+          "src": "gallery/dryer-heater-2.webp",
+          "thumb": "gallery/dryer-heater-2-640.webp",
+          "w": 1350,
+          "h": 1150,
+          "fx": 27,
+          "fy": 45,
+          "alt_he": "יד מחזיקה מחבר חשמלי לבן, ליד גוף החימום של מייבש Zanussi",
+          "alt_en": "A hand holds a white electrical connector next to the heating element of a Zanussi dryer"
+        }
+      ]
+    },
+    {
+      "id": "washer-door",
+      "date": "2026-12-02",
+      "title_he": "החלפת דלת למכונת כביסה",
+      "title_en": "Washing machine door replacement",
+      "device": "washer",
+      "photos": [
+        {
+          "src": "gallery/washer-door.webp",
+          "thumb": "gallery/washer-door-640.webp",
+          "w": 928,
+          "h": 1350,
+          "fx": 45,
+          "fy": 70,
+          "alt_he": "מכונת כביסה Bosch בלי דלת, והדלת העגולה מונחת על הרצפה לפניה",
+          "alt_en": "Bosch washing machine without its door; the round door lies on the floor in front of it"
+        }
+      ]
+    },
+    {
+      "id": "washer-miele",
+      "date": "2026-12-02",
+      "title_he": "תיקון מכונת כביסה Miele",
+      "title_en": "Miele washing machine repair",
+      "device": "washer",
+      "photos": [
+        {
+          "src": "gallery/washer-miele.webp",
+          "thumb": "gallery/washer-miele-640.webp",
+          "w": 1146,
+          "h": 1360,
+          "fx": 50,
+          "fy": 40,
+          "alt_he": "מכונת כביסה Miele עם דלת פתוחה, ולפניה על הרצפה כלי עבודה",
+          "alt_en": "Miele washing machine with its door open; tools lie on the floor in front of it"
+        }
+      ]
+    },
+    {
+      "id": "ac-board",
+      "date": "2026-12-02",
+      "title_he": "החלפת כרטיס אלקטרוני למזגן",
+      "title_en": "Air conditioner control board replacement",
+      "device": "ac",
+      "photos": [
+        {
+          "src": "gallery/ac-board.webp",
+          "thumb": "gallery/ac-board-640.webp",
+          "w": 1206,
+          "h": 1320,
+          "fx": 40,
+          "fy": 40,
+          "alt_he": "כרטיס אלקטרוני של מזגן עם מחברים וחוטים צבעוניים",
+          "alt_en": "Air conditioner control board with coloured connectors and wiring"
+        }
+      ]
+    },
+    {
+      "id": "fridge-sharp-test",
+      "date": "2026-12-02",
+      "title_he": "בדיקה ואיתור תקלה במקרר שארפ",
+      "title_en": "Testing and fault-finding on a Sharp fridge",
+      "device": "fridge",
+      "photos": [
+        {
+          "src": "gallery/fridge-test.webp",
+          "thumb": "gallery/fridge-test-640.webp",
+          "w": 1206,
+          "h": 1334,
+          "fx": 88,
+          "fy": 60,
+          "alt_he": "בדיקת מתח במקרר: יד מצמידה גשש אדום למחבר, ומכשיר המדידה מציג 14.56",
+          "alt_en": "Voltage test on a fridge: a hand holds a red probe on a connector, and the meter reads 14.56"
+        }
+      ]
+    }
+  ]
+}
