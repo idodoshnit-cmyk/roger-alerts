@@ -44,14 +44,16 @@ html = replaceBetween(html, '<!--JOBS:START-->', '<!--JOBS:END-->', '\n' + cards
 // "<" is escaped so the JSON can never close the script element early
 html = replaceBetween(html, '<script type="application/json" id="jobsData">', '</script>',
   JSON.stringify({ jobs: data.jobs }).replace(/</g, '\\u003c'));
+// the "years in the trade" number is counted by the script; this keeps the scripts-off copy right as years pass
+html = html.replace(/(<div class="num" id="years">)\d+(<\/div>)/, '$1' + (new Date().getFullYear() - 2000) + '$2');
 fs.writeFileSync(PAGE, html);
-const n = (cards.match(/<li class="case/g) || []).length;
+const n =(cards.match(/<li class="case/g) || []).length;
 console.log('index.html: ' + n + ' job cards, ' + (cards.match(/<img /g) || []).length + ' photos');
 
 const si = process.argv.indexOf('--share');
 if (si >= 0) {
   const out = process.argv[si + 1] && !process.argv[si + 1].startsWith('--') ? path.resolve(process.argv[si + 1]) : path.join(__dirname, 'dist', 'elad-preview.html');
-  // one file: every gallery photo goes inside it (the small version), and the second page is dropped
+  // one file: every gallery photo goes inside it (the small version)
   const cache = {};
   const uri = (ref) => {
     let f = ref.replace(/^\//, '');
@@ -66,7 +68,6 @@ if (si >= 0) {
     .replace(/(src=")(\/?gallery\/[^"]+\.webp)(")/g, (m, a, ref, c) => a + uri(ref) + c);
   // the list is not embedded twice: the cards already carry everything the viewer needs
   one = replaceBetween(one, '<script type="application/json" id="jobsData">', '</script>', '{"jobs":[]}');
-  one = one.replace(/<a href="accessibility\.html"[^>]*>[\s\S]*?<\/a>/, '');
   if (/(src|href)="\/?gallery\//.test(one)) throw new Error('a gallery reference was left in the single-file copy');
   fs.mkdirSync(path.dirname(out), { recursive: true });
   fs.writeFileSync(out, one);

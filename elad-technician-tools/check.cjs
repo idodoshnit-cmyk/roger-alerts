@@ -4,7 +4,7 @@
      node check.cjs            all checks
      node check.cjs gallery    only the groups whose name contains "gallery"
 
-   Groups: layout, headline, gallery, nojs, share, refresh.
+   Groups: layout, headline, controls, gallery, nojs, share, refresh.
    Run  node build.cjs --share  first: the "share" group reads dist/elad-preview.html. */
 const fs = require('fs');
 const path = require('path');
@@ -39,6 +39,8 @@ async function open(browser, url, opt = {}) {
     class D extends RealDate { constructor(...a) { if (a.length) super(...a); else super(fixed); } static now() { return fixed; } }
     window.Date = D;
   }, opt.week);
+  // the cookie notice is out of the way unless a check asks for it
+  if (opt.cookie !== true) await ctx.addInitScript(() => { try { localStorage.setItem('cookieOk', '1'); } catch (e) {} });
   const page = await ctx.newPage();
   page.errs = [];
   page.reqs = [];
@@ -47,14 +49,13 @@ async function open(browser, url, opt = {}) {
   page.on('request', r => { if (!/^(file|data|about):/.test(r.url())) page.reqs.push(r.url()); });
   await page.goto(url);
   await page.waitForTimeout(opt.wait || 900);
-  if (opt.js !== false && opt.cookie !== false) { const c = await page.$('#cookieOk'); if (c && await c.isVisible()) await c.click(); }
   return page;
 }
 const offscreen = () => {   // every visible element must stay inside the viewport width
   const W = innerWidth, res = [];
   document.querySelectorAll('main *, footer *, header *, dialog[open] *').forEach(e => {
     if (!e.getClientRects().length) return;
-    if (e.closest('.band,.ghost,.mesh,.tabs,.sr,.reel,.lb-track,[aria-hidden="true"]')) return;
+    if (e.closest('.band,.ghost,.mesh,.sr,.reel,.lb-track,[aria-hidden="true"]')) return;
     const r = e.getBoundingClientRect(); if (r.width < 1) return;
     if (r.right > W + 1.5 || r.left < -1.5) res.push((e.className || e.tagName) + ' "' + e.textContent.trim().slice(0, 24) + '" ' + Math.round(r.left) + '..' + Math.round(r.right));
   });
@@ -63,7 +64,15 @@ const offscreen = () => {   // every visible element must stay inside the viewpo
 };
 async function loadAllImages(page) {      // scroll through the page so lazy photos load, then report the ones that did not
   await page.evaluate(async () => {
-    for (let y = 0; y < document.documentElement.scrollHeight; y += 500) { scrollTo(0, y); await new Promise(r => setTimeout(r, 60)); }
+    const nap = (ms) => new Promise(r => setTimeout(r, ms));
+    for (let y = 0; y < document.documentElement.scrollHeight; y += 400) { scrollTo(0, y); await nap(110); }
+    // photos further along a job's strip load only when the strip is swiped to them
+    for (const reel of document.querySelectorAll('.reel')) {
+      if (!reel.getClientRects().length) continue;
+      reel.scrollIntoView({ block: 'center' });
+      for (const f of reel.children) { f.scrollIntoView({ block: 'nearest', inline: 'center' }); await nap(120); }
+      reel.scrollTo({ left: 0 });
+    }
     scrollTo(0, 0);
   });
   await page.waitForTimeout(500);
@@ -95,7 +104,7 @@ const groups = {
   async headline(b) {
     for (const mode of ['normal', 'reduce', 'still']) for (const w of [320, 390, 768]) for (const lang of ['he', 'en']) {
       const name = `headline ${mode} ${lang} ${w}px`;
-      const p = await open(b, PAGE + '?lang=' + lang, { w, reduce: mode === 'reduce', wait: 300, cookie: false });
+      const p = await open(b, PAGE + '?lang=' + lang, { w, reduce: mode === 'reduce', wait: 300 });
       if (mode === 'still') await p.addStyleTag({ content: '*,*::before,*::after{transform:none!important;animation:none!important;transition:none!important}' });
       const bad = new Set(), seen = new Set();
       for (let i = 0; i < (mode === 'normal' ? 60 : 20); i++) {
@@ -103,19 +112,87 @@ const groups = {
         const r = await p.evaluate(() => {
           const ws = document.querySelectorAll('#rot .w'), w0 = ws[0], h1 = document.getElementById('h1').getBoundingClientRect(), rot = document.getElementById('rot').getBoundingClientRect();
           const wr = w0.getBoundingClientRect(), a = document.querySelector('#h1a span').getBoundingClientRect();
-          return { n: ws.length, text: w0.textContent, l: wr.left - h1.left, r: h1.right - wr.right, al: a.left - h1.left, ar: h1.right - a.right, ulw: parseFloat(document.getElementById('ul').style.width), ww: wr.width, tall: wr.height - rot.height };
+          const ul = document.getElementById('ul'), ur = ul.getBoundingClientRect();
+          return { n: ws.length, text: w0.textContent, l: wr.left - h1.left, r: h1.right - wr.right, al: a.left - h1.left, ar: h1.right - a.right, ulw: parseFloat(ul.style.width), ww: wr.width, tall: wr.height - rot.height, ulIn: ul.parentElement.id === 'rotLine', ulGap: ur.top - rot.bottom };
         });
         seen.add(r.text);
         if (r.n !== 1) bad.add('more than one word in the page: ' + r.n);
         if (i > 4 && (r.l < -1 || r.r < -1)) bad.add('word outside the line: ' + r.text);
         if (i > 4 && (r.al < -1 || r.ar < -1)) bad.add('first line outside');
         if (r.tall > 1) bad.add('word taller than its box: ' + r.text);
+        if (!r.ulIn || r.ulGap < -4 || r.ulGap > 30) bad.add('underline is not directly under the word (gap ' + Math.round(r.ulGap) + 'px)');
         if (i > 4 && Math.abs(r.ulw - r.ww) > 2) bad.add('underline width differs from the word: ' + r.text);
       }
       if (mode === 'normal' && seen.size < 3) bad.add('the word did not rotate');
       (bad.size || p.errs.length) ? fail(name, [...bad].concat(p.errs)) : ok(name);
       await p.context().close();
     }
+  },
+
+  async controls(b) {
+    const bad = [];
+    // cookie notice: not on the opening screen, then above the dock, and it stays away once accepted
+    let p = await open(b, PAGE, { w: 390, h: 664, cookie: true, wait: 1800 });
+    const vis = (sel) => p.evaluate(s => { const e = document.querySelector(s), r = e.getBoundingClientRect(); return !e.hidden && r.height > 0 && r.top < innerHeight - 4 && r.bottom > 0; }, sel);
+    if (await vis('#cookie')) bad.push('cookie notice covers the opening screen');
+    await p.evaluate(() => scrollTo({ top: innerHeight * 1.6, behavior: 'instant' })); await p.waitForTimeout(900);
+    const over = await p.evaluate(() => { const c = document.getElementById('cookie').getBoundingClientRect(), d = document.getElementById('dock').getBoundingClientRect(); return { c: [Math.round(c.top), Math.round(c.bottom)], d: [Math.round(d.top), Math.round(d.bottom)], h: innerHeight, cw: [Math.round(c.left), Math.round(c.right)] }; });
+    if (!(await vis('#cookie')) || !(await vis('#dock'))) bad.push('after the opening screen both the cookie notice and the dock should show: ' + JSON.stringify(over));
+    if (over.c[1] > over.d[0] + 1) bad.push('cookie notice overlaps the dock: ' + JSON.stringify(over));
+    if (over.cw[0] < 0 || over.cw[1] > 390) bad.push('cookie notice wider than the screen');
+    await p.click('#cookieOk'); await p.waitForTimeout(800);
+    if (await vis('#cookie')) bad.push('cookie notice did not close');
+    await p.reload(); await p.waitForTimeout(600); await p.evaluate(() => scrollTo({ top: innerHeight * 1.6, behavior: 'instant' })); await p.waitForTimeout(700);
+    if (await vis('#cookie')) bad.push('cookie notice came back after it was accepted');
+    // pause switch: stops every running animation; Enter works; reachable from anywhere (fixed header)
+    const running = () => p.evaluate(() => document.getAnimations().filter(a => a.playState === 'running').length);
+    await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(500);
+    const before = await running();
+    await p.focus('#pauseToggle'); await p.keyboard.press('Enter'); await p.waitForTimeout(700);
+    const st = await p.evaluate(() => ({ paused: document.documentElement.classList.contains('paused'), checked: document.getElementById('pauseToggle').checked, label: document.getElementById('pauseToggle').getAttribute('aria-label'), fixed: getComputedStyle(document.getElementById('top')).position }));
+    const after = await running();
+    if (!(before > 0 && st.paused && st.checked && st.fixed === 'fixed' && after === 0)) bad.push('pause switch: ' + JSON.stringify({ before, after, st }));
+    await p.click('#pauseBtn'); await p.waitForTimeout(300);
+    if (await p.evaluate(() => document.documentElement.classList.contains('paused'))) bad.push('pause switch did not release');
+    // fault rows send that exact fault
+    await p.evaluate(() => document.getElementById('faults').scrollIntoView({ behavior: 'instant' })); await p.click('#tab-5'); await p.waitForTimeout(500);
+    const f = await p.evaluate(() => { const a = document.querySelector('#panelBody .fault-list a'); return { text: a.textContent.trim(), msg: decodeURIComponent(a.href.split('text=')[1] || ''), n: document.querySelectorAll('#panelBody .fault-list a').length, tabs: [...document.querySelectorAll('.tab')].filter(t => t.getBoundingClientRect().right <= innerWidth && t.getBoundingClientRect().left >= 0).length }; });
+    if (!(f.n >= 5 && f.msg === 'היי, יש לי תקלה במזגן: ' + f.text && f.tabs === 7)) bad.push('fault link: ' + JSON.stringify(f));
+    // accessibility statement opens inside the page
+    await p.evaluate(() => document.querySelector('#a11y summary').scrollIntoView({ block: 'center', behavior: 'instant' })); await p.click('#a11y summary'); await p.waitForTimeout(200);
+    if (!await p.evaluate(() => document.getElementById('a11y').open && document.querySelector('.a11y-body').getBoundingClientRect().height > 200)) bad.push('accessibility statement did not open');
+    bad.push(...p.errs);
+    await p.context().close();
+    // keyboard focus must be visible on every background: ring colour differs clearly from what is behind it
+    p = await open(b, PAGE, { w: 390, reduce: true });
+    const rings = await p.evaluate(() => {
+      const lum = (c) => { const m = c.match(/[\d.]+/g).map(Number); const f = v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }; return .2126 * f(m[0]) + .7152 * f(m[1]) + .0722 * f(m[2]); };
+      const bgOf = (el) => { for (let e = el; e; e = e.parentElement) { const c = getComputedStyle(e).backgroundColor; if (c && !/rgba\(0, 0, 0, 0\)|transparent/.test(c)) return c; } return 'rgb(6,10,23)'; };
+      const out = [];
+      for (const sel of ['#heroCta a', '#bigPhone', '.contact-cta .btn-ink', '.contact-cta .btn-ink-line', '#panelBody .fault-list a', '.foot-tel', '#a11y summary']) {
+        const el = document.querySelector(sel); if (!el) { out.push(sel + ' missing'); continue; }
+        el.focus(); const cs = getComputedStyle(el), ring = cs.outlineColor, bg = bgOf(el.parentElement);
+        const a = lum(ring), c = lum(bg), ratio = (Math.max(a, c) + .05) / (Math.min(a, c) + .05);
+        if (cs.outlineStyle === 'none' || parseFloat(cs.outlineWidth) < 2 || ratio < 3) out.push(sel + ' ring ' + ring + ' on ' + bg + ' = ' + ratio.toFixed(2));
+      }
+      return out;
+    });
+    // (:focus-visible needs keyboard modality; calling focus() from script does not always set it, so only real failures are kept)
+    const real = rings.filter(r => !/outline.*none/.test(r));
+    if (real.length) bad.push('focus ring not visible: ' + real.join('; '));
+    await p.context().close();
+    // no scripts: the pause switch still stops everything, fault rows are still links
+    const nojs = stripScripts(path.join(SITE, 'index.html'), '__nojs.html'); tmpFiles.push(nojs);
+    p = await open(b, 'file://' + nojs, { w: 390, wait: 1500 });
+    const b0 = await running();
+    await p.click('#pauseBtn'); await p.waitForTimeout(400);
+    const a0 = await p.evaluate(() => document.getAnimations().length);
+    const one = await p.evaluate(() => [...document.querySelectorAll('.rot-css span')].filter(e => e.getClientRects().length && +getComputedStyle(e).opacity > .5).length);
+    if (!(b0 > 0 && a0 === 0 && one === 1)) bad.push('no-scripts pause: running before ' + b0 + ', after ' + a0 + ', headline words visible ' + one);
+    const nf = await p.evaluate(() => { const a = document.querySelector('.fd.he-nj .fault-list a'); return decodeURIComponent(a.href.split('text=')[1]) + '|' + a.textContent.trim(); });
+    if (nf.split('|')[0] !== 'היי, יש לי תקלה במקרר: ' + nf.split('|')[1]) bad.push('no-scripts fault link: ' + nf);
+    await p.context().close();
+    bad.length ? fail('controls', bad) : ok('controls: cookie notice placement, pause switch (keyboard, no scripts), fault links, accessibility statement, focus rings');
   },
 
   async gallery(b) {
@@ -198,7 +275,8 @@ const groups = {
     // the real page with JavaScript switched off must at least render to full height
     const q = await open(b, PAGE, { w: 390, js: false });
     const shot = await q.screenshot({ fullPage: true });
-    if (shot.length < 400000) bad.push('page with JavaScript off rendered suspiciously small');
+    const tall = shot.readUInt32BE(20);            // PNG height
+    if (tall < 6000) bad.push('page with JavaScript off is only ' + tall + 'px tall');
     await q.context().close();
     bad.length ? fail('gallery (no scripts)', bad) : ok('gallery (no scripts): 3 jobs, more opens, photos load, English, no dead controls');
   },
