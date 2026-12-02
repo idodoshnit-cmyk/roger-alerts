@@ -54,6 +54,15 @@ BOARD = {
     "B23 LOWFLOAT20M": (lambda r: live(r) and has(r, "float_best") and 0 < f(r, "float_best") < 20e6, None, None),
     "B24 SCORE8_NE3": (lambda r: base(r) and int(float(r.get("score") or 0)) >= 8 and has(r, "first_bar_ret") and f(r, "first_bar_ret") <= 0 and f(r, "minutes_in") <= 40, None, None),
     "B25 COMBO3": (lambda r: ne3(r) and has(r, "hod_dist") and f(r, "hod_dist") <= -0.005, None, 0.02),
+    # 12-03: QUANT brains (user 12-02 "Quant Trading", spec shadow/specs/quant_1202.md). Independent of Roger's score;
+    # each takes at most 2 a day (first in time), same grid/exits. Daily-history ones use only bars BEFORE today.
+    "B26 Q_MR_VWAP": (lambda r: f(r, "vwap_dist") <= -0.02 and f(r, "close_loc") >= 0.5, 2, None),
+    "B27 Q_MOM_INTRADAY": (lambda r: f(r, "change_from_open") >= 0.05 and f(r, "vwap_dist") >= 0 and f(r, "ema9_dist") > 0 and f(r, "minutes_in") >= 30, 2, None),
+    "B28 Q_GAP_DIP": (lambda r: f(r, "gap_pct") >= 0.10 and f(r, "change_from_open") <= -0.05 and int(float(r.get("bar_green") or 0)) == 1, 2, None),
+    "B29 Q_SQUEEZE": (lambda r: has(r, "tight3") and f(r, "tight3") <= 0.034 and f(r, "bar_vol_x") >= 1.0 and int(float(r.get("bar_green") or 0)) == 1, 2, None),
+    "B30 Q_FLOW": (lambda r: f(r, "up_vol_share6") >= 0.75 and f(r, "vol_trend") >= 1.0 and f(r, "ret3") > 0, 2, None),
+    "B31 Q_MOM20D": (lambda r: (lambda h: h is not None and h["ret20"] >= 0.20)(hist(r["ticker"])) and f(r, "change_from_open") > 0, 2, None),
+    "B32 Q_MR_3DDROP": (lambda r: (lambda h: h is not None and h["ret3d"] <= -0.15)(hist(r["ticker"])), 2, None),
 }
 STOPS, TPS, DELAYS = (0.08, 0.10, 0.12), (0.15, 0.20, 0.25), (0, 1, 3)
 
@@ -78,6 +87,28 @@ def bars1m(t):
         except Exception as e:
             print("1m bars failed", t, e); _b[t] = None
     return _b[t]
+
+_h = {}
+def hist(t):
+    """Daily history known BEFORE today's open: 20-day and 3-day return to yesterday's close (Yahoo daily bars)."""
+    if t not in _h:
+        try:
+            p = os.path.join(D, "daily", f"{t}.csv")
+            if os.path.exists(p):
+                c = pd.read_csv(p, index_col=0)["Close"]
+            else:
+                j = requests.get(f"https://query2.finance.yahoo.com/v8/finance/chart/{t}", timeout=20,
+                                 headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120 Safari/537.36"},
+                                 params={"interval": "1d", "range": "3mo"}).json()
+                res = j["chart"]["result"][0]
+                idx = pd.to_datetime(res["timestamp"], unit="s", utc=True).tz_convert(ET).strftime("%Y-%m-%d")
+                c = pd.Series(res["indicators"]["quote"][0]["close"], index=idx, name="Close").dropna()
+                os.makedirs(os.path.dirname(p), exist_ok=True); c.to_frame().to_csv(p)
+            c = c[c.index < day]
+            _h[t] = {"ret20": float(c.iloc[-1] / c.iloc[-21] - 1), "ret3d": float(c.iloc[-1] / c.iloc[-4] - 1)} if len(c) >= 21 else None
+        except Exception as e:
+            print("daily failed", t, e); _h[t] = None
+    return _h[t]
 
 def t0(r):
     return datetime.strptime(f"{day} {r['bar_close']}", "%Y-%m-%d %H:%M").replace(tzinfo=ET)
