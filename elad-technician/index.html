@@ -59,7 +59,7 @@ setTimeout(function(){ if(!document.body || !/\bready\b/.test(document.body.clas
 }
 @property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{scroll-padding-top:76px;scroll-padding-bottom:110px;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--body);font-size:18px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:var(--head);line-height:1.08;margin:0;letter-spacing:-.02em}
 p{margin:0}
@@ -307,6 +307,7 @@ html[dir="ltr"].js .devices li.rvx.in.act{transform:translateX(10px)}
 .js .stop.hit .place{opacity:1}
 .stop.hit::before{box-shadow:inset 0 0 0 7px var(--blue);transform:scale(1.15)}
 .stop .dir{font:600 14px var(--head);color:var(--blue);letter-spacing:.06em}
+.nw{white-space:nowrap}
 .stop .place{font:900 clamp(30px,8.6vw,58px)/1.1 var(--head);letter-spacing:-.02em}
 .side{margin-top:34px;border-radius:var(--r);background:var(--ink);color:var(--paper);padding:22px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px}
 .side .dir{font:600 14px var(--head);color:var(--go);letter-spacing:.06em}
@@ -334,7 +335,7 @@ html[dir="ltr"].js .devices li.rvx.in.act{transform:translateX(10px)}
 .big-phone span{display:inline-block}
 .js .big-phone span{transform:translateY(110%);transition:transform .8s var(--ease);transition-delay:calc(var(--c) * 35ms)}
 .js .big-phone.in span{transform:none}
-.big-phone{overflow:hidden;padding-bottom:.08em}
+.big-phone{overflow:hidden;padding-bottom:.08em;min-height:44px}
 .contact-cta{display:flex;flex-direction:column;gap:12px;margin:30px auto 0;max-width:440px}
 
 footer{background:var(--ink);color:var(--paper-70);padding:36px 0 124px;font-size:16px}
@@ -353,7 +354,9 @@ footer strong{color:var(--paper);font-family:var(--head)}
 
 /* ---------- two languages in one page ---------- */
 html:not([lang="en"]):not(:has(#enToggle:checked)) .en{display:none!important}
-html[lang="en"] .he,html:has(#enToggle:checked) .he{display:none!important}
+html[lang="en"] .he{display:none!important}
+html:has(#enToggle:checked) .he{display:none!important}
+.lb:not([open]){display:none}
 .js .nj{display:none!important}
 html:not(.js):has(#enToggle:checked) .he-nj{display:none!important}
 html:not(.js):has(#enToggle:checked) body{direction:ltr}
@@ -401,10 +404,10 @@ html[dir="ltr"].js .kicker::before{transform-origin:left}
 .case{counter-increment:case;counter-reset:shot;position:relative;min-width:0;border-radius:var(--r);padding:16px 14px 14px;background:var(--paper-06);box-shadow:inset 0 0 0 1px var(--paper-14)}
 .case::before{content:counter(case,decimal-leading-zero);display:block;font:600 15px var(--head);color:var(--go)}
 .case h3{font-size:22px;font-weight:800;line-height:1.2;margin:4px 0 14px}
-#moreCases:not(:checked)~.cases .case:nth-child(n+4){display:none}
+.gallery:not(:has(#moreCases:checked)) .case:nth-child(n+4){display:none}
 .more{width:100%;margin-top:18px}
 #moreCases:focus-visible~.more{outline:3px solid var(--go);outline-offset:3px}
-#moreCases:checked~.more .m0,#moreCases:not(:checked)~.more .m1,.cases:not(:has(.case:nth-child(4)))~.more{display:none}
+#moreCases:checked~.more .m0,#moreCases:not(:checked)~.more .m1,.cases:not(:has(.case:nth-child(4)))~.more,.cases:not(:has(.case:nth-child(4)))~#moreCases{display:none}
 
 /* one photo = one frame, always 4:5. --fx / --fy = the point of the photo that stays in view */
 .frame{position:relative;display:block;margin:0;overflow:hidden;border-radius:18px;aspect-ratio:4/5;background:var(--ink)}
@@ -445,7 +448,7 @@ html:not(.js) .reel{scrollbar-width:thin;scrollbar-color:var(--paper-50) transpa
 .reel-nav{display:flex;align-items:center;gap:12px;margin-top:12px}
 .reel-nav button{flex:none;width:48px;height:48px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;background:var(--paper-14);color:var(--paper);transition:transform .25s var(--ease-back)}
 .reel-nav button:active{transform:scale(.9)}
-.reel-nav button[disabled]{opacity:.3;cursor:default}
+.reel-nav button[aria-disabled="true"]{opacity:.3;cursor:default}
 .reel-nav svg{width:22px;height:22px}
 .reel-nav .next svg,html[dir="ltr"] .reel-nav .prev svg{transform:scaleX(-1)}
 html[dir="ltr"] .reel-nav .next svg{transform:none}
@@ -460,7 +463,7 @@ html[dir="ltr"] .reel.hint>.frame{animation-name:reelHintL}
 /* "enlarge" button the script lays over every frame */
 .zoom{position:absolute;inset:0;z-index:4;width:100%;height:100%;border:0;padding:0;background:none;cursor:zoom-in;border-radius:inherit;-webkit-tap-highlight-color:transparent}
 .zoom span{position:absolute;bottom:10px;inset-inline-end:10px;display:inline-flex;align-items:center;min-height:34px;padding:0 13px;border-radius:999px;background:var(--ink);color:var(--paper);font:600 15px var(--head)}
-.zoom:focus-visible{outline:3px solid var(--go);outline-offset:-5px}
+.zoom:focus-visible{outline:3px solid var(--go);outline-offset:-7px;box-shadow:inset 0 0 0 10px var(--ink)}
 
 /* enlarged view */
 .lb{position:fixed;inset:0;width:100vw;max-width:100vw;height:100vh;height:100dvh;max-height:none;margin:0;padding:0;border:0;background:var(--ink);color:var(--paper);overflow:hidden}
@@ -471,14 +474,27 @@ html[dir="ltr"] .reel.hint>.frame{animation-name:reelHintL}
 .lb-n{font:700 18px var(--head);direction:ltr;font-variant-numeric:tabular-nums}
 .lb-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 20px;border-radius:999px;border:0;cursor:pointer;background:var(--paper-14);color:var(--paper);font:700 17px var(--head)}
 .lb-btn svg{width:20px;height:20px;flex:none}
-.lb-btn[disabled]{opacity:.35;cursor:default}
+.lb-btn[aria-disabled="true"]{opacity:.35;cursor:default}
 .lb-track{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}
 .lb-track::-webkit-scrollbar{display:none}
 .lb-slide{position:relative;flex:0 0 100%;min-width:0;min-height:0;margin:0;scroll-snap-align:center;scroll-snap-stop:always}
 .lb-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-.lb-slide .tag{top:8px;inset-inline-start:var(--gutter)}
+.lb-slide .tag{top:8px;inset-inline-start:var(--gutter);box-shadow:0 0 0 1.5px var(--paper-50)}
 .lb-bot{display:grid;gap:12px;padding:12px var(--gutter) calc(14px + env(safe-area-inset-bottom))}
 .lb-bot p{font:700 19px/1.3 var(--head);text-align:center}
+@media (max-height:520px){
+  .lb[open]{grid-template-rows:minmax(0,1fr)}
+  .lb-track{grid-area:1/1}
+  .lb-top{grid-area:1/1;align-self:start;z-index:2;padding:8px var(--gutter);pointer-events:none}
+  .lb-top>*{pointer-events:auto}
+  .lb-n{background:var(--ink);border-radius:99px;padding:4px 12px}
+  .lb-bot{grid-area:1/1;align-self:end;z-index:2;padding:8px var(--gutter) calc(8px + env(safe-area-inset-bottom));pointer-events:none}
+  .lb-bot p{display:none}
+  .lb-nav{justify-content:space-between}
+  .lb-nav .lb-btn{flex:none;pointer-events:auto}
+  .lb-slide .tag{top:auto;bottom:70px}
+  .dock{display:none}
+}
 .lb-nav{display:flex;gap:10px;justify-content:center}
 .lb-nav[hidden]{display:none}
 .lb-nav .lb-btn{flex:1;max-width:220px}
@@ -495,12 +511,12 @@ html.lb-open{overflow:hidden}
 
 @media (min-width:560px){
   .cases{grid-template-columns:1fr 1fr;align-items:start}
-  #moreCases:not(:checked)~.cases .case:nth-child(4){display:block}
+  .gallery:not(:has(#moreCases:checked)) .case:nth-child(4){display:block}
   .cases:not(:has(.case:nth-child(5)))~.more{display:none}
 }
 @media (min-width:760px){
   .cases{grid-template-columns:repeat(3,1fr);gap:20px}
-  #moreCases:not(:checked)~.cases .case:nth-child(-n+6){display:block}
+  .gallery:not(:has(#moreCases:checked)) .case:nth-child(-n+6){display:block}
   .cases:not(:has(.case:nth-child(7)))~.more{display:none}
   .more{width:auto}
 }
@@ -510,6 +526,7 @@ html.lb-open{overflow:hidden}
 .dock{position:fixed;inset-inline:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;display:grid;grid-template-columns:1fr auto;gap:10px;padding:8px;border-radius:999px;
   background:rgba(6,10,23,.94);box-shadow:0 16px 40px -12px rgba(0,0,0,.7),inset 0 0 0 1px var(--paper-14);transform:translateY(150%);transition:transform .55s var(--ease-back)}
 .dock.show{transform:none}
+.js .dock:not(.show),.cookie:not(.show){visibility:hidden;transition:transform .5s var(--ease),visibility 0s .5s}
 .dock .btn{min-height:54px;font-size:18px}
 .dock .btn-line{padding:0 18px;gap:8px}
 .dock .btn-line svg{width:22px;height:22px}
@@ -531,8 +548,8 @@ html[dir="rtl"] .cookie{padding:8px 14px 8px 8px}
    ============================================================ */
 .js .rot-css,.js .nojs-faults{display:none}
 html:not(.js) #tabs,html:not(.js) #panel,html:not(.js) #rotWord,html:not(.js) .ul{display:none}
-html:not(.js) .top{position:absolute}
-html:not(.js) .dock{transform:none}
+html:not(.js) .top{background:rgba(6,10,23,.92)}
+html:not(.js) .dock{display:none}
 html:not(.js):has(#pauseToggle:checked) *,html:not(.js):has(#pauseToggle:checked) *::before,html:not(.js):has(#pauseToggle:checked) *::after{animation:none!important;transition:none!important}
 html:not(.js) .devices li{color:var(--paper)}
 html:not(.js) .devices li::before{color:var(--go)}
@@ -584,9 +601,9 @@ html:not(.js) .h1 .a>span{animation:lineIn .9s var(--ease) .15s both}
 }
 @media (prefers-reduced-motion:no-preference){
   @supports (animation-timeline:view()){
-    html:not(.js) .dock{animation:dockIn linear both;animation-timeline:scroll(root);animation-range:380px 560px}
+    html:not(.js) .dock{display:grid;animation:dockIn linear both;animation-timeline:scroll(root);animation-range:380px 560px}
     html:not(.js) .case{view-timeline:--case block}
-    html:not(.js) .scan{animation:scanP linear both;animation-timeline:--case;animation-range:cover 34% cover 62%}
+    html:not(.js) .scan{animation:scanP linear both;animation-timeline:--case;animation-range:cover 40% cover 66%}
   }
 }
 @keyframes dockIn{from{transform:translateY(150%)}to{transform:none}}
@@ -661,7 +678,7 @@ html:not(.js) .h1 .a>span{animation:lineIn .9s var(--ease) .15s both}
     </a>
     <div class="top-actions">
       <label class="pz" id="pauseBtn"><input type="checkbox" id="pauseToggle" class="sr" aria-label="עצירת אנימציות"><svg class="pz-pause" aria-hidden="true"><use href="#i-pause"/></svg><svg class="pz-play" aria-hidden="true"><use href="#i-play"/></svg></label>
-      <label class="lang" id="langBtn"><input type="checkbox" id="enToggle" class="sr" aria-label="Switch to English"><span class="he" aria-hidden="true">EN</span><span class="en" aria-hidden="true">עב</span></label>
+      <label class="lang" id="langBtn"><input type="checkbox" id="enToggle" class="sr" aria-label="English"><span class="he" aria-hidden="true">EN</span><span class="en" aria-hidden="true">עב</span></label>
       <a class="top-call" href="tel:+972585883323" data-t-aria="callAria" aria-label="חיוג 058-588-3323"><svg><use href="#i-phone"/></svg></a>
     </div>
   </div>
@@ -721,11 +738,10 @@ html:not(.js) .h1 .a>span{animation:lineIn .9s var(--ease) .15s both}
     <div class="kicker rv" data-t="gKicker"><span class="he">עבודות אחרונות</span><span class="en">Recent work</span></div>
     <h2 class="h2 mask" id="galT"><span data-t="gTitle"><span class="he">מהשטח</span><span class="en">From the field</span></span></h2>
     <p class="lead rv" id="galNote" style="--d:2" data-t="gWeekly" hidden></p>
-    <input type="checkbox" id="moreCases" class="sr" aria-label="הצגת כל העבודות" data-t-aria="galAll">
     <ol class="cases" id="cases">
 <!--JOBS:START-->
 <li class="case pop" data-id="fridge-condenser"><h3><span class="he">ניקוי מעבה של מקרר, לפני ואחרי</span><span class="en">Fridge condenser cleaning, before and after</span></h3><div class="frame scan" role="group" aria-label="לפני ואחרי" data-aria-en="Before and after"><img src="gallery/condenser-before-640.webp" srcset="gallery/condenser-before-640.webp 640w, gallery/condenser-before.webp 1200w" sizes="(min-width:760px) 330px, (min-width:560px) 45vw, 88vw" data-full="gallery/condenser-before.webp" alt="מעבה של מקרר מכוסה בשכבת אבק עבה, לפני הניקוי" data-alt-en="Fridge condenser covered in a thick layer of dust, before cleaning" width="1200" height="1500" loading="lazy" decoding="async"><img class="scan-a" src="gallery/condenser-after-640.webp" srcset="gallery/condenser-after-640.webp 640w, gallery/condenser-after.webp 1200w" sizes="(min-width:760px) 330px, (min-width:560px) 45vw, 88vw" data-full="gallery/condenser-after.webp" alt="אותו מעבה אחרי הניקוי, צלעות המתכת נקיות" data-alt-en="The same condenser after cleaning, with clean metal fins" width="1200" height="1500" loading="lazy" decoding="async"><i class="seam" aria-hidden="true"></i><span class="tag after"><span class="he">אחרי</span><span class="en">After</span></span><span class="tag before"><span class="he">לפני</span><span class="en">Before</span></span></div></li>
-<li class="case pop" data-id="dryer-overhaul"><h3><span class="he">שיפוץ מייבש כביסה</span><span class="en">Dryer overhaul</span></h3><div class="reel" tabindex="0" role="group" aria-label="שיפוץ מייבש כביסה, 4 תמונות לפי הסדר" data-aria-en="Dryer overhaul, 4 photos in order"><figure class="frame"><img src="gallery/dryer-1-640.webp" srcset="gallery/dryer-1-640.webp 640w, gallery/dryer-1.webp 1333w" sizes="(min-width:760px) 330px, (min-width:560px) 45vw, 88vw" data-full="gallery/dryer-1.webp" alt="מייבש כביסה פתוח: המנוע חשוף, ועל הרצפה קבל וגלגלת שפורקו לצד כלי עבודה" data-alt-en="Open dryer: the motor is exposed; a capacitor and a pulley that were taken out lie on the floor next to tools" width="1333" height="1600" loading="lazy" decoding="async" style="--fx:48%;--fy:42%;"></figure><figure class="frame"><img src="gallery/dryer-2-640.webp" srcset="gallery/dryer-2-640.webp 640w, gallery/dryer-2.webp 1250w" sizes="(min-width:760px) 330px, (min-width:560px) 45vw, 88vw" data-full="gallery/dryer-2.webp" alt="יד בכפפה מחזיקה חלק חדש באריזה מקורית של Electrolux AEG, לצד הגלגלת הישנה" data-alt-en="A gloved hand holds a new part in its original Electrolux AEG bag, next to the old pulley" width="1250" height="1500" loading="lazy" decoding="async" style="--fx:50%;--fy:55%;"></figure><div class="frame scan" role="group" aria-label="לפני ואחרי" data-aria-en="Before and after"><img src="gallery/dryer-shaft-before-640.webp" srcset="gallery/dryer-shaft-before-640.webp 640w, gallery/dryer-shaft-before.webp 960w" sizes="(min-width:760px) 330px, (min-width:560px) 45vw, 88vw" data-full="gallery/dryer-shaft-before.webp" alt="ציר במנוע המייבש לפני הניקוי, עם חלודה" data-alt-en="Shaft on the dryer motor before cleaning, rusty" width="960" height="1200" loading="lazy" decoding="async"><img class="scan-a" src="gallery/dryer-shaft-after-640.webp" srcset="gallery/dryer-shaft-after-640.webp 640w, gallery/dryer-shaft-after.webp 960w" sizes="(min-width:760px) 330px, (min-width:560px) 45vw, 88vw" data-full="gallery/dryer-shaft-after.webp" alt="אותו ציר אחרי הניקוי, מתכת נקייה" data-alt-en="The same shaft after cleaning, clean metal" width="960" height="1200" loading="lazy" decoding="async"><i class="seam" aria-hidden="true"></i><span class="tag after"><span class="he">אחרי</span><span class="en">After</span></span><span class="tag before"><span class="he">לפני</span><span class="en">Before</span></span></div><figure class="frame"><img src="gallery/dryer-5-640.webp" srcset="gallery/dryer-5-640.webp 640w, gallery/dryer-5.webp 1356w" sizes="(min-width:760px) 330px, (min-width:560px) 45vw, 88vw" data-full="gallery/dryer-5.webp" alt="מנוע המייבש אחרי ההרכבה, עם גלגלת חדשה ורצועה במקומה" data-alt-en="The dryer motor reassembled, with a new pulley and the belt in place" width="1356" height="1600" loading="lazy" decoding="async" style="--fx:50%;--fy:32%;"></figure></div></li>
+<li class="case pop" data-id="dryer-overhaul"><h3><span class="he">שיפוץ מייבש כביסה</span><span class="en">Dryer overhaul</span></h3><div class="reel" tabindex="0" role="group" aria-label="שיפוץ מייבש כביסה, 5 תמונות לפי הסדר" data-aria-en="Dryer overhaul, 5 photos in order"><figure class="frame"><img src="gallery/dryer-1-640.webp" srcset="gallery/dryer-1-640.webp 640w, gallery/dryer-1.webp 1333w" sizes="(min-width:760px) 330px, (min-width:560px) 45vw, 88vw" data-full="gallery/dryer-1.webp" alt="מייבש כביסה פתוח: המנוע חשוף, ועל הרצפה קבל וגלגלת שפורקו לצד כלי עבודה" data-alt-en="Open dryer: the motor is exposed; a capacitor and a pulley that were taken out lie on the floor next to tools" width="1333" height="1600" loading="lazy" decoding="async" style="--fx:48%;--fy:42%;"></figure><figure class="frame"><img src="gallery/dryer-2-640.webp" srcset="gallery/dryer-2-640.webp 640w, gallery/dryer-2.webp 1250w" sizes="(min-width:760px) 330px, (min-width:560px) 45vw, 88vw" data-full="gallery/dryer-2.webp" alt="יד בכפפה מחזיקה חלק חדש באריזה מקורית של Electrolux AEG, לצד הגלגלת הישנה" data-alt-en="A gloved hand holds a new part in its original Electrolux AEG bag, next to the old pulley" width="1250" height="1500" loading="lazy" decoding="async" style="--fx:50%;--fy:55%;"></figure><div class="frame scan" role="group" aria-label="לפני ואחרי" data-aria-en="Before and after"><img src="gallery/dryer-shaft-before-640.webp" srcset="gallery/dryer-shaft-before-640.webp 640w, gallery/dryer-shaft-before.webp 960w" sizes="(min-width:760px) 330px, (min-width:560px) 45vw, 88vw" data-full="gallery/dryer-shaft-before.webp" alt="ציר במנוע המייבש לפני הניקוי, עם חלודה" data-alt-en="Shaft on the dryer motor before cleaning, rusty" width="960" height="1200" loading="lazy" decoding="async"><img class="scan-a" src="gallery/dryer-shaft-after-640.webp" srcset="gallery/dryer-shaft-after-640.webp 640w, gallery/dryer-shaft-after.webp 960w" sizes="(min-width:760px) 330px, (min-width:560px) 45vw, 88vw" data-full="gallery/dryer-shaft-after.webp" alt="אותו ציר אחרי הניקוי, מתכת נקייה" data-alt-en="The same shaft after cleaning, clean metal" width="960" height="1200" loading="lazy" decoding="async"><i class="seam" aria-hidden="true"></i><span class="tag after"><span class="he">אחרי</span><span class="en">After</span></span><span class="tag before"><span class="he">לפני</span><span class="en">Before</span></span></div><figure class="frame"><img src="gallery/dryer-5-640.webp" srcset="gallery/dryer-5-640.webp 640w, gallery/dryer-5.webp 1356w" sizes="(min-width:760px) 330px, (min-width:560px) 45vw, 88vw" data-full="gallery/dryer-5.webp" alt="מנוע המייבש אחרי ההרכבה, עם גלגלת חדשה ורצועה במקומה" data-alt-en="The dryer motor reassembled, with a new pulley and the belt in place" width="1356" height="1600" loading="lazy" decoding="async" style="--fx:50%;--fy:32%;"></figure></div></li>
 <li class="case pop" data-id="ac-gas-leak"><h3><span class="he">איתור דלף גז במזגן ותיקון</span><span class="en">Finding and fixing a gas leak in an air conditioner</span></h3><div class="reel" tabindex="0" role="group" aria-label="איתור דלף גז במזגן ותיקון, 2 תמונות לפי הסדר" data-aria-en="Finding and fixing a gas leak in an air conditioner, 2 photos in order"><figure class="frame"><img src="gallery/ac-leak-1-640.webp" srcset="gallery/ac-leak-1-640.webp 640w, gallery/ac-leak-1.webp 1176w" sizes="(min-width:760px) 330px, (min-width:560px) 45vw, 88vw" data-full="gallery/ac-leak-1.webp" alt="צינורות נחושת של מזגן, ועיגול ירוק מסמן את מקום הדלף על אחד הצינורות" data-alt-en="Copper pipes of an air conditioner; a green circle marks the leak spot on one pipe" width="1176" height="1470" loading="lazy" decoding="async" style="--fx:54%;--fy:62%;"></figure><figure class="frame"><img src="gallery/ac-leak-2-640.webp" srcset="gallery/ac-leak-2-640.webp 640w, gallery/ac-leak-2.webp 1140w" sizes="(min-width:760px) 330px, (min-width:560px) 45vw, 88vw" data-full="gallery/ac-leak-2.webp" alt="תקריב של צינור הנחושת: עיגול סגול מסמן חור קטן בדופן הצינור" data-alt-en="Close-up of the copper pipe: a purple circle marks a small hole in the pipe wall" width="1140" height="1600" loading="lazy" decoding="async" style="--fx:54%;--fy:55%;"></figure></div></li>
 <li class="case pop" data-id="dryer-heater"><h3><span class="he">החלפת גוף חימום במייבש כביסה</span><span class="en">Dryer heating element replacement</span></h3><div class="reel" tabindex="0" role="group" aria-label="החלפת גוף חימום במייבש כביסה, 2 תמונות לפי הסדר" data-aria-en="Dryer heating element replacement, 2 photos in order"><figure class="frame"><img src="gallery/dryer-heater-1-640.webp" srcset="gallery/dryer-heater-1-640.webp 640w, gallery/dryer-heater-1.webp 1200w" sizes="(min-width:760px) 330px, (min-width:560px) 45vw, 88vw" data-full="gallery/dryer-heater-1.webp" alt="גוף חימום שהוצא ממייבש כביסה, מונח ליד חלק חזית של Zanussi" data-alt-en="Heating element removed from a dryer, lying next to a Zanussi front panel part" width="1200" height="1500" loading="lazy" decoding="async" style="--fx:48%;--fy:39%;"></figure><figure class="frame"><img src="gallery/dryer-heater-2-640.webp" srcset="gallery/dryer-heater-2-640.webp 640w, gallery/dryer-heater-2.webp 1350w" sizes="(min-width:760px) 330px, (min-width:560px) 45vw, 88vw" data-full="gallery/dryer-heater-2.webp" alt="יד מחזיקה מחבר חשמלי לבן, ליד גוף החימום של מייבש Zanussi" data-alt-en="A hand holds a white electrical connector next to the heating element of a Zanussi dryer" width="1350" height="1150" loading="lazy" decoding="async" style="--fx:27%;--fy:45%;"></figure></div></li>
 <li class="case pop" data-id="washer-door"><h3><span class="he">החלפת דלת למכונת כביסה</span><span class="en">Washing machine door replacement</span></h3><figure class="frame"><img src="gallery/washer-door-640.webp" srcset="gallery/washer-door-640.webp 640w, gallery/washer-door.webp 928w" sizes="(min-width:760px) 330px, (min-width:560px) 45vw, 88vw" data-full="gallery/washer-door.webp" alt="מכונת כביסה Bosch בלי דלת, והדלת העגולה מונחת על הרצפה לפניה" data-alt-en="Bosch washing machine without its door; the round door lies on the floor in front of it" width="928" height="1350" loading="lazy" decoding="async" style="--fx:45%;--fy:70%;"></figure></li>
@@ -734,6 +750,7 @@ html:not(.js) .h1 .a>span{animation:lineIn .9s var(--ease) .15s both}
 <li class="case pop" data-id="fridge-sharp-test"><h3><span class="he">בדיקה ואיתור תקלה במקרר שארפ</span><span class="en">Testing and fault-finding on a Sharp fridge</span></h3><figure class="frame"><img src="gallery/fridge-test-640.webp" srcset="gallery/fridge-test-640.webp 640w, gallery/fridge-test.webp 1206w" sizes="(min-width:760px) 330px, (min-width:560px) 45vw, 88vw" data-full="gallery/fridge-test.webp" alt="בדיקת מתח במקרר: יד מצמידה גשש אדום למחבר, ומכשיר המדידה מציג 14.56" data-alt-en="Voltage test on a fridge: a hand holds a red probe on a connector, and the meter reads 14.56" width="1206" height="1334" loading="lazy" decoding="async" style="--fx:88%;--fy:60%;"></figure></li>
 <!--JOBS:END-->
     </ol>
+    <input type="checkbox" id="moreCases" class="sr">
     <label class="btn btn-line more" for="moreCases"><span class="m0"><span class="he">עוד עבודות</span><span class="en">More jobs</span></span><span class="m1"><span class="he">פחות עבודות</span><span class="en">Fewer jobs</span></span></label>
   </div>
 </section>
@@ -816,9 +833,9 @@ html:not(.js) .h1 .a>span{animation:lineIn .9s var(--ease) .15s both}
     <h2 class="h2 mask"><span data-t="aTitle"><span class="he">ירושלים, מצפון לדרום</span><span class="en">Jerusalem, north to south</span></span></h2>
     <div class="route" id="route">
       <div class="fill" id="routeFill" aria-hidden="true"></div>
-      <div class="stop"><div class="dir" data-t="north"><span class="he">צפון</span><span class="en">North</span></div><div class="place" data-t="pN"><span class="he">פסגת זאב · נווה יעקב</span><span class="en">Pisgat Ze'ev · Neve Yaakov</span></div></div>
+      <div class="stop"><div class="dir" data-t="north"><span class="he">צפון</span><span class="en">North</span></div><div class="place" data-t="pN" data-html><span class="he"><span class="nw">פסגת זאב ·</span> <span class="nw">נווה יעקב</span></span><span class="en"><span class="nw">Pisgat Ze'ev ·</span> <span class="nw">Neve Yaakov</span></span></div></div>
       <div class="stop"><div class="dir" data-t="center"><span class="he">כל העיר</span><span class="en">Citywide</span></div><div class="place" data-t="pC"><span class="he">ירושלים</span><span class="en">Jerusalem</span></div></div>
-      <div class="stop"><div class="dir" data-t="south"><span class="he">דרום</span><span class="en">South</span></div><div class="place" data-t="pS"><span class="he">גילה · הר חומה</span><span class="en">Gilo · Har Homa</span></div></div>
+      <div class="stop"><div class="dir" data-t="south"><span class="he">דרום</span><span class="en">South</span></div><div class="place" data-t="pS" data-html><span class="he"><span class="nw">גילה ·</span> <span class="nw">הר חומה</span></span><span class="en"><span class="nw">Gilo ·</span> <span class="nw">Har Homa</span></span></div></div>
     </div>
     <div class="side pop">
       <div><div class="dir" data-t="also"><span class="he">וגם</span><span class="en">Also</span></div><div class="place" data-t="pM"><span class="he">מבשרת ציון</span><span class="en">Mevaseret Zion</span></div></div>
@@ -870,15 +887,15 @@ html:not(.js) .h1 .a>span{animation:lineIn .9s var(--ease) .15s both}
           <li>ניגודיות של 4.5:1 לפחות בין טקסט רגיל לרקע, ו-3:1 לפחות לכותרות גדולות.</li>
           <li>כפתורים ואזורי לחיצה בגודל 44 על 44 פיקסלים לפחות.</li>
           <li>תוויות טקסט לכפתורים שמוצג בהם אייקון בלבד.</li>
-          <li>כפתור לעצירת האנימציות בסרגל העליון, זמין בכל מקום בעמוד. כשמוגדרת במכשיר "הפחתת תנועה", האנימציות לא פועלות.</li>
+          <li>כפתור לעצירת האנימציות בסרגל העליון, שנשאר זמין לאורך כל העמוד. כשמוגדרת במכשיר "הפחתת תנועה", האנימציות לא פועלות.</li>
           <li>לכל תמונה מעבודה יש תיאור בטקסט. ארבע תמונות קישוט מסומנות כקישוט ואינן מוקראות.</li>
-          <li>אפשר להגדיל את התצוגה בדפדפן בלי שהתוכן ייחתך.</li>
+          <li>אפשר להגדיל את התצוגה בדפדפן עד 200% בלי שתוכן ייחתך או יוסתר.</li>
           <li>האתר זמין בעברית ובאנגלית.</li>
           <li>אין באתר סרטונים או טפסים.</li>
         </ul>
         <p><b>היכן נבדק.</b> האתר נבדק בדפדפן Chromium (המנוע של Chrome), בגדלי מסך של אייפון, אנדרואיד ומחשב. ייתכן שבדפדפנים אחרים יתגלו חלקים שעדיין לא הונגשו במלואם.</p>
         <p><b>נגישות השירות.</b> אפשר ליצור קשר בשיחת טלפון או בהודעה כתובה בוואטסאפ, בעברית ובאנגלית.</p>
-        <p><b>פנייה בנושא נגישות.</b> נתקלתם בבעיית נגישות, או שאתם צריכים את המידע בדרך אחרת? אפשר לפנות בטלפון או בוואטסאפ: <a class="phone-num" href="tel:+972585883323">058-588-3323</a>. הפנייה תטופל בהקדם.</p>
+        <p><b>פנייה בנושא נגישות.</b> נתקלתם בבעיית נגישות, או שאתם צריכים את המידע בדרך אחרת? אפשר לפנות בטלפון או בוואטסאפ: <a class="phone-num" href="tel:+972585883323">058-588-3323</a>.</p>
       </div>
     </details>
   </div>
@@ -953,7 +970,7 @@ html:not(.js) .h1 .a>span{animation:lineIn .9s var(--ease) .15s both}
       c2T:"תעודת אחריות", c2P:"ניתנת תעודת אחריות על התיקון.",
       c3T:"דובר אנגלית", c3P:"אפשר לדבר ולכתוב באנגלית.",
       aKicker:"אזור שירות", aTitle:"ירושלים, מצפון לדרום", north:"צפון", center:"כל העיר", south:"דרום",
-      pN:"פסגת זאב · נווה יעקב", pC:"ירושלים", pS:"גילה · הר חומה", also:"וגם", pM:"מבשרת ציון",
+      pN:"<span class=\"nw\">פסגת זאב ·</span> <span class=\"nw\">נווה יעקב</span>", pC:"ירושלים", pS:"<span class=\"nw\">גילה ·</span> <span class=\"nw\">הר חומה</span>", also:"וגם", pM:"מבשרת ציון",
       rKicker:"לקוחות", rTitle:"חוות דעת", revMidrag:"חוות הדעת במידרג", revGoogle:"הביקורות בגוגל", rSrc:"דירוג בגוגל",
       ctKicker:"יצירת קשר", ctTitle:"שיחה או הודעה", ctLead:"כדאי לציין בהודעה את סוג המכשיר, החברה ומה התקלה.",
       foot:"תיקון מוצרי חשמל ביתיים · ירושלים ומבשרת ציון",
@@ -962,7 +979,7 @@ html:not(.js) .h1 .a>span{animation:lineIn .9s var(--ease) .15s both}
       skip:"דילוג לתוכן", gT:"דירוג בגוגל", c1K:"הסמכות משרד העבודה", yearsK:"מאז 2000",
       band:["ירושלים","מבשרת ציון","כל החברות","מאז 2000","תעודת אחריות","5.0 בגוגל","דובר אנגלית","English speaker"],
       statement:"אלה כל השירותים. מכשיר שלא מופיע ברשימה לא נכלל בשירות.", pause:"עצירת אנימציות", play:"הפעלת אנימציות", a11y:"הצהרת נגישות",
-      gKicker:"עבודות אחרונות", gTitle:"מהשטח", gWeekly:"התמונות מתחלפות כל שבוע.", galAll:"הצגת כל העבודות", galPrev:"התמונה הקודמת", galNext:"התמונה הבאה",
+      gKicker:"עבודות אחרונות", gTitle:"מהשטח", gWeekly:"אחת העבודות מתחלפת כל שבוע.", galAll:"הצגת כל העבודות", galPrev:"התמונה הקודמת", galNext:"התמונה הבאה",
       galZoom:"הגדלת התמונה", zoomChip:"הגדלה", lbClose:"סגירה", lbPrev:"הקודמת", lbNext:"הבאה", tagBefore:"לפני", tagAfter:"אחרי", cookieP:"האתר שומר במכשיר העדפות בסיסיות בלבד (Cookies).", cookieOk:"אישור",
       title:"אלעד הטכנאי | תיקון מוצרי חשמל בירושלים"
     },
@@ -981,7 +998,7 @@ html:not(.js) .h1 .a>span{animation:lineIn .9s var(--ease) .15s both}
       c2T:"Warranty certificate", c2P:"A warranty certificate is given for the repair.",
       c3T:"English speaker", c3P:"Calls and messages in English are welcome.",
       aKicker:"Service area", aTitle:"Jerusalem, north to south", north:"North", center:"Citywide", south:"South",
-      pN:"Pisgat Ze'ev · Neve Yaakov", pC:"Jerusalem", pS:"Gilo · Har Homa", also:"Also", pM:"Mevaseret Zion",
+      pN:"<span class=\"nw\">Pisgat Ze'ev ·</span> <span class=\"nw\">Neve Yaakov</span>", pC:"Jerusalem", pS:"<span class=\"nw\">Gilo ·</span> <span class=\"nw\">Har Homa</span>", also:"Also", pM:"Mevaseret Zion",
       rKicker:"Customers", rTitle:"Reviews", revMidrag:"Reviews on Midrag (in Hebrew)", revGoogle:"Reviews on Google", rSrc:"Google rating",
       ctKicker:"Contact", ctTitle:"Call or message", ctLead:"Please include the appliance type, the brand and what the fault is.",
       foot:"Home appliance repair · Jerusalem & Mevaseret Zion",
@@ -990,7 +1007,7 @@ html:not(.js) .h1 .a>span{animation:lineIn .9s var(--ease) .15s both}
       skip:"Skip to content", gT:"Google rating", c1K:"Ministry of Labor certifications", yearsK:"Since 2000",
       band:["Jerusalem","Mevaseret Zion","All brands","Since 2000","Warranty certificate","5.0 on Google","English speaker","דובר עברית ואנגלית"],
       statement:"This is the full list. Appliances not on it are not serviced.", pause:"Pause animations", play:"Play animations", a11y:"Accessibility statement (Hebrew)",
-      gKicker:"Recent work", gTitle:"From the field", gWeekly:"The photos change every week.", galAll:"Show all jobs", galPrev:"Previous photo", galNext:"Next photo",
+      gKicker:"Recent work", gTitle:"From the field", gWeekly:"One of the jobs changes every week.", galAll:"Show all jobs", galPrev:"Previous photo", galNext:"Next photo",
       galZoom:"Enlarge photo", zoomChip:"Enlarge", lbClose:"Close", lbPrev:"Previous", lbNext:"Next", tagBefore:"Before", tagAfter:"After", cookieP:"This site stores only basic preferences on your device (cookies).", cookieOk:"OK",
       title:"Elad the Technician | Appliance Repair in Jerusalem"
     }
@@ -1218,11 +1235,11 @@ html:not(.js) .h1 .a>span{animation:lineIn .9s var(--ease) .15s both}
     });
     $$("[data-t-aria]").forEach(function(el){ el.setAttribute("aria-label", t[el.getAttribute("data-t-aria")]); });
     $(".brand").setAttribute("aria-label", t.brand);
-    var et = $("#enToggle"); et.checked = lang === "en"; et.setAttribute("aria-label", t.langAria);
+    var et = $("#enToggle"); et.checked = lang === "en"; et.setAttribute("aria-label", "English");
     splitHeads();
     $$('.wa-link[data-wa="generic"]').forEach(function(a){ a.href = waHref(t.waGeneric); });
     renderBand(); renderDevices(); renderTabs(); buildRotator(); renderReviews(); galLang();
-    $("#pauseToggle").setAttribute("aria-label", paused ? t.play : t.pause);
+    $("#pauseToggle").setAttribute("aria-label", t.pause);
     try{ localStorage.setItem("lang", lang); }catch(e){}
     tick();
   }
@@ -1238,13 +1255,13 @@ html:not(.js) .h1 .a>span{animation:lineIn .9s var(--ease) .15s both}
   /* ---------- pause animations ---------- */
   function applyPause(){
     document.documentElement.classList.toggle("paused", paused);
-    var pt = $("#pauseToggle"); pt.checked = paused; pt.setAttribute("aria-label", paused ? T[lang].play : T[lang].pause);
+    var pt = $("#pauseToggle"); pt.checked = paused; pt.setAttribute("aria-label", T[lang].pause);
     startRot();
     try{ localStorage.setItem("paused", paused ? "1" : "0"); }catch(e){}
   }
   $("#pauseToggle").addEventListener("change", function(){ paused = this.checked; applyPause(); tick(); });
   // the two header switches are checkboxes, so Enter has to be added by hand (Space works by itself)
-  ["#pauseToggle", "#enToggle"].forEach(function(id){
+  ["#pauseToggle", "#enToggle", "#moreCases"].forEach(function(id){
     $(id).addEventListener("keydown", function(ev){ if(ev.key === "Enter"){ ev.preventDefault(); this.click(); } });
   });
   if("IntersectionObserver" in window){
@@ -1303,7 +1320,8 @@ html:not(.js) .h1 .a>span{animation:lineIn .9s var(--ease) .15s both}
       if(still){ sc.style.removeProperty("--p"); sc.classList.remove("is-a", "is-b"); return; }
       var r = sc.getBoundingClientRect();
       if(r.bottom < -60 || r.top > vh0 + 60 || !r.height) return;
-      var end = 84, start = Math.min(vh0 * .5, vh0 - r.height - 24);
+      var floor = dock.classList.contains("show") ? dock.getBoundingClientRect().top : vh0;
+      var end = 84, start = Math.min(vh0 * .5, floor - r.height - 12);
       if(start - end < 140) start = end + 140;
       var sp1 = clamp((start - r.top) / (start - end));
       sc.style.setProperty("--p", sp1.toFixed(4));
@@ -1362,13 +1380,13 @@ html:not(.js) .h1 .a>span{animation:lineIn .9s var(--ease) .15s both}
     function e(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
     function url(s){ return String(s || "").replace(/^\//, ""); }
     function two(he, en){ return en ? '<span class="he">' + e(he) + '</span><span class="en">' + e(en) + '</span>' : e(he); }
-    function img(p, cls, title){
+    function img(p, cls, title, titleEn){
       var full = url(p.src), small = url(p.thumb || p.src), st = "";
       if(p.fx != null && p.fx !== "") st += "--fx:" + (+p.fx) + "%;";
       if(p.fy != null && p.fy !== "") st += "--fy:" + (+p.fy) + "%;";
       var set = (p.thumb && p.w) ? ' srcset="' + e(small) + ' 640w, ' + e(full) + ' ' + (+p.w) + 'w" sizes="(min-width:760px) 330px, (min-width:560px) 45vw, 88vw"' : "";
       return '<img' + (cls ? ' class="' + cls + '"' : '') + ' src="' + e(small) + '"' + set + ' data-full="' + e(full) + '" alt="' + e(p.alt_he || title) + '"' +
-        (p.alt_en ? ' data-alt-en="' + e(p.alt_en) + '"' : '') + (p.w && p.h ? ' width="' + (+p.w) + '" height="' + (+p.h) + '"' : '') +
+        ((p.alt_en || titleEn) ? ' data-alt-en="' + e(p.alt_en || titleEn) + '"' : '') + (p.w && p.h ? ' width="' + (+p.w) + '" height="' + (+p.h) + '"' : '') +
         ' loading="lazy" decoding="async"' + (st ? ' style="' + st + '"' : '') + '>';
     }
     var TB = '<span class="tag before">' + two("לפני", "Before") + '</span>', TA = '<span class="tag after">' + two("אחרי", "After") + '</span>';
@@ -1384,18 +1402,18 @@ html:not(.js) .h1 .a>span{animation:lineIn .9s var(--ease) .15s both}
         var a = ph[i], b = ph[i + 1];
         if(a.tag === "before" && b && b.tag === "after"){
           frames.push(a.aligned && b.aligned
-            ? '<div class="frame scan"' + BA + '>' + img(a, "", j.title_he) + img(b, "scan-a", j.title_he) + '<i class="seam" aria-hidden="true"></i>' + TA + TB + '</div>'
-            : '<div class="frame duo"' + BA + '><figure>' + img(a, "", j.title_he) + TB + '</figure><figure>' + img(b, "", j.title_he) + TA + '</figure><i class="seam" aria-hidden="true"></i></div>');
+            ? '<div class="frame scan"' + BA + '>' + img(a, "", j.title_he, j.title_en) + img(b, "scan-a", j.title_he, j.title_en) + '<i class="seam" aria-hidden="true"></i>' + TA + TB + '</div>'
+            : '<div class="frame duo"' + BA + '><figure>' + img(a, "", j.title_he, j.title_en) + TB + '</figure><figure>' + img(b, "", j.title_he, j.title_en) + TA + '</figure><i class="seam" aria-hidden="true"></i></div>');
           i += 2;
         } else {
-          frames.push('<figure class="frame">' + img(a, "", j.title_he) + (a.tag === "before" ? TB : a.tag === "after" ? TA : "") + '</figure>');
+          frames.push('<figure class="frame">' + img(a, "", j.title_he, j.title_en) + (a.tag === "before" ? TB : a.tag === "after" ? TA : "") + '</figure>');
           i++;
         }
       }
       if(!frames.length) return "";
       var body = frames.length > 1
-        ? '<div class="reel" tabindex="0" role="group" aria-label="' + e(j.title_he) + ', ' + frames.length + ' תמונות לפי הסדר"' +
-          (j.title_en ? ' data-aria-en="' + e(j.title_en) + ', ' + frames.length + ' photos in order"' : '') + '>' + frames.join("") + '</div>'
+        ? '<div class="reel" tabindex="0" role="group" aria-label="' + e(j.title_he) + ', ' + ph.length + ' תמונות לפי הסדר"' +
+          (j.title_en ? ' data-aria-en="' + e(j.title_en) + ', ' + ph.length + ' photos in order"' : '') + '>' + frames.join("") + '</div>'
         : frames[0];
       return '<li class="case pop" data-id="' + e(j.id || "") + '">' +
         (j.title_en ? '<h3>' + two(j.title_he, j.title_en) + '</h3>' : '<h3 lang="he" dir="rtl">' + e(j.title_he) + '</h3>') + body + '</li>';
@@ -1449,6 +1467,7 @@ html:not(.js) .h1 .a>span{animation:lineIn .9s var(--ease) .15s both}
           var b = document.createElement("button"); b.type = "button"; b.className = "zoom";
           b.innerHTML = "<span></span>";
           b.addEventListener("click", function(){ openLb(card, Math.max(0, imgs.indexOf(fr.querySelector("img"))), b); });
+          b.addEventListener("focus", function(){ if(fr.parentNode.classList.contains("reel")) fr.scrollIntoView({block: "nearest", inline: "nearest"}); });
           fr.appendChild(b);
         });
       });
@@ -1471,7 +1490,7 @@ html:not(.js) .h1 .a>span{animation:lineIn .9s var(--ease) .15s both}
         fr.forEach(function(f, i){ f.classList.toggle("on", i === cur); });
         segs.forEach(function(sg, i){ sg.classList.toggle("done", i <= cur); });
         var t = (cur + 1) + " / " + fr.length; if(n.textContent !== t) n.textContent = t;
-        prev.disabled = cur === 0; next.disabled = cur === fr.length - 1;
+        prev.setAttribute("aria-disabled", cur === 0); next.setAttribute("aria-disabled", cur === fr.length - 1);
       }
       function go(i){
         var f = fr[i]; if(!f) return;
@@ -1515,7 +1534,7 @@ html:not(.js) .h1 .a>span{animation:lineIn .9s var(--ease) .15s both}
     lbCur = Math.max(0, Math.min(lbCount - 1, Math.round(Math.abs(lbTrack.scrollLeft) / w)));
     var t = lbCount > 1 ? (lbCur + 1) + " / " + lbCount : "";
     if($("#lbN").textContent !== t) $("#lbN").textContent = t;
-    $("#lbPrev").disabled = lbCur === 0; $("#lbNext").disabled = lbCur === lbCount - 1;
+    $("#lbPrev").setAttribute("aria-disabled", lbCur === 0); $("#lbNext").setAttribute("aria-disabled", lbCur === lbCount - 1);
   }
   function lbGo(i, smooth){
     i = Math.max(0, Math.min(lbCount - 1, i));
@@ -1539,6 +1558,7 @@ html:not(.js) .h1 .a>span{animation:lineIn .9s var(--ease) .15s both}
     lbGo(index, false); lbMark();
     try{ history.pushState({lb: 1}, ""); }catch(e){}   // so the phone's Back button closes the photo instead of leaving the site
   }
+  try{ if(history.state && history.state.lb) history.replaceState(null, ""); }catch(e){}
   if(lbEl && lbEl.showModal){
     lbEl.addEventListener("close", function(){
       document.documentElement.classList.remove("lb-open"); lbTrack.innerHTML = "";
@@ -1550,8 +1570,8 @@ html:not(.js) .h1 .a>span{animation:lineIn .9s var(--ease) .15s both}
     $("#lbPrev").addEventListener("click", function(){ lbGo(lbCur - 1, true); });
     $("#lbNext").addEventListener("click", function(){ lbGo(lbCur + 1, true); });
     lbTrack.addEventListener("scroll", function(){ requestAnimationFrame(lbMark); }, {passive:true});
-    lbTrack.addEventListener("click", function(e){ if(e.target.tagName !== "IMG") lbEl.close(); });   // a tap beside the photo closes
-    lbEl.addEventListener("keydown", function(e){
+    document.addEventListener("keydown", function(e){
+      if(!lbEl.open) return;
       var fwd = lbRtl() ? "ArrowLeft" : "ArrowRight", back = lbRtl() ? "ArrowRight" : "ArrowLeft";
       if(e.key === fwd){ e.preventDefault(); lbGo(lbCur + 1, true); } else if(e.key === back){ e.preventDefault(); lbGo(lbCur - 1, true); }
     });
@@ -1605,6 +1625,8 @@ html:not(.js) .h1 .a>span{animation:lineIn .9s var(--ease) .15s both}
       t.style.setProperty("--mx", (e.clientX - r.left) + "px"); t.style.setProperty("--my", (e.clientY - r.top) + "px");
     });
   });
+
+  if(location.hash === "#a11y"){ var a11y = $("#a11y"); if(a11y) a11y.open = true; }
 
   /* ---------- init ---------- */
   renderPhone();

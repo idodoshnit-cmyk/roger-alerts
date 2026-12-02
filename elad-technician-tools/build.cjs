@@ -68,6 +68,8 @@ if (si >= 0) {
     .replace(/(src=")(\/?gallery\/[^"]+\.webp)(")/g, (m, a, ref, c) => a + uri(ref) + c);
   // the list is not embedded twice: the cards already carry everything the viewer needs
   one = replaceBetween(one, '<script type="application/json" id="jobsData">', '</script>', '{"jobs":[]}');
+  // the shared file never reaches for gallery/jobs.json, even if someone uploads it somewhere
+  one = one.replace('if(!/^https?:$/.test(location.protocol) || !window.fetch) return;', 'return;');
   if (/(src|href)="\/?gallery\//.test(one)) throw new Error('a gallery reference was left in the single-file copy');
   fs.mkdirSync(path.dirname(out), { recursive: true });
   fs.writeFileSync(out, one);

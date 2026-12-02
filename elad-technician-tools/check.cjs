@@ -207,7 +207,7 @@ const groups = {
     if (!(p0 === 0 && p1 > 0.2 && p1 < 0.9 && p2 === 1)) bad.push(`before/after does not follow the scroll: ${p0}, ${p1}, ${p2}`);
     // reel
     await p.evaluate(() => document.querySelector('.reel').scrollIntoView({ block: 'center', behavior: 'instant' })); await p.waitForTimeout(500);
-    const reel = async () => p.evaluate(() => { const n = document.querySelector('.reel-nav'); return { n: n.querySelector('.n').textContent, prev: n.querySelector('.prev').disabled, next: n.querySelector('.next').disabled, on: [...document.querySelectorAll('.reel')[0].children].findIndex(f => f.classList.contains('on')) }; });
+    const reel = async () => p.evaluate(() => { const n = document.querySelector('.reel-nav'); return { n: n.querySelector('.n').textContent, prev: n.querySelector('.prev').getAttribute('aria-disabled') === 'true', next: n.querySelector('.next').getAttribute('aria-disabled') === 'true', on: [...document.querySelectorAll('.reel')[0].children].findIndex(f => f.classList.contains('on')) }; });
     let r = await reel();
     if (!(r.n.startsWith('1 /') && r.prev && !r.next && r.on === 0)) bad.push('reel start state wrong: ' + JSON.stringify(r));
     await p.click('.reel-nav .next'); await p.waitForTimeout(800); r = await reel();
