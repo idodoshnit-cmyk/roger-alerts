@@ -1,0 +1,4 @@
+date,ticker,email_et,email_price,issue,market_entry,market_slip_pct,market_result_pct,market_exit,market_exit_et,fill_filled,fill_fill_et,fill_result_pct,fill_exit,fill_exit_et,strict_filled,strict_fill_et,strict_result_pct,strict_exit,strict_exit_et,error
+2026-12-02,OOMA,09:50:04,20.82,358,20.98,0.77,-10.2,stop,14:08,True,09:51,-10.2,stop,14:23,True,09:54,-10.2,stop,14:23,
+2026-12-02,EVO,10:00:05,1.6,359,1.61,0.63,-0.82,close,15:59,False,,,,,False,,,,,
+2026-12-02,UMAC,10:05:05,12.3,360,12.2325,-0.55,3.87,close,15:59,True,10:06,3.3,close,15:59,False,,,,,
