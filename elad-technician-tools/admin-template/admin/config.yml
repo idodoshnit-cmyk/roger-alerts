@@ -1,0 +1,112 @@
+# Sveltia CMS configuration: lets the technician add a job (caption + photos) from his phone.
+# TEMPLATE, NOT YET TRIED LIVE. Replace the three UPPER-CASE placeholders before the first deploy.
+# It edits gallery/jobs.json, the same file the page reads.
+
+backend:
+  name: github
+  repo: GITHUB_OWNER/SITE_REPO          # the small repository that holds only the site
+  branch: main
+  auth_type: additions                   # sign-in with a user name + password, no GitHub account for the editor
+  base_url: https://ADDITIONS_WORKER_URL # the workers.dev address shown after deploying "Sveltia CMS Additions"
+
+app_title: ניהול הגלריה
+site_url: https://SITE_DOMAIN
+
+# photos are stored in /gallery and written into jobs.json as /gallery/<file>.webp (the page accepts both forms)
+media_folder: gallery
+public_folder: /gallery
+
+media_libraries:
+  default:
+    config:
+      max_file_size: 15728640            # 15 MB per photo, before shrinking
+      filename_template: "{{year}}{{month}}{{day}}-{{uuid_short}}"
+      transformations:
+        raster_image:                    # every phone photo is shrunk in the browser before upload
+          format: webp
+          quality: 82
+          width: 1600
+          height: 1600
+  stock_assets: false                    # real job photos only
+
+editor:
+  preview: false
+
+output:
+  json:
+    indent_style: space
+    indent_size: 2
+
+singletons:
+  - name: jobs
+    label: גלריית עבודות
+    icon: photo_library
+    file: gallery/jobs.json
+    fields:
+      - name: jobs
+        label: עבודות
+        label_singular: עבודה
+        widget: list
+        add_to_top: true                 # the newest job is shown first on the site
+        collapsed: true
+        allow_duplicate: false
+        summary: "{{fields.date}} · {{fields.title_he}}"
+        fields:
+          - name: id
+            widget: compute
+            value: "job-{{uuid_short}}"
+          - name: date
+            label: תאריך העבודה
+            widget: datetime
+            type: date
+            format: YYYY-MM-DD
+            default: "{{now}}"
+          - name: title_he
+            label: כיתוב קצר
+            hint: "מה תוקן, בכמה מילים. לדוגמה: החלפת מדחס במקרר"
+            widget: string
+          - name: title_en
+            label: כיתוב באנגלית (לא חובה)
+            widget: string
+            required: false
+          - name: device
+            label: סוג המכשיר
+            widget: select
+            options:
+              - { label: מקרר, value: fridge }
+              - { label: פריזר, value: freezer }
+              - { label: מכונת כביסה, value: washer }
+              - { label: מייבש, value: dryer }
+              - { label: תנור, value: oven }
+              - { label: מזגן, value: ac }
+              - { label: חימום מים Winx, value: winx }
+          - name: photos
+            label: תמונות
+            label_singular: תמונה
+            widget: list
+            min: 1
+            max: 6
+            collapsed: auto
+            thumbnail: src
+            fields:
+              - name: src
+                label: תמונה
+                widget: image
+                choose_url: false
+              - name: tag
+                label: לפני או אחרי? (לא חובה)
+                hint: "תמונת 'לפני' ומיד אחריה תמונת 'אחרי' יוצגו יחד במסגרת אחת"
+                widget: select
+                required: false
+                options:
+                  - { label: תמונה רגילה, value: "" }
+                  - { label: לפני, value: before }
+                  - { label: אחרי, value: after }
+              - name: alt_he
+                label: מה רואים בתמונה (לא חובה)
+                widget: string
+                required: false
+              - name: alt_en
+                label: תיאור התמונה באנגלית (לא חובה)
+                widget: string
+                required: false
