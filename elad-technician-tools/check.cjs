@@ -107,7 +107,7 @@ const groups = {
       const p = await open(b, PAGE + '?lang=' + lang, { w, reduce: mode === 'reduce', wait: 300 });
       if (mode === 'still') await p.addStyleTag({ content: '*,*::before,*::after{transform:none!important;animation:none!important;transition:none!important}' });
       const bad = new Set(), seen = new Set();
-      for (let i = 0; i < (mode === 'normal' ? 60 : 20); i++) {
+      for (let i = 0; i < (mode === 'normal' ? 75 : 20); i++) {
         await p.waitForTimeout(140);
         const r = await p.evaluate(() => {
           const ws = document.querySelectorAll('#rot .w'), w0 = ws[0], h1 = document.getElementById('h1').getBoundingClientRect(), rot = document.getElementById('rot').getBoundingClientRect();
@@ -148,11 +148,13 @@ const groups = {
     const running = () => p.evaluate(() => document.getAnimations().filter(a => a.playState === 'running').length);
     await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(500);
     const before = await running();
-    await p.focus('#pauseToggle'); await p.keyboard.press('Enter'); await p.waitForTimeout(700);
+    await p.evaluate(() => { const m = document.getElementById('menu'); if (m) m.open = true; }); await p.focus('#pauseToggle'); await p.keyboard.press('Enter'); await p.waitForTimeout(700);
     const st = await p.evaluate(() => ({ paused: document.documentElement.classList.contains('paused'), checked: document.getElementById('pauseToggle').checked, label: document.getElementById('pauseToggle').getAttribute('aria-label'), fixed: getComputedStyle(document.getElementById('top')).position }));
     const after = await running();
-    if (!(before > 0 && st.paused && st.checked && st.fixed === 'fixed' && after === 0)) bad.push('pause switch: ' + JSON.stringify({ before, after, st }));
-    await p.click('#pauseBtn'); await p.waitForTimeout(300);
+    const w1 = await p.evaluate(() => document.getElementById('rotWord').textContent); await p.waitForTimeout(5000);
+    const w2 = await p.evaluate(() => document.getElementById('rotWord').textContent);
+    if (!(st.paused && st.checked && st.fixed === 'fixed' && after === 0 && w1 === w2)) bad.push('pause switch: ' + JSON.stringify({ before, after, st, w1, w2 }));
+    await p.evaluate(() => { const m = document.getElementById('menu'); if (m) m.open = true; }); await p.click('#pauseBtn'); await p.waitForTimeout(300);
     if (await p.evaluate(() => document.documentElement.classList.contains('paused'))) bad.push('pause switch did not release');
     // fault rows send that exact fault
     await p.evaluate(() => document.getElementById('faults').scrollIntoView({ behavior: 'instant' })); await p.click('#tab-5'); await p.waitForTimeout(500);
@@ -185,7 +187,7 @@ const groups = {
     const nojs = stripScripts(path.join(SITE, 'index.html'), '__nojs.html'); tmpFiles.push(nojs);
     p = await open(b, 'file://' + nojs, { w: 390, wait: 1500 });
     const b0 = await running();
-    await p.click('#pauseBtn'); await p.waitForTimeout(400);
+    await p.evaluate(() => { const m = document.getElementById('menu'); if (m) m.open = true; }); await p.click('#pauseBtn'); await p.waitForTimeout(400);
     const a0 = await p.evaluate(() => document.getAnimations().length);
     const one = await p.evaluate(() => [...document.querySelectorAll('.rot-css span')].filter(e => e.getClientRects().length && +getComputedStyle(e).opacity > .5).length);
     if (!(b0 > 0 && a0 === 0 && one === 1)) bad.push('no-scripts pause: running before ' + b0 + ', after ' + a0 + ', headline words visible ' + one);
@@ -238,7 +240,7 @@ const groups = {
     const en = await p.evaluate(() => ({ alt: document.querySelector('.case img').alt, aria: document.querySelector('.scan').getAttribute('aria-label'), zoom: document.querySelector('.zoom').getAttribute('aria-label'), cap: [...document.querySelectorAll('.case h3 span')].filter(e => e.getClientRects().length)[0].textContent, heb: [...document.querySelectorAll('#gallery *')].filter(e => e.getClientRects().length && !e.children.length && /[֐-׿]/.test(e.textContent)).map(e => e.textContent) }));
     if (/[֐-׿]/.test(en.alt + en.aria + en.zoom + en.cap) || en.heb.length) bad.push('Hebrew left in the English gallery: ' + JSON.stringify(en));
     // paused = the before/after rests half and half
-    await p.click('#pauseBtn'); await p.waitForTimeout(300);
+    await p.evaluate(() => { const m = document.getElementById('menu'); if (m) m.open = true; }); await p.click('#pauseBtn'); await p.waitForTimeout(300);
     const rest = await p.evaluate(() => { const e = document.querySelector('.case > .scan'); return e.style.getPropertyValue('--p') + '|' + getComputedStyle(e).getPropertyValue('--p').trim(); });
     if (rest !== '|.5' && rest !== '|0.5') bad.push('paused before/after should rest at one half: ' + rest);
     bad.push(...p.errs);

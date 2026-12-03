@@ -654,6 +654,74 @@ html:not(.js) .h1 .a>span{animation:lineIn .9s var(--ease) .15s both}
   .ghost-track{animation:none!important}
   .kicker::before,.mask .wd>i{transform:none!important}
 }
+
+/* ============================================================
+   Calm mode: one gentle movement at a time, soft fades instead of wipes,
+   nothing moving on its own except the appliance name in the headline.
+   ============================================================ */
+.wipe,.mesh .beam,.ghost,.hero::after{display:none!important}
+.mesh i{animation:none!important}
+.btn-wa.shine::before{display:none!important}
+.eyebrow .dot,.top-call,.dock .btn-wa svg{animation:none!important}
+.tile{transform:none!important}
+.tile::before{display:none!important}
+.tile.years::after{animation:none!important}
+.chip{animation:none!important}
+/* facts strip: still, readable, no marquee */
+.band{transform:none!important;margin:0!important;padding:14px var(--gutter)!important;direction:inherit!important}
+.band-track{animation:none!important;width:auto!important;flex-wrap:wrap;justify-content:center;gap:6px 0}
+.band-track span{transform:none!important;font-size:clamp(16px,4.4vw,20px)!important;padding-inline:9px!important;gap:14px!important}
+.band-track span:nth-child(n+9){display:none!important}
+.band-track span:nth-child(8)::after{display:none}
+/* device list: every row fully readable */
+.devices li,.js .devices li.rvx.in,.js .devices li.rvx.in.act,html[dir="ltr"].js .devices li.rvx.in.act{color:var(--paper)!important;transform:none!important}
+.devices li::before{color:var(--go)!important}
+.devices li .bar{display:none}
+.js .statement span,.js .statement span.lit{color:var(--paper)!important}
+.js .statement span.hl{color:var(--go)!important}
+.js .stop .place{opacity:1!important}
+.side .plus{transform:none!important}
+/* reveals: a short soft fade, no masks, no wipes */
+.js .rv,.js .pop{transform:translateY(14px)!important;transition:opacity .6s ease,transform .6s ease!important}
+.js .rv.in,.js .pop.in{transform:none!important}
+.js .mask>span,.mask .wd>i{transform:none!important;transition:none!important}
+.js .mask{opacity:0;transition:opacity .7s ease}
+.js .mask.in{opacity:1}
+.js .kicker::before{transform:none!important}
+.js .devices li.rvx{transform:none!important;transition:opacity .6s ease!important}
+.case .frame::before{display:none!important}
+.js .reel>.frame{transform:none!important;opacity:1!important}
+.reel.hint>.frame{animation:none!important}
+.js .pretty img{transform:rotate(var(--r,0deg))!important;transition:opacity .6s ease!important}
+.js .intro{transform:none}
+.ready .intro,html:not(.js) .intro{animation:calmIn .7s ease both!important;animation-delay:calc(var(--i,0) * 80ms + 100ms)!important}
+.ready .h1 .a>span,html:not(.js) .h1 .a>span,.js .h1 .a>span{transform:none!important;animation:none!important}
+.js .rot-line{opacity:1!important;animation:none!important}
+@keyframes calmIn{from{opacity:0}to{opacity:1}}
+/* headline word changes with a soft fade and a small rise, all letters together */
+.rot.in .c{animation:calmWordIn .6s ease both!important;animation-delay:0s!important}
+.rot.leaving .c{animation:calmWordOut .35s ease both!important;animation-delay:0s!important}
+@keyframes calmWordIn{from{opacity:0;transform:translateY(18%)}to{opacity:1;transform:none}}
+@keyframes calmWordOut{from{opacity:1}to{opacity:0;transform:translateY(-12%)}}
+/* menu */
+.menu{position:relative}
+.menu summary{list-style:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;cursor:pointer;
+  background:var(--paper-14);color:var(--paper);font:700 16px var(--head);-webkit-tap-highlight-color:transparent}
+.menu summary::-webkit-details-marker{display:none}
+.menu summary svg{width:20px;height:20px;flex:none}
+.menu[open] summary{background:var(--paper);color:var(--ink)}
+.menu-panel{position:absolute;top:calc(100% + 10px);inset-inline-end:0;width:min(280px,calc(100vw - 24px));display:grid;padding:8px;border-radius:22px;
+  background:var(--paper);color:var(--ink);box-shadow:0 18px 44px -14px rgba(0,0,0,.75)}
+.menu-panel a,.menu-pause{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 16px;border-radius:14px;color:var(--ink);text-decoration:none;font:700 19px var(--head);cursor:pointer}
+.menu-panel a:hover,.menu-pause:hover{background:var(--ink-06)}
+.menu-pause{margin-top:6px;border-top:1px solid var(--ink-12);border-radius:0 0 14px 14px;font-weight:600;font-size:17px}
+.menu-pause svg{width:18px;height:18px;flex:none}
+.menu-pause .pz-play,.menu-pause:has(:checked) .pz-pause{display:none}
+.menu-pause:has(:checked) .pz-play{display:block}
+.menu-pause:has(:focus-visible){outline:3px solid var(--blue);outline-offset:-3px}
+.menu-panel :focus-visible{outline-color:var(--blue)}
+@media (max-width:399px){.menu summary{padding:0 11px}.menu summary .he,.menu summary .en{font-size:15px}}
+@media (max-width:359px){.menu summary>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.menu summary{width:44px;padding:0;justify-content:center}}
 </style>
 </head>
 <body>
@@ -677,9 +745,12 @@ html:not(.js) .h1 .a>span{animation:lineIn .9s var(--ease) .15s both}
       <span data-t="brand"><span class="he">אלעד הטכנאי</span><span class="en">Elad the Technician</span></span>
     </a>
     <div class="top-actions">
-      <label class="pz" id="pauseBtn"><input type="checkbox" id="pauseToggle" class="sr" aria-label="עצירת אנימציות"><svg class="pz-pause" aria-hidden="true"><use href="#i-pause"/></svg><svg class="pz-play" aria-hidden="true"><use href="#i-play"/></svg></label>
       <label class="lang" id="langBtn"><input type="checkbox" id="enToggle" class="sr" aria-label="English"><span class="he" aria-hidden="true">EN</span><span class="en" aria-hidden="true">עב</span></label>
       <a class="top-call" href="tel:+972585883323" data-t-aria="callAria" aria-label="חיוג 058-588-3323"><svg><use href="#i-phone"/></svg></a>
+      <details class="menu" id="menu">
+        <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg><span class="he">תפריט</span><span class="en">Menu</span></summary>
+        <nav class="menu-panel" aria-label="תפריט"><a href="#devices"><span class="he">מה מתקנים</span><span class="en">What gets repaired</span></a><a href="#gallery"><span class="he">עבודות אחרונות</span><span class="en">Recent work</span></a><a href="#faults"><span class="he">תקלות נפוצות</span><span class="en">Common faults</span></a><a href="#area"><span class="he">אזור שירות</span><span class="en">Service area</span></a><a href="#contact"><span class="he">יצירת קשר</span><span class="en">Contact</span></a><label class="menu-pause" id="pauseBtn"><input type="checkbox" id="pauseToggle" class="sr" aria-label="עצירת אנימציות"><svg class="pz-pause" aria-hidden="true"><use href="#i-pause"/></svg><svg class="pz-play" aria-hidden="true"><use href="#i-play"/></svg><span class="he">עצירת אנימציות</span><span class="en">Pause animations</span></label></nav>
+      </details>
     </div>
   </div>
 </header>
@@ -887,7 +958,7 @@ html:not(.js) .h1 .a>span{animation:lineIn .9s var(--ease) .15s both}
           <li>ניגודיות של 4.5:1 לפחות בין טקסט רגיל לרקע, ו-3:1 לפחות לכותרות גדולות.</li>
           <li>כפתורים ואזורי לחיצה בגודל 44 על 44 פיקסלים לפחות.</li>
           <li>תוויות טקסט לכפתורים שמוצג בהם אייקון בלבד.</li>
-          <li>כפתור לעצירת האנימציות בסרגל העליון, שנשאר זמין לאורך כל העמוד. כשמוגדרת במכשיר "הפחתת תנועה", האנימציות לא פועלות.</li>
+          <li>כפתור לעצירת האנימציות בתפריט שבסרגל העליון, שנשאר זמין לאורך כל העמוד. כשמוגדרת במכשיר "הפחתת תנועה", האנימציות לא פועלות.</li>
           <li>לכל תמונה מעבודה יש תיאור בטקסט. ארבע תמונות קישוט מסומנות כקישוט ואינן מוקראות.</li>
           <li>אפשר להגדיל את התצוגה בדפדפן עד 200% בלי שתוכן ייחתך או יוסתר.</li>
           <li>האתר זמין בעברית ובאנגלית.</li>
@@ -1166,7 +1237,7 @@ html:not(.js) .h1 .a>span{animation:lineIn .9s var(--ease) .15s both}
   }
   function startRot(){
     clearInterval(rotTimer);
-    if(!reduce && !paused && heroVisible && rotWords.length > 1) rotTimer = setInterval(nextWord, 3200);
+    if(!reduce && !paused && heroVisible && rotWords.length > 1) rotTimer = setInterval(nextWord, 4200);
   }
   // there is only ever ONE word in the page: the old one leaves, then its text is replaced
   function nextWord(){
@@ -1287,7 +1358,7 @@ html:not(.js) .h1 .a>span{animation:lineIn .9s var(--ease) .15s both}
   var ticking = false, lastY = window.scrollY, skT = 0;
   var heroEl = $("#hero"), heroWrap = $("#hero .wrap"), bandEl = $(".band");
   // a section "rises" (starts a little smaller) only over a dark section: over a light one the page colour would show at its sides
-  var sheets = $$(".sheet").filter(function(sh){
+  var sheets = [].filter(function(sh){
     var pv = sh.previousElementSibling;
     while(pv && (pv.tagName !== "SECTION" || pv.hidden)) pv = pv.previousElementSibling;
     return pv && pv.classList.contains("dark");
@@ -1297,13 +1368,13 @@ html:not(.js) .h1 .a>span{animation:lineIn .9s var(--ease) .15s both}
     var still = reduce || paused, vh0 = window.innerHeight, y0 = window.scrollY;
     // hero drifts back and fades as the page moves on
     var ys = Math.max(0, y0 - Math.max(0, heroEl.offsetHeight - vh0));   // 0 until the bottom of the opening screen has come into view
-    if(!still && ys < vh0 * 1.1){
+    if(false){
       var hp = Math.min(ys / vh0, 1);
       heroWrap.style.transform = "translate3d(0," + (ys * .22).toFixed(1) + "px,0) scale(" + (1 - hp * .08).toFixed(3) + ")";
       heroWrap.style.opacity = (1 - Math.min(ys / (vh0 * .8), 1)).toFixed(3);
     } else if(still){ heroWrap.style.transform = ""; heroWrap.style.opacity = ""; }
     // the green band leans with the scroll speed
-    if(!still){
+    if(false){
       var dv = y0 - lastY;
       bandEl.style.setProperty("--sk", Math.max(-12, Math.min(12, dv * .4)).toFixed(1) + "deg");
       clearTimeout(skT); skT = setTimeout(function(){ bandEl.style.setProperty("--sk", "0deg"); }, 140);
@@ -1454,7 +1525,7 @@ html:not(.js) .h1 .a>span{animation:lineIn .9s var(--ease) .15s both}
       }); }, {rootMargin: "600px 0px"});
       galScans.forEach(function(sc){ pre.observe(sc.closest(".case")); });
     } else galScans.forEach(function(sc){ $$("img", sc).forEach(function(im){ im.loading = "eager"; }); });
-    galPar = reduce ? [] : $$(".case>figure.frame", list);
+    galPar = [];
     galPar.forEach(function(f){ f.classList.add("par"); });
 
     // enlarge: only where the browser has a real modal dialog
@@ -1627,6 +1698,14 @@ html:not(.js) .h1 .a>span{animation:lineIn .9s var(--ease) .15s both}
   });
 
   if(location.hash === "#a11y"){ var a11y = $("#a11y"); if(a11y) a11y.open = true; }
+
+  // the menu closes once a section is chosen, and when tapping outside it
+  (function(){
+    var m = $("#menu"); if(!m) return;
+    $$("a", m).forEach(function(a){ a.addEventListener("click", function(){ m.open = false; }); });
+    document.addEventListener("click", function(e){ if(m.open && !m.contains(e.target)) m.open = false; });
+    document.addEventListener("keydown", function(e){ if(e.key === "Escape" && m.open){ m.open = false; m.querySelector("summary").focus(); } });
+  })();
 
   /* ---------- init ---------- */
   renderPhone();
