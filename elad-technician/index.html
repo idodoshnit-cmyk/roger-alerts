@@ -728,6 +728,12 @@ html[dir="ltr"].js .devices li.rvx.in.act{transform:translateX(8px)!important}
   .mesh i,.band-track,.btn-wa.shine::before{animation:none!important}
 }
 .paused .mesh i,.paused .band-track,.paused .btn-wa.shine::before{animation-play-state:paused!important}
+/* a before/after pair inside a strip of photos: starts as "before", then the "after" photo rises to half
+   when that photo is the one being shown. Without scripts it rests half and half. */
+.reel .scan{--p:0!important;transition:--p 1.8s var(--soft) .35s}
+.reel .scan.on{--p:.5!important}
+html:not(.js) .reel .scan,.paused .reel .scan{--p:.5!important;animation:none!important;transition:none}
+@media (prefers-reduced-motion:reduce){.reel .scan{--p:.5!important;transition:none}}
 
 /* menu */
 .menu{position:relative}
@@ -1543,7 +1549,7 @@ html[dir="ltr"].js .devices li.rvx.in.act{transform:translateX(8px)!important}
     if(note) note.hidden = !rotates;
     $$(".case", list).forEach(function(li, i){ li.style.setProperty("--d", i % 3); watch(li); });
 
-    galScans = $$(".scan", list);
+    galScans = $$(".scan", list).filter(function(sc){ return !sc.closest(".reel"); });   // inside a strip the pair plays when its photo is shown
     if("IntersectionObserver" in window){
       var pre = new IntersectionObserver(function(es){ es.forEach(function(en){
         if(!en.isIntersecting) return; pre.unobserve(en.target);
