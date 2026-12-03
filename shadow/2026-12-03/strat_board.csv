@@ -1,7 +1,7 @@
 date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
-2026-12-03,B33 ORB5,own,own,0,2,1,50.0,-2.54,-5.08,20,1,BIAF CCTG
-2026-12-03,B34 ORB15,own,own,0,2,1,50.0,-1.465,-2.93,32,1,ANVS BKYI
-2026-12-03,B35 ORB30,own,own,0,2,1,50.0,-4.57,-9.14,29,1,EROC LINK
+2026-12-03,B33 ORB5,own,own,0,2,1,50.0,-2.56,-5.12,20,1,BIAF CCTG
+2026-12-03,B34 ORB15,own,own,0,2,1,50.0,-1.07,-2.14,32,1,ANVS BKYI
+2026-12-03,B35 ORB30,own,own,0,2,1,50.0,-4.855,-9.71,29,1,EROC LINK
 2026-12-03,B36 GAPGO,own,own,0,1,0,0.0,-6.27,-6.27,1,0,BKYI
 2026-12-03,B37 MICRO,own,own,0,2,0,0.0,-5.05,-10.1,11,0,BTQ LAES
 2026-12-03,B38 VWAPPB,own,own,0,2,2,100.0,5.235,10.47,17,0,HQ LINK
@@ -10,4 +10,4 @@ date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
 2026-12-03,B41 R2G,own,own,0,2,1,50.0,4.48,8.96,22,0,GDHG LICN
 2026-12-03,B42 FIRSTPB,own,own,0,2,1,50.0,2.46,4.92,14,0,GDHG RSI
 2026-12-03,B43 ELEPHANT,own,own,0,2,0,0.0,-5.955,-11.91,18,0,FGL INLF
-2026-12-03,B44 DIPCH,own,own,0,2,2,100.0,11.795,23.59,3,1,FGL JYD
+2026-12-03,B44 DIPCH,own,own,0,2,2,100.0,8.145,16.29,3,1,FGL JYD
