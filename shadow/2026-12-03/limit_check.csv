@@ -1,0 +1,3 @@
+date,ticker,email_et,email_price,issue,market_entry,market_slip_pct,market_result_pct,market_exit,market_exit_et,fill_filled,fill_fill_et,fill_result_pct,fill_exit,fill_exit_et,strict_filled,strict_fill_et,strict_result_pct,strict_exit,strict_exit_et,error
+2026-12-03,SGHC,09:50:05,11.49,371,11.52,0.26,-0.37,close,15:59,True,09:51,-0.11,close,15:59,False,,,,,
+2026-12-03,RSI,09:50:05,12.64,370,12.81,1.34,0.58,close,15:59,False,,,,,False,,,,,
