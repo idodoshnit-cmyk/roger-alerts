@@ -65,9 +65,11 @@ def signals(tk, b):
     gap = o[0] / pc - 1 if pc == pc else np.nan; price = o[0]
     pmh = pm.High.max() if len(pm) else np.nan; pmv = pm.Volume.sum() if len(pm) else 0
     vw = np.cumsum((h + l + c) / 3 * v) / np.maximum(np.cumsum(v), 1); cumv = np.cumsum(v) + pmv
+    if not (pc == pc and gap >= 0.05 and 1 <= price <= 20): return {}, r  # live universe: 5%+ gap, open $1-20 (spec 12-03)
     S = {}
     def put(bot, i, e, st, tg):
-        if bot not in S and i < len(c): S[bot] = (T[i], e, st, tg, i, T[max(i - 1, 0)])
+        if bot in S or i >= len(c) or tm[i] >= 955 or not (st < e): return  # no entry on the 15:55 exit bar; stop must be below entry
+        S[bot] = (T[i], e, st, tg, i, T[max(i - 1, 0)])
     cap = lambda e, st: max(st, e * 0.90)
     # ORB5
     if c[0] > o[0]:
@@ -135,7 +137,6 @@ def signals(tk, b):
             fh, fl = h[:k[0] + 1].max(), l[:k[0] + 1].min()
             if fh > fl and (c[k[0]] - fl) / (fh - fl) <= 0.30: e = o[m[0]]; put('DIPCH', m[0], e, e * 0.90, e * 1.15)
     return S, r
-
 
 def sim(r, bot, i, e, st, tg):
     """walk from entry bar i on closed bars up to 15:50 (bar closing 15:55). returns (pct, exit)"""

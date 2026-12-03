@@ -24,9 +24,11 @@ def signals(tk, b):
     gap = o[0] / pc - 1 if pc == pc else np.nan; price = o[0]
     pmh = pm.High.max() if len(pm) else np.nan; pmv = pm.Volume.sum() if len(pm) else 0
     vw = np.cumsum((h + l + c) / 3 * v) / np.maximum(np.cumsum(v), 1); cumv = np.cumsum(v) + pmv
+    if not (pc == pc and gap >= 0.05 and 1 <= price <= 20): return {}  # live universe: 5%+ gap, open $1-20 (spec 12-03)
     S = {}
     def put(bot, i, e, st, tg):
-        if bot not in S and i < len(c): S[bot] = (T[i], e, st, tg)
+        if bot in S or i >= len(c) or tm[i] >= 955 or not (st < e): return  # no entry on the 15:55 exit bar; stop must be below entry
+        S[bot] = (T[i], e, st, tg)
     cap = lambda e, st: max(st, e * 0.90)
     # ORB5
     if c[0] > o[0]:
