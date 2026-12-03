@@ -656,53 +656,79 @@ html:not(.js) .h1 .a>span{animation:lineIn .9s var(--ease) .15s both}
 }
 
 /* ============================================================
-   Calm mode: one gentle movement at a time, soft fades instead of wipes,
-   nothing moving on its own except the appliance name in the headline.
+   Soft motion: plenty of movement, but every change is a smooth glide or fade,
+   nothing flashes or wipes, and text is readable at every moment.
    ============================================================ */
+:root{--soft:cubic-bezier(.22,.61,.36,1)}
+/* removed for good: the full-screen green sweep, the big moving words by the phone number, the light beam */
 .wipe,.mesh .beam,.ghost,.hero::after{display:none!important}
-.mesh i{animation:none!important}
-.btn-wa.shine::before{display:none!important}
-.eyebrow .dot,.top-call,.dock .btn-wa svg{animation:none!important}
-.tile{transform:none!important}
+.top-call,.dock .btn-wa svg{animation:none!important}
 .tile::before{display:none!important}
-.tile.years::after{animation:none!important}
-.chip{animation:none!important}
-/* facts strip: still, readable, no marquee */
-.band{transform:none!important;margin:0!important;padding:14px var(--gutter)!important;direction:inherit!important}
-.band-track{animation:none!important;width:auto!important;flex-wrap:wrap;justify-content:center;gap:6px 0}
-.band-track span{transform:none!important;font-size:clamp(16px,4.4vw,20px)!important;padding-inline:9px!important;gap:14px!important}
-.band-track span:nth-child(n+9){display:none!important}
-.band-track span:nth-child(8)::after{display:none}
-/* device list: every row fully readable */
-.devices li,.js .devices li.rvx.in,.js .devices li.rvx.in.act,html[dir="ltr"].js .devices li.rvx.in.act{color:var(--paper)!important;transform:none!important}
+.tile{transform:none!important}
+/* background drifts slowly; the WhatsApp button gets a slow, soft sheen */
+.mesh .b1{animation-duration:28s!important}.mesh .b2{animation-duration:34s!important}.mesh .b3{animation-duration:40s!important}
+.btn-wa.shine::before{animation-duration:7s!important;opacity:.7}
+/* facts strip moves slowly and stays straight */
+.band-track{animation-duration:48s!important}
+.band-track span{transform:none!important}
+/* opening screen: everything glides up softly */
+.js .intro{opacity:0;transform:translateY(18px)}
+.ready .intro{animation:softUp .9s var(--soft) forwards!important;animation-delay:calc(var(--i,0) * 110ms + 150ms)!important}
+html:not(.js) .intro{animation:softUp .9s var(--soft) both!important;animation-delay:calc(var(--i,0) * 110ms + 150ms)!important}
+.js .h1 .a>span{transform:translateY(40%);opacity:0}
+.ready .h1 .a>span,html:not(.js) .h1 .a>span{animation:softUp 1s var(--soft) .05s both!important}
+.js .rot-line{opacity:0}
+.ready .rot-line{animation:softUp 1s var(--soft) .2s forwards!important}
+@keyframes softUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.chip{animation:softPop .7s var(--soft) both!important;animation-delay:calc(var(--k,0) * 120ms + .7s)!important}
+@keyframes softPop{from{opacity:0;transform:translateY(10px) scale(.94)}to{opacity:1;transform:none}}
+/* the appliance name: letters float up one after another, softly */
+.rot.in .c{animation:softLetter .7s var(--soft) both!important;animation-delay:calc(var(--c) * 28ms)!important}
+.rot.leaving .c{animation:softLetterOut .4s ease-in both!important;animation-delay:calc(var(--c) * 10ms)!important}
+@keyframes softLetter{from{opacity:0;transform:translateY(45%)}to{opacity:1;transform:none}}
+@keyframes softLetterOut{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-30%)}}
+/* sections: fade and glide in */
+.js .rv{opacity:0;transform:translateY(26px)!important;transition:opacity .9s var(--soft),transform .9s var(--soft)!important;transition-delay:calc(var(--d,0) * 90ms)!important}
+.js .rv.in{opacity:1;transform:none!important}
+.js .pop{opacity:0;transform:translateY(22px) scale(.97)!important;transition:opacity .9s var(--soft),transform 1s var(--soft)!important;transition-delay:calc(var(--d,0) * 100ms)!important}
+.js .pop.in{opacity:1;transform:none!important}
+/* headings rise word by word, softly */
+.mask .wd{overflow:visible!important}
+.js .mask .wd>i{opacity:0;transform:translateY(40%)!important;transition:opacity .8s var(--soft),transform .9s var(--soft)!important;transition-delay:calc(var(--w) * 90ms + 60ms)!important}
+.js .mask.in .wd>i{opacity:1;transform:none!important}
+/* device list: the row in the middle of the screen lights up; the others stay readable */
+.devices li{color:rgba(242,244,248,.72)!important;transition:color .6s var(--soft),transform .7s var(--soft)!important}
+.devices li.act{color:var(--paper)!important}
 .devices li::before{color:var(--go)!important}
-.devices li .bar{display:none}
-.js .statement span,.js .statement span.lit{color:var(--paper)!important}
-.js .statement span.hl{color:var(--go)!important}
-.js .stop .place{opacity:1!important}
-.side .plus{transform:none!important}
-/* reveals: a short soft fade, no masks, no wipes */
-.js .rv,.js .pop{transform:translateY(14px)!important;transition:opacity .6s ease,transform .6s ease!important}
-.js .rv.in,.js .pop.in{transform:none!important}
-.js .mask>span,.mask .wd>i{transform:none!important;transition:none!important}
-.js .mask{opacity:0;transition:opacity .7s ease}
-.js .mask.in{opacity:1}
-.js .kicker::before{transform:none!important}
-.js .devices li.rvx{transform:none!important;transition:opacity .6s ease!important}
+.js .devices li.rvx{opacity:0;transform:translateY(20px)!important}
+.js .devices li.rvx.in{opacity:1;transform:none!important;transition:opacity .8s var(--soft) calc(var(--d) * 80ms),transform .9s var(--soft) calc(var(--d) * 80ms),color .6s var(--soft)!important}
+.js .devices li.rvx.in.act{transform:translateX(-8px)!important}
+html[dir="ltr"].js .devices li.rvx.in.act{transform:translateX(8px)!important}
+.devices li .bar{transition:transform .8s var(--soft)!important}
+/* "this is the full list": words brighten as it scrolls into view, never darker than readable */
+.js .statement span{color:rgba(242,244,248,.55)!important;transition:color .6s var(--soft)!important}
+.js .statement span.lit{color:var(--paper)!important}
+.js .statement span.lit.hl{color:var(--go)!important}
+.js .stop .place{opacity:.7;transition:opacity .7s var(--soft)}
+.js .stop.hit .place{opacity:1}
+/* job photos: a soft fade and a slight zoom-out instead of the hard cover */
 .case .frame::before{display:none!important}
-.js .reel>.frame{transform:none!important;opacity:1!important}
-.reel.hint>.frame{animation:none!important}
-.js .pretty img{transform:rotate(var(--r,0deg))!important;transition:opacity .6s ease!important}
-.js .intro{transform:none}
-.ready .intro,html:not(.js) .intro{animation:calmIn .7s ease both!important;animation-delay:calc(var(--i,0) * 80ms + 100ms)!important}
-.ready .h1 .a>span,html:not(.js) .h1 .a>span,.js .h1 .a>span{transform:none!important;animation:none!important}
-.js .rot-line{opacity:1!important;animation:none!important}
-@keyframes calmIn{from{opacity:0}to{opacity:1}}
-/* headline word changes with a soft fade and a small rise, all letters together */
-.rot.in .c{animation:calmWordIn .6s ease both!important;animation-delay:0s!important}
-.rot.leaving .c{animation:calmWordOut .35s ease both!important;animation-delay:0s!important}
-@keyframes calmWordIn{from{opacity:0;transform:translateY(18%)}to{opacity:1;transform:none}}
-@keyframes calmWordOut{from{opacity:1}to{opacity:0;transform:translateY(-12%)}}
+.js .case .frame>img{opacity:0;scale:1.06;transition:opacity 1s var(--soft) calc(var(--d,0) * 100ms + .15s),scale 1.4s var(--soft) calc(var(--d,0) * 100ms + .15s)}
+.js .case.in .frame>img,.js .case.in .frame figure>img{opacity:1;scale:1}
+.js .case .duo figure>img{opacity:0;transition:opacity 1s var(--soft) .2s}
+.js .reel>.frame{transform:scale(.97)!important;opacity:.75!important;transition:transform .6s var(--soft),opacity .6s var(--soft)!important}
+.js .reel>.frame.on{transform:none!important;opacity:1!important}
+.js .pretty img{transform:translateY(16px) rotate(var(--r,0deg)) scale(.9)!important;transition:transform .9s var(--soft) calc(var(--k,0) * 120ms),opacity .8s var(--soft) calc(var(--k,0) * 120ms)!important}
+.js .pretty.in img{transform:rotate(var(--r,0deg))!important}
+.js .side .plus{transform:scale(.4);opacity:0;transition:transform .8s var(--soft) .3s,opacity .6s var(--soft) .3s}
+.js .side.in .plus{transform:none;opacity:1}
+.top .brand [data-t]{white-space:nowrap}
+@media (prefers-reduced-motion:reduce){
+  .js .intro,.js .h1 .a>span,.js .rot-line,.js .rv,.js .pop,.js .mask .wd>i,.js .devices li.rvx,.js .case .frame>img,.js .case .duo figure>img,.js .pretty img,.js .side .plus,.chip{opacity:1!important;transform:none!important;scale:1!important;animation:none!important}
+  .mesh i,.band-track,.btn-wa.shine::before{animation:none!important}
+}
+.paused .mesh i,.paused .band-track,.paused .btn-wa.shine::before{animation-play-state:paused!important}
+
 /* menu */
 .menu{position:relative}
 .menu summary{list-style:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;cursor:pointer;
@@ -1237,7 +1263,7 @@ html:not(.js) .h1 .a>span{animation:lineIn .9s var(--ease) .15s both}
   }
   function startRot(){
     clearInterval(rotTimer);
-    if(!reduce && !paused && heroVisible && rotWords.length > 1) rotTimer = setInterval(nextWord, 4200);
+    if(!reduce && !paused && heroVisible && rotWords.length > 1) rotTimer = setInterval(nextWord, 3600);
   }
   // there is only ever ONE word in the page: the old one leaves, then its text is replaced
   function nextWord(){
@@ -1358,7 +1384,7 @@ html:not(.js) .h1 .a>span{animation:lineIn .9s var(--ease) .15s both}
   var ticking = false, lastY = window.scrollY, skT = 0;
   var heroEl = $("#hero"), heroWrap = $("#hero .wrap"), bandEl = $(".band");
   // a section "rises" (starts a little smaller) only over a dark section: over a light one the page colour would show at its sides
-  var sheets = [].filter(function(sh){
+  var sheets = $$(".sheet").filter(function(sh){
     var pv = sh.previousElementSibling;
     while(pv && (pv.tagName !== "SECTION" || pv.hidden)) pv = pv.previousElementSibling;
     return pv && pv.classList.contains("dark");
@@ -1384,7 +1410,7 @@ html:not(.js) .h1 .a>span{animation:lineIn .9s var(--ease) .15s both}
     sheets.forEach(function(sh){
       if(still){ sh.style.transform = ""; return; }
       var sp0 = clamp((vh0 - sh.getBoundingClientRect().top) / (vh0 * .55));
-      sh.style.transform = sp0 >= 1 ? "" : "scale(" + (.9 + .1 * sp0).toFixed(4) + ")";
+      sh.style.transform = sp0 >= 1 ? "" : "scale(" + (.95 + .05 * sp0).toFixed(4) + ")";
     });
     // before/after frames: the "after" photo is uncovered while the frame crosses the screen
     galScans.forEach(function(sc){
@@ -1525,7 +1551,7 @@ html:not(.js) .h1 .a>span{animation:lineIn .9s var(--ease) .15s both}
       }); }, {rootMargin: "600px 0px"});
       galScans.forEach(function(sc){ pre.observe(sc.closest(".case")); });
     } else galScans.forEach(function(sc){ $$("img", sc).forEach(function(im){ im.loading = "eager"; }); });
-    galPar = [];
+    galPar = reduce ? [] : $$(".case>figure.frame", list);
     galPar.forEach(function(f){ f.classList.add("par"); });
 
     // enlarge: only where the browser has a real modal dialog
