@@ -35,7 +35,11 @@ save() {
   for i in 1 2 3 4; do git pull -q --rebase -X theirs origin shadow-data 2>/dev/null; git push -q origin shadow-data && break; sleep $((i*5)); done
   cd $REPO
 }
-( while true; do sleep 600; save; done ) &
+strat() {   # strategy bots 33+ (user 12-03): every 10 min during the session, own rules, sends nothing
+  local hm=$(TZ=America/New_York date +%H%M)
+  if [ "$hm" -ge 0935 ] && [ "$hm" -le 1615 ]; then (cd /tmp && timeout 480 python3 $BASE/shadow/strat_bots.py $OUT --live > /dev/null 2>&1); fi
+}
+( while true; do sleep 600; strat; save; done ) &
 SAVER=$!
 
 if [ "$HM" -lt 1330 ]; then
@@ -55,6 +59,7 @@ else
   python3 $BASE/shadow/shadow_eod.py $REPO
   (cd /tmp && python3 $BASE/shadow/limit_check.py)
   (cd /tmp && python3 $BASE/shadow/board_eod.py)
+  (cd /tmp && python3 $BASE/shadow/strat_bots.py $OUT --live)
 fi
 kill $SAVER 2>/dev/null
 save
