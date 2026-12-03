@@ -72,11 +72,10 @@ def signals(tk, b):
                 if h[a:z + 1].max() <= h[p] and v[a:z + 1].mean() < v[max(0, p - 2):p + 1].mean() and l[a:z + 1].min() > (h[p] + base) / 2:
                     fh = h[a:z + 1].max()
                     if h[z + 1] > fh: e = max(fh, o[z + 1]); st = l[a:z + 1].min(); put('FLAG', z + 1, e, st, e + 2 * (e - st)); break
-    if pc == pc and o[0] < pc:  # R2G
-        for i in range(1, len(c)):
-            if tm[i] > 660: break
-            if h[i] > pc and h[:i].max() <= pc:
-                e = max(pc, o[i]); st = cap(e, l[:i].min()); put('R2G', i, e, st, e + 2 * (e - st)); break
+    for i in range(2, len(c)):  # R2G vs the day's OPEN (12-03: gap-up universe, so the reference is o0, not prev close)
+        if tm[i] > 660: break
+        if (c[1:i] < o[0]).any() and h[i] > o[0] and h[i - 1] <= o[0] and c[i - 1] < o[0]:
+            e = max(o[0], o[i]); st = cap(e, l[:i].min()); put('R2G', i, e, st, e + 2 * (e - st)); break
     if gap == gap and gap >= 0.05:  # FIRSTPB
         for i in range(2, len(c)):
             if tm[i] > 630: break
