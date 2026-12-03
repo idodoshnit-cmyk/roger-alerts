@@ -154,7 +154,7 @@ bot,ticker,signal_time,entry_time,entry,stop,target,result_pct,exit,taken
 40 FLAG,GIXI,11:40,11:45,4.1299,4.0,4.3897,-3.35,stop,0
 40 FLAG,JYD,11:25,11:45,1.9,1.84,2.02,-3.36,stop,0
 34 ORB15,HLP,11:40,11:50,3.41,3.21,,-6.07,stop,0
-35 ORB30,HLP,11:40,11:50,3.41,3.1,,-7.24,open,0
+35 ORB30,HLP,11:40,11:50,3.41,3.1,,-6.65,close,0
 40 FLAG,LICN,11:45,11:50,2.23,2.17,2.35,-2.89,stop,0
 34 ORB15,SAIQ,11:45,11:50,3.48,3.132,,2.1,close,0
 35 ORB30,SAIQ,11:45,11:50,3.48,3.132,,2.1,close,0
@@ -179,7 +179,7 @@ bot,ticker,signal_time,entry_time,entry,stop,target,result_pct,exit,taken
 43 ELEPHANT,OGG,13:20,13:25,2.1888,2.1844,2.1976,-0.4,stop,0
 43 ELEPHANT,EDBL,13:40,13:45,3.0,2.895,3.21,6.8,target,0
 40 FLAG,LAES,13:40,13:45,3.74,3.66,3.9,-2.34,stop,0
-34 ORB15,RC-PC,12:25,13:45,7.21,6.58,,1.33,open,0
+34 ORB15,RC-PC,12:25,13:45,7.21,6.58,,-1.73,open,0
 43 ELEPHANT,BTQ,13:50,13:55,3.31,3.24005,3.4499,-2.31,stop,0
 34 ORB15,QNC,13:55,14:00,1.92,1.728,,-0.2,close,0
 35 ORB30,QNC,13:55,14:00,1.92,1.728,,-0.2,close,0
