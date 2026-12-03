@@ -27,7 +27,7 @@ def signals(tk, b):
     if not (pc == pc and gap >= 0.05 and 1 <= price <= 20): return {}  # live universe: 5%+ gap, open $1-20 (spec 12-03)
     S = {}
     def put(bot, i, e, st, tg):
-        if bot in S or i >= len(c) or tm[i] >= 955 or not (st < e): return  # no entry on the 15:55 exit bar; stop must be below entry
+        if bot in S or i >= len(c) or tm[i] >= 955 or not (st < e) or (e - st) / e > 0.1001: return  # 12-03: skip risk >10% (tight-risk rule of the 2R methods)  # no entry on the 15:55 exit bar; stop must be below entry
         S[bot] = (T[i], e, st, tg)
     cap = lambda e, st: max(st, e * 0.90)
     # ORB5
