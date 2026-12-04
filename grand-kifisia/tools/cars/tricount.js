@@ -1,0 +1,8 @@
+// team:cars: triangle budget per vehicle type (near / far LOD) without a browser. node tools/cars/tricount.js [gameDir]
+const fs=require('fs'),path=require('path'),vm=require('vm');const ROOT=path.resolve(__dirname,'../..');const G=process.argv[2]||path.join(ROOT,'work/cars/gk3');
+global.THREE=require(path.join(ROOT,'npm/package/build/three.cjs'));
+const ctx=vm.createContext(Object.assign(Object.create(null),{THREE:global.THREE,console,Math,performance:{now:()=>0},document:{getElementById:()=>new Proxy({style:{},classList:{add(){},remove(){},toggle(){}}},{get:(t,k)=>k in t?t[k]:()=>{}}),addEventListener(){},querySelector:()=>null,createElement:()=>({getContext:()=>new Proxy({},{get:()=>()=>({data:new Uint8ClampedArray(64*128*4)})}),width:0,height:0})},window:{addEventListener(){},innerWidth:800,innerHeight:600},addEventListener(){},innerWidth:800,innerHeight:600,navigator:{userAgent:''},localStorage:{getItem:()=>null,setItem(){}}}));
+vm.runInContext(fs.readFileSync(path.join(G,'js/00_core.js'),'utf8').split('\n').slice(0,8).join('\n')+'\nconst C1=[1,1,1];function terr(){return 0}'+'\n;'+fs.readFileSync(path.join(G,'js/70_vehicles.js'),'utf8')+`
+;var __out=[];for(const k in CARTYPES){const S=CARTYPES[k];if(S.model)continue;try{let n=0,f=0;if(S.build){const g=S.build(S);n=(g.body||g.near||g).index?((g.body||g.near||g).index.count/3):0}else{const a=buildCarGeo(S,false),b=buildCarGeo(S,true);n=a.body.index.count/3+(a.glass?a.glass.index.count/3:0);f=b.body.index.count/3}__out.push(k+' near '+n+' far '+f)}catch(e){__out.push(k+' ERR '+e.message)}}
+try{__out.push('wheel '+wheelGeo(5).index.count/3)}catch(e){__out.push('wheel ERR '+e.message)}`,ctx);
+console.log(ctx.__out.join('\n'));

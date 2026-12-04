@@ -642,11 +642,11 @@ const CAT2TPL={cafe:'cafe',coffee:'cafe',tea:'cafe',ice_cream:'cafe',bar:'bar',p
   optician:'optician',pharmacy:'pharmacy',chemist:'pharmacy',medical_supply:'pharmacy',
   bank:'bank',bureau_de_change:'bank',money_exchange:'bank',estate_agent:'office',travel_agent:'office',travel:'office',accountant:'office',insurance:'office',lawyer:'office',
   doctors:'office',clinic:'office',dentist:'office',energy_supplier:'office',post_courier:'office',post_office:'office',diplomatic:'office',driving_school:'office',
-  supermarket:'minimarket',convenience:'minimarket',greengrocer:'minimarket',butcher:'minimarket',wine:'minimarket',wine_spirits:'minimarket',alcohol:'minimarket',kiosk:'minimarket',kiosk_tobacco_betting:'minimarket',tobacco:'minimarket',e_cigarette:'minimarket','e-cigarette':'minimarket',
+  supermarket:'minimarket',convenience:'minimarket',greengrocer:'minimarket',butcher:'minimarket',wine:'minimarket',wine_spirits:'minimarket',alcohol:'minimarket',kiosk:'minimarket',kiosk_tobacco_betting:'minimarket',lottery:'minimarket',bookmaker:'minimarket',tobacco:'minimarket',e_cigarette:'minimarket','e-cigarette':'minimarket',
   books:'books',bookshop:'books',stationery:'books',newsagent:'books',music:'books',
   electronics:'electronics',mobile_phone:'electronics',telecom:'electronics',computer:'electronics',electronics_repair:'electronics',repair:'electronics',photo:'electronics',camera:'electronics',
   gallery:'gallery',art:'gallery',arts_centre:'gallery',museum:'gallery',crafts_hobby:'gallery',frame:'gallery',
-  hotel:'hotel',guest_house:'hotel',home:'home',services:'office',shop:'generic',bags:'shoes',coffee_tea:'cafe',finance:'bank',health_shop:'pharmacy',tickets:'office',betting:'minimarket',department_store:'clothes',florist:'home',
+  hotel:'hotel',guest_house:'hotel',home:'home',services:'office',shop:'generic',bags:'shoes',coffee_tea:'cafe',finance:'bank',health_shop:'pharmacy',tickets:'office',betting:'minimarket',lottery:'minimarket',bookmaker:'minimarket',department_store:'clothes',florist:'home',
   interior_decoration:'home',home_decor:'home',furniture:'home',bed:'home',bathroom_furnishing:'home',carpets:'home',houseware:'home',gift:'home',gifts:'home',florist:'home',toys:'home',pet:'home',hardware:'home',locksmith:'home',dry_cleaning:'home',laundry:'home'};
 const NOENTER={church:1,atm:1,fuel:1,police:1,funeral:1,place_of_worship:1,parking:1,bowling:0};
 /* plausible menus / price lists by template (euro). Real lists from gk3/data/shops.json win when the shop has them. */
@@ -663,8 +663,9 @@ const MENUS={
   salon:['Price list',[['Haircut',25],['Wash & blow-dry',20],['Beard trim',12],['Colour',55],['Manicure',18],['Pedicure',25]]],
   optician:['Shop',[['Sunglasses',140],['Reading glasses',45],['Frames',180],['Contact lenses (month)',35],['Eye test',20],['Lens cleaning kit',8]]],
   pharmacy:['Pharmacy',[['Paracetamol 500 mg',2.8],['Sun cream SPF50',16.5],['Plasters',3.9],['Vitamin C',7.5],['Throat lozenges',5.2],['Hand sanitiser',3.5],['Water 0.5 l',0.5]]],
-  bank:['Services',[['Withdraw €20',0],['Withdraw €50',0],['Ask about an account',0]]],
-  office:['Front desk',[['Ask for information',0],['Book an appointment',0]]],
+  bank:['Services',[['Pay a utility bill (fee)',1.5],['Currency exchange (fee)',3],['Bank certificate',5],['Replacement debit card',10]]],
+  office:['Front desk',[['Photocopies',1],['Book an appointment (deposit)',20],['Bottle of water',0.5]]],
+  'c:betting':['ΟΠΑΠ',[['Joker ticket',1.5],['Lotto ticket',1.0],['Kino ticket',1.0],['Scratch card',2.0],['Pame Stoixima slip',2.0],['Newspaper',2.0]]],
   minimarket:['Shop',[['Water 0.5 l',0.5],['Soft drink 330 ml',1.3],['Crisps',1.8],['Chocolate bar',1.5],['Ice cream',2.2],['Sandwich',3.2],['Chewing gum',1.2],['Newspaper',2.0]]],
   books:['Shop',[['Paperback',12.9],['Notebook',4.5],['Pen set',6.0],['Map of Athens',7.5],['Comic',8.9],['Magazine',4.0]]],
   electronics:['Shop',[['Phone case',19],['Charging cable',15],['Earbuds',49],['Power bank',29],['Screen protector',12],['SIM card',5]]],
@@ -672,8 +673,10 @@ const MENUS={
   hotel:['Reception',[['Coffee at the lobby bar',4.5],['Fresh orange juice',5.5],['Club sandwich',14],['Room for one night',160]]],
   home:['Shop',[['Scented candle',18],['Cushion',29],['Vase',39],['Picture frame',15],['Bouquet',25],['Gift wrap',3]]],
   generic:['Shop',[['Small item',5],['Gift',15],['Bag',2]]]};
+MENUS.hondos=['Hondos Center',[['Korres Greek Yoghurt cream',19.9],['Apivita shampoo',9.5],['Lancôme mascara',33],['Estée Lauder Double Wear',48],['Dior Sauvage EDT 60 ml',92],['La Roche-Posay SPF50',21.5],['Gift wrap',0.5]]];
+MENUS['c:lottery']=MENUS['c:bookmaker']=MENUS['c:betting'];
 function normName(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9Ͱ-Ͽ]+/g,'')}
-function makeMenu(def){const base=MENUS[def.tpl]||MENUS.generic;let items=null;
+function makeMenu(def){const base=(def.menuKey&&MENUS[def.menuKey])||(def.cat&&MENUS['c:'+def.cat])||MENUS[def.tpl]||MENUS.generic;let items=null;
   if(def.special&&typeof SHOPS!=='undefined'&&SHOPS[def.key])items=SHOPS[def.key].items.map(i=>i.slice());
   if(def.data&&Array.isArray(def.data.items)&&def.data.items.length){const tag=items&&items.find(i=>i[2])?items.find(i=>i[2])[2]:'';items=def.data.items.filter(i=>i&&i[0]&&isFinite(i[1])).map(i=>{const it=[String(i[0]),+i[1]];if(def.key==='mythos'&&/gyro|souvlaki|skewer|kebab|pita|plate|tortilla|bowl/i.test(it[0]))it.push('gyro');return it})}
   if(!items)items=base[1].map(i=>i.slice());
@@ -706,7 +709,7 @@ function buildDoorsPois(){indexEdges();const DATA=(IN.shopsData&&IN.shopsData.sh
 function buildDoors(){if(typeof MAP==='undefined'||!MAP||!MAP.buildings)return;if(Array.isArray(MAP.pois)&&MAP.pois.length&&MAP.pois[0].fx!=null)return buildDoorsPois();indexEdges();
   const DATA=(IN.shopsData&&IN.shopsData.shops)||[],byName=new Map();for(const s of DATA){const k=normName(s.nameLatin||s.name);if(!byName.has(k))byName.set(k,[]);byName.get(k).push(s);const k2=normName(s.name);if(k2!==k){if(!byName.has(k2))byName.set(k2,[]);byName.get(k2).push(s)}}
   const used=new Set(),findData=(name,x,z,r)=>{const q=byName.get(normName(name));if(!q)return null;let best=null,bd=r||60;for(const s of q){if(s.x==null)continue;const d=Math.hypot(s.x-x,s.z-z);if(d<bd){bd=d;best=s}}return best};
-  const mk=(o)=>{const def=register(o);const d={def,px:o.door.x+o.door.nx*0.85,pz:o.door.z+o.door.nz*0.85,verb:o.special?'Enter':'Enter'};addDoor(d);return def};
+  const mk=(o)=>{if(!o.special&&/hondos/i.test(o.name||'')&&TPL.hondosB){o.plan=TPL.hondosB.plan;o.build=TPL.hondosB.build;o.tpl='cosmetics';o.menuKey='hondos'}const def=register(o);const d={def,px:o.door.x+o.door.nx*0.85,pz:o.door.z+o.door.nz*0.85,verb:o.special?'Enter':'Enter'};addDoor(d);return def};
   /* 1. the five specials + Sephora/Hondos are handled in their own files (SPECIALS) */
   for(const sp of SPECIALS){const s=MAP.special&&MAP.special[sp.key];if(!s)continue;const data=sp.find?DATA.find(sp.find):null;if(data)used.add(data);
     mk(Object.assign({},sp,{door:{x:s.door[0],z:s.door[1],nx:s.nx,nz:s.nz},data,special:true,w:sp.w||8,d:sp.d||14}))}
@@ -776,7 +779,8 @@ function genericPlan(def,r){const td=def.special?null:tplData(def),dmax=td&&td.u
   const t=def.tpl;let counter,side=0;
   if(t==='cafe'||t==='bakery'||t==='bar'||t==='pharmacy'||t==='minimarket'){side=dx>0?-1:1;/* counter along the side wall away from the door */}
   const cz=-D+1.25;counter=side?[side>0?x1-1.9:x0+1.9,cl(-D*0.55,-D+1.6,-2.4)]:[cl(-dx*0.3,x0+1.2,x1-1.2),cz+0.75];
-  if(t==='minimarket'||t==='supermarket'){side=dx>0?-1:1;counter=[dx+side*1.6,-2.0]}
+  /* the till stands >= 2.9 m from the 'Leave' spot so the two prompts never overlap (game radius 2.6 m) */
+  if(t==='minimarket'||t==='supermarket'){side=dx>0?-1:1;counter=[dx+side*0.85,-Math.max(2.2,Math.min(3.4,D-3.0))]}
   return{W,D,h,x0,x1,door:[dx,dw],counter,side,bounds:{x0,x1,z0:-D,z1:0,h}}}
 /* staff spec: tinted street avatar or a role avatar */
 function staffSpec(r,tint){const ids=['f02','m07','f08','m03','f12','m11','f05','m09'];return{av:ids[r.i(0,ids.length-1)],tint:tint||['#1b1b1d','#1b1b1d'],scale:r.r(0.97,1.03)}}
@@ -848,10 +852,10 @@ const FILL={
   office(def,r,P,st){const {W,D,x0,x1}=P;const n=Math.max(1,Math.min(3,Math.floor((D-3)/2.4)));for(let i=0;i<n;i++){const z=-2.8-i*2.4,x=i%2?x1-1.2:x0+1.2;table(x,z,{w:1.4,d:0.75,top:M('wood_fine'),legs:4,base:'#2a2a2c'});X.L.push(x,0.75,z-0.15,0);monitor(0,0,0,0);X.L.pop();
       chair(x,z-0.7,0,{style:'metal',seat:'#2a2a2c'});chair(x-0.35,z+0.65,PI,{style:'metal',seat:st.acc});chair(x+0.35,z+0.65,PI,{style:'metal',seat:st.acc});if(i===0)person(staffSpec(r,['#3a3f46','#1b1b1d']),x,z-0.7,0,'sit_table',{seatH:0.45})}
     P.counter=[x0+1.2,-2.8+0.95];pictures(P,r);plant(x1-0.5,-1.0)},
-  minimarket(def,r,P,st){const {W,D,x0,x1}=P;const [dx]=P.door;const side=P.side;const cX=dx+side*1.6;counter(cX,-2.2,1.6,side>0?-PI/2:PI/2,{h:0.95,front:st.cf,top:st.ct});till(cX,0.95,-2.0,side>0?-PI/2:PI/2);person(staffSpec(r,[st.acc,'#1b1b1d']),cX+side*0.7,-2.2,side>0?-PI/2:PI/2,'idle',null);X.ppl[X.ppl.length-1].look=true;P.counter=[cX-side*0.75,-2.2];
+  minimarket(def,r,P,st){const {W,D,x0,x1}=P;const [dx]=P.door;const side=P.side;const cX=dx+side*1.6,cz=P.counter[1];counter(cX,cz,1.6,side>0?-PI/2:PI/2,{h:0.95,front:st.cf,top:st.ct});till(cX,0.95,cz+0.2,side>0?-PI/2:PI/2);person(staffSpec(r,[st.acc,'#1b1b1d']),cX+side*0.7,cz,side>0?-PI/2:PI/2,'idle',null);X.ppl[X.ppl.length-1].look=true;P.counter=[cX-side*0.75,cz];
     fridge(side>0?x0+0.45:x1-0.45,-D/2-0.4,Math.min(3.6,D-4),side>0?PI/2:-PI/2,{label:'COLD DRINKS',header:st.acc});
-    const nA=Math.max(1,Math.floor((W-1.6)/1.9));for(let i=0;i<nA;i++){const x=x0+0.9+(W-1.8)*(i+0.5)/nA;if(Math.abs(x-cX)<1.2&&nA<2)continue;shelving(x,-D/2-1.0,Math.min(D-5,6),PI/2,{h:1.6,n:4,d:0.8})}
-    shelving(0,-D+0.3,W-1.2,0,{wall:true,d:0.45,n:5});/* gum and sweets on the counter */X.L.box(cX,0.95,-2.65,0.4,0.25,0.25,WH,SUB('labels',8,r.i(0,63)),{fit:[1,1],ry:side>0?-PI/2:PI/2})},
+    const zA=cz-1.0,zB=-D+1.1;const nA=Math.max(1,Math.floor((W-1.6)/1.9));if(zA-zB>1.2)for(let i=0;i<nA;i++){const x=x0+0.9+(W-1.8)*(i+0.5)/nA;if(Math.abs(x-cX)<1.2&&nA<2)continue;shelving(x,(zA+zB)/2,Math.min(zA-zB,6),PI/2,{h:1.6,n:4,d:0.8})}
+    shelving(0,-D+0.3,W-1.2,0,{wall:true,d:0.45,n:5});/* gum and sweets on the counter */X.L.box(cX,0.95,cz-0.45,0.4,0.25,0.25,WH,SUB('labels',8,r.i(0,63)),{fit:[1,1],ry:side>0?-PI/2:PI/2})},
   books(def,r,P,st){const {W,D,x0,x1}=P;const c=serviceCounter(P,st,{len:1.6,h:1.0});staffAt(c,r,staffSpec(r),'idle');spineWall(x0+0.17,-D/2+0.6,D-3,PI/2,{n:6});spineWall(x1-0.17,-D/2+0.6,D-3,-PI/2,{n:6});
     for(let z=-2.4;z>-D+3;z-=2.4)displayTable(0,z,Math.min(1.5,W-2.8),0.9,0,{kind:'book',n:12,h:0.78,hex:'#6b4a2e',tile:'walnut'});armchair(x1-1.0,-D+2.6,-PI*0.75,{hex:'#6b3f22'});rug(0,-D*0.5,Math.min(2,W-2),2.6,0,1)},
   electronics(def,r,P,st){const {W,D,x0,x1}=P;const c=serviceCounter(P,st,{len:2.2,h:1.0});staffAt(c,r,staffSpec(r,['#1b4f9c','#1b1b1d']),'idle');
@@ -1038,8 +1042,9 @@ function mythosBuild(def,r){const L=X.L,B=X.B;const {x0,x1,d1,gx0,gx1,gz0,gz1,h1
   for(const z of bzs){L.box((gx0+gx1)/2,h2-0.25,z,gx1-gx0,0.25,0.2,pc,pt,{f:'xXzZb'});for(let x=gx0+0.6;x<gx1-0.3;x+=1.1){L.cyl(x,h2-0.27,z,0.15,0.15,0.02,14,hx('#f4f2ee'),SEMI,{capB:true});L.ball(x,h2-0.32,z,0.04,0.045,0.04,8,5,hx('#ffe2b0'),EMIT,{gl:1})}}
   for(const x of bxs)L.box(x,h2-0.25,(gz0+gz1)/2,0.2,0.25,gz0-gz1,pc,pt,{f:'xXzZb'});
   for(const x of[gx0+3.25,gx0+6.4])for(const z of[gz0-3.5,gz0-6.9,gz0-10.3]){L.box(x,0,z,0.2,h2-0.25,0.2,pc,pt);colBox(x,z,0.24,0.24,0);for(const s of[-1,1]){/* knee braces 10 x 10 cm at 45 degrees, both ways */L.push(x,h2-0.62,z+s*0.3,0,s*PI/4);L.box(0,-0.42,0,0.1,0.84,0.1,pc,pt,{f:'xXzZb'});L.pop();L.push(x+s*0.3,h2-0.62,z,0,0,-s*PI/4);L.box(0,-0.42,0,0.1,0.84,0.1,pc,pt,{f:'xXzZb'});L.pop()}}
-  for(let i=0;i<bzs.length-1;i++){const za=bzs[i],zb=bzs[i+1],n=4;for(let k=0;k<n;k++){const z0=za+(zb-za)*k/n,z1=za+(zb-za)*(k+1)/n,s0=Math.sin(k/n*PI)*0.12,s1=Math.sin((k+1)/n*PI)*0.12;
-      L.quad([gx0,h2-0.25-s1,z1],[gx1,h2-0.25-s1,z1],[gx1,h2-0.25-s0,z0],[gx0,h2-0.25-s0,z0],[0,z1/0.5],[(gx1-gx0)/0.5,z1/0.5],[(gx1-gx0)/0.5,z0/0.5],[0,z0/0.5],hx('#e2d4bc'),MA('fabric'))}}
+  for(let i=0;i<bzs.length-1;i++){const za=bzs[i],zb=bzs[i+1],n=4;for(let k=0;k<n;k++){const z0=za+(zb-za)*k/n,z1=za+(zb-za)*(k+1)/n,s0=Math.sin(k/n*PI)*0.1,s1=Math.sin((k+1)/n*PI)*0.1;
+      /* the canvas is fixed on TOP of the beams and sags 10 cm between them: the beams (25 cm) stay visible under it */
+      L.quad([gx0,h2-0.01-s1,z1],[gx1,h2-0.01-s1,z1],[gx1,h2-0.01-s0,z0],[gx0,h2-0.01-s0,z0],[0,z1/0.5],[(gx1-gx0)/0.5,z1/0.5],[(gx1-gx0)/0.5,z0/0.5],[0,z0/0.5],hx('#e2d4bc'),MA('fabric'))}}
   L.grid(gx0,gz1,gx1,gz0,h2,2,hx('#2a2420'),FLAT,{up:-1});
   for(let z=gz0-1.7;z>gz1;z-=3.4)pool(0,2.6,z,'#ffd7a0',0.55,4.5);for(let z=gz0-1.7;z>gz1;z-=3.4)pool(-3,2.6,z,'#ffd7a0',0.45,3.8);
   /* wall lights + sepia photographs of old Kifisia on the west wall */
@@ -1099,7 +1104,8 @@ function shell(P,o){const [dx,dw]=P.door,win=o.win||winsFor(P,dx,dw,o.wy0==null?
   frontage({door:{x:dx,w:dw,h:o.dh||2.3},win,frame:o.frame||'#1c1c1e',bars:o.bars,seed:o.seed});return win}
 /* ---------------- STARBUCKS ---------------- */
 TPL.sbux={plan:()=>pl(6.4,13.8,3.0,-1.2,1.6,[0.75,-4.0]),build(def,r){const P=def.local,L=X.L;
-  /* research §2.3: dark-oiled oak boards, old red brick to 1.2 m, stained timber boarding above, exposed joists */shell(P,{floor:['@fl_wood','#6e4e37'],wall:['pine','#a88664'],wains:{h:1.2,tile:'@brick',hex:'#94553a',rail:false},ceil:['@oak','#b8946e'],frame:'#2a2018',seed:def.seed});
+  /* research §2.3: dark-oiled oak boards, old red brick to 1.2 m, stained timber boarding above, exposed joists */shell(P,{floor:['@fl_wood','#6e4e37'],wall:['@plaster','#e6d7bd'],wains:{h:1.2,tile:'@brick',hex:'#94553a',rail:false},ceil:['@oak','#c7a47c'],frame:'#2a2018',seed:def.seed});
+  /* half-timbering of the old stable: dark posts + a rail at 1.2 m and at the ceiling on both long walls */for(const sx of[P.x0+0.03,P.x1-0.03]){for(let z=-0.9;z>-P.D+0.3;z-=1.8)L.box(sx,1.2,z,0.07,P.h-1.2,0.14,hx('#4a3426'),M('wood_dark'));L.box(sx,1.17,-P.D/2,0.08,0.06,P.D,hx('#4a3426'),M('wood_dark'));L.box(sx,P.h-0.1,-P.D/2,0.08,0.1,P.D,hx('#4a3426'),M('wood_dark'))}
   L.wall(P.x0,-P.D+0.01,P.x1,-P.D+0.01,0,P.h,hx('#94553a'),MA('brick'),{});/* back wall brick */
   for(let z=-0.5;z>-P.D;z-=0.7)L.box(0,P.h-0.16,z,P.W,0.16,0.1,hx('#5a4030'),MA('wood_dark'),{f:'zZb'});/* exposed joists */
   /* bar: front counter (vertical dark slats, dark stone top), vitrine at the till, back counter with 2 espresso machines */
@@ -1107,7 +1113,7 @@ TPL.sbux={plan:()=>pl(6.4,13.8,3.0,-1.2,1.6,[0.75,-4.0]),build(def,r){const P=de
   counter(cx,-8.15,4.6,-PI/2,{h:1.05,d:0.75,front:['slats','#4a3426'],top:['marble','#3a3a3a']});seg(cx-0.375,-10.45,P.x1,-10.45);seg(cx,-3.5,cx,-3.0);
   counter(2.9,-7.0,7.0,-PI/2,{h:0.92,d:0.55,front:['wood_dark','#ffffff'],top:['steel','#ffffff']});
   coffeeMachine(2.9,0.92,-5.4,-PI/2,{w:0.85});coffeeMachine(2.9,0.92,-7.4,-PI/2,{w:0.85});
-  for(let k=0;k<3;k++){const y=1.55+k*0.35;L.box(3.05,y,-6.6,0.25,0.025,5.6,hx('#4a3426'),M('wood_dark'));for(let z=-4.0;z>-9.2;z-=0.16)cup(3.05,y+0.025,z,{hex:k===1?'#ffffff':'#f2efe8',lid:'#ffffff'})}
+  for(let k=0;k<2;k++){const y=1.6+k*0.4;L.box(3.05,y,-6.6,0.25,0.025,5.6,hx('#4a3426'),M('wood_dark'));for(let z=-4.1;z>-9.2;z-=0.34){const c=['#ffffff','#1e6b57','#2b2b2b','#d9c7a8'][(k*3+Math.round(z*3))&3];cup(3.05,y+0.025,z,{hex:c,lid:c})}}
   till(cx-0.02,1.05,-3.9,-PI/2,{scr:5});textPanel(cx-0.39,0.8,-3.95,0.62,0.16,'ORDER HERE',{bg:'#1e6b57',fg:'#ffffff',ppm:300,ry:-PI/2});
   textPanel(cx-0.39,1.3,-9.7,0.5,0.14,'PICK-UP',{bg:'#2b2b2b',fg:'#ffffff',ppm:300,ry:-PI/2});for(let k=0;k<3;k++)cup(cx-0.1,1.05,-9.4-k*0.12,{hex:'#ffffff',lid:'#1b1b1b'});
   /* chalk menu board above the back counter */const m=def.menu.items;menuBoard(P.x1-0.02,2.45,-6.6,2.4,0.7,-PI/2,{cols:[{title:'Espresso',rows:m.slice(0,Math.ceil(m.length/2))},{title:'Cold & Food',rows:m.slice(Math.ceil(m.length/2))}],bg:'#20201e',ac:'#f2efe6',fg:'#e8e4da',pc:'#f2efe6',fam:F_SERIF});
@@ -1203,12 +1209,32 @@ TPL.sephB={plan:()=>pl(7.5,16,3.2,0,1.9,[1.9,-11.1]),build(def,r){const P=def.lo
   textPanel(0,2.8,-P.D+0.03,2.4,0.4,'SEPHORA',{fg:'#000',ppm:220,fam:F_SANS});
   const uni=['#111111','#111111'];person({av:'f11',tint:uni},1.9,-12.75,0,'idle',null);X.ppl[X.ppl.length-1].look=true;person({av:'f03',tint:uni},-2.0,-8.0,PI/2,'idle',null);
   person(customer(r),-2.6,-5.0,-PI/2,'look_around',null);person(customer(r),2.4,-9.0,PI/2,'idle',null)}};
+/* ---------------- HONDOS CENTER (Kolokotroni 3, Shoppingland arcade) — research §7 / shops.json interiorTemplates.hondos_center_kifisia (chain-typical, inferred) ---------------- */
+TPL.hondosB={plan:(def)=>{const W=cl(def.w||9,8,12),D=cl(def.d||18,14,22),x0=-W/2;return pl(W,D,3.6,0,2.0,[x0+0.7*W,-0.9*D+1.0])},build(def,r){const P=def.local,L=X.L,{W,D,x0,x1,h}=P;
+  shell(P,{floor:['fl_large','#f3f3f1'],wall:['plaster2','#ffffff'],ceil:['ceiling','#ffffff'],frame:'#1c1c1c',seed:def.seed,skirt:'#1c1c1c'});
+  /* left wall: selective fragrances on back-lit glass shelves (v 0.1-0.6) */const fz0=-0.1*D-0.6,fz1=-0.6*D;for(let z=fz0;z>fz1;z-=1.25){shelving(x0+0.25,z,1.2,PI/2,{wall:true,d:0.45,n:5,h:2.4,flat:true,kind:'bottle',hex:'#ffffff',kick:'#1c1c1c'});L.box(x0+0.04,0.35,z,0.02,2.0,1.1,hx('#fff8ec'),EMIT,{gl:0.5,f:'x'});pool(x0+0.6,1.4,z,'#fffaf0',0.3,1.4)}
+  textPanel(x0+0.03,2.85,(fz0+fz1)/2,2.6,0.3,'FRAGRANCES · ΑΡΩΜΑΤΑ',{fg:'#1c1c1c',ry:PI/2,ppm:200,fam:F_SERIF});
+  /* right wall: make-up brand bays with tester trays and lit headers (v 0.1-0.7) */const brands=['ESTĒE LAUDER','LANCÔME','DIOR','SHISEIDO','KORRES','APIVITA','CLINIQUE','LA ROCHE-POSAY'];let bi=def.seed%3;
+  for(let z=-0.1*D-0.6;z>-0.7*D;z-=1.3){shelving(x1-0.25,z,1.2,-PI/2,{wall:true,d:0.45,n:5,h:2.4,flat:true,kind:'jar',hex:'#ffffff',kick:'#1c1c1c'});
+    L.box(x1-0.62,0.9,z,0.3,0.06,1.1,hx('#1c1c1c'),GLOSS);/* tester tray */for(let k=0;k<9;k++)L.cyl(x1-0.62+((k%3)-1)*0.08,0.96,z-0.45+k*0.11,0.012,0.012,0.06,6,hx(['#b0303a','#d89a8a','#7a2430','#e2b6a0','#2b1d1a'][k%5]),GLOSS,{cap:true});
+    textPanel(x1-0.03,2.55,z,1.15,0.2,brands[(bi++)%brands.length],{fg:'#1c1c1c',bg:'#ffffff',ry:-PI/2,ppm:220,fam:F_SERIF});pool(x1-0.6,1.4,z,'#ffffff',0.3,1.4)}
+  /* centre: four white gondolas (pharmacy-cosmetics, hair care, sun care) */const gz=[-0.32*D,-0.55*D];for(const z of gz)for(const x of[-1.5,1.5])shelving(x,z,Math.min(3,0.2*D),PI/2,{h:1.4,n:3,d:1.0,flat:true,kind:(x<0?'box':'jar'),hex:'#ffffff'});
+  textPanel(-1.5,1.62,gz[0]+1.55,0.9,0.16,'SUN CARE',{fg:'#c8102e',ppm:200,fam:F_SANS,w:700});textPanel(1.5,1.62,gz[0]+1.55,0.9,0.16,'DERMOCOSMETICS',{fg:'#1c1c1c',ppm:200,fam:F_SANS,w:700});
+  /* promotion table at the entrance with gift sets, gold trim */table(0,-0.12*D-0.6,{w:1.6,d:0.9,legs:4,top:M('wood_black'),base:'#d4af37',lay:0});for(let k=0;k<10;k++){const c=['#c8102e','#ffffff','#d4af37','#1c1c1c'][k%4];L.box(-0.6+(k%5)*0.3,0.76,-0.12*D-0.8+Math.floor(k/5)*0.4,0.22,0.08+((k*7)%3)*0.05,0.16,hx(c),GLOSS)}
+  /* tills at the back (u 0.7, v 0.9): black gloss, carrier bags, gift wrap */const tx=x0+0.7*W,tz=-0.9*D;counter(tx,tz,3.0,0,{h:1.0,d:0.7,front:['wood_black','#1c1c1c'],top:['wood_black','#1c1c1c']});till(tx-0.7,1.0,tz-0.05,0,{scr:3});till(tx+0.7,1.0,tz-0.05,0,{scr:4});
+  for(let k=0;k<8;k++)L.box(tx-1.2+k*0.34,1.15,-D+0.1,0.28,0.36,0.1,hx(k%2?'#1c1c1c':'#ffffff'),SEMI);L.box(tx,1.62,-D+0.12,1.6,0.04,0.14,hx('#c8102e'),SEMI);
+  /* beauty consultation chair with a lit mirror (u 0.2, v 0.9) */const cx=x0+0.2*W;chair(cx,-0.9*D+0.3,PI,{style:'stool',frame:'#c0c0c0',seat:'#1c1c1c'});mirror(cx,1.25,-D+0.03,0.9,1.1,0,{frame:'#1c1c1c'});for(let k=0;k<6;k++)L.ball(cx-0.5,1.3+k*0.2,-D+0.06,0.03,0.03,0.03,6,4,hx('#fff6e0'),EMIT,{gl:1}),L.ball(cx+0.5,1.3+k*0.2,-D+0.06,0.03,0.03,0.03,6,4,hx('#fff6e0'),EMIT,{gl:1});
+  /* logo on the back wall: white letters on black with a red rule (brand colours inferred, research §7) */L.box(0,h-1.05,-D+0.04,3.2,0.62,0.06,hx('#1c1c1c'),GLOSS,{f:'zxXt'});textPanel(0,h-0.8,-D+0.075,2.9,0.36,'HONDOS CENTER',{fg:'#ffffff',ppm:240,fam:F_SANS,w:700});L.box(0,h-1.02,-D+0.075,2.6,0.03,0.006,hx('#c8102e'),EMIT,{gl:0.6});
+  /* dense recessed downlights, 4000 K */const nx=Math.max(3,Math.round(W/2)),nz=Math.max(5,Math.round(D/2.2));for(let i=0;i<nx;i++)for(let j=0;j<nz;j++)downlight(x0+W*(i+0.5)/nx,h,-D*(j+0.5)/nz,{light:'#f6f4ee',i:0.3,r:0.06});
+  plight(0,h-0.4,-D*0.3,'#f8f6f0',0.6,12);plight(0,h-0.4,-D*0.75,'#f8f6f0',0.55,12);
+  const uni=['#1c1c1c','#1c1c1c'];person({av:'f02',tint:uni},tx-0.7,tz-0.75,0,'idle',null);X.ppl[X.ppl.length-1].look=true;person({av:'f08',tint:uni},x1-1.2,-0.35*D,-PI/2,'idle',null);person({av:'f12',tint:uni},x0+1.2,-0.45*D,PI/2,'idle',null);
+  for(let k=0;k<4;k++)person(customer(r),r.r(x0+1.0,x1-1.0),r.r(-0.75*D,-0.2*D),r.r(-PI,PI),r.p(['look_around','idle','phone']),null)}};
 for(const s of SPECIALS){const T={paul:'paulB',starbucks:'sbux',kfc:'kfcB',super:'abB',sephora:'sephB'}[s.key];if(T){s.plan=TPL[T].plan;s.build=TPL[T].build}}
 
 /* ============================== BOOT ============================== */
 async function boot(){if(IN.booted)return IN.booted;IN.booted=(async()=>{const t0=performance.now();
     const get=u=>fetch(u).then(r=>r.ok?r.json():null).catch(()=>null);const [sh,ce]=await Promise.all([get('data/shops.json'),get('data/census.json'),loadManifest()]);IN.shopsData=sh;IN.census=ce;
-    try{buildDoors()}catch(e){console.error('interiors: doors failed',e)}installHooks();IN.bootMs=Math.round(performance.now()-t0);return DOORS.length})();return IN.booted}
+    const t1=performance.now();try{buildDoors()}catch(e){console.error('interiors: doors failed',e)}installHooks();IN.doorsMs=Math.round(performance.now()-t1);IN.bootMs=Math.round(performance.now()-t0);return DOORS.length})();return IN.booted}
 Object.defineProperty(INTERIORS,'_',{value:{boot,enter,exit,IN,DOORS,TPL,stats:IN.stats,tick:tickCell,L2W,W2L},enumerable:false});
 Object.defineProperty(INTERIORS,'generic',{value:INTERIORS.generic,enumerable:false});
 

@@ -40,3 +40,14 @@
   projector, LED DRL strip; hatch tailgate raked), 72_driving.js (order 13:10: stick low-pass, gentler curve, speed-dependent turn-in, progressive yaw),
   models/ferrari.json (smooth original normals, finer glass + interior). Verified in studio: work/cars/shots/v2/c_*.png.
   Running tt1 (traffic watch + exotics + scooters + taxi + train at platform) on main. NEXT: read tt1, ptest p2 phone, ORDERS_DONE entry, then more car modelling.
+- [session 6, 22:50] Resumed. tt1 never finished (cut off). Copy had unintegrated 70_vehicles detail tweaks (grille slats, fog lamps, smaller mirrors, 20-seg wheels).
+  Synced copy from main. NEXT: tt1 traffic watch + beauty shots on copy; game's note (Ferrari into Sephora frontage on Levidou, camera in shop window); integrate.
+- [23:00] Copy (not integrated yet): rounded lofted mirrors, rounder plan-view nose/tail (mini/hatch/sedan hw), hatch roof droop, mini lower roof, brighter rims;
+  LOD budget: far LOD 634 -> ~310 tris (ring 11 pts, 4+keys stations, 3 per arch), near ~3400 -> ~2950 (+ wheel 418 -> 342), underside faces dropped
+  (tools/cars/tricount.js counts per type without a browser). Taxi ranks per PLACES.md/GAPS_STREETS 2: initTaxiRanks() 6 taxis on N kerb of Kassaveti x-58..-26
+  + 3 at station (-356,-85); taxi colour #f0c810; boot (copy only so far) random parked taxis near Platanos i%2 -> i%9 (shared edit to do in MAIN at integration).
+  New test tools/cars/ptest2.js (Sephora wall check + filmed drive). tt1 queued for a browser slot.
+- [session 7, 13:15 24 Nov] Resumed. Main unchanged since 21 Nov 22:50 (team was idle); no new cars orders. Copy == main except 70_vehicles.js (s6 work) + 90_main taxi i%9.
+  Running tt2 (ttest traffic watch + beauty shots) on copy -> then integrate 70 + shared taxi edit in MAIN.
+- [13:40] Proportions pass in copy (work/cars/exp for the viewer, copied into gk3 copy): hatch/sedan/exec/suv/suvL windscreen base moved back (longer bonnet, more raked screen, B-pillar moved), seats moved. Offline side-profile plotter work/cars/tools/prof (prof.js + plot.py). Browser queue very slow (load 19).
+- [14:10] exp only (not yet in gk3 copy): leanEnds() shear (front fascia leans back 0.32, tail 0.14; normals fixed), longer tapered headlight wrap, crossover re-profiled (higher belt, sloping roof, raked tailgate, wider D-pillar). Viewed a_*.png (s7v): proportions OK, fronts flat -> lean. Queue: q1 (tt2 + p2 on copy) then q2 viewer b on exp.

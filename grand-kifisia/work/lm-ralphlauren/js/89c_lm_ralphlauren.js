@@ -14,7 +14,7 @@ const W1=[1,1,1];
 /* rough honey limestone: the PH stone_wall photo re-graded to the villa's stone (#c4a68a lit), stones drawn 1.5x larger (one tile = 3 m) */
 defTile('rlStone',(g,S)=>{const src=typeof texSrc==='function'?texSrc('rubble'):null;if(!src){g.fillStyle='#c4a68a';g.fillRect(0,0,S,S);return}
   g.drawImage(src,0,0,S,S);const cv=g.canvas,N=cv.width,id=g.getImageData(0,0,N,N),d=id.data;
-  const st=[[0,50,40,34],[.35,100,82,68],[.5,150,128,110],[.67,196,170,146],[.8,224,204,182],[.95,242,230,214],[1,248,240,228]];
+  const st=[[0,64,54,46],[.35,112,94,78],[.5,150,128,110],[.67,196,170,146],[.8,224,204,182],[.95,242,230,214],[1,248,240,228]];
   for(let y=0;y<N;y++)for(let x=0;x<N;x++){const p=(y*N+x)*4,r=d[p],gg=d[p+1],b=d[p+2],L=(0.3*r+0.59*gg+0.11*b)/255;let k=1;while(k<st.length-1&&st[k][0]<L)k++;
     const a=st[k-1],c=st[k],t=clamp((L-a[0])/((c[0]-a[0])||1),0,1),xx=x/N,yy=y/N;
     const n=(Math.sin(xx*12.566+1.3)*Math.sin(yy*18.85+0.4)+Math.sin(xx*31.4+yy*12.566))*0.5;
@@ -35,6 +35,8 @@ defTile('rlShop',(g,S,m)=>{pGrad(g,0,0,S,S,'#f3ead8','#d9cbb2');
   man(72,74,'#1d2740','#1b2235');man(122,70,'#5b4632','#2c2f3a');man(170,76,'#7c1c24','#d8d0bf');
   g.fillStyle='rgba(255,226,170,.35)';g.fillRect(0,0,S,S);
   m.fillStyle='#fff';m.fillRect(0,0,S,S);
+  // gold "RALPH LAUREN" lettering on the glass just above the sill (Commons 0934: small serif capitals across the lower pane)
+  g.save();g.translate(S/2,203);g.scale(0.62,1);g.fillStyle='#d4ad5c';g.font='bold 17px Georgia,"Times New Roman",serif';g.textAlign='center';g.textBaseline='middle';g.fillText('R A L P H   L A U R E N',0,0,S*1.5);g.restore();
   g.fillStyle='#f4f2ec';m.fillStyle='#000';g.fillRect(0,40,S,9);m.fillRect(0,40,S,9);for(let i=1;i<7;i++){g.fillRect(i*S/7-3,0,6,44);m.fillRect(i*S/7-3,0,6,44)}},
   {spec:.08,shin:100,glass:.9,glassDark:.2,glowK:2.4});
 /* entrance door: dark blue-grey frame, two glazed leaves into the shop, fanlight with gold "RALPH LAUREN" on navy (plain text) */
@@ -71,6 +73,23 @@ defTile('rlPlaque',(g,S)=>{pRect(g,0,0,S,S,'#eeebe4');speck(g,300,['#e2ded6','#f
   g.fillStyle='#3b3a38';g.textAlign='center';g.font='bold 22px Georgia,serif';g.fillText('ΟΙΚΙΑ',S/2,70);g.fillText('ΚΟΤΣΙΚΑ',S/2,100);g.font='18px Georgia,serif';g.fillText('1910',S/2,135);
   g.font='12px Georgia,serif';for(let i=0;i<4;i++)g.fillRect(48,160+i*16,S-96,3)},{spec:.06,shin:30});
 
+/* courtyard A-frame boards (one tile, two halves; each half = one 0.62 x 1.05 m board face, v=0 at the bottom):
+   left  = "Different Beast" (Kassaveti 19 brunch/coffee bar, OSM node 3781052994; colours from data/shops.json sign: #20302a / #f2d27a; beans: Anana roasters per its Wolt menu)
+   right = "Da Vinci" gelato board exactly as in Commons 0934 (black board, white "Gelato", red/white DA VINCI badge, cup of gelato photo) */
+defTile('rlBoards',(g,S)=>{const H=S/2;
+  pRect(g,0,0,H,S,'#20302a');speck(g,160,['#1a2823','#26382f'],0.6,1.6,0.6);g.strokeStyle='#c9a85a';g.lineWidth=2;g.strokeRect(7,7,H-14,S-14);
+  g.fillStyle='#f2d27a';g.textAlign='center';g.textBaseline='middle';g.font='bold 19px Georgia,serif';g.fillText('DIFFERENT',H/2,40,H-18);g.font='bold 30px Georgia,serif';g.fillText('BEAST',H/2,68,H-18);
+  g.fillRect(24,88,H-48,2);g.font='italic 13px Georgia,serif';g.fillStyle='#efe6cf';g.fillText('specialty coffee',H/2,106);g.fillText('& brunch',H/2,122);
+  g.font='11px Arial,sans-serif';g.fillStyle='#d9cfb5';const L=['freddo espresso','cappuccino','cold brew','eggs & toasts','pancakes'];L.forEach((t,i)=>g.fillText(t,H/2,148+i*15));
+  g.fillStyle='#f2d27a';g.font='bold 11px Arial,sans-serif';g.fillText('OPEN  TUE – SUN',H/2,232);g.beginPath();g.moveTo(H/2-8,240);g.lineTo(H/2+8,240);g.lineTo(H/2,248);g.fill();
+  pRect(g,H,0,H,S,'#0d0d0f');speck(g,120,['#151517','#08080a'],0.6,1.4,0.5);
+  g.save();g.translate(H+H/2-26,64);g.rotate(-Math.PI/2);g.fillStyle='#f4f1ea';g.font='italic bold 26px Georgia,serif';g.textAlign='center';g.textBaseline='middle';g.fillText('Gelato',0,0);g.restore();
+  g.fillStyle='#c8102e';g.beginPath();g.arc(H+H/2+14,74,18,0,TAU);g.fill();g.fillStyle='#fff';g.font='bold 9px Arial,sans-serif';g.textAlign='center';g.fillText('DA',H+H/2+14,68);g.fillText('VINCI',H+H/2+14,80);
+  g.save();g.translate(H+H/2-24,150);g.rotate(-Math.PI/2);g.fillStyle='#f4f1ea';g.font='bold 15px Arial,sans-serif';g.fillText('DA VINCI',0,0);g.restore();
+  const cup=(x,y)=>{g.fillStyle='#f3efe8';g.beginPath();g.moveTo(x-16,y);g.lineTo(x+16,y);g.lineTo(x+11,y+28);g.lineTo(x-11,y+28);g.fill();
+    for(const [dx,dy,c] of[[-8,-6,'#e58fa8'],[8,-7,'#6b3b2a'],[0,-15,'#f5d36b'],[-3,-3,'#b8324a']]){g.fillStyle=c;g.beginPath();g.arc(x+dx,y+dy,10,0,TAU);g.fill()}};
+  cup(H+H/2+14,170);cup(H+H/2+10,222);g.fillStyle='#c8102e';g.fillRect(H+12,S-14,H-24,4)},{spec:.08,shin:20});
+
 /* ============================== geometry helpers ============================== */
 let G=null,GC=null,OX=161.5,OZ=62.8,UX=0.95281,UZ=0.30355,Y0=0;
 const P=(u,y,w)=>[OX+UX*u-UZ*w,Y0+y,OZ+UZ*u+UX*w];
@@ -82,15 +101,20 @@ const F0={a:[0,0],d:[1,0],L:1};
 const FP=(F,s,y,t)=>[F.a[0]+F.d[0]*s-F.d[1]*t,y,F.a[1]+F.d[1]*s+F.d[0]*t];
 /* local quad (points [u,y,w]); uv optional; planar metric uv by the dominant axis otherwise */
 function luv(n,p,sc){const ax=Math.abs(n[0]),ay=Math.abs(n[1]),az=Math.abs(n[2]);if(ay>=ax&&ay>=az)return[p[0]/sc,-p[2]*(n[1]>=0?1:-1)/sc];if(az>=ax)return[p[0]*(n[2]>=0?1:-1)/sc,p[1]/sc];return[-p[2]*(n[0]>=0?1:-1)/sc,p[1]/sc]}
-function lq(g,a,b,c,d,col,tile,sc,gl,uv){const n=crs(sub(b,a),sub(c,a));uv=uv||[luv(n,a,sc),luv(n,b,sc),luv(n,c,sc),luv(n,d,sc)];
+/* GB.quad takes its (shared) normal from a,b,c: when that corner is degenerate (a sloped wall cell that ends in a point, e.g. the descending side of a gable)
+   the normal was (0,0,0) and the cell rendered black. Rotate the quad so the normal comes from its best-conditioned corner. */
+const qn=(a,b,c,d)=>{const n1=crs(sub(b,a),sub(c,a)),n2=crs(sub(c,a),sub(d,a));return dot(n1,n1)>=dot(n2,n2)?n1:n2};
+function lq(g,a,b,c,d,col,tile,sc,gl,uv){const n=qn(a,b,c,d);uv=uv||[luv(n,a,sc),luv(n,b,sc),luv(n,c,sc),luv(n,d,sc)];
+  const n1=crs(sub(b,a),sub(c,a));if(dot(n1,n1)<1e-10){const n3=crs(sub(d,c),sub(a,c));if(dot(n3,n3)>1e-10){
+    g.quad(P(c[0],c[1],c[2]),P(d[0],d[1],d[2]),P(a[0],a[1],a[2]),P(b[0],b[1],b[2]),uv[2],uv[3],uv[0],uv[1],col,RECT[tile],gl||0);return}}
   g.quad(P(a[0],a[1],a[2]),P(b[0],b[1],b[2]),P(c[0],c[1],c[2]),P(d[0],d[1],d[2]),uv[0],uv[1],uv[2],uv[3],col,RECT[tile],gl||0)}
 function lt(g,a,b,c,col,tile,sc,gl,uv){const n=crs(sub(b,a),sub(c,a));uv=uv||[luv(n,a,sc),luv(n,b,sc),luv(n,c,sc)];g.tri(P(a[0],a[1],a[2]),P(b[0],b[1],b[2]),P(c[0],c[1],c[2]),uv[0],uv[1],uv[2],col,RECT[tile],gl||0)}
 /* oriented: flip winding so the face normal points along `out` */
-function oq(g,a,b,c,d,out,col,tile,sc,gl,uv){const n=crs(sub(b,a),sub(c,a));if(dot(n,out)<0){lq(g,d,c,b,a,col,tile,sc,gl,uv?[uv[3],uv[2],uv[1],uv[0]]:null)}else lq(g,a,b,c,d,col,tile,sc,gl,uv)}
+function oq(g,a,b,c,d,out,col,tile,sc,gl,uv){const n=qn(a,b,c,d);if(dot(n,out)<0){lq(g,d,c,b,a,col,tile,sc,gl,uv?[uv[3],uv[2],uv[1],uv[0]]:null)}else lq(g,a,b,c,d,col,tile,sc,gl,uv)}
 function ot(g,a,b,c,out,col,tile,sc,gl,uv){const n=crs(sub(b,a),sub(c,a));if(dot(n,out)<0)lt(g,c,b,a,col,tile,sc,gl,uv?[uv[2],uv[1],uv[0]]:null);else lt(g,a,b,c,col,tile,sc,gl,uv)}
 /* frame quad / box (frame coords [s,y,t]) */
 function fq(F,g,p0,p1,p2,p3,col,tile,sc,gl,uv){const a=FP(F,p0[0],p0[1],p0[2]),b=FP(F,p1[0],p1[1],p1[2]),c=FP(F,p2[0],p2[1],p2[2]),d=FP(F,p3[0],p3[1],p3[2]);
-  if(!uv){const n=crs(sub(p1,p0),sub(p2,p0));const m=p=>{const ax=Math.abs(n[0]),ay=Math.abs(n[1]),az=Math.abs(n[2]);if(ay>=ax&&ay>=az)return[p[0]/sc,-p[2]*(n[1]>=0?1:-1)/sc];if(az>=ax)return[p[0]*(n[2]>=0?1:-1)/sc+F.o0,p[1]/sc];return[-p[2]*(n[0]>=0?1:-1)/sc,p[1]/sc]};
+  if(!uv){const n=qn(p0,p1,p2,p3);const m=p=>{const ax=Math.abs(n[0]),ay=Math.abs(n[1]),az=Math.abs(n[2]);if(ay>=ax&&ay>=az)return[p[0]/sc,-p[2]*(n[1]>=0?1:-1)/sc];if(az>=ax)return[p[0]*(n[2]>=0?1:-1)/sc+F.o0,p[1]/sc];return[-p[2]*(n[0]>=0?1:-1)/sc,p[1]/sc]};
     F.o0=F.o0||0;uv=[m(p0),m(p1),m(p2),m(p3)]}
   lq(g,a,b,c,d,col,tile,sc,gl,uv)}
 function fbox(F,g,s0,s1,y0,y1,t0,t1,col,tile,sc,gl,skip){const f=c=>!skip||skip.indexOf(c)<0;
@@ -406,6 +430,17 @@ function buildVilla(ctx){
     // (5) black steel hoop rails (0934: in front of the bay and beside the bench bed)
     const hoop=(ua,wa,ub,wb)=>{const ya=gyL(ua,wa),yb=gyL(ub,wb);beam(G,[ua,ya,wa],[ua,ya+0.95,wa],0.05,0.05,IRON,TM.metal,1);beam(G,[ub,yb,wb],[ub,yb+0.95,wb],0.05,0.05,IRON,TM.metal,1);beam(G,[ua,ya+0.95,wa],[ub,yb+0.95,wb],0.05,0.05,IRON,TM.metal,1)};
     hoop(9.2,7.0,12.4,6.2);hoop(-0.6,7.3,-0.6,5.6);
+    // (6) courtyard A-frame boards: "Different Beast" at its OSM-surveyed point (166.45,69.46 -> u 6.7, w 4.9; the cafe itself is not visible on the villa in any photo),
+    //     "Da Vinci" gelato board west of the bench bed exactly where Commons 0934 shows it
+    const aframe=(cu,cw,ang,h0,h1,fcol)=>{const fu=Math.sin(ang),fw=Math.cos(ang),ru=fw,rw=-fu,y0=gyL(cu,cw);
+      for(const sg of[1,-1]){const Q=(df,dr,y)=>[cu+fu*df*sg+ru*dr*sg,y0+y,cw+fw*df*sg+rw*dr*sg];const BL=Q(0.34,-0.31,0.01),BR=Q(0.34,0.31,0.01),TR=Q(0.045,0.31,1.1),TL=Q(0.045,-0.31,1.1);
+        const out=[fu*sg,0.28,fw*sg];oq(G,BL,BR,TR,TL,out,W1,T.rlBoards,1,0,[[h0,0],[h1,0],[h1,1],[h0,1]]);
+        const ins=(p,k)=>[p[0]-fu*sg*k,p[1],p[2]-fw*sg*k];oq(G,ins(BL,0.012),ins(BR,0.012),ins(TR,0.012),ins(TL,0.012),[-fu*sg,-0.28,-fw*sg],fcol,TM.wood,1);
+        const pr=(p)=>[p[0]+fu*sg*0.012,p[1],p[2]+fw*sg*0.012];
+        for(const [a,b] of[[BL,TL],[BR,TR],[TL,TR],[BL,BR]])beam(G,pr(a),pr(b),0.035,0.03,fcol,TM.wood,1)}
+      const c=P(cu,y0,cw);addBoxC(c[0],c[2],0.32,'p');return c};
+    const dbC=aframe(6.7,4.9,0,0.0,0.5,IRON);aframe(-1.0,8.3,-0.45,0.5,1.0,lin('#cdbb9a'));
+    RL_VILLA.shopsAt={differentBeast:[dbC[0],dbC[2]]};
     // east passage paving (villa east wall -> b423), same flags as the courtyard where available
     const pt=T.sbFlags!==undefined?T.sbFlags:TM.paving!==undefined?TM.paving:TM.marble;const ring=[[Ue,0],[16.93,-3.5],[19.15,-3.48],[19.45,-16.37],[14.3,-16.5],[14.32,-19.0],[cBR[0],cBR[1]],[cST[0],cST[1]],[cER[0],cER[1]]];
     if(typeof triangulate==='function'){const tris=triangulate([ring.map(p=>[p[0],p[1]])]);const sub2=(a,b,c,d)=>{const L=Math.max(Math.hypot(a[0]-b[0],a[1]-b[1]),Math.hypot(b[0]-c[0],b[1]-c[1]),Math.hypot(c[0]-a[0],c[1]-a[1]));
@@ -444,6 +479,16 @@ function buildVilla(ctx){
   if(typeof groundY==='function'&&!groundY._rl){const _gy=groundY,ox=OX,oz=OZ,ux=UX,uz=UZ,y0=Y0;
     const gy=function(x,z){const v=_gy(x,z);const dx=x-ox,dz=z-oz;const w=-dx*uz+dz*ux;if(w<0||w>3.75)return v;const u=dx*ux+dz*uz;if(u<0.2||u>5.4)return v;const h=stairH(u,w);return h>0?Math.max(v,y0+h):v};
     gy._rl=true;try{groundY=gy}catch(e){console.warn('lm-ralphlauren: could not wrap groundY',e)}}
+  // ---------- shop POIs on b425 (ORDERS "MUST DO": every MAP.pois shop bay of my buildings is drawn): move them onto what is drawn here, so the
+  //            interiors door + "Enter" prompt sit at the real door, and register them in BLD.shops (the runtime "what was built" registry) ----------
+  try{if(typeof MAP!=='undefined'&&MAP&&Array.isArray(MAP.pois)){const N=[-UZ,UX],r2=v=>Math.round(v*100)/100;
+      const reg=(p,x,z,w,kind)=>{if(typeof BLD!=='undefined'&&BLD&&Array.isArray(BLD.shops))BLD.shops.push({name:p.name,x:r2(x),z:r2(z),nx:r2(N[0]),nz:r2(N[1]),door:p.door,w,cat:p.cat,b:p.b,src:p.src,id:p.id,kind:kind||'shop',by:'lm-ralphlauren'})};
+      for(const p of MAP.pois){if(p.b!==425)continue;const nm=String(p.name||'').toLowerCase();
+        if(nm.indexOf('ralph lauren')>=0){// the boutique: segment-arched door at the top of the marble steps (door centre u 2.92 on the front, landing at +FL)
+          const d=P(2.92,FL,0.02);Object.assign(p,{bay:'shop',nameLatin:'Ralph Lauren',fx:r2(d[0]),fz:r2(d[2]),nx:r2(N[0]),nz:r2(N[1]),w:6,door:[r2(d[0]+N[0]*0.9),r2(d[2]+N[1]*0.9)],e:4,t:0.25,lmDrawn:'lm-ralphlauren'});reg(p,d[0],d[2],2.2)}
+        else if(nm.indexOf('different beast')>=0&&RL_VILLA.shopsAt){const c=RL_VILLA.shopsAt.differentBeast;
+          Object.assign(p,{fx:r2(c[0]+N[0]*0.36),fz:r2(c[1]+N[1]*0.36),nx:r2(N[0]),nz:r2(N[1]),w:0.62,door:[r2(c[0]+N[0]*1.2),r2(c[1]+N[1]*1.2)],lmDrawn:'lm-ralphlauren (A-frame board at the OSM point)'});reg(p,p.fx,p.fz,0.62,'board')}}}}
+  catch(e){console.warn('lm-ralphlauren: poi patch',e)}
   // ---------- night light, placement registry ----------
   if(typeof addLight==='function'){const l=(u,w,r,a)=>{const p=P(u,0,w);addLight(p[0],p[2],r,1,a)};l(2.9,2.0,7,0.8);l(8.5,3.0,8,0.9);l(UE+1.5,-4,6,0.5)}
   {const c=P(6,0,-6);placed('landmark',c[0],c[2],'Ralph Lauren — Οικία Κότσικα (1910)','osm:w1076768348')}

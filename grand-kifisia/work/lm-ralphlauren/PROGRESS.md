@@ -18,3 +18,14 @@
   arched barrel glass canopy (photos 2/3), SE garden bed (brick kerb, junipers, box balls, roses; u10.95-14.3 w0.3-5.6), east passage paving to b423 (uses T.sbFlags, lm-starbucks height formula terr+lvl+0.025).
   Harness queue is ~25+ min: NEVER wrap shot runs in `timeout 1500` (killed m2 run while queued). v2 views: work/lm-ralphlauren/tmp/v2.json -> shots/v2_*.png.
 - [step 6] 19:05 v2 (+0934 planting, bench bed, lanterns, hoops, iron railing tile, west eave brackets, 3 east windows/floor, white chimney) passes tools/lm/ralphlauren/stubtest.js (14k tris, no errors) -> INTEGRATED into main before screenshots (queue >30 min). v2 shot run pending (tmp/v2.log). docs: ralphlauren.md v2 section, kassaveti19_site.md agreement appended.
+- [step 7] 23:10 RESUMED after reboot (v2 shot run of 18:54 never ran). Synced main -> copy. v2 shot run restarted (tmp/v2.log).
+  v3 in copy (NOT integrated yet): ORDERS "MUST DO" shop bays on b425: (a) Different Beast (real brunch/coffee bar at Kassaveti 19, web-confirmed; not visible on the villa in photos)
+  -> black A-frame board at its OSM point u6.7 w4.9, POI fx/fz/door moved onto it, pushed into BLD.shops (kind 'board'); (b) Polo Ralph Lauren POI (bay 'directory' -> not enterable)
+  -> patched to bay 'shop', nameLatin 'Ralph Lauren' (matches shops.json), fx/fz = door centre at the top of the steps -> interiors makes the boutique enterable; (c) Da Vinci gelato A-frame as in 0934.
+  New tile rlBoards (both boards in one tile). stubtest OK.
+- [step 8] 2026-11-24 13:15 RESUMED. Main untouched since 11-21 22:50. v3 stubtest OK -> INTEGRATED v3 into main (boards, POI patch, potted conifer). Starting screenshot run v4 against MAIN (tmp/v4.json -> shots/m4_*.png, log tmp/m4.log).
+- [step 9] 14:25 m4 shots (main, v3) looked at: boards OK (Different Beast board readable), night OK, east OK. BUG found with new offline raycaster tools/lm/ralphlauren/raycast.js
+  (node raycast.js file.js '[views with px]' -> hit u/y/w, normal, backface; also counts zero-normal tris): 132 wall tris had normal (0,0,0) -> black triangles on the descending gable slopes (front + rear).
+  Fix: lq/oq/fq pick the quad normal from the best-conditioned corner (qn) and rotate degenerate quads. 0 zero-normal tris now. INTEGRATED (fix only).
+  Views note: cameras ref3 (162.97,77.96) and door (162.29,69.87) sit inside lm-starbucks umbrellas -> use other camera spots.
+- [step 10] 14:40 v4 in copy (NOT integrated): gold RALPH LAUREN lettering on the bay display glass, lighter mortar in rlStone. m5 run (copy, portrait 600x900, tmp/v5.json, EVAL doors/BLD.shops) started -> tmp/m5.log. ORDERS_DONE entry written.

@@ -75,3 +75,13 @@ NEXT (in order): docs/CHARACTERS.md + CREDITS.md → fix chef head texture (f110
   NEXT: check batch g1 strips → t8 game test (tests/t8.js) → integrate 60_people/75_npc/cast/rb_anims → ORDERS_DONE → docs.
 - 18:50 INTEGRATED into main: 60_people.js (gestures/fire/reload/gun props/turnLook), 75_npc.js (castFurniture), cast.json, rb_anims.json (152 clips). t8 game test on copy: no errors. ORDERS_DONE + CHARACTERS.md "Guns" updated.
   NEXT: viewer re-check of rifle reload after moving work space forward (ws r [0,-0.13,0.07], yaw +0.14) → main boot check → QA (m11 young, crowd close-ups).
+
+## Session 7 (restart Nov 21 22:49)
+- State on entry: main == copy for 60_people/75_npc/rb_anims; copy cast.json has one av m11→m09 change (young IB student) not yet integrated. No new chars orders in ORDERS.md.
+- Plan: verify + integrate m09 → crowd/close-up QA in the current main (junction, Platanos, terraces) → fix what looks worst → integrate each fix.
+- (session 7 did, not logged): Dog class in 60_people.js (Rocketbox Dog_Beagle_01, tools/chars/build_dog.js → models/dog_beagle.json + tex/dog_beagle.webp, procedural walk/trot gait), dog walkers + leash in 75_npc.js (addDog/dogFollow/dogLeash), player at the wheel via vehicles' attachDriver (updateDriver, 'drive' pose). cast.json m11→m09. NOT integrated; t11 (driver) apparently never ran. t10_junction_chase.png shows NO pedestrians at the spawn junction → investigate.
+
+## Session 8 (restart Nov 24 13:12)
+- Plan: syncwork → game test (dogs, driver, junction crowd density) → integrate → QA crowd/close-ups → fix worst → integrate each.
+- 13:20 copy: crowd density manager (roadBusy/placeNear: walkers >115 m away move back to 40-105 m, out of camera view, shopping streets weighted) + walking pairs (pairUp/pairOK/pairStep, 4 pairs, chat/look/laugh). CHARACTERS.md updated (driver, dogs, density, pairs). t12 test (dogs/driver/density) running → tmp/t12.log, shots/s8/.
+- 13:40 copy: shop doors (walkers enter real shops: state enter/inside (parked at 1e5 while inside), come back out; recycled walkers 30 % exit a shop door 22-70 m away). tests/snap.sh <name> makes a snapshot dir for queued runs (GK_DIR=work/chars/snap_<name>). t12 never got a browser slot (timeout) → replaced by t13 (density, pairs, dog, shop enter/exit, driver) → tmp/t13.log. Browser queue is long (3 slots, load 18).

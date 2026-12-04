@@ -1,0 +1,5 @@
+[{"name":"stats","eval":"JSON.stringify({park:PARKLM.stats.ms||null,err:PARKLM.stats.err||null})"},
+{"name":"pTop","cam":[-66,90,6,-66,0,5],"wait":7000},
+{"name":"pKas","cam":[-30,1.7,48,-66,2,8],"wait":3000},
+{"name":"pNorth","cam":[-50,6,-30,-66,1,8],"wait":3000},
+{"name":"pWest","cam":[-92,1.7,10,-62,1.5,4],"wait":3000}]

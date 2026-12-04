@@ -125,7 +125,7 @@ function updateSky(dt){tod=(tod+dt*todRate+24)%24;const e=SKY.elev=sunDir(tod,su
   else{const p=player.car||player;sun.position.set(p.x+lightV.x*200,lightV.y*200,p.z+lightV.z*200);sun.target.position.set(p.x,0,p.z);sun.target.updateMatrixWorld()}
   // refresh the reflection environment when the light has changed enough
   if(ENV.pm&&dt>0){SKY.envT-=dt;const thr=(e>-10&&e<14)?1.2:4;if(SKY.envT<=0&&(Math.abs(e-SKY.envElev)>thr||Math.abs(night-SKY.envNight)>0.1)){skyEnv(true);SKY.envT=Q===QP.low?12:4}}
-  updateHF(dt);autoQuality(dt)}
+  updateHF(dt);updateGrass();autoQuality(dt)}
 
 /* ============================== HEIGHT-FIELD AMBIENT OCCLUSION ==============================
    A top-down orthographic height map of the static world around the camera (R = highest solid surface, G = highest foliage or instanced prop/trunk: soft cover, metres above HF.base),
@@ -133,22 +133,24 @@ function updateSky(dt){tod=(tod+dt*todRate+24)%24;const e=SKY.elev=sunDir(tod,su
    walls and kerbs, darker narrow streets, shade under trees, darker crown interiors. Static world = meshes using the world materials (MAT.atlas/cut/leaf)
    or flagged object.userData.gkStatic = true (landmark modules may set this on their own meshes). Moving things (cars, people, the train) are excluded. */
 const HF={rt:null,cam:null,mat:null,size:0,half:0,x:1e9,z:1e9,t:0,ok:true,base:0,k:0,tag:0};
-const HF_VS=`varying float vY;void main(){vec4 p=vec4(position,1.0);
+const HF_VS=`attribute vec4 aRect;uniform sampler2D uGL;varying float vY;varying float vK;void main(){vec4 p=vec4(position,1.0);vK=texelFetch(uGL,ivec2(int(aRect.x*255.0+0.5),0),0).r*255.0;
 #ifdef USE_INSTANCING
 p=instanceMatrix*p;
 #endif
 vec4 w=modelMatrix*p;vY=w.y;gl_Position=projectionMatrix*viewMatrix*w;}`;
-const HF_FS=`precision highp float;uniform float uBase,uLeaf;varying float vY;void main(){float h=vY-uBase;gl_FragColor=uLeaf>0.5?vec4(-1000.0,h,0.0,1.0):vec4(h,-1000.0,0.0,1.0);}`;
+/* B = top of a lawn-photo surface, A = top of a dry-grass surface (else -1000): 3-D grass grows where B (or A) is the top solid surface.
+   Non-lawn surfaces enter R 2 cm higher than they are, so a road/path laid 1-2 cm above a lawn polygon (or level with it) always wins: no grass on asphalt. */
+const HF_FS=`precision highp float;uniform float uBase,uLeaf;varying float vY;varying float vK;void main(){float h=vY-uBase;gl_FragColor=uLeaf>0.5?vec4(-1000.0,h,-1000.0,-1000.0):vec4(h+(vK>0.5?0.0:0.02),-1000.0,abs(vK-1.0)<0.5?h:-1000.0,abs(vK-2.0)<0.5?h:-1000.0);}`;
 function hfTag(){const train=typeof TRAIN!=='undefined'&&TRAIN.cars?TRAIN.cars:[];
   scene.traverse(o=>{if(!(o.isMesh)||o.isSkinnedMesh||o.userData.gkHF!==undefined&&o.userData.gkHF===HF.tag)return;o.userData.gkHF=HF.tag;o.layers.disable(2);o.layers.disable(3);
     const m=o.material;if(!m||Array.isArray(m))return;if(train.indexOf(o)>=0)return;
     if(m===MAT.leaf||(o.isInstancedMesh&&m.defines&&m.defines.GK_WORLD!==undefined))o.layers.enable(3);/* foliage and instanced props/trunks = soft cover (G) */
     else if((m.defines&&m.defines.GK_WORLD!==undefined&&!m.transparent)||o.userData.gkStatic)o.layers.enable(2)})}
 function hfSetup(){const big=Q.ao>1,size=big?1024:512,half=big?128:80;if(HF.rt&&HF.size===size)return;if(HF.rt)HF.rt.dispose();
-  HF.size=size;HF.half=half;HF.rt=new THREE.WebGLRenderTarget(size,size,{type:THREE.HalfFloatType,format:THREE.RGFormat,depthBuffer:false,stencilBuffer:false,generateMipmaps:true,minFilter:THREE.LinearMipmapLinearFilter,magFilter:THREE.LinearFilter});
+  HF.size=size;HF.half=half;HF.rt=new THREE.WebGLRenderTarget(size,size,{type:THREE.HalfFloatType,format:THREE.RGBAFormat,depthBuffer:false,stencilBuffer:false,generateMipmaps:true,minFilter:THREE.LinearMipmapLinearFilter,magFilter:THREE.LinearFilter});
   HF.cam=new THREE.OrthographicCamera(-half,half,half,-half,1,3000);HF.cam.up.set(0,0,-1);
-  if(!HF.mat)HF.mat=new THREE.ShaderMaterial({uniforms:{uBase:{value:0},uLeaf:{value:0}},vertexShader:HF_VS,fragmentShader:HF_FS,side:THREE.DoubleSide,depthTest:false,depthWrite:false,fog:false,toneMapped:false,
-    blending:THREE.CustomBlending,blendEquation:THREE.MaxEquation,blendSrc:THREE.OneFactor,blendDst:THREE.OneFactor});
+  if(!HF.mat){HF.mat=new THREE.ShaderMaterial({uniforms:{uBase:{value:0},uLeaf:{value:0},uGL:{value:typeof grassLut!=='undefined'?grassLut:null}},vertexShader:HF_VS,fragmentShader:HF_FS,side:THREE.DoubleSide,depthTest:false,depthWrite:false,fog:false,toneMapped:false,
+    blending:THREE.CustomBlending,blendEquation:THREE.MaxEquation,blendSrc:THREE.OneFactor,blendDst:THREE.OneFactor});HF.mat.defaultAttributeValues={color:[1,1,1],uv:[0,0],uv2:[0,0],aRect:[0,0,0,0]}}
   U.hf.value=HF.rt.texture;HF.x=1e9;U.hfK.value.y=Math.log2(12/(2*half/size))}
 const _hfC=new THREE.Color(),_hfI={};
 function hfRender(cx,cz){const r=renderer,ts=2*HF.half/HF.size;cx=Math.round(cx/ts)*ts;cz=Math.round(cz/ts)*ts;HF.x=cx;HF.z=cz;HF.base=TER?terr(cx,cz):0;
@@ -157,7 +159,7 @@ function hfRender(cx,cz){const r=renderer,ts=2*HF.half/HF.size;cx=Math.round(cx/
   const prev=r.getRenderTarget(),au=r.shadowMap.autoUpdate,ac=r.autoClear,ca=r.getClearAlpha();r.getClearColor(_hfC);
   HF.cam.position.set(cx,HF.base+1500,cz);HF.cam.lookAt(cx,HF.base,cz);HF.cam.updateMatrixWorld();
   r.shadowMap.autoUpdate=false;r.autoClear=false;scene.overrideMaterial=HF.mat;const bg=scene.background;scene.background=null;HF.mat.uniforms.uBase.value=HF.base;
-  r.setRenderTarget(HF.rt);r.setClearColor(_hfC.setRGB(-1000,-1000,0),1);r.clear(true,false,false);
+  r.setRenderTarget(HF.rt);{const pm=r.getContextAttributes().premultipliedAlpha!==false,v=pm?1:-1000;r.setClearColor(_hfC.setRGB(v,v,v),-1000)}/* all four channels = -1000 (three premultiplies rgb by alpha) */r.clear(true,false,false);
   HF.cam.layers.set(2);HF.mat.uniforms.uLeaf.value=0;r.render(scene,HF.cam);
   HF.cam.layers.set(3);HF.mat.uniforms.uLeaf.value=1;r.render(scene,HF.cam);
   if(HF.ok===true){const gl=r.getContext();r.setRenderTarget(HF.rt);if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE){HF.ok=false;console.warn('height-field AO unavailable (no float render targets)')}else HF.ok=1}
@@ -220,3 +222,71 @@ function autoQuality(dt){if(dt===undefined)return autoQ();/* called without dt (
   if(AUTOQ.t<6||AUTOQ.cool>0)return;AUTOQ.t=0;AUTOQ.cool=10;
   if(Q.bloom)Q.bloom=0;else if(Q.ao)Q.ao=0;else if(Q===QP.high){QP.medium.bloom=QP.medium.ao=0;Q=QP.medium}else if(Q===QP.medium)Q=QP.low;else return;
   pixelRatio=Math.min(window.devicePixelRatio||1,Q.pr);applyQuality();console.warn('auto quality stepped down: bloom '+Q.bloom+' ao '+Q.ao+' preset '+(Q===QP.high?'high':Q===QP.medium?'medium':'low'))}
+
+/* ============================== 3-D GRASS ==============================
+   Real grass blades on every lawn near the camera, in ONE instanced draw call with no per-blade CPU work. A grid of tufts follows the camera
+   (centred a little ahead of it); the vertex shader reads the height field (82_sky.js HF: B = top of a lawn-photo surface, A = dry grass) and
+   plants each tuft on the lawn, or collapses it when the top surface there is pavement, a road, a bench or a hedge. Blade colour = the lawn photo's
+   mean colour with the same sun-dried patches as the ground shader, darker at the root; wind from U.wind; lamp light at night from the lamp map.
+   Medium: 72x72 tufts of 4 blades (~12 m); high: 120x120 tufts of 6 blades (~15 m). Off on low (no height field). GRASS.off = true hides it. */
+const GRASS={mesh:null,mat:null,n:0,step:0,bl:0,off:false};
+const GRASS_VS=`
+uniform sampler2D uHF;uniform vec4 uHFR;uniform vec4 uGO;uniform vec4 uGC;uniform vec3 uWind;uniform float uTime;uniform float uNight;
+uniform highp sampler2DArray uArr;uniform float uNoiseL;uniform vec3 uGcol;uniform vec3 uDcol;uniform float uHFS;
+uniform sampler2D uLamp;uniform vec4 uLampR;uniform vec3 uLampC;uniform vec3 uShopC;
+attribute vec4 aB;attribute float aI;varying vec3 vGc;varying vec3 vGl;
+float gkH1(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}`;
+const GRASS_BEGIN=`
+float gN=uGO.w;vec2 gI=vec2(mod(aI,gN),floor(aI/gN+0.001));vec2 gCell=floor(uGO.xy/uGO.z+0.5)+gI;
+float gr1=gkH1(gCell),gr2=gkH1(gCell+17.31),gr3=gkH1(gCell*1.37+5.17);
+vec2 gc=(gCell+vec2(gr1,gr2))*uGO.z;
+vec2 gUv=vec2((gc.x-uHFR.x)*uHFR.z,(uHFR.y-gc.y)*uHFR.z);
+float gKind=0.0,gY=0.0;vec4 gHf=vec4(-1000.0);
+if(gUv.x>0.01&&gUv.y>0.01&&gUv.x<0.99&&gUv.y<0.99){gHf=texelFetch(uHF,ivec2(gUv*uHFS),0);
+ if(gHf.r>-500.0){if(gHf.b>gHf.r-0.012){gKind=1.0;gY=gHf.b;}else if(gHf.a>gHf.r-0.012){gKind=2.0;gY=gHf.a;}}}
+float gD=length(gc-uGC.xy);float gFade=1.0-smoothstep(uGC.z*0.55,uGC.z,gD);
+float gP=textureLod(uArr,vec3(gc*0.027+vec2(0.31,0.17),uNoiseL),2.0).g*0.65+textureLod(uArr,vec3(gc*0.11,uNoiseL),2.0).r*0.35;
+float gDry=smoothstep(0.52,0.74,gP);
+float gH=gKind>1.5?(0.20+0.22*gr3):(0.085+0.07*gr3)*(1.0-0.35*gDry);
+gH*=gFade*step(0.5,gKind)*step(gr3*0.55,gFade);
+float gA=gr1*6.2832+aB.y;vec2 gDir=vec2(cos(gA),sin(gA));
+float gTr=gr2*6.2832;mat2 gRot=mat2(cos(gTr),sin(gTr),-sin(gTr),cos(gTr));vec2 gBase=gc+gRot*position.xz;
+float gT=position.y;float gW=(gKind>1.5?0.016:0.011)*(0.75+0.5*aB.w)*(1.0+gD*0.04);
+float gGust=0.6+0.4*sin(uTime*2.3+dot(gc,vec2(0.37,0.29))*2.0)+0.25*sin(uTime*5.1+gr1*6.0);
+vec2 gBend=gDir*aB.z*gH*0.55*gT*gT+uWind.xy*(uWind.z*9.0*gGust)*gH*gT*gT;
+vec2 gSide=vec2(-gDir.y,gDir.x)*aB.x*gW*(1.0-gT);
+vec3 transformed=vec3(gBase.x+gSide.x+gBend.x,uHFR.w+gY-0.015+gT*gH*aB.w,gBase.y+gSide.y+gBend.y);
+vec3 gBaseC=gKind>1.5?uDcol:uGcol;float gL=dot(gBaseC,vec3(0.299,0.587,0.114));
+if(gKind<1.5)gBaseC=mix(gBaseC*(1.0-0.18*smoothstep(0.42,0.2,gP)),vec3(0.80,0.68,0.42)*gL*1.55,gDry*0.62);
+vGc=gBaseC*(0.82+0.36*gr2)*mix(0.42,1.18,gT)*(gHf.g>gY+0.8?0.8:1.0);
+vec3 gLm=textureLod(uLamp,(vec2(transformed.x,transformed.z)-uLampR.xy)*uLampR.zw,0.0).rgb;vGl=(uLampC*gLm.r+uShopC*gLm.g)*uNight*0.8;`;
+function grassParams(){return Q.ao>1?{n:120,step:0.25,bl:6}:{n:72,step:0.33,bl:4}}
+function grassGeom(bl){const pos=[],ab=[];let sd=7;const rnd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
+  for(let b=0;b<bl;b++){const a=b/bl*6.2832+rnd()*0.8,r=0.03+rnd()*0.09,bx=Math.cos(a)*r,bz=Math.sin(a)*r,ang=rnd()*6.2832,lean=0.3+rnd()*0.7,hr=0.65+rnd()*0.55;
+    pos.push(bx,0,bz, bx,0,bz, bx,1,bz);ab.push(-1,ang,lean,hr, 1,ang,lean,hr, 0,ang,lean,hr)}
+  const g=new THREE.InstancedBufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('aB',new THREE.Float32BufferAttribute(ab,4));
+  g.setAttribute('normal',new THREE.Float32BufferAttribute(new Array(pos.length).fill(0).map((v,i)=>i%3===1?1:0),3));return g}
+function grassBuild(){const P=grassParams();if(GRASS.mesh){scene.remove(GRASS.mesh);GRASS.mesh.geometry.dispose()}
+  if(!GRASS.mat){const m=GRASS.mat=new THREE.MeshLambertMaterial({color:0xffffff,side:THREE.DoubleSide});
+    const u=GRASS.u={uGO:{value:new THREE.Vector4()},uGC:{value:new THREE.Vector4()},uGcol:{value:new THREE.Color(0.20,0.30,0.10)},uDcol:{value:new THREE.Color(0.45,0.38,0.22)},uHFS:{value:512}};
+    m.onBeforeCompile=sh=>{Object.assign(sh.uniforms,u,{uHF:U.hf,uHFR:U.hfR,uWind:U.wind,uTime:U.time,uNight:U.night,uArr:{value:arrTex},uNoiseL:U.noiseL,uLamp:U.lamp,uLampR:U.lampR,uLampC:U.lampC,uShopC:U.shopC});
+      // the blade is placed where three computes the normal (beginnormal_vertex comes before begin_vertex in r147), so the normal can follow the blade
+      sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\n'+GRASS_VS).replace('#include <begin_vertex>','')
+        .replace('#include <beginnormal_vertex>',GRASS_BEGIN+'\nvec3 objectNormal=normalize(vec3(gDir.x*0.45,1.0,gDir.y*0.45));');
+      sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\n#undef DOUBLE_SIDED\nvarying vec3 vGc;varying vec3 vGl;')
+        .replace('vec4 diffuseColor = vec4( diffuse, opacity );','vec4 diffuseColor = vec4( diffuse*vGc, opacity );')
+        .replace('#include <aomap_fragment>','#include <aomap_fragment>\nreflectedLight.indirectDiffuse+=vGl*diffuseColor.rgb;')};
+    m.customProgramCacheKey=()=>'gkGrass1'}
+  const geo=grassGeom(P.bl),ids=new Float32Array(P.n*P.n);for(let i=0;i<ids.length;i++)ids[i]=i;geo.setAttribute('aI',new THREE.InstancedBufferAttribute(ids,1));
+  const mesh=GRASS.mesh=new THREE.Mesh(geo,GRASS.mat);mesh.geometry.instanceCount=P.n*P.n;mesh.frustumCulled=false;mesh.receiveShadow=true;mesh.castShadow=false;mesh.matrixAutoUpdate=false;
+  mesh.userData.gkHF=-1;GRASS.n=P.n;GRASS.step=P.step;GRASS.bl=P.bl;scene.add(mesh);grassColours()}
+function grassColours(){if(!GRASS.u||typeof TEX==='undefined'||!TEX.avg)return;const lin=c=>new THREE.Color().setRGB(c[0],c[1],c[2]).convertSRGBToLinear();
+  const g=TILE[T.grass]&&TEX.avg[TILE[T.grass].photo],d=T.dryG!==undefined&&TILE[T.dryG]&&TEX.avg[TILE[T.dryG].photo];
+  if(g)GRASS.u.uGcol.value.copy(lin(g)).multiplyScalar(1.05);if(d)GRASS.u.uDcol.value.copy(lin(d))}
+const _grD=new THREE.Vector3();
+function updateGrass(){const on=!GRASS.off&&Q.ao>0&&HF.ok===1&&HF.rt&&U.hfK.value.x>0&&!player.interior;
+  if(!on){if(GRASS.mesh)GRASS.mesh.visible=false;return}
+  const P=grassParams();if(!GRASS.mesh||GRASS.n!==P.n)grassBuild();const m=GRASS.mesh;m.visible=true;
+  camera.getWorldDirection(_grD);const fl=Math.hypot(_grD.x,_grD.z)||1,p=camera.position,half=GRASS.n*GRASS.step*0.5,
+    cx=p.x+_grD.x/fl*half*0.5,cz=p.z+_grD.z/fl*half*0.5;
+  GRASS.u.uGO.value.set(cx-half,cz-half,GRASS.step,GRASS.n);GRASS.u.uGC.value.set(p.x,p.z,half*0.98,0);GRASS.u.uHFS.value=HF.size}

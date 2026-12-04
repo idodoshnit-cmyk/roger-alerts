@@ -1,0 +1,7 @@
+[{"name":"stats","eval":"JSON.stringify({plat:PARKLM.stats.plat,err:PARKLM.stats.platErr||PARKLM.stats.err||null,lm:LM.built,lvl:[lvl(-66,5),lvl(-70,20),lvl(-80,38),lvl(-90,20)],gy:typeof groundY=='function'?[groundY(-66,5),groundY(-90,20)]:0})"},
+{"name":"trees","eval":"JSON.stringify(['garden_trees','street_trees'].map(k=>(MAP[k]||[]).filter(t=>PARKLM.inPlat(t[0]/10,t[1]/10)).map(t=>[t[0]/10,t[1]/10,t[2]])).concat([(MAP.props.tree||[]).filter(t=>PARKLM.inPlat(t[0]/10,t[1]/10)).map(t=>[t[0]/10,t[1]/10,t[2]])]))"},
+{"name":"pTop","cam":[-60,45,30,-68,0,12],"wait":8000},
+{"name":"pAlsos","cam":[-91,1.6,22,-62,1.8,12],"wait":3000},
+{"name":"pTip","cam":[-92,2.2,40,-75,0.5,34],"wait":2500},
+{"name":"pFnt","cam":[-48,2.2,-20,-62,0.5,-1],"wait":2500},
+{"name":"pRail","cam":[-80,1.5,14,-71,0.4,8],"wait":2500}]

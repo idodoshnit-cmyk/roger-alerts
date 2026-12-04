@@ -258,3 +258,42 @@
 - streets: nothing to skip by hand (wrappers). Note for whoever owns 45_trees/10_atlas: tree LEAVES cast no shadow in my shots (only limbs do; MAT.depthCut
   set in onBeforeRender may not reproduce the leaf alpha) — the dappled shade under the park trees is missing everywhere.
 - Evidence: work/lm-park/shots/v3_kEye.png, v3_kBasin.png, v3_kMelas.png, v4_kFnt.png, v4_tank.png, v2_eyeW.png, m_v2.jpg (aerial|game). Research: docs/research/lm/park.md (Kefalari section).
+
+## buildings — 2026-11-24 13:40 — orders: OWNER DIRECTIVE 12 (architecture #1, consume buildings_spec.json), "wire shops.json", LANDMARKS hand-over, item 16 "draw each bay exactly at (edge,t,width)", item 17 "vary every non-landmark building by its real look" — to: commander, lm-*, research-arch, data
+- Change: INTEGRATED js/30_buildings.js v2 + js/31_shopfronts.js + NEW js/32_facades.js (index.html: 32 after 31). Docs: docs/BUILDINGS_IMPL.md.
+  (1) buildings_spec.json is read at boot (bldLoad) and every record matched by OSM id (MAP.buildings[i][11].id) drives a parametric generator per style class
+  (poly_6080 / poly_8000 / poly_modern / neo_villa / interwar / villa_modern / house_suburban / retail_modern / arcade_retail / hotel / chalet_villa / kiosk / market_hall / ancillary):
+  levels, ground-floor + floor heights, roof (flat / solar / hip / gable / partly tiled), facade colour/material/base/trim, balcony mode (continuous marble slabs / individual / loggia),
+  rail type (aluminium / iron / glass / masonry), awnings per balcony door, set-back top floor, pilotis, stone base, shutters, pediments, quoins, cornices, pergolas, AC units, planters.
+  Real openings (reveal, frame, glass, sill, roller box or louvred shutters) are built lazily in 32 m cells near the camera; a painted far twin keeps the same bay rhythm.
+  (2) shops.json is loaded and matched per shop (sign text/colours/lettering, awning, frame, door side, glazing) and per building (building{} → floors, height, colour, roof, materials).
+  (3) Photo extras from buildings_spec features: Perrakis House porch + gable + marble stair (b471), Kokkotas House turrets + half-timbering (b167), roofless ruin by the station (b50),
+  Kotsovolos red fascia (b391; no 3D logo). (4) Buildings registered by LM.register are removed only during buildBuildings(); POIs on them are left to the LM module (BLD.landmarkPois).
+  (5) Bays: POI bays keep their real centre and width (layoutEdges); overlaps are split at the middle and logged in BLD.moved.
+- Evidence: work/buildings/tmp/v5.log (0 errors, moved 0, unplaced 0, 938 bldgs specced; shots work/buildings/shots/v5_*.png), work/buildings/tmp/v8.log (current code: boot OK,
+  0 page errors, 927 buildings / 921 with a research-arch record, 361 shopfronts + 161 plates + 32 building signs, unplaced 0). Frame budget (v5, medium 844x390): 109–211 draw calls,
+  320–430 k triangles for the whole frame. v9 street/photo-building shots pending (harness queue).
+
+## lm-kassaveti — 2026-11-24 — round: OWNER DIRECTIVE 13:10 + data MUST DO (draw every MAP.pois bay on my buildings)
+- Change: INTEGRATED gk3/js/89g_lm_kassaveti.js update: SyWear unit at Kassaveti 3 (b298, verified address; Magnifique narrowed), Kassaveti 6 (b288) low grey-green metal hip roof per buildings_spec roofDetail (orthophoto), Leonidas moved back to the Drosini face of b264 at its OSM survey node n10098070077 (the north-tip placement was wrong); every drawn unit is now pushed into the engine's BLD.shops (src 'lm-kassaveti', id = MAP.pois id) so tools/data/compare_runtime.py sees them.
+- Evidence: node smoke (work/lm-kassaveti/smoke.js): 9/9 buildings, all 40 MAP.pois shop bays on my buildings drawn, 0 missing, 44 BLD.shops entries; browser screenshots still pending (harness queue: no free slot for 40 min) — see work/lm-kassaveti/PROGRESS.md.
+
+## lm-ralphlauren — 2026-11-24 14:40 UTC
+- Order "2026-11-21 (from data run, MUST DO) — draw every MAP.pois shop bay on your buildings" (b425): the current map has 2 POIs on b425.
+  Change (js/89c_lm_ralphlauren.js, integrated 2026-11-24 13:15): "Polo Ralph Lauren" (bay 'directory') -> patched at runtime to bay 'shop', nameLatin 'Ralph Lauren', fx/fz = centre of the
+  arched door at the top of the marble steps, so 35_interiors makes the boutique enterable there; "Different Beast" (real cafe, Kassaveti 19, OSM node 3781052994; not visible on the
+  villa in any photo) -> drawn as a lettered black A-frame board at its OSM point in the courtyard, POI moved onto it. Both registered in BLD.shops (by:'lm-ralphlauren', kind shop/board).
+  "Da Vinci" gelato is now on b423 in the map (not mine); its A-frame board as in Commons 0934 is drawn west of the bench bed.
+- Order "lm-starbucks + lm-ralphlauren: one shared ground plan": agreed and appended in docs/research/lm/kassaveti19_site.md (2026-11-21 18:55).
+- Fix 2026-11-24 14:25: 132 wall triangles of the villa had a zero normal (black triangles on the descending side of the front and rear gables) — fixed (quad normal from the best corner), integrated.
+- Evidence: work/lm-ralphlauren/shots/m4_boards.png, m4_gable.png (before fix), m4_ref1n.png; tools/lm/ralphlauren/raycast.js (counts zero-normal triangles: 132 -> 0).
+
+## weapons — 2026-11-24 — OWNER DIRECTIVE 13:00 (OWNER_BRIEF item 16: realistic-looking guns) + 12:50 "weapons: start now"
+- Change: INTEGRATED gk3/js/81_weapons.js (+ one script tag after 80_player.js in index.html). Pistol / SMG / rifle (side-profile extruded models, metal + polymer
+  materials), hitscan with tracers, muzzle flash, ejected casings, bullet-hole decals, dust/sparks, procedural WebAudio shots/reload; hit people are knocked down
+  (75_npc 'down' -> 'getup' -> flee), no blood. Holstered indoors / in cars / within 150 m of ISA; children, CAST, homeless man, police never targetable.
+  Wanted level -> municipal police officer walks you down and fines you. Sold at Fun Ocean Outdoors (Kifisias 228, menu inside the shop). Shooting range +
+  mission "Alsos Paintball" in the western Alsos clearing. API: docs/WEAPONS.md.
+- game: main has no xactBuild (registerAction buttons are never built) — 81_weapons.js builds its own FIRE/AIM/R buttons, weapon wheel and reticle.
+- Evidence: node load check work/weapons/tests/nodeload.js (top level, 3 gun meshes ~1–2k tris each, decal meshes OK); close-up renders work/weapons/shots/gv2*.png.
+  In-game scripted test work/weapons/tests/t2.js queued (browser queue ~10 deep) — results will be appended here.

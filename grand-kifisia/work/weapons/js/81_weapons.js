@@ -89,7 +89,7 @@ function wSnd(k,d){const ac=wAud();if(!ac)return;const t=ac.currentTime,a=d==nul
 
 /* ============================== MESHES ============================== */
 /* merge simple parts into one vertex-coloured BufferGeometry (no BufferGeometryUtils in the page) */
-function wMerge(parts){let n=0;const gs=parts.map(p=>{let g=p.g.index?p.g.toNonIndexed():p.g.clone();if(p.m)g.applyMatrix4(p.m);n+=g.attributes.position.count;return[g,new THREE.Color(p.c),p.uvs||1]});
+function wMerge(parts){let n=0;const gs=parts.map(p=>{let g=p.g.index?p.g.toNonIndexed():p.g.clone();if(p.m)g.applyMatrix4(p.m);n+=g.attributes.position.count;return[g,new THREE.Color(p.c).convertSRGBToLinear(),p.uvs||1]});
   const pos=new Float32Array(n*3),nor=new Float32Array(n*3),col=new Float32Array(n*3),uv=new Float32Array(n*2);let o=0;
   for(const[g,c,us]of gs){const cnt=g.attributes.position.count;pos.set(g.attributes.position.array,o*3);nor.set(g.attributes.normal.array,o*3);const U=g.attributes.uv;
     if(U)for(let i=0;i<cnt;i++){uv[(o+i)*2]=U.array[i*2]*us;uv[(o+i)*2+1]=U.array[i*2+1]*us}
@@ -177,8 +177,8 @@ function wGunMesh(id){const metal=[],poly=[],clear=[];let muz,port;const M=(p)=>
       wCylX(0.014,0.29,0.18,0,0.055,0x30353b),wCylX(0.0155,0.02,0.47,0,0.055,0xff6a00),wCylX(0.036,0.22,-0.3,0,0.02,0x1f6fd1,14),wCylX(0.02,0.06,-0.08,0,0.02,0x9aa3ad),wCylX(0.012,0.05,-0.02,0,0.09,0x23272c));
     clear.push(wSph(0.085,0.065,0.07,0.0,0,0.15,0xffd21f));muz=[0.49,0,0.055];port=null}
   const grp=new THREE.Group();
-  if(metal.length){const mm=new THREE.Mesh(wMerge(metal),new THREE.MeshStandardMaterial({vertexColors:true,roughness:0.36,metalness:0.8,bumpMap:WPN.brush,bumpScale:0.012}));mm.castShadow=true;grp.add(mm);if(typeof useEnv==='function')try{useEnv(mm.material);mm.material.envMapIntensity=1.2}catch(e){}}
-  if(poly.length){const pm=new THREE.Mesh(wMerge(poly),new THREE.MeshStandardMaterial({vertexColors:true,roughness:0.72,metalness:0.04,bumpMap:WPN.stip,bumpScale:0.05}));pm.castShadow=true;grp.add(pm);if(typeof useEnv==='function')try{useEnv(pm.material);pm.material.envMapIntensity=0.6}catch(e){}}
+  if(metal.length){const mm=new THREE.Mesh(wMerge(metal),new THREE.MeshStandardMaterial({vertexColors:true,roughness:0.42,metalness:0.7}));mm.castShadow=true;grp.add(mm);if(typeof useEnv==='function')try{useEnv(mm.material);mm.material.envMapIntensity=1.2}catch(e){}}
+  if(poly.length){const pm=new THREE.Mesh(wMerge(poly),new THREE.MeshStandardMaterial({vertexColors:true,roughness:0.62,metalness:0.0}));pm.castShadow=true;grp.add(pm);if(typeof useEnv==='function')try{useEnv(pm.material);pm.material.envMapIntensity=0.6}catch(e){}}
   if(clear.length){const cm=new THREE.Mesh(wMerge(clear),new THREE.MeshStandardMaterial({vertexColors:true,roughness:0.1,metalness:0.3,transparent:true,opacity:0.8,depthWrite:false}));grp.add(cm)}
   grp.userData.muz=new THREE.Vector3(muz[0],muz[1],muz[2]);grp.userData.port=port?new THREE.Vector3(port[0],port[1],port[2]):null;grp.visible=false;scene.add(grp);return grp}
 

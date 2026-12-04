@@ -13,6 +13,30 @@ function nextRoad(r, atEnd, ok) { const k = atEnd ? r.k1 : r.k0; const l = (ROAD
 const pedOK = r => (r.ty <= 4 && r.side > 0) || (r.ty >= 6 && r.ty <= 8 && r.side >= 0);
 function nearRoads(x, z, r0, r1, ok) { const o = []; ROADS.forEach((r, i) => { if (!ok(r)) return; const m = r.ps[Math.floor(r.ps.length / 2)]; const d = Math.hypot(m[0] - x, m[1] - z); if (d > r0 && d < r1) o.push(i); }); return o; }
 function placeNpc(n, cx, cz, r0, r1) { const l = nearRoads(cx, cz, r0, r1, pedOK); if (!l.length) return false; n.ri = l[Math.floor(Math.random() * l.length)]; const r = ROADS[n.ri]; n.s = Math.random() * r.L; n.dir = Math.random() < 0.5 ? 1 : -1; n.side = Math.random() < 0.5 ? 1 : -1; const p = roadPos(r, n.s, walkOff(r, n.side) + (n.lat || 0)); n.x = p.x; n.z = p.z; n.cross = null; return true; }
+/* ---------- crowd density: walkers stay where the player is. Sidewalks of shopping streets count more (shops within 30 m of the road), a walker who has
+   drifted far away is quietly moved back to a place the camera does not see (behind it, or beyond 75 m), never closer than r0 to the player ---------- */
+function roadBusy(i) { const r = ROADS[i]; if (r._busy != null) return r._busy; const m = r.ps[Math.floor(r.ps.length / 2)]; let k = 0;
+  for (const s of shopSpots()) if (Math.abs(s.x - m[0]) < 30 && Math.abs(s.z - m[1]) < 30 && Math.hypot(s.x - m[0], s.z - m[1]) < 30) k++;
+  return r._busy = (0.35 + Math.min(k, 14) * 0.45) * (inFocus(m[0], m[1]) ? 1.6 : 1) * (r.ty >= 6 ? 0.8 : 1); }
+const _dV = new THREE.Vector3();
+function placeNear(n, px, pz, r0, r1, hidden) { const l = nearRoads(px, pz, 0, r1 + 60, pedOK); if (!l.length) return placeNpc(n, px, pz, r0, r1); let tot = 0; const w = l.map(i => (tot += roadBusy(i)));
+  let fx = 0, fz = 1, cx = px, cz = pz; if (hidden && typeof camera !== 'undefined') { camera.getWorldDirection(_dV); const L = Math.hypot(_dV.x, _dV.z) || 1; fx = _dV.x / L; fz = _dV.z / L; cx = camera.position.x; cz = camera.position.z; }
+  for (let t = 0; t < 24; t++) { const u = Math.random() * tot; let k = 0; while (w[k] < u) k++; const ri = l[k], r = ROADS[ri], s = Math.random() * r.L, side = Math.random() < 0.5 ? 1 : -1, q = roadPos(r, s, walkOff(r, side) + (n.lat || 0));
+    const d = Math.hypot(q.x - px, q.z - pz); if (d < r0 || d > r1) continue;
+    if (hidden) { const bx = q.x - cx, bz = q.z - cz, bl = Math.hypot(bx, bz) || 1; if (bl < 75 && (bx * fx + bz * fz) / bl > -0.15) continue; }
+    n.ri = ri; n.s = s; n.side = side; n.dir = Math.random() < 0.5 ? 1 : -1; n.x = q.x; n.z = q.z; n.cross = null; n.yaw = Math.atan2(q.dx * n.dir, q.dz * n.dir); return true; }
+  return false; }
+/* ---------- shop doors: walkers go into real shops and come out of them. doorRoad(s) = the sidewalk in front of shop spot s: { ri, s, side } (cached) ---------- */
+function doorRoad(q) { if (q._rp !== undefined) return q._rp; let best = null, bd = 14; const dx0 = q.x + q.nx * 0.3, dz0 = q.z + q.nz * 0.3;
+  for (const i of nearRoads(dx0, dz0, 0, 200, pedOK)) { const r = ROADS[i], ps = r.ps, c = r.cum; if (r.ty > 4) continue;
+    for (let k = 1; k < ps.length; k++) { const a = ps[k - 1], b = ps[k], ex = b[0] - a[0], ez = b[1] - a[1], L2 = ex * ex + ez * ez || 1e-9, u = clamp(((dx0 - a[0]) * ex + (dz0 - a[1]) * ez) / L2, 0, 1), qx = a[0] + ex * u, qz = a[1] + ez * u, d = Math.hypot(dx0 - qx, dz0 - qz);
+      if (d < bd) { const L = Math.sqrt(L2), side = ((dx0 - a[0]) * -ez + (dz0 - a[1]) * ex) >= 0 ? 1 : -1; if (Math.abs(walkOff(r, side)) > d + 1.5) continue; bd = d; best = { ri: i, s: c[k - 1] + u * L, side }; } } }
+  return q._rp = best; }
+function doorPt(q) { return { x: q.x + q.nx * 0.32, z: q.z + q.nz * 0.32 }; }
+/* a walker comes out of a shop door r0..r1 m from the player (instead of appearing out of sight); false if no door fits */
+function exitShop(n, px, pz, r0, r1) { const l = shopSpots().filter(q => { const d = Math.hypot(q.x - px, q.z - pz); return d > r0 && d < r1; }); for (let t = 0; t < 6 && l.length; t++) { const q = l[Math.floor(Math.random() * l.length)], rp = doorRoad(q); if (!rp) continue;
+    const D = doorPt(q); if (!paveFree(D.x, D.z, 0.3)) continue; const r = ROADS[rp.ri]; n.ri = rp.ri; n.s = rp.s; n.side = rp.side; n.dir = Math.random() < 0.5 ? 1 : -1; n.x = D.x; n.z = D.z; const w = roadPos(r, n.s, walkOff(r, n.side) + (n.lat || 0)); n.cross = { x: w.x, z: w.z }; n.yaw = Math.atan2(q.nx, q.nz); return true; }
+  return false; }
 function maskBuilding(x, z) { return !!collide({ x, z }, 0.5, ['t', 'p']); }
 
 /* ---------- where things are ---------- */
@@ -127,7 +151,11 @@ function spawnPeople(cx, cz) { if (!PPL.ready) return;
   /* walkers: every one a different avatar first; styles = natural clip speed, some on the phone / texting / with a bag, two joggers */
   for (let k = 0; k < N_WALK; k++) { const jog = k === 7 || k === 19; const spec = jog ? { av: k === 7 ? 'jog_m' : 'jog_f', scale: R(0.97, 1.03) } : randomLook(); const n = newNpc(spec, { lat: R(-0.45, 0.45) });
     if (jog) { n.spd = R(2.5, 2.9); n.jog = true; } else if (hf(k * 37 + 5) < 0.42) n.h.setCarry(STYLE_CARRY[Math.floor(hf(k * 91) * STYLE_CARRY.length)]);
-    placeNpc(n, cx, cz, 3, k < 20 ? 140 : 260); n.h.root.rotation.y = n.yaw; }
+    if (!placeNear(n, cx, cz, 4, k < 22 ? 85 : 160, false)) placeNpc(n, cx, cz, 3, k < 20 ? 140 : 260); n.h.root.rotation.y = n.yaw; }
+  /* walking pairs: friends / couples strolling side by side, chatting (the follower keeps the leader's pace on its shoulder) */
+  { const ws = NPCS.filter(n => !n.static && !n.jog && !n.cast && n.h.av && n.h.av.age !== 'child'); for (const k of [3, 11, 15, 23]) { const a = ws[k], b = ws[k + 1]; if (a && b && !a.mate && !b.mate && !a.lead && !b.lead) pairUp(a, b); } }
+  /* dog walkers: two of the walkers stroll with a beagle on a leash (feature-detected: no dog file, no dogs) */
+  if (typeof loadDogs === 'function') loadDogs().then(d => { if (!d) return; const ws = NPCS.filter(n => !n.static && !n.jog && !n.cast && n.h.av && n.h.av.age !== 'child').slice(2, 30); for (const k of [1, 9, 17]) { const n = ws[k]; if (n && !n.dog) addDog(n); } });
   /* the pool that fills seats / stops / chat spots around the player */
   for (let k = 0; k < N_POOL; k++) { const n = newNpc(randomLook(), { state: 'still', static: 'idle', spot: null }); STREET.pool.push(n); n.h.root.visible = false; }
   /* staff with a fixed place: the chef on a break next to Mythos Plus, a waiter at the nearest terrace, a delivery rider outside a fast-food place */
@@ -247,7 +275,54 @@ function updateGroups(dt) { for (const g of STREET.groups) { const a = g.members
 
 /* ---------- per frame ---------- */
 const NPC_V = new THREE.Vector3();
-function updatePeople(dt, px, pz) { if (!PPL.ready) return; const S = STREET; S.frame++; S.t += dt; PPL.stat.anim = 0; updateLabels();
+/* ---------- walking pairs ---------- */
+function pairUp(a, b) { b.lead = a; a.mate = b; const v = Math.min(a.spd, b.spd) * 0.93; a.spd = b.spd = v; b.pairSide = Math.random() < 0.5 ? 1 : -1; b.x = a.x; b.z = a.z; b.yaw = a.yaw; b.lat = a.lat;
+  for (const q of [a, b]) if (q.h.carry && /text|phone/.test(q.h.carry.name)) q.h.setCarry(null); a.chatT = b.chatT = 1 + Math.random() * 3; a.talkWho = 0; }
+function pairOK(p) { const a = p.lead; if (a && a.mate === p && a.state !== 'down' && a.state !== 'getup' && a.state !== 'react' && !(a.panic > 0) && !(p.panic > 0)) return true;
+  if (a && a.mate === p) a.mate = null; p.lead = null; p.h.lookAt(null); return false; }
+/* the follower: on the leader's shoulder (or just behind on a narrow pavement), same heading; the two take turns talking and look at each other */
+function pairStep(p, dt, phead) { const a = p.lead, fx = Math.sin(a.yaw), fz = Math.cos(a.yaw), sd = p.pairSide * 0.62;
+  let tx = a.x + fz * sd - fx * 0.06, tz = a.z - fx * sd - fz * 0.06; if (!onPave(tx, tz)) { tx = a.x + fz * sd * 0.4 - fx * 0.85; tz = a.z - fx * sd * 0.4 - fz * 0.85; }
+  const dx = tx - p.x, dz = tz - p.z, dl = Math.hypot(dx, dz); if (dl > 6 || !p.h.root.visible) { p.x = tx; p.z = tz; } else { const k = Math.min(1, dt * (dl > 0.6 ? 4 : 2.5)); p.x += dx * k; p.z += dz * k; }
+  const moving = (a.mv || 0) > 0.3; p.yaw += wrapA((moving ? a.yaw : Math.atan2(a.x - p.x, a.z - p.z)) - p.yaw) * Math.min(1, dt * 4);
+  /* conversation: alternate speaker every few seconds, the listener glances at the speaker, the speaker at the listener now and then; a laugh or shrug sometimes */
+  a.chatT -= dt; if (a.chatT <= 0) { a.chatT = 2.5 + Math.random() * 4; a.talkWho = Math.random() < 0.55 ? 1 - (a.talkWho || 0) : a.talkWho || 0; const sp = a.talkWho ? p : a, ls = a.talkWho ? a : p;
+    sp.h.talking = true; ls.h.talking = false; sp.lookT2 = Math.random() < 0.5 ? 1.2 + Math.random() : 0; ls.lookT2 = 1.5 + Math.random() * 2;
+    if (Math.random() < 0.18 && !ls.h.gesturing && !ls.h.carry) ls.h.gesture(Math.random() < 0.6 ? 'laugh' : 'shrug', { mask: 'upper', fadeIn: 0.25, fadeOut: 0.4 }); }
+  for (const q of [a, p]) { const o = q === a ? p : a; if (q.lookT2 > 0) { q.lookT2 -= dt; q.h.lookAt(o.x, groundY(o.x, o.z) + 1.55 * (o.h.scale || 1), o.z); if (q.lookT2 <= 0) q.h.lookAt(null); } } }
+/* ---------- dog walkers: the dog (60_people.js Dog) trots beside its owner on a 1.8 m leash, stops to sniff, catches up; the leash sags with the slack ---------- */
+const DOGWALK = [], LEASH_N = 10, LEASH_LEN = 1.8;
+function addDog(n) { const dog = new Dog({ scale: R(0.94, 1.08) }); if (!dog.ok) return; n.dog = dog; n.spd *= 0.85; n.h.setCarry('bag', { noProp: true }); n.dogSide = Math.random() < 0.5 ? 1 : -1; n.sniffT = 6 + Math.random() * 14; n.dogSniff = 0;
+  dog.root.position.set(n.x + Math.sin(n.yaw) * 0.8, groundY(n.x, n.z), n.z + Math.cos(n.yaw) * 0.8); dog.root.rotation.y = n.yaw; dog.vx = 0; dog.vz = 0;
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(LEASH_N * 3), 3)); const line = new THREE.Line(g, new THREE.LineBasicMaterial({ color: 0x8a1c22 })); line.frustumCulled = false; scene.add(line); n.leash = line; DOGWALK.push(n); }
+function dogFollow(n, dt, vis) { const dog = n.dog, r = dog.root; r.visible = vis; if (n.leash) n.leash.visible = vis; if (!vis) { r.position.set(n.x + Math.sin(n.yaw) * 0.8, groundY(n.x, n.z), n.z + Math.cos(n.yaw) * 0.8); dog.vx = dog.vz = 0; return; }
+  const fx = Math.sin(n.yaw), fz = Math.cos(n.yaw), moving = (n.mv || 0) > 0.3, side = n.dogSide * 0.55, ahead = moving ? 0.75 + Math.sin(STREET.t * 0.37 + n.ri) * 0.35 : 0.6;
+  let tx = n.x + fx * ahead + fz * side, tz = n.z + fz * ahead - fx * side; if (!onPave(tx, tz)) { tx = n.x + fx * ahead; tz = n.z + fz * ahead; }
+  /* sniffing: the dog stops at a spot while the owner walks on, until the leash is nearly taut */
+  n.sniffT -= dt; if (n.sniffT <= 0 && moving && n.panic <= 0) { n.sniffT = 12 + Math.random() * 22; n.dogSniff = 1.5 + Math.random() * 2.5; }
+  const hx = r.position.x - n.x, hz = r.position.z - n.z, dist = Math.hypot(hx, hz);
+  if (n.dogSniff > 0) { n.dogSniff -= dt; if (dist > LEASH_LEN * 0.92) n.dogSniff = 0; tx = r.position.x; tz = r.position.z; }
+  const dx = tx - r.position.x, dz = tz - r.position.z, dd = Math.hypot(dx, dz), want = Math.min(n.panic > 0 ? 4 : 2.8, dd * 2.2 + (dd > 0.25 ? (n.mv || 0) * 0.8 : 0));
+  const k = Math.min(1, dt * 6); dog.vx += ((dd > 1e-3 ? dx / dd * want : 0) - dog.vx) * k; dog.vz += ((dd > 1e-3 ? dz / dd * want : 0) - dog.vz) * k;
+  let nx = r.position.x + dog.vx * dt, nz = r.position.z + dog.vz * dt; const ox = nx - n.x, oz = nz - n.z, od = Math.hypot(ox, oz); if (od > LEASH_LEN) { nx = n.x + ox / od * LEASH_LEN; nz = n.z + oz / od * LEASH_LEN; }
+  const sp = Math.hypot(nx - r.position.x, nz - r.position.z) / Math.max(dt, 1e-4); r.position.set(nx, groundY(nx, nz), nz);
+  const face = sp > 0.15 ? Math.atan2(dog.vx, dog.vz) : n.dogSniff > 0 ? r.rotation.y : Math.atan2(n.x + fx * 3 - nx, n.z + fz * 3 - nz); r.rotation.y += wrapA(face - r.rotation.y) * Math.min(1, dt * (sp > 1.5 ? 7 : 4));
+  dog.sniff += ((n.dogSniff > 0 ? 1 : 0) - dog.sniff) * Math.min(1, dt * 3); dog.wag = n.panic > 0 ? 0.2 : 0.6; dog.pant = n.panic > 0;
+  const camD = Math.hypot(nx - camera.position.x, nz - camera.position.z); dog.acc = (dog.acc || 0) + dt; if (camD < 30 || (STREET.frame + n.ri) % 3 === 0) { dog.update(dog.acc, sp); dog.acc = 0; } }
+const _lA = new THREE.Vector3(), _lB = new THREE.Vector3();
+function dogLeash(n) { const L = n.leash; if (!L || !L.visible || !n.dog) return; if (!n.h.root.visible || !n.h.av) { L.visible = false; return; }
+  n.h.bonePos(BN.RHAND, _lA); n.dog.collar(_lB); const d = _lA.distanceTo(_lB), sag = Math.max(0.02, (LEASH_LEN - d) * 0.45), a = L.geometry.attributes.position.array;
+  for (let i = 0; i < LEASH_N; i++) { const s = i / (LEASH_N - 1); a[i * 3] = _lA.x + (_lB.x - _lA.x) * s; a[i * 3 + 1] = _lA.y + (_lB.y - _lA.y) * s - 4 * s * (1 - s) * sag; a[i * 3 + 2] = _lA.z + (_lB.z - _lA.z) * s; }
+  L.geometry.attributes.position.needsUpdate = true; }
+/* ---------- the player at the wheel: own avatar seated in the driver's seat (vehicles hook attachDriver), 'drive' pose, head turns into the steering ---------- */
+const DRIVE = { car: null };
+function updateDriver(dt) { if (typeof attachDriver !== 'function' || typeof ph === 'undefined' || !ph || !ph.root || !ph.av) return;
+  const c = player.car, S = c && CARTYPES[c.type], ok = c && S && S.cls !== 'moto' && !S.noDriver && S.seat;
+  if ((ok ? c : null) !== DRIVE.car) { if (DRIVE.car) { attachDriver(DRIVE.car, null, 0); ph.root.matrixAutoUpdate = true; ph.stop(0.1); ph.seatH = null; ph.lookAt(null); } DRIVE.car = null;
+    if (ok) { attachDriver(c, ph.root, 0); ph.setCarry && ph.carry && ph.setCarry(null); ph.play('drive', { seatH: 0, fade: 0.05 }); DRIVE.car = c; } }
+  if (!DRIVE.car) return; ph.root.visible = !(typeof CAMS !== 'undefined' && CAMS.first); const st = c.steer || 0, a = c.yaw + st * 0.55;
+  ph.lookAt(c.x + Math.sin(a) * 12, (c.y || groundY(c.x, c.z)) + 1.1, c.z + Math.cos(a) * 12); ph.update(dt, 0, false); }
+function updatePeople(dt, px, pz) { if (!PPL.ready) return; const S = STREET; S.frame++; S.t += dt; PPL.stat.anim = 0; updateLabels(); updateDriver(dt);
   S.assignT -= dt; if (S.assignT <= 0) { S.assignT = 1.2; assignSpots(px, pz, false); } updateGroups(dt);
   camera.getWorldDirection(NPC_V); const fx = NPC_V.x, fz = NPC_V.z, cxx = camera.position.x, czz = camera.position.z; const car = player.car, carFast = car && Math.abs(car.vf) > 6, hour = typeof tod === 'number' ? tod : 12;
   const budget = Q.real >= 14 ? 14 : Q.real >= 8 ? 8 : 6; let farDone = 0; const phead = player.y + 1.62;
@@ -264,14 +339,21 @@ function updatePeople(dt, px, pz) { if (!PPL.ready) return; const S = STREET; S.
       h.root.position.set(p.x, groundY(p.x, p.z), p.z); h.root.rotation.y += wrapA(p.yaw - h.root.rotation.y) * Math.min(1, dt * 6);
     } else {
       /* ---- walkers ---- */
-      if (d > 300 && p.state !== 'down') { placeNpc(p, px, pz, 80, 180); h.root.visible = false; continue; }
+      if (p.state !== 'down' && p.state !== 'inside' && !(p.lead && p.lead.mate === p) && (d > 300 || (!p.cast && d > 115 && S.t > (S.recycleT || 0)))) { S.recycleT = S.t + 0.3; /* drifted away: back near the player, out of sight */
+        if ((!p.dog && !p.mate && Math.random() < 0.3 && exitShop(p, px, pz, 22, 70)) || placeNear(p, px, pz, 40, 105, true) || (d > 300 && placeNpc(p, px, pz, 80, 180))) { p.panic = 0; p.state = 'walk'; p.sp = p.spd; h.root.visible = false; h.root.position.set(p.x, groundY(p.x, p.z), p.z); h.root.rotation.y = p.yaw; if (p.dog) dogFollow(p, dt, false); continue; } }
       const vis = d < 150; h.root.visible = vis; let moveSpd = 0; const ox = p.x, oz = p.z;
-      if (p.state === 'down') { if (!p.wasDown) { p.wasDown = true; const src = car || player; p.yaw = Math.atan2(src.x - p.x, src.z - p.z); h.root.rotation.y = p.yaw; const l = d || 1, k = car ? clamp(Math.abs(car.vf) * 0.25, 1, 4) : 1.1; p.vx = dxp / l * k; p.vz = dzp / l * k; h.lookAt(null); }
+      if (p.state === 'inside') { p.timer -= dt; h.root.visible = false; if (p.timer > 0) continue; /* back out of the same door (if the player is still around), else picked up by the recycler */
+        const q = p.shop, rp = q && doorRoad(q); p.state = 'walk'; p.x = px + 400; p.z = pz; if (rp && Math.hypot(q.x - px, q.z - pz) < 110) { const D = doorPt(q), r = ROADS[rp.ri]; p.ri = rp.ri; p.s = rp.s; p.side = rp.side; p.dir = Math.random() < 0.5 ? 1 : -1; p.x = D.x; p.z = D.z; const w = roadPos(r, p.s, walkOff(r, p.side) + p.lat); p.cross = { x: w.x, z: w.z }; p.yaw = Math.atan2(q.nx, q.nz); h.root.rotation.y = p.yaw; } continue; }
+      if (p.state === 'enter') { const D = p.door, dx = D.x - p.x, dz = D.z - p.z, l = Math.hypot(dx, dz); if (p.panic > 0) p.state = 'walk';
+        else if (l < 0.3) { p.state = 'inside'; p.timer = 12 + Math.random() * 40; h.root.visible = false; p.x = p.z = 1e5; /* parked far away while inside: nothing can bump into or punch an invisible person */ if (h.lookAt) h.lookAt(null); continue; }
+        else { const v = Math.min(p.spd * 0.85, l * 2 + 0.4); p.x += dx / l * v * dt; p.z += dz / l * v * dt; p.yaw = Math.atan2(dx, dz); } }
+      else if (p.state === 'down') { if (!p.wasDown) { p.wasDown = true; const src = car || player; p.yaw = Math.atan2(src.x - p.x, src.z - p.z); h.root.rotation.y = p.yaw; const l = d || 1, k = car ? clamp(Math.abs(car.vf) * 0.25, 1, 4) : 1.1; p.vx = dxp / l * k; p.vz = dzp / l * k; h.lookAt(null); }
         p.x += p.vx * dt; p.z += p.vz * dt; const f = Math.max(0, 1 - dt * 3.5); p.vx *= f; p.vz *= f; p.timer -= dt; if (p.timer <= 0) { p.state = 'getup'; p.timer = 2.1; h.stop(); } }
       else if (p.state === 'getup') { p.wasDown = false; p.timer -= dt; if (p.timer <= 0) { p.state = 'walk'; p.cross = null; } }
       else if (p.state === 'talk') { p.timer -= dt; const ty = Math.atan2(px - p.x, pz - p.z); p.yaw += wrapA(ty - p.yaw) * Math.min(1, dt * 6); h.lookAt(px, phead, pz); if (p.timer <= 0 || d > 6) { p.state = 'walk'; h.stop(); h.lookAt(null); } }
       else if (p.state === 'react') { p.timer -= dt; if (p.timer <= 0) { p.state = 'walk'; p.panic = Math.max(p.panic, p.reactPanic || 3); p.wasPanic = false; } } /* npcReact(): flinch on the spot, then hurry away */
       else if (p.state === 'pause') { p.timer -= dt; if (p.timer <= 0 || p.panic > 0) { p.state = 'walk'; if (h.override) h.stop(); } }
+      else if (p.lead && pairOK(p)) { if (p.wasDown) p.wasDown = false; pairStep(p, dt, phead); }
       else { /* walk */ if (p.wasDown) p.wasDown = false;
         if (carFast && d < 13) { const cf = Math.sin(car.yaw) * dxp + Math.cos(car.yaw) * dzp; if (cf > 0 && Math.abs(-Math.cos(car.yaw) * dxp + Math.sin(car.yaw) * dzp) < 3.5) p.panic = Math.max(p.panic, 2.5); }
         let spd = p.spd; if (p.panic > 0) { if (!p.wasPanic) { p.wasPanic = true; const r = ROADS[p.ri], q = roadPos(r, p.s, 0); if ((q.dx * p.dir) * -dxp + (q.dz * p.dir) * -dzp > 0) p.dir *= -1; h.lookAt(null); } p.panic -= dt; spd = Math.max(spd * 1.6, 3.3 + (i % 5) * 0.2); } else p.wasPanic = false;
@@ -285,10 +367,16 @@ function updatePeople(dt, px, pz) { if (!PPL.ready) return; const S = STREET; S.
             if (nx) { p.ri = nx.ri; const r2 = ROADS[nx.ri]; p.dir = nx.end === 0 ? 1 : -1; p.s = nx.end === 0 ? 0 : r2.L; const q = roadPos(r2, p.s, walkOff(r2, p.side) + p.lat); p.cross = { x: q.x, z: q.z }; }
             else { p.dir *= -1; p.s = clamp(p.s, 0, r.L); p.side *= -1; const q = roadPos(r, p.s, walkOff(r, p.side) + p.lat); p.cross = { x: q.x, z: q.z }; } }
           if (!p.cross) { const r3 = ROADS[p.ri], q = roadPos(r3, p.s, walkOff(r3, p.side) + p.lat + p.dodge * p.dir * p.side * (p.side > 0 ? 1 : 1)); const dx = q.x - p.x, dz = q.z - p.z, l2 = dx * dx + dz * dz; if (l2 > 2.25) p.cross = { x: q.x, z: q.z }; else { if (l2 > 1e-6) p.yaw = Math.atan2(q.dx * p.dir + dx * 2, q.dz * p.dir + dz * 2); p.x = q.x; p.z = q.z; } } }
+        /* now and then go into a shop on this side of the street that is just ahead */
+        if (vis && !p.cross && !p.jog && !p.dog && !p.mate && p.panic <= 0) { p.shopT = (p.shopT || Math.random() * 2) - dt; if (p.shopT <= 0) { p.shopT = 1.2; const S2 = shopSpots();
+            for (const q of S2) { if (Math.abs(q.x - p.x) > 9 || Math.abs(q.z - p.z) > 9) continue; const rp = doorRoad(q); if (!rp || rp.ri !== p.ri || rp.side !== p.side) continue; const ds = (rp.s - p.s) * p.dir;
+              if (ds > 0.8 && ds < 3.5 && Math.random() < 0.06) { const D = doorPt(q); if (!paveFree(D.x, D.z, 0.25)) continue; p.state = 'enter'; p.door = D; p.shop = q; break; } } } }
         /* now and then stop for a moment: check the phone, look around, take a photo, wave */
         if (vis && d < 70 && p.panic <= 0 && !p.jog && !p.cross) { p.pauseT -= dt; if (p.pauseT <= 0) { p.pauseT = 35 + Math.random() * 70; p.state = 'pause'; const r = Math.random(), a = r < 0.35 ? 'look_around' : r < 0.55 ? 'photo' : r < 0.7 ? 'think' : r < 0.82 ? 'yawn' : r < 0.92 ? 'wave' : 'stretch'; h.play(a); p.timer = (h.act && h.act.loop ? h.act.loop.dur : 3) + 0.4; } } }
       if (dt > 0) moveSpd = Math.hypot(p.x - ox, p.z - oz) / dt; p.mv = moveSpd;
+      if (p.dog) dogFollow(p, dt, vis && d < 90);
       if (!vis) continue; h.root.position.set(p.x, groundY(p.x, p.z), p.z); h.root.rotation.y += wrapA(p.yaw - h.root.rotation.y) * Math.min(1, dt * (p.panic > 0 ? 9 : 5.5)); }
     /* ---- animate: near people every frame, far ones share a budget, people behind the camera not at all ---- */
     const bx = p.x - cxx, bz = p.z - czz, front = bx * fx + bz * fz; if (front < -3 && d > 6) { if (p.acc > 0.6) p.acc = 0.6; continue; }
-    if (h.lod === 0 || d < 16) { h.update(p.acc, p.mv || 0, false); p.acc = 0; } else if (farDone < budget && (i + S.frame) % (d < 60 ? 2 : 4) === 0) { h.update(Math.min(p.acc, 0.25), p.mv || 0, false); p.acc = 0; farDone++; } } }
+    if (h.lod === 0 || d < 16) { h.update(p.acc, p.mv || 0, false); p.acc = 0; } else if (farDone < budget && (i + S.frame) % (d < 60 ? 2 : 4) === 0) { h.update(Math.min(p.acc, 0.25), p.mv || 0, false); p.acc = 0; farDone++; } }
+  for (const n of DOGWALK) dogLeash(n); }

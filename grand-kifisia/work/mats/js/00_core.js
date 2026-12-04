@@ -24,13 +24,13 @@ const isGreek=s=>/[Ͱ-Ͽ]/.test(s||'');
    shadow cascade (0 = single cascade), dist: view distance (m), trees: garden tree density, real: realistic characters,
    tex: material layer size, ntex: normal-map layer size (0 = no normal mapping), aniso: anisotropic filtering, aa: multisampling (also SETTINGS.aa=false). */
 const SETTINGS=Object.assign({q:'auto',fps:false},store.get('settings',{}));
-const QP={low:{pr:0.7,sh:0,sh2:0,shN:40,shF:0,dist:170,trees:0.45,real:4,tex:256,ntex:0,aniso:2,aa:false,ao:0,bloom:0,prMin:0.6,fpsLo:28},
-  medium:{pr:1.0,sh:1024,sh2:1024,shN:30,shF:125,dist:240,trees:0.75,real:8,tex:512,ntex:256,aniso:4,aa:true,ao:1,bloom:1,prMin:0.75,fpsLo:30},
-  high:{pr:1.5,sh:2048,sh2:2048,shN:36,shF:150,dist:320,trees:1,real:14,tex:512,ntex:512,aniso:8,aa:true,ao:2,bloom:1,prMin:0.8,fpsLo:40}};
+const QP={low:{pr:0.7,sh:0,sh2:0,shN:40,shF:0,dist:170,trees:0.45,real:4,tex:256,ntex:0,texMB:60,aniso:2,aa:false,ao:0,bloom:0,prMin:0.6,fpsLo:28},
+  medium:{pr:1.0,sh:1024,sh2:1024,shN:30,shF:125,dist:240,trees:0.75,real:8,tex:512,ntex:256,texMB:150,aniso:4,aa:true,ao:1,bloom:1,prMin:0.75,fpsLo:30},
+  high:{pr:1.5,sh:2048,sh2:2048,shN:36,shF:150,dist:320,trees:1,real:14,tex:512,ntex:512,texMB:320,aniso:8,aa:true,ao:2,bloom:1,prMin:0.8,fpsLo:40}};
 /* ao: height-field ambient occlusion (0 off, 1 = 512² over 160 m, 2 = 1024² over 256 m, two radii), bloom: soft glow of bright light (82_sky.js).
    prMin/fpsLo: the auto-resolution loop in 90_main.js lowers the pixel ratio down to prMin while the frame rate is below fpsLo. */
 /* phones render at CSS resolution (pr 1.0), where 384² layers are indistinguishable from 512² beyond ~2 m but take 44 % less GPU memory */
-const MOBILE=typeof matchMedia==='function'&&matchMedia('(pointer:coarse)').matches;if(MOBILE)QP.medium.tex=384;
+const MOBILE=typeof matchMedia==='function'&&matchMedia('(pointer:coarse)').matches;if(MOBILE){QP.medium.tex=384;QP.medium.texMB=125}
 /* "auto" quality: High on desktops/laptops, Medium on phones and tablets (82_sky.js steps an auto preset down at run time if the frame rate stays low) */
 function autoQ(){return MOBILE?'medium':'high'}
 let Q=QP[SETTINGS.q==='auto'?autoQ():SETTINGS.q]||QP.medium;

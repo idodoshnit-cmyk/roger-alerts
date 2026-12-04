@@ -49,3 +49,9 @@ Street-level details below that the drone photo does not show are marked **infer
   bar and diners, light aluminium mullions; chairs with legs and pink/cream cushions (photo); steps in warm tan stone (photo: brown/tan, not grey);
   the **kiosk** in front of the stairs is the real modern type (white booth, blue band, white canopy with blue edge, white hood with ad screens,
   drinks fridge + freezer) — it replaces the generic yellow kiosk prop at the same spot (the generic one does not match the photo).
+- v4 (integrated 2026-11-24 14:15, data-run MUST DO): every MAP.pois entry on b305 is drawn at its surveyed bay and registered in BLD.shops (lm:'kfc'):
+  avenue arcade (edge 13) = Simply Burgers, Φώτο, Κέντρο Μελά at map centre + width (fascia + frieze board); court west face (edge 11) = Gordo,
+  Slut Boardshop; wing lower units = Fairynails, OLD BOY, Move Your Hair; gallery = Mailo's, Rakkan, La Puerkita; Hachiko on the EAST face of the wing
+  (its OSM survey node n10095479947 is at the NE corner; the map had snapped it 43 m away onto edge 3). Invented tenants of v1-v3 (Celest, Bubble Tale,
+  Kessaris, Rojo, Meligan) removed: they are not in the map data for this building. Leftover avenue unit = entrance with a tenant directory board.
+- v5 (work copy): garden_trees within 2.6 m outside the avenue strip are removed too (a data cypress stood on the pavement at the lower flight; the photo shows none).

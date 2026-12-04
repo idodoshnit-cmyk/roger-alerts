@@ -32,3 +32,14 @@
 ## step 6 — INTEGRATED v2 (alsos fixes + Kefalari grove + ground variation) into main js/89f_lm_park.js. v4 run: no errors.
 - main boot check running: tools/lm/park/main2.json -> work/lm-park/main2.log, shots m2_*.png (views after a far camera jump need "wait":5000+ or chunks are not streamed yet).
 - next: ORDERS_DONE entry; Platanos (ref r09 = Commons "Κηφισιά 4102.jpg" oblique aerial over Platanos, look before modelling).
+## 22:55 step 7 (resumed) — Platanos research
+- main == copy for 89f (v2 integrated, ORDERS_DONE written). synced others into copy.
+- r09 camera (research-arch corr_r09.json, cam -55.5,57,28 yaw26 pitch-23) shows only the area NORTH of the island (bank plaza) -> island itself not in r09 (tools/lm/park/projr09.py).
+- new photo: Commons File:Platanos.jpg (2013, Dimorsitanos, CC BY-SA 3.0) -> plat/dl/p4.jpg: island = lawn + low black iron railing behind yellow kerb, trees; across slip road: round terracotta raised planter, benches, 3-lantern cast-iron lamp, green bin, black bollards.
+- p0 run (current game at Platanos) -> p0.log, shots/p0_*.png
+- next: build section 11 buildPlatanos() in 89f (LM id 'platanos'), suppress generic grass/trees there.
+## 2026-11-24 step 8 (resumed)
+- WARNING learned: syncwork owned paths are RELATIVE TO gk3: `tools/syncwork.py lm-park js/89f_lm_park.js` (passing gk3/js/... overwrote my copy; section 11 restored from work/lm-park/plat_sec.js).
+- section 11 buildPlatanos() re-inserted (work/lm-park/plat_sec2.js = current text): lawn body clipped north of the zebra cut (OSM footway 1410928863 crosses the S tip), tip paved,
+  railing round the body, shrubs, flower bed round the 50_props fountain, synthetic garden trees kept only well inside the lawn. LM id 'platanos' registered at file end.
+- p1 run (tools/lm/park/p1.json -> work/lm-park/p1.log, shots/p1_*.png) running.

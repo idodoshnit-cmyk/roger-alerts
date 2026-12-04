@@ -67,17 +67,28 @@ defTile('lmMelaGlassG',(g,S,m)=>{const gr=g.createLinearGradient(0,0,0,S);gr.add
 // white retractable awning fabric (pavilion)
 defTile('lmAwnW',(g,S)=>{g.fillStyle='#ece9e2';g.fillRect(0,0,S,S);for(let i=0;i<8;i++){g.fillStyle='rgba(0,0,0,0.05)';g.fillRect(i*30,0,3,S)}g.fillStyle='rgba(0,0,0,0.08)';g.fillRect(0,S-14,S,14)},{spec:.02,shin:8});
 // two sign sheets, 8 rows each (row = 240×30 design units = an 8:1 fascia panel). Text only, real business names (OSM/Overture at Kifisias 238-240).
-const SIGNS_A=[['Meligan Beauty spot','#f3ece4','#5a3b48','serif'],['Fairynails','#ffffff','#b0457a','script'],['ΦΩΤΟ  FOTO','#1d1d1f','#ffffff','sans'],['Simply Burgers','#151515','#f2b632','sans'],
-  ["Mailo's  The Pasta Project",'#f4efe6','#2a2a2a','serif'],['GORDO','#20302a','#f2d27a','sans'],['CELEST  ALL DAY','#0f0f10','#e8d9b0','serif'],['La Puerkita','#7a1f1f','#ffe9c7','script']];
-const SIGNS_B=[['Bubble Tale','#121212','#d9b25c','script'],['OLD BOY MEMBERS CLUB','#101010','#efe6d2','serif'],['ROJO','#8c1c13','#ffffff','sans'],['KESSARIS','#0d0d0d','#d4af37','serif'],
-  ['ΕΜΠΟΡΙΚΟ ΚΕΝΤΡΟ ΜΕΛΑ','#efe9dc','#3b3226','serif'],['MELA  ·  ARCADE','#efe9dc','#3b3226','serif'],['ΠΕΡΙΠΤΕΡΟ','#1f4f9c','#ffffff','sans'],['KFC  ▸  ΚΕΝΤΡΟ ΜΕΛΑ','#e4002b','#ffffff','sans']];
+// Tenant names = exactly the businesses the map (MAP.pois, team:data census) puts on b305: shop bays KFC, Hachiko, Simply Burgers, Φώτο, Κέντρο Μελά
+// (drawn at their surveyed facade points) + directory/plate entries (Gordo, Slut Boardshop, Fairynails, La Puerkita, Mailo's, Old Boy Members Club,
+// Rakkan, Move Your Hair: inside the complex, unit not surveyed -> placed by category, see docs/research/lm/kfc.md). Colours: not documented -> neutral.
+const SIGNS_A=[['Simply Burgers','#151515','#f2b632','sans'],['ΦΩΤΟ  Φώτο','#1d1d1f','#ffffff','sans'],['Κέντρο Μελά','#f1ebdd','#7a1d1d','serif'],['Hachiko','#1a1714','#efe4cc','serif'],
+  ["Mailo's  The Pasta Project",'#f4efe6','#2a2a2a','serif'],['Rakkan','#22201e','#e9e2cf','serif'],['La Puerkita','#7a1f1f','#ffe9c7','script'],['GORDO','#b3261e','#ffffff','sans']];
+const SIGNS_B=[['Slut Boardshop','#111111','#ffffff','sans'],['Fairynails','#ffffff','#b0457a','script'],['OLD BOY MEMBERS CLUB','#101010','#efe6d2','serif'],['Move Your Hair','#efe9e1','#2d2a26','script'],
+  ['ΕΜΠΟΡΙΚΟ ΚΕΝΤΡΟ ΜΕΛΑ','#efe9dc','#3b3226','serif'],['ΚΗΦΙΣΙΑΣ 238-240','#efe9dc','#3b3226','serif'],['ΠΕΡΙΠΤΕΡΟ','#1f4f9c','#ffffff','sans'],['KFC  ▸  ΚΕΝΤΡΟ ΜΕΛΑ','#e4002b','#ffffff','sans']];
 const FONTS={serif:'bold $px Georgia,Times New Roman,serif',sans:'bold $px Arial,Helvetica,sans-serif',script:'italic bold $px Georgia,serif'};
 const sheet=list=>(g,S,m)=>{const H=S/8;list.forEach(([t,bg,fg,st],i)=>{const y=i*H;g.fillStyle=bg;g.fillRect(0,y,S,H);g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';
   fitText(g,t,S-16,Math.floor(H*0.62),FONTS[st]||FONTS.sans);g.fillText(t,S/2,y+H/2+1);g.strokeStyle='rgba(0,0,0,0.25)';g.lineWidth=1;g.strokeRect(0.5,y+0.5,S-1,H-1);
   m.fillStyle='#333';m.fillRect(0,y,S,H);m.fillStyle='#fff';m.textAlign='center';m.textBaseline='middle';m.font=g.font;m.fillText(t,S/2,y+H/2+1)})};
 defTile('lmMelaSignsA',sheet(SIGNS_A),{spec:.04,shin:20,glowK:1.8});
 defTile('lmMelaSignsB',sheet(SIGNS_B),{spec:.04,shin:20,glowK:1.8});
-const SG=name=>{let i=SIGNS_A.findIndex(r=>r[0].indexOf(name)===0);if(i>=0)return[T.lmMelaSignsA,rowUV(i)];i=SIGNS_B.findIndex(r=>r[0].indexOf(name)===0);return[T.lmMelaSignsB,rowUV(Math.max(0,i))]};
+// tenant directory board at the avenue entrance (white text on dark bronze, one line per business of the complex)
+const DIRL=[['KFC','ΑΝΩ ΕΠΙΠΕΔΟ'],['Hachiko','ΑΝΩ ΕΠΙΠΕΔΟ'],["Mailo's",'ΑΝΩ ΕΠΙΠΕΔΟ'],['Rakkan','ΑΝΩ ΕΠΙΠΕΔΟ'],['La Puerkita','ΑΝΩ ΕΠΙΠΕΔΟ'],['Simply Burgers','ΚΗΦΙΣΙΑΣ'],['Φώτο','ΚΗΦΙΣΙΑΣ'],
+  ['Κέντρο Μελά','ΚΗΦΙΣΙΑΣ'],['Gordo','ΑΙΘΡΙΟ'],['Slut Boardshop','ΑΙΘΡΙΟ'],['Fairynails','ΑΙΘΡΙΟ'],['Old Boy Members Club','ΑΙΘΡΙΟ'],['Move Your Hair','ΑΙΘΡΙΟ']];
+defTile('lmMelaDir',(g,S,m)=>{g.fillStyle='#2b2723';g.fillRect(0,0,S,S);g.strokeStyle='#b89a5e';g.lineWidth=4;g.strokeRect(5,5,S-10,S-10);
+  g.fillStyle='#e8dcc0';g.textAlign='center';g.textBaseline='middle';fitText(g,'ΕΜΠΟΡΙΚΟ ΚΕΝΤΡΟ ΜΕΛΑ',S-30,20,FONTS.serif);g.fillText('ΕΜΠΟΡΙΚΟ ΚΕΝΤΡΟ ΜΕΛΑ',S/2,22);
+  g.fillStyle='#b89a5e';g.fillRect(16,36,S-32,2);const lh=(S-48)/DIRL.length;DIRL.forEach(([n,l],i)=>{const y=44+lh*(i+0.5);g.textAlign='left';g.fillStyle='#f4efe4';fitText(g,n,S*0.56,Math.floor(lh*0.7),FONTS.sans);g.fillText(n,16,y);
+    g.textAlign='right';g.fillStyle='#b89a5e';fitText(g,l,S*0.34,Math.floor(lh*0.55),FONTS.sans);g.fillText(l,S-16,y)});
+  m.fillStyle='#555';m.fillRect(0,0,S,S)},{spec:.2,shin:40,glowK:1.2});
+const SG=name=>{const q=String(name||'').toUpperCase();let i=SIGNS_A.findIndex(r=>r[0].toUpperCase().indexOf(q)>=0);if(i>=0)return[T.lmMelaSignsA,rowUV(i)];i=SIGNS_B.findIndex(r=>r[0].toUpperCase().indexOf(q)>=0);return i>=0?[T.lmMelaSignsB,rowUV(i)]:null};
 
 /* ---------------- geometry helpers ---------------- */
 const add2=(a,b,k)=>[a[0]+b[0]*k,a[1]+b[1]*k],sub2=(a,b)=>[a[0]-b[0],a[1]-b[1]],len2=a=>Math.hypot(a[0],a[1]),nrm2=a=>{const l=len2(a)||1;return[a[0]/l,a[1]/l]};
@@ -205,6 +216,15 @@ function build(ctx){
   const fps=ctx.footprints||[];if(!fps.length){console.warn('lm-kfc: b305 not found in the map, landmark not built');return}
   const ps=PS||pickFP(fps);if(ps===FP0&&!PS)console.log('[lm-kfc] using the surveyed footprint');
   const P=i=>ps[i];
+  /* the map's POIs on this building (team:data MAP.pois: shop bays with surveyed facade points + directory/plate entries) */
+  let BI=-1;try{BI=MAP.buildings.indexOf(fps[0].b);if(BI<0&&MAP.special&&MAP.special.kfc)BI=MAP.special.kfc.b}catch(e){}
+  const POIS=(MAP.pois||[]).filter(p=>p.b===BI&&p.fx!=null);
+  /* register a shop bay we drew: BLD.shops (the renderer's registry: tools/data/compare_runtime.py, map, missions) gets the sign centre on the facade line;
+     the runtime POI's door point moves onto the glazing we actually built (interiors put the "Enter" prompt there). */
+  const shopReg=(p,sign,n,w,fac,y)=>{try{if(typeof BLD!=='undefined'&&BLD.shops)BLD.shops.push({name:p.name,x:+sign[0].toFixed(2),z:+sign[1].toFixed(2),nx:n[0],nz:n[1],door:[fac[0]+n[0]*1.2,fac[1]+n[1]*1.2],w:+w.toFixed(2),
+      group:p.cat,cat:p.cat,b:BI,src:p.src,id:p.id,special:p.special||null,number:p.number||'',from:[p.x,p.z],lm:'kfc',y});
+    p.fx=+fac[0].toFixed(2);p.fz=+fac[1].toFixed(2);p.nx=+n[0].toFixed(3);p.nz=+n[1].toFixed(3);p.door=[+(fac[0]+n[0]*1.2).toFixed(2),+(fac[1]+n[1]*1.2).toFixed(2)];p.lm='kfc';if(y!=null)p.y=y;
+    if(typeof placed==='function')placed('poi',sign[0],sign[1],p.name,p.id)}catch(e){console.warn('lm-kfc shopReg',e)}};
   const WHITE=[0.95,0.93,0.88],CREAM=[0.93,0.89,0.81],STONE=[0.83,0.8,0.74],DARK=[0.11,0.11,0.12],RUBBLE=[0.86,0.78,0.64];
   /* ======== frames and levels ======== */
   const A=P(4),u=nrm2(sub2(P(1),A));let v=[-u[1],u[0]];if((P(3)[0]-A[0])*v[0]+(P(3)[1]-A[1])*v[1]<0)v=[-v[0],-v[1]];
@@ -224,17 +244,28 @@ function build(ctx){
   /* ======== NORTH WING ======== */
   const yNb=Math.min(y0,terr(...Wf.P(Lw,Dw)))-0.8;
   wallW(Wf.P(Lw,Dw),Wf.P(0,Dw),yNb,yE,nN,CREAM,TM.plaster);// north face (1-4 m from the neighbour; plain render)
-  wallW(Wf.P(Lw,0),Wf.P(Lw,Dw),yNb,yE,nE,CREAM,TM.plaster);// east end
+  /* east end: Hachiko (map shop bay; OSM survey node n10095479947 sits at the NE corner of the wing, 43 m from the avenue edge the map snapped it to —
+     the surveyed point wins, so its shopfront is on the east face at gallery/garden level) */
+  const hP=POIS.find(p=>p.bay==='shop'&&/hachiko/i.test(p.name||''));let hU=null;
+  if(hP){const w=Math.min(hP.w||5,Dw-1.6);const tc=clamp(W2(hP.x,hP.z)[1],w/2+0.8,Dw-w/2-0.8);const ge=groundY(...Wf.P(Lw+1.5,tc));const yH=Math.max(yG,ge);hU={t0:tc-w/2,t1:tc+w/2,tc,w,yH,yT:Math.min(yH+3.3,yE-0.5),ge}}
+  if(!hU)wallW(Wf.P(Lw,0),Wf.P(Lw,Dw),yNb,yE,nE,CREAM,TM.plaster);// east end
+  else{const {t0,t1,yH,yT}=hU;wallW(Wf.P(Lw,0),Wf.P(Lw,t0),yNb,yE,nE,CREAM,TM.plaster);wallW(Wf.P(Lw,t1),Wf.P(Lw,Dw),yNb,yE,nE,CREAM,TM.plaster);
+    wallW(Wf.P(Lw,t0),Wf.P(Lw,t1),yNb,yH,nE,CREAM,TM.plaster,0,t0);wallW(Wf.P(Lw,t0),Wf.P(Lw,t1),yT,yE,nE,CREAM,TM.plaster,0,t0);
+    const Fe=frame(Wf.P(Lw,0),v,nW);// s along the east face (= wing t), t inward
+    lbox(Fe,t0-0.3,t0,-0.12,0.45,yH-0.1,yT+0.1,WHITE,TM.plaster);lbox(Fe,t1,t1+0.3,-0.12,0.45,yH-0.1,yT+0.1,WHITE,TM.plaster);lbox(Fe,t0-0.3,t1+0.3,-0.14,0.45,yT,yT+0.22,WHITE,TM.plaster,{bottom:true});
+    const sg=SG('Hachiko');shopfront(Fe,t0,t1,yH,yT,{door:0.32,frame:[0.16,0.13,0.1],fascia:sg?[sg[0],sg[1],[0.1,0.09,0.08],Math.min(3.6,hU.w-0.5)]:undefined,head:!sg});
+    if(hU.ge<yH-0.15){const dh=yH-hU.ge,n=Math.max(1,Math.round(dh/0.165));lbox(Fe,t0-0.3,t1+0.3,-1.6,0,hU.ge-0.3,yH,STONE,TM.marble);steps(frame(Wf.P(Lw+1.6+n*0.3,0),nW,v),0,n*0.3,t0,t1,hU.ge,yH,n,STONE,TM.marble,hU.ge-0.3)}
+    shopReg(hP,Wf.P(Lw,hU.tc),nE,hU.w,Wf.P(Lw,hU.tc),yH);console.log('[lm-kfc] Hachiko on the east face: t '+hU.tc.toFixed(1)+', floor '+yH.toFixed(2)+', ground '+hU.ge.toFixed(2)+', gallery '+yG.toFixed(2))}
   const winRow=(a,b,n,count,yb,yt)=>{const L=len2(sub2(b,a)),dir=nrm2(sub2(b,a));for(let i=0;i<count;i++){const c=(i+0.5)*L/count;const p0=add2(add2(a,dir,c-0.6),n,0.02),p1=add2(add2(a,dir,c+0.6),n,0.02);
     wallUV(p0,p1,yb,yt,n,[0.9,0.9,0.92],T.lmMelaGlass,1,[0,1,0,1]);const q0=add2(p0,dir,-0.12),q1=add2(p1,dir,0.12);wallW(q0,add2(q0,dir,0.12),yb-0.1,yt+0.1,n,WHITE,TM.plaster);wallW(add2(q1,dir,-0.12),q1,yb-0.1,yt+0.1,n,WHITE,TM.plaster);
     wallW(add2(q0,n,0.03),add2(q1,n,0.03),yt,yt+0.18,n,WHITE,TM.plaster);wallW(add2(q0,n,0.05),add2(q1,n,0.05),yb-0.14,yb,n,STONE,TM.marble)}};
-  winRow(Wf.P(Lw,Dw+0.01),Wf.P(0,Dw+0.01),nN,9,yG+0.4,yCl-0.6);winRow(Wf.P(Lw+0.01,0.5),Wf.P(Lw+0.01,Dw-0.5),nE,3,yG+0.4,yCl-0.6);
+  winRow(Wf.P(Lw,Dw+0.01),Wf.P(0,Dw+0.01),nN,9,yG+0.4,yCl-0.6);if(!hU)winRow(Wf.P(Lw+0.01,0.5),Wf.P(Lw+0.01,Dw-0.5),nE,3,yG+0.4,yCl-0.6);else if(hU.t0>2.2)winRow(Wf.P(Lw+0.01,0.4),Wf.P(Lw+0.01,hU.t0-0.6),nE,1,yG+0.4,yCl-0.6);
   // --- lower floor, court side: piers + shop units (bays 0-3 face the sunken court; further east the lower floor is below the garden) ---
   const nLow=Math.max(1,Math.min(NB,Math.round(sP5/bw)));// bays facing the court
   for(let k=0;k<=nLow;k++){const s=cS(k);lbox(Wf,s-0.3,s+0.3,-0.05,0.55,y0-0.3,yG-0.35,WHITE,TM.plaster)}
-  const lowNames=[null,'Meligan','Fairynails','ΦΩΤΟ'];
-  for(let k=0;k<nLow;k++){const s0=cS(k)+0.3,s1=Math.min(cS(k+1),sP5)-0.3;if(s1-s0<1.5)continue;if(k===0){wallW(Wf.P(s0,-0.04),Wf.P(s1,-0.04),y0-0.3,yG-0.35,nS,WHITE,TM.plaster);continue}const sg=SG(lowNames[k%lowNames.length]||'ΦΩΤΟ');
-    shopfront(Wf,s0,s1,y0,yG-0.35,{door:k===0?0.7:0.5,glass:k%2?T.lmMelaGlassG:T.lmMelaGlass,fascia:[sg[0],sg[1],[0.1,0.1,0.1],Math.min(3.6,s1-s0-0.4)],tg:0.45})}
+  const lowNames=[null,'Fairynails','OLD BOY','Move Your Hair'];// directory/plate tenants of the complex (unit not surveyed)
+  for(let k=0;k<nLow;k++){const s0=cS(k)+0.3,s1=Math.min(cS(k+1),sP5)-0.3;if(s1-s0<1.5)continue;if(k===0){wallW(Wf.P(s0,-0.04),Wf.P(s1,-0.04),y0-0.3,yG-0.35,nS,WHITE,TM.plaster);continue}const sg=SG(lowNames[k]);
+    shopfront(Wf,s0,s1,y0,yG-0.35,{door:k===0?0.7:0.5,glass:k%2?T.lmMelaGlassG:T.lmMelaGlass,fascia:sg?[sg[0],sg[1],[0.1,0.1,0.1],Math.min(3.6,s1-s0-0.4)]:undefined,head:!sg,tg:0.45})}
   // slab band between the floors (projects a little) along the whole south face
   lbox(Wf,-0.15,Lw,-0.18,0.62,yG-0.35,yG,WHITE,TM.plaster,{bottom:true});
   // where the garden is (east of the south block) the slab edge meets the ground: plinth down to the terrain
@@ -243,12 +274,12 @@ function build(ctx){
   flat([Wf.P(0,0),Wf.P(Lw,0),Wf.P(Lw,Dg),Wf.P(0,Dg)],yG,[0.82,0.78,0.72],TM.marble);flat([Wf.P(0,Dg),Wf.P(KD,Dg),Wf.P(KD,KT1),Wf.P(0,KT1)],yG,[0.82,0.78,0.72],TM.marble);
   flat([Wf.P(0,0),Wf.P(Lw,0),Wf.P(Lw,Dg),Wf.P(0,Dg)],yCl,[0.9,0.88,0.84],TM.plaster,true);flat([Wf.P(0,Dg),Wf.P(KD,Dg),Wf.P(KD,KT1),Wf.P(0,KT1)],yCl,[0.9,0.88,0.84],TM.plaster,true);
   // gallery back wall: glazed restaurant fronts between plaster piers, with name boards (bay 0 = KFC side windows)
-  const galNames=[null,'Simply Burgers',"Mailo's",'ROJO','La Puerkita','OLD BOY',null,null,null];
+  const galNames=[null,"Mailo's",'Rakkan','La Puerkita',null,null,null,null,null];// restaurant tenants (directory entries) on the gallery
   for(let k=0;k<NB;k++){const s0=k===0?KD:k*bw,s1=(k+1)*bw;const g0=s0+0.35,g1=s1-0.35;
     if(g1>g0+0.5){const pane=Math.max(1,Math.round((g1-g0)/1.3));for(let i=0;i<pane;i++)wallUV(Wf.P(g0+(g1-g0)*i/pane,Dg),Wf.P(g0+(g1-g0)*(i+1)/pane,Dg),yG,yCl-0.6,nS,k===0?C1:[0.95,0.95,0.95],k===0?T.lmKfcGlass:T.lmMelaGlass,1,[0,1,0,1]);
       for(let i=0;i<=pane;i++){const s=g0+(g1-g0)*i/pane;lbox(Wf,s-0.035,s+0.035,Dg-0.06,Dg,yG,yCl-0.6,[0.72,0.72,0.73],TM.metalL,{noTop:true})}lbox(Wf,g0,g1,Dg-0.07,Dg,yCl-0.66,yCl-0.6,[0.72,0.72,0.73],TM.metalL,{bottom:true})}
     wallW(Wf.P(s0,Dg),Wf.P(g0,Dg),yG,yCl,nS,CREAM,TM.plaster);wallW(Wf.P(g1,Dg),Wf.P(s1,Dg),yG,yCl,nS,CREAM,TM.plaster);wallW(Wf.P(g0,Dg),Wf.P(g1,Dg),yCl-0.6,yCl,nS,CREAM,TM.plaster);
-    if(galNames[k]){const sg=SG(galNames[k]);const sw=Math.min(3.2,g1-g0-0.2),sc=(g0+g1)/2;wallUV(Wf.P(sc-sw/2,Dg-0.03),Wf.P(sc+sw/2,Dg-0.03),yCl-0.52,yCl-0.12,nS,C1,sg[0],1,sg[1])}}
+    if(galNames[k]&&SG(galNames[k])){const sg=SG(galNames[k]);const sw=Math.min(3.2,g1-g0-0.2),sc=(g0+g1)/2;wallUV(Wf.P(sc-sw/2,Dg-0.03),Wf.P(sc+sw/2,Dg-0.03),yCl-0.52,yCl-0.12,nS,C1,sg[0],1,sg[1])}}
   // columns, glass balustrade, entablature (beam) along the court/garden
   for(let k=0;k<=NB;k++)colm(Wf,cS(k),cw/2,yG,yCl,cw,WHITE);
   for(let k=0;k<NB;k++){const a=cS(k)+cw/2,b=cS(k+1)-cw/2;if(k===NB-2){glassRail(Wf,a,a+(b-a)*0.35,cw/2,yG,1.05)}else glassRail(Wf,a,b,cw/2,yG,1.05)}
@@ -360,9 +391,19 @@ function build(ctx){
   flat([Sf.P(0,0),Sf.P(aF,0),Sf.P(aF,Dar),Sf.P(0,Dar)],yAr,[0.9,0.88,0.84],TM.plaster,true);
   flat([Sf.P(0,0),Sf.P(aF,0),Sf.P(aF,Dar),Sf.P(0,Dar)],yF+0.03,[0.78,0.75,0.7],TM.marble);
   lbox(Sf,-0.1,aF+0.1,-0.12,0.55,yAr,yS,WHITE,TM.plaster,{bottom:true,noTop:true});// frieze over the arcade
-  {const FrA=frame(Sf.P(0,Dar),aU,bU);// shopfronts at the back of the arcade (café, burger, pasta, bubble tea)
-    const n4=[['CELEST',0.5],['GORDO',0.5],['Bubble Tale',0.3],['KESSARIS',0.5]];const w=(aF-0.4)/4;
-    n4.forEach(([nm,dr],i)=>{const sg=SG(nm);shopfront(FrA,0.2+i*w+0.1,0.2+(i+1)*w-0.1,yF,yAr,{door:dr,fascia:[sg[0],sg[1],[0.06,0.06,0.06],Math.min(3.6,w-0.5)]})});
+  {const FrA=frame(Sf.P(0,Dar),aU,bU);// shopfronts at the back of the arcade = the map's shop bays on edge 13 (Simply Burgers, Φώτο, Κέντρο Μελά), each at its
+    // surveyed centre and width; the name board sits on the arcade frieze exactly over the bay (facade line = map edge), a second fascia over the glazing.
+    const bays=POIS.filter(p=>p.e===13&&p.bay==='shop').map(p=>{const c=loc([p.fx,p.fz])[0];return{p,c,s0:c-p.w/2,s1:c+p.w/2}}).sort((x,y)=>x.c-y.c);
+    let prev=0.2;const units=[];for(const B of bays){const s0=Math.max(prev,B.s0),s1=Math.min(aF-0.2,B.s1);if(s0>prev+0.9)units.push({s0:prev,s1:s0-0.12});units.push({s0,s1,B});prev=s1+0.12}
+    if(aF-0.2>prev+0.9)units.push({s0:prev,s1:aF-0.2});
+    for(const U of units){const sg=U.B&&SG(U.B.p.name);const W=U.s1-U.s0;
+      if(!U.B){// unit without a surveyed tenant: the complex's entrance wall with the tenant directory board
+        wallW(FrA.P(U.s0,0.05),FrA.P(U.s1,0.05),yF,yAr,nFront,CREAM,TM.plaster);const bw=Math.min(1.15,W-0.3),bc=(U.s0+U.s1)/2;
+        lbox(FrA,bc-bw/2-0.05,bc+bw/2+0.05,-0.04,0.05,yF+0.75,yF+0.85+bw,[0.3,0.25,0.18],TM.metalL,{bottom:true});wallUV(FrA.P(bc-bw/2,-0.045),FrA.P(bc+bw/2,-0.045),yF+0.8,yF+0.8+bw,nFront,C1,T.lmMelaDir,1,[0,1,0,1]);
+        const sm=SG('ΚΗΦΙΣΙΑΣ 238');if(sm)wallUV(Sf.P(U.s0+0.1,-0.13),Sf.P(U.s1-0.1,-0.13),yAr+0.12,yAr+0.55,nFront,C1,sm[0],1,sm[1]);continue}
+      shopfront(FrA,U.s0+0.06,U.s1-0.06,yF,yAr,{door:0.5,glass:U.B.p.name==='Φώτο'?T.lmMelaGlass:T.lmMelaGlass,fascia:sg?[sg[0],sg[1],[0.06,0.06,0.06],Math.min(3.6,W-0.5)]:undefined,head:!sg});
+      if(sg)wallUV(Sf.P(U.s0+0.12,-0.13),Sf.P(U.s1-0.12,-0.13),yAr+0.1,yAr+0.6,nFront,C1,sg[0],1,sg[1]);// frieze board over the bay
+      shopReg(U.B.p,Sf.P(U.B.c,0),nFront,W,FrA.P(U.B.c,0),yF)}
     wallW(Sf.P(0,Dar),Sf.P(0,0),yF-0.5,yAr,[-aU[0],-aU[1]],CREAM,TM.plaster);wallW(Sf.P(aF,0),Sf.P(aF,Dar),yF-0.5,yAr,aU,CREAM,TM.plaster)}
   // café terrace in front of the arcade (tables with closed black umbrellas, as in the photo)
   for(let k=0;k<4;k++){const a=1.8+k*4.1;for(const bb of[-1.1,1.2]){const p=Sf.P(a,bb);table(p[0],p[1],yF,0.34,[0.88,0.86,0.83],[0.13,0.12,0.11],2,Math.atan2(aU[0],aU[1]));
@@ -392,7 +433,8 @@ function build(ctx){
     if(kind==='courtN'){const m=L*0.48;lbox(Ff,m-0.25,m+0.25,-0.05,0.4,y0-0.3,yTop,WHITE,TM.plaster);
       {shopfront(Ff,0.3,m-0.3,y0,yTop,{door:0.5,head:true,glass:T.lmMelaGlassG})}
       {shopfront(Ff,m+0.3,L-0.3,y0,yTop,{door:0.5,head:true})}continue}
-    if(kind==='courtW'){shopfront(Ff,0.3,L-0.3,y0,yTop,{door:0.5,head:true,glass:T.lmMelaGlassG});continue}
+    if(kind==='courtW'){const m=L/2,g1=SG('GORDO'),g2=SG('Slut Boardshop');lbox(Ff,m-0.2,m+0.2,-0.05,0.4,y0-0.3,yTop,WHITE,TM.plaster);// Gordo + Slut Boardshop (map: e11, directory)
+      shopfront(Ff,0.3,m-0.25,y0,yTop,{door:0.5,glass:T.lmMelaGlassG,fascia:[g1[0],g1[1],[0.1,0.1,0.1],Math.min(3.2,m-0.9)]});shopfront(Ff,m+0.25,L-0.3,y0,yTop,{door:0.5,fascia:[g2[0],g2[1],[0.1,0.1,0.1],Math.min(3.2,m-0.9)]});continue}
     if(kind==='courtF'){shopfront(Ff,0.3,L-0.3,y0,yTop,{door:0.5,head:true});continue}
     if(kind==='stemS'){wallW(a,b,y0-0.3,yS,n,CREAM,TM.plaster);continue}}
   // -- roofs of the block: hipped terracotta over the avenue range and over the court range; low grey metal roof next to the wing --
@@ -456,14 +498,17 @@ function build(ctx){
       else{const [a,b]=loc([x,z]);if(a>=0&&a<=aF&&b>=0&&b<Dar)h=yF+0.03}// avenue arcade floor
       if(h!=null){LVL[pz*lvW+px]=h-terr(x,z);n++}}
     console.log('[lm-kfc] level grid: '+n+' cells set (court '+yC.toFixed(2)+', pavement '+yP.toFixed(2)+', gallery '+yG.toFixed(2)+')')}}catch(e){console.error('lm-kfc LVL failed',e)}
+  const nearSW=(x,z)=>{let b=1e9;for(let i=0;i+1<STRIP_SW.length;i++){const a=STRIP_SW[i],c=STRIP_SW[i+1],dx=c[0]-a[0],dz=c[1]-a[1],L=dx*dx+dz*dz;const t=clamp(((x-a[0])*dx+(z-a[1])*dz)/L,0,1);b=Math.min(b,Math.hypot(x-a[0]-dx*t,z-a[1]-dz*t))}return b};
   // no garden trees in the paved forecourt / on the strip (the photo shows none); street trees on the sidewalk are kept
-  try{const strip=[P(14),...STRIP_SW,P(3),P(4),P(13)];const G=MAP.garden_trees;if(G)for(let i=G.length-1;i>=0;i--){const x=G[i][0]/10,z=G[i][1]/10;if(pip(ring,x,z)||pip(strip,x,z)||pip(ps,x,z))G.splice(i,1)}}catch(e){}
+  try{const strip=[P(14),...STRIP_SW,P(3),P(4),P(13)];const G=MAP.garden_trees;if(G)for(let i=G.length-1;i>=0;i--){const x=G[i][0]/10,z=G[i][1]/10;if(pip(ring,x,z)||pip(strip,x,z)||pip(ps,x,z)||nearSW(x,z)<2.6)G.splice(i,1)}}catch(e){}
 
   /* ======== the KFC door for the interiors / map / missions (on the terrace, gallery level) ======== */
   {const fac=Wf.P(KD,kDoorT),n=nW;const Sp=MAP.special&&MAP.special.kfc;const door=[+(fac[0]+n[0]*1.6).toFixed(2),+(fac[1]+n[1]*1.6).toFixed(2)];
     if(Sp){Sp.x=+fac[0].toFixed(2);Sp.z=+fac[1].toFixed(2);Sp.nx=+n[0].toFixed(3);Sp.nz=+n[1].toFixed(3);Sp.door=door;Sp.lm='kfc';Sp.y=yG;
       if(Sp.poi!=null&&MAP.pois&&MAP.pois[Sp.poi]){const p=MAP.pois[Sp.poi];p.x=Sp.x;p.z=Sp.z;if(p.fx!=null){p.fx=Sp.x;p.fz=Sp.z}p.nx=Sp.nx;p.nz=Sp.nz;p.door=Sp.door}}
     if(MAP.key)MAP.key.kfc=door.slice();
+    {const p=Sp&&Sp.poi!=null&&MAP.pois?MAP.pois[Sp.poi]:POIS.find(q=>q.special==='kfc');const sc=Wf.P(0,(KT0+KT1)/2);// the KFC sign band over the terrace, facing the avenue
+      if(p&&typeof BLD!=='undefined'&&BLD.shops)BLD.shops.push({name:'KFC',x:+sc[0].toFixed(2),z:+sc[1].toFixed(2),nx:nW[0],nz:nW[1],door,w:+(KT1-KT0).toFixed(2),group:'food',cat:p.cat,b:BI,src:p.src,id:p.id,special:'kfc',number:p.number||'',from:[p.x,p.z],lm:'kfc',y:yG})}
     placed('landmark',fac[0],fac[1],'KFC (Mela arcade, Kifisias 238, upper level)','lm-kfc')}
   placed('landmark',P(13)[0],P(13)[1],'Εμπορικό Κέντρο Μελά (ex Grand Hotel de Kifissia, 1897)','lm-kfc');
   window.LM_KFC={yP,yC,yG,frame:{A,u,v},door:MAP.key&&MAP.key.kfc};

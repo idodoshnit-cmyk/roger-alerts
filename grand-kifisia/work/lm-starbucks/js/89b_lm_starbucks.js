@@ -66,8 +66,8 @@ function signAtlas(){const c=document.createElement('canvas');c.width=SA.W;c.hei
   spaced(g,'STARBUCKS COFFEE',SA.W/2,33,px,12,'#2e9a62');spaced(ge,'STARBUCKS COFFEE',SA.W/2,33,px,12,'#3fe896');
   // row B (y 64..174): lit green panel, white letters (door-bay head beam)
   for(const [ctx,lit] of [[g,0],[ge,1]]){ctx.fillStyle=lit?'#0c5a3e':'#1e6b57';ctx.fillRect(0,64,SA.W,110);ctx.strokeStyle=lit?'#9fd8bf':'#e9efe9';ctx.lineWidth=4;ctx.strokeRect(8,72,SA.W-16,94);spaced(ctx,'STARBUCKS COFFEE',SA.W/2,121,70,12,lit?'#f4fff8':'#ffffff')}
-  // row C (y 174..259): umbrella valance, white on dark green (not lit)
-  g.fillStyle='#1e6b57';g.fillRect(0,174,SA.W,85);g.fillStyle='rgba(0,0,0,.18)';g.fillRect(0,250,SA.W,9);spaced(g,'STARBUCKS COFFEE',SA.W/2,214,54,10,'#f6f6f2');
+  // row C (y 174..259): umbrella valance, cream on charcoal (Commons 0934 c. 2023: dark umbrellas/canopies; 2008 they were green)
+  g.fillStyle='#2a2b2b';g.fillRect(0,174,SA.W,85);g.fillStyle='rgba(0,0,0,.18)';g.fillRect(0,250,SA.W,9);spaced(g,'STARBUCKS COFFEE',SA.W/2,214,54,10,'#f6f6f2');
   // D (x 0..170, y 262..510): A-frame chalkboard
   g.fillStyle='#2c2b28';g.fillRect(0,262,170,248);g.strokeStyle='#5b4330';g.lineWidth=10;g.strokeRect(5,267,160,238);g.fillStyle='#e9e4d6';g.textAlign='center';g.font=font(22);g.fillText('STARBUCKS',85,300);
   g.font=font(15,'normal');['Freddo Espresso  3.40','Freddo Cappuccino  3.80','Cappuccino  3.90','Caramel Frapp.  5.20','Croissant  2.60'].forEach((t,i)=>g.fillText(t,85,338+i*24));g.fillStyle='#7fc4a4';g.font=font(16);g.fillText('Welcome!',85,482);g.textAlign='left';
@@ -109,7 +109,7 @@ function textQuad(A,B,C,D,uv,out){let n=nrmz(cross(sub(B,A),sub(C,A)));let P=[A,
 
 /* ---------------- colours ---------------- */
 const C={timber:hexc('#6b4429'),timberD:hexc('#4b3020'),rail:hexc('#7a5236'),slab:hexc('#e4d8c2'),clad:hexc('#7a573f'),deck:hexc('#6e4c35'),brick:hexc('#f2e2d6'),stone:hexc('#efe6d6'),stoneW:hexc('#e6dccb'),plinth:hexc('#cfc4b0'),
-  tile:hexc('#c8704f'),tileD:hexc('#9a4f36'),render:hexc('#ebe6dc'),iron:hexc('#1f2221'),green:hexc('#1e6b57'),greenD:hexc('#174f41'),planter:hexc('#9a5038'),trough:hexc('#d9d2c2'),chair:hexc('#4a3426'),table:hexc('#3d2c22'),leaf:hexc('#5f8a45')};
+  tile:hexc('#c8704f'),tileD:hexc('#9a4f36'),render:hexc('#ebe6dc'),iron:hexc('#1f2221'),green:hexc('#2a2b2b'),greenD:hexc('#1c1d1d'),planter:hexc('#b48a5c'),trough:hexc('#d9d2c2'),chair:hexc('#4a3426'),table:hexc('#3d2c22'),leaf:hexc('#5f8a45')};
 
 /* ---------------- the build ---------------- */
 function frameOf(ps){const n=ps.length;let bi=0,bl=0;for(let i=0;i<n;i++){const a=ps[i],b=ps[(i+1)%n];const l=Math.hypot(b[0]-a[0],b[1]-a[1]);if(l>bl){bl=l;bi=i}}
@@ -218,7 +218,9 @@ function build(ctx){const t0=performance.now();let fp=ctx&&ctx.footprints&&ctx.f
 
   /* ===== lettering ===== */
   {const sEnd=Math.min(sN-0.5,0.3),sBeg=sS+0.6,L=Math.min(6.4,sEnd-sBeg),sm=(sBeg+sEnd)/2;tquad(sm-L/2,dM+0.012,sm+L/2,dM+0.012,H.glass1+0.03,H.wall1+0.02,ruv('A'),NE());SB.fascia={s0:sm-L/2,s1:sm+L/2}}
-  if(doorE){const e=doorE,sm=(e.s0+e.s1)/2,L=Math.min(2.9,e.L-0.1);tquad(sm-L/2,e.d+0.125,sm+L/2,e.d+0.125,H.gfTop+0.03,H.beam-0.03,ruv('B'),NE());SB.door=W2(sm,e.d);
+  if(doorE){const e=doorE,sm=(e.s0+e.s1)/2,poi=(typeof MAP!=='undefined'&&MAP.pois||[]).find(p=>p.id==='special:starbucks'),L=Math.min(poi&&poi.w>1?poi.w:3.1,e.L)-0.1;tquad(sm-L/2,e.d+0.125,sm+L/2,e.d+0.125,H.gfTop+0.03,H.beam-0.03,ruv('B'),NE());SB.door=W2(sm,e.d);
+    // register the MAP.pois shop bay in the runtime "what was built" registry (tools/data/compare_runtime.py)
+    if(typeof BLD!=='undefined'&&BLD&&Array.isArray(BLD.shops)){const c=W2(sm,e.d+0.125),r2=v=>Math.round(v*100)/100;BLD.shops.push({name:poi?poi.name:'STARBUCKS COFFEE',x:r2(c[0]),z:r2(c[1]),nx:r2(e.on[0]),nz:r2(e.on[1]),door:sp&&sp.door||null,w:r2(L),cat:'cafe',b:poi?poi.b:426,src:'lm-starbucks',id:poi?poi.id:'special:starbucks',special:'starbucks',kind:'shop',by:'lm-starbucks'})}
     // lit sign also on the south gable towards Kassaveti
   }
   {const e=E.find(e=>e.kind==='S');if(e){const cl=clip(e);if(cl){const [A,B]=cl;const L=Math.hypot(B[0]-A[0],B[1]-A[1]),w=Math.min(3.2,L-0.8);const ms=(A[0]+B[0])/2,md=(A[1]+B[1])/2,ux=(B[0]-A[0])/L,ud=(B[1]-A[1])/L,o=0.03;
@@ -279,7 +281,7 @@ function buildCourt(ps,E,yPave,courtLvl,doorE,H){const yP=yPave-yF;// local y of
     addBoxC(p[0],p[1],0.38,'p');placed('table',p[0],p[1],'Starbucks terrace table','lm-starbucks (photo starbucks_01, estimated layout)');
     for(let k=0;k<nc;k++){const a=k*Math.PI/2+(nc===3&&k===2?Math.PI/2:0)+Math.PI/4*0;const ox=Math.sin(a),od=Math.cos(a);const cs=s+ox*0.62,cd=d+od*0.62;chair(G,cs,cd,y,Math.atan2(-ox,-od)+(tt-0.5)*0.25);
       const w=W2(cs,cd);const yaw=Math.atan2(-(ox*F.tx+od*F.nx),-(ox*F.tz+od*F.nz));seats.push({x:w[0],z:w[1],yaw,seatH:0.45,kind:'chair',name:'Starbucks',table:[p[0],p[1]]})}}
-  // brick-red timber planter boxes along the facade, either side of the door
+  // light honey-timber planter boxes (0934, c. 2023) along the facade, either side of the door
   for(const [s,d,l] of [[sDoor-2.05,dB+0.55,1.1],[sDoor+2.05,dB+0.55,1.1],[-8.0,dB+2.9,0.9]]){const p=W2(s,d),y=terr(p[0],p[1])+courtLvl+0.025-yF;lbox(O,s,d,y,l,0.5,0.42,C.planter,TM.wood);
     for(let k=0;k<3;k++)lbox(O,s,d+0.215,y+0.06+k*0.15,l-0.02,0.012,0.01,shade(C.planter,0.7),TM.wood);const w=W2(s,d);shrubRow(w[0],yF+y+0.5,w[1],F.tx,F.tz,l-0.15,0.36,0.42,Math.round(s*10));addBoxC(w[0],w[1],0.3,'p')}
   // square market umbrellas (3 m / 2.6 m, dark green, "STARBUCKS COFFEE" valances) — one on the balcony
@@ -290,7 +292,8 @@ function buildCourt(ps,E,yPave,courtLvl,doorE,H){const yP=yPave-yF;// local y of
     textQuad(A,B,Cc,D,ruv('D'),NE());const A2=L3(s+0.3,d-0.18,y),B2=L3(s-0.3,d-0.18,y);q4(G,A2,B2,D,Cc,[0,0],[0.6,0],[0.6,0.95],[0,0.95],hexc('#2c2b28'),TM.wood,0,NW());
     beam(G,L3(s-0.31,d+0.19,y),L3(s-0.31,d,y+0.96),0.03,0.03,C.timber,TM.wood);beam(G,L3(s+0.31,d+0.19,y),L3(s+0.31,d,y+0.96),0.03,0.03,C.timber,TM.wood)}
   // cast-iron lantern posts (warm light at night)
-  for(const [s,d] of [[-4.3,dB+3.6],[S_(GATE[0])+0.55,D_(GATE[0])-0.45]])// terrace lantern (0934) + gate; the step-foot lantern is lm-ralphlauren's{const p=W2(s,d);lantern(p[0],p[1],terr(p[0],p[1])+courtLvl+0.025)}
+  // terrace lantern (0934) + gate; the step-foot lantern is lm-ralphlauren's
+  for(const [s,d] of [[-4.3,dB+3.6],[S_(GATE[0])+0.55,D_(GATE[0])-0.45]]){const p=W2(s,d);lantern(p[0],p[1],terr(p[0],p[1])+courtLvl+0.025)}
   // litter bin by the street planters (photo)
   {const s=S_(GATE[0])+0.6,d=D_(GATE[0])-1.3,p=W2(s,d),y=terr(p[0],p[1])+courtLvl+0.025;O.cyl(p[0],y,p[1],0.22,0.24,0.9,10,hexc('#3a3d3b'),RECT[T.metal],true,0,1);addBoxC(p[0],p[1],0.24,'p')}
   // the big courtyard pine (photo: tall trunk left of the Starbucks front, crown above the roof)

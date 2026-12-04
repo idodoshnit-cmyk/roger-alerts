@@ -88,6 +88,14 @@ Sitting: place `root` on the floor/ground directly below the hips, facing the wa
 Pose geometry relative to that point (adult, scale 1): hip centre +0.10 m up; steering-wheel centre 0.44 m forward and 0.43 m up, wheel radius 0.17 m;
 ankles ≈ 0.62 m forward and 0.25 m below; eye height ≈ 0.70 m above the cushion. Use `forceNear` only for the player's own car; traffic drivers can stay far LOD.
 `p.stop()` + normal placement gets the person out again. (Door opening/closing poses are not authored — see gaps.)
+**The player at the wheel** is done by 75_npc.js itself (`updateDriver`, every frame): when `player.car` is a car with `CARTYPES[type].seat` (not a moto, not `noDriver`),
+the player's avatar `ph` is handed to the vehicles hook `attachDriver(car, ph.root, 0)`, plays `'drive'`, and the head turns into the steering (`car.steer`);
+on exit `attachDriver(car, null, 0)` and the avatar is released. Hidden in the first-person camera (`CAMS.first`). Vehicles only need to keep `attachDriver` and `CARTYPES[type].seat`.
+
+### Dogs (`new Dog({ scale })`, 60_people.js)
+Rocketbox `Dog_Beagle_01` (models/dog_beagle.json + tex/dog_beagle.webp, built by `tools/chars/build_dog.js`; 1 draw call), procedural gait: lateral-sequence walk below ~1 m/s,
+trot above, stride and frequency from the ground speed (no paw sliding), spine sway, head bob, ear flop, tail wag; standing: breathing, sniffing (`dog.sniff` 0..1), looking around.
+API: `dog.root` (Group: set position / rotation.y), `dog.update(dt, groundSpeed)`, `dog.collar(v3)` (leash end), `dog.dispose()`. `loadDogs()` → Promise (null if the file is missing).
 
 ### Avatars (61) — `PPL.av[id]`
 Street people (48, used for random pedestrians, `tags` contains `'street'`): `m01 m02 m03 m04 m06 m07 m08 m09 m10 m11 m12 m13 m14 m15 m17 m18 m20`,
@@ -100,7 +108,7 @@ For interiors: cooks → `'chef'`; counter staff / baristas → `'waiter'` or an
 ## 2. Street life (75_npc.js)
 
 `NPCS` is the array of street people: `{ h: Person, x, z, yaw, state, static, name, timer, panic, … }`.
-- `state`: `'walk' | 'pause' | 'talk' | 'down' | 'getup' | 'still'`; `static`: falsy for walkers, otherwise the role
+- `state`: `'walk' | 'pause' | 'talk' | 'down' | 'getup' | 'still' | 'react' | 'enter' | 'inside'` (`'inside'` = in a shop, hidden); `static`: falsy for walkers, otherwise the role
   (`'terrace' | 'bench' | 'bus' | 'platform' | 'taxi' | 'chat' | 'window' | 'staff' | 'kids' | 'sit_ground' | …`).
 - Other modules may set: `p.state='down'; p.timer=4; p.panic=6; p.h.play('lie')` (knock down — they get up by themselves), `p.panic = seconds` (run away),
   `p.state='talk'; p.timer=6; p.h.play('talk')` (stop and face the player). `p.cross` is set while a walker crosses a road (traffic gives way).
@@ -114,6 +122,15 @@ For interiors: cooks → `'chef'`; counter staff / baristas → `'waiter'` or an
   `'near'` (a shot/splat close by: walkers hurry away), `'aimed'` (a marker pointed at them: they move away); returns `false` and does nothing for protected people.
   `npcTargets(x, z, r)` → the people a weapon may target within r m (visible, standing, never protected). `isProtected(n)` for anything else.
   A walker in `npcReact` uses `state = 'react'` for ~1 s.
+- **Crowd density**: walkers stay around the player. A walker more than 115 m away is moved back (one every 0.3 s) to a sidewalk 40–105 m from the player that the camera
+  does not see (behind it or beyond 75 m); sidewalks are chosen by `roadBusy(i)` = number of shops within 30 m (+60 % inside the focus area), so shopping streets
+  (Kassaveti, Levidou, Kyriazi, Platanos) are busier than residential ones. `placeNear(n, x, z, r0, r1, hidden)` is the placement function.
+- **Shop doors**: a walker passing a real shop door on its side of the street goes in now and then (`state = 'enter'` → walks to the door → `'inside'`, hidden 12–52 s)
+  and comes back out of the same door; 30 % of the walkers that the density manager brings back come out of a shop door 22–70 m from the player instead of
+  appearing out of sight. `doorRoad(shopSpot)` → the sidewalk in front of a door `{ ri, s, side }`; `exitShop(n, x, z, r0, r1)`.
+- **Walking pairs**: 4 pairs of walkers stroll side by side (`b.lead = a`, `a.mate = b`; the follower keeps the leader's shoulder, or falls in behind on a narrow pavement),
+  take turns talking (jaw), look at each other and now and then laugh or shrug (upper-body gesture). A pair splits when either is knocked down, panics or reacts.
+- **Dog walkers**: 3 walkers walk a beagle on a 1.8 m leash (sagging line from the right hand to the collar); the dog trots ahead/beside, stops to sniff until the leash is taut, catches up.
 - Reactions: walkers step aside for the player, glance at them, stop now and then (look around, take a photo, yawn, wave), run from a honking or speeding car,
   fall when punched or hit and get up again; seated/standing people look at the player when spoken to.
 - **The seat finder** is ONE function, `findSeats()`: it returns `[{ role, x, z, yaw, seatH?, group?, name? }]` from map data. If the map ever provides

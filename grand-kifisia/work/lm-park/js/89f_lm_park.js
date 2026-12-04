@@ -75,7 +75,15 @@ const PARKLM={stats:{},poly:null,inPark(x,z,m){const P=this.poly;if(!P||!pip(P,x
       const L=Math.hypot(b[0]-a[0],b[1]-a[1]);const y=p=>Y(p[0],p[1]);
       ch.hq([a[0],y(a)+0.03,a[1]],[b[0],y(b)+0.03,b[1]],[b[0],y(b)+0.17,b[1]],[a[0],y(a)+0.17,a[1]],[0,0],[L,0],[L,0.14],[0,0.14],col,RC('marble'),0);
       ch.hq([a[0],y(a)+0.17,a[1]],[b[0],y(b)+0.17,b[1]],[c[0],y(c)+0.17,c[1]],[d[0],y(d)+0.17,d[1]],[0,0],[L,0],[L,0.16],[0,0.16],sh(col,1.05),RC('marble'),0)}}
-  function shrub(o,cut,x,z,r,hgt,col){const y=Y(x,z);if(typeof ball==='function')ball(o,x,y+hgt*0.45,z,r,col,RC('hedge'),0,1,hgt/(2*r));else o.cyl(x,y,z,r,r*0.6,hgt,7,col,RC('hedge'),true);
+  /* clipped box / topiary ball: subdivided icosphere with a slightly lumpy surface (clipped-leaf irregularity) and the hedge tile projected
+     per face at real scale (~0.9 m per tile) instead of stretched once round the sphere (which showed as dark bands) */
+  function topiary(g,cx,cy,cz,r,col,rc,sy,det){const ico=new THREE.IcosahedronGeometry(1,det||2),p=ico.attributes.position;sy=sy||1;const ph=hf(cx*13.1+cz*7.7)*50;
+    const nz=(x,y,z)=>1+0.045*Math.sin(x*7.1+ph)*Math.sin(y*6.3+ph*0.7)+0.035*Math.sin(z*9.7+x*3.1+ph*1.3);
+    for(let i=0;i<p.count;i+=3){const o=g.vc;let fx=0,fy=0,fz=0;for(let k=0;k<3;k++){fx+=p.getX(i+k);fy+=p.getY(i+k);fz+=p.getZ(i+k)}
+      const ax=Math.abs(fx),ay=Math.abs(fy),az=Math.abs(fz),S=r/0.9;
+      for(let k=0;k<3;k++){const x=p.getX(i+k),y=p.getY(i+k),z=p.getZ(i+k),m=nz(x,y,z);const u=ay>=ax&&ay>=az?[x*S+ph,z*S]:ax>=az?[z*S+ph,y*S*sy]:[x*S+ph,y*S*sy];
+        g.v(cx+x*r*m,cy+y*r*sy*m,cz+z*r*m,x,y,z,u[0],u[1],col,rc,0)}g.i.push(o,o+1,o+2)}ico.dispose()}
+  function shrub(o,cut,x,z,r,hgt,col){const y=Y(x,z);if(typeof ball==='function')topiary(o,x,y+hgt*0.45,z,r,col,RC('hedge'),hgt/(2*r),r>0.5?2:1);else o.cyl(x,y,z,r,r*0.6,hgt,7,col,RC('hedge'),true);
     for(let k=0;k<5;k++){const a=rnd()*TAU,rr=r*(0.55+0.4*rnd()),px=x+Math.cos(a)*rr,pz=z+Math.sin(a)*rr,py=y+hgt*(0.35+0.55*rnd()),s=r*(0.7+0.5*rnd());const b=rnd()*TAU,ux=Math.cos(b)*s/2,uz=Math.sin(b)*s/2;
       cut.quad([px-ux,py-s*0.45,pz-uz],[px+ux,py-s*0.45,pz+uz],[px+ux,py+s*0.45,pz+uz],[px-ux,py+s*0.45,pz-uz],[0,0],[1,0],[1,1],[0,1],sh(col,1.1),RT('leaves'),0)}}
   function buildGround(){
@@ -98,8 +106,13 @@ const PARKLM={stats:{},poly:null,inPark(x,z,m){const P=this.poly;if(!P||!pip(P,x
       if(b.k==='palm'||b.k==='lawn'){/* low flower/ground-cover tufts along the hedge, inside */const ir=offRing(r,0.85);for(let i=0;i<ir.length;i+=2){const p=ir[i];if(!pip(r,p[0],p[1]))continue;const c2=C(p[0],p[1]);if(rnd()<0.6)shrub(c2.o,c2.cut,p[0],p[1],0.28,0.35,H(rnd()<0.3?'#6d7f3a':'#4f6e33'))}}
       nb++}
     ST.beds=nb;
-    for(const bl of L.balls){const c2=C(bl[0],bl[1]);if(typeof ball==='function')ball(c2.o,bl[0],Y(bl[0],bl[1])+0.07+bl[2]*0.92,bl[1],bl[2],sh(H('#3e5e2b'),0.9+0.2*hf(bl[0]*31)),RC('hedge'),0,1,0.95)}
-    ST.balls=L.balls.length}
+    for(const bl of L.balls){const c2=C(bl[0],bl[1]);if(typeof ball==='function')topiary(c2.o,bl[0],Y(bl[0],bl[1])+0.07+bl[2]*0.92,bl[1],bl[2],sh(H('#3e5e2b'),0.9+0.2*hf(bl[0]*31)),RC('hedge'),0.95,bl[2]>0.45?2:1)}
+    ST.balls=L.balls.length;
+    // trunk bases standing in the gravel: a darker, slightly irregular disc of bare soil + litter (worn by roots and rain drip), no kerb — as in r05
+    let nd=0;for(const t of L.trees){const x=t[0],z=t[1];if(L.beds.some(b=>pip(b.ring,x,z)))continue;const big=t[3]||6,R0=Math.min(1.6,0.55+big*0.07);
+      const ring=[];const ph=hf(x*3.7+z);for(let i=0;i<14;i++){const a=i/14*TAU,rr=R0*(0.85+0.3*hf(ph*100+i*1.7));ring.push([x+Math.cos(a)*rr,z+Math.sin(a)*rr])}
+      const pine=/pine|cedar|cypress/.test(t[2]);groundPoly([ring],0.042,TMx('soil'),1,pine?[0.62,0.5,0.38]:[0.7,0.62,0.5],2,0);nd++}
+    ST.treeDiscs=nd}
 
   /* ---------- 3. trees (instanced per species and tree chunk, wind on the leaves) ---------- */
   const SP={};
@@ -443,6 +456,49 @@ const PARKLM={stats:{},poly:null,inPark(x,z,m){const P=this.poly;if(!P||!pip(P,x
     place('chapel',f.c[0],f.c[1],'chapel (look inferred)','osm w1078561018')}
   function kefRecycling(){for(const [x,z,col] of KEF_LAYOUT.feat.recycling){const o=C(x,z).o,y=Y(x,z)+0.03;const c=col==='purple'?H('#6a3f8c'):H('#2d6db5');
       o.box(x,y+0.75,z,1.4,1.5,1.4,0.1,c,RT('metalL'));if(col!=='purple')for(const sd of[-1,1])o.cyl(x+sd*0.35,y+1.5,z,0.2,0.18,0.12,10,c,RT('metalL'),true);addBoxC(x,z,0.72,'b');place('bin',x,z,'recycling bell ('+col+')','osm amenity=recycling')}}
+  /* ---------- 11. Platanos square (Πλατεία Πλατάνου): the planted island at the bottom of Kassaveti ---------- */
+  /* OSM way 648699659 (landuse=grass, 57 × 14 m teardrop, long axis NW–SE), OSM natural=tree 6089722374 (the old plane, planted by 45_trees),
+     OSM amenity=fountain 4936848683 (decorative, built by 50_props). Look: Commons "Platanos.jpg" (2013, Dimorsitanos, CC BY-SA 3.0) — a lawn behind
+     a low black iron railing set just inside the yellow-painted kerb; research PLACES.md: "lawn, low shrubs, kerbed". The kerb itself is 20_ground's. */
+  const PLAT=[[-52.62,-5.26],[-53.06,-7.56],[-55.8,-9.18],[-59.01,-10.16],[-63.28,-10.01],[-67.29,-7.5],[-71.09,-3.03],[-74.02,3.53],[-82.5,34.93],[-83.79,40.09],[-82.26,40.67]];
+  // the signalised zebra (OSM footway 1410928863) crosses the southern tip of the island: the lawn stops at its north edge, the tip beyond is paved
+  const clipC=(subj,clip)=>{const ccw=area(clip)>0;let out=subj;for(let i=0;i<clip.length&&out.length;i++){const a=clip[i],b=clip[(i+1)%clip.length];
+      const cr=p=>{const c=(b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0]);return ccw?c:-c};const inp=out;out=[];
+      for(let j=0;j<inp.length;j++){const P=inp[j],Q=inp[(j+1)%inp.length],dp=cr(P),dq=cr(Q);if(dp>=0)out.push(P);if((dp>=0)!==(dq>=0)){const t=dp/(dp-dq);out.push([P[0]+(Q[0]-P[0])*t,P[1]+(Q[1]-P[1])*t])}}}return out};
+  const CUT_N=[[-120,23.87],[-20,47.6],[-20,-60],[-120,-60]],CUT_S=[[-120,23.87],[-120,80],[-20,80],[-20,47.6]];
+  const PLAT_BODY=clipC(PLAT,CUT_N),PLAT_TIP=clipC(PLAT,CUT_S),PLAT_LAWN=offRing(PLAT_BODY,0.75);
+  PARKLM.plat=PLAT;PARKLM.inPlat=(x,z,m)=>pip(PLAT,x,z)&&(!m||PARKLM.edgeDist(x,z,PLAT)>=m);
+  wrap('buildAreas',()=>filt(MAP,'areas',a=>{if(a[0]!=='grass'&&a[0]!=='park')return false;try{const r=unp(a[1][0]);let cx=0,cz=0;for(const p of r){cx+=p[0];cz+=p[1]}cx/=r.length;cz/=r.length;return pip(PLAT,cx,cz)&&Math.abs(polyArea(r))<1500}catch(e){return false}}));
+  wrap('plantTrees',()=>{const u=[filt(MAP,'garden_trees',t=>{const x=t[0]/10,z=t[1]/10;if(!pip(PLAT,x,z))return false;return !pip(PLAT_LAWN,x,z)||PARKLM.edgeDist(x,z,PLAT_LAWN)<1.6||Math.hypot(x+61.04,z+3.23)<4.8||Math.hypot(x+68.09,z-14.2)<7}),filt(MAP.props,'tree',t=>pip(PLAT,t[0]/10,t[1]/10)&&Math.hypot(t[0]/10+68.1,t[1]/10-14.2)<3)];return()=>u.forEach(f=>f())});
+  wrap('buildProps',()=>filt(MAP,'bollards',b=>pip(PLAT,b[0]/10,b[1]/10)));
+  function buildPlatanos(){const PS=(ST.plat={});seed=777;
+    const top=0.17;// the island is kerbed like a footway: everything sits on the kerb-top level
+    const rail=offRing(PLAT_BODY,0.45),lawn=PLAT_LAWN;
+    // 1. concrete edge band between kerb and railing, lawn inside (patchy, a little worn under the plane)
+    groundPoly([PLAT_BODY,rail.slice().reverse()],top,TMx('slabs'),1,[0.9,0.88,0.84],3,0);
+    if(PLAT_TIP.length>2)groundPoly([PLAT_TIP],top,TMx('slabs'),1,[0.88,0.86,0.82],3,0);
+    groundPoly([rail,lawn.slice().reverse()],top+0.01,TMx('soil'),1,[0.78,0.7,0.6],3,0);
+    groundVar([lawn],top+0.03,TMx('grass'),[0.84,1.0,0.76],2.2,0.18,1);
+    // 2. low black iron railing (0.75 m): posts with ball finials every ~1.9 m, top + bottom rail, bar panels (cut-out 'rail' tile)
+    const K=H('#1b211e'),MR=RT('metal'),RH=0.75;let np=0;
+    const n=rail.length;for(let i=0;i<n;i++){const a=rail[i],b=rail[(i+1)%n];const L=Math.hypot(b[0]-a[0],b[1]-a[1]);if(L<0.05)continue;const k=Math.max(1,Math.round(L/1.9));
+      for(let s=0;s<k;s++){const p=[a[0]+(b[0]-a[0])*s/k,a[1]+(b[1]-a[1])*s/k],q=[a[0]+(b[0]-a[0])*(s+1)/k,a[1]+(b[1]-a[1])*(s+1)/k];const yp=Y(p[0],p[1])+top,yq=Y(q[0],q[1])+top;const o=C(p[0],p[1]);
+        o.o.box(p[0],yp+RH/2+0.02,p[1],0.05,RH+0.04,0.05,Math.atan2(b[0]-a[0],b[1]-a[1]),K,MR);o.o.cyl(p[0],yp+RH+0.04,p[1],0.035,0.035,0.06,6,K,MR,true);np++;
+        if(typeof rod==='function'){rod(o.o,[p[0],yp+RH,p[1]],[q[0],yq+RH,q[1]],0.035,K,MR,0);rod(o.o,[p[0],yp+0.08,p[1]],[q[0],yq+0.08,q[1]],0.03,K,MR,0)}
+        const l=Math.hypot(q[0]-p[0],q[1]-p[1]);o.cut.wall(p[0],p[1],q[0],q[1],yp+0.08,yq+0.08,yp+RH,yq+RH,0,0,0,l/0.9,0,1,K,RECT[T.rail],0);o.cut.wall(q[0],q[1],p[0],p[1],yq+0.08,yp+0.08,yq+RH,yp+RH,0,0,l/0.9,0,0,1,K,RECT[T.rail],0)}
+      addSeg(a[0],a[1],b[0],b[1],'f')}
+    PS.posts=np;
+    // 3. low shrubs: clipped clumps inside the railing along the long sides, a ring of box round the base of the old plane, a flower bed at the fountain end
+    let ns=0;const sr=offRing(PLAT_BODY,1.35);for(let i=0;i<sr.length;i++){const a=sr[i],b=sr[(i+1)%sr.length];const L=Math.hypot(b[0]-a[0],b[1]-a[1]);for(let t=0;t<L;t+=2.6+rnd()*1.8){const x=a[0]+(b[0]-a[0])*t/L,z=a[1]+(b[1]-a[1])*t/L;
+        if(!pip(lawn,x,z)||Math.hypot(x+61.04,z+3.23)<4.2)continue;const c2=C(x,z),r=0.45+rnd()*0.3;shrub2(c2,x,z,r,r*1.2,H(rnd()<0.25?'#5b7a3a':'#3f6030'));ns++}}
+    for(let k=0;k<14;k++){const a=k/14*TAU,x=-68.09+Math.cos(a)*2.3,z=14.2+Math.sin(a)*2.3;if(!pip(lawn,x,z))continue;const c2=C(x,z);shrub2(c2,x,z,0.42,0.5,H('#3c5e2c'));ns++}
+    {const fx=-61.04,fz=-3.23;groundPoly([circ(fx,fz,3.9,20),circ(fx,fz,2.9,20).reverse()],top+0.05,TMx('soil'),1,[0.62,0.52,0.42],2,0);
+      for(let k=0;k<22;k++){const a=k/22*TAU,x=fx+Math.cos(a)*3.4,z=fz+Math.sin(a)*3.4;if(!pip(lawn,x,z))continue;const c2=C(x,z);shrub2(c2,x,z,0.24,0.3,H(['#b8434f','#e7d9e0','#c9566a','#4f6e33'][k%4]));ns++}}
+    PS.shrubs=ns;PS.tip=PLAT_TIP.length;PS.ok=1}
+  const circ=(x,z,r,n)=>{const o=[];for(let i=0;i<n;i++){const a=i/n*TAU;o.push([x+Math.cos(a)*r,z+Math.sin(a)*r])}return o};
+  function shrub2(c2,x,z,r,hgt,col){const y=Y(x,z)+0.2;topiary(c2.o,x,y+hgt*0.4,z,r,sh(col,0.9+0.2*rnd()),RC('hedge'),hgt/(2*r),r>0.5?2:1);
+    for(let k=0;k<3;k++){const a=rnd()*TAU,px=x+Math.cos(a)*r*0.6,pz=z+Math.sin(a)*r*0.6,py=y+hgt*(0.4+0.4*rnd()),s=r*0.9;const b=rnd()*TAU,ux=Math.cos(b)*s/2,uz=Math.sin(b)*s/2;
+      c2.cut.quad([px-ux,py-s*0.45,pz-uz],[px+ux,py-s*0.45,pz+uz],[px+ux,py+s*0.45,pz+uz],[px-ux,py+s*0.45,pz-uz],[0,0],[1,0],[1,1],[0,1],sh(col,1.1),RT('leaves'),0)}}
   /* ---------- 9. build everything (called by LM inside buildBuildings, before finalize) ---------- */
   LM.register({id:'park',at:[],build(){const t0=performance.now();
     const step=(n,f)=>{try{f()}catch(e){console.error('lm-park '+n+' failed',e);ST.err=(ST.err||'')+n+';'}};
@@ -459,4 +515,6 @@ const PARKLM={stats:{},poly:null,inPark(x,z,m){const P=this.poly;if(!P||!pip(P,x
     if(typeof SEATS!=='undefined'&&KEF_LAYOUT){for(let i=SEATS.length-1;i>=0;i--){const s=SEATS[i];if(s.group&&String(s.group).startsWith('parkbench'))continue;if(PARKLM.inKef(s.x,s.z,0)&&s.kind==='bench')SEATS.splice(i,1)}}
     if(Array.isArray(MAP.seats)){const n0=MAP.seats.length;MAP.seats=MAP.seats.filter(e=>!(e[4]!=='chair'&&deep(e[0]/10,e[1]/10,3)));ST.mapSeatsRemoved=n0-MAP.seats.length}
     if(ST.kef)ST.kef.ms=Math.round(performance.now()-t0)}});
+  // Platanos square island: separate, so a failure there never touches the parks
+  LM.register({id:'platanos',at:[],build(){const t0=performance.now();try{buildPlatanos()}catch(e){console.error('lm-park platanos failed',e);ST.platErr=String(e&&e.message||e)}if(ST.plat)ST.plat.ms=Math.round(performance.now()-t0)}});
 })();

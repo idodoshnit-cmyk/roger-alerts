@@ -90,6 +90,8 @@ function archHeights(B){const P=B.P;const has=B.shopsE.some(a=>a.length>0);B.has
 function bayLayout(B,P,E,front,nb){const out=[],H=(B.h|0)*97+E.i*31;const r=k=>hf(H+k*613);const cls=P.cls;
   for(let k=0;k<nb;k++){let c='W';const x=r(k);
     if(P.curtain)c='G';
+    else if(P.vglaze)c=front?'G':'B';
+    else if(P.blankSide&&!front)c='B';
     else if(cls==='poly_6080')c=front?(P.bmode!=='none'?(x<0.62?'D':'W'):(x<0.8?'W':'S')):(x<0.45?'W':x<0.65?'S':'B');
     else if(cls==='poly_8000')c=front?(P.bmode==='rec'?(x<0.45?'L':'W'):P.bmode!=='none'?(x<0.42?'D':'W'):'W'):(x<0.55?'W':x<0.7?'S':'B');
     else if(cls==='poly_modern')c=front?(P.bmode==='rec'?(x<0.6?'L':x<0.85?'F':'B'):(x<0.7?'F':x<0.85?'W':'B')):(x<0.5?'W':x<0.6?'F':'B');
@@ -112,6 +114,7 @@ function openingN(G,Gc,E,s0,s1,y0,y1,o){const a=o.a,b=o.b,ys=o.ys,yt=o.yt,dr=o.d
   G.wall(A2[0],A2[1],A[0],A[1],ys,ys,yt,yt,E.ux,E.uz,0,dr,ys,yt,rv,RECT[wt],0);G.wall(Bq[0],Bq[1],B2[0],B2[1],ys,ys,yt,yt,-E.ux,-E.uz,0,dr,ys,yt,rv,RECT[wt],0);
   G.hq([A[0],yt,A[1]],[Bq[0],yt,Bq[1]],[B2[0],yt,B2[1]],[A2[0],yt,A2[1]],[0,0],[ww,0],[ww,dr],[0,dr],shade(rv,0.85),RECT[wt],0,true);
   G.hq([A2[0],ys,A2[1]],[B2[0],ys,B2[1]],[Bq[0],ys,Bq[1]],[A[0],ys,A[1]],[0,0],[ww,0],[ww,dr],[0,dr],hexc(o.sillCol||'#e6e2da'),RECT[TM.marble],0);
+  if(o.empty){eq(G,E,a,b,-0.55,ys,yt,hexc('#2a2723'),wt,a,b,ys,yt);return}// roofless ruin: an empty hole, nothing behind
   const v=o.gv|0,u0=(v%2)*0.5+0.01,v0=(v>1?0:0.5)+0.01;eq(G,E,a,b,-dr,ys,yt,C1,T.gkWin,u0,u0+0.48,v0,v0+0.48,o.gl||0);
   // frame: outer + mullions/transom
   const fc=hexc(o.fcol||'#d6d7d3'),fw=o.fw||0.055,fd=-dr,fd1=-dr+0.06,ft=TM.metalL;
@@ -144,9 +147,10 @@ function bayOpening(B,P,c,s0,s1,y0,y1,fl,k,E){const w=s1-s0,fh=y1-y0,H=(B.h|0)*5
   else if(c==='T'){ow=Math.min(P.win.w,w*0.5);oh=Math.min(P.win.h,fh-1.2);ys=y0+Math.min(P.win.sill,fh-oh-0.6)}
   else if(c==='S'){ow=0.62;oh=0.62;ys=y0+1.55}
   else{ow=Math.min(P.win.w,w*0.6);oh=Math.min(P.win.h,fh-1.25);ys=y0+Math.min(P.win.sill,fh-oh-0.5)}
-  const lit=hf(H*3+11);const o={wt:P.wt,a:mid-ow/2,b:mid+ow/2,ys,yt:ys+oh,gl:lit<0.28?1:lit<0.36?0.55:0,gv:Math.floor(r(1)*4),fcol:P.frame,sillCol:P.sill,mull:c==='S'||c==='T'?(c==='T'?1:0):(ow>1.5?(c==='F'?2:1):ow>0.95?1:0),dr:c==='T'?0.22:0.17};
+  const lit=hf(H*3+11);const o={wt:P.wt,a:mid-ow/2,b:mid+ow/2,ys,yt:ys+oh,gl:lit<0.34?1:lit<0.44?0.55:0,gv:Math.floor(r(1)*4),fcol:P.frame,sillCol:P.sill,mull:c==='S'||c==='T'?(c==='T'?1:0):(ow>1.5?(c==='F'?2:1):ow>0.95?1:0),dr:c==='T'?0.22:0.17};
+  if(P.ruin){o.empty=true;return o}
   if(c==='T'){o.panes=P.panes||2;o.transom=0.78}
-  if(P.shut==='roll'&&c!=='S'){o.roll=r(2)<0.35?0:r(2)<0.75?lerp(0.1,0.5,r(3)):lerp(0.6,0.95,r(3));o.rollCol=P.rollCol;o.box=P.box}
+  if(P.shut==='roll'&&c!=='S'){o.roll=r(2)<0.35?0:r(2)<0.75?lerp(0.1,0.5,r(3)):lerp(0.6,0.95,r(3));if(o.gl)o.roll=Math.min(o.roll,0.25);o.rollCol=P.rollCol;o.box=P.box}
   else if(P.shut==='louvre'&&c!=='S'&&c!=='L'&&c!=='F'){o.louv=P.shutCol;o.closed=r(4)<0.18}
   if(P.surround&&c!=='S'){o.sur=P.surround;o.tcol=P.trim;if(P.head&&fl>=0){o.head=true;o.ped=!!P.ped&&fl>=1&&((k+fl)%2===0||P.cls==='hotel'?false:true)}}
   return o}
@@ -171,7 +175,7 @@ function awningN(G,E,s0,s1,y,fh,dep,P,H){const col=hf(H)<0.75?hexc(P.awnCol):hex
   const A=EP(E,s0,0.02),Bq=EP(E,s1,0.02),C=EP(E,s1,d),D=EP(E,s0,d),tl=st||T.gkFab,cc=st?C1:col,L=s1-s0,us=st?L/1.6:L;
   G.hq([A[0],yt,A[1]],[D[0],yb,D[1]],[C[0],yb,C[1]],[Bq[0],yt,Bq[1]],[0,0],[0,1],[us,1],[us,0],cc,RECT[tl],0);G.hq([Bq[0],yt-0.015,Bq[1]],[C[0],yb-0.015,C[1]],[D[0],yb-0.015,D[1]],[A[0],yt-0.015,A[1]],[0,0],[0,1],[us,1],[us,0],shade(cc,0.7),RECT[tl],0,true);
   eq(G,E,s0,s1,d,yb-0.24,yb,cc,tl,0,us,0.8,1);eq(G,E,s0,s1,d-0.01,yb-0.24,yb,shade(cc,0.7),tl,us,0,0.8,1,0,true);
-  for(const s of[s0+0.05,s1-0.05]){const p=EP(E,s,0.03),q=EP(E,s,d);G.box((p[0]+q[0])/2,(yt+yb)/2-0.05,(p[1]+q[1])/2,0.03,0.03,Math.hypot(d,yt-yb),0,hexc('#8a8d90'),RECT[TM.metalL])}}
+  for(const s of[s0+0.05,s1-0.05]){const p=EP(E,s,0.03),q=EP(E,s,d-0.02),ac=hexc('#8a8d90');for(const sg of[1,-1])quadF(G,[p[0],yt-0.02,p[1]],[q[0],yb-0.02,q[1]],[q[0],yb-0.07,q[1]],[p[0],yt-0.07,p[1]],[sg*E.ux,0,sg*E.uz],ac,TM.metalL,1,1)}}
 
 /* classical pediment standing on the cornice of an edge (s0..s1): tympanum, raking cornices, base cornice; optional oculus */
 function pedimentO(O,E,s0,s1,y,col,tym,oculus){const w=s1-s0,h=Math.min(2.6,w*0.2),c=(s0+s1)/2,d=0.18;const a=EP(E,s0,d),b=EP(E,s1,d),t=EP(E,c,d),a0=EP(E,s0,-1.2),b0=EP(E,s1,-1.2),t0=EP(E,c,-1.2);
@@ -247,8 +251,9 @@ function buildShellP(B){const P=B.P,NM=FAC.mode==='near',ch0=chunkAt(B.cx,B.cz),
   for(const E of B.E){const i=E.i,L=E.L;if(L<0.05)continue;const front=B.F[i]>0;
     const nb=L<1.6?0:Math.max(1,Math.round(L/P.bayW));const lay=nb?bayLayout(B,P,E,front,nb):[];
     for(let fl=1;fl<lvB;fl++){const y0=gy+gfh+(fl-1)*fh,y1=y0+fh;
+      if(P.cornerGlass&&fl<=2&&L<3.2&&Math.max(E.a[0],E.c[0])>P.cornerGlass){eq(O,E,0,L,0,y0,y0+0.25,wc,P.wt,0,L,y0,y0+0.25);eq(O,E,0,L,-0.04,y0+0.25,y1-0.12,hexc('#8fa3ad'),T.office,0,1,0,1,hf(fl*7+i)<0.4?0.6:0);eq(O,E,0,L,0,y1-0.12,y1,wc,P.wt,0,L,y1-0.12,y1);continue}
       if(nb===0){eq(O,E,0,L,0,y0,y1,wc,P.wt,0,L,y0,y1);continue}
-      for(let k=0;k<nb;k++){const s0=L*k/nb,s1=L*(k+1)/nb,c=lay[k];const lit=hf((B.h|0)*13+i*7+k*11+fl*29);const gl=lit<0.28?1:lit<0.36?0.55:0;
+      for(let k=0;k<nb;k++){const s0=L*k/nb,s1=L*(k+1)/nb,c=lay[k];const lit=hf(((B.h|0)*53+i*17+k*7+fl*131)*3+11);const gl=lit<0.34?1:lit<0.44?0.55:0;/* same hash as bayOpening(): near and far agree on which rooms are lit */
         if(c==='G'){// curtain wall: glass in a grid of mullions (far and near the same: glass is cheap)
           eq(O,E,s0,s1,0,y0,y1,C1,T.office,0,1,0,1,gl);if(near){const fc=hexc(P.frame);ebox(X.o,E,s0,s0+0.06,0,0.08,y0,y1,fc,TM.metalL,0,'flr');ebox(X.o,E,s0,s1,0,0.08,y0-0.05,y0+0.05,fc,TM.metalL,0,'ftu')}continue}
         if(!near){eq(O,E,s0,s1,0,y0,y1,wc,c==='B'?T.plain:farTile(c,P),0,1,0,1,gl);continue}
@@ -278,7 +283,7 @@ function buildShellP(B){const P=B.P,NM=FAC.mode==='near',ch0=chunkAt(B.cx,B.cz),
     if(/neo_villa|hotel|interwar/.test(P.cls)&&lvB>1)ebox(O,E,0,L,0,0.13,gy+gfh-0.2,gy+gfh,hexc(P.trim),TM.plaster,0,'ftu');
     if(P.quoins&&L>3)for(const ss of[0,L-0.6])for(let y=gy;y<top-0.3;y+=0.6){const wq=((y-gy)/0.6|0)%2?0.4:0.6;const s=ss===0?0:L-wq;ebox(near?X.o:O,E,s,s+wq,0,0.05,y+0.02,y+0.56,hexc(P.trim),TM.plaster,0,'flrtu')}
     // ---- parapet / cornice ----
-    if(B.roofT==='flat'){eq(O,E,0,L,0,top,top+paraH,wc,TM.plaster,0,L,top,top+paraH);eq(O,E,0,L,-0.22,top,top+paraH,shade(wc,0.88),TM.plaster,L,0,top,top+paraH,0,true);
+    if(P.ruin){}else if(B.roofT==='flat'){eq(O,E,0,L,0,top,top+paraH,wc,TM.plaster,0,L,top,top+paraH);eq(O,E,0,L,-0.22,top,top+paraH,shade(wc,0.88),TM.plaster,L,0,top,top+paraH,0,true);
       ebox(O,E,-0.04,L+0.04,-0.26,P.cornice?0.3:0.05,top+paraH,top+paraH+(P.cornice?0.18:0.07),P.cornice?hexc(P.trim):shade(wc,1.03),P.cornice?TM.plaster:TM.marble,0,'ftu');
       if(P.cornice)ebox(O,E,0,L,0,P.cornice*0.6,top-0.3,top,hexc(P.trim),TM.plaster,0,'ftu')}
     else{const cd=P.cornice||0.12;ebox(O,E,-0.02,L+0.02,0,cd,top-0.3,top,hexc(P.cornice?P.trim:'#f1eee7'),TM.plaster,0,'ftu');if(P.cornice)ebox(O,E,0,L,0,cd*0.5,top-0.5,top-0.3,hexc(P.trim),TM.plaster,0,'ftu')}
@@ -297,13 +302,14 @@ function buildShellP(B){const P=B.P,NM=FAC.mode==='near',ch0=chunkAt(B.cx,B.cz),
       eq(O,E,0,L,0,y1,y1+0.45,wc,TM.plaster,0,L,y1,y1+0.45);ebox(O,E,-0.05,L+0.05,-0.2,0.35,y1+0.45,y1+0.55,shade(wc,1.03),TM.plaster,0,'ftu')}
     flatPoly(O,ip,y1+0.02,C1,TM.flatroof);flatPoly(O,B.ps,top+0.02,hexc('#d9d3c6'),TM.slabs);if(near&&(P.feat.has('pergola_top')||P.feat.has('pergola')))pergolaN(X.o,B.ps,top,H)}
   // ---- roof ----
-  if(B.roofT==='hip'){const rc=hexc(P.roofCol||['#c9673f','#b85a3a','#d07447','#a95236'][H%4]);
+  if(P.ruin){if(!NM)ruinTop(B,P,O);}else if(B.roofT==='hip'){const rc=hexc(P.roofCol||['#c9673f','#b85a3a','#d07447','#a95236'][H%4]);
     if(B.rectish&&!B.pent)hipRoof(O,B.rv,top,B.style,B.h,{roofCol:P.roofCol,eaves:P.eaves,chimney:P.feat.has('chimneys')||(/neo|villa|house/.test(P.cls)&&hf(H*5)<0.5)});
     else if(!B.pent&&!perimRoof(O,B.ps,top,rc,P.eaves,Math.min(3.2,Math.sqrt(B.area)*0.22),0.47))flatPoly(O,B.ps,top+0.02,shade(rc,0.9),TM.tiles)}
   else if(!B.pent)flatPoly(O,B.ps,top+0.02,shade(hexc(['#d8d3c8','#cfcabd','#e2ded4','#c9c4b8','#d6d6d2'][H%5]),0.92),TM.flatroof);
-  if(B.roofT==='flat'&&B.lv>=2&&!NM){if(near)roofClutter(B,ch,N);if(B.solar&&!near){const p=B.pent?B.ip:B.ps;let cx=0,cz=0;for(const q of p){cx+=q[0];cz+=q[1]}ROOFI.solar.push([cx/p.length,B.pent?top+fh:top,cz/p.length,(H%7)*0.1+Math.PI*0.95])}
+  if(B.roofT==='flat'&&B.lv>=2&&!NM&&!P.ruin){if(near)roofClutter(B,ch,N);if(B.solar&&!near){const p=B.pent?B.ip:B.ps;let cx=0,cz=0;for(const q of p){cx+=q[0];cz+=q[1]}ROOFI.solar.push([cx/p.length,B.pent?top+fh:top,cz/p.length,(H%7)*0.1+Math.PI*0.95])}
   }
   if(!NM&&!B.pent&&B.roofT==='flat'&&P.feat.has('partly_tiled_roof'))partTiled(B,P,O,top,H);
+  if(!NM&&B.fx)for(const f of B.fx){try{f(B,B.arch,O,N,ch)}catch(e){console.error('photo fx',B.i,e)}}
   if(near&&!B.pent&&B.roofT==='flat'&&P.feat.has('pergola_top'))pergolaN(X.o,B.ps,top,H);
   if(NM)return;
   // ---- entrance (lobby) + plates ----
@@ -312,6 +318,141 @@ function buildShellP(B){const P=B.P,NM=FAC.mode==='near',ch0=chunkAt(B.cx,B.cz),
   const groups=new Map();for(const sp of B.plates){const E=sp.plateAt.E;let s=clamp(sp.plateAt.s,0.3,E.L-0.3);for(const sh of B.shopsE[E.i]){if(s>sh.s0-0.25&&s<sh.s1+0.25){s=(s-sh.s0<sh.s1-s)?sh.s0-0.25:sh.s1+0.25}}s=clamp(s,0.25,E.L-0.25);const key=E.i+':'+Math.round(s*2);if(!groups.has(key))groups.set(key,{E,s,list:[]});groups.get(key).list.push(sp)}
   for(const g of groups.values())platesAt(B,g.E,g.s,N,g.list);
   if(B.bsigns)for(const bs of B.bsigns)buildingSign(B,bs,N)}
+
+/* ---------- photo extras: features that research-arch read off a photo of ONE building (buildings_spec.json features[]) ----------
+   Each entry: test(feature string, record) → pre(B,s) runs in archApplyAll (before heights/shops are built), build(B,s,O,N) at the end of the boot pass of buildShellP. */
+function frontEdge(B){let E=null;for(const e of B.E)if(B.F[e.i]>0&&(!E||e.L>E.L))E=e;return E||B.E.reduce((p,q)=>q.L>p.L?q:p)}
+function wpt(E,s,d,y){const a=EP(E,s,d);return[a[0],y,a[1]]}
+// a triangle / quad that faces the given world direction (orientation fixed up whatever order the corners come in)
+function triF(G,a,b,c,want,col,tile){const n=G.nrm(a,b,c);if(n[0]*want[0]+n[1]*want[1]+n[2]*want[2]<0){const t=b;b=c;c=t}G.tri(a,b,c,[0,0],[1,0],[0.5,1],col,RECT[tile],0)}
+function quadF(G,a,b,c,d,want,col,tile,uw,vh){const n=G.nrm(a,b,c);uw=uw||1;vh=vh||1;if(n[0]*want[0]+n[1]*want[1]+n[2]*want[2]<0)G.quad(d,c,b,a,[0,vh],[uw,vh],[uw,0],[0,0],col,RECT[tile],0);else G.quad(a,b,c,d,[0,0],[uw,0],[uw,vh],[0,vh],col,RECT[tile],0)}
+// raking board (bargeboard) between two facade points, thickness th below the rake, at depth d
+function rakeBoard(G,E,s0,y0,s1,y1,d,th,col){const nf=[E.nx,0,E.nz];quadF(G,wpt(E,s0,d,y0),wpt(E,s1,d,y1),wpt(E,s1,d,y1-th),wpt(E,s0,d,y0-th),nf,col,TM.wood);
+  quadF(G,wpt(E,s0,d,y0),wpt(E,s1,d,y1),wpt(E,s1,d-0.12,y1),wpt(E,s0,d-0.12,y0),[0,1,0],col,TM.wood)}
+/* Perrakis House (Kolokotroni): timber chalet porch under a front gable — red-brown posts, pierced fretwork balustrade and lattice tympanum, carved bargeboards
+   with a finial, double door, a sign board under the gable, and the flaring white marble staircase with two newel pillars down to the square. */
+function porchGable(B,s,O,N,ch){const C=ch.cut;const P=B.P,E=frontEdge(B),feat=[...P.feat].join(' ');const L=E.L,c=L/2,rg=Math.max(1.2,P.raise||1.2),gy=B.gy,yF=gy+rg,yE=B.top;
+  const wp=Math.min(4.8,L-0.6),dp=Math.min(2.4,+(s.balconies&&s.balconies.depthM)||2.0),red=hexc('#93402c'),redD=hexc('#6e2c1f'),mar=hexc('#eeebe4'),marS=hexc('#dcd8cf');
+  const nf=[E.nx,0,E.nz],uf=[E.ux,0,E.uz];
+  ebox(O,E,c-wp/2,c+wp/2,0,dp,B.gmin-0.4,yF-0.22,hexc((s.facade&&s.facade.base)||'#d9cfc0'),TM.plaster,0,'flr');ebox(O,E,c-wp/2-0.06,c+wp/2+0.06,0,dp+0.06,yF-0.22,yF,mar,TM.marble,0,'flrt');
+  const posts=[c-wp/2+0.09,c-0.95,c+0.95,c+wp/2-0.09];for(const p of posts)ebox(O,E,p-0.08,p+0.08,dp-0.2,dp-0.04,yF,yE,red,TM.wood,0,'flr');
+  // balustrade: front panels either side of the stair opening + the two side panels; rail tile in red-brown reads as pierced fretwork
+  for(const [a,b] of [[posts[0],posts[1]],[posts[2],posts[3]]]){eq(C,E,a+0.08,b-0.08,dp-0.12,yF,yF+0.92,red,T.rail,0,(b-a)/1.2,0,1);eq(C,E,a+0.08,b-0.08,dp-0.12,yF,yF+0.92,red,T.rail,0,(b-a)/1.2,0,1,0,true);ebox(O,E,a,b,dp-0.18,dp-0.02,yF+0.9,yF+0.98,redD,TM.wood,0,'flrtu')}
+  for(const sg of[-1,1]){const sx=c+sg*(wp/2-0.09),A=EP(E,sx,0.05),Bp=EP(E,sx,dp-0.12);C.wall(A[0],A[1],Bp[0],Bp[1],yF,yF,yF+0.92,yF+0.92,sg*E.ux,sg*E.uz,0,dp/1.2,0,1,red,RECT[T.rail],0);C.wall(Bp[0],Bp[1],A[0],A[1],yF,yF,yF+0.92,yF+0.92,-sg*E.ux,-sg*E.uz,0,dp/1.2,0,1,red,RECT[T.rail],0)}
+  // lace frieze under the eaves beam and the beam itself
+  eq(C,E,c-wp/2,c+wp/2,dp-0.1,yE-0.55,yE-0.12,red,T.rail,0,wp/0.8,0,0.7);eq(C,E,c-wp/2,c+wp/2,dp-0.1,yE-0.55,yE-0.12,red,T.rail,0,wp/0.8,0,0.7,0,true);ebox(O,E,c-wp/2-0.1,c+wp/2+0.1,dp-0.24,dp+0.02,yE-0.14,yE+0.04,red,TM.wood,0,'flrtu');
+  // double door (red-brown, glazed with iron grilles) and porch ceiling
+  ebox(O,E,c-0.75,c+0.75,0,0.05,yF,yF+2.7,hexc('#f3efe6'),TM.plaster,0,'flrt');eq(O,E,c-0.62,c+0.62,0.055,yF,yF+2.55,hexc('#7f2f22'),TM.wood,0,1.2,0,2.5);
+  for(const sg of[-1,1])eq(C,E,c+sg*0.31-0.13,c+sg*0.31+0.13,0.06,yF+1.2,yF+2.2,hexc('#2b2f33'),T.rail,0,0.3,0,1);
+  { const a=wpt(E,c-wp/2,0.05,yE-0.15),b=wpt(E,c+wp/2,0.05,yE-0.15),cc=wpt(E,c+wp/2,dp,yE-0.15),d=wpt(E,c-wp/2,dp,yE-0.15);quadF(O,a,b,cc,d,[0,-1,0],hexc('#e9dcc6'),TM.wood,wp,dp)}
+  // front gable over the porch (pitch from research, overhang 0.45 m), lattice tympanum, carved bargeboards, finial
+  const pit=((+s.roofPitchDeg||35)*Math.PI/180),ov=0.45,hw=wp/2+ov,hr=hw*Math.tan(pit),dF=dp+ov,dB=-Math.min(2.5,hw);
+  const rc=hexc(P.roofCol||'#b8643f');
+  for(const sg of[-1,1]){const a=wpt(E,c+sg*hw,dB,yE-0.05),b=wpt(E,c+sg*hw,dF,yE-0.05),cc=wpt(E,c,dF,yE-0.05+hr),d=wpt(E,c,dB,yE-0.05+hr);quadF(O,a,b,cc,d,[sg*E.ux*0.6,0.8,sg*E.uz*0.6],rc,TM.tiles,Math.abs(dF-dB),hw)}
+  triF(C,wpt(E,c-wp/2,dp-0.02,yE),wpt(E,c+wp/2,dp-0.02,yE),wpt(E,c,dp-0.02,yE+hr*(wp/2)/hw),nf,redD,T.rail);triF(C,wpt(E,c-wp/2,dp-0.06,yE),wpt(E,c+wp/2,dp-0.06,yE),wpt(E,c,dp-0.06,yE+hr*(wp/2)/hw),nf.map(v=>-v),redD,T.rail);
+  for(const sg of[-1,1])rakeBoard(O,E,c+sg*hw,yE-0.05,c,yE-0.05+hr,dF+0.02,0.32,red);
+  {const p=EP(E,c,dF);O.cyl(p[0],yE-0.05+hr,p[1],0.05,0.02,0.75,6,red,RECT[TM.wood],true)}
+  // sign board under the gable (business named in the research record, e.g. "Perrakis House … — SkourasMed")
+  const nm=(P.name||'').split(/\s+[—–-]\s+/)[1];if(nm&&feat.indexOf('sign_board')>=0&&N){const y0=yE-1.25,y1=yE-0.62;ebox(O,E,c-1.25,c+1.25,dp-0.02,dp+0.04,y0,y1,hexc('#33302e'),TM.wood,0,'flrtu');
+    const r=labText(nm,'serif',44),p=EP(E,c,dp+0.05);labQuad(N.lab,r,p[0],(y0+y1)/2,p[1],E.nx,E.nz,(y1-y0)*0.62,2.3,hexc('#f2f0ea'),0.6)}
+  // marble staircase: n risers of ≤ 0.17 m, treads 0.30 m, flaring towards the bottom, two newel pillars at the foot
+  const n=Math.max(3,Math.ceil(rg/0.17)),ri=rg/n,run=n*0.3,w0=1.9,w1=Math.min(wp,3.4);
+  for(let k=0;k<n;k++){const f=1-k/(n-1),w=w0+(w1-w0)*f*f;ebox(O,E,c-w/2,c+w/2,dp,dp+(n-k)*0.3,B.gmin-0.3,gy+(k+1)*ri,k%2?mar:marS,TM.marble,0,'flrt')}
+  for(const sg of[-1,1]){const p=EP(E,c+sg*(w1/2-0.22),dp+run-0.22);O.cyl(p[0],gy-0.1,p[1],0.2,0.2,1.15,10,mar,RECT[TM.marble],true);O.cyl(p[0],gy+1.05,p[1],0.25,0.25,0.1,10,marS,RECT[TM.marble],true)}
+  for(const sg of[-1,1]){const a=EP(E,c+sg*w0/2,dp),b=EP(E,c+sg*w1/2,dp+run);addSeg(a[0],a[1],b[0],b[1],'b')}{const a=EP(E,c-w1/2,dp+run),b=EP(E,c+w1/2,dp+run);addSeg(a[0],a[1],b[0],b[1],'b')}
+  PHOTO_FX.n++}
+/* turrets from research `parts` (Kokkotas House: two octagonal corner turrets with tall pointed metal spires) */
+function turretsFx(B,s,O){for(const pt of (s.parts||[])){if(pt.what!=='turrets'||!pt.at)continue;const r=(+pt.diameterM||3)/2,ye=B.gy+(+pt.eavesM||(B.top-B.gy+0.5)),yt=B.gy+(+pt.spireTopM||(ye-B.gy+5));
+    const wc=hexc((s.facade&&s.facade.colour)||'#f2eee6'),tr=hexc((s.facade&&s.facade.trim)||'#c9562a'),sp=hexc(pt.spireColour||'#c9ccce'),bs=hexc((s.facade&&s.facade.base)||'#9c8f7c');
+    for(const [x,z] of pt.at){O.cyl(x,B.gmin-0.3,z,r,r,B.gy+(B.gfh||3.5)-B.gmin+0.3,8,bs,RECT[TM.rubble],false);const y1=B.gy+(B.gfh||3.5);O.cyl(x,y1,z,r,r,ye-y1,8,wc,RECT[TM.plaster],false);
+      O.cyl(x,y1-0.12,z,r+0.06,r+0.06,0.3,8,tr,RECT[TM.wood],false);O.cyl(x,ye-0.5,z,r+0.04,r+0.04,0.5,8,tr,RECT[TM.wood],false);
+      for(let k=0;k<8;k++){const a=(k+0.5)/8*TAU;O.box(x+Math.cos(a)*(r+0.02),(y1+ye)/2,z+Math.sin(a)*(r+0.02),0.12,ye-y1-0.6,0.12,-a,tr,RECT[TM.wood])}
+      O.cyl(x,ye,z,r+0.35,r+0.25,0.18,8,tr,RECT[TM.wood],true);O.cyl(x,ye+0.18,z,r+0.25,0.05,yt-ye-0.18,8,sp,RECT[TM.metalL],false);O.cyl(x,yt,z,0.04,0.01,0.9,6,hexc('#8a8d90'),RECT[TM.metal],true)}
+    PHOTO_FX.n++}}
+/* half-timbered upper floor: painted boards at floor and eaves level, posts and St Andrew's crosses on every street-facing wall */
+function halfTimberFx(B,s,O){const col=hexc((s.facade&&s.facade.trim)||'#c9562a');const y0=B.gy+B.gfh,y1=B.top;if(y1-y0<2)return;
+  for(const E of B.E){if(B.F[E.i]<=0&&E.L<5)continue;if(E.L<2.4)continue;const L=E.L,nb=Math.max(1,Math.round(L/2.6)),w=L/nb;
+    ebox(O,E,0,L,0,0.07,y0-0.1,y0+0.18,col,TM.wood,0,'ftu');ebox(O,E,0,L,0,0.07,y1-0.25,y1,col,TM.wood,0,'ftu');ebox(O,E,0,L,0,0.06,y0+0.95,y0+1.08,col,TM.wood,0,'ft');
+    for(let k=0;k<=nb;k++){const sx=clamp(k*w,0.08,L-0.08);ebox(O,E,sx-0.08,sx+0.08,0,0.07,y0+0.18,y1-0.25,col,TM.wood,0,'flr')}
+    for(let k=0;k<nb;k+=2){const a=k*w+0.1,b=(k+1)*w-0.1;rakeBoard(O,E,a,y0+0.95,b,y0+0.2,0.06,0.13,col);rakeBoard(O,E,a,y0+0.2,b,y0+0.95,0.06,0.13,col)}}
+  PHOTO_FX.n++}
+/* roofless ruin (OSM building=ruins; research: roofless shell, empty window openings, internal cross walls seen from above) */
+function ruinTop(B,P,O){const wc=hexc(P.wall);for(const E of B.E){if(E.L<0.3)continue;const n=Math.max(1,Math.round(E.L/1.3));for(let k=0;k<n;k++){const a=E.L*k/n,b=E.L*(k+1)/n,h=0.15+hf((B.h|0)*7+E.i*31+k*3)*0.9;
+    eq(O,E,a,b,0,B.top,B.top+h,wc,TM.rubble,a,b,B.top,B.top+h);eq(O,E,a,b,-0.5,B.top,B.top+h,shade(wc,0.8),TM.rubble,b,a,B.top,B.top+h,0,true);ebox(O,E,a,b,-0.5,0,B.top+h-0.02,B.top+h,shade(wc,0.9),TM.rubble,0,'t')}
+    eq(O,E,0,E.L,-0.5,B.gy,B.top,shade(wc,0.7),TM.rubble,E.L,0,B.gy,B.top,0,true)}
+  flatPoly(O,B.ps,B.gy+0.05,hexc('#6f6a58'),TM.soil);PHOTO_FX.n++}
+/* street-facing edges of a building, longest first */
+function frontEdges(B){return B.E.filter(e=>B.F[e.i]>0&&e.L>=3).sort((p,q)=>q.L-p.L)}
+function polyC(ps){let x=0,z=0;for(const p of ps){x+=p[0];z+=p[1]}return[x/ps.length,z/ps.length]}
+/* a flag hanging from a pole, both sides; stripes:[[colour,fraction]...] from the top, canton {w,h,col,cross} */
+function flagN(G,E,s0,d,y1,w,h,stripes,canton){let y=y1;for(const [c,f] of stripes){const y0=y-h*f;eq(G,E,s0,s0+w,d,y0,y,hexc(c),TM.plaster,0,1,0,1);eq(G,E,s0,s0+w,d-0.01,y0,y,hexc(c),TM.plaster,0,1,0,1,0,true);y=y0}
+  if(canton){const cw=w*canton.w,chh=h*canton.h;eq(G,E,s0,s0+cw,d+0.005,y1-chh,y1,hexc(canton.col),TM.plaster,0,1,0,1);eq(G,E,s0,s0+cw,d-0.015,y1-chh,y1,hexc(canton.col),TM.plaster,0,1,0,1,0,true);
+    if(canton.cross){const wc=hexc('#ffffff'),t=chh*0.2;for(const dd of[d+0.01,d-0.02]){const bk=dd<d;eq(G,E,s0,s0+cw,dd,y1-chh/2-t/2,y1-chh/2+t/2,wc,TM.plaster,0,1,0,1,0,bk);eq(G,E,s0+cw/2-t/2,s0+cw/2+t/2,dd,y1-chh,y1,wc,TM.plaster,0,1,0,1,0,bk)}}
+    if(canton.stars){const yc=y1-chh/2,sc=s0+cw/2,R=chh*0.33,st=chh*0.07,yc2=hexc('#ffcc00');for(let k=0;k<12;k++){const a=k/12*TAU,ss=sc+Math.cos(a)*R,yy=yc+Math.sin(a)*R;for(const dd of[d+0.01,d-0.02])eq(G,E,ss-st,ss+st,dd,yy-st,yy+st,yc2,TM.plaster,0,1,0,1,0,dd<d)}}}}
+/* National Bank of Greece, Platanos square: white stone piers between full-height glazed bays, vertical white louvre fins, PV bands on the roof,
+   central glass pyramid skylight with a white steel frame, Greek + EU flags on two poles at the entrance */
+function nbgPre(B){const P=B.P;P.curtain=false;P.vglaze=true;P.bayW=2.6;P.clad='#f3f3f0';P.frame='#f4f4f1';P.shut=null;P.ac=false;P.bmode='none'}
+function nbgFx(B,s,O,N,ch){const P=B.P,wh=hexc('#f6f6f3'),y0=B.gy+B.gfh,top=B.top;
+  for(const E of frontEdges(B)){const nb=Math.max(1,Math.round(E.L/P.bayW));for(let k=0;k<=nb;k++){const sx=clamp(E.L*k/nb,0.06,E.L-0.06);ebox(O,E,sx-0.05,sx+0.05,0,0.42,y0-0.2,top+0.3,wh,TM.marbleW,0,'flrt')}
+    ebox(O,E,0,E.L,0,0.45,top-0.05,top+0.25,wh,TM.marbleW,0,'ftu')}
+  // roof: PV rows (dark blue, tilted) inside the footprint, glass pyramid in the middle
+  const [cx,cz]=polyC(B.ps),pr=Math.min(5,Math.sqrt(B.area)*0.2),yr=top+0.12,pv=hexc('#26354d'),pf=hexc('#c9ccd0');
+  const ang=B.rv?B.rv[4]:0,ux=Math.cos(ang),uz=Math.sin(ang),vx=-uz,vz=ux,ext=Math.sqrt(B.area)*0.75;
+  for(let v=-ext;v<=ext;v+=1.7)for(let u=-ext;u<=ext;u+=2.1){const px=cx+ux*u+vx*v,pz=cz+uz*u+vz*v;if(Math.hypot(px-cx,pz-cz)<pr+1.2)continue;
+    const c4=[[-0.95,-0.5],[0.95,-0.5],[0.95,0.5],[-0.95,0.5]].map(([a,b])=>[px+ux*a+vx*b,pz+uz*a+vz*b]);if(!c4.every(q=>pip(B.ps,q[0],q[1]))||!pip(insetPoly(B.ps,1.0)||B.ps,px,pz))continue;
+    const lo=yr+0.25,hi=yr+0.75;quadF(O,[c4[0][0],lo,c4[0][1]],[c4[1][0],lo,c4[1][1]],[c4[2][0],hi,c4[2][1]],[c4[3][0],hi,c4[3][1]],[-vx*0.35,0.94,-vz*0.35],pv,TM.metalL,1,1);
+    O.box(px,yr+0.2,pz,1.8,0.4,0.08,Math.atan2(-uz,ux),pf,RECT[TM.metalL])}
+  {const hp=pr*0.75,base=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>[cx+(ux*a+vx*b)*pr,yr+0.45,cz+(uz*a+vz*b)*pr]),apex=[cx,yr+0.45+hp,cz];
+    O.box(cx,yr+0.22,cz,pr*2+0.3,0.45,pr*2+0.3,Math.atan2(-uz,ux),wh,RECT[TM.marbleW]);
+    for(let k=0;k<4;k++){const a=base[k],b=base[(k+1)%4];const m=[(a[0]+b[0])/2-cx,0,(a[2]+b[2])/2-cz],l=Math.hypot(m[0],m[2])||1;triF(O,a,b,apex,[m[0]/l,0.7,m[2]/l],hexc('#9fb6c4'),T.office);
+      // white frame: a rib from each base corner to the apex and a mid rib
+      for(const q of[a,[(a[0]+b[0])/2,a[1],(a[2]+b[2])/2]]){const n=[q[0]-cx,0,q[2]-cz],ln=Math.hypot(n[0],n[2])||1,t=[-n[2]/ln*0.06,0,n[0]/ln*0.06];
+        quadF(O,[q[0]-t[0],q[1]+0.03,q[2]-t[2]],[q[0]+t[0],q[1]+0.03,q[2]+t[2]],[apex[0]+t[0],apex[1]+0.03,apex[2]+t[2]],[apex[0]-t[0],apex[1]+0.03,apex[2]-t[2]],[n[0]/ln,0.7,n[2]/ln],wh,TM.metalL,1,1)}}}
+  // two flag poles in front of the main entrance
+  const E=frontEdge(B),c=E.L/2;for(const [j,fl] of[[-1,'gr'],[1,'eu']]){const p=EP(E,c+j*2.2,3.2);O.cyl(p[0],groundY(p[0],p[1])-0.05,p[1],0.05,0.04,8.5,6,hexc('#e9eaec'),RECT[TM.metalL],true);
+    const yt=groundY(p[0],p[1])+8.2,s0=c+j*2.2+0.05;
+    if(fl==='gr')flagN(O,E,s0,3.2,yt,1.5,1.0,[0,1,2,3,4,5,6,7,8].map(k=>[k%2?'#ffffff':'#0d5eaf',1/9]),{w:0.37,h:5/9,col:'#0d5eaf',cross:true});
+    else flagN(O,E,s0,3.2,yt,1.5,1.0,[['#003399',1]],{w:1,h:1,col:'#003399',stars:true})}
+  PHOTO_FX.n++}
+/* Retsinas Mansion = Goulandris Natural History Museum (Levidou 13): ogee-arched central gable with a round-headed attic window and finial, dark red carved
+   bargeboards and eaves brackets, white pilaster strips between the bays */
+function ogeeGableFx(B,s,O,N,ch){const P=B.P,E=frontEdge(B),L=E.L,c=L/2,top=B.top,red=hexc('#7a2a1e'),wcol=hexc(P.wall),tr=hexc(P.trim),nf=[E.nx,0,E.nz];
+  for(const Ef of frontEdges(B)){const nb=Math.max(1,Math.round(Ef.L/P.bayW));for(let k=0;k<=nb;k++){const sx=clamp(Ef.L*k/nb,0.2,Ef.L-0.2);ebox(O,Ef,sx-0.2,sx+0.2,0,0.08,B.gy,top-0.3,tr,TM.plaster,0,'flr')}}
+  for(const Ee of B.E){if(Ee.L<1)continue;const n=Math.floor(Ee.L/0.9);for(let k=1;k<n;k++){const sx=Ee.L*k/n;ebox(O,Ee,sx-0.07,sx+0.07,0,0.55,top-0.42,top-0.02,red,TM.wood,0,'flrtu')}
+    ebox(O,Ee,-0.3,Ee.L+0.3,0.5,0.6,top-0.15,top+0.12,red,TM.wood,0,'flrtu')}
+  const wg=Math.min(6.5,L*0.42),hg=Math.min(3.2,wg*0.5),d=0.12,M=10,prof=[];
+  for(let k=0;k<=M;k++){const t=k/M,o=t<0.5?2*t*t:1-2*(1-t)*(1-t);prof.push([c-wg/2*(1-t),top+hg*Math.pow(o,0.9)])}
+  const rp=prof.concat(prof.slice(0,M).reverse().map(([sx,y])=>[2*c-sx,y]));
+  for(let k=0;k<rp.length-1;k++){const a=rp[k],b=rp[k+1];triF(O,wpt(E,c,d,top-0.02),wpt(E,a[0],d,a[1]),wpt(E,b[0],d,b[1]),nf,wcol,TM.plaster);triF(O,wpt(E,c,d-0.25,top-0.02),wpt(E,a[0],d-0.25,a[1]),wpt(E,b[0],d-0.25,b[1]),nf.map(v=>-v),shade(wcol,0.85),TM.plaster);
+    rakeBoard(O,E,a[0],a[1]+0.05,b[0],b[1]+0.05,d+0.05,0.32,red)}
+  {const p=EP(E,c,d+0.05);O.cyl(p[0],top+hg,p[1],0.06,0.02,0.9,6,red,RECT[TM.wood],true)}
+  // round-headed attic window: white surround, dark glass, semicircular head
+  const ww=Math.min(1.0,wg*0.18),wy0=top+0.25,wy1=top+Math.max(0.9,hg*0.5);
+  ebox(O,E,c-ww/2-0.12,c+ww/2+0.12,d,d+0.05,wy0-0.12,wy1,tr,TM.plaster,0,'flrt');eq(O,E,c-ww/2,c+ww/2,d+0.055,wy0,wy1,hexc('#3a4046'),T.office,0,1,0,1);
+  for(let k=0;k<8;k++){const a0=k/8*Math.PI,a1=(k+1)/8*Math.PI;for(const [r,col,dd] of[[ww/2+0.12,tr,d+0.05],[ww/2,hexc('#3a4046'),d+0.056]])triF(O,wpt(E,c,dd,wy1),wpt(E,c+Math.cos(a0)*r,dd,wy1+Math.sin(a0)*r),wpt(E,c+Math.cos(a1)*r,dd,wy1+Math.sin(a1)*r),nf,col,TM.plaster)}
+  PHOTO_FX.n++}
+/* Kolokotroni 11: glazed rounded east corner on floors 1-2 (the footprint has the round corner: its short edges get a glass band) */
+function cornerGlassPre(B){const P=B.P;let mx=-1e9;for(const p of B.ps)mx=Math.max(mx,p[0]);P.cornerGlass=mx-6}
+/* street-art mural on the upper side wall (research: plain white walls, mural on the side) */
+function muralPre(B){B.P.blankSide=true}
+function muralFx(B,s,O){let E=null;for(const e of B.E)if(B.F[e.i]<=0&&e.L>5&&(!E||e.L>E.L))E=e;if(!E)return;const y0=B.gy+B.gfh+0.3,y1=B.top-0.4,L=E.L;if(y1-y0<3)return;
+  const H=(B.h|0)*29+5,cols=['#e2483d','#f2b632','#2f8fce','#3fae6a','#8a4fb5','#f07c2a','#1d2a3a','#f4e9d8'];const a=L*0.12,b=L*0.88;
+  eq(O,E,a,b,0.03,y0,y1,hexc('#2f6f9e'),TM.plaster,0,1,0,1);
+  for(let k=0;k<34;k++){const w=0.6+hf(H+k*3)*2.4,h=0.5+hf(H+k*5)*2.2,sx=a+hf(H+k*7)*(b-a-w),sy=y0+hf(H+k*11)*(y1-y0-h);const col=hexc(cols[Math.floor(hf(H+k*13)*cols.length)]);
+    if(k%3)eq(O,E,sx,sx+w,0.04+k*0.001,sy,sy+h,col,TM.plaster,0,1,0,1);else triF(O,wpt(E,sx,0.04+k*0.001,sy),wpt(E,sx+w,0.04+k*0.001,sy),wpt(E,sx+w*hf(H+k),0.04+k*0.001,sy+h),[E.nx,0,E.nz],col,TM.plaster)}
+  PHOTO_FX.n++}
+const PHOTO_FX=[
+  {test:f=>/roofless_shell/.test(f),pre:B=>{B.P.ruin=true;B.P.ac=false;B.P.bmode='none';B.P.awn='none'}},
+  {test:(f,s)=>(s.parts||[]).some(p=>p.what==='turrets'),build:turretsFx},
+  {test:f=>/half_timbered/.test(f),build:halfTimberFx},
+  {test:f=>/fretwork_porch|front_gable_with/.test(f),pre:(B,s)=>{const P=B.P;if(P.raise>0&&[...P.feat].some(f=>/marble_staircase/.test(f)))P.gfh+=P.raise},build:porchGable},
+  {test:f=>/full_height_vertical_glazed_bays/.test(f),pre:nbgPre,build:nbgFx},
+  {test:f=>/ogee_arched_central_gable/.test(f),build:ogeeGableFx},
+  {test:f=>/rounded_glazed_corner_bay/.test(f),pre:cornerGlassPre},
+  {test:f=>/street_art_mural/.test(f),pre:muralPre,build:muralFx},
+  {test:f=>/red_box_sign_KOTSOVOLOS/i.test(f),pre:B=>{for(const a of B.shopsE)for(const sh of a){const sp=sh.sp;if(sp&&/Κωτσόβολος|kotsovolos/i.test(sp.name||'')&&sp.sign){sp.sign.bg='#fb3d38';sp.sign.fg='#ffffff';sp.sign.text='ΚΩΤΣΟΒΟΛΟΣ';sp.sign.style='caps';sp.sign.sub=''}}}}];
+PHOTO_FX.n=0;
+function photoFxPre(B,s){const fs=(s.features||[]).join(' ');for(const fx of PHOTO_FX)if(fx.test(fs,s)){if(fx.pre){try{fx.pre(B,s)}catch(e){console.error('photo fx pre',B.i,e);continue}}if(fx.build)(B.fx||(B.fx=[])).push(fx.build)}}
 
 /* ---------- lazy near facades: 32 m cells, built when the camera comes within facD(), freed when it leaves ----------
    At boot buildShellP() runs in mode 'boot' (chunk geometry, far painted twin, shops, collision); the near detail of a cell is produced later by running
@@ -337,5 +478,5 @@ function archApplyAll(){if(!BDATA.spec)return;let n=0;
   for(const B of BLD.list){const s=archRec(B);if(!s)continue;B.arch=s;n++;
     if(ARCH_SPECIAL.has(s.style)){const ov=B.ovr;B.style=ARCH_STYLE[s.style];ov.floors=s.levels||ov.floors;if(s.facade&&/^#/.test(s.facade.colour||''))ov.colour=s.facade.colour;if(s.roofColour)ov.roofCol=s.roofColour;ov.src='arch:'+s.confidence;ARCH.src[s.confidence]=(ARCH.src[s.confidence]||0)+1;continue}
     if(B.ovr.src&&/^research/.test(B.ovr.src)&&s.confidence==='inferred')continue;// a photo description from research-shops beats an inferred class
-    B.P=archProfile(B,s);B.style=ARCH_STYLE[s.style]||'apt';B.ovr.src='arch:'+s.confidence;ARCH.src[s.confidence]=(ARCH.src[s.confidence]||0)+1}
+    B.P=archProfile(B,s);B.style=ARCH_STYLE[s.style]||'apt';photoFxPre(B,s);B.ovr.src='arch:'+s.confidence;ARCH.src[s.confidence]=(ARCH.src[s.confidence]||0)+1}
   ARCH.matched=n}

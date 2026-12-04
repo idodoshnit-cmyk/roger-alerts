@@ -67,3 +67,20 @@ Image "right" = the park's long axis, bearing 15° south of east (matches the OS
 | 8 agave/shrub beds, ~535 edge stones, 13 lamps | photo r04 | positions inferred (beds at the walk junctions, lamps every ~22 m along the lit walks) |
 | church, kiosk, service building, 4-storey building NE | generic 30_buildings | not modelled here |
 Generic content suppressed inside the polygon: park + water areas, garden trees, footway strips, map benches/baskets/lamps, MAP.seats benches.
+
+# Landmark: Πλατεία Πλατάνου (Platanos square island) — lm-park (js/89f_lm_park.js section 11, LM id `platanos`)
+## Sources
+- OSM way 648699659 (landuse=grass) = the island outline (57 x 14 m teardrop, broad end NORTH with the fountain, narrow tip SOUTH); OSM node 6089722374 natural=tree = the old plane (−68.09, 14.2);
+  OSM node 4936848683 amenity=fountain (decorative, Δήμος Κηφισιάς) at (−61.04, −3.23); OSM footway 1410928863 (signalised zebra, crossing=traffic_signals) runs through the south tip at z≈34–36.
+  (Note: places.json text says "plane near the north end, fountain at the south end" — by latitude it is the other way round: the fountain is the northern end.)
+- Photo: Wikimedia Commons "File:Platanos.jpg" (2013, Dimorsitanos, CC BY-SA 3.0), taken from the Alsos side across the slip road: lawn behind a low black iron railing
+  (posts with finials, vertical bars) set just inside a yellow-painted kerb, several trees on the lawn. Reference only, not shipped.
+- r09 (Κηφισιά 4102) does NOT show the island (camera solve by research-arch, tools/lm/park/projr09.py).
+## Built
+- Island body (north of the zebra cut): 0.45 m slab band inside the kerb, black iron railing 0.75 m (posts every ~1.9 m with ball finials, top + bottom rail, bar panels; walk-collision segments),
+  lawn with per-vertex colour variation, low clipped shrub clumps along the railing, a ring of box round the old plane, a soil bed with flowers round the 50_props fountain.
+- South tip beyond the zebra: paved (pedestrian refuge of the crossing), no railing.
+- Trees: the old plane is 45_trees' (streets). Synthetic MAP.garden_trees are kept only where they stand ≥1.6 m inside the lawn, off the fountain bed and ≥7 m from the plane.
+## Inferred / not verified
+- The exact shrub layout, the flower bed round the fountain and the number/positions of the other trees on the lawn are inferred (no straight-down image of the island found with a free licence).
+- The fountain's real look is unknown (no photo found); 50_props draws its generic octagonal basin.

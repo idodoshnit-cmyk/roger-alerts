@@ -69,9 +69,11 @@ function tabMap(body){HUDS.mapOpened++;
    <div id="legend" class="mapUi" hidden><span><i style="background:#ffc832"></i>Mission</span><span><i style="background:#39b6ff"></i>GPS route</span>${cats}</div>
    <div id="mapInfo" class="mapUi"></div>
    <div id="mapBtns" class="mapUi"><button class="mb" id="mZin" type="button" aria-label="Zoom in">+</button><button class="mb" id="mZout" type="button" aria-label="Zoom out">−</button>
-    <button class="mb txt" id="mMe" type="button">YOU</button><button class="mb txt" id="mLeg" type="button">KEY</button><button class="mb txt" id="mClr" type="button" hidden>CLEAR</button></div>`;
+    <button class="mb txt" id="mMe" type="button">YOU</button><button class="mb txt" id="mLeg" type="button">KEY</button><button class="mb txt" id="mSty" type="button" aria-label="Map style">${mapStyleName()==='night'?'STREET':'NIGHT'}</button><button class="mb txt" id="mClr" type="button" hidden>CLEAR</button></div>`;
   const c=$('bmc');requestAnimationFrame(()=>{if(MENU.tab!=='map'||!c.isConnected)return;bigMapOpen(c);menuMapInfo()});
   $('mZin').onclick=()=>{bigMapZoom(1.4);bigMapQueue()};$('mZout').onclick=()=>{bigMapZoom(1/1.4);bigMapQueue()};$('mMe').onclick=()=>bigMapCentre();
+  $('mSty').onclick=()=>{setMapStyle(mapStyleName()==='night'?'street':'night');$('mSty').textContent=mapStyleName()==='night'?'STREET':'NIGHT';$('tabBody').classList.toggle('mapLight',mapStyleName()!=='night')};
+  $('tabBody').classList.toggle('mapLight',mapStyleName()!=='night');
   $('mLeg').onclick=()=>{const l=$('legend');l.hidden=!l.hidden;$('mLeg').classList.toggle('on',!l.hidden)};
   $('mClr').onclick=()=>{clearWaypoint();bigMapAfterWp()};
   const q=$('mfq'),r=$('mfr');let hits=[];
@@ -143,6 +145,8 @@ function tabSettings(body){const S=SETTINGS;const sw=(id,on)=>`<button class="sw
    <div class="set"><label for="sLefty">Left-handed layout<small>Stick on the right, buttons on the left.</small></label>${sw('sLefty',S.lefty)}</div>
    ${typeof setAutoThrottle==='function'?`<div class="set"><label for="sAuto">Auto-throttle when driving<small>Touch: while your thumb steers on the left, the car drives itself. BRAKE stops; hold it to reverse.</small></label>${sw('sAuto',DRV.auto!==false)}</div>`:''}
    <div class="set"><label for="sHap">Vibration</label>${sw('sHap',S.haptics)}</div>
+   <h4>Map</h4>
+   <div class="set"><div class="lb">Map style<small>Street: light, like a street atlas. Night: dark, like the radar.</small></div><div class="seg" id="sMap"><button type="button" data-m="street" class="${mapStyleName()==='street'?'on':''}">street</button><button type="button" data-m="night" class="${mapStyleName()==='night'?'on':''}">night</button></div></div>
    <h4>Sound and text</h4>
    <div class="set"><label for="sVol">Volume<small id="sVolV">${Math.round((S.vol==null?0.8:S.vol)*100)}%</small></label><input type="range" id="sVol" min="0" max="1" step="0.05" value="${S.vol==null?0.8:S.vol}"></div>
    <div class="set"><label for="sSubs">Subtitles</label>${sw('sSubs',S.subs!==false)}</div>
@@ -153,6 +157,7 @@ function tabSettings(body){const S=SETTINGS;const sw=(id,on)=>`<button class="sw
      <div class="row"><button class="cta bad" id="sYes" type="button">Erase and start</button><button class="cta alt" id="sNo" type="button">Keep playing</button></div></div>
    <p style="margin-top:16px;color:var(--dim);font-size:12px">Keys: WASD move · Shift sprint · Space jump · E use · F car · J punch / horn · M map · Esc menu · mouse drag to look, wheel to zoom.</p></div>`;
   $('sQ').querySelectorAll('button').forEach(b=>b.onclick=()=>{setQuality(b.dataset.q);$('sQ').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))});
+  $('sMap').querySelectorAll('button').forEach(b=>b.onclick=()=>{setMapStyle(b.dataset.m);$('sMap').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));if(typeof uiSound==='function')uiSound('click')});
   const tog=(id,key,after)=>{$(id).onclick=()=>{S[key]=!S[key];$(id).classList.toggle('on',!!S[key]);$(id).setAttribute('aria-checked',!!S[key]);saveSettings();if(after)after(S[key]);if(typeof uiSound==='function')uiSound('click')}};
   tog('sFps','fps',v=>{$('fps').hidden=!v});tog('sInv','invY');tog('sLefty','lefty',v=>document.body.classList.toggle('lefty',v));tog('sHap','haptics',v=>{if(v&&navigator.vibrate)try{navigator.vibrate(30)}catch(e){}});
   if($('sAuto'))$('sAuto').onclick=()=>{const on=setAutoThrottle(!DRV.auto);$('sAuto').classList.toggle('on',on);$('sAuto').setAttribute('aria-checked',on);if(typeof uiSound==='function')uiSound('click')};

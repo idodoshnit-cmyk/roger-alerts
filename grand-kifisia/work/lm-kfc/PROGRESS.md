@@ -17,3 +17,12 @@
   canopy + hood with ad screens) that REPLACES the generic MAP.props.kiosk prop nearest the stair foot (splice before buildProps; INTER kiosk kept).
   Waiting for run3 (main boot check) then run v3 (views v3.json).
 - 18:15 main3 check: main boots with v2, no errors, all 5 LMs built. v3 run started (run4.log).
+- 22:50 RESUMED (container restart; run4 never finished). syncwork done. ORDER (data run, MUST DO): draw every MAP.pois shop bay on b305.
+  v4 edits in work copy: tenant signs = ONLY names in MAP.pois on b305 (dropped invented CELEST/Bubble Tale/KESSARIS/ROJO/Meligan);
+  avenue arcade (edge 13) units driven by MAP.pois (Simply Burgers, Φώτο, Κέντρο Μελά at surveyed centre+width, frieze board over bay + fascia),
+  leftover unit = entrance wall with tenant directory board (tile lmMelaDir); courtW (e11) = Gordo + Slut Boardshop; wing lower units = Fairynails,
+  OLD BOY, Move Your Hair; gallery = Mailo's, Rakkan, La Puerkita; Hachiko on the EAST face (OSM node at NE corner; map snapped it 43 m to edge 3).
+  shopReg(): pushes BLD.shops entries (lm:'kfc') + moves runtime POI fx/fz/door to the glazing. KFC also pushed to BLD.shops.
+  run5 (v4.json, 10 views) started 22:58.
+- 2026-11-24 13:15 RESUMED (machine reboot; run5 never ran). main unchanged since 11-21 22:49. Re-running v4 shots (run5.log).
+- 14:15 v4 INTEGRATED into main (tenant bays from MAP.pois, shopReg, Hachiko east face). Evidence: run5 shots v4_ref/v4_c3 OK, LM built incl kfc, run6 no page errors through load (load timeout under load avg 23). Backup work/lm-kfc/v4_integrated.js. shots.js waitReady now 40 min.

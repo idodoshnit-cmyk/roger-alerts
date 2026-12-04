@@ -93,3 +93,22 @@
   MAIN 90_main.js by hand (postFX after render; Q.fpsLo/Q.prMin in auto-res). 88_menu.js: NOT edited (game's qAuto handles it). Copy now = main for 90_main/88_menu.
   A/B test of lower hemi/higher exposure: marginal -> KEY kept. Texture array is now 114 layers (others' defTiles) = 179 MB on high: CHECK medium memory.
   main6 verification run started (tmp/viewsM.json).
+
+## Resume log (9th process, 22:50)
+- main6 (19:22) only produced spawn (OK). Found unintegrated weathering streaks + lawn dry patches in copy 10_atlas.js (untested).
+- Texture array is now 150 layers (others' defTiles) = 227 MB at 512. ADDED texMB budget per preset (QP low 60 / medium 150 / phone-medium 125 / high 320):
+  loadTextures steps layer size 512→448→384→320→256 until it fits; TEX.want = requested size (texQuality compares against it).
+- Synced others' work; snapshot; run c1 (tmp/viewsC1.json, log tmp/c1.log): before/after views (spawn mythos platanos station kefalari alsos facade gold night), medium, nohud.
+- NEXT: look at c1; integrate; build before/after composites (base_* vs c1_*) into docs/img/mats/ + MATERIALS.md section; then parks/grass/trees push.
+- 23:10 WRITTEN (copy, untested): 3-D GRASS in 82_sky.js (GRASS section, updateGrass() from updateSky): one instanced Lambert draw, tufts on a grid ahead of camera,
+  HF render target now RGBA (B = top of lawn-photo surface, A = dry grass, clear -1000 via alpha trick); 10_atlas.js grassLut (256x1 R8 tile->1 grass/2 dry, writeGrassLut in writeLut)
+  + TEX.avg[photo] mean colours. Restarted run c1 with grass + lawn view. tools/tex/beforeafter.py <prefix> names... -> docs/img/mats/ba_<name>.jpg.
+
+## Resume log (10th process, Nov 24 13:12)
+- Main unchanged since Nov 21 22:50; ORDERS.md unchanged (last mats orders: 12:50 overhaul, 13:05 parks). c1 run of Nov 21 died after load (no shots).
+- No rsync on this machine: snapshot with `rm -rf snap/gk3 && cp -a gk3 snap/gk3`.
+- 13:20 re-running c1 (texMB budget + weathering + 3-D grass, untested) -> shots c1_*, log tmp/c1.log.
+- 14:50 c1 (killed by my own 3500 s timeout: queue 30 min + load 4 min + ~4 min PER VIEW now) gave spawn/mythos/platanos/station: no visible errors in shots;
+  BUG: 3-D (dry) grass blades grew on asphalt (road 1-2 cm above lawn/scrub polygons, threshold 7 cm). FIX in copy: non-lawn surfaces enter HF.R +2 cm, threshold 1.2 cm.
+  Use timeout 7100 and <= 8 views per run. MATERIALS.md overhaul section drafted in tmp/doc_overhaul.md (insert as §1a with before/after images).
+- 14:55 run c2 (tmp/viewsC2.json: lawn alsos spawn facade kefalari gold night spawnB[A/B hemi*0.72 expo*1.12]) started, log tmp/c2.log.

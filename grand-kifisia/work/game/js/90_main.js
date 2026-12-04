@@ -98,10 +98,10 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min(0.05,Math.max
   if(!DBG.manual){try{step(dt,now)}catch(e){if(errN++<8)console.error(e&&e.stack||e)}}
   if(!titleShown&&!$('play').hidden){titleShown=true;titleReady()}
   if(MENU.open&&!MENU.title&&MENU.drawn++>2)return;/* the pause menu covers the screen: stop drawing the world (saves the battery) */
-  renderer.render(scene,camera);
+  renderer.render(scene,camera);if(typeof postFX==='function')postFX();// mats: bloom + vignette (82_sky.js)
   frames++;fpsT+=dt;if(fpsT>=1){fpsV=frames/fpsT;frames=0;fpsT=0;if(SETTINGS.fps)$('fps').textContent=Math.round(fpsV)+' fps · '+pixelRatio.toFixed(2)+'x · '+renderer.info.render.calls+' draws · '+Math.round(renderer.info.render.triangles/1000)+'k tris';
     /* adaptive resolution keeps it smooth */
-    if(SETTINGS.q==='auto'&&running){const mx=Math.min(window.devicePixelRatio||1,1.5);if(fpsV<40&&pixelRatio>0.6){pixelRatio=Math.max(0.6,pixelRatio-0.1);renderer.setPixelRatio(pixelRatio);resize()}else if(fpsV>57&&pixelRatio<mx){pixelRatio=Math.min(mx,pixelRatio+0.05);renderer.setPixelRatio(pixelRatio);resize()}}}}
+    if(SETTINGS.q==='auto'&&running){const mx=Math.min(window.devicePixelRatio||1,1.5);if(fpsV<(Q.fpsLo||40)&&pixelRatio>(Q.prMin||0.6)){pixelRatio=Math.max(Q.prMin||0.6,pixelRatio-0.1);renderer.setPixelRatio(pixelRatio);resize()}else if(fpsV>57&&pixelRatio<mx){pixelRatio=Math.min(mx,pixelRatio+0.05);renderer.setPixelRatio(pixelRatio);resize()}}}}
 addEventListener('resize',()=>{radarResize();if(MENU.open&&MENU.tab==='map'){bigMapResize();bigMapDraw()}});
 
 /* loading-screen slideshow with real Kifisia photos */

@@ -179,11 +179,14 @@ const facadeBg=(g,S)=>{pBg(g,'plaster',S,null,0.8);pWeather(g,S)};
 /* ============================== TEXTURE ARRAY: build + upload ============================== */
 const arrTex=new THREE.DataArrayTexture(null,1,1,1),nrmTex=new THREE.DataArrayTexture(null,1,1,1);
 const lutData=new Float32Array(4*256*4),lutTex=new THREE.DataTexture(lutData,4,256,THREE.RGBAFormat,THREE.FloatType);lutTex.minFilter=lutTex.magFilter=THREE.NearestFilter;lutTex.generateMipmaps=false;
+/* grass LUT (256x1, R8): 1 = tile shows the lawn photo, 2 = dry grass photo; read by the height-field pass (82_sky.js) to plant 3-D grass blades */
+const grassLutData=new Uint8Array(256),grassLut=new THREE.DataTexture(grassLutData,256,1,THREE.RedFormat,THREE.UnsignedByteType);grassLut.minFilter=grassLut.magFilter=THREE.NearestFilter;grassLut.generateMipmaps=false;
+function writeGrassLut(){const lg=TILE[T.grass]?TILE[T.grass].layer:-9,ld=TILE[T.dryG]?TILE[T.dryG].layer:-9;for(let id=0;id<256;id++){const d=TILE[id];grassLutData[id]=!d||d.layer<0?0:d.layer===lg?1:d.layer===ld?2:0}grassLut.needsUpdate=true}
 function writeLut(){for(let id=0;id<256;id++){const d=TILE[id],o=id*16;if(!d){lutData.fill(0,o,o+16);lutData[o+1]=lutData[o+2]=1;lutData[o+3]=-1;continue}
     const nd=d.nrm&&T[d.nrm]!==undefined?TILE[T[d.nrm]]:null;let ru=d.rep[0],rv=d.rep[1];
     if(d.metric){const b=TILE[T[d.alias]],m=b&&b.photo&&TEX.man&&TEX.man.meta[b.photo]?TEX.man.meta[b.photo].m:2;ru=rv=1/(m||2)}
     lutData.set([d.layer<0?0:d.layer,ru,rv,nd&&nd.nlayer>=0?nd.nlayer:-1, d.nrmRep,d.nrmK,d.spec,d.shin, d.refl,d.glass,d.glassDark,d.glowK, d.macro,d.transl,d.flow,(d.cut?2:0)+clamp(d.vc,0,1)],o)}
-  lutTex.needsUpdate=true;if(T.noise!==undefined&&TILE[T.noise])U.noiseL.value=Math.max(0,TILE[T.noise].layer)}
+  lutTex.needsUpdate=true;writeGrassLut();if(T.noise!==undefined&&TILE[T.noise])U.noiseL.value=Math.max(0,TILE[T.noise].layer)}
 function loadImg(url){return new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>rej(new Error('could not load '+url));im.src=url})}
 const _cv=(s,rf)=>{const c=document.createElement('canvas');c.width=c.height=s;return[c,c.getContext('2d',{willReadFrequently:!!rf})]};
 let _texBusy=null,_painters=null;
@@ -211,13 +214,15 @@ function imgBytes(img,S){const [c,g]=_cv(S,true);g.imageSmoothingQuality='high';
 function repaintTile(d){if(!TEX.ready||!d.painter||d.layer<0)return;uploadLayer(d.layer,paintBytes(d,TEX.size),TEX.size)}
 /* Build (or rebuild for another quality preset) the colour and normal arrays. Reports progress through cb(0..1). */
 async function loadTextures(cb){if(_texBusy)return _texBusy;_texBusy=(async()=>{
-  const gl=renderer.getContext(),S=Q.tex||512,NS=Q.ntex||0,aniso=Q.aniso||4;let last=performance.now();const breathe=async()=>{if(performance.now()-last>10){await tick();last=performance.now()}};
+  const gl=renderer.getContext(),want=Q.tex||512,NS=Q.ntex||0,aniso=Q.aniso||4;let S=want;let last=performance.now();const breathe=async()=>{if(performance.now()-last>10){await tick();last=performance.now()}};
   const r=await fetch(TEXDIR+'manifest.json');if(!r.ok)throw new Error('materials manifest '+r.status);const man=await r.json(),CS=man.S;
   // layer numbering: photographic layers that some tile uses, then image layers, then procedural ones
   const where={};for(const kind of['colour','alpha','normal'])man[kind].forEach((sh,si)=>sh.l.forEach((n,i)=>{(where[n]=where[n]||{})[kind]=[si,i]}));
   let nl=0;const photoL={},jobs=[];for(const d of TILE){if(!d||d.alias)continue;if(d.photo){if(!where[d.photo]||!where[d.photo].colour)throw new Error('material "'+d.photo+'" missing from manifest');if(photoL[d.photo]===undefined)photoL[d.photo]=nl++;d.layer=photoL[d.photo]}}
   for(const d of TILE){if(!d||d.alias||d.photo)continue;d.layer=nl++;d.own=true;jobs.push(d)}
   const used=nl,spare=TEX.spare|0;nl+=spare;
+  /* GPU memory budget per preset (Q.texMB): other modules keep adding layers, so step the layer size down (512→448→384→320→256) until the colour array fits */
+  if(Q.texMB)for(const c of[512,448,384,320,256]){if(c>want)continue;S=c;if(c*c*4*nl*4/3<=Q.texMB*1e6)break}
   for(const d of TILE)if(d&&d.alias){const a=TILE[T[d.alias]];if(!a)throw new Error('alias of unknown tile '+d.alias);d.layer=a.layer}
   // normal layers: every photographic layer that has a normal map and is referenced by some tile's nrm
   let nn=0;const nrmL={};for(const d of TILE){if(!d)continue;d.nlayer=-1}
@@ -227,11 +232,12 @@ async function loadTextures(cb){if(_texBusy)return _texBusy;_texBusy=(async()=>{
   const grab=(img,cell,size,ctx)=>{const sx=(cell%4)*CS,sy=Math.floor(cell/4)*CS;ctx.setTransform(1,0,0,-1,0,size);ctx.drawImage(img,sx,sy,CS,CS,0,0,size,size);ctx.setTransform(1,0,0,1,0,0);return ctx.getImageData(0,0,size,size).data};
   // alpha sheets first (small), kept until the colour sheets are done
   const alphaImg=await Promise.all(man.alpha.map(sh=>loadImg(TEXDIR+sh.f)));step();
-  TEX.src={};TEX.man=man;
+  TEX.src={};TEX.avg={};TEX.man=man;
   for(let si=0;si<man.colour.length;si++){const sh=man.colour[si];if(!sh.l.some(n=>photoL[n]!==undefined||TEX.keep.has(n)))continue;const img=await loadImg(TEXDIR+sh.f);last=performance.now();
     for(let i=0;i<sh.l.length;i++){const n=sh.l[i];
       if(TEX.keep.has(n)){const [kc,kg]=_cv(S,false);kg.imageSmoothingQuality='high';kg.drawImage(img,(i%4)*CS,Math.floor(i/4)*CS,CS,CS,0,0,S,S);TEX.src[n]=kc}
       if(photoL[n]===undefined)continue;const px=grab(img,i,S,lg);
+      {let r=0,g=0,b=0,c=0;for(let p=0;p<px.length;p+=4*61){r+=px[p];g+=px[p+1];b+=px[p+2];c++}TEX.avg[n]=[r/c/255,g/c/255,b/c/255]}
       if(where[n].alpha){const [asi,ai]=where[n].alpha;const [ac,ag]=_cv(S,true);ag.imageSmoothingQuality='high';const al=grab(alphaImg[asi],ai,S,ag);for(let p=0;p<px.length;p+=4)px[p+3]=al[p]}
       glBindArr(gl,glCol);gl.texSubImage3D(gl.TEXTURE_2D_ARRAY,0,0,0,photoL[n],S,S,1,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(px.buffer,px.byteOffset,px.length));step();await breathe()}}
   // image-based and procedural layers
@@ -250,11 +256,11 @@ async function loadTextures(cb){if(_texBusy)return _texBusy;_texBusy=(async()=>{
   const swap=(tex,glt,size,layers)=>{const p=renderer.properties.get(tex);if(p.__webglTexture&&p.__webglTexture!==glt)gl.deleteTexture(p.__webglTexture);p.__webglTexture=glt;p.__webglInit=true;tex.image={data:null,width:size,height:size,depth:layers}};
   swap(arrTex,glCol,S,nl);if(glNrm)swap(nrmTex,glNrm,NS,nn);else{const p=renderer.properties.get(nrmTex);if(p.__webglTexture){gl.deleteTexture(p.__webglTexture);p.__webglTexture=null}}
   TEX.free=[];for(let i=used;i<nl;i++)TEX.free.push(i);
-  TEX.glCol=glCol;TEX.glNrm=glNrm;TEX.size=S;TEX.nsize=glNrm?NS:0;TEX.layers=nl;TEX.nlayers=glNrm?nn:0;TEX.aniso=aniso;TEX.bytes=Math.round((S*S*4*nl+(glNrm?NS*NS*2*nn:0))*4/3);TEX.ready=true;
+  TEX.glCol=glCol;TEX.glNrm=glNrm;TEX.size=S;TEX.want=want;TEX.nsize=glNrm?NS:0;TEX.layers=nl;TEX.nlayers=glNrm?nn:0;TEX.aniso=aniso;TEX.bytes=Math.round((S*S*4*nl+(glNrm?NS*NS*2*nn:0))*4/3);TEX.ready=true;
   writeLut();for(const k of['atlas','cut','leaf'])if(MAT[k]){const want=!!glNrm;if(!!MAT[k].defines.GK_NRM!==want){if(want)MAT[k].defines.GK_NRM='';else delete MAT[k].defines.GK_NRM;MAT[k].needsUpdate=true}}
   if(cb)cb(1)})();try{await _texBusy}finally{_texBusy=null}}
 /* called by applyQuality(): rebuild the arrays when the preset asks for another resolution */
-function texQuality(){if(!TEX.ready||_texBusy)return;if((Q.tex||512)!==TEX.size||(Q.ntex||0)!==TEX.nsize)loadTextures().catch(e=>console.warn('texture rebuild failed',e))}
+function texQuality(){if(!TEX.ready||_texBusy)return;if((Q.tex||512)!==TEX.want||(Q.ntex||0)!==TEX.nsize)loadTextures().catch(e=>console.warn('texture rebuild failed',e))}
 const TEXDIR='tex/';
 function paintAtlas(){/* kept for old callers: the atlas is now built by initMaterials() */}
 
@@ -415,8 +421,9 @@ function cutDepthMat(){const m=new THREE.MeshDepthMaterial({depthPacking:THREE.R
   m.onBeforeCompile=sh=>{sh.uniforms.uLut={value:lutTex};sh.uniforms.uArr={value:arrTex};sh.uniforms.uTime=U.time;sh.uniforms.uWind=U.wind;
     sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nattribute vec4 aRect;uniform highp sampler2D uLut;uniform float uTime;uniform vec3 uWind;varying vec3 vTuvD;').replace('#include <uv_vertex>','#include <uv_vertex>\n{int gkId=int(aRect.x*255.0+0.5);vec4 gk0=texelFetch(uLut,ivec2(0,gkId),0);vTuvD=vec3(uv*gk0.yz,gk0.x);}')
       .replace('#include <project_vertex>','#include <project_vertex>'+GK_VWIND.replace('vWp+=gkD;',''));
-    sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform mediump sampler2DArray uArr;varying vec3 vTuvD;').replace('#include <map_fragment>','if(texture(uArr,vec3(vTuvD.xy,floor(vTuvD.z+0.5))).a<0.42)discard;')};
-  m.customProgramCacheKey=()=>'gkDepthCut';return m}
+    sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform mediump sampler2DArray uArr;varying vec3 vTuvD;').replace('#include <map_fragment>','{vec2 gkT=vTuvD.xy*float(textureSize(uArr,0).x);float gkLd=0.5*log2(max(dot(dFdx(gkT),dFdx(gkT)),dot(dFdy(gkT),dFdy(gkT)))+1e-6);if(textureLod(uArr,vec3(vTuvD.xy,floor(vTuvD.z+0.5)),clamp(gkLd,0.0,1.5)).a<0.42)discard;}')};
+  /* LOD clamped: seen from the sun at 3-6 cm per shadow texel a leaf card would sample a mip where the cut-out alpha has averaged away (no leaf shadows at all) */
+  m.customProgramCacheKey=()=>'gkDepthCut2';return m}
 
 /* legacy 2D atlas material (used by the sign atlas): per-vertex tile rectangle, night glow from the texture's alpha */
 let atlasTex=null,signTex;

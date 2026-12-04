@@ -63,3 +63,12 @@ Private copy: work/game/gk3. Shots: work/game/shots. Test scripts: work/game/tes
 - 19:20 copy (NOT integrated yet, needs tests/f.js run): indoor minimap draws the interior floor plan (IN.alive.segs) + gold/blue dots for counter/door; useTarget picks the
   NEAREST option (mission step first) so "Leave" beats "Order" at a door next to a counter; xactBuild()/xactKey() implemented (registerAction buttons in #xact above the pad + keys;
   weapons noted it was missing). Waiting for smoke_m6 (main) -> missions_m6 (chained, main) -> then run tests/f.js on a snapshot.
+- 22:50 UTC RESUMED (session 7). smoke_m6/missions_m6 never ran (session cut). No new orders for game since 13:10. Main unchanged in my files except mats edit in
+  90_main loop (postFX + Q.fpsLo/prMin) -> merged into src/90_head.js. Synced 21 files from main. Copy still holds unintegrated: indoor minimap plan, useTarget nearest,
+  xactBuild/xactKey (+#xact CSS, keydown/keyup hooks). NEXT: one combined snapshot run (tests/g.js = shops+xact+missions) -> integrate.
+- 13:15 UTC (Nov 24) RESUMED (session 8). Main untouched in my files since Nov 21 (only 89c_lm_ralphlauren changed; synced). No new orders for game.
+  Copy still holds unintegrated: indoor minimap plan, useTarget nearest, xactBuild/xactKey, cam look-ahead pivot wall clamp, big-map label collision.
+  Running tests/g.js on snapshot (log tmp/g8.log, shots g8*); first attempt died waiting for a browser slot (my timeout 1500 too short; slots held 30+ min by others) -> rerun with timeout 5400. NEXT: if clean -> integrate; then g2.js (portrait drive + map labels).
+- 14:10 copy (after the g8 snapshot, untested): big-map STREET style (light street-atlas look, owner: "map exactly like Google Maps") as default + NIGHT toggle
+  (86_map MAPTHEMES/MT/setMapStyle/mapStyleName, bigMapDraw wraps bigMapDraw0; radar always night), map-tab button mSty + Settings "Map style", light panel CSS
+  (#tabBody.mapLight in index.html), search-result highlight ring (BM.hl). tests/g2.js shoots both styles at 3 zooms portrait+landscape.

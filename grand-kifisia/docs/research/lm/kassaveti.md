@@ -16,7 +16,7 @@ Mythos b294, b293, b292) belong to lm-junction; the Kassaveti 19 courtyard to lm
 | b296 | w1075949837 | Kassaveti 7-9 | 3-storey polykatoikia, iron balcony rails | GF 4.3 + 2 × 3.0 | inferred |
 | b14 | w378932290 | Kassaveti 4 (corner Drosini) | 3-storey, masonry balcony parapets | GF 4.2 + 2 × 3.0 | inferred |
 | b289 | w1075948791 | Kassaveti 4 (east part) | 4-storey, stone-clad ground floor, top floor set back, planters | GF 4.2 + 3 × 3.05 | inferred |
-| b288 | w1075948790 | Kassaveti 6 | 4-storey, top floor set back | GF 4.2 + 3 × 3.0 | inferred |
+| b288 | w1075948790 | Kassaveti 6 | 4-storey, continuous balconies, **low hip roof of grey-green metal sheet** (no set-back floor) | GF 4.2 + 3 × 3.0 | roof: **aerial** (Ktimatologio orthophoto c.2007-10, buildings_spec `roofDetail`); facade inferred |
 | b286 | w1075948788 | Kassaveti 6 (east) / Miltiadou 4 | 4-storey (Hotel des Roses entrance on Miltiadou) | GF 4.2 + 3 × 3.0 | inferred |
 | b264 | w1075656859 | Drosini 11 | modern 3-storey, stone cladding, glass rails | GF 4.5 + 2 × 3.1 | inferred |
 
@@ -32,12 +32,12 @@ Widths: from the spacing of neighbouring OSM nodes (no open source gives unit bo
 - b291 Kifisias face: Vivify - The Beauty Lab (edge 2, photo), CrediaBank (former HSBC branch in r11), RepairLogic.
 - b291 Kassaveti: OJO Sunglasses (weak) · **Bueno** (9.4 m, terrace, green awning) · THIROS (weak) · glamur (weak) · **Lilá** · **Το Χωριάτικο** (bakery) ·
   **Deli To Bacco** · **Bottega Belleza** · entrance no. 1 (plates: Akouson, OJO, glamur) · **TheFixers** · **Swiss Corner**.
-- b298: **Wagamama** (11.7 m, terrace with umbrellas) · **Magnifique** (9 m café, terrace) · entrance no. 3.
+- b298: **Wagamama** (10.3 m, terrace with umbrellas) · **Magnifique** (6.7 m café, terrace) · **SyWear** (3.5 m, Kassaveti 3 per Overture, verified address in PLACEMENT_AUDIT_DATA) · entrance no. 3.
 - b297: **Βάρσος** (whole 7.8 m front, raised floor, terrace).
 - b296: **Holland & Barrett** · **Nova** · **Ancho**. (then lm-junction: Kassaveti 9 …)
 
 **South side (even numbers), west → east**
-- b264 north point: **Leonidas** (moved from the Drosini side to its OSM node, 15 m fix). Drosini side: Xana, La Vie En Rose, Σφαντος (from MAP.pois).
+- b264 Drosini face (south → north): **Leonidas** · **Xana** · **La Vie En Rose** · **Σφαντος** (dry cleaner). Leonidas = OSM survey node n10098070077 at (-32.3, 82.8), which lies inside the footprint 3.8 m behind the Drosini face (other faces 4.9–13 m away) → projected to s = 5 m on that face, (-28.8, 84.3). (An earlier version put Leonidas on the north tip; that was wrong and is fixed.)
 - b14: **Coffee Island** (corner, both faces) · i-bank corner · **The sweet spot** · **Ζενίθ** · **MrPhone.gr**; Drosini face: entrance no. 4 (plates Drip, Naturafoods — weak listings) · **Fresco Gelateria** · closed unit (roller shutter).
 - b289: **L'Occitane** · **Triumph** · **Χαντρόκοσμος** · **Bibi boutique**.
 - b288: **Dust Cream** · **Pisxos optics visionworks** · **pharmacy** (green cross) · TISSA (weak) · entrance no. 6.
@@ -46,6 +46,12 @@ Widths: from the spacing of neighbouring OSM nodes (no open source gives unit bo
 Sign colours of chains use their usual livery as plain text (Vodafone red, Holland & Barrett green, L'Occitane yellow, Nova black/red rule,
 Wagamama black/white); everything else is **inferred** (no open-licence photo of these shopfronts exists; Wikimedia Commons API was rate-limited
 during this work). No logos.
+
+## Registry for team tools
+Every drawn unit is also pushed into the engine's `BLD.shops` (`{name,x,z,nx,nz,door,w,cat,b,src:'lm-kassaveti',id,kind:'shop'}`; `id` = the MAP.pois id it
+represents), so `tools/data/compare_runtime.py` sees the bays on these buildings. Node check (work/lm-kassaveti/smoke.js): all 40 MAP.pois shop bays on
+the 9 buildings are drawn, 0 missing. Bays deliberately not at the map's point: Wagamama/Magnifique/SyWear (3 m, b298 re-divided), Bueno 2.3 m, glamur
+12 m and Pisxos optics visionworks 7 m (address-only listings, unit unknown — placed in free units of their address), all listed in `KV.patched`.
 
 ## Interiors hook
 Before building, every curated shop's `MAP.pois` record is moved onto the drawn unit (`fx,fz` = unit centre on the facade, `door` = drawn door,

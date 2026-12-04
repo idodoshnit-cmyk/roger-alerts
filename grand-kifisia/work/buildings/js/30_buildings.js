@@ -125,6 +125,7 @@ function allocateFromPois(){const S=(BDATA.shops&&BDATA.shops.shops)||[];const b
       if(ss.keepText){sp.sign.text=ss.text;sp.sign.sub=ss.sub}}
     else if(r){sp=shopSpecFrom(r,'shops');sp.x=p.x;sp.z=p.z;sp.id=p.id}
     else{sp=shopSpecFrom({name:p.name,nameLatin:p.nameLatin,category:p.cat,x:p.x,z:p.z,number:p.number,bg:p.bg,fg:p.fg,hours:p.hours},'census');sp.id=p.id;sp.src=p.src}
+    if(sp&&!sp.special&&p.formerName&&p.name&&sp.sign){sp.name=p.name;sp.sign.text=p.name;sp.sign.sub=''}/* census rebrand (e.g. HSBC -> CrediaBank): the current name wins over an older research sign */
     sp.street=p.street;sp.poi=p;
     if(bay==='shop'){sp.want=p.w||sp.want;sp.minW=Math.min(sp.minW||2.4,p.w||2.4);B.shopsE[E.i].push({sp,s:t*E.L,fixed:true});nShop++}
     else if(bay==='building'){(B.bsigns||(B.bsigns=[])).push({sp,E,s:t*E.L});nBsign++}
@@ -382,8 +383,8 @@ function buildBuildings(){const t0=performance.now();BLD.byIdx=[];
   /* indices are those of the full MAP.buildings (MAP.pois / MAP.special refer to them): 89_landmarks.js may hand us a filtered list, so use b._i set by bldLoad() */
   BLD.excluded=new Set();if(BLD.nAll&&MAP.buildings.length&&MAP.buildings[0]._i!=null){const seen=new Set(MAP.buildings.map(b=>b._i));for(let i=0;i<BLD.nAll;i++)if(!seen.has(i))BLD.excluded.add(i)}
   MAP.buildings.forEach((b,k)=>{const i=b._i!=null?b._i:k;const B=prepBuilding(b,i);BLD.byIdx[i]=B;if(B)BLD.list.push(B)});
-  allocateShops();applyBuildingSpecs();for(const B of BLD.list){if(B.P)archHeights(B);else bldHeights(B)}
-  for(const B of BLD.list){if(B.P)buildShellP(B);else buildShell(B);if(B.rv)placed('building',B.rv[0],B.rv[1],B.name||'',(B.tags&&B.tags.id)||('b'+B.i))}
+  allocateShops();applyBuildingSpecs();for(const B of BLD.list){if(B.P){try{archHeights(B)}catch(e){console.error('archHeights',B.i,e);B.P=null}}if(!B.P)bldHeights(B)}
+  for(const B of BLD.list){try{if(B.P)buildShellP(B);else buildShell(B)}catch(e){console.error('building shell',B.i,e)}if(B.rv)placed('building',B.rv[0],B.rv[1],B.name||'',(B.tags&&B.tags.id)||('b'+B.i))}
   houseNumbers();
   Object.assign(BLD.stats,{buildings:BLD.list.length,shops:BLD.shops.length,plates:BLD.plates.length,unplaced:BLD.unplaced.length,ms:Math.round(performance.now()-t0),labelRows:LAB.y,labels:LAB.n,labelFull:LAB.full,arch:typeof ARCH!=='undefined'?{n:ARCH.n,matched:ARCH.matched,src:ARCH.src,cls:ARCH.cls,openings:ARCH.nOpen}:null});
   bldFinalize();console.log('[buildings] '+JSON.stringify(BLD.stats));window.__bld=BLD}

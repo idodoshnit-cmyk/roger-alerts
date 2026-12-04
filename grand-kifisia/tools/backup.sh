@@ -7,5 +7,5 @@ for d in work/*/; do id=$(basename "$d"); mkdir -p "$DST/work/$id"; cp "$d/PROGR
 find "$DST" -type f -size +3M -delete
 cd "$REPO" && git add grand-kifisia >/dev/null 2>&1 && git commit -q -m "Grand Kifisia: backup of game sources, tools, docs and bot progress ($1)
 
-Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_011jVRWwhx78hmir4qKt4mXG" && for i in 1 2 3 4; do git push -q -u origin claude/friendly-pasteur-5edxg6 && break || sleep $((i*4)); done; git log --oneline | head -1; du -sh "$DST" | cut -f1

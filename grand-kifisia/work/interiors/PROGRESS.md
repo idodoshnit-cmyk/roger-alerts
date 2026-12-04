@@ -63,3 +63,9 @@ Old first draft (not used any more, kept for reference): work/interiors/old/35_i
   runtime-painted layers pavers/pine/pineh/concrete/tilev/mesh in 70_mythos.js; yellow tile vault over the whole grill hall + pine tympanum; concrete wall above hood; garden south wall now faces INTO the garden
   (was back-facing = invisible), honey floor/pine posts absolute colours, salmon band above glazing, north door pulls. tools/sbs.py makes photo|game pairs.
   m9 run failed to enter (machine overloaded: load 67 s, the door prompt never appeared within 1 s) -> walk.js now polls for the prompt 20 s and falls back to enterInterior. m10 queued.
+- [24/11 13:15 resume] main unchanged since 21/11 22:50 (mine = 09:11 build). Synced copy. Fixes: minimarket till >= 2.9 m from the Leave spot (game radius 2.6 -> OPAP bug),
+  bank/office menus with real fees (no more €0), ΟΠΑΠ (category bookmaker/betting/lottery) gets its own ticket menu. Test m13 (snapshot snap/m13: gyro, mythos v3 7 views, 12 shops via the real door) running.
+  NEXT: look at m13 -> integrate Mythos v3 + fixes into main.
+- [14:15] m13 killed by its own 50-min timeout (load ~18, 15 agents queue for 3 browser slots; load took 361 s). New tools/qrun.sh <prefix> <plan> (retries "no free slot", 90-min timeout per try).
+  Also in src: Starbucks lighter (cream plaster + dark half-timbering, colourful cups), Mythos garden canvas now ABOVE the beams (beams were hidden -> posts looked like trees), IN.doorsMs.
+  m14 (snap/m14, plan14 = plan13 without gyro + 'gbeams' view) queued via qrun.

@@ -45,6 +45,19 @@ Files: `gk3/js/30_buildings.js` (data, allocation, building shell, LOD cells, la
   per 32 m cell when the camera comes within `facD()` (42 / 62 / 88 m for low / medium / high) by re-running `buildShellP` in mode `'near'`, freed 30 m beyond.
   `facVis(x,z,force)` is chained onto `updateChunkVis` at finalize time.
 
+## Photo extras (32_facades.js `PHOTO_FX`)
+Per-building features that research-arch read off a photo (buildings_spec.json `features[]` / `parts[]`) get their own small generators, matched by feature text
+(so any later record with the same feature gets them too): `pre(B,rec)` runs in `archApplyAll()` before heights and shops are built, `build(B,rec,O,N,ch)` at the end
+of the boot pass of `buildShellP()`. Current entries:
+| feature (example building) | what is built |
+|---|---|
+| `timber_fretwork_porch…` / `front_gable_with…` (b471 Perrakis House, Kolokotroni — SkourasMed) | chalet porch on the street front: red-brown posts, pierced fretwork balustrade + lace frieze, gable at the research pitch with lattice tympanum, carved bargeboards and finial, glazed double door, sign board under the gable with the business named in the record, flaring white marble staircase (risers ≤ 0.17 m, 0.30 m treads) with two newel pillars, collision around the stair; raised ground (`raisedGroundM`) added to the storey height |
+| `parts[].what = turrets` (b167 Kokkotas House) | octagonal turrets at the given points/diameter: rubble base, white render with red-brown corner posts and bands, eaves ring, tall grey metal spire to `spireTopM`, finial |
+| `half_timbered…` (b167) | painted boards at floor / sill / eaves level, posts every ~2.6 m and St Andrew's crosses on the upper floor of every street wall |
+| `roofless_shell` (b50 ruin by the station) | no roof, no parapet, no glass: empty window holes, jagged rubble wall tops, inner wall faces and a soil floor seen from above |
+| `red_box_sign_KOTSOVOLOS` (b391 Kyriazi 36) | the Kotsovolos fascia in the photographed red with white ΚΩΤΣΟΒΟΛΟΣ (the 3D "K" sculpture is a logo: not reproduced, per the no-logo rule) |
+| census rebrand (`MAP.pois[].formerName`, 30_buildings.js) | the current name wins over an older research sign text (HSBC → CrediaBank) |
+
 ## Public globals / interfaces
 - `buildBuildings()`, `bldLoad()` (async, fetch data), `measureShopDepths/buildForecourts/inShopZone` (20_ground.js) read `SHOPFRONTS` — one entry per facade edge with shops `{a,c,nx,nz,L,n}`.
 - `SHOPS_BUILT` (= `BLD.shops`): `{name,x,z (facade point),nx,nz,door:[x,z],w,group,cat,b,src,id,special,number,kind?}` for every shopfront and building sign.

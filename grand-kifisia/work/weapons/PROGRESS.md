@@ -23,3 +23,16 @@
 - 18:00 guns v2: side-profile ExtrudeGeometry models (pistol frame w/ trigger-guard hole + finger grooves, slide, sights; SMG ring sight/curved mag/tropical handguard; rifle AR-style lower/upper/curved PMAG/collapsible stock/red dot, tan furniture). backup of box version: work/weapons/81_guns_v1_boxes.js. New: tests/gunview.js (standalone close-up render, same slot lock).
 - Added npcReact(n,'aimed') when the reticle rests on a valid person.
 - Running gunview + t2 in sequence (gv.log, t2.log).
+
+## Session 3 (resumed 22:49)
+- t2 never ran (process cut). gunview gv.png: shapes OK but materials wrong: vertex colours were used as linear (legacy colour mgmt) -> all guns light grey/cream; bump maps aliased into noise.
+  FIX: wMerge converts vertex colours sRGB->linear; bump maps removed (metal r.42 m.7, polymer r.62).
+- synced copy from main (syncwork weapons js/81_weapons.js), re-added script tag to copy index.html, concat node --check OK, no duplicate function names.
+- running gunview (gv2.png) then t2 (t2.log) in background.
+
+## Session 4 (resumed 2026-11-24 13:12)
+- gv2 renders OK (dark metal/polymer, tan rifle furniture). Main untouched since 11-21 22:50; synced copy (89c, index.html), re-added script tag in copy, concat check OK.
+- NOT YET INTEGRATED. Running t2 (t2.log). Plan: fix whatever t2 shows -> integrate.sh weapons js/81_weapons.js + script tag in MAIN index.html -> harness on main -> ORDERS_DONE.
+- 14:20 browser queue ~10 deep (t2 timed out after 40 min; now looping via tests/retry.sh). Node load check (tests/nodeload.js): top-level + gun meshes + wInitMeshes OK.
+  INTEGRATED v1 into MAIN: integrate.sh weapons js/81_weapons.js + script tag after 80_player.js in MAIN index.html (main+weapons concat node --check OK). Synced copy (32_facades etc).
+- Next: t2 results -> fixes -> reintegrate; harness run on main; ORDERS_DONE entry.

@@ -432,3 +432,68 @@ function updateLOD() { if (!PPL.ready) return; const cx = camera.position.x, cz 
   list.sort((a, b) => a.dist - b.dist); let n = 0; for (const p of list) { const want = n < Q.real && p.dist < (p.lod === 0 ? 34 : 28); if (want) n++; else far++; p.setLOD(want ? 0 : 1); }
   PPL.stat.near = n; PPL.stat.far = far;
   for (let i = 0; i < PPL.ids.length; i++) { const a = PPL.av[PPL.ids[i]]; if (a.hiUsed && a.nearN <= 0) { if (++a.hiIdle > 16) { a.texHi.dispose(); a.hiUsed = false; a.hiIdle = 0; } } else a.hiIdle = 0; } }
+
+/* ============================== DOGS: Rocketbox Dog_Beagle_01 (models/dog_beagle.json, tools/chars/build_dog.js) with a procedural gait ==============================
+   Bones are rest pivots in dog space (y up, facing +z); each frame every bone gets a rotation about dog-space axes around its pivot (FK: q = qParent*r,
+   t = qParent*a + tParent - q*a) written straight into Skeleton.boneMatrices.  Gait: lateral-sequence walk below ~1 m/s, trot above, stride and
+   frequency from the ground speed so the paws do not slide; stance/swing with paw lift (carpus flick in front, hock fold behind), spine sway,
+   head bob, ear flop, tail wag; standing: breathing, sniffing the ground, looking around.   new Dog({scale}) -> .root, .update(dt, speed), .sniff, .lookYaw */
+const DOGS = { data: null, geo: null, mat: null, ident: null, bones: null, loading: null, list: [] };
+function loadDogs() { if (DOGS.loading) return DOGS.loading;
+  DOGS.loading = fetch('models/dog_beagle.json').then(r => { if (!r.ok) throw new Error('dog ' + r.status); return r.json(); }).then(d => { DOGS.data = d;
+    const g = new THREE.BufferGeometry(), P = new Int16Array(b64bytes(d.p).buffer), pos = new Float32Array(P.length); for (let i = 0; i < P.length; i++) pos[i] = P[i] / 32767 * d.ps;
+    g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(new Int8Array(b64bytes(d.n).buffer), 3, true));
+    g.setAttribute('uv', new THREE.BufferAttribute(new Uint16Array(b64bytes(d.uv).buffer), 2, true)); g.setAttribute('skinIndex', new THREE.BufferAttribute(b64bytes(d.bi), 4));
+    g.setAttribute('skinWeight', new THREE.BufferAttribute(b64bytes(d.bw), 4, true)); g.setIndex(new THREE.BufferAttribute(new Uint16Array(b64bytes(d.ix).buffer), 1));
+    g.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 0.3, 0), 0.7); DOGS.geo = g;
+    const tex = new THREE.TextureLoader().load(d.tex || 'models/tex/dog_beagle.webp'); tex.flipY = false; tex.encoding = THREE.sRGBEncoding; tex.anisotropy = 4;
+    DOGS.mat = new THREE.MeshLambertMaterial({ map: tex }); DOGS.bones = d.bones.map(() => new THREE.Bone()); DOGS.ident = d.bones.map(() => new THREE.Matrix4()); return d; })
+    .catch(e => { console.warn('dogs: not available', e); DOGS.data = false; return null; });
+  return DOGS.loading; }
+class Dog {
+  constructor(o) { o = o || {}; const d = DOGS.data; this.root = new THREE.Group(); this.ok = !!d; this.t = Math.random() * 10; this.ph = Math.random(); this.amp = 0; this.trot = 0; this.v = 0;
+    this.sniff = 0; this.lookYaw = 0; this.wag = 0.6; this.lookT = 0; this.headY = 0; scene.add(this.root); if (!d) return;
+    const nb = this.nb = d.bones.length; this.par = Int8Array.from(d.bones.map(b => b.p)); this.a = Float32Array.from(d.bones.flatMap(b => b.at)); this.I = {}; d.bones.forEach((b, i) => { this.I[b.n] = i; });
+    this.r = new Float32Array(nb * 4); this.q = new Float32Array(nb * 4); this.tw = new Float32Array(nb * 3);
+    this.skel = new THREE.Skeleton(DOGS.bones, DOGS.ident); this.skel.update = function () {};
+    const m = this.mesh = new THREE.SkinnedMesh(DOGS.geo, DOGS.mat); m.bindMode = 'detached'; m.bind(this.skel, DOGS.ident[0]); m.castShadow = true; m.matrixAutoUpdate = false; this.root.add(m);
+    const s = o.scale || 1; this.root.scale.setScalar(s); this.sc = s; this.update(0, 0); DOGS.list.push(this); }
+  _rot(name, x, y, z) { const i = this.I[name]; if (i === undefined) return; const o = i * 4, r = this.r, t = DOG_TMP; eulerTo(t, 0, x, y, z); qmulTo(r, o, r, o, t, 0); }
+  update(dt, speed) { if (!this.ok) return; const v = this.v += ((speed || 0) - this.v) * Math.min(1, dt * 5), sc = this.sc; this.t += dt;
+    /* gait parameters from the ground speed (leg ~0.3 m x scale) */
+    const trotW = this.trot += (clamp((v - 0.85) / 0.4, 0, 1) - this.trot) * Math.min(1, dt * 3), duty = 0.62 - 0.17 * trotW, f = v < 0.03 ? 0 : 1.15 + v * (0.95 - 0.15 * trotW) / Math.sqrt(sc);
+    const ampT = v < 0.03 ? 0 : clamp(v * duty / (2 * 0.3 * sc * Math.max(f, 0.5)), 0, 0.62); this.amp += (ampT - this.amp) * Math.min(1, dt * 6); const A = this.amp; this.ph = (this.ph + f * dt) % 1;
+    const r = this.r; for (let i = 0; i < this.nb; i++) { r[i * 4] = r[i * 4 + 1] = r[i * 4 + 2] = 0; r[i * 4 + 3] = 1; }
+    const legs = DOG_LEGS, ph = this.ph; let lift = 0;
+    for (let k = 0; k < 4; k++) { const L = legs[k], off = L.w * (1 - trotW) + L.t * trotW; let u = (ph + off) % 1, a, l = 0;
+      if (u < duty) a = A * (1 - 2 * u / duty); else { const s = (u - duty) / (1 - duty); a = A * (-1 + 2 * sstep(s)); l = Math.sin(Math.PI * s) * Math.min(1, A * 3); }
+      lift += l; if (L.front) { this._rot(L.c, -a * 0.25, 0, 0); this._rot(L.u, -a * 0.8, 0, 0); this._rot(L.m, -0.1 * l, 0, 0); this._rot(L.l, 1.25 * l, 0, 0); }
+      else { this._rot(L.u, -a, 0, 0); this._rot(L.m, -0.45 * l, 0, 0); this._rot(L.l, 0.95 * l, 0, 0); } }
+    /* body: bob twice per cycle, sway with the walk, breathe, look and sniff */
+    const w2 = Math.sin(ph * TAU * 2), w1 = Math.sin(ph * TAU), br = Math.sin(this.t * TAU * (v < 0.1 ? 0.55 : 1.4));
+    this.lookT -= dt; if (this.lookT <= 0) { this.lookT = 1.5 + Math.random() * 3; this.lookTo = v < 0.2 ? (Math.random() - 0.5) * 1.6 : (Math.random() - 0.5) * 0.5; }
+    this.headY += (clamp(this.lookYaw || this.lookTo || 0, -1, 1) - this.headY) * Math.min(1, dt * 3); const sn = this.sniff;
+    this._rot('Pelvis', 0, w1 * 0.05 * A, -w1 * 0.025 * A * (1 - trotW)); this._rot('Spine1', 0.008 * br, -w1 * 0.06 * A, 0); this._rot('Spine2', 0.01 * br, -w1 * 0.04 * A, 0);
+    this._rot('Neck', 0.32 * sn, this.headY * 0.35, 0); this._rot('Neck1', 0.18 * sn + w2 * 0.03 * A, this.headY * 0.3, 0); this._rot('Neck2', 0.1 * sn, this.headY * 0.2, 0);
+    this._rot('Head', 0.25 * sn - w2 * 0.05 * A + (sn > 0.5 ? Math.sin(this.t * 17) * 0.04 : 0), this.headY * 0.15, 0);
+    const flop = w2 * 0.12 * A + Math.sin(this.t * 1.7) * 0.03; this._rot('EarR', flop, 0, 0.05 + flop * 0.5); this._rot('EarL', flop, 0, -0.05 - flop * 0.5);
+    const wag = this.wag * (0.25 + 0.15 * A); for (let k = 0; k < 3; k++) this._rot(['Tail', 'Tail1', 'Tail2'][k], k === 0 ? -0.15 : 0.05, 0, Math.sin(this.t * 9 - k * 0.9) * wag);
+    this._rot('XtraMouth', (v > 1.2 || this.pant ? 0.18 + Math.sin(this.t * 14) * 0.06 : 0.02), 0, 0);
+    /* FK into skin matrices */
+    const q = this.q, tw = this.tw, a = this.a, bm = this.skel.boneMatrices, bob = (-Math.abs(w2) * 0.012 * A + 0.006 * A) - 0.004 * lift;
+    for (let i = 0; i < this.nb; i++) { const p = this.par[i], o = i * 4, t = i * 3, ax = a[t], ay = a[t + 1], az = a[t + 2];
+      if (p < 0) { q[o] = r[o]; q[o + 1] = r[o + 1]; q[o + 2] = r[o + 2]; q[o + 3] = r[o + 3]; tw[t] = ax; tw[t + 1] = ay + bob; tw[t + 2] = az; }
+      else { qmulTo(q, o, q, p * 4, r, o); qrotTo(tw, t, q, p * 4, ax, ay, az); tw[t] += tw[p * 3]; tw[t + 1] += tw[p * 3 + 1]; tw[t + 2] += tw[p * 3 + 2]; }
+      const x = q[o], y = q[o + 1], z = q[o + 2], w = q[o + 3], xx = x * x, yy = y * y, zz = z * z, xy = x * y, xz = x * z, yz = y * z, wx = w * x, wy = w * y, wz = w * z, m = i * 16;
+      const m0 = 1 - 2 * (yy + zz), m1 = 2 * (xy + wz), m2 = 2 * (xz - wy), m4 = 2 * (xy - wz), m5 = 1 - 2 * (xx + zz), m6 = 2 * (yz + wx), m8 = 2 * (xz + wy), m9 = 2 * (yz - wx), m10 = 1 - 2 * (xx + yy);
+      bm[m] = m0; bm[m + 1] = m1; bm[m + 2] = m2; bm[m + 3] = 0; bm[m + 4] = m4; bm[m + 5] = m5; bm[m + 6] = m6; bm[m + 7] = 0; bm[m + 8] = m8; bm[m + 9] = m9; bm[m + 10] = m10; bm[m + 11] = 0;
+      bm[m + 12] = tw[t] - (m0 * ax + m4 * ay + m8 * az); bm[m + 13] = tw[t + 1] - (m1 * ax + m5 * ay + m9 * az); bm[m + 14] = tw[t + 2] - (m2 * ax + m6 * ay + m10 * az); bm[m + 15] = 1; }
+    if (this.skel.boneTexture) this.skel.boneTexture.needsUpdate = true; this.mesh.matrixWorldNeedsUpdate = true; }
+  /* world position of the collar (leash end) */
+  collar(out) { const r = this.root, i = this.I.Neck1 * 3, s = Math.sin(r.rotation.y), c = Math.cos(r.rotation.y), x = this.tw[i] * this.sc, y = this.tw[i + 1] * this.sc, z = this.tw[i + 2] * this.sc; out = out || new THREE.Vector3(); return out.set(r.position.x + x * c + z * s, r.position.y + y, r.position.z - x * s + z * c); }
+  dispose() { scene.remove(this.root); const i = DOGS.list.indexOf(this); if (i >= 0) DOGS.list.splice(i, 1); }
+}
+const DOG_TMP = new Float32Array(4);
+/* legs: clavicle (front only), upper, middle, lower bone; phase offsets for walk (lateral sequence LH, LF, RH, RF) and trot (diagonal pairs) */
+const DOG_LEGS = [{ u: 'LThigh', m: 'LCalf', l: 'LFoot', w: 0, t: 0 }, { front: true, c: 'LClavicle', u: 'LUpperArm', m: 'LForearm', l: 'LHand', w: 0.75, t: 0.5 },
+  { u: 'RThigh', m: 'RCalf', l: 'RFoot', w: 0.5, t: 0.5 }, { front: true, c: 'RClavicle', u: 'RUpperArm', m: 'RForearm', l: 'RHand', w: 0.25, t: 0 }];

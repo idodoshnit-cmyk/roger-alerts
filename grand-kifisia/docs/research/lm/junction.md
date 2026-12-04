@@ -57,3 +57,15 @@ balcony slabs 1.3 m deep (buildings_spec `continuous_slab`, 1.3 m).
 ## Known gaps (kept current)
 - No open-licence or reference photo of AB, PAUL, the corner blocks: their facades are style-class inferences (see above).
 - The neighbour unit right of Mythos (yellow-lit, under the shared awning) is modelled as the first shop of b293 (Bufala Gelato per OSM); unverified.
+
+## Shop bays on my buildings (ORDERS 2026-11-21 MUST DO) — v2, 2026-11-24
+Every `MAP.pois` shop bay whose `b` is one of b30 b292 b293 b294 b295 b388 b434 b435 is drawn by 89a from the building's `b[11].shops` list
+(edge, t, name, colours, kind, poi index, width) and registered at runtime by `regShop()`:
+- pushes a record into `BLD.shops` (`{name,x,z,nx,nz,door,w,b,src,id,cat,lm:'lm-junction'}`) — what `tools/data/compare_runtime.py` reads;
+- moves the matching `MAP.pois` record (`fx,fz,nx,nz,w,door`, `lm:'lm-junction'`) onto the drawn unit, so doors/prompts sit on the drawn door;
+- `JN.shops` = `[name, mapCentre, drawnCentre, drawnWidth]` for each one (debug).
+Runtime check (run d, 2026-11-24, `tools/lm/junction/run2.js` → compare_runtime): 22/23 drawn, all centres within 0.06 m of the map bay except
+PAUL 0.34 m (unit clamped 0.35 m off the building corner), AB 6.2 m and UÉ 3.35 m; Manolea Gouskos missing (the map's building shop list truncates
+names to 26 chars). v2 fixes: tolerant name matching (Manolea), AB drawn on its map bay (t, 18 m) with an unnamed film-glazed unit filling the corner
+remainder (no tenant claimed), Mythos registered over its whole edge-0 frontage. **Deliberate deviation**: UÉ is drawn right of the second Mythos room
+(2.5 m) because mythos_01 shows the "UE" sign there, 3.35 m from the survey bay.

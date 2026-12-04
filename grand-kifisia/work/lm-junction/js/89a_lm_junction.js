@@ -6,7 +6,7 @@
    Public: window.JN (debug info: built buildings, sign list, triangle count). Nothing else is exported. */
 (function(){
 if(typeof LM==='undefined'||typeof defTile!=='function')return;
-const JN=window.JN={built:[],signs:[],tris:0,warn:[],version:1};
+const JN=window.JN={built:[],signs:[],shops:[],tris:0,warn:[],version:2};
 const H=hexc;
 let SHOPSJ=null,BSPEC=null;// data/shops.json (research-shops) and data/buildings_spec.json (research-arch); both optional
 try{fetch('data/shops.json').then(r=>r.ok?r.json():null).then(d=>{if(d&&d.shops)SHOPSJ=d.shops}).catch(()=>{});fetch('data/buildings_spec.json').then(r=>r.ok?r.json():null).then(d=>{if(d)BSPEC=d}).catch(()=>{})}catch(e){}
@@ -145,6 +145,7 @@ defTile('jFabric',(g,S,m)=>{g.fillStyle='#e6e6e6';g.fillRect(0,0,S,S);for(let i=
 
 /* ============================== SIGN LIST ============================== */
 let _signs=null,_signKey='';
+const nmatch=(a,b)=>{a=nrm(a);b=nrm(b);return a===b||(a.length>=8&&b.length>=8&&(a.startsWith(b)||b.startsWith(a)))};
 const nrm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9α-ω]/g,'');
 const isBrand=n=>/mythos|^paul$|βασιλ[οό]πουλος|vasilopoulos/i.test(n);
 function shopSpec(name,x,z){const SJ=shopsJ();if(!SJ)return null;const k=nrm(name);let best=null,bd=80;for(const s of SJ){if(nrm(s.name)!==k&&nrm(s.nameLatin)!==k)continue;const d=s.x!==undefined?Math.hypot(s.x-x,s.z-z):0;if(d<bd){bd=d;best=s}}return best}
@@ -212,7 +213,15 @@ function genericShop(f,s0,s1,gy,gfH,shop,id,cfg){const name=shop?shop[2]:'',kind
   if(!shop){fq(O,f,s0+0.07,s1-0.07,gy+0.1,top-0.07,-0.19,H('#cfc9bc'),TM.shutterM);return}
   fascia(O,f,s0+0.02,s1-0.02,top+0.1,gy+3.95,su?su.sg.bg:shop[3],key);
   const aw=sp&&sp.awning;if(aw&&aw.type&&aw.type!=='none'&&aw.colour)awning(O,CUT,f,s0+0.05,s1-0.05,top+0.02,1.35,0.5,aw.colour);
-  SHOPFRONTS.push({a:P(f,s0,0),c:P(f,s1,0),nx:f.nx,nz:f.nz,L:w});placed('lm_shop',(P(f,s0,0)[0]+P(f,s1,0)[0])/2,(P(f,s0,0)[1]+P(f,s1,0)[1])/2,name,'lm-junction')}
+  SHOPFRONTS.push({a:P(f,s0,0),c:P(f,s1,0),nx:f.nx,nz:f.nz,L:w});placed('lm_shop',(P(f,s0,0)[0]+P(f,s1,0)[0])/2,(P(f,s0,0)[1]+P(f,s1,0)[1])/2,name,'lm-junction');regShop(shop,f,s0,s1,dc)}
+/* register a drawn shop: move its MAP.pois record onto the drawn unit (so the interiors module puts the door at the drawn door)
+   and add it to BLD.shops (runtime sign registry read by tools/data/compare_runtime.py). shop = map bay [edge,t,name,bg,fg,kind,poiIdx,w]. */
+function regShop(shop,f,s0,s1,dc,bi){try{const name=shop[2];const c=(s0+s1)/2,cp=P(f,c,0),dp=P(f,dc==null?c:dc,0);let p=null;
+  if(Array.isArray(MAP.pois)){p=MAP.pois[shop[6]];if(!p||!nmatch(p.name,name)){p=null;let bd=30;for(const q of MAP.pois){if(!nmatch(q.name,name))continue;const d=Math.hypot((q.fx||q.x)-cp[0],(q.fz||q.z)-cp[1]);if(d<bd){bd=d;p=q}}}}
+  const r2=v=>+v.toFixed(2);let old=null;
+  if(p){old=[p.fx,p.fz];p.fx=r2(cp[0]);p.fz=r2(cp[1]);p.nx=+f.nx.toFixed(3);p.nz=+f.nz.toFixed(3);p.w=r2(s1-s0);p.door=[r2(dp[0]),r2(dp[1])];p.lm='lm-junction'}
+  const rec={name:p&&p.name||name,x:cp[0],z:cp[1],nx:f.nx,nz:f.nz,door:dp,w:s1-s0,b:p?p.b:bi,src:p&&p.src||'lm-junction',id:p&&p.id||'',special:p&&p.special||null,cat:p&&p.cat||shop[5],lm:'lm-junction'};
+  if(typeof BLD!=='undefined'&&BLD&&Array.isArray(BLD.shops))BLD.shops.push(rec);JN.shops.push([rec.name,old,[r2(cp[0]),r2(cp[1])],r2(s1-s0)])}catch(e){JN.warn.push('regShop '+(shop&&shop[2])+': '+e.message)}}
 /* resolve the ground-floor units of one edge from the map's shop list: [{s0,s1,shop}] */
 function units(f,shops,m0,m1){const L=f.L;const U=shops.map(s=>{const w=clamp(s[7]||4,2.4,22);const c=clamp(s[1]*L,m0+w/2,L-m1-w/2);return{c,w,shop:s}}).sort((a,b)=>a.c-b.c);
   for(const u of U){u.s0=u.c-u.w/2;u.s1=u.c+u.w/2}
@@ -252,7 +261,7 @@ function mythosFront(f,gy,gfH,cfg){const L=f.L,top=gy+gfH;const SAL=H('#c27a55')
   for(let i=0;i<capsule.length;i++){const p=capsule[i],q=capsule[(i+1)%capsule.length];t3(O,V(f,cs,cd,cy),V(f,p[0],cd,p[1]),V(f,q[0],cd,q[1]),U(cs,cy),U(p[0],p[1]),U(q[0],q[1]),C1,T.jBrand,1,want);
     q3(O,V(f,p[0],cd,p[1]),V(f,q[0],cd,q[1]),V(f,q[0],cd-0.12,q[1]),V(f,p[0],cd-0.12,p[1]),[0,0],[0.1,0],[0.1,0.1],[0,0.1],BL,T.white,0,[f.ux*((p[0]+q[0])/2-cs),(p[1]+q[1])/2-cy,f.uz*((p[0]+q[0])/2-cs)])}
   for(const o of[-0.6,0.6])bx(O,f,cs+o,cd-0.06,cy+cr,0.02,0.02,ys+Math.sqrt(Math.max(0,r*r-(cs+o-cx)*(cs+o-cx)))-cy-cr,BL,T.white);
-  SHOPFRONTS.push({a:P(f,a0,0),c:P(f,a1,0),nx:f.nx,nz:f.nz,L:a1-a0});placed('lm_shop',P(f,cx,0)[0],P(f,cx,0)[1],'Mythos Plus','lm-junction');
+  SHOPFRONTS.push({a:P(f,a0,0),c:P(f,a1,0),nx:f.nx,nz:f.nz,L:a1-a0});placed('lm_shop',P(f,cx,0)[0],P(f,cx,0)[1],'Mythos Plus','lm-junction');regShop([0,0,'MYTHOS plus',0,0,'food',5],f,0,L,doorL+0.81);
   // small round lamp + electrical boxes on the left pier (photo)
   bx(O,f,0.55,0.04,gy+2.2,0.16,0.08,0.2,H('#e8e6e0'),T.white);bx(O,f,0.85,0.04,gy+2.2,0.16,0.08,0.2,H('#e8e6e0'),T.white);
   JN.mythos={a:P(f,0,0),c:P(f,L,0)}}
@@ -304,7 +313,7 @@ function paulFront(f,s0,s1,gy,cfg){const TB=H('#2b1d14'),GOLD=H('#b89a5a'),top=g
   // terrace: bistro tables, woven chairs, planters at both ends
   for(let i=0;i<6;i++){const ts=s0+0.9+i*(w-1.8)/5,td=2.3;const p=P(f,ts,td);O.cyl(p[0],gy,p[1],0.04,0.04,0.72,6,H('#1f1f1f'),RECT[T.white],false);O.cyl(p[0],gy+0.72,p[1],0.3,0.3,0.03,12,H('#2a2421'),RECT[TM.marble],true);chair(f,ts,td-0.55,gy,1);chair(f,ts,td+0.55,gy,-1)}
   for(const s of[s0+0.25,s1-0.25]){bx(O,f,s,1.1,gy,0.5,0.5,0.55,H('#2b2622'),TM.wood);const p=P(f,s,1.1);O.cyl(p[0],gy+0.55,p[1],0.3,0.22,0.55,8,H('#4f6b3a'),RECT[T.hedge],true)}
-  SHOPFRONTS.push({a:P(f,s0,0),c:P(f,s1,0),nx:f.nx,nz:f.nz,L:w});placed('lm_shop',P(f,(s0+s1)/2,0)[0],P(f,(s0+s1)/2,0)[1],'PAUL','lm-junction')}
+  SHOPFRONTS.push({a:P(f,s0,0),c:P(f,s1,0),nx:f.nx,nz:f.nz,L:w});placed('lm_shop',P(f,(s0+s1)/2,0)[0],P(f,(s0+s1)/2,0)[1],'PAUL','lm-junction');regShop([0,0,'PAUL',0,0,'bakery',1],f,s0,s1,s0+0.3+(bw+0.3)+bw/2)}
 
 /* ---------- AB Vasilopoulos (b30 edges 2 + 3): full-height supermarket glazing on slim aluminium mullions, automatic sliding entrance,
    white fascia band with the plain-text name (colours: see junction.md) */
@@ -315,7 +324,13 @@ function abFront(f,s0,s1,gy,cfg,entrance){const top=gy+3.15,w=s1-s0;const AL=H('
   const sh=Math.min(0.85,(w-0.4)/5),sw=sh*5,c=entrance!=null?clamp(entrance,s0+sw/2+0.1,s1-sw/2-0.1):(s0+s1)/2;fq(O,f,c-sw/2,c+sw/2,top+0.12,top+0.12+sh,0.175,C1,T.jBrand,BR.ab,1);
   if(entrance!=null){// sliding-door canopy and mat
     bx(O,f,entrance,0.6,top-0.05,2.8,1.2,0.12,H('#e9e9e6'),T.white);hq(O,f,entrance-1.2,entrance+1.2,0.05,1.2,gy+0.02,false,H('#3a3c3e'),TM.asph)}
-  SHOPFRONTS.push({a:P(f,s0,0),c:P(f,s1,0),nx:f.nx,nz:f.nz,L:w});placed('lm_shop',P(f,(s0+s1)/2,0)[0],P(f,(s0+s1)/2,0)[1],'AB Vasilopoulos','lm-junction')}
+  SHOPFRONTS.push({a:P(f,s0,0),c:P(f,s1,0),nx:f.nx,nz:f.nz,L:w});placed('lm_shop',P(f,(s0+s1)/2,0)[0],P(f,(s0+s1)/2,0)[1],'AB Vasilopoulos','lm-junction');if(entrance!=null)regShop([0,0,'ΑΒ ΒΑΣΙΛΟΠΟΥΛΟΣ',0,0,'super',2],f,s0,s1,entrance)}
+/* unnamed glazed unit with frosted window film (no tenant claimed): the corner remainder of b30 edge 2 beyond the AB map bay */
+function filmUnit(f,s0,s1,gy){const top=gy+3.15,w=s1-s0;if(w<1)return;const AL=H('#9ea3a7');
+  opening(O,f,s0,s1,gy+0.02,top,0.2,{glass:T.jShop,glassCol:H('#e9e6de'),gl:0,frame:AL,fw:0.07,mull:Math.max(1,Math.round(w/1.55)),tr:gy+2.6,rev:H('#e9e6df'),revT:TM.marbleW});
+  fq(O,f,s0+0.07,s1-0.07,gy+0.55,gy+2.5,-0.165,H('#f2f0ea'),T.white);
+  bx(O,f,(s0+s1)/2,0.08,top+0.08,w,0.16,gy+4.15-top-0.08,H('#ffffff'),T.white);bx(O,f,(s0+s1)/2,0.09,gy+4.15-0.12,w,0.18,0.12,H('#d7262d'),T.white,1);
+  SHOPFRONTS.push({a:P(f,s0,0),c:P(f,s1,0),nx:f.nx,nz:f.nz,L:w})}
 
 /* ============================== BUILDING CONFIGURATION ==============================
    lv: storeys incl. ground floor; gfH/fh: storey heights; front: street edges (indices into the OSM footprint ring); wall/trim colours from data/buildings_spec.json;
@@ -325,8 +340,12 @@ CFG[IDS.ab]={lv:3,gfH:4.2,fh:3.0,wall:'#e3dccd',gfMat:'marble',front:[1,2,3,4],s
   gf(e,f,gy,gfH,id,b){if(e===2){const L=f.L;const shops=shopsOf(b).filter(s=>s[0]===2);const ab=shops.find(s=>/βασιλ/i.test(s[2]));const other=shops.filter(s=>s!==ab);
       // AB occupies the north part of the Agiou Dimitriou front (to the corner); the door is the map's special door
       const sd=SPECIAL&&SPECIAL.super?SPECIAL.super.door:null;let ent=null;if(sd){const t=(sd[0]-f.a[0])*f.ux+(sd[1]-f.a[1])*f.uz;ent=clamp(t,10,L-2)}
-      const abS0=Math.max(9.2,ent!=null?ent-9:9.2);abFront(f,abS0,L-0.35,gy,this,ent);const holes=[[abS0,L-0.35,gy+0.02,gy+3.15]];
-      if(other.length){genericShop(f,0.6,abS0-0.5,gy,gfH,other[0],id,this);holes.push([0.6,abS0-0.5,gy+0.02,gy+3.05])}
+      // AB = the map bay (survey t, width); the door is kept inside it; any corner remainder is an unnamed film-glazed unit
+      let abS0=9.2,abS1=L-0.35;if(ab){const wb=clamp(ab[7]||18,6,L-0.7);const c=clamp(ab[1]*L,0.35+wb/2,L-0.35-wb/2);abS0=c-wb/2;abS1=c+wb/2}else if(ent!=null)abS0=Math.max(9.2,ent-9);
+      if(ent!=null)ent=clamp(ent,abS0+1.6,abS1-1.6);abFront(f,abS0,abS1,gy,this,ent);const holes=[[abS0,abS1,gy+0.02,gy+3.15]];
+      if(L-0.35-abS1>=1.2){filmUnit(f,abS1+0.25,L-0.35,gy);holes.push([abS1+0.25,L-0.35,gy+0.02,gy+3.15])}
+      JN.ab={L:+L.toFixed(2),s0:+abS0.toFixed(2),s1:+abS1.toFixed(2),ent:ent==null?null:+ent.toFixed(2),entRaw:sd?+(((sd[0]-f.a[0])*f.ux+(sd[1]-f.a[1])*f.uz).toFixed(2)):null};
+      if(other.length&&abS0-1.1>=2.4){genericShop(f,0.6,abS0-0.5,gy,gfH,other[0],id,this);holes.push([0.6,abS0-0.5,gy+0.02,gy+3.05])}
       return holes}
     if(e===3){abFront(f,0.3,f.L-0.3,gy,this,null);return[[0.3,f.L-0.3,gy+0.02,gy+3.15]]}
     return null}};
@@ -344,7 +363,7 @@ function mythos2(f,s0,s1,gy){const BL=H('#141416');opening(O,f,s0,s1,gy+0.02,gy+
   fq(O,f,s0-0.1,s1,gy+3.1,gy+4.2,0.015,H('#c27a55'),TM.plasterW);placed('lm_shop',P(f,(s0+s1)/2,0)[0],P(f,(s0+s1)/2,0)[1],'Mythos Plus (2nd room)','lm-junction')}
 CFG[IDS.myth]={keepCol:1,keepH:1,lv:2,gfH:4.6,fh:3.4,wall:'#ece4cf',gfMat:'plaster',front:[0],shopEdges:[0],rail:'balus',dep:0,frame:'#141416',shut:null,solar:2,upWall:'#efe8da',
   off(e,k,d){return e===0?[-2.5,0.15,'balus']:d},gf(e,f,gy,gfH){if(e===0){mythosFront(f,gy,gfH,this);mythosTerrace(f,gy);return 'done'}return null}};
-CFG[IDS.kost]={lv:3,gfH:3.6,fh:3.1,wall:'#f2ebdd',gfMat:'stone',front:[1],shopEdges:[1],rail:'masonry',dep:1.0,shut:'#7a5a3a',frame:'#4a3a2c',solar:0};// orthophoto: flat dark roof
+CFG[IDS.kost]={lv:3,gfH:3.6,fh:3.1,wall:'#f2ebdd',gfMat:'stone',front:[1,6],shopEdges:[1,6],off:(e,k,d)=>e===6?[0,0,null]:d,rail:'masonry',dep:1.0,shut:'#7a5a3a',frame:'#4a3a2c',solar:0};// edge 6 (NE side, free): Nidodileda shop, no balconies// orthophoto: flat dark roof
 CFG[IDS.k9]={lv:3,keepLv:1,gfH:4.2,fh:3.0,wall:'#f1eee7',gfMat:'copper',// mythos_01 photo: left neighbour 2-3 storeys, rust/copper cladding on the ground floor
   front:[1],shopEdges:[1],rail:'alu',dep:1.3,shut:'#d8d2c4',frame:'#3b3c3e',awn:['#c9c2b0',null,'#5a6e5a',null],solar:3,tileEave:2.2};// orthophoto: tiled pent strip along the Kassaveti front of the roof
 CFG[IDS.paul]={lv:2,gfH:4.4,fh:3.0,wall:'#f2ede1',gfMat:'marble',front:[3,4,5],shopEdges:[3,5],rail:'iron',railCol:'#2a2c2d',dep:1.3,setTop:1.6,shut:'#d6cfbf',frame:'#e6e4de',awn:['#d8ccb2','#3d5f8a',null,'#9a3b2a'],solar:3,

@@ -76,6 +76,7 @@ Status is kept honest in the last section.
 ## Known gaps (updated as work proceeds)
 - Lamp, bollard and street-tree POSITIONS are synthetic (data agent); exact real positions are not in open data.
 - Graffiti artworks and wall plaques (props.artwork / memorial) are not drawn (they are paint on walls owned by the buildings module).
-- Cycle track of Kolokotroni, tactile strip down the middle of the red-tile sidewalks, Kassaveti buff pavers on the east end (one material per street only).
-- Station canopy/platform still the earlier simplified model (green steel columns, roof panels); the station building itself belongs to buildings/landmarks.
+- Tactile strip down the middle of the red-tile sidewalks; Kassaveti buff pavers on the east end (sidewalk material is per street/segment, not per paver pattern).
+- Station building itself belongs to buildings/landmarks (55_rail.js draws the platform canopies, track, sleepers, third rail, forecourt railings).
+- Taxis waiting at the Platanos rank (research: 5–6 yellow saloons) are vehicles (70_vehicles.js); 50_props.js draws only the TAXI plate and bay marking.
 - No real phone was available: performance is judged by triangles/draw calls in the headless harness only.

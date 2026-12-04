@@ -149,7 +149,9 @@ function updateCamera(dt){if(CUT&&freeCam!==CUT.f)CUT.end(true,true);if(freeCam)
   CAMS.x=sdamp(CAMS.x,tx,CAMS.vx,stXZ,dt);CAMS.vx=_sdV;CAMS.z=sdamp(CAMS.z,tz,CAMS.vz,stXZ,dt);CAMS.vz=_sdV;CAMS.y=sdamp(CAMS.y,ty,CAMS.vy,stY,dt);CAMS.vy=_sdV;
   CAMS.ax=sdamp(CAMS.ax,lax,CAMS.avx,0.4,dt);CAMS.avx=_sdV;CAMS.az=sdamp(CAMS.az,laz,CAMS.avz,0.4,dt);CAMS.avz=_sdV;
   const cp=Math.cos(camPitch),sp_=Math.sin(camPitch),sy=Math.sin(camYaw),cy=Math.cos(camYaw),rx=-cy,rz=sy;
-  const px=CAMS.x+CAMS.ax,pz=CAMS.z+CAMS.az,hd=Math.max(0.6,want*cp);
+  /* keep the look-ahead pivot out of walls (a car heading into a shopfront must not drag the pivot through it) */
+  let laf=1;if(Math.abs(CAMS.ax)+Math.abs(CAMS.az)>0.05){const tl=camRay(CAMS.x,CAMS.z,CAMS.x+CAMS.ax*1.15,CAMS.z+CAMS.az*1.15,indoor);if(tl<1)laf=Math.max(0,tl*0.85)}
+  const px=CAMS.x+CAMS.ax*laf,pz=CAMS.z+CAMS.az*laf,hd=Math.max(0.6,want*cp);
   /* obstacle avoidance: centre ray + two whiskers; pull in fast, ease back out slowly */
   let t=camRay(px,pz,px-sy*hd,pz-cy*hd,indoor);const wsk=indoor?0.22:0.4;
   t=Math.min(t,camRay(px,pz,px-sy*hd+rx*wsk,pz-cy*hd+rz*wsk,indoor),camRay(px,pz,px-sy*hd-rx*wsk,pz-cy*hd-rz*wsk,indoor));

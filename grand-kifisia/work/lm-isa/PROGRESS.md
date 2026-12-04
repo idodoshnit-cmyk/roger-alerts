@@ -15,3 +15,7 @@
   street fence = rubble base 0.65 + light-grey galv bars 2.0 (no piers), 2 gates (u 10.6 ped 1.7m, u 27.6 main 3.0m) cream piers+globe lamps,
   veranda: lower-ground facade recessed 1.3m under cantilever fascia, cream railing piers with globe lamps every 7.4m; front street trees -> pines via garden_trees.
   shot.js: per-view fov + hide (hide instanced trees). v3.json views. tools/lm/isa/match.py makes ref|game images.
+- [11-24 13:20 resume] iter2 (work copy, 19:10) NOT yet in main. syncwork done 13:14. run4 (v4.json: ref_nt, street_nt, gate, north, south, court, nw_air) queued
+  to verify boot, then integrate iter2. Next iter3: windscreen teal (photos show mid teal-green, not dark), check fence-climb mission path.
+- [13:37] iter3 edits in work copy before run4 loaded: windscreen teal #2f725a, roof tint #8e6157 (was too orange), galv bars #a2a8ac. run4 tests them.
+- [13:50] INTEGRATED iter2+iter3 colour tweaks into main (md5 1b59091a). run4 (work copy = main + mine) is the verification; if it fails, re-run.
