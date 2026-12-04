@@ -1,7 +1,7 @@
 date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
 2026-12-04,B33 ORB5,own,own,0,2,0,0.0,-10.2,-20.4,8,0,BYAH CHPT
 2026-12-04,B34 ORB15,own,own,0,2,0,0.0,-7.73,-15.46,5,0,BFRG EZGO
-2026-12-04,B35 ORB30,own,own,0,2,1,50.0,-4.76,-9.52,4,1,BFRG FPI
+2026-12-04,B35 ORB30,own,own,0,2,1,50.0,-4.66,-9.32,4,1,BFRG FPI
 2026-12-04,B36 GAPGO,own,own,0,0,0,,,0.0,0,0,
 2026-12-04,B37 MICRO,own,own,0,0,0,,,0.0,0,0,
 2026-12-04,B38 VWAPPB,own,own,0,2,1,50.0,-0.795,-1.59,7,0,FPI OFAL
