@@ -65,7 +65,7 @@ def signals(tk, b):
     gap = o[0] / pc - 1 if pc == pc else np.nan; price = o[0]
     pmh = pm.High.max() if len(pm) else np.nan; pmv = pm.Volume.sum() if len(pm) else 0
     vw = np.cumsum((h + l + c) / 3 * v) / np.maximum(np.cumsum(v), 1); cumv = np.cumsum(v) + pmv
-    if not (pc == pc and gap >= 0.05 and 1 <= price <= 20): return {}, r  # live universe: 5%+ gap, open $1-20 (spec 12-03)
+    if not (pc == pc and gap >= 0.05 and 1 <= price <= 20 and av == av and av >= 100000): return {}  # 12-04: liquid names only (20d avg volume >= 100k shares)  # live universe: 5%+ gap, open $1-20 (spec 12-03)
     S = {}
     def put(bot, i, e, st, tg):
         if bot in S or i >= len(c) or tm[i] >= 955 or not (st < e) or (e - st) / e > 0.1001: return  # 12-03: skip risk >10% (tight-risk rule of the 2R methods)  # no entry on the 15:55 exit bar; stop must be below entry
