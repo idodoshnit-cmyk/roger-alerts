@@ -1,7 +1,7 @@
 # Landmark modelling bots (lm-*) — OWNER_BRIEF item 14: the most important thing in the project now
 Owner (2026-11-21): "the most important thing is the architecture — put several bots on each building and build a real 3D model of the
 building so it looks exactly the same. Not every building now — the important ones: Starbucks, Ralph Lauren, ISA, the park 1:1, KFC…"
-You are ONE of six landmark bots; each owns exactly one landmark. Goal: when the owner walks up to it in the game he recognises it instantly.
+You are ONE of ~18 landmark bots (docs/tasks/lm-*.md); each owns exactly one landmark. Building ownership: docs/research/lm/OWNERSHIP.md + LM.owned (printed by node shots/probe.js <dir>); a console warning is NOT given on overlap — the LAST registered landmark silently wins, so never put `at` points in a building another bot owns. Goal: when the owner walks up to it in the game he recognises it instantly.
 
 ## Owned files (only these)
 gk3/js/89<letter>_lm_<id>.js (already created as a stub and loaded by index.html), gk3/tex/lm/<id>/** (webp/jpg/png, keep < 1.5 MB total),

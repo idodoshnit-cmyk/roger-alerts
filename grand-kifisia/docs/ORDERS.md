@@ -71,3 +71,33 @@ PROGRESS.md and continue with other sources.
 Nak, Everest, Desigual, Goody's, Γερμανός, Hachiko, La Pasteria, Imaginarium and others. Your module MUST draw every MAP.pois shop bay whose b is one of
 your buildings (use (b[11]&&b[11].shops)||b[8] bays: edge, t, sign text, bg, fg, kind, poiIndex, bayW) — exact position and width, real name. Check with
 tools/data/compare_runtime.py that 0 bays on your buildings are missing.
+
+## OWNER DIRECTIVE 2026-12-04 22:00 (OWNER_BRIEF items 18 + 19) — ALL BOTS, HIGHEST PRIORITY
+Read docs/MASTER_CHECKLIST.md: every complaint since day one with its acceptance test. Your lines must PASS with evidence before you finish.
+The owner: "don't come back until everything is 100%, the best there is."
+- interiors: F1 FIRST — the Starbucks interior "looks terrible". Rebuild it completely (b426, MAP.special.starbucks interior poly): a real
+  premium coffee shop inside a 1910-era Kifisia house: lime plaster walls, exposed timber, herringbone/plank wood floor, long counter with
+  pastry case and espresso machines, menu boards (plain text), pendant lights, warm 2700 K light, armchairs + communal table + window bar,
+  plants, baristas and seated customers (an ISA IB Student with a laptop), cups/props. PBR materials (normal + roughness), baked-looking AO,
+  no flat colours. Side-by-side with any open reference of Starbucks-style interiors and of the real store if an open photo exists.
+  Then F2 Mythos, then F3 every shop.
+- cars: E1 + E2. Driving is "still stiff and hard": make it arcade-simple — strong auto-centring, speed-sensitive steering, assisted
+  braking, no wall/kerb sticking (slide along), soft collisions, low-speed tight turns, a smooth chase camera with look-ahead and lag,
+  touch: one steer stick + gas/brake buttons with analog feel. Traffic "blocks the road": fix 76_traffic.js — lane keeping, never stop
+  in the carriageway except at lights/give-way, overtake/go round obstacles, yield to the player, unstick (reverse/turn) or despawn after
+  5 s, never spawn within view or within 40 m of the player, spacing and density tuned so roads flow. Prove with a 5-min soak log.
+- streets: A1 + A4. "Go over them a hundred times." Build tools/streets/verify.js (or .py): for every named street, top-down overlay of the
+  game (orthographic screenshot) vs OSM vectors; measure centreline offset, width, kerb lines, sidewalks, crossings, furniture; log each
+  pass in docs/STREETS_VERIFY.md; fix and re-verify until ≥ 100 logged passes and every central street meets the tolerance.
+- weapons: G4 "accessible": a clear gun button on the HUD (touch) + keys, weapon wheel, the player owns a pistol from the start
+  (outside the ISA zone/shops), aim assist, ammo HUD, short tutorial prompt on first use. Keep item 16 rules.
+- game: G3 (map closes with big ✕ / tap outside / back / Esc / M; waypoints; search places/shops; GPS route along the real street graph on
+  map + minimap + arrow + distance) and D2 (smooth, comfortable player control on a phone) and G1 missions end-to-end.
+- chars: D1 "animations 100%, like a video" — locomotion blending, foot planting, turn-in-place, starts/stops, idles, look-at, NPC variety;
+  G5 IB students; A6 homeless man.
+- mats: C1 "it must look like a video" — the full realism pass at the 6 checklist viewpoints, phone + desktop presets.
+- buildings: B2 for every non-landmark building, central area first.
+- data / research-*: A3, A5 (shops exactly placed; barber shops verified).
+- NEW lm bots (one per serious central building): lm-station, lm-platanos, lm-church, lm-drosinis, lm-agora, lm-kolokotroni, lm-levidou,
+  lm-kyriazi, lm-cinemas, lm-goulandris, lm-kefalari — briefs in docs/tasks/. Old lm bots continue their buildings to "copy-paste" level.
+- commander: score every MASTER_CHECKLIST line 0–10 in docs/CHECKLIST_STATUS.md each round, with evidence, and write orders for every line < 9.

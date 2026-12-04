@@ -22,3 +22,11 @@ The team's work is rationed by a usage quota per 5-hour window, so wasted tokens
   and what each must deliver first. Put it at the top of docs/COMMAND_LOG.md under "NEXT WAVE PLAN" (ids from: chars, mats, game, interiors, cars, data, research-census,
   research-shops, research-streets, buildings, streets), with one line per workstream. The lead launches waves from this plan.
 - Keep docs/ORDERS.md short. An order that is not worth its tokens is not given.
+
+## 2026-12-04 — MASTER CHECKLIST (OWNER_BRIEF items 18, 19) — this now drives every round
+- Score EVERY line of docs/MASTER_CHECKLIST.md 0–10 in docs/CHECKLIST_STATUS.md (rewrite the table each round: line | score | evidence path |
+  what is still wrong | owning bot). A line passes only at >= 9 with evidence you looked at yourself.
+- When you rewrite docs/ORDERS.md, KEEP every section whose heading starts with "OWNER DIRECTIVE" verbatim at the top; put your round's orders below.
+- Agent ids now also include: weapons, every lm-* bot (lm-junction, lm-kassaveti, lm-starbucks, lm-ralphlauren, lm-kfc, lm-isa, lm-park,
+  lm-station, lm-platanos, lm-church, lm-drosinis, lm-agora, lm-kolokotroni, lm-levidou, lm-kyriazi, lm-cinemas, lm-goulandris, lm-kefalari).
+- NEXT WAVE PLAN must list which ids still have failing lines, most important first. The lead relaunches exactly those.
