@@ -24,6 +24,7 @@ def signals(tk, b):
     gap = o[0] / pc - 1 if pc == pc else np.nan; price = o[0]
     pmh = pm.High.max() if len(pm) else np.nan; pmv = pm.Volume.sum() if len(pm) else 0
     vw = np.cumsum((h + l + c) / 3 * v) / np.maximum(np.cumsum(v), 1); cumv = np.cumsum(v) + pmv
+    if '-' in tk or '.' in tk or (len(tk) == 5 and tk[-1] in 'WUR'): return {}  # 12-04 George: common stock only (no preferreds, warrants, units, rights; symbol proxy)
     if not (pc == pc and gap >= 0.05 and 1 <= price <= 20 and av == av and av >= 100000): return {}  # 12-04: liquid names only (20d avg volume >= 100k shares)  # live universe: 5%+ gap, open $1-20 (spec 12-03)
     S = {}
     def put(bot, i, e, st, tg):
@@ -65,7 +66,7 @@ def signals(tk, b):
     for p in range(3, len(c) - 3):  # FLAG
         if 'FLAG' in S or tm[p] > 900: break
         base = l[max(0, p - 3):p].min()
-        if h[p] / base - 1 >= 0.05:
+        if h[p] / base - 1 >= 0.05 and h[p] >= h[:p].max():  # 12-04: pole makes a new high of day (Cameron/Aziz bull flag)
             for fl in (2, 3, 4):
                 a, z = p + 1, p + fl
                 if z + 1 >= len(c): break
