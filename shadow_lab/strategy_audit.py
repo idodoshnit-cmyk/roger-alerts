@@ -51,7 +51,7 @@ def signals(tk, b):
         for i in range(3, len(c)):
             if tm[i] > 660: break
             k = i - 1
-            if h[k] < h[k - 1] and h[:k].max() == max(h[max(0, k - 3):k]) and cumv[k] >= 0.3 * av and h[i] > h[k]:
+            if h[k] < h[k - 1] and h[:k].max() == max(h[max(0, k - 3):k]) and cumv[k] >= 0.3 * av and c[k] > vw[k] and h[i] > h[k]:  # 12-04: pullback must hold above VWAP (Cameron)
                 e = max(h[k], o[i]); st = l[max(0, k - 2):k + 1].min()
                 if 0.01 <= (e - st) / e <= 0.10: put('MICRO', i, e, st, e + 2 * (e - st)); break
     for i in range(4, len(c) - 1):  # VWAPPB
