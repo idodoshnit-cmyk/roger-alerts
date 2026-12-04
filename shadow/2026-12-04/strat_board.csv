@@ -1,13 +1,13 @@
 date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
 2026-12-04,B33 ORB5,own,own,0,2,0,0.0,-10.2,-20.4,9,0,BYAH CHPT
-2026-12-04,B34 ORB15,own,own,0,2,1,50.0,-4.53,-9.06,3,1,BFRG EZGO
-2026-12-04,B35 ORB30,own,own,0,1,0,0.0,-8.93,-8.93,1,1,BFRG
+2026-12-04,B34 ORB15,own,own,0,2,1,50.0,-4.365,-8.73,3,1,BFRG EZGO
+2026-12-04,B35 ORB30,own,own,0,1,0,0.0,-10.2,-10.2,1,0,BFRG
 2026-12-04,B36 GAPGO,own,own,0,1,0,0.0,-4.41,-4.41,1,0,CMCM
 2026-12-04,B37 MICRO,own,own,0,0,0,,,0.0,0,0,
 2026-12-04,B38 VWAPPB,own,own,0,0,0,,,0.0,0,0,
 2026-12-04,B39 SHANNON,own,own,0,0,0,,,0.0,0,0,
-2026-12-04,B40 FLAG,own,own,0,0,0,,,0.0,0,0,
-2026-12-04,B41 R2G,own,own,0,2,1,50.0,3.47,6.94,5,1,BFRG AHT-PD
-2026-12-04,B42 FIRSTPB,own,own,0,2,0,0.0,-1.615,-3.23,2,0,TTD PD
+2026-12-04,B40 FLAG,own,own,0,1,1,100.0,0.04,0.04,1,1,ALVO
+2026-12-04,B41 R2G,own,own,0,2,1,50.0,0.86,1.72,5,0,BFRG AHT-PD
+2026-12-04,B42 FIRSTPB,own,own,0,2,0,0.0,-1.615,-3.23,3,0,TTD PD
 2026-12-04,B43 ELEPHANT,own,own,0,0,0,,,0.0,0,0,
 2026-12-04,B44 DIPCH,own,own,0,0,0,,,0.0,0,0,
