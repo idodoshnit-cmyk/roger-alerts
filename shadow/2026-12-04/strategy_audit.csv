@@ -1,4 +1,5 @@
 bot,ticker,time,status,detail
+33 ORB5,BYAH,09:35,OK,
 33 ORB5,CHPT,09:35,OK,
 36 GAPGO,CMCM,09:35,OK,
 33 ORB5,EHGO,09:35,OK,
@@ -9,3 +10,5 @@ bot,ticker,time,status,detail
 33 ORB5,EZGO,09:50,OK,
 34 ORB15,EZGO,09:50,OK,
 42 FIRSTPB,PD,09:50,OK,
+41 R2G,ALVO,10:00,OK,
+41 R2G,BYAH,10:00,OK,
