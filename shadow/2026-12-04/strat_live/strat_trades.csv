@@ -1,0 +1,5 @@
+bot,ticker,signal_time,entry_time,entry,stop,target,result_pct,exit,taken
+33 ORB5,CHPT,09:30,09:35,12.5949,11.33541,,0.7,open,1
+36 GAPGO,CMCM,09:30,09:35,2.265,2.1,2.595001,-0.03,open,1
+33 ORB5,EHGO,09:30,09:35,4.0,3.6,,-7.58,open,1
+33 ORB5,PD,09:30,09:35,17.3297,16.450001,,-0.37,open,0
