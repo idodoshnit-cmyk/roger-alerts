@@ -57,6 +57,8 @@ function streetSpecAt(name,x,z){const o=streetSpec(name),d=o.data;if(!d||!d.segm
 /* ============================== GROUND DECAL SHEET ==============================
    One cut-out material layer with a 4×4 sheet of ground decals (cast-iron covers, drain grate, arrow, tree grate, crack seal, zigzag, TAXI, fallen leaves …).
    sdCell(SDC.name) → [u0,v0,u1,v1] for rdecal()/gdecal(). */
+/* ROADMARKS: log of the painted road markings (for tools/streets/verify.js): {k:'arrow'|'zebra'|'lane'|'stop', road, name, s, t, x, z, yaw} */
+let ROADMARKS=[];const rmark=(k,r,s,t,o)=>{try{const p=roadPoint(r,s,t||0);ROADMARKS.push(Object.assign({k,road:r.i,name:r.name,s:+s.toFixed(2),t:+(t||0).toFixed(2),x:+p[0].toFixed(2),z:+p[2].toFixed(2),yaw:+p[3].toFixed(3)},o||{}))}catch(e){}};
 const SDC={manhole:0,cover:1,drain:2,arrow:3,grate:4,crack:5,valve:6,dis:7,zig:8,taxi:9,leaves:10,stopT:11,bike:12};
 function sdCell(i){const c=i%4,r=i>>2,m=0.014;return[c/4+m,1-(r+1)/4+m,(c+1)/4-m,1-r/4-m]}
 defTile('sdecal',(g,S)=>{const C=S/4;const cell=(i,fn)=>{g.save();g.translate((i%4)*C,(i>>2)*C);g.beginPath();g.rect(2,2,C-4,C-4);g.clip();fn(C);g.restore()};let sd=11;const rr=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
@@ -110,8 +112,8 @@ function gdecal(cx,cz,yaw,len,wid,tile,col,lift,uv,cut){const fx=Math.sin(yaw)*l
 
 function roadTopology(){const VH=new Map(),key=p=>Math.round(p[0]*10)+','+Math.round(p[1]*10);
   ROADS.forEach((r,ri)=>{r.i=ri;r.jn=[];if(r.ty>5)return;r.ps.forEach((p,vi)=>{const k=key(p);let a=VH.get(k);if(!a)VH.set(k,a=[]);a.push(ri,vi)})});
-  for(const r of ROADS){if(r.ty>5)continue;r.ps.forEach((p,vi)=>{const a=VH.get(key(p));let deg=0,ohw=0;for(let k=0;k<a.length;k+=2){const q=ROADS[a[k]],qv=a[k+1];deg+=(qv===0||qv===q.ps.length-1)?1:2;if(q!==r)ohw=Math.max(ohw,q.w/2)}
-    if(deg>=3)r.jn.push({s:r.cum[vi],hw:ohw||r.w/2})})}}
+  for(const r of ROADS){if(r.ty>5)continue;r.ps.forEach((p,vi)=>{const a=VH.get(key(p));let deg=0,ohw=0,xhw=0;for(let k=0;k<a.length;k+=2){const q=ROADS[a[k]],qv=a[k+1];deg+=(qv===0||qv===q.ps.length-1)?1:2;if(q!==r){ohw=Math.max(ohw,q.w/2);if(q.ty<=5&&q.name!==r.name)xhw=Math.max(xhw,q.w/2)}}
+    if(deg>=3)r.jn.push({s:r.cum[vi],hw:ohw||r.w/2,xhw})})}}
 
 /* block-paved carriageways seen in the research photos (streets.json styles.paving): Kolokotroni red-brown concrete blocks (r17/r18), Levidou pale grey blocks flush with the walkways (r19) */
 /* shared-surface blocks: carriageway raised flush with the walkways (a long raised table, ramps at both ends), no kerb — research streets.json Λεβίδου
@@ -119,8 +121,42 @@ function roadTopology(){const VH=new Map(),key=p=>Math.round(p[0]*10)+','+Math.r
 const SHARED_ST=[{name:'Λεβίδου',a:[94,61],b:[144,-29],s0:11,s1:9,hw:14}];
 function sharedLift(x,z){for(const S of SHARED_ST){const dx=S.b[0]-S.a[0],dz=S.b[1]-S.a[1],L=Math.hypot(dx,dz),ux=dx/L,uz=dz/L;const s=(x-S.a[0])*ux+(z-S.a[1])*uz,d=Math.abs((z-S.a[1])*ux-(x-S.a[0])*uz);
   if(d>S.hw)continue;const e=Math.min(s-S.s0,L-S.s1-s);if(e<=0)continue;return Math.min(1,e/3)}return 0}
+/* RESEARCH SEGMENT WIDTHS (streets.json streets[].segments[].carriagewayM per OSM way, e.g. Kassaveti east 3.8 m "exactly as in photo r16").
+   Where the map built a way wider than its researched segment, the carriageway is drawn at the research width and the freed strip on each side becomes
+   raised pavement with a new kerb (a kerb build-out), tapering back to the map kerb 4–9 m from each junction (the corner fillets keep the map geometry).
+   r.wMap keeps the map width; r.w is the drawn width (traffic/NPC code read r.w). kerbShift() moves synthetic kerb-line objects (lamps, bollards, row trees) with the kerb. */
+const BUILDOUT=[];
+function segmentWidths(){if(typeof STREETS_JSON==='undefined'||!STREETS_JSON||!MAP.roadx)return;const byWay={};for(const st of STREETS_JSON.streets||[])for(const g of st.segments||[])for(const id of g.osmWays||[])if(g.carriagewayM>0)byWay['w'+id]=g.carriagewayM;
+  MAP.roadx.forEach((x,i)=>{const r=ROADS[i],w=x&&byWay[x.id];if(!r||!w||r.ty>5||r.wMap)return;if(w<r.w-0.35){r.wMap=r.w;r.w=w;BUILDOUT.push(r)}})}
+// up-facing triangle in the chunk (winding fixed like groundPoly: 2-D cross in x,z must be negative)
+function upTri(ch,A,B,C,col,rc){if((B[0]-A[0])*(C[2]-A[2])-(B[2]-A[2])*(C[0]-A[0])>0){const t=B;B=C;C=t}ch.tri(A,B,C,[A[0],A[2]],[B[0],B[2]],[C[0],C[2]],col,rc,0,true)}
+function buildoutF(r,s){let e=1e9;for(const j of r.jn)e=Math.min(e,Math.abs(s-j.s)-j.hw);return clamp((e-4)/5,0,1)}
+// inner kerb offset of a build-out road at s (|t| of the new kerb)
+function buildoutT(r,s){const h0=r.wMap/2,h1=r.w/2;return h0-buildoutF(r,s)*(h0-h1)}
+function kerbShift(x,z){if(!BUILDOUT.length||!RIDX)return null;const q=roadProj(x,z,9,r=>!!r.wMap);if(!q)return null;const h0=q.r.wMap/2,at=Math.abs(q.t);if(at<h0-0.2||at>h0+1.8)return null;
+  const d=h0-buildoutT(q.r,q.s);if(d<0.05)return null;const sd=q.t>=0?1:-1,nx=-q.tz,nz=q.tx;return[x-nx*sd*d,z-nz*sd*d]}
+function buildBuildouts(){if(!BUILDOUT.length)return;
+  // synthetic kerb-line objects of the map (generated rows, not OSM nodes) follow the new kerb
+  let moved=0;for(const key of ['street_trees','lamps','bollards'])for(const o of MAP[key]||[]){const m=kerbShift(o[0]/10,o[1]/10);if(m){o[0]=Math.round(m[0]*10);o[1]=Math.round(m[1]*10);moved++}}BUILDOUT.moved=moved;
+  for(const r of BUILDOUT){if(!r.fr)continue;const f=r.fr,L=f.L,h0=r.wMap/2;const n=Math.max(2,Math.ceil(L/1.5));
+  for(const sd of[-1,1]){let prev=null;for(let k=0;k<=n;k++){const s=L*k/n,ti=buildoutT(r,s);const pi=roadPoint(r,s,sd*ti),po=roadPoint(r,s,sd*(h0+0.03));const cur={s,ti,pi,po,on:h0-ti>0.04};
+      if(prev&&(prev.on||cur.on)){const mx=(pi[0]+po[0])/2,mz=(pi[2]+po[2])/2,m=sidewalkMat(mx,mz),tile=TM[m]!==undefined?TM[m]:T[m],col=sidewalkTint(mx,mz,m),ch=chunkAt(mx,mz).o;
+        const Y=p=>terr(p[0],p[2])+0.16;const A=[prev.pi[0],Y(prev.pi),prev.pi[2]],B=[pi[0],Y(pi),pi[2]],C=[po[0],Y(po),po[2]],D=[prev.po[0],Y(prev.po),prev.po[2]];
+        upTri(ch,A,B,C,col,RECT[tile]);upTri(ch,A,C,D,col,RECT[tile]);
+        // new kerb: face toward the road + 0.16 m stone top
+        const ax=prev.pi[0],az=prev.pi[2],bx=pi[0],bz=pi[2],l=Math.hypot(bx-ax,bz-az);if(l>0.02){const nx=-(bz-az)/l*sd,nz=(bx-ax)/l*sd;const ya=terr(ax,az),yb=terr(bx,bz);
+          ch.wall(ax,az,bx,bz,ya+0.02,yb+0.02,ya+0.165,yb+0.165,-nx,-nz,0,l/1.5,0,0.12,C1,RECT[T.curb],0);
+          const QA=[ax,ya+0.167,az],QB=[bx,yb+0.167,bz],QC=[bx+nx*0.16,yb+0.167,bz+nz*0.16],QD=[ax+nx*0.16,ya+0.167,az+nz*0.16];
+          if((QB[0]-QA[0])*(QC[2]-QA[2])-(QB[2]-QA[2])*(QC[0]-QA[0])<0)ch.hq(QA,QB,QC,QD,[0,0],[l/1.5,0],[l/1.5,0.12],[0,0.12],C1,RECT[T.curb],0);else ch.hq(QA,QD,QC,QB,[0,0],[0,0.12],[l/1.5,0.12],[l/1.5,0],C1,RECT[T.curb],0)}}
+      prev=cur}}
+  // walk level of the build-out strip (player, NPCs and cars stand on LVL)
+  if(typeof LVL!=='undefined'&&LVL){const ps=f.ps;let x0=1e9,z0=1e9,x1=-1e9,z1=-1e9;for(const p of ps){x0=Math.min(x0,p[0]);z0=Math.min(z0,p[1]);x1=Math.max(x1,p[0]);z1=Math.max(z1,p[1])}
+    for(let py=Math.floor(z0-h0-2-BOUNDS[1]);py<=Math.ceil(z1+h0+2-BOUNDS[1]);py++)for(let px=Math.floor(x0-h0-2-BOUNDS[0]);px<=Math.ceil(x1+h0+2-BOUNDS[0]);px++){if(px<0||py<0||px>=lvW||py>=lvH)continue;
+      const cx=BOUNDS[0]+px+0.5,cz=BOUNDS[1]+py+0.5,q=roadProj(cx,cz,h0+1,rr=>rr===r);if(!q)continue;const at=Math.abs(q.t);if(at>h0+0.1)continue;if(at>buildoutT(r,q.s)+0.15){const i=py*lvW+px;LVL[i]=Math.max(LVL[i],0.16)}}}}}
+// a MAP.curbs piece that lies on the old (map) kerb of a build-out road is replaced by the new kerb
+function curbReplaced(x,z){if(!BUILDOUT.length)return false;const q=roadProj(x,z,9,r=>!!r.wMap);if(!q)return false;const at=Math.abs(q.t),h0=q.r.wMap/2;return at>h0-0.6&&at<h0+0.6&&h0-buildoutT(q.r,q.s)>0.12}
 const CARRIAGEWAY={'Κολοκοτρώνη':{col:'#b07a68'},'Λεβίδου':{col:'#e2ddd6'}};
-function buildRoads(){if(STREETS_JSON&&!STREETS_JSON._applied){loadStreetSpecs(STREETS_JSON);STREETS_JSON._applied=1}roadTopology();RIDX=new Map();
+function buildRoads(){if(STREETS_JSON&&!STREETS_JSON._applied){loadStreetSpecs(STREETS_JSON);STREETS_JSON._applied=1}segmentWidths();roadTopology();RIDX=new Map();
   const SURF_T=[TM.asph,TM.pavers,TM.brick,TM.slabs,TM.gravel];
   for(const r of ROADS){if(r.side<0&&r.ty===7)continue;if(r.ty===9&&buildStairs(r))continue;const w=r.w,hw=w/2;const ps=resample(r.ps,3.5);if(ps.length<2)continue;
     const cw=CARRIAGEWAY[r.name];if(cw&&r.ty<=5){r.surf=1;r.cwCol=hexc(cw.col)}
@@ -146,19 +182,21 @@ function buildRoads(){if(STREETS_JSON&&!STREETS_JSON._applied){loadStreetSpecs(S
   // kerbs painted yellow round Platanos square (research places.json platanos_square: "kerb painted yellow")
   let yk=null;{const i=(MAP.area_tags||[]).findIndex(t=>t&&/Πλατεία Πλατάνου/.test(t.name||''));if(i>=0){const r=unp(MAP.areas[i][1][0]);yk=[1e9,1e9,-1e9,-1e9];for(const p of r){yk[0]=Math.min(yk[0],p[0]-12);yk[1]=Math.min(yk[1],p[1]-12);yk[2]=Math.max(yk[2],p[0]+12);yk[3]=Math.max(yk[3],p[1]+12)}}}
   const KY=hexc('#e2bf3c');
-  for(const cl of MAP.curbs){const ps=resample(unp(cl),3);for(let i=0;i<ps.length-1;i++){const a=ps[i],b=ps[i+1];const dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz);if(l<0.05)continue;const nx=-dz/l,nz=dx/l;if(sharedLift((a[0]+b[0])/2,(a[1]+b[1])/2)>0.2)continue;const ch=chunkAt(a[0],a[1]).o;const ya=terr(a[0],a[1]),yb=terr(b[0],b[1]);
+  for(const cl of MAP.curbs){const ps=resample(unp(cl),3);for(let i=0;i<ps.length-1;i++){const a=ps[i],b=ps[i+1];const dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz);if(l<0.05)continue;const nx=-dz/l,nz=dx/l;if(sharedLift((a[0]+b[0])/2,(a[1]+b[1])/2)>0.2||curbReplaced((a[0]+b[0])/2,(a[1]+b[1])/2))continue;const ch=chunkAt(a[0],a[1]).o;const ya=terr(a[0],a[1]),yb=terr(b[0],b[1]);
     const kc=yk&&a[0]>yk[0]&&a[0]<yk[2]&&a[1]>yk[1]&&a[1]<yk[3]?KY:C1;ch.wall(a[0],a[1],b[0],b[1],ya+0.02,yb+0.02,ya+0.165,yb+0.165,nx,nz,0,l/1.5,0,0.12,kc,RECT[T.curb],0);
     const ax=a[0]-nx*0.16,az=a[1]-nz*0.16,bx=b[0]-nx*0.16,bz=b[1]-nz*0.16;ch.hq([a[0],ya+0.167,a[1]],[b[0],yb+0.167,b[1]],[bx,yb+0.167,bz],[ax,ya+0.167,az],[0,0],[l/1.5,0],[l/1.5,0.12],[0,0.12],kc,RECT[T.curb],0)}}
   // yellow ribbed tactile guidance strip along red-tile sidewalks (research GAPS_STREETS §1.3, photo r11: red_tile 0.3 m squares + yellow ribbed tactile strip), 0.3 m wide, 1.1 m in from the kerb
   {const trees=[];for(const t of MAP.street_trees)trees.push([t[0]/10,t[1]/10]);const near=(x,z)=>trees.some(t=>Math.abs(t[0]-x)<1.3&&Math.abs(t[1]-z)<1.3);
    for(const cl of MAP.curbs){const ps=resample(unp(cl),3);for(let i=0;i<ps.length-1;i++){const a=ps[i],b=ps[i+1],dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz);if(l<0.8)continue;const nx=-dz/l,nz=dx/l;
      const mx=(a[0]+b[0])/2-nx*1.25,mz=(a[1]+b[1])/2-nz*1.25,lv=lvl(mx,mz),lv2=lvl(mx-nx*0.9,mz-nz*0.9);if(lv<0.1||lv>0.3||lv2<0.1||lv2>0.3||near(mx,mz))continue;
-     if(sharedLift(mx,mz)>0||sidewalkMat(mx,mz)!=='redtile')continue;gdecal(mx,mz,Math.atan2(dx,dz),l+0.02,0.3,TM.tactile,hexc('#e3bd3e'),0.008,[0,0,0.3/1.5,l/1.5])}}}
+     if(sharedLift(mx,mz)>0||curbReplaced((a[0]+b[0])/2,(a[1]+b[1])/2)||sidewalkMat(mx,mz)!=='redtile')continue;gdecal(mx,mz,Math.atan2(dx,dz),l+0.02,0.3,TM.tactile,hexc('#e3bd3e'),0.008,[0,0,0.3/1.5,l/1.5])}}}
   // shared surface: lift the walk level of the carriageway pixels too (player/cars stand on LVL)
   if(typeof LVL!=='undefined'&&LVL)for(const S of SHARED_ST){const x0=Math.floor(Math.min(S.a[0],S.b[0])-S.hw),x1=Math.ceil(Math.max(S.a[0],S.b[0])+S.hw),z0=Math.floor(Math.min(S.a[1],S.b[1])-S.hw),z1=Math.ceil(Math.max(S.a[1],S.b[1])+S.hw);
     for(let py=Math.floor(z0-BOUNDS[1]);py<=Math.ceil(z1-BOUNDS[1]);py++)for(let px=Math.floor(x0-BOUNDS[0]);px<=Math.ceil(x1-BOUNDS[0]);px++){if(px<0||py<0||px>=lvW||py>=lvH)continue;const cx=BOUNDS[0]+px+0.5,cz=BOUNDS[1]+py+0.5,f=sharedLift(cx,cz);if(f<=0)continue;
       const q=roadProj(cx,cz,8,r=>r.ty<=5);if(!q||Math.abs(q.t)>q.r.w/2+0.4)continue;const i=py*lvW+px;LVL[i]=Math.max(LVL[i],f*0.165)}}
-  curbDrains();treePits()}
+  buildBuildouts();curbDrains();treePits();
+  // research lamp side (50_props.js lampWrongSide): dropped from MAP.lamps HERE, before lm-park's buildProps wrapper copies the array, so 82_sky's night light map agrees
+  if(typeof lampWrongSide==='function'){const keep=MAP.lamps.filter(l=>!lampWrongSide(l[0]/10,l[1]/10));MAP.lampsDropped=MAP.lamps.length-keep.length;if(keep.length<MAP.lamps.length){MAP.lamps.length=0;for(const l of keep)MAP.lamps.push(l)}}}
 /* sidewalk material of the street nearest to a point (see STREETS / loadStreetSpecs) */
 /* researched sidewalk colour (streets.json sidewalk.colour, e.g. Kyriazi charcoal slabs #4a4a4c) as a vertex tint relative to the mean colour of the photo material */
 const SWBASE={slabs:'#9c9a94',pavers:'#a8998c',marble:'#cfcac6',redtile:'#b0614a',brick:'#b0614a'};
@@ -184,12 +222,16 @@ function cycleTracks(){if(typeof STREETS==='undefined')return;const done=new Set
   return done}
 function markRoads(){const car=r=>r.ty<=5&&r.fr;
   // 1. project the mapped crossings, signals and stop signs onto their roads
-  const XING=[];for(const c of MAP.props.crossing){const x=c[0]/10,z=c[1]/10;const q=roadProj(x,z,8,car);if(!q){placed('crossing',x,z,'','no road');continue}const r=q.r,len=r.ty<=1?4:3;let s=q.s;
-    for(const j of r.jn)if(Math.abs(s-j.s)<j.hw+0.8+len/2)s=j.s+(j.s<r.fr.L/2?1:-1)*(j.hw+1.0+len/2);// a crossing mapped on the junction node itself belongs across the arm, clear of the other street
-    if(s<len/2||s>r.fr.L-len/2)s=clamp(q.s,len/2,r.fr.L-len/2);(r.xs=r.xs||[]).push(s);XING.push({r,s,len,x,z})}
+  const XING=[];for(const c of MAP.props.crossing){const x=c[0]/10,z=c[1]/10,ca=c[2];
+    // the road the crossing is ON: the nearest car road running along the mapped way direction c[2] (a node near a junction would otherwise snap to the cross street)
+    let q=null,q0=null;const seen=new Set();for(let k=0;k<3&&!q;k++){const p=roadProj(x,z,8,r=>car(r)&&!seen.has(r.i));if(!p)break;seen.add(p.r.i);if(!q0)q0=p;if(typeof ca!=='number'||Math.abs(p.tx*Math.cos(ca)+p.tz*Math.sin(ca))>0.6)q=p}
+    q=q||q0;if(!q){placed('crossing',x,z,'','no road');continue}const r=q.r,len=r.ty<=1?4:3,unm=c[4]==='unmarked';let s=q.s;
+    // keep the crossing on the surveyed node; only push it out of the crossing street's carriageway, towards the side the node is on
+    for(const j of r.jn){if(!j.xhw)continue;const need=j.xhw+0.3+len/2;if(Math.abs(s-j.s)<need){const sg=s>j.s+0.05?1:s<j.s-0.05?-1:(j.s<r.fr.L/2?1:-1);s=j.s+sg*need}}
+    if(s<len/2||s>r.fr.L-len/2)s=clamp(q.s,len/2,r.fr.L-len/2);(r.xs=r.xs||[]).push(s);XING.push({r,s,len,x,z,unm})}
   // 2. lane lines
-  for(const r of ROADS){if(!car(r)||r.ty>2)continue;const L=r.fr.L,hw=r.w/2;const dash=(t,on,off)=>{for(let s=1.5;s+on<L;s+=on+off)if(jclear(r,s+on/2,5)&&xclear(r,s+on/2,5))rline(r,s,s+on,t,0.12)};
-    const solid=(t,wid,col)=>{let a=null;for(let s=0;s<=L+0.01;s+=2){const ok=s<L&&jclear(r,s,2.5)&&xclear(r,s,2.6);if(ok&&a===null)a=s;if(!ok&&a!==null){if(s-a>3)rline(r,a,Math.min(L,s-2),t,wid,col);a=null}}if(a!==null&&L-a>3)rline(r,a,L,t,wid,col)};
+  for(const r of ROADS){if(!car(r)||r.ty>2)continue;const L=r.fr.L,hw=r.w/2;const dash=(t,on,off)=>{rmark('lane',r,L/2,t,{style:'dash'});for(let s=1.5;s+on<L;s+=on+off)if(jclear(r,s+on/2,5)&&xclear(r,s+on/2,5))rline(r,s,s+on,t,0.12)};
+    const solid=(t,wid,col)=>{rmark('lane',r,L/2,t,{style:'solid'});let a=null;for(let s=0;s<=L+0.01;s+=2){const ok=s<L&&jclear(r,s,2.5)&&xclear(r,s,2.6);if(ok&&a===null)a=s;if(!ok&&a!==null){if(s-a>3)rline(r,a,Math.min(L,s-2),t,wid,col);a=null}}if(a!==null&&L-a>3)rline(r,a,L,t,wid,col)};
     if(r.ty<=1){if(r.ow){const nl=Math.max(2,Math.round(r.w/3.25));for(let k=1;k<nl;k++)dash(-hw+r.w*k/nl,3,6)}else{solid(-0.14,0.12);solid(0.14,0.12);const nl=Math.max(1,Math.round(hw/3.25));for(let k=1;k<nl;k++){dash(hw*k/nl,3,6);dash(-hw*k/nl,3,6)}}
       solid(hw-0.32,0.12);solid(-hw+0.32,0.12)}
     else if(!r.ow&&r.w>=6.5)dash(0,3,6)}
@@ -201,14 +243,17 @@ function markRoads(){const car=r=>r.ty<=5&&r.fr;
     (r.park=r.park||{})[sd]=1;const tI=sd*(hw-2.15),tO=sd*(hw-0.1),ticks=new Set();
     for(const s of bays){rline(r,s-2.8,s+2.8,tI,0.1);for(const e of[s-2.8,s+2.8]){const k=Math.round(e*2);if(ticks.has(k))continue;ticks.add(k);rxline(r,e,Math.min(tI,tO),Math.max(tI,tO),0.1)}}}
   // 4. one-way arrows after junctions
-  for(const r of ROADS){if(!car(r)||!r.ow||r.ty>3||r.fr.L<38)continue;if(r.ty===3&&hf(r.i*77+5)>0.4)continue;const hw=r.w/2;let t=0;if(r.park){if(r.park[1]&&!r.park[-1])t=-1.07;else if(r.park[-1]&&!r.park[1])t=1.07}
-    const lanes=r.ty<=1?Math.max(2,Math.round(r.w/3.25)):1;for(let k=0;k<lanes;k++){const tc=lanes>1?-hw+r.w*(k+0.5)/lanes:t;for(let s=Math.min(16,r.fr.L*0.3);s<r.fr.L-14;s+=120)if(xclear(r,s+2.2,5))rdecal(r,s,s+4.4,tc-0.62,tc+0.62,T.sdecal,WHITE_P,PAINT_LIFT,sdCell(SDC.arrow),true)}}
+  //    painted arrows on the one-way primary/secondary/tertiary roads only: one after the entry junction, then every 120 m. One-way RESIDENTIAL streets carry
+  //    no paint in the reference photos (r16 Kassaveti east, r19 Levidou) — they get the one-way / no-entry plates of 50_props.js oneWaySigns() instead
+  for(const r of ROADS){if(!car(r)||!r.ow||r.ty>2||r.fr.L<20)continue;const hw=r.w/2;let t=0;if(r.park){if(r.park[1]&&!r.park[-1])t=-1.07;else if(r.park[-1]&&!r.park[1])t=1.07}
+    const lanes=r.ty<=1?Math.max(2,Math.round(r.w/3.25)):1;for(let k=0;k<lanes;k++){const tc=lanes>1?-hw+r.w*(k+0.5)/lanes:t;for(let s=Math.min(14,r.fr.L*0.3);s<r.fr.L-(r.fr.L<40?8:14);s+=120)if(xclear(r,s+2.2,5)&&jclear(r,s+2.2,3.5)){rdecal(r,s,s+4.4,tc-0.62,tc+0.62,T.sdecal,WHITE_P,PAINT_LIFT,sdCell(SDC.arrow),true);rmark('arrow',r,s+2.2,tc)}}}
   // 5. zebra crossings at their mapped positions (0.5 m stripes, 0.5 m gaps) + tactile paving on both sidewalks
-  for(const c of XING){const r=c.r,hw=r.w/2,n=Math.max(2,Math.floor((r.w-0.5)/1.0));for(let i=0;i<n;i++){const t=(i-(n-1)/2)*1.0;rdecal(r,c.s-c.len/2,c.s+c.len/2,t-0.25,t+0.25,T.paint,WHITE_P)}
+  //    OSM crossing=unmarked (crossing:markings=no): lowered kerbs + tactile paving only, no paint
+  for(const c of XING){const r=c.r,hw=r.w/2,n=Math.max(2,Math.floor((r.w-0.5)/1.0));if(!c.unm)for(let i=0;i<n;i++){const t=(i-(n-1)/2)*1.0;rdecal(r,c.s-c.len/2,c.s+c.len/2,t-0.25,t+0.25,T.paint,WHITE_P)}
     for(const sd of[-1,1]){const p=roadPoint(r,c.s,sd*(hw+0.75));if(lvl(p[0],p[2])>0.1&&lvl(p[0],p[2])<0.3)gdecal(p[0],p[2],p[3],Math.min(c.len,2.4),0.8,TM.tactile,C1,0.012,[0,0,0.8,Math.min(c.len,2.4)])}
-    placed('crossing',c.x,c.z,r.name,'map.props.crossing')}
+    placed('crossing',c.x,c.z,r.name,c.unm?'map.props.crossing (unmarked)':'map.props.crossing');rmark(c.unm?'unmarked':'zebra',r,c.s,0,{mx:c.x,mz:c.z,len:c.len,n})}
   // 6. stop lines: at stop signs (approach half) and at traffic signals
-  const stopLine=(r,s,dir)=>{const hw=r.w/2,pl=r.park&&r.park[1]?2.2:0.15,pm=r.park&&r.park[-1]?2.2:0.15;if(s<0.6||s>r.fr.L-0.6)return;if(r.ow)rxline(r,s,-hw+pm,hw-pl,0.4);else if(dir>0)rxline(r,s,0.1,hw-pl,0.4);else rxline(r,s,-hw+pm,-0.1,0.4)};
+  const stopLine=(r,s,dir)=>{const hw=r.w/2,pl=r.park&&r.park[1]?2.2:0.15,pm=r.park&&r.park[-1]?2.2:0.15;if(s<0.6||s>r.fr.L-0.6)return;rmark('stop',r,s,0,{dir});if(r.ow)rxline(r,s,-hw+pm,hw-pl,0.4);else if(dir>0)rxline(r,s,0.1,hw-pl,0.4);else rxline(r,s,-hw+pm,-0.1,0.4)};
   for(const st of MAP.props.stop){const q=roadProj(st[0]/10,st[1]/10,8,car);if(!q)continue;const r=q.r;let js=null;for(const j of r.jn)if(js===null||Math.abs(j.s-q.s)<Math.abs(js.s-q.s))js=j;const dir=js?(js.s>=q.s?1:-1):(q.s>r.fr.L/2?1:-1);
     let s=q.s;if(js&&Math.abs(js.s-s)<js.hw+1)s=js.s-dir*(js.hw+1.2);stopLine(r,s,r.ow?1:dir);st.rs=[r.i,s,dir]}
   for(const sg of MAP.props.signal){const x=sg[0]/10,z=sg[1]/10;const seen=new Set();for(let k=0;k<4;k++){const q=roadProj(x,z,3.5,r=>car(r)&&!seen.has(r.i));if(!q)break;seen.add(q.r.i);const r=q.r;let off=4.5;for(const j of r.jn)if(Math.abs(j.s-q.s)<1.5)off=j.hw+2.2;

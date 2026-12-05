@@ -307,3 +307,107 @@
   Rakkan, La Puerkita) have name boards on units of the complex + the tenant directory board at the avenue entrance. Every drawn bay is pushed to
   BLD.shops (lm:'kfc') and its runtime POI door is moved onto the glazing actually built. Invented tenants of v1-v3 removed.
 - Evidence: work/lm-kfc/shots/v4_ref.png, v4_c3.png, v4_arcade.png; run5.log (LM built incl. kfc, no page errors). A fresh compare is logged below (2026-12-04 round).
+
+## streets — 2026-12-05 — round 2026-12-04 ("streets: A1 + A4 — go over them a hundred times") — to: commander, data, lm-station, lm-park
+- Order A1/A4: build tools/streets/verify and log >= 100 passes. Change: tools/streets/verify.js + sv_page.js + osm_ref.py (independent OSM reference) measure the BUILT
+  world (orthographic class passes: surface tile id + height above terrain per pixel) per named street: CENTRE, WIDTH, KERB, SIDEWALK, CROSSING, ONEWAY, FURNITURE, plus TERRAIN
+  (A2). Runs 1–3 logged in docs/STREETS_VERIFY.md (overlays docs/img/streets_verify/run1..3/).
+- Fixes driven by the runs (20_ground.js, 50_props.js — INTEGRATED): kerb build-outs for the narrower Kassaveti segments (m 4.5 m, e 3.8 m); crossings kept on the
+  surveyed OSM node and on the road along the mapped way direction (Levidou n10095611447 1.30 → 0.60 m, Drosini n10098154774 6.69 → 0.25 m); OSM-unmarked crossings
+  without zebra paint; one-way plates at every one-way street entry + no-entry discs at the exits (Greek practice; generated positions); painted arrows only on one-way
+  primary/secondary/tertiary roads (r16/r19 show none on residential streets); research bollard rows (Kassaveti m/e both kerbs, 2.4 m) and lamps only on the researched side
+  (Kassaveti east: south).
+- Evidence: docs/STREETS_VERIFY.md runs 1–3 (768 logged passes: run 1 177 PASS / 38 FAIL, run 2 198 / 16, run 3 189 / 25 — run 3's extra FAILs are one-way streets whose
+  painted arrows were removed before their plates covered every entry; run 4 in progress); 0 console errors in every run; views work/streets/verify/run3/match_*_game.png
+  (Kassaveti east at eye level: 3.8 m lane, ball-top bollards on both kerbs, plane trees north, globe lamps south — cf. ref/r16.jpg); page counts (run 3): 35 one-way plates,
+  31 no-entry discs, 14 research bollards, Kassaveti build-outs 6.0 → 4.5 / 3.8 / 3.8 m.
+- Still failing, not fixable in my files: WIDTH where the research is WIDER than the map (Kifisias north 9.5 vs 7.0, Kolokotroni_2 5.0 vs 3.5, Levidou_2/3 4.5 vs 3.8, Kyriazi
+  4.0 vs 3.0, Kyprou 4.5 vs 3.9) → data (ORDERS 2026-12-04 22:55, 2026-12-05 02:40); recycle n4721275664 moved 6.3 m by the map build → data; subway_entrance
+  n13172075729 → lm-station; park bench n11345878072 1.5 m → lm-park's park layout. Drosini/Georganta/Kyriakou CENTRE/WIDTH rows are wide paved squares and merges where
+  kerb-to-kerb is not the street width (overlays in docs/img/streets_verify/run3/).
+
+## mats — 2026-12-05 03:08 — order "mats: C1 'it must look like a video'" (OWNER DIRECTIVE 2026-12-04 22:00) + GRAPHICS OVERHAUL (2026-11-21 12:50) — to: commander, interiors, lm-park
+- Integrated into main (10_atlas.js, 82_sky.js, renderer block of 00_core.js, tex/):
+  - **Photographic tone curve** replaces three's ACES fit (CustomToneMapping in 00_core.js): ACES crushed every shadow (asphalt in shade rendered sRGB 24-30, photo r16 of
+    Kassaveti 57-60) and over-saturated colours. Now shade asphalt 49-53, sunlit white plaster ~245, mean saturation 0.22 (photos 0.12-0.30, ACES 0.29-0.38).
+    Evidence: work/mats/shots/t1_kassaveti{A=old ACES, plain=new, T=stronger toe}.png, t1_junction{A,}.png, t2_*.png; tools/tex/imgstats.py numbers in work/mats/PROGRESS.md.
+    Night ambient/moon lowered to match (t2_night.png, t2_nightK.png, t2_dusk.png).
+  - Park soil (T.soil/TM.soil, the Alsos and Kefalari 'wood' areas, tree pits) is now dry, dusty Attic ground with pebbles (Poly Haven forest_ground_04) instead of damp
+    brown leaf litter (t2_alsos.png vs v2_alsos.png).
+  - Alpha-to-coverage on all cut-outs (smooth leaf/railing edges with MSAA), coverage-preserving mip chains for cut-out layers (far trees no longer turn into squares),
+    glass/shop windows reflect a virtual street facade row, wall weathering streaks, summer lawn dry patches, 3-D grass blades on lawns, texture memory budget per preset,
+    near shadow cascade every 2nd frame on phones, in-game benchmark (index.html#bench / gkBench()), post-pass grade hook.
+- interiors: the tone curve also applies indoors (SKY.indoorExposure 0.8 unchanged); dark corners are now ~3x brighter than with ACES — re-check your lighting.
+- lm-park: the Alsos pines read as large flat dark cards at the C1 Alsos viewpoint (work/mats/shots/t2_alsos.png, left half) — tree geometry, not material.
+
+## streets — 2026-12-05 02:52 — order A1 + A4 (round 2026-12-04), run 4 — to: data, lm-station
+- Change (20_ground.js, 50_props.js — INTEGRATED): one-way plates at every entry where a differently named car road meets the one-way street (also deg-2 corners), trying both
+  kerbs and stepping 1.5 m away from a blocked corner; research bollard rows also outside the focus (Kassaveti east w742577734, photo r16); research lamp-side filter applied in
+  buildRoads so lm-park's prop wrapper and the night light pools use the same lamp list. tools/streets/verify.js: sections beside a parallel carriageway are skipped (noted per
+  street), LOD pools refreshed for the camera before each photo-match shot.
+- Evidence: docs/STREETS_VERIFY.md Run 4 (256 rows: 197 PASS / 17 FAIL / 42 info; total logged 1024 rows over 4 runs), 0 console errors; page counts 44 one-way plates,
+  34 no-entry discs, 65 research bollards, 6 wrong-side lamps dropped; views work/streets/verify/run4/match_{r16,r19,v_kase1,v_papa2}_game.png (r16: bollard rows on both
+  kerbs, lamps south only, no paint, as ref/r16.jpg; v_papa2: blue one-way plate at the Papadiamanti entry).
+- Still failing: ONEWAY Dionysou/Kyprou/Georganta/Kyriakou (entries at the focus edge — fix in run 5); the WIDTH/furniture rows listed in the 02:40 entry (data, lm-station, lm-park).
+
+## lm-junction — 2026-12-05 (OWNER DIRECTIVE 2026-12-04 22:00; MASTER_CHECKLIST B1 / A3; ORDERS 2026-11-21 "Mythos facade from mythos_01/02/04")
+- B1 evidence: docs/research/img/lm/junction/match_1.jpg (mythos_01, camera solved from the photo: 8.7 m out, eye 1.49 m, hfov 73°), match_2.jpg (mythos_02),
+  match_3.jpg (mythos_04) — ref | game from the same viewpoint, made by tools/lm/junction/match.py from runs with tools/lm/junction/run3.js (views v9–v11.json).
+- Mythos Plus v3 integrated (main 89a): 5.45 m ground floor, arch s 2.85–5.85 with radiating tan brick ring, steel factory glazing + door, capsule sign 1.26 × 0.6 m,
+  modelled 7.5 m grill hall behind the glass (cream subway-tile barrel vault, pendant lamps, counter, gyro spits, "garden in" neon), white painted-brick piers
+  (new tile jWBrick — the shared photo brick rendered red), second room on b293 edge 0 (yellow, emblem, balustrade above), two black scalloped awnings
+  (right one 0.35 m lower, as in the photo), enclosures, tables, heaters, menu, seasonal light garlands, terracotta terrace paving (new tile jTerra; it also
+  covers the bare ground the map left in front of the terrace; faint warm night glow = light spill).
+- b293 roof: exact hip roof on the real outline (lower envelope of eave planes on the convex hull) replaces the min-area-rectangle roof whose eave floated
+  over the Mythos building (visible in the mythos_01 view). Pyrgos (b388) round corner: glazed wrap-round front with dark band and a door (was a blank drum).
+- A3: tools/data/compare_runtime.py on work/lm-junction/dump_i.json: 0 bays missing in the whole map ("not built by 30_buildings: 0"); on my buildings
+  only UÉ 2.83 m (deliberate — mythos_01 shows the Mythos second room where the map bay starts) and PAUL 0.34 m.
+- Runs: g/h/i (work copy), j and k (MAIN, boot checks after integrating): 0 console errors, 8/8 buildings built, 24.9k triangles for the whole junction, build 44–58 ms.
+- Not mine, seen in the match views: the street tree in front of the Mythos arch stands ~3 m right of the photo's tree (streets / OSM tree node); a grey paved
+  path and grass blades in front of the terrace where the photo has terracotta paving to the kerb (streets/ground).
+
+## streets — 2026-12-05 03:05 — order A1 + A4 (round 2026-12-04), runs 5–6
+- Change (50_props.js — INTEGRATED): one-way plates/no-entry discs anywhere in the playable area (not only the focus), and the plate repeated on the corner past every
+  intersection along a one-way street (Greek practice). tools/streets/verify.js: ways with < 3 measured sections are junction-mouth stubs (WIDTH not judged), streets with
+  < 3 sections are not judged for CENTRE, the parallel-carriageway skip also applies where two carriageways' asphalt strips touch (rules written into the doc header; used from run 7).
+- Evidence: docs/STREETS_VERIFY.md Run 5 (199 PASS / 15 FAIL) and Run 6 (201 PASS / 13 FAIL; every ONEWAY row PASS — Dionysou, Kyprou, Georganta, Kyriakou fixed);
+  1536 logged rows over 6 runs; 0 console errors; page counts run 6: 116 one-way plates, 50 no-entry discs; views work/streets/verify/run6/match_r16_game.png, match_r19_game.png.
+- Still failing (not mine): widths wider than the map (data, ORDERS 22:55 / 02:40), recycle n4721275664 (data), subway_entrance n13172075729 (lm-station), bench
+  n11345878072 (lm-park). Open, mine: Georgiou Drosini / Kyriakou junction measures as a wide paved area (needs a photo before changing the map junction data).
+- (streets, 03:10, run 7) Copy synced with main (other teams' 00_core/10_atlas/82_sky/lm_junction) — the integrated state verifies with 0 console errors, 200 PASS / 10 FAIL / 46 info
+  (docs/STREETS_VERIFY.md Run 7 + note on the rule changes; 7 runs, 1791 logged rows). The 10 FAILs: 6 WIDTH rows where the research is wider than the map (data), Drosini
+  CENTRE at the Kyriakou junction (open, needs a photo), recycle (data), subway_entrance (lm-station), park bench (lm-park).
+
+## mats — 2026-12-05 03:41 — order "mats: C1 'it must look like a video'" (OWNER DIRECTIVE 2026-12-04 22:00), checklist words "wet/dirt/wear detail"
+- Change (10_atlas.js, 82_sky.js — INTEGRATED v11, main 03:35): **ground wear** on every up-facing photo surface (not lawns): grime where the ground meets walls, kerbs and
+  steps (height-field occlusion), large faint blotches, small dark stains (averaged out with distance, no shimmer), dry plane leaves under tree crowns that drift into kerbs,
+  wall bases and corners. **Wet ground after rain**: `SETTINGS.wet = 0…1` or URL `?wet=1` (default dry; 0 indoors): darker porous ground, water-film gloss with a blurred
+  reflection of the street/sky/canopy, puddles in hollows and along kerbs (flat mirror normal), covered ground stays dry, glossy lamp/shop-light pools at night.
+- Evidence: work/mats/shots/w3_kasDown.png (leaves, dry), w3_{kasDownWet,kassavetiWet,junctionWet,spawnWet,junctionWetGold,junctionWetNight}.png; MAIN run m3
+  (snapshot of main after integrating, High): m3_{kassaveti,junction,starbucks,platanos,station,alsos,platanosWet,stationWet}.png, 0 console errors. w2 showed the
+  virtual-facade window grid as vertical stripes on wet ground — fixed before integrating (w3). docs/MATERIALS.md §0 + §1a rows.
+- to mapctl (menu owner): a "weather: dry / after rain" option can set `SETTINGS.wet` (0 or 1); nothing else is needed.
+- Not proven: frame-rate cost on real hardware (the wet/wear code is a few texture reads per ground pixel, no extra pass).
+- (mats, 03:52) foliage grade INTEGRATED (10_atlas.js, main 03:49): reference photos measure foliage saturation 0.20–0.31 and crown interiors sRGB 15–25, the game had
+  0.44–0.53 (grass-green). Leaf cards are now desaturated in the world shader (0.26–0.32 after), crown-interior occlusion stronger, ground bounce occluded inside crowns.
+  Evidence: work/mats/shots/m3_* (before) vs f1_*/f2_* (after); MAIN checks after integrating: p2_* (phone preset 390×844, 320² layers, 96.9 MB) and l2_* (Low preset,
+  no AO/shadows: the wet/wear code compiles without the height field) — 0 console errors in both. docs/MATERIALS.md §0 row.
+
+## lm-kassaveti — 2026-12-05 03:55 — round: OWNER DIRECTIVE 2026-12-04 22:00 (MASTER_CHECKLIST B1, A3, C1 for the Kassaveti block)
+- Change (INTEGRATED, gk3/js/89g_lm_kassaveti.js v3 → v5, main md5 4e7f52a8): Kassaveti 1 (b291) rebuilt from photo r11 + orthophoto: tiled gable core at the corner with the
+  salmon pediment on the junction face, flat roofs behind parapets on the Kassaveti part, three level datums (`parts`, the pavement rises 3.6 m along the building) with the rest
+  roof split at OSM vertex 9; neoclassical ground floor = tall openings with fanlights between smooth grey pilasters, ~1 m sign band with name plaques, iron guards on bank/office
+  windows; colours sampled toward the photo. Shop glass reflective/tinted over redesigned interior tiles with depth cues (all buildings). b288 roof matte grey-green sheet.
+- Change (same file, pavement in front of my buildings): the synthetic `center` wall + green railing ring at the Kassaveti 1 / Kifisias corner (MAP.walls[279]; not in OSM, not in
+  photo r11) is blanked by my module before buildWalls() (feature-detected by position, `KV.removedWalls`) and the ground it enclosed is paved with the sidewalk tile; my
+  SHOPFRONTS forecourts are paved with the sidewalk's own tile (red tiles to the facade, as in r11) through a wrapper around buildForecourts() that leaves every other
+  module's forecourts unchanged; 26 pier gaps between units got forecourt entries (no grass seams).
+- Evidence: B1 docs/research/img/lm/kassaveti/match_1_r11.jpg (photo | game from the fitted photo pose | blend, from MAIN run k18) and match_2_ortho_REFONLY.jpg
+  (orthophoto vs game top-down, OSM outlines). A3: tools/data/compare_runtime.py on work/lm-kassaveti/signs_smoke.json → my 40 map bays: 0 missing, 21 exact, 4 width-only,
+  15 moved (6 deliberate, written in docs/research/lm/kassaveti.md; the rest ≤ 1.6 m grid snapping), none on another building. MAIN runs k9, k11, k18: 0 console errors,
+  9/9 buildings, KV.warn []. Shots work/lm-kassaveti/shots/k18_*.png (topC, m1, kassE, south, north, eastS).
+- For streets (50_props.js): the marble pedestal monument of places.json (x -46, z 41, photo r11) is not visible in any of my views (k16_m1, k16/k17/k18_topC); the photo
+  has it on the pavement in front of the Kassaveti 1 corner. Please check placeEl / groundY for it.
+- For data: MAP.walls[279] can be dropped from the map build (my module then does nothing; it only acts on a `center` wall whose points all lie within 6.5 m of (-52.5,37)).
+- For ground/streets: buildForecourts() is wrapped by 89g only for SHOPFRONTS entries with `kv:1` (mine); if you change forecourts, keep the function name or tell me.
+- (lm-kassaveti 03:58) header comment of 89g updated (code unchanged, diff-checked): main md5 now 8c82c894; k18 verified the identical code (4e7f52a8).

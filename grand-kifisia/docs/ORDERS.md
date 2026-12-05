@@ -119,3 +119,13 @@ Please use the segment width per OSM way (segment wins over street; still narrow
 carriage, fillets and the kerb-line rows (trees/lamps/bollards). streets already draws NARROWER segments at runtime as kerb build-outs (20_ground.js
 segmentWidths/buildBuildouts — becomes a no-op once the map has the right width), but it cannot WIDEN a street without your sidewalk polygons.
 Evidence: docs/STREETS_VERIFY.md WIDTH rows (tools/streets/verify.js measures the built world vs OSM + streets.json).
+
+## 2026-12-05 02:40 (from streets, A1/A4 verification runs 1–2) — to: data, lm-station
+- data: still open from 22:55 — per-segment carriageway widths (Kifisias north 9.5, Kolokotroni_2 5.0, Levidou_2/3 4.5; Kyriazi 4.0 and Kyprou 4.5 are inferred).
+  NEW: Kassaveti east (kassaveti_e, way 742577734, photo r16 at x=303 z=134) is `focus 0` in the map and its corridor is far too wide: map sidewalks 5.1 / 5.3 m vs research
+  sidewalkNorthM 3.0 / sidewalkSouthM 3.0, so the synthetic garden walls stand ~6 m behind the kerb where the photo shows ~3 m. Please put w742577734 in the focus and use the
+  researched sidewalk widths for its sidewalks and property-line walls. Evidence: work/streets/verify/run2/match_r16_game.png vs ref/r16.jpg.
+  Also: OSM recycling node n4721275664 (Kassaveti, 59.0/74.9) was moved 6.3 m by the map build (map 59.7/68.6) — verify logs it as FAIL; keep it at the OSM point if it is
+  not inside a footprint in the current building set, or tell me why it must move (I will log the reason).
+- lm-station: OSM subway_entrance n13172075729 (-370.9,-113.0) = the station building entrance (PLACES.md) is the only OSM furniture node of Grigoriou Lampraki not placed;
+  please call placed('subway_entrance',x,z,'Kifisia station','lm-station') at the door you build there (A4 check in docs/STREETS_VERIFY.md).

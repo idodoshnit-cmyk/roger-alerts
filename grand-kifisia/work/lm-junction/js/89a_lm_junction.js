@@ -245,11 +245,13 @@ const MY={gfH:5.45,a0:2.85,a1:5.85,ys:2.64,ring:0.40,door:[4.82,5.85],pier:[6.25
 function brickPaint(g,S,col,jo,rows,cols,stag,vary){g.fillStyle=jo;g.fillRect(0,0,S,S);const bh=S/rows,bw=S/cols;
   for(let r=0;r<rows;r++)for(let c=-1;c<=cols;c++){const x=c*bw+(stag&&r%2?bw/2:0),y=r*bh;const k=1+(((r*7+c*13)%9)-4)*vary;g.fillStyle=shadeHex(col,k);g.fillRect(x+1.2,y+1.2,bw-2.4,bh-2.4)}}
 defTile('jRing',(g,S,m)=>{// radiating terracotta tiles of the arch ring: thin tiles side by side along u, full length along v
-  g.fillStyle='#e9d9c0';g.fillRect(0,0,S,S);for(let i=0;i<8;i++){const k=1+((i*5)%7-3)*0.05;g.fillStyle=shadeHex('#cf6f34',k);g.fillRect(i*30+2,2,26,S-4);g.fillStyle='rgba(255,220,170,0.16)';g.fillRect(i*30+2,2,26,6)}},{spec:0.06,shin:24,nrm:'brick',nrmK:0.6});
-defTile('jMyFloor',(g,S,m)=>{brickPaint(g,S,'#b8663a','#7a4a30',8,4,true,0.05);m.fillStyle='#fff';m.fillRect(0,0,S,S)},{spec:0.12,shin:40,glowK:0.9});
+  g.fillStyle='#e9d9c0';g.fillRect(0,0,S,S);for(let i=0;i<8;i++){const k=1+((i*5)%7-3)*0.022;g.fillStyle=shadeHex('#dc9358',k);g.fillRect(i*30+2,2,26,S-4);g.fillStyle='rgba(255,220,170,0.16)';g.fillRect(i*30+2,2,26,6)}m.fillStyle='#4a4a4a';m.fillRect(0,0,S,S)},{spec:0.06,shin:24,nrm:'brick',nrmK:0.3,glowK:0.6});
+defTile('jMyFloor',(g,S,m)=>{brickPaint(g,S,'#a9694a','#7a5240',4,4,false,0.022);m.fillStyle='#fff';m.fillRect(0,0,S,S)},{spec:0.12,shin:40,glowK:0.9});
 defTile('jMyWall',(g,S,m)=>{brickPaint(g,S,'#f1ece3','#d8d0c4',10,4,true,0.02);m.fillStyle='#fff';m.fillRect(0,0,S,S)},{spec:0.05,shin:20,glowK:0.9});
 defTile('jMyTile',(g,S,m)=>{g.fillStyle='#cdb48c';g.fillRect(0,0,S,S);for(let i=0;i<24;i++){g.fillStyle=shadeHex('#dcc39b',1+((i*7)%5-2)*0.03);g.fillRect(i*10+1,0,8,S)}m.fillStyle='#fff';m.fillRect(0,0,S,S)},{spec:0.15,shin:50,glowK:0.9});
-defTile('jMyVault',(g,S,m)=>{brickPaint(g,S,'#c9962e','#a87a24',6,3,true,0.04);m.fillStyle='#fff';m.fillRect(0,0,S,S)},{spec:0.1,shin:30,glowK:0.9});
+defTile('jMyVault',(g,S,m)=>{brickPaint(g,S,'#efe7d6','#cdbfa8',10,5,true,0.03);g.fillStyle='rgba(255,252,240,0.35)';for(let r=0;r<10;r++)g.fillRect(0,r*S/10+2,S,2);m.fillStyle='#fff';m.fillRect(0,0,S,S)},{spec:0.1,shin:30,glowK:0.9});
+defTile('jWBrick',(g,S,m)=>{brickPaint(g,S,'#efebe3','#cbc3b5',12,4,true,0.025);g.fillStyle='rgba(110,100,85,0.12)';for(let i=0;i<16;i++)g.fillRect((i*67)%S,(i*131)%S,3+(i%4)*3,2)},{spec:0.05,shin:16,nrm:'brick',nrmK:0.45});
+defTile('jTerra',(g,S,m)=>{brickPaint(g,S,'#b8744f','#94654f',3,3,false,0.025);g.fillStyle='rgba(60,30,20,0.10)';for(let i=0;i<40;i++)g.fillRect((i*53)%S,(i*97)%S,2+(i%3)*2,2+(i%2)*2);m.fillStyle='#6a6a6a';m.fillRect(0,0,S,S)},{spec:0.16,shin:50,glowK:0.55});
 defTile('jMyKitchen',(g,S,m)=>{g.fillStyle='#9a9590';g.fillRect(0,0,S,S);g.fillStyle='#b9b4aa';g.fillRect(0,0,S,S*0.55);g.fillStyle='#3a3836';g.fillRect(0,S*0.55,S,6);
   for(let i=0;i<5;i++){g.fillStyle='#d8d6d2';g.fillRect(14+i*46,S*0.62,30,S*0.3)}g.fillStyle='#e8701e';g.fillRect(20,S*0.2,26,S*0.3);g.fillRect(70,S*0.22,22,S*0.28);m.fillStyle='#fff';m.fillRect(0,0,S,S)},{spec:0.2,shin:60,glowK:0.9});
 // the second room: warm yellow walls, the big navy emblem and "SOMETHING NEW IS COMING SOON" (plain text, mythos_01 / mythos_16)
@@ -273,14 +275,14 @@ function mythosFront(f,gy,gfH,cfg){const L=f.L,top=gy+gfH,SAL=H('#c47b58'),WBR=H
   // wall: left (to the ring), jambs below the springing (plaster), right strip, white brick pier, spandrel above the ring
   fq(O,f,0,a0-ring,gy,top,0,SAL,TM.plasterW);fq(O,f,a0-ring,a0,gy,ys,0,SAL,TM.plasterW);fq(O,f,a1,a1+ring,gy,ys,0,SAL,TM.plasterW);
   if(p0>a1+ring+0.01)fq(O,f,a1+ring,p0,gy,top,0,SAL,TM.plasterW);
-  fq(O,f,p0,L,gy,top,0.035,WBR,TM.brickw);sq(O,f,p0,0,0.035,gy,top,-1,WBR,TM.brickw);
+  fq(O,f,p0,L,gy,top,0.035,WBR,T.jWBrick);sq(O,f,p0,0,0.035,gy,top,-1,WBR,T.jWBrick);
   for(let i=0;i<N;i++){const t0=Math.PI-i*Math.PI/N,t1=Math.PI-(i+1)*Math.PI/N;const s0=cx+R2*Math.cos(t0),y0=ys+R2*Math.sin(t0),s1=cx+R2*Math.cos(t1),y1=ys+R2*Math.sin(t1);
     q3(O,V(f,s0,0,y0),V(f,s1,0,y1),V(f,s1,0,top),V(f,s0,0,top),[s0,y0],[s1,y1],[s1,top],[s0,top],SAL,TM.plasterW,0,want);
     const i0=[cx+r*Math.cos(t0),ys+r*Math.sin(t0)],i1=[cx+r*Math.cos(t1),ys+r*Math.sin(t1)];const seg=Math.PI*R2/N;
-    q3(O,V(f,i0[0],0.025,i0[1]),V(f,i1[0],0.025,i1[1]),V(f,s1,0.025,y1),V(f,s0,0.025,y0),[i*seg/0.27,0],[(i+1)*seg/0.27,0],[(i+1)*seg/0.27,1],[i*seg/0.27,1],C1,T.jRing,0,want);
+    q3(O,V(f,i0[0],0.025,i0[1]),V(f,i1[0],0.025,i1[1]),V(f,s1,0.025,y1),V(f,s0,0.025,y0),[i*seg/0.27,0],[(i+1)*seg/0.27,0],[(i+1)*seg/0.27,1],[i*seg/0.27,1],C1,T.jRing,1,want);
     const cm=(t0+t1)/2;q3(O,V(f,i0[0],0.025,i0[1]),V(f,i1[0],0.025,i1[1]),V(f,i1[0],-dep,i1[1]),V(f,i0[0],-dep,i0[1]),[0,0],[seg/0.27,0],[seg/0.27,0.4],[0,0.4],shade(C1,0.86),T.jRing,0,[-Math.cos(cm)*f.ux,-Math.sin(cm),-Math.cos(cm)*f.uz]);
     // ring edge returns (outer lip, 2.5 cm)
-    q3(O,V(f,s0,0,y0),V(f,s1,0,y1),V(f,s1,0.025,y1),V(f,s0,0.025,y0),[0,0],[1,0],[1,1],[0,1],shade(H('#cf6f34'),0.8),T.white,0,[Math.cos(cm)*f.ux,Math.sin(cm),Math.cos(cm)*f.uz])}
+    q3(O,V(f,s0,0,y0),V(f,s1,0,y1),V(f,s1,0.025,y1),V(f,s0,0.025,y0),[0,0],[1,0],[1,1],[0,1],shade(H('#d5884e'),0.8),T.white,0,[Math.cos(cm)*f.ux,Math.sin(cm),Math.cos(cm)*f.uz])}
   // reveals below the springing
   sq(O,f,a0,0,-dep,gy,ys,1,shade(SAL,0.86),TM.plasterW);sq(O,f,a1,0,-dep,gy,ys,-1,shade(SAL,0.86),TM.plasterW);
   // black steel factory glazing in the arch plane (open: the hall behind is modelled); fixed screen left, door right, bars run up into the fanlight
@@ -299,7 +301,7 @@ function mythosFront(f,gy,gfH,cfg){const L=f.L,top=gy+gfH,SAL=H('#c47b58'),WBR=H
   mythosHall(f,gy,cx,r,ys,dep);
   // capsule light box hung in front of the fanlight on two rods (1.26 × 0.6 m)
   const S=MY.sign,cs=S.s,cy=gy+S.y,cw=S.w,ch2=S.h,cr=ch2/2,cd=S.d,uv=BR.myth;const U=(s,y)=>[uv[0]+(s-(cs-cw/2))/cw*(uv[1]-uv[0]),uv[2]+(y-(cy-ch2/2))/ch2*(uv[3]-uv[2])];
-  const cap=[];for(let i=0;i<=8;i++){const a=-Math.PI/2+i*Math.PI/8;cap.push([cs+cw/2-cr+Math.cos(a)*cr,cy+Math.sin(a)*cr])}for(let i=0;i<=8;i++){const a=Math.PI/2+i*Math.PI/8;cap.push([cs-cw/2+cr+Math.cos(a)*cr,cy+Math.sin(a)*cr])}
+  const cap=[];for(let i=0;i<=16;i++){const a=-Math.PI/2+i*Math.PI/16;cap.push([cs+cw/2-cr+Math.cos(a)*cr,cy+Math.sin(a)*cr])}for(let i=0;i<=16;i++){const a=Math.PI/2+i*Math.PI/16;cap.push([cs-cw/2+cr+Math.cos(a)*cr,cy+Math.sin(a)*cr])}
   for(let i=0;i<cap.length;i++){const p=cap[i],q=cap[(i+1)%cap.length];t3(O,V(f,cs,cd,cy),V(f,p[0],cd,p[1]),V(f,q[0],cd,q[1]),U(cs,cy),U(p[0],p[1]),U(q[0],q[1]),C1,T.jBrand,1,want);
     t3(O,V(f,cs,cd-0.1,cy),V(f,p[0],cd-0.1,p[1]),V(f,q[0],cd-0.1,q[1]),[0,0],[0.1,0],[0.1,0.1],BL,T.white,0,[-f.nx,0,-f.nz]);
     q3(O,V(f,p[0],cd,p[1]),V(f,q[0],cd,q[1]),V(f,q[0],cd-0.1,q[1]),V(f,p[0],cd-0.1,p[1]),[0,0],[0.1,0],[0.1,0.1],[0,0.1],BL,T.white,0,[f.ux*((p[0]+q[0])/2-cs),(p[1]+q[1])/2-cy,f.uz*((p[0]+q[0])/2-cs)])}
@@ -330,6 +332,8 @@ function mythosHall(f,gy,cx,r,ys,dep){const D0=-dep-0.01,D1=-7.5,sL=0.25,sR=MY.p
   for(const ss of[0.75,1.15]){const p=P(f,sL+ss,-1.9);O.cyl(p[0],gy+1.1,p[1],0.13,0.11,0.55,8,H('#9a4a22'),RECT[T.white],true,1);O.cyl(p[0],gy+1.0,p[1],0.02,0.02,0.85,4,H('#8a8c8e'),RECT[T.white],false)}
   // track lights along the vault (bright dots) and two pendant lamps
   for(let k=0;k<6;k++)for(const ss of[ccx-0.9,ccx+0.9]){const dd=-0.9-k*1.1;bx(O,f,ss,dd,yC+0.55,0.08,0.08,0.06,H('#fff6dc'),T.white,1)}
+  for(let k=0;k<5;k++){const dd=-1.2-k*1.15,ss=sL+1.05;const p=P(f,ss,dd);const yb=gy+2.8;const t=(ccx-ss)/(w/2),yv=yC+(yV-yC)*Math.sqrt(Math.max(0,1-t*t))-0.05;
+    O.cyl(p[0],yb,p[1],0.17,0.06,0.24,10,H('#3b2c22'),RECT[T.white],true,0);O.cyl(p[0],yb-0.012,p[1],0.14,0.14,0.012,10,H('#fff2d2'),RECT[T.white],true,1);O.cyl(p[0],yb+0.24,p[1],0.006,0.006,Math.max(0.05,yv-yb-0.24),3,H('#111111'),RECT[T.white],false)}
   // two tables in the middle of the hall (the aisle from the door runs along the white wall)
   for(const dd of[-3.0,-5.0]){const p=P(f,3.1,dd);O.cyl(p[0],gy,p[1],0.04,0.04,0.74,6,H('#222'),RECT[T.white],false);O.cyl(p[0],gy+0.74,p[1],0.3,0.3,0.03,12,H('#efece6'),RECT[TM.marble],true);
     for(const o of[-0.5,0.5])chair(f,3.1+o,dd,gy,o>0?-1:1,0)}}
@@ -339,17 +343,25 @@ function chair(f,s,d,gy,face,dface){const C=H('#d6c49c'),Cd=H('#b8a47c');const k
   box(0,0,gy+0.43,0.46,0.46,0.06,C);box(-k*0.21,0,gy+0.46,0.06,0.48,0.42,Cd);for(const o of[-0.21,0.21])box(-k*0.04,o,gy+0.49,0.38,0.05,0.2,C);
   for(const a of[[-0.19,-0.19],[0.19,-0.19],[-0.19,0.19],[0.19,0.19]])box(a[0],a[1],gy,0.035,0.035,0.43,Cd)}
 /* black drop awning with scalloped valance (both faces), front tube */
-function mythAwning(f,s0,s1,gy){const c=H('#101012'),yT=gy+MY.awTop,yF=gy+MY.awFront,pr=MY.proj,L=s1-s0;const A=V(f,s0,0.03,yT),Bv=V(f,s1,0.03,yT),C=V(f,s1,pr,yF),D=V(f,s0,pr,yF);
+function mythAwning(f,s0,s1,gy,dy){const c=H('#101012'),yT=gy+MY.awTop,yF=gy+MY.awFront-(dy||0),pr=MY.proj,L=s1-s0;const A=V(f,s0,0.03,yT),Bv=V(f,s1,0.03,yT),C=V(f,s1,pr,yF),D=V(f,s0,pr,yF);
   const sl=Math.hypot(pr,yT-yF);q3(O,A,Bv,C,D,[0,0],[L,0],[L,sl],[0,sl],c,T.jFabric,0,[f.nx*0.5,1,f.nz*0.5]);q3(O,A,Bv,C,D,[0,0],[L,0],[L,sl],[0,sl],shade(c,0.7),T.jFabric,0,[-f.nx*0.5,-1,-f.nz*0.5]);
   const vh=0.24,v=uvR(0,120,240,182);for(const k of[1,-1])CUT.wall(k>0?C[0]:D[0],k>0?C[2]:D[2],k>0?D[0]:C[0],k>0?D[2]:C[2],yF-vh,yF-vh,yF,yF,f.nx*k,f.nz*k,0,L/1.3,v[2],v[3],c,RECT[T.jBalus],0);
   bx(O,f,(s0+s1)/2,pr,yF-0.03,L,0.05,0.05,c,T.white);for(const s of[s0+0.05,s1-0.05]){const a=V(f,s,0.05,yT-0.35),b=V(f,s,pr-0.1,yF+0.05);O.quad(a,[a[0],a[1]+0.04,a[2]],[b[0],b[1]+0.04,b[2]],b,[0,0],[1,0],[1,1],[0,1],H('#1a1a1c'),RECT[T.white],0)}}
 /* Mythos terrace: awnings, posts with fairy lights, two glass wind-screen enclosures with decals, tables, armchairs, heaters, menu */
-function mythosTerrace(f,gy){const BL=H('#141416'),BEAD=H('#ffcf7a'),ed=MY.encD,eh=MY.encH;
-  mythAwning(f,MY.awL[0],MY.awL[1],gy);mythAwning(f,MY.awR[0],MY.awR[1],gy);
-  for(const s of[MY.awL[0],MY.awL[1],MY.awR[1]]){bx(O,f,s,MY.proj,gy,0.05,0.05,MY.awFront-0.05,BL,T.white);const p=P(f,s,MY.proj);addBoxC(p[0],p[1],0.06,'p');
-    for(let k=0;k<46;k++){const a=k*0.9,y=gy+0.5+k*0.062;bx(O,f,s+Math.cos(a)*0.05,MY.proj+Math.sin(a)*0.05,y,0.022,0.022,0.022,BEAD,T.white,1)}}
+function mythosTerrace(f,gy){const BL=H('#141416'),BEAD=H('#e8a040'),ed=MY.encD,eh=MY.encH;
+  mythAwning(f,MY.awL[0],MY.awL[1],gy);mythAwning(f,MY.awR[0]+0.02,MY.awR[1],gy,0.35);
+  // terracotta tile paving of the terrace (mythos_01/02: the same warm tiles from the shopfront to the enclosure line)
+  hq(O,f,0,MY.awR[1]+0.3,0.0,3.7,gy+0.018,false,H('#ffffff'),T.jTerra,1);
+  // seasonal light garlands (mythos_01, December): a dense cluster round the left awning post and a thick garland draped from the middle post
+  // down to the right enclosure's front (warm white bulbs, emissive)
+  {const G=(a,b,n,rad,turns)=>{for(let k=0;k<n;k++){const t=k/(n-1),an=t*turns*TAU,s=lerp(a[0],b[0],t),dd=lerp(a[1],b[1],t),y=lerp(a[2],b[2],t);
+      bx(O,f,s+Math.cos(an)*rad,dd+Math.sin(an)*rad,y,0.03,0.03,0.03,BEAD,T.white,1);bx(O,f,s+Math.cos(an+2.1)*rad*0.7,dd+Math.sin(an+2.1)*rad*0.7,y+0.02,0.026,0.026,0.026,shade(BEAD,0.9),T.white,1)}};
+    G([MY.awL[0]+0.05,MY.proj,gy+MY.awFront-0.25],[MY.awL[0]+0.4,MY.proj-0.1,gy+MY.awFront-1.1],70,0.16,9);
+    G([MY.awR[0]+0.25,MY.proj,gy+MY.awFront-0.3],[MY.encR[1]+0.6,MY.encD+0.02,gy+0.05],160,0.13,26)}
+  for(const [s,ph] of[[MY.awL[0],MY.awFront],[MY.awL[1],MY.awFront],[MY.awR[1],MY.awFront-0.35]]){bx(O,f,s,MY.proj,gy,0.05,0.05,ph-0.05,BL,T.white);const p=P(f,s,MY.proj);addBoxC(p[0],p[1],0.06,'p');
+    for(let k=0;k<Math.floor((ph-0.65)/0.062);k++){const a=k*0.9,y=gy+0.5+k*0.062;bx(O,f,s+Math.cos(a)*0.05,MY.proj+Math.sin(a)*0.05,y,0.022,0.022,0.022,BEAD,T.white,1)}}
   // a string of lights along the left awning's front edge (sagging between the posts)
-  for(let i=0;i<=40;i++){const t=i/40,s=lerp(MY.awL[0],MY.awR[1],t),sag=0.12*Math.sin(((s-MY.awL[0])/(MY.awL[1]-MY.awL[0]))%1*Math.PI);bx(O,f,s,MY.proj+0.04,gy+MY.awFront-0.28-Math.abs(sag),0.022,0.022,0.022,BEAD,T.white,1)}
+  for(let i=0;i<=40;i++){const t=i/40,s=lerp(MY.awL[0],MY.awR[1],t),sag=0.12*Math.sin(((s-MY.awL[0])/(MY.awL[1]-MY.awL[0]))%1*Math.PI);bx(O,f,s,MY.proj+0.04,gy+MY.awFront-(s>MY.awR[0]?0.35:0)-0.28-Math.abs(sag),0.022,0.022,0.022,BEAD,T.white,1)}
   const encl=[MY.encL,MY.encR];for(const P0 of encl){const s0=P0[0],s1=P0[P0.length-1];
     for(const s of P0)bx(O,f,s,ed,gy,0.045,0.045,eh,BL,T.white);for(const s of[s0,s1])for(const dd of[0.75,1.82])bx(O,f,s,dd,gy,0.04,0.04,eh,BL,T.white);
     for(const y of[gy,gy+0.71,gy+eh-0.04])bx(O,f,(s0+s1)/2,ed,y,s1-s0,0.04,0.04,BL,T.white);
@@ -377,7 +389,7 @@ function mythos2(f,s0,s1,gy,gfH){const BL=H('#141416'),SAL=H('#c47b58'),WBR=H('#
   const d=-0.02;for(const s of[s0,s0+(s1-s0)/3,s0+2*(s1-s0)/3,s1])fq(O,f,s-0.03,s+0.03,gy,yG,d+0.01,BL,T.white);for(const y of[gy+0.05,gy+3.07,yG-0.03])fq(O,f,s0,s1,y-0.03,y+0.03,d+0.01,BL,T.white);
   fq(O,f,s0-0.05,s1,yG,top,0,SAL,TM.plasterW);hq(O,f,s0,s1,d,0,yG,true,shade(SAL,0.8),TM.plasterW);
   // white brick pier (2.95..3.4) with the second wall fan
-  fq(O,f,MY.pier2[0],MY.pier2[1],gy,top,0.035,WBR,TM.brickw);sq(O,f,MY.pier2[0],0,0.035,gy,top,-1,WBR,TM.brickw);sq(O,f,MY.pier2[1],0,0.035,gy,top,1,WBR,TM.brickw);
+  fq(O,f,MY.pier2[0],MY.pier2[1],gy,top,0.035,WBR,T.jWBrick);sq(O,f,MY.pier2[0],0,0.035,gy,top,-1,WBR,T.jWBrick);sq(O,f,MY.pier2[1],0,0.035,gy,top,1,WBR,T.jWBrick);
   wallFan(f,(MY.pier2[0]+MY.pier2[1])/2,gy+3.1,0.3);
   placed('lm_shop',P(f,(s0+s1)/2,0)[0],P(f,(s0+s1)/2,0)[1],'Mythos Plus (2nd room)','lm-junction')}
 
@@ -456,7 +468,12 @@ CFG[IDS.paul]={lv:2,gfH:4.4,fh:3.0,wall:'#f2ede1',gfMat:'marble',front:[3,4,5],s
     return holes}};
 CFG[IDS.ne]={lv:3,gfH:4.2,fh:3.05,wall:'#ead9b8',gfMat:'stone',front:[1,2,7,8,9],shopEdges:[2,7,9],rail:'iron',railCol:'#2a2c2d',dep:1.4,setTop:1.8,shut:'#6b5a44',frame:'#5a4a3a',shutters:'timber',awn:['#5b1f2a',null,'#d8ccb2',null],solar:2,planters:true};
 CFG[IDS.pyr]={lv:4,gfH:4.2,fh:3.0,wall:'#e9e2d0',gfMat:'marble',front:[1,2,3,4,5,6,7,8],shopEdges:[1,8],rail:'iron',railCol:'#2a2c2d',dep:1.3,shut:'#d6cfbf',frame:'#e6e4de',awn:['#d8ccb2','#3d6a4c','#c58a3a',null,'#8a8f86'],solar:0,
-  roof:'atrium',roofCol:'#b4683f',tower:{c:[104.6,75.6],r:3.25,h:3.5,dome:'#d6d8d8'}};// orthophoto: one tiled hip roof round a glazed atrium + domed round corner tower
+  roof:'atrium',roofCol:'#b4683f',tower:{c:[104.6,75.6],r:3.25,h:3.5,dome:'#d6d8d8'},
+  // round corner facing the junction (edges 2..7, ~10 m of arc): no business is mapped there, so a glazed wrap-round display front with a plain dark band
+  // (inferred: central Kifisia corners are shopfronts; a blank stone drum read as a wall at the most visible spot) — door on the arc facing the junction
+  gf(e,f,gy,gfH){if(e<2||e>7||f.L<0.6)return null;const c=f.L/2,dw=Math.min(1.0,f.L-0.5),y0=gy+(e===5?0.02:0.3);
+    opening(O,f,0.05,f.L-0.05,y0,gy+3.0,0.2,{glass:T.jShop,glassCol:H('#efe6d6'),gl:1,frame:H('#2a2c2e'),fw:0.06,mull:Math.max(1,Math.round(f.L/1.0)),tr:gy+2.55,rev:H('#e8e4dc'),revT:TM.marbleW,door:e===5?[c-dw/2,c+dw/2]:undefined});
+    bx(O,f,c,0.06,gy+3.12,f.L+0.04,0.12,0.72,H('#2b2d30'),T.white);return[[0.05,f.L-0.05,y0,gy+3.0]]}};// orthophoto: one tiled hip roof round a glazed atrium + domed round corner tower
 
 /* ============================== GENERIC POLYKATOIKIA BUILDER ============================== */
 function buildBlock(fp){const b=fp.b,id=b[11]&&b[11].id,cfg=CFG[id];if(!cfg)return false;let ps=fp.ps.slice();const sg=polyArea(ps)>0?1:-1;
@@ -536,11 +553,26 @@ function railing(f,s0,s1,y,type,cfg,d){const L=s1-s0;if(L<0.05)return;
   if(type==='balus'){const bh=0.68;bx(O,f,(s0+s1)/2,d-0.02,y,L,0.24,0.12,MARBLE,TM.marble);const v=uvR(0,0,240,120);fq(CUT,f,s0,s1,y+0.12,y+0.12+bh,d-0.02,C1,T.jBalus,[0,L/0.6,v[2],v[3]]);
     bx(O,f,(s0+s1)/2,d-0.02,y+0.12+bh,L+0.04,0.28,0.13,MARBLE,TM.marble);for(let s=s0;s<=s1+0.01;s+=Math.max(1.2,L/Math.max(1,Math.round(L/2.4))))bx(O,f,clamp(s,s0+0.13,s1-0.13),d-0.02,y,0.26,0.26,0.12+bh,MARBLE,TM.marble);return}
   const col=type==='alu'?H(cfg.railCol||'#c9cdd1'):H(cfg.railCol||'#2a2c2d');fq(CUT,f,s0,s1,y,y+1.0,d,col,type==='alu'?T.jRail:T.rail,[0,L/(type==='alu'?1.0:1.2),0,1]);bx(O,f,(s0+s1)/2,d,y+1.0,L,0.06,0.05,col,T.white)}
-function hipRoofP(ps,yb,sg,rc){// pitched (hip) roof on the minimum-area rectangle of the outline: Kifisia red tiles, white eaves
-  let best=null;for(let i=0;i<ps.length;i++){const a=ps[i],c=ps[(i+1)%ps.length];const L=Math.hypot(c[0]-a[0],c[1]-a[1]);if(L<0.5)continue;const ux=(c[0]-a[0])/L,uz=(c[1]-a[1])/L;let u0=1e9,u1=-1e9,v0=1e9,v1=-1e9;
-    for(const p of ps){const u=(p[0]-a[0])*ux+(p[1]-a[1])*uz,v=-(p[0]-a[0])*uz+(p[1]-a[1])*ux;u0=Math.min(u0,u);u1=Math.max(u1,u);v0=Math.min(v0,v);v1=Math.max(v1,v)}const A=(u1-u0)*(v1-v0);if(!best||A<best.A)best={A,a,ux,uz,u0,u1,v0,v1}}
-  const {a,ux,uz,u0,u1,v0,v1}=best;const cu=(u0+u1)/2,cv=(v0+v1)/2;const cxw=a[0]+ux*cu-uz*cv,czw=a[1]+uz*cu+ux*cv;let L=u1-u0,W=v1-v0,ang=Math.atan2(uz,ux);if(W>L){const t=L;L=W;W=t;ang+=Math.PI/2}
-  hipRoof(O,[cxw,czw,L,W,ang],yb,'villa',2,rc?{roofCol:rc}:undefined);for(let i=0;i<ps.length;i++){const f=FR(ps[i],ps[(i+1)%ps.length],sg);if(f.L>0.05)fq(O,f,0,f.L,yb-0.01,yb+0.02,0,MARBLE,TM.marble)}}
+function hipRoofP(ps,yb,sg,rc){// pitched (hip) roof on the real outline: every eave edge is a tile plane rising inward at the same pitch, the roof is their lower envelope
+  // (exact straight-skeleton roof of the convex hull; the old min-area-rectangle roof overhung the lower Mythos building next door — its eave floated in the sky)
+  const T0=0.48,EV=0.45,col=H(rc||'#b85a3a'),fc=H('#f1eee7'),y0=yb-0.08;
+  let pts=ps.map(p=>[p[0],p[1]]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);const lo=[],up=[];
+  for(const p of pts){while(lo.length>1&&cr(lo[lo.length-2],lo[lo.length-1],p)<=0)lo.pop();lo.push(p)}for(let i=pts.length-1;i>=0;i--){const p=pts[i];while(up.length>1&&cr(up[up.length-2],up[up.length-1],p)<=0)up.pop();up.push(p)}
+  let hull=lo.slice(0,-1).concat(up.slice(0,-1)).filter((p,i,a)=>{const q=a[(i+1)%a.length];return Math.hypot(q[0]-p[0],q[1]-p[1])>0.05});const n=hull.length;if(n<3)return;
+  // CCW hull (x,z): inward normal of edge a->b is (-dz,dx)/L
+  const E=[];for(let i=0;i<n;i++){const a=hull[i],b=hull[(i+1)%n],L=Math.hypot(b[0]-a[0],b[1]-a[1]);const tx=(b[0]-a[0])/L,tz=(b[1]-a[1])/L;E.push({a,b,tx,tz,nx:-tz,nz:tx,L})}
+  // eave polygon: every edge line pushed out by EV, consecutive lines intersected
+  const line=(e,o)=>[[e.a[0]-e.nx*o,e.a[1]-e.nz*o],[e.tx,e.tz]];const X=(l1,l2)=>{const [p,d]=l1,[q,f]=l2;const den=d[0]*f[1]-d[1]*f[0];if(Math.abs(den)<1e-6)return[p[0],p[1]];const t=((q[0]-p[0])*f[1]-(q[1]-p[1])*f[0])/den;return[p[0]+d[0]*t,p[1]+d[1]*t]};
+  const EP=[];for(let i=0;i<n;i++)EP.push(X(line(E[(i-1+n)%n],EV),line(E[i],EV)));// EP[i] = eave corner at hull vertex i
+  const dist=(e,p)=>(p[0]-e.a[0])*e.nx+(p[1]-e.a[1])*e.nz+EV;// 0 on the eave line of e, growing inward
+  const clip=(poly,g)=>{const out=[];for(let i=0;i<poly.length;i++){const p=poly[i],q=poly[(i+1)%poly.length],gp=g(p),gq=g(q);if(gp<=0)out.push(p);if((gp<=0)!==(gq<=0)){const t=gp/(gp-gq);out.push([p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t])}}return out};
+  for(let i=0;i<n;i++){const e=E[i];let F=EP.slice();for(let k=0;k<n&&F.length>2;k++)if(k!==i)F=clip(F,p=>dist(e,p)-dist(E[k],p)+1e-7);if(F.length<3)continue;
+    const V3=p=>[p[0],y0+Math.max(0,dist(e,p))*T0,p[1]],UV=p=>[p[0]*e.tx+p[1]*e.tz,Math.max(0,dist(e,p))*1.103];
+    for(let k=1;k+1<F.length;k++)t3(O,V3(F[0]),V3(F[k]),V3(F[k+1]),UV(F[0]),UV(F[k]),UV(F[k+1]),shade(col,0.96+0.04*((i*3)%3)),TM.tiles,0,[0,1,0])}
+  // white fascia board along the eaves and the soffit back to the wall line
+  for(let i=0;i<n;i++){const p=EP[i],q=EP[(i+1)%n],e=E[i],l=Math.hypot(q[0]-p[0],q[1]-p[1]);O.wall(p[0],p[1],q[0],q[1],y0-0.22,y0-0.22,y0+0.02,y0+0.02,-e.nx,-e.nz,0,l,0,0.24,fc,RECT[TM.plaster],0);
+    O.hq([p[0],y0-0.22,p[1]],[q[0],y0-0.22,q[1]],[e.b[0],y0-0.22,e.b[1]],[e.a[0],y0-0.22,e.a[1]],[0,0],[l,0],[l,EV],[0,EV],shade(fc,0.7),RECT[TM.plaster],0,true)}
+  addInfo('hipEnv',n);for(let i=0;i<ps.length;i++){const f=FR(ps[i],ps[(i+1)%ps.length],sg);if(f.L>0.05)fq(O,f,0,f.L,yb-0.01,yb+0.02,0,MARBLE,TM.marble)}}
 function roofStuff(R,top,cfg,seed){let minx=1e9,maxx=-1e9,minz=1e9,maxz=-1e9;for(const p of R){minx=Math.min(minx,p[0]);maxx=Math.max(maxx,p[0]);minz=Math.min(minz,p[1]);maxz=Math.max(maxz,p[1])}
   let placedN=0;for(let k=0;k<30&&placedN<(cfg.solar||0);k++){const x=lerp(minx+1.5,maxx-1.5,hf(seed*5+k*7)),z=lerp(minz+1.5,maxz-1.5,hf(seed*11+k*13));if(!pip(R,x,z))continue;placedN++;
     // solar water heater: tilted collector facing south + horizontal white tank on a frame

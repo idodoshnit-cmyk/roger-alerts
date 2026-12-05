@@ -4,7 +4,7 @@
    sunset ≈ 20:14. Everything else (sky colours, light colours, fog, exposure, lamps) is keyed on the sun's elevation. See docs/MATERIALS.md. */
 let tod=16.5,todRate=1/60;// game hours per real second (1 game minute per second)
 const sunV=new THREE.Vector3(0.3,0.8,0.5),moonV=new THREE.Vector3(0.40,0.62,0.68).normalize(),lightV=new THREE.Vector3();
-const SKY={nearN:0,lat:38.074*Math.PI/180,decl:14*Math.PI/180,noon:13.48,elev:45,night:0,lamps:false,envElev:-99,envNight:-9,envT:0,indoorExposure:0.8,farN:0,farX:1e9,farZ:1e9,farL:new THREE.Vector3()};
+const SKY={nearN:0,lat:38.074*Math.PI/180,decl:14*Math.PI/180,noon:13.48,elev:45,night:0,lamps:false,envElev:-99,envNight:-9,envT:0,indoorExposure:0.7,wet:Math.min(1,Math.max(0,+((/[?&]wet=([\d.]+)/.exec(location.search)||[])[1]||0))),farN:0,farX:1e9,farZ:1e9,farL:new THREE.Vector3()};
 function sunDir(h,out){const H=(h-SKY.noon)*Math.PI/12,sl=Math.sin(SKY.lat),cl=Math.cos(SKY.lat);const sinE=clamp(sl*Math.sin(SKY.decl)+cl*Math.cos(SKY.decl)*Math.cos(H),-1,1),cE=Math.sqrt(1-sinE*sinE);
   const As=Math.atan2(Math.sin(H),Math.cos(H)*sl-Math.tan(SKY.decl)*cl);out.set(-Math.sin(As)*cE,sinE,Math.cos(As)*cE);return Math.asin(sinE)*180/Math.PI}
 /* keyframes over the sun's elevation in degrees */
@@ -16,9 +16,9 @@ const KEY={
   glow:[0,.8,1,1,.9,.6,.25,.1],
   cloud:[[.06,.065,.09],[.13,.13,.2],[.55,.36,.36],[.95,.66,.5],[1,.86,.72],[1,.96,.9],[1,1,1],[1,1,1]],
   sunI:[0,0,0,.40,1.0,1.6,2.35,2.6],sunC:[[1,.5,.22],[1,.5,.22],[1,.5,.22],[1,.46,.20],[1,.52,.26],[1,.62,.36],[1,.82,.60],[1,.96,.88]],     // lights (linear)
-  hemiI:[.10,.13,.34,.58,.76,.88,1.08,1.16],hemiS:[[.20,.28,.60],[.24,.32,.66],[.42,.44,.72],[.66,.58,.72],[.74,.68,.80],[.72,.76,.94],[.70,.81,1],[.69,.80,1]],
+  hemiI:[.055,.085,.30,.58,.76,.88,1.08,1.16],hemiS:[[.20,.28,.60],[.24,.32,.66],[.42,.44,.72],[.66,.58,.72],[.74,.68,.80],[.72,.76,.94],[.70,.81,1],[.69,.80,1]],
   hemiG:[[.17,.13,.10],[.18,.14,.11],[.3,.24,.2],[.5,.38,.28],[.55,.44,.33],[.52,.46,.38],[.5,.46,.40],[.5,.46,.40]],
-  expo:[.88,.86,.84,.76,.70,.64,.55,.52],disc:[0,0,0,.9,1,1,1,1]};
+  expo:[.80,.80,.80,.74,.70,.64,.55,.52],disc:[0,0,0,.9,1,1,1,1]};
 const _k3=[0,0,0];
 function kf(e,a){if(e<=KE[0])return a[0];for(let i=1;i<KE.length;i++)if(e<=KE[i]){const t=(e-KE[i-1])/(KE[i]-KE[i-1]);return a[i-1]+(a[i]-a[i-1])*t}return a[a.length-1]}
 function kf3(e,a,out){let i=1;if(e<=KE[0]){out[0]=a[0][0];out[1]=a[0][1];out[2]=a[0][2];return out}while(i<KE.length-1&&e>KE[i])i++;const t=clamp((e-KE[i-1])/(KE[i]-KE[i-1]),0,1),p=a[i-1],q=a[i];out[0]=p[0]+(q[0]-p[0])*t;out[1]=p[1]+(q[1]-p[1])*t;out[2]=p[2]+(q[2]-p[2])*t;return out}
@@ -109,10 +109,12 @@ function updateSky(dt){tod=(tod+dt*todRate+24)%24;const e=SKY.elev=sunDir(tod,su
   const sc=kf3(e,KEY.sunC,_k3);SKYU.uSunCol.value.set(sc[0],sc[1]*0.95+0.05,sc[2]*0.9+0.1);SKYU.uSunVis.value=kf(e,KEY.disc);
   const night=SKY.night=clamp((2-e)/7,0,1);const deep=clamp((-4-e)/8,0,1);SKYU.uStars.value=deep*0.6;SKYU.uMoon.value=deep;SKYU.uCloud.value.fromArray(kf3(e,KEY.cloud,_k3));
   // lights: the one directional light is the sun by day and the moon at night
-  const sI=kf(e,KEY.sunI),mI=0.13*deep;
+  const sI=kf(e,KEY.sunI),mI=0.085*deep;/* moonlight (the photographic tone curve keeps dark values ~3x brighter than the old ACES fit, so night ambient and moon are lower) */
   if(sI>0.001||mI<=0){lightV.copy(sunV);if(lightV.y<0.035){lightV.y=0.035;lightV.normalize()}sun.intensity=sI;sun.color.setRGB(sc[0],sc[1],sc[2])}else{lightV.copy(moonV);sun.intensity=mI;sun.color.setRGB(0.50,0.62,1.0)}
   const hsC=kf3(e,KEY.hemiS,_k3);hemi.color.setRGB(hsC[0],hsC[1],hsC[2]);const hg=kf3(e,KEY.hemiG,_k3);hemi.groundColor.setRGB(hg[0],hg[1],hg[2]);hemi.intensity=kf(e,KEY.hemiI);amb.intensity=0.07;
-  renderer.toneMappingExposure=player.interior?SKY.indoorExposure:kf(e,KEY.expo);
+  /* wet ground after rain: SETTINGS.wet (0..1) wins over SKY.wet (URL ?wet=1); never indoors */
+  if(U.wet)U.wet.value=player.interior?0:Math.min(1,Math.max(0,SETTINGS.wet!=null?+SETTINGS.wet||0:SKY.wet));
+  renderer.toneMappingExposure=(player.interior?SKY.indoorExposure:kf(e,KEY.expo))+10*(SKY.tmV|0);/* SKY.tmV: tone-curve A/B variant (00_core.js), 0 = the photographic curve */
   // night switches: window glow, lamp heads, lamp light on the ground
   U.night.value=night;U.lampC.value.setRGB(1.55,1.02,0.52);U.shopC.value.setRGB(1.0,0.90,0.74);if(poolMesh)poolMesh.material.opacity=night*0.22;
   // sky colours seen in reflections (linear)
@@ -172,9 +174,56 @@ const _hfD=new THREE.Vector3();
 function updateHF(dt){if(!Q.ao||!HF.ok||!MAT.atlas||!worldBuilt()||player.interior){return}
   if(!HF.rt)hfSetup();HF.t-=dt;camera.getWorldDirection(_hfD);const fl=Math.hypot(_hfD.x,_hfD.z)||1,p=camera.position,tx=p.x+_hfD.x/fl*HF.half*0.3,tz=p.z+_hfD.z/fl*HF.half*0.3;
   const d=Math.hypot(tx-HF.x,tz-HF.z);if(d>HF.half*0.3||(HF.t<=0&&d>2)||HF.t<-6){hfRender(tx,tz);HF.t=2.5}}
+/* ============================== SCREEN-SPACE AMBIENT OCCLUSION (Q.ssao, desktop High) ==============================
+   Small-scale contact shadow the height field cannot see: where a wall meets a wall, under benches, cars, bollards, kerbs, around people's feet, in window
+   reveals. Every frame, right before the main render (scene.onBeforeRender), the opaque scene is drawn once more at about half the screen resolution with
+   one override material that writes view-space normals + depth (foliage cards, cut-outs, transparent things, the sky, 3-D grass are skipped). An
+   Alchemy-style AO pass (12 spiral samples, radius SAO.R = 1.1 m, strength SAO.K) and a depth-aware blur produce R = AO, G = view depth; the world material reads it with a
+   depth-aware 4-tap upsample and darkens INDIRECT light only (sky light, bounce) — sunlit surfaces keep their direct light, as in reality. */
+const SAO={rt:null,ao:null,ao2:null,w:0,h:0,nmat:null,m:{},busy:false,ok:true,hide:[],calls:0,debug:false,R:1.1,K:2.0};
+function saoSetup(){const s=renderer.getDrawingBufferSize(BL.v0),k=Math.min(0.5,560/Math.max(1,s.y)),w=Math.max(8,Math.round(s.x*k)),h=Math.max(8,Math.round(s.y*k));
+  if(SAO.rt&&SAO.w===w&&SAO.h===h)return;SAO.w=w;SAO.h=h;for(const k2 of['rt','ao','ao2'])if(SAO[k2]){if(SAO[k2].depthTexture)SAO[k2].depthTexture.dispose();SAO[k2].dispose()}
+  SAO.rt=new THREE.WebGLRenderTarget(w,h,{minFilter:THREE.NearestFilter,magFilter:THREE.NearestFilter,generateMipmaps:false,stencilBuffer:false});
+  SAO.rt.depthTexture=new THREE.DepthTexture(w,h,THREE.UnsignedIntType);
+  const rt2=()=>new THREE.WebGLRenderTarget(w,h,{type:THREE.HalfFloatType,format:THREE.RGBAFormat,minFilter:THREE.NearestFilter,magFilter:THREE.NearestFilter,generateMipmaps:false,depthBuffer:false,stencilBuffer:false});
+  SAO.ao=rt2();SAO.ao2=rt2();U.ssao.value=SAO.ao.texture;
+  if(!SAO.nmat){SAO.nmat=new THREE.MeshNormalMaterial({side:THREE.DoubleSide});
+    const fs=`uniform sampler2D tN,tD;uniform vec4 uP;uniform vec2 uNF;uniform vec3 uK;uniform vec2 uTx;
+      float lz(float d){return uNF.x*uNF.y/(uNF.y-d*(uNF.y-uNF.x));}
+      vec3 vp(vec2 uv,float z){return vec3((uv.x*2.0-1.0)*z*uP.x,(uv.y*2.0-1.0)*z*uP.y,-z);}`;
+    SAO.m.ao=blMat(fs+`void main(){float d=texture2D(tD,vUv).r;if(d>=0.99999){gl_FragColor=vec4(1.0,1e4,0.0,1.0);return;}
+      float z=lz(d);vec3 P=vp(vUv,z);vec3 N=normalize(texture2D(tN,vUv).xyz*2.0-1.0);
+      float rad=uK.x*uP.z/z;/* sample radius in v units */float ang=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)*6.2832;float ao=0.0;
+      if(rad*uP.w>1.5){for(int i=0;i<12;i++){float t=(float(i)+0.5)/12.0;float a=ang+t*18.85;vec2 o=vec2(cos(a)/uTx.x,sin(a))*rad*t;/* x scaled by 1/aspect */
+        vec2 su=vUv+o;float sd=texture2D(tD,su).r;vec3 S=vp(su,lz(sd));vec3 v=S-P;float vl=length(v)+1e-4;
+        ao+=max(0.0,dot(v,N)/vl-0.12)*(1.0-smoothstep(uK.x*0.7,uK.x*2.0,vl));}}
+      ao=max(0.0,1.0-ao*uK.y/12.0);gl_FragColor=vec4(ao,z,0.0,1.0);}`,{tN:{value:null},tD:{value:null},uP:{value:new THREE.Vector4()},uNF:{value:new THREE.Vector2()},uK:{value:new THREE.Vector3()},uTx:{value:new THREE.Vector2()}});
+    /* depth-aware blur (separable, 7 taps): keeps G (depth) of the centre */
+    SAO.m.blur=blMat(`uniform sampler2D tSrc;uniform vec2 uDir;void main(){vec4 c=texture2D(tSrc,vUv);float s=c.r,w=1.0;
+      for(int i=-3;i<=3;i++){if(i==0)continue;vec4 t=texture2D(tSrc,vUv+uDir*float(i));float k=exp(-float(i*i)*0.12)/(1.0+abs(t.g-c.g)/max(c.g,0.1)*60.0);s+=t.r*k;w+=k;}
+      gl_FragColor=vec4(s/w,c.g,0.0,1.0);}`,{tSrc:{value:null},uDir:{value:new THREE.Vector2()}})}}
+function saoHidden(o){if(!(o.isMesh||o.isPoints||o.isLine||o.isSprite))return false;if(!o.isMesh||o===skyDome||o===GRASS.mesh)return true;const m=o.material;if(!m)return true;if(Array.isArray(m))return false;
+  return m.transparent||m.alphaTest>0||m.alphaToCoverage||m===MAT.cut||m===MAT.leaf||m.isShaderMaterial||m.depthWrite===false||m.colorWrite===false||m.visible===false||m.side===THREE.BackSide||(m.defines&&m.defines.GK_CUT!==undefined)}
+function saoRender(){const r=renderer;if(!SAO.ok||!Q.ssao||SETTINGS.ssao===false||!MAT.atlas||!worldBuilt()){U.ssaoR.value.w=0;return}
+  try{SAO.busy=true;if(!BL.scene)blSetup();saoSetup();const info=r.info.render,c0=info.calls;
+    const prev=r.getRenderTarget(),au=r.shadowMap.autoUpdate,ac=r.autoClear,bg=scene.background,fog=scene.fog;r.getClearColor(_hfC);const ca=r.getClearAlpha();
+    const H=SAO.hide;H.length=0;scene.traverseVisible(o=>{if(saoHidden(o)){o.visible=false;H.push(o)}});
+    r.shadowMap.autoUpdate=false;r.autoClear=true;scene.overrideMaterial=SAO.nmat;scene.background=null;r.setClearColor(_hfC.setRGB(0.5,0.5,1.0),1);
+    r.setRenderTarget(SAO.rt);r.render(scene,camera);
+    for(const o of H)o.visible=true;H.length=0;scene.overrideMaterial=null;scene.background=bg;scene.fog=fog;SAO.calls=r.info.render.calls;
+    const pm=camera.projectionMatrix.elements,u=SAO.m.ao.uniforms;u.tN.value=SAO.rt.texture;u.tD.value=SAO.rt.depthTexture;
+    u.uP.value.set(1/pm[0],1/pm[5],pm[5]*0.5,SAO.h);/* x: 1/P00, y: 1/P11, z: P11/2 (metres → v units at depth 1 m), w: buffer height in px */
+    u.uTx.value.set(SAO.w/SAO.h,SAO.h);u.uNF.value.set(camera.near,camera.far);u.uK.value.set(SAO.R,SAO.K,0);
+    blPass(SAO.m.ao,SAO.ao);
+    const b=SAO.m.blur.uniforms;b.tSrc.value=SAO.ao.texture;b.uDir.value.set(1/SAO.w,0);blPass(SAO.m.blur,SAO.ao2);b.tSrc.value=SAO.ao2.texture;b.uDir.value.set(0,1/SAO.h);blPass(SAO.m.blur,SAO.ao);
+    r.setRenderTarget(prev);r.setClearColor(_hfC.setRGB(0,0,0),ca);r.autoClear=ac;r.shadowMap.autoUpdate=au;
+    const s=r.getDrawingBufferSize(BL.v0);U.ssaoR.value.set(1/s.x,1/s.y,1,SAO.debug?2:1)}
+  catch(e){SAO.ok=false;U.ssaoR.value.w=0;console.warn('SSAO disabled',e);if(typeof fxQuality==='function')fxQuality()}finally{SAO.busy=false}}
+{const ob=scene.onBeforeRender;scene.onBeforeRender=function(r,s,c,rt){if(ob)ob.apply(this,arguments);if(c===camera&&!rt&&!SAO.busy)saoRender()}}
 /* fxQuality() — called by applyQuality(): world-material defines and effect buffers follow the preset */
 function fxQuality(){if(!MAT.atlas)return;for(const k of['atlas','cut','leaf']){const m=MAT[k];if(!m)continue;const a=Q.ao>0&&HF.ok!==false,a2=a&&Q.ao>1;
-    if(('GK_AO' in m.defines)!==a||('GK_AO2' in m.defines)!==a2){delete m.defines.GK_AO;delete m.defines.GK_AO2;if(a)m.defines.GK_AO='';if(a2)m.defines.GK_AO2='';m.needsUpdate=true}}
+    const so=!!Q.ssao&&SAO.ok&&SETTINGS.ssao!==false;
+    if(('GK_AO' in m.defines)!==a||('GK_AO2' in m.defines)!==a2||('GK_SSAO' in m.defines)!==so){delete m.defines.GK_AO;delete m.defines.GK_AO2;delete m.defines.GK_SSAO;if(a)m.defines.GK_AO='';if(a2)m.defines.GK_AO2='';if(so)m.defines.GK_SSAO='';m.needsUpdate=true}}
   if(Q.ao>0&&HF.rt&&HF.size!==(Q.ao>1?1024:512))hfSetup();if(!Q.ao)U.hfK.value.x=0}
 
 /* ============================== BLOOM + VIGNETTE ==============================
@@ -210,7 +259,7 @@ function blPass(m,target){BL.quad.material=m;renderer.setRenderTarget(target);re
 function postFX(){if(!Q.bloom||!BL.ok)return;const r=renderer;
   try{blSetup();const info=r.info.render,I=BL.info;I.c=info.calls;I.t=info.triangles;I.p=info.points;I.l=info.lines;const ac=r.autoClear;r.autoClear=false;
     r.copyFramebufferToTexture(BL.v0.set(0,0),BL.fb);
-    const n=SKY.night,thr=player.interior?0.86:lerp(0.88,0.62,n),k=player.interior?0.22:lerp(0.28,0.75,n);
+    const n=SKY.night,thr=player.interior?0.88:lerp(0.93,0.62,n),k=player.interior?0.22:lerp(0.28,0.75,n);
     const mb=BL.m.bright.uniforms;mb.tSrc.value=BL.fb;mb.uTx.value.set(1/BL.w,1/BL.h);mb.uThr.value.set(thr,0);blPass(BL.m.bright,BL.a);
     const u=BL.m.blur.uniforms,aw=BL.a.width,ah=BL.a.height,cw=BL.c.width,ch=BL.c.height;
     u.tSrc.value=BL.a.texture;u.uDir.value.set(1/aw,0);blPass(BL.m.blur,BL.b);u.tSrc.value=BL.b.texture;u.uDir.value.set(0,1/ah);blPass(BL.m.blur,BL.a);

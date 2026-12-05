@@ -1,0 +1,313 @@
+{
+ "dir": "/tmp/claude-0/-home-user-roger-alerts/1b3b0d86-8923-5c5e-87ff-3268c67302f8/scratchpad/gk3",
+ "ready_s": 46.501,
+ "landscape_844x390": {
+  "geo": {
+   "W": 844,
+   "H": 390,
+   "bodyClass": "touch driving",
+   "inCar": true,
+   "skip": {
+    "x": 758.3,
+    "y": 349.6,
+    "w": 71.7,
+    "h": 34,
+    "opacity": "0",
+    "pe": "auto",
+    "z": "9"
+   },
+   "bBrake": {
+    "x": 738,
+    "y": 284,
+    "w": 96,
+    "h": 96,
+    "opacity": "1",
+    "pe": "auto",
+    "z": "auto"
+   },
+   "bGas": {
+    "x": 658,
+    "y": 312,
+    "w": 70,
+    "h": 70,
+    "opacity": "1",
+    "pe": "auto",
+    "z": "auto"
+   }
+  },
+  "taps": [
+   {
+    "nm": "brake_centre",
+    "x": 786,
+    "y": 332,
+    "topElement": "bBrake",
+    "brakeOn": true,
+    "gasOn": false,
+    "joyId": null,
+    "lookId": null
+   },
+   {
+    "nm": "brake_12px_below_centre",
+    "x": 786,
+    "y": 344,
+    "topElement": "bBrake",
+    "brakeOn": true,
+    "gasOn": false,
+    "joyId": null,
+    "lookId": null
+   },
+   {
+    "nm": "brake_24px_below_centre",
+    "x": 786,
+    "y": 356,
+    "topElement": "skip",
+    "brakeOn": false,
+    "gasOn": false,
+    "joyId": null,
+    "lookId": null
+   },
+   {
+    "nm": "brake_36px_below_centre",
+    "x": 786,
+    "y": 368,
+    "topElement": "skip",
+    "brakeOn": false,
+    "gasOn": false,
+    "joyId": null,
+    "lookId": null
+   },
+   {
+    "nm": "brake_24px_above_centre",
+    "x": 786,
+    "y": 308,
+    "topElement": "bBrake",
+    "brakeOn": true,
+    "gasOn": false,
+    "joyId": null,
+    "lookId": null
+   },
+   {
+    "nm": "brake_left_24px",
+    "x": 762,
+    "y": 332,
+    "topElement": "bBrake",
+    "brakeOn": true,
+    "gasOn": false,
+    "joyId": null,
+    "lookId": null
+   },
+   {
+    "nm": "brake_right_24px",
+    "x": 810,
+    "y": 332,
+    "topElement": "bBrake",
+    "brakeOn": true,
+    "gasOn": false,
+    "joyId": null,
+    "lookId": null
+   },
+   {
+    "nm": "gas_centre",
+    "x": 693,
+    "y": 347,
+    "topElement": "bGas",
+    "brakeOn": false,
+    "gasOn": true,
+    "joyId": null,
+    "lookId": null
+   }
+  ],
+  "brakeCircle": {
+   "brakeCirclePts": 1793,
+   "notBrakePct": 23.7,
+   "stolenBy": {
+    "touch": 1,
+    "skip": 424
+   }
+  }
+ },
+ "portrait_390x844": {
+  "geo": {
+   "W": 390,
+   "H": 844,
+   "bodyClass": "touch driving",
+   "inCar": true,
+   "skip": {
+    "x": 304.3,
+    "y": 776.4,
+    "w": 71.7,
+    "h": 34,
+    "opacity": "0",
+    "pe": "auto",
+    "z": "9"
+   },
+   "bBrake": {
+    "x": 284,
+    "y": 738,
+    "w": 96,
+    "h": 96,
+    "opacity": "1",
+    "pe": "auto",
+    "z": "auto"
+   },
+   "bGas": {
+    "x": 204,
+    "y": 766,
+    "w": 70,
+    "h": 70,
+    "opacity": "1",
+    "pe": "auto",
+    "z": "auto"
+   }
+  },
+  "taps": [
+   {
+    "nm": "brake_centre",
+    "x": 332,
+    "y": 786,
+    "topElement": "skip",
+    "brakeOn": false,
+    "gasOn": false,
+    "joyId": null,
+    "lookId": null
+   },
+   {
+    "nm": "brake_12px_below_centre",
+    "x": 332,
+    "y": 798,
+    "topElement": "skip",
+    "brakeOn": false,
+    "gasOn": false,
+    "joyId": null,
+    "lookId": null
+   },
+   {
+    "nm": "brake_24px_below_centre",
+    "x": 332,
+    "y": 810,
+    "topElement": "skip",
+    "brakeOn": false,
+    "gasOn": false,
+    "joyId": null,
+    "lookId": null
+   },
+   {
+    "nm": "brake_36px_below_centre",
+    "x": 332,
+    "y": 822,
+    "topElement": "bBrake",
+    "brakeOn": true,
+    "gasOn": false,
+    "joyId": null,
+    "lookId": null
+   },
+   {
+    "nm": "brake_24px_above_centre",
+    "x": 332,
+    "y": 762,
+    "topElement": "bBrake",
+    "brakeOn": true,
+    "gasOn": false,
+    "joyId": null,
+    "lookId": null
+   },
+   {
+    "nm": "brake_left_24px",
+    "x": 308,
+    "y": 786,
+    "topElement": "skip",
+    "brakeOn": false,
+    "gasOn": false,
+    "joyId": null,
+    "lookId": null
+   },
+   {
+    "nm": "brake_right_24px",
+    "x": 356,
+    "y": 786,
+    "topElement": "skip",
+    "brakeOn": false,
+    "gasOn": false,
+    "joyId": null,
+    "lookId": null
+   },
+   {
+    "nm": "gas_centre",
+    "x": 239,
+    "y": 801,
+    "topElement": "bGas",
+    "brakeOn": false,
+    "gasOn": true,
+    "joyId": null,
+    "lookId": null
+   }
+  ],
+  "brakeCircle": {
+   "brakeCirclePts": 1793,
+   "notBrakePct": 32.7,
+   "stolenBy": {
+    "skip": 584,
+    "touch": 2
+   }
+  }
+ },
+ "exotics_enter": {
+  "spawn": {
+   "x": 92,
+   "z": 57
+  },
+  "list": [
+   {
+    "type": "ferrari",
+    "mode": "free",
+    "x": 106,
+    "z": 38,
+    "distFromSpawn_m": 24,
+    "nearestWasIt": true,
+    "entered": true,
+    "moved2s_m": 12.6
+   },
+   {
+    "type": "wedge",
+    "mode": "free",
+    "x": 191,
+    "z": 122,
+    "distFromSpawn_m": 119,
+    "nearestWasIt": true,
+    "entered": true,
+    "moved2s_m": 13.2
+   },
+   {
+    "type": "coupe",
+    "mode": "free",
+    "x": 703,
+    "z": -179,
+    "distFromSpawn_m": 655,
+    "nearestWasIt": true,
+    "entered": true,
+    "moved2s_m": 6.9
+   },
+   {
+    "type": "offroad",
+    "mode": "free",
+    "x": 758,
+    "z": -252,
+    "distFromSpawn_m": 734,
+    "nearestWasIt": true,
+    "entered": true,
+    "moved2s_m": 11
+   },
+   {
+    "type": "cabrio",
+    "mode": "free",
+    "x": -3,
+    "z": 94,
+    "distFromSpawn_m": 102,
+    "nearestWasIt": true,
+    "entered": true,
+    "moved2s_m": 10.9
+   }
+  ]
+ },
+ "errors": []
+}

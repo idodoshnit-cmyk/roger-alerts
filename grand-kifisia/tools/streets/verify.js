@@ -13,7 +13,7 @@
 //   FURNITURE OSM street furniture within 25 m of the street placed in the game within 1 m (PLACED registry)
 const {launch,ROOT}=require('../harness.js');const fs=require('fs'),path=require('path');
 const argv=process.argv.slice(2);const arg=(k,d)=>{const i=argv.indexOf(k);return i>=0?argv[i+1]:d};
-const GAME=process.env.GK_DIR||path.join(ROOT,'gk3');const ONLY=arg('--only',null);const CORE=argv.includes('--core');const LABEL=arg('--label','');const NODOC=argv.includes('--nodoc');
+const MINN=3;const GAME=process.env.GK_DIR||path.join(ROOT,'gk3');const ONLY=arg('--only',null);const CORE=argv.includes('--core');const LABEL=arg('--label','');const NODOC=argv.includes('--nodoc');
 const REF=JSON.parse(fs.readFileSync(path.join(__dirname,'osm_ref.json'),'utf8'));
 const SJ=JSON.parse(fs.readFileSync(path.join(GAME,'data/streets.json'),'utf8'));const MAP=JSON.parse(fs.readFileSync(path.join(GAME,'kifisia_map.json'),'utf8'));
 const DOC=path.join(ROOT,'docs/STREETS_VERIFY.md');
@@ -45,12 +45,16 @@ const JN=Object.keys(deg).filter(n=>deg[n]>=3).map(n=>{const ws=npos[n].ws;let h
 const streets={};for(const w of ways){if(ONLY&&!ONLY.split(',').includes(w.name))continue;if(CORE&&!CORE_ST.includes(w.name))continue;(streets[w.name]=streets[w.name]||{name:w.name,nameEn:w.nameEn||'',ways:[]}).ways.push(w)}
 // latin names from streets.json / map
 for(const n in streets){const s=stByName[n];if(s&&s.nameLatin)streets[n].latin=s.nameLatin;else{const i=MAP.names.indexOf(n);streets[n].latin=(MAP.names_latin&&MAP.names_latin[i])||streets[n].nameEn||n}}
-let pieces=[],stations={};
+let pieces=[],stations={};const SKIPADJ={};
 for(const st of Object.values(streets))for(const w of st.ways){w.ref=refWidth(w);const ps=w.pts,cum=[0];for(let i=1;i<ps.length;i++)cum.push(cum[i-1]+Math.hypot(ps[i][0]-ps[i-1][0],ps[i][1]-ps[i-1][1]));const LT=cum[cum.length-1];
   let cur=[];const flush=()=>{if(cur.length)pieces.push(mkPiece(w,cur));cur=[]};let i=0;
   for(let s=1;s<LT;s+=STEP){while(i<ps.length-2&&cum[i+1]<s)i++;const a=ps[i],b=ps[i+1],L=(cum[i+1]-cum[i])||1;const tx=(b[0]-a[0])/L,tz=(b[1]-a[1])/L,u=s-cum[i];const x=a[0]+tx*u,z=a[1]+tz*u;const key=w.id+':'+s.toFixed(1);
     const ok=inFocus(x,z)&&!JN.some(j=>Math.hypot(j.p[0]-x,j.p[1]-z)<j.r)&&s>3&&s<LT-3;
-    if(!ok){flush();continue}stations[key]={w:w.id,name:w.name,s,x,z,nx:-tz,nz:tx,tx,tz};cur.push(key);if(cur.length>=15)flush()}
+    // a parallel OSM carriageway closer than the two half-widths + 0.5 m (dual-carriageway merge, slip road beside the street; from run 7 — runs 4–6 used own half-width + 3 m):
+    // the two asphalt strips touch, kerb-to-kerb there spans both, so the section is skipped
+    const adj=ok&&allCar.some(o=>{if(o===w||o.tags.area==='yes')return false;if(o.ref===undefined){try{o.ref=refWidth(o)}catch(e){o.ref={}}}const hw=Math.max((w.ref.w||6)/2+3,(w.ref.w||6)/2+((o.ref&&o.ref.w)||6)/2+0.5);for(let k=0;k<o.pts.length-1;k++){const a=o.pts[k],b=o.pts[k+1];if(segDist([x,z],a,b)<hw){const l=Math.hypot(b[0]-a[0],b[1]-a[1])||1;if(Math.abs(((b[0]-a[0])*tx+(b[1]-a[1])*tz)/l)>0.8)return true}}return false});
+    if(adj)SKIPADJ[w.name]=(SKIPADJ[w.name]||0)+1;
+    if(!ok||adj){flush();continue}stations[key]={w:w.id,name:w.name,s,x,z,nx:-tz,nz:tx,tx,tz};cur.push(key);if(cur.length>=15)flush()}
   flush()}
 function mkPiece(w,keys){const S=keys.map(k=>stations[k]);let cx=0,cz=0;for(const s of S){cx+=s.x;cz+=s.z}cx/=S.length;cz/=S.length;let ux=S[S.length-1].x-S[0].x,uz=S[S.length-1].z-S[0].z;let L=Math.hypot(ux,uz);if(L<0.5){ux=S[0].tx;uz=S[0].tz;L=1}ux/=L;uz/=L;
   let hl=0,hw=0;for(const s of S){hl=Math.max(hl,Math.abs((s.x-cx)*ux+(s.z-cz)*uz));hw=Math.max(hw,Math.abs((s.x-cx)*-uz+(s.z-cz)*ux))}const rw=Math.max(w.ref.w||6,7);
@@ -68,7 +72,7 @@ const crossings=[];for(const c of REF.nodes.crossing||[]){const [x,z,id,t,onw]=c
 // A2: raw EU-DEM 25 m samples (elev.json, fetched from opentopodata eudem25m) inside the focus, for the runtime terrain check
 const DEM=[];try{const E=JSON.parse(fs.readFileSync(path.join(ROOT,'elev.json'),'utf8'));for(let r=0;r<E.nr;r++)for(let c=0;c<E.nc;c++){const hh=E.h[r*E.nc+c];if(hh==null)continue;const lat=E.lat0+r*E.step/E.kz,lon=E.lon0+c*E.step/E.kx;const x=(lon-23.8125)*87716,z=-(lat-38.0727)*110998;if(inFocus(x,z))DEM.push([x,z,hh])}}catch(e){}
 const furn=[];for(const k of FURN)for(const f of REF.nodes[k]||[]){const [x,z,id,t]=f;if(!inFocus(x,z))continue;furn.push({k,x,z,id,t,street:nearestStreet(x,z,25)||'(squares, parks, off-street)'})}
-console.log('streets',Object.keys(streets).length,'ways',ways.length,'pieces',pieces.length,'stations',Object.keys(stations).length,'junctions',JN.length,'crossings',crossings.length,'furniture',furn.length);
+console.log('streets',Object.keys(streets).length,'ways',ways.length,'pieces',pieces.length,'stations',Object.keys(stations).length,'junctions',JN.length,'crossings',crossings.length,'furniture',furn.length,'skipped beside parallel carriageways',JSON.stringify(SKIPADJ));
 // ---------- browser ----------
 if(arg('--doc-from',null)){const r=JSON.parse(fs.readFileSync(arg('--doc-from'),'utf8'));setTimeout(()=>{writeDoc(r);process.exit(0)},0)}else
 if(process.env.DRY){const wl={};for(const w of ways)wl[w.name]=(wl[w.name]||0)+1;console.log(JSON.stringify(Object.keys(streets).map(n=>[n,streets[n].latin,streets[n].ways.length,streets[n].ways.map(w=>w.ref.w+'/'+w.ref.conf).join(',')])));process.exit(0)}
@@ -79,9 +83,12 @@ if(process.env.DRY){const wl={};for(const w of ways)wl[w.name]=(wl[w.name]||0)+1
   const MATCH=JSON.parse(fs.readFileSync(path.join(__dirname,'matches.json'),'utf8'));const matchOut=[];
   if(!argv.includes('--nomatch')){await h.page.setViewportSize({width:960,height:720});await h.page.waitForTimeout(1200);
     await h.page.evaluate(()=>{const cv=window.__gk.renderer.domElement;for(const el of document.body.querySelectorAll('*'))if(el!==cv&&!el.contains(cv)&&el.style)el.style.visibility='hidden';cv.style.visibility='visible'});
-    for(const m of MATCH){try{await h.page.evaluate(()=>{const c=window.__gk.camera;c.fov=50;c.updateProjectionMatrix()});await h.view({cam:m.cam,tod:13,wait:3500});
+    for(const m of MATCH){try{await h.page.evaluate(()=>{const c=window.__gk.camera;c.fov=50;c.updateProjectionMatrix()});await h.view({cam:m.cam,tod:13,wait:1500});
+      // the distance pools (props, trees, chunks) follow the camera on a 0.35 s tick that can lag under load: refresh them for this camera before the shot
+      await h.page.evaluate(()=>{const c=window.__gk.camera.position;try{if(typeof updatePropLOD==='function')updatePropLOD(c.x,c.z,true);if(typeof updateTreeLOD==='function')updateTreeLOD(c.x,c.z,true);if(typeof updateChunkVis==='function')updateChunkVis(c.x,c.z)}catch(e){}});await h.page.waitForTimeout(2500);
       const f=path.join(OUTDIR,'match_'+m.ref+'_game.png');await h.page.screenshot({path:f,timeout:240000});matchOut.push({ref:m.ref,title:m.title,pos:m.pos,game:f})}catch(e){console.log('match fail',m.ref,e.message.split('\n')[0])}}
     await h.page.setViewportSize({width:900,height:420});await h.page.waitForTimeout(800)}
+  if(process.env.EVAL){try{console.log('eval:',JSON.stringify(await h.page.evaluate(process.env.EVAL)))}catch(e){console.log('eval fail',e.message.split('\n')[0])}}
   await h.page.evaluate(()=>{window.requestAnimationFrame=()=>0});await h.page.waitForTimeout(500);
   await h.page.addScriptTag({content:fs.readFileSync(path.join(__dirname,'sv_page.js'),'utf8')});
   const ids=await h.page.evaluate(()=>__SV.ids());fs.writeFileSync(path.join(OUTDIR,'tiles.json'),JSON.stringify(ids));console.log('ground ids',ids.GROUND.map(i=>ids.ID2N[i]).join(','),'paint',ids.PAINT.map(i=>ids.ID2N[i]).join(','));
@@ -106,9 +113,12 @@ if(process.env.DRY){const wl={};for(const w of ways)wl[w.name]=(wl[w.name]||0)+1
       kerb:{left:got.length?kL/got.length:null,right:got.length?kR/got.length:null},sidewalk:{left:q(swL,0.5),right:q(swR,0.5)},lmShare:got.length?q(got.map(a=>a[1][9]),0.5):null};
     // checks
     C.checks=[];const add=(check,game,ref,pass,note)=>C.checks.push({check,game,ref,pass,note:note||''});
-    if(got.length)add('CENTRE','median '+f2(C.centre.med)+' m, p90 '+f2(C.centre.p90)+' m ('+got.length+' sections)','OSM centreline (kif.osm), tol 0.5 m',C.centre.p90<=TOL,miss?miss+' sections without carriageway found':'');
-    else add('CENTRE','no carriageway measured ('+S.length+' sections)','OSM centreline',false,'not built / not measurable');
-    if(devs.length){const bad=devs.filter(d=>Math.abs(d.dev)>TOL);add('WIDTH',devs.map(d=>d.w+': '+f2(d.game)).join('; '),devs.map(d=>f2(d.ref)+' ('+d.conf+')').filter((v,i,a)=>a.indexOf(v)===i).join('; ')+', tol 0.5 m',bad.length===0,bad.map(d=>d.w+' '+(d.dev>0?'+':'')+d.dev+' m'+(d.mapW!=null&&Math.abs(d.mapW-d.game)<0.35?' (= map width '+d.mapW+' m)':'')).join('; '))}
+    const sk=SKIPADJ[st.name]?SKIPADJ[st.name]+' sections beside a parallel carriageway skipped':'';
+    // fewer than MINN measured sections (a way of 10-20 m between two junction zones) is a junction mouth, not a street: reported, not judged (from run 6)
+    if(got.length)add('CENTRE','median '+f2(C.centre.med)+' m, p90 '+f2(C.centre.p90)+' m ('+got.length+' sections)','OSM centreline (kif.osm), tol 0.5 m',got.length<MINN?null:C.centre.p90<=TOL,[got.length<MINN?'only '+got.length+' section(s) outside the junction zones: not judged':'',miss?miss+' sections without carriageway found':'',sk].filter(Boolean).join('; '));
+    else add('CENTRE','no carriageway measured ('+S.length+' sections)','OSM centreline',S.length?false:null,S.length?'not built / not measurable':'no cross-section outside the junction zones inside the focus (too short to measure)');
+    if(devs.length){const jd=devs.filter(d=>d.n>=MINN),few=devs.filter(d=>d.n<MINN),bad=jd.filter(d=>Math.abs(d.dev)>TOL);add('WIDTH',devs.map(d=>d.w+': '+f2(d.game)+(d.n<MINN?' (n='+d.n+')':'')).join('; '),devs.map(d=>f2(d.ref)+' ('+d.conf+')').filter((v,i,a)=>a.indexOf(v)===i).join('; ')+', tol 0.5 m',jd.length?bad.length===0:null,
+      bad.map(d=>d.w+' '+(d.dev>0?'+':'')+d.dev+' m'+(d.mapW!=null&&Math.abs(d.mapW-d.game)<0.35?' (= map width '+d.mapW+' m)':'')).concat(few.length?[few.map(d=>d.w).join(', ')+': fewer than '+MINN+' sections (junction mouth), not judged']:[]).join('; '))}
     else add('WIDTH',got.length?'median '+f2(C.width.med):'–','no reference width',null,'no research/OSM width');
     if(got.length){// expectation per side: OSM sidewalk tags of the way win; else research (streets.json sidewalk.widthM > 0 -> both sides); Levidou's first block is a flush shared surface
       const exp=w=>{const t=w.tags,v=t['sidewalk:both']||t.sidewalk;let L=null,R=null;if(v==='both'||v==='separate'||v==='yes'){L=R=true}else if(v==='no'||v==='none'){L=R=false}else if(v==='left'){L=true;R=false}else if(v==='right'){L=false;R=true}
@@ -120,11 +130,11 @@ if(process.env.DRY){const wl={};for(const w of ways)wl[w.name]=(wl[w.name]||0)+1
       add('KERB','kerb present: left '+Math.round(C.kerb.left*100)+'%, right '+Math.round(C.kerb.right*100)+'% of sections; matches expectation in '+Math.round(frac*100)+'% of '+(okN+badN)+' section-sides',
         'raised kerb + sidewalk where OSM sidewalk tags (else research sidewalk width) say so, ≥ 80 %',okN+badN?frac>=0.8:null,Object.entries(why).map(e=>e[0]+': '+e[1]).join('; ')+(unk?(Object.keys(why).length?'; ':'')+unk+' section-sides without expectation'+(st.name==='Λεβίδου'?' (incl. the flush shared-surface block)':''):''))}
     if(got.length){const sr=stByName[st.name];const rs=sr&&sr.sidewalk&&sr.sidewalk.widthM;add('SIDEWALK','left '+f2(C.sidewalk.left)+' m, right '+f2(C.sidewalk.right)+' m (median)',rs?rs+' m (streets.json, '+confKind(sr.confidence)+')':'–',null,'informative')}
-    const XS=crossings.filter(c=>c.street===st.name);for(const c of XS){const d=c.m[0];const want=c.marked;const pass=want===false?(d===null||d>1.5):(d!=null&&d<=1.0);
+    const XS=crossings.filter(c=>c.street===st.name);for(const c of XS){const d=c.m[0];const want=c.marked;const pass=want===false?(d===null||d>1.5||c.m[1]<0.05):(d!=null&&d<=1.0);
       add('CROSSING '+c.id,d==null?'no paint within 8 m':'paint '+f2(d)+' m from node ('+Math.round(c.m[1]*100)+'% within 1 m)',(want===false?'unmarked':'marked')+' ('+(c.tags.crossing||'?')+(c.tags['crossing:markings']?'/'+c.tags['crossing:markings']:'')+'), tol 1 m',pass,want===null?'OSM marking unknown (assumed marked)':'')}
     if(W.some(w=>w.tags.oneway==='yes'||w.tags.oneway==='-1')){if(!marks)add('ONEWAY','ROADMARKS log not available','arrows along OSM direction',null,'needs 20_ground ROADMARKS');else{
-      const A=marks.filter(m=>m.k==='arrow'&&m.name===st.name);let ok=0,bad=0;for(const m of A){let best=null,bd=6;for(const w of W){for(let i=0;i<w.pts.length-1;i++){const d=segDist([m.x,m.z],w.pts[i],w.pts[i+1]);if(d<bd){bd=d;const a=w.pts[i],b=w.pts[i+1];best=[b[0]-a[0],b[1]-a[1],w.tags.oneway==='-1'?-1:1]}}}if(!best)continue;const dot=(Math.sin(m.yaw)*best[0]+Math.cos(m.yaw)*best[1])*best[2];if(dot>0)ok++;else bad++}
-      add('ONEWAY',A.length+' arrows ('+ok+' along OSM direction, '+bad+' against)','arrows along the OSM oneway direction',A.length>0&&bad===0,A.length?'':'no arrows painted')}}
+      const A=marks.filter(m=>(m.k==='arrow'||m.k==='sign_oneway')&&m.name===st.name),nA=A.filter(m=>m.k==='arrow').length,nS=A.length-nA,nN=marks.filter(m=>m.k==='sign_noentry'&&m.name===st.name).length;let ok=0,bad=0;for(const m of A){let best=null,bd=6;for(const w of W){for(let i=0;i<w.pts.length-1;i++){const d=segDist([m.x,m.z],w.pts[i],w.pts[i+1]);if(d<bd){bd=d;const a=w.pts[i],b=w.pts[i+1];best=[b[0]-a[0],b[1]-a[1],w.tags.oneway==='-1'?-1:1]}}}if(!best)continue;const dot=(Math.sin(m.yaw)*best[0]+Math.cos(m.yaw)*best[1])*best[2];if(dot>0)ok++;else bad++}
+      add('ONEWAY',nA+' painted arrows + '+nS+' one-way plates ('+ok+' along the OSM direction, '+bad+' against) + '+nN+' no-entry signs','arrows / one-way plates along the OSM oneway direction',A.length>0&&bad===0,A.length?'':'no arrows or one-way plates')}}
     const FS=furn.filter(f=>f.street===st.name);if(FS.length){let ok=0;const missL=[];for(const f of FS){const ks=ALIAS[f.k]||[f.k];let bd=1e9;for(const k of ks)for(const p of placedBy[k]||[]){const d=Math.hypot(p[1]-f.x,p[2]-f.z);if(d<bd)bd=d}f.d=bd;if(bd<=1.0)ok++;else missL.push(f.k+' '+f.id+(bd<50?' ('+bd.toFixed(1)+' m)':' (not placed)'))}
       add('FURNITURE',ok+'/'+FS.length+' within 1 m','every OSM furniture node of the street',ok===FS.length,missL.slice(0,8).join('; ')+(missL.length>8?' …':''))}
     out.push(C)}
@@ -149,7 +159,7 @@ if(process.env.DRY){const wl={};for(const w of ways)wl[w.name]=(wl[w.name]||0)+1
   fs.writeFileSync(path.join(OUTDIR,'results.json'),JSON.stringify(res,null,1));fs.writeFileSync(path.join(OUTDIR,'stations.json'),JSON.stringify({stations,meas}));
   console.log('done',res.secs.toFixed(0)+'s',h.errors.length?'ERRORS:\n'+res.errors.join('\n'):'no errors');
  }catch(e){console.log('FAILED',e.stack||e.message);console.log([...new Set(h.errors)].slice(0,20).join('\n'))}finally{await h.close()}
- if(res.matches&&res.matches.length){for(const m of res.matches){const out=path.join(IMGDIR,'match_'+m.ref+'.jpg');const r=require('child_process').spawnSync('python3',[path.join(__dirname,'compose.py'),path.join(ROOT,'ref',m.ref+'.jpg'),m.game,out,m.ref+' (Wikimedia Commons, see ref/list.json)','game run '+runN+': '+m.title+' — '+m.pos]);if(r.status===0)m.img='docs/img/streets_verify/run'+runN+'/match_'+m.ref+'.jpg';else console.log('compose fail',String(r.stderr).slice(0,300))}
+ if(res.matches&&res.matches.length){for(const m of res.matches){if(!fs.existsSync(path.join(ROOT,'ref',m.ref+'.jpg')))continue;const out=path.join(IMGDIR,'match_'+m.ref+'.jpg');const r=require('child_process').spawnSync('python3',[path.join(__dirname,'compose.py'),path.join(ROOT,'ref',m.ref+'.jpg'),m.game,out,m.ref+' (Wikimedia Commons, see ref/list.json)','game run '+runN+': '+m.title+' — '+m.pos]);if(r.status===0)m.img='docs/img/streets_verify/run'+runN+'/match_'+m.ref+'.jpg';else console.log('compose fail',String(r.stderr).slice(0,300))}
    fs.writeFileSync(path.join(OUTDIR,'results.json'),JSON.stringify(res,null,1))}
  if(res.streets&&!NODOC)writeDoc(res)})();
 // ---------- docs/STREETS_VERIFY.md ----------

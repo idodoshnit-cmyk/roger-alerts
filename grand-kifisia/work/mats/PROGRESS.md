@@ -128,3 +128,43 @@
   T.white macro .12 (lm-junction/lm-kassaveti use T.white a lot = flat colour); near shadow cascade every Q.shEvery frames (MOBILE medium = 2), sun.shadow.autoUpdate=false.
   tools/tex/imgstats.py: photos ref/r*.jpg p95 0.75-0.90, sat ~0.25; game shots p95 0.60-0.72 (highlights dim), sat 0.33-0.42 (too saturated) -> kassavetiG A/B in v2.
   v2 (tmp/viewsV2.json) waiting for a slot via tools/tex/mrun.sh. NEXT: look at v2 shots -> pick grade, bake into tone-map chunk or keep in post -> integrate.
+
+## Resume log (12th process, Dec 5 02:17)
+- Machine restarted; v2 never ran. CAREFUL: syncwork.py owned paths are relative to gk3/ (js/10_atlas.js js/82_sky.js js/00_core.js tex) — calling it with gk3/js/... overwrote my copy;
+  restored my 3 files from snap/gk3 (22:15-22:17 versions = all unintegrated work). Main 00_core.js unchanged since Nov 21 (only my diffs).
+- 02:21 run v2 (tmp/viewsV2.json, log tmp/v2.log) on fresh snapshot.
+- 02:33 v2 DONE, no errors (machine fast now: load 30 s, ~15 s/view, whole run 10 min). Shots v2_* (HUD still visible: nohud CSS ids outdated).
+- 02:40 **INTEGRATED v8** (10_atlas.js, 82_sky.js via integrate.sh; 00_core.js via sync_core.py): texMB budget, weathering, 3-D grass, A2C, glass street reflection, cut-out mip chains, gkBench, post grade hook (identity), shEvery, SETTINGS.phone.
+- FINDING: asphalt in shade renders sRGB 24-30 vs photo r16 57-60: three's ACES fit has a very strong toe (f(0.047)=0.0125) -> shadows crushed, too contrasty/saturated = "CG look".
+  NEXT: CustomToneMapping (photographic curve: linear 0.92 slope to knee .25, exponential shoulder, tiny toe) + rebalance sun/sky ratio; A/B in one run (renderer.toneMapping switch).
+- 02:36 t1 A/B (shots t1_*: kassaveti/junction/night with A = old ACES, T = stronger toe): photographic curve wins (shade asphalt 49-53 vs photo 57-60; ACES 24-30; sat .22 vs photos .12-.30).
+  Chosen: CustomToneMapping gkCurve(k .25, slope .92, toe .01); night ambient lowered (hemiI .055/.085, moon .085, expo .80). soil <- PH forest_ground_04 (dusty Attic soil, 3.15 m, rep 1.19), tex rebuilt (build4.log).
+- 02:37 run t2 (tmp/viewsT2.json) to verify before integrating.
+- 02:45 t2 OK (no errors; shots t2_*: 6 viewpoints + dusk + night). **INTEGRATED v9** from snap/gk3 (NOT the copy, which already has untested SSAO): photographic tone curve,
+  night ambient, soil=forest_ground_04 + rebuilt tex/. base.md5 refreshed.
+- WRITTEN in copy (untested): SSAO for Q.ssao (high only): scene.onBeforeRender pre-pass (MeshNormalMaterial override + DepthTexture, ~half res capped 560 px high),
+  Alchemy-style AO 12 samples R .9 m, depth-aware blur, world shader GK_SSAO depth-aware 4-tap upsample, multiplies indirect only. Debug: SAO.debug=true; off: SETTINGS.ssao=false;fxQuality().
+  run s1 (tmp/viewsS1.json, high, snapshot work/mats/snap2/gk3 via GK_SNAP) queued after t2.
+- 03:08 s1/s2 (high, shots s1_*, s2_*: SSAO on/off/debug, 6 viewpoints, gold, Starbucks interior): no errors. SSAO R 1.1 K 2.0, foliage/cut-outs excluded, depth-match fade.
+  **INTEGRATED v10** (SSAO on High; default indoorExposure .7 — interiors set their own per room). Pre-pass ~95 draw calls on top of ~230.
+- NEXT: MATERIALS.md (§0 C1 status, §1a overhaul table, tone curve, SSAO, memory numbers, soil row); then a MAIN verification run; then phone-preset run.
+- 03:11 mainP (MAIN snapshot, phone preset 390x844, shots mainP_*): 8 views no errors; phone layers now 320² (173 layers, 96.9 MB of the 125 MB budget).
+  MATERIALS.md updated (§0 C1 status incl. tone curve + SSAO rows, §1a overhaul, soil rows, §8 memory, §11 verification).
+- NEXT: ground wear in the world shader (grime where ground meets walls/kerbs via HF occ, stains/blotches, dry leaves under crowns via HF foliage height).
+- (timestamps above corrected from file mtimes: t2 02:45, v10 + s2 03:08, mainP 03:11.)
+- 03:14 run w1 (tmp/viewsW1.json, high, snapshot snap2/gk3 = copy with untested ground wear: HF-occ grime, blotches, stains, dry leaf litter under crowns via gkLt).
+- 03:20 w1 done (no errors): leaf litter under crowns visible but uniform "confetti" and too bright; grime/stains subtle. Tuned: leaves cluster at kerbs/wall bases (HF occ) + drifts, darker tan.
+  ADDED (copy, untested): wet ground after rain — U.wet (10_atlas.js defines it), SKY.wet from URL ?wet=1, SETTINGS.wet overrides, 0 indoors; porous darkening, water film gloss,
+  puddles in hollows/kerbs (flat mirror normal, sharp sun glint, street/sky reflection via the glass reflection path), covered ground (HF roof/balcony/canopy) stays dry.
+- 03:22 run w2 (tmp/viewsW2.json: dry leaves + wet at 6 views, gold, night).
+- 03:30 w2/w3: wet reflections first showed the virtual-facade window grid as vertical stripes -> wet ground now a rough mirror (soft roof line, no window grid,
+  canopy reflects dark under crowns, lamp/shop light pools at night). Leaves: base density .3. w3 shots OK, no errors.
+- 03:35 **INTEGRATED v11** (10_atlas.js, 82_sky.js): ground wear (grime at wall/kerb bases, blotches, stains, leaf litter under crowns) + wet ground (SETTINGS.wet / ?wet=1).
+- 03:36 run m3 (MAIN snapshot snapM, high, 6 viewpoints + wet Platanos/station).
+- 03:41 m3 (MAIN, high) 8 views, no errors; MATERIALS.md §0/§1a + ORDERS_DONE entry written.
+- 03:50 foliage grade: photos' foliage saturation 0.20-0.31, game 0.44-0.53 -> GK_LEAF desaturate (mix .66) + crown-interior AO .8 (f1: sat .26-.32). Ground bounce (uGlowC) now
+  AO-occluded on leaves. Copy synced with main (syncwork owned: js/10_atlas.js js/82_sky.js tex). Run f2 (3 views) to verify the bounce change.
+- 03:49 **INTEGRATED v12** (10_atlas.js): foliage grade + crown AO + occluded bounce. 03:51 MAIN checks p2 (phone) and l2 (low preset) 0 errors. MATERIALS.md + ORDERS_DONE updated.
+- 03:55 asphP (PH asphalt_02) had a wide black crack that repeated every 3 m on older side streets + patch decals (seen at Platanos/spawn/r16 match):
+  build_layers.py FIX table + strip_swap (band replaced by clean ground from the same photo, stays tileable; colour + normal). Rebuilt -> tmp/texout3 (only the asphP cell
+  changed beyond webp noise), copied into the copy's tex/. Run a1 (platanos, spawn, kassaveti).

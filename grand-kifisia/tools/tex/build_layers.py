@@ -103,7 +103,7 @@ PHOTO = {
     'platf':    ('concrete_tiles_02',    1.825,(.60, .60, .59),   0.6,  1.05, 0.5, 1.0),
     'gravel':   ('gravel_floor',         2.25, (.72, .64, .50),   0.9,  1.00, 0.6, 1.0),
     'parkG':    ('sandy_gravel',         2.1,  (.77, .70, .57),   0.9,  1.15, 0.5, 1.0),
-    'soil':     ('forest_leaves_04',     1.5,  (.47, .37, .25),   0.9,  1.00, 0.6, 1.0),
+    'soil':     ('forest_ground_04',     3.15, (.58, .53, .45),   0.85, 1.00, 0.6, 1.0),   # dry, dusty Attic soil with pebbles (the Alsos and Kefalari groves, tree pits); was forest_leaves_04 (dark, damp)
     'grass':    ('forrest_ground_01',    2.0,  (.37, .45, .22),   1.0,  1.15, 0.55, 0.8),
     'dryG':     ('withered_grass',       2.0,  (.56, .52, .34),   1.1,  1.00, 0.7, 0.8),
     'ballast':  ('river_small_rocks',    1.5,  (.47, .44, .40),   0.55, 1.25, 0.6, 1.3),
@@ -142,6 +142,15 @@ META = {}  # name -> dict
 
 def want(n): return ONLY is None or n in ONLY
 
+def strip_swap(img, x0, x1, shift, soft):
+    """Replace the vertical band x0..x1 (fractions of the width, soft edges) with the band `shift` further right (wraps, so the layer stays tileable)."""
+    W = img.shape[1]; x = (np.arange(W) + 0.5) / W
+    m = np.clip(np.minimum(x - x0, x1 - x) / soft + 0.5, 0, 1)[None, :, None]
+    return img * (1 - m) + np.roll(img, -int(round(shift * W)), axis=1) * m
+
+# repeated features that give a tiled texture away: (x0, x1, shift, soft) bands to replace with clean ground from the same photo
+FIX = {'asphalt_02': [(0.075, 0.17, 0.30, 0.025)]}   # the wide black crack: in the game it repeated every 3 m on older side streets and patches
+
 def build_photo():
     for name, (pid, metres, tgt, sat, con, flat, ns) in list(PHOTO.items()) + list(SOURCES.items()):
         if not want(name): continue
@@ -150,12 +159,16 @@ def build_photo():
         if pid == 'japanese_sycamore':
             crop = None  # 1.1 x 2.2 m source squeezed to a square: bark flakes become taller, which suits a trunk
         a = load_rgb(os.path.join(d, pid + '_diff.jpg'), crop=crop)
+        for f in FIX.get(pid, []): a = strip_swap(a, *f)
         COL[name] = grade(a, tgt, sat, con, flat, sharp=0.35)
         META[name] = {'m': metres, 'src': 'polyhaven:' + pid}
         if name in SOURCES: META[name]['source_only'] = 1
         if ns:
             p = os.path.join(d, pid + '_nor.jpg')
-            if os.path.exists(p): NOR[name] = load_nor(p, ns, crop=crop)
+            if os.path.exists(p):
+                nn = load_nor(p, ns, crop=crop)
+                for f in FIX.get(pid, []): nn = strip_swap(nn, *f); nn /= np.linalg.norm(nn, axis=2, keepdims=True)
+                NOR[name] = nn
             else: print('  (no normal map downloaded for', pid, ')')
         print('photo', name, '<-', pid)
 

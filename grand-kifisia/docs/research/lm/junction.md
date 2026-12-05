@@ -31,7 +31,8 @@ balcony slabs 1.3 m deep (buildings_spec `continuous_slab`, 1.3 m).
   (`gk3/data/shops.json` where present, else the map's shop colours).
 - **Orthophoto (reference only, never shipped)**: Hellenic Cadastre open orthophoto c. 2007-2010 with the OSM footprints drawn over it —
   `docs/research/img/lm/junction/ortho_junction_REFONLY.jpg` (made with `python3 -I tools/arch/ortho.py overlay 35 10 160 120 … 0.125`). It decides the roofs:
-  b293 and b388 tiled hip roofs, b388's atrium skylight and domed corner tower, b292/b294/b30/b435 flat roofs, the tiled strip on b295's front.
+  b293 and b388 tiled hip roofs (b293's since 2026-12-05 an exact hip roof on the real outline: every eave plane at 25.6°, lower envelope of the planes;
+  the old roof on the minimum-area rectangle overhung the Mythos building and its eave floated in the sky of the mythos_01 view), b388's atrium skylight and domed corner tower, b292/b294/b30/b435 flat roofs, the tiled strip on b295's front.
   PAUL's footprint (b434) also has a small tiled hip section at its east (back) end — not modelled yet (not visible from the junction).
 - **Searched, nothing usable**: Wikimedia Commons geosearch 150 m around the node (only Οικία Κότσικα and Οδός Λεβίδου 7899, which look elsewhere),
   Commons text search "Κασσαβέτη Κηφισιά" / "Λεβίδου Κηφισιά", web search for PAUL Levidou 4 photos. No Google imagery used (rule).
@@ -40,23 +41,37 @@ balcony slabs 1.3 m deep (buildings_spec `continuous_slab`, 1.3 m).
   fabric awnings, a/c units, solar water heaters, stair bulkhead). PAUL's shopfront is the brand-typical dark timber front (shops.json says so too).
   AB's fascia uses plain lettering: red "ΑΒ" + navy "ΒΑΣΙΛΟΠΟΥΛΟΣ" on white with a red base line (chain colours; branch livery unconfirmed).
 
-## Mythos Plus — element list (from the photos)
-- Salmon/terracotta plaster ground floor (#c27a55). One semicircular arch, clear span 3.3 m, springing 2.62 m, crown ≈ 4.27 m, ringed with radiating
-  orange terracotta tiles 0.42 m wide; black steel factory glazing: fixed screen (2 columns × 3 rows) on the left, double door with two long steel pulls on
-  the right (1.62 m), bars continue into the fanlight with one horizontal at +0.85 m. Interior visible: brick-paved aisle, white brick right wall, beige
-  counter left, "garden in" yellow neon at the end (painted interior tile `jGrill`).
-- White-painted brick pier right of the arch (0.48 m). Small electrical boxes on the left pier.
-- Capsule (stadium) light box 1.9 × 0.75 m hung on two rods in front of the fanlight, centre-right: "mythos" yellow lower-case, "plus" white,
-  "RESTAURANT - GRILL" (plain text, not the logo artwork).
-- Cornice slab at 4.4 m, white turned-baluster balustrade along the front; upper storey set back 3 m behind it (glazed terrace doors, black frames).
-- Black drop awning with scalloped valance, 11 m long (covers the neighbour unit too), projecting 3 m, front edge 2.9 m, 4 slim black posts;
-  fairy lights along the front edge and spiralled round the posts.
-- Two glass wind-screen enclosures (3.4 × 2.6 m, 1.5 m high, black posts; the glass is see-through), round navy "mythos plus" decals,
-  4 marble-top tables each with cream woven bistro armchairs, one mushroom gas heater per enclosure, A4 menu clipped to the right screen.
+## Mythos Plus — element list (v3, camera-solved from mythos_01; checked against mythos_02 / mythos_04)
+Camera solve of mythos_01 (heater 2.25 m, enclosure posts, bollards): facade scale 70 px/m, camera 8.7 m out, eye 1.49 m, f = 610 px (hfov 73°).
+Positions are metres along the Mythos front of b294 (s = 0 at its west corner); the second room continues on b293 edge 0.
+- Ground floor 5.45 m tall (cornice/slab line), salmon render (#c47b58). One semicircular arch s 2.85–5.85 (span 3.0 m, springing 2.64 m, crown 4.14 m),
+  0.40 m ring of radiating tan-orange brick tiles with pale joints (#d5884e; mythos_02/04). Black steel factory glazing in the arch: fixed screen
+  left (4 bays × 3 rows), single door s 4.82–5.85 with a long steel pull, transom at the springing, one bar across the fanlight.
+- Behind the glass, a modelled 7.5 m grill hall: cream glazed subway-tile barrel vault (mythos_04), white painted brick right wall, beige tiled counter
+  left with two gyro spits, a row of five dark pendant shades with bright bottoms over the counter (mythos_04), track spots, "garden in" neon at the end.
+- Capsule light box 1.26 × 0.6 m at 3.09 m, centred s 4.95, hung on two rods in front of the fanlight: "mythos" yellow, "plus" white, RESTAURANT - GRILL
+  (plain text). Two white globe lamps, electrical boxes on the left wall, wall fans on both white piers.
+- White painted brick piers (own non-glowing tile jWBrick; was a red photo brick): s 6.25–6.54 and on b293 edge 0 s 2.95–3.4 (mythos_01/02).
+- Second room (b293 edge 0, s 0.05–2.95): black steel glazing with transom at 3.07 m, yellow walls, navy emblem, "SOMETHING NEW IS COMING SOON".
+  White turned-baluster balustrade over it; the floor above set back 3 m.
+- Two black drop awnings with scalloped valances: left s 2.95–6.85 (front edge 3.38 m), right s 6.85–10.1 with its front edge 0.35 m lower
+  (mythos_01: the two valances are at different heights); projection 2.9 m; slim black posts with spiralled fairy lights; a light string along the front.
+- Two glass wind-screen enclosures (s 2.97–5.35 and 6.55–9.85, 2.9 m deep, 1.54 m high), round navy decals, marble tables with cream woven armchairs,
+  two mushroom heaters, an A4 menu on the right screen.
+- Terrace floor: warm terracotta tile paving from the facade to the enclosure line (own tile jTerra; mythos_01/02 show the same warm tiles), which also
+  covers the bare ground the map left there.
+- Seasonal light garlands (mythos_01 is a December photo): a dense warm cluster round the left awning post and a thick garland draped from the middle post
+  down to the right enclosure's front. The terrace paving glows faintly warm at night (light spill from the lit fronts; the photo's pavement is orange).
+- Arch ring tile has a faint night glow (it is lit by the globe lamps beside it in mythos_02).
+- Remaining differences (see match_1..3.jpg): the street tree in front of the arch in the game stands about 3 m right of the real one (streets' OSM tree
+  node); the upper storeys above the balustrade read lighter than the dark night photo; the real left neighbour (b295) shows a lit glass front at s < 1 m
+  where the game has the salmon Mythos wall (the OSM party wall is ~1 m off the photo).
 
 ## Known gaps (kept current)
 - No open-licence or reference photo of AB, PAUL, the corner blocks: their facades are style-class inferences (see above).
-- The neighbour unit right of Mythos (yellow-lit, under the shared awning) is modelled as the first shop of b293 (Bufala Gelato per OSM); unverified.
+- The yellow-lit unit right of the Mythos arch is Mythos's second room (mythos_01 shows the same awning, decals and emblem), drawn on b293 edge 0.
+- Pyrgos (b388) round corner facing the junction: no business is mapped on the drum, so it is a glazed wrap-round display front with a plain dark
+  band and a door on the arc facing the junction (inferred; the earlier blank stone drum read as a wall at the most visible spot of the junction).
 
 ## Shop bays on my buildings (ORDERS 2026-11-21 MUST DO) — v2, 2026-11-24
 Every `MAP.pois` shop bay whose `b` is one of b30 b292 b293 b294 b295 b388 b434 b435 is drawn by 89a from the building's `b[11].shops` list

@@ -126,6 +126,16 @@ function propGeo(kind,far){const g=new GB(),M=RECT[T.metal],ML=RECT[T.metalL],W=
   if(kind==='stopsign'){// pole + red octagon (STOP lettering is a sign-atlas quad in front)
     g.cyl(0,0,0,0.035,0.035,2.6,6,PCOL.galv,ML,true);const R=0.4;for(let k=0;k<8;k++){const a0=(k+0.5)/8*TAU,a1=(k+1.5)/8*TAU;g.tri([0,2.2,0.045],[Math.cos(a0)*R,2.2+Math.sin(a0)*R,0.045],[Math.cos(a1)*R,2.2+Math.sin(a1)*R,0.045],[0.5,0.5],[0,0],[1,0],hexc('#c8102e'),W,0);
       g.tri([0,2.2,0.035],[Math.cos(a1)*R,2.2+Math.sin(a1)*R,0.035],[Math.cos(a0)*R,2.2+Math.sin(a0)*R,0.035],[0.5,0.5],[0,0],[1,0],hexc('#9aa0a5'),ML,0)}return g.build()}
+  if(kind==='oneway'){// Greek one-way plate: blue 0.84 x 0.21 m, white arrow towards +x, double-sided, on a galvanised post (top at 2.45 m)
+    g.cyl(0,0,0,0.03,0.03,far?2.5:2.55,far?4:6,PCOL.galv,ML,!far);const bl=hexc('#1d4f9a'),wh=hexc('#f4f4f0');g.box(0,2.3,0,0.84,0.21,0.02,0,bl,W);if(far)return g.build();
+    for(const sd of[1,-1]){const zf=sd*0.0115;g.box(-0.07,2.3,zf,0.5,0.05,0.003,0,wh,W);const hx=0.18,tip=0.33;
+      if(sd>0)g.tri([tip,2.3,zf+0.002],[hx,2.39,zf+0.002],[hx,2.21,zf+0.002],[0.5,0.5],[0,0],[1,0],wh,W,0);else g.tri([tip,2.3,zf-0.002],[hx,2.21,zf-0.002],[hx,2.39,zf-0.002],[0.5,0.5],[0,0],[1,0],wh,W,0)}
+    g.box(0,2.24,-0.02,0.06,0.04,0.03,0,PCOL.galv,ML);g.box(0,2.36,-0.02,0.06,0.04,0.03,0,PCOL.galv,ML);return g.build()}
+  if(kind==='noentry'){// Greek no-entry sign (red disc 0.6 m, white bar), faces +z, grey back; post top at 2.45 m
+    g.cyl(0,0,0,0.03,0.03,2.45,far?4:6,PCOL.galv,ML,!far);const R=0.3,N=far?10:20,cy=2.15,red=hexc('#c8102e');for(let k=0;k<N;k++){const a0=k/N*TAU,a1=(k+1)/N*TAU;
+      g.tri([0,cy,0.045],[Math.cos(a0)*R,cy+Math.sin(a0)*R,0.045],[Math.cos(a1)*R,cy+Math.sin(a1)*R,0.045],[0.5,0.5],[0,0],[1,0],red,W,0);
+      g.tri([0,cy,0.035],[Math.cos(a1)*R,cy+Math.sin(a1)*R,0.035],[Math.cos(a0)*R,cy+Math.sin(a0)*R,0.035],[0.5,0.5],[0,0],[1,0],hexc('#9aa0a5'),ML,0)}
+    g.box(0,cy,0.048,0.42,0.09,0.004,0,hexc('#f4f4f0'),W);return g.build()}
   if(kind==='scooter'){// parked 125 cc scooter, faces +z
     const body=hexc('#d9d9d6'),blk=hexc('#18191a');g.cyl(0,0.24,0.62,0.24,0.24,0.09,10,blk,M,true);g.cyl(0,0.22,-0.58,0.22,0.22,0.09,10,blk,M,true);
     sqfrust(g,0,-0.25,0.32,0.62,0.17,0.19,body,W,0,0,1,0.45,0.4);g.box(0,0.75,-0.3,0.3,0.1,0.62,0,blk,M);g.box(0,0.42,0.18,0.3,0.12,0.42,0,body,W);sqfrust(g,0,0.5,0.45,1.0,0.2,0.16,body,W,0,0,1,0.1,0.08);
@@ -138,7 +148,7 @@ function propGeo(kind,far){const g=new GB(),M=RECT[T.metal],ML=RECT[T.metalL],W=
    PPOOL[kind] = {mat: Float32Array(16·n) world matrices, xz: Float32Array(2·n), n, near: InstancedMesh, far: InstancedMesh|null, dN, dF, cast}
    updatePropLOD(cx,cz) copies the instances within dN into `near` and those within dF into `far`. */
 const PPOOL={};
-const PROP_D={lampP:[100,220],lampC:[90,200],bollardC:[55,120],lamp0:[95,210],lamp0D:[95,210],lampD:[95,210],bollardY:[55,120],lamp1:[95,210],lamp2:[120,240],bollard:[55,120],bollardB:[55,120],bench:[60,150],basket:[50,120],bin:[70,170],recycle:[70,170],signal:[110,220],stopsign:[80,0],scooter:[60,0],solar:[0,200],ac:[0,170]};
+const PROP_D={lampP:[100,220],lampC:[90,200],bollardC:[55,120],lamp0:[95,210],lamp0D:[95,210],lampD:[95,210],bollardY:[55,120],lamp1:[95,210],lamp2:[120,240],bollard:[55,120],bollardB:[55,120],bench:[60,150],basket:[50,120],bin:[70,170],recycle:[70,170],signal:[110,220],stopsign:[80,0],oneway:[70,140],noentry:[70,140],scooter:[60,0],solar:[0,200],ac:[0,170]};
 function propPool(kind,list,cast){if(!list.length)return;const n=list.length,mat=new Float32Array(n*16),xz=new Float32Array(n*2),m=new THREE.Matrix4(),q=new THREE.Quaternion(),pv=new THREE.Vector3(),sv=new THREE.Vector3(1,1,1),Y=new THREE.Vector3(0,1,0);
   list.forEach((p,i)=>{q.setFromAxisAngle(Y,p[3]||0);pv.set(p[0],p[1],p[2]);sv.setScalar(p[4]||1);m.compose(pv,q,sv);m.toArray(mat,i*16);xz[i*2]=p[0];xz[i*2+1]=p[2]});
   const d=PROP_D[kind]||[80,160],mk=geo=>{const im=new THREE.InstancedMesh(geo,MAT.atlas,n);im.count=0;im.frustumCulled=false;im.receiveShadow=false;im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);im.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(n*3).fill(1),3);scene.add(im);return im};
@@ -186,7 +196,7 @@ void main(){vUv=uv;vec4 mv=viewMatrix*vec4(iPos,1.0);float d=-mv.z;vF=clamp(1.0-
     fragmentShader:`uniform float uNight;uniform vec3 uC;varying vec2 vUv;varying float vF;
 void main(){float r=length(vUv-0.5)*2.0;if(r>1.0)discard;float a=exp(-r*r*5.0)*0.75+exp(-r*r*40.0)*0.9;gl_FragColor=vec4(uC*a*uNight*vF,1.0);}`});
   haloMesh=new THREE.Mesh(g,m);haloMesh.frustumCulled=false;haloMesh.renderOrder=5;scene.add(haloMesh)}
-function buildProps(){const L={lamp0:[],lamp0D:[],lamp1:[],lamp2:[],lampP:[],lampC:[],lampD:[],bollard:[],bollardY:[],bollardB:[],bollardC:[],bench:[],basket:[],bin:[],recycle:[],signal:[],stopsign:[],scooter:[]};
+function buildProps(){const L={lamp0:[],lamp0D:[],lamp1:[],lamp2:[],lampP:[],lampC:[],lampD:[],bollard:[],bollardY:[],bollardB:[],bollardC:[],bench:[],basket:[],bin:[],recycle:[],signal:[],stopsign:[],oneway:[],noentry:[],scooter:[]};
   for(const l of MAP.lamps){const x=l[0]/10,z=l[1]/10;let k=lampStyle(x,z,l[2]);let yaw=hf(l[0]+l[1])*TAU;
     if(k==='lamp2'||k==='lampP'){if((l[2]|0)===2)yaw=l[3]+(l[4]>0?Math.PI:0);else{const q=typeof roadProj==='function'?roadProj(x,z,20,r=>r.ty<=5):null;if(q)yaw=Math.atan2(q.qx-x,q.qz-z)}yaw-=Math.PI/2}
     const dbl=k==='lamp0'&&lantern2(x,z);if(dbl){k='lamp0D';yaw=dbl.yaw}
@@ -202,6 +212,7 @@ function buildProps(){const L={lamp0:[],lamp0D:[],lamp1:[],lamp2:[],lampP:[],lam
     for(let s=S.s0+2;s<Ln-S.s1-2;s+=step){const x=S.a[0]+ux*s-uz*(-dm),z=S.a[1]+uz*s+ux*(-dm);
       const q=typeof roadProj==='function'?roadProj(x,z,6,r=>r.ty<=5&&r.name!==S.name):null;if(q&&Math.abs(q.t)<q.r.w/2+0.8)continue;
       if(MAP.lamps.some(l=>Math.hypot(l[0]/10-x,l[1]/10-z)<0.9))continue;L[bollardStyle(x,z)].push([x,groundY(x,z),z,0]);placed('bollard',x,z,'mirrored row (shared surface)','streets.json crossSection')}}
+  researchBollards(L);
   // benches face the nearest walkway (path, pavement or street); NPCs sit on them through SEATS (75_npc.js)
   for(const b of MAP.props.bench){const x=b[0]/10,z=b[1]/10;let yaw=hf(b[0])*TAU;if(typeof b[2]==='number')yaw=b[2];else{const w=nearestWay(x,z,30);if(w){if(w.d>0.4)yaw=Math.atan2(w.x-x,w.z-z);else yaw=Math.atan2(-w.tz,w.tx)}}
     L.bench.push([x,groundY(x,z),z,yaw]);addSeg(x-Math.cos(yaw)*0.9,z+Math.sin(yaw)*0.9,x+Math.cos(yaw)*0.9,z-Math.sin(yaw)*0.9,'p');placed('bench',x,z,'','map.props.bench');
@@ -220,6 +231,7 @@ function buildProps(){const L={lamp0:[],lamp0D:[],lamp1:[],lamp2:[],lampP:[],lam
     const yaw=Math.atan2(-dx*sd,-dz*sd);L.signal.push([px,groundY(px,pz),pz,yaw]);LENS.push({x:px,z:pz,y:groundY(px,pz)+3.25,yaw,ang,group:null});addBoxC(px,pz,0.12,'p')}}
   for(const s of MAP.props.stop){const x=s[0]/10,z=s[1]/10,ang=s[2],w=s[3];const px=x-Math.sin(ang)*(w/2+0.8),pz=z+Math.cos(ang)*(w/2+0.8);const nx=-Math.cos(ang),nz=-Math.sin(ang);L.stopsign.push([px,groundY(px,pz),pz,Math.atan2(nx,nz)]);
     const ch=chunkAt(px,pz);signAt(ch,px+nx*0.052,groundY(px,pz)+2.2,pz+nz*0.052,nx,nz,0.56,0.56,null,0,stopSlot());addBoxC(px,pz,0.06,'p');placed('stop_sign',x,z,'','map.props.stop')}
+  if(typeof roadPoint==='function'&&typeof ROADS!=='undefined')oneWaySigns(L);
   overheadCables(L.lampP);
   for(const k in L)if(L[k].length)propPool(k,L[k],k.startsWith('lamp')||k==='signal'||k==='bench');
   try{buildLampHalos(L)}catch(e){console.warn('lamp halos',e)}
@@ -230,6 +242,50 @@ function buildProps(){const L={lamp0:[],lamp0D:[],lamp1:[],lamp2:[],lampP:[],lam
   LENS.forEach((l,i)=>{for(let k=0;k<3;k++){const fx=Math.sin(l.yaw),fz=Math.cos(l.yaw);m.makeTranslation(l.x+fx*0.13,l.y+0.3-k*0.3,l.z+fz*0.13);lensMesh.setMatrixAt(i*3+k,m);lensMesh.setColorAt(i*3+k,new THREE.Color(0x222222))}});lensMesh.count=LENS.length*3;lensMesh.frustumCulled=false;scene.add(lensMesh);
   // group lenses into junctions (signals within 35 m share one cycle)
   const groups=[];for(const l of LENS){let g=groups.find(g=>Math.hypot(g.x-l.x,g.z-l.z)<35);if(!g){g={x:l.x,z:l.z,ang:l.ang,off:hf(groups.length*97)*30};groups.push(g)}l.group=g;l.axis=Math.abs(Math.cos(l.ang-g.ang))>0.7?0:1}SIGNALS=groups}
+/* One-way streets (OSM oneway on the map road): where the street is ENTERED, a blue one-way plate on the right-hand corner (arrow along the traffic, read by the
+   cross traffic); where it is LEFT, a red no-entry disc on the wrong-way driver's right. Greek road-sign practice; the positions are generated from the street
+   graph (junction + 1.2 m clear of the cross street), not surveyed. Logged in ROADMARKS (k 'sign_oneway' / 'sign_noentry') for tools/streets/verify.js. */
+function oneWaySigns(L){let n=0;const K=p=>Math.round(p[0]*2)+','+Math.round(p[1]*2),V=new Map();
+  for(const r of ROADS){if(!r.fr||r.ty>5)continue;for(const p of r.ps){const k=K(p);let a=V.get(k);if(!a)V.set(k,a=[]);a.push(r)}}
+  // an end of a one-way road is a real entry/exit when another car road with a DIFFERENT name meets it there (not a continuation of the same street, not a dead end)
+  const meets=(r,p)=>{const a=V.get(K(p))||[];let w=0,other=false;for(const q of a)if(q!==r){if(q.name!==r.name)other=true;w=Math.max(w,q.w/2)}return other?w:0};
+  for(const r of ROADS){if(!r.fr||!r.ow||r.ty<1||r.ty>5||r.fr.L<10)continue;const Ln=r.fr.L,hw=r.w/2,P0=r.ps[0],P1=r.ps[r.ps.length-1];
+    const put=(s,side,kind)=>{if(s<0.5||s>Ln-0.5)return false;if(typeof xclear==='function'&&!xclear(r,s,1.6))return false;const a=roadPoint(r,Math.max(0,s-0.5),0),b=roadPoint(r,Math.min(Ln,s+0.5),0);const dx=b[0]-a[0],dz=b[2]-a[2],l=Math.hypot(dx,dz)||1,ux=dx/l,uz=dz/l;
+      for(const dt of[0.45,0.3,0.75]){const p=roadPoint(r,s,side*(hw+dt)),x=p[0],z=p[2];if(lvl(x,z)>0.45||collide({x,z},0.2,null))continue;
+        L[kind].push([x,groundY(x,z),z,kind==='oneway'?Math.atan2(-uz,ux):Math.atan2(ux,uz)]);addBoxC(x,z,0.05,'p');placed(kind==='oneway'?'oneway_sign':'noentry_sign',x,z,r.name||'','oneway road (generated)');
+        if(typeof rmark==='function')rmark(kind==='oneway'?'sign_oneway':'sign_noentry',r,s,side*(hw+dt));n++;return true}return false};
+    // tries the right-hand kerb first, then the left, stepping 1.5 m further from the junction when the kerb is blocked
+    const tryAt=(s0,dir,first,kind)=>{for(let k=0;k<4;k++){const s=s0+dir*k*1.5;if(put(s,first,kind)||put(s,-first,kind))return true}return false};
+    // anywhere in the playable area, not only the detailed focus (Dionysou, Kyprou, Georganta enter from streets at the focus edge)
+    const here=p=>inFocus(p[0],p[1])||(typeof inPlay==='function'&&inPlay(p[0],p[1]));
+    if(here(P0)){const w=meets(r,P0);if(w)tryAt(w+1.2,1,1,'oneway')}
+    if(Ln>20&&here(P1)){const w=meets(r,P1);if(w)tryAt(Ln-w-1.2,-1,-1,'noentry')}
+    // Greek practice: the plate is repeated at every intersection along the street, on the corner past the cross street (traffic turning in sees it)
+    if(r.jn)for(const j of r.jn){if(!j.xhw||j.s<6||j.s>Ln-6)continue;const q=roadPoint(r,j.s,0);if(here([q[0],q[2]]))tryAt(j.s+j.xhw+1.2,1,1,'oneway')}}
+  return n}
+/* which side of its street a kerb point is on, as a compass word (north = −z) */
+function kerbDir(ox,oz){return Math.abs(oz)>=Math.abs(ox)?(oz<0?'north':'south'):(ox>0?'east':'west')}
+function sideAllowed(text,dir){if(!text||/both/i.test(text))return true;if(!/north|south|east|west/i.test(text))return true;return new RegExp(dir+'\\s+(kerb|sidewalk|side)(?!\\s+not)','i').test(text)}
+/* research lamps side (streets.json segments[].lampsSeg.side, e.g. Kassaveti east "south sidewalk", photo r16): a generated map lamp on the other side is dropped */
+function lampWrongSide(x,z){const sp=specOf(x,z,16),side=sp&&sp.lamps&&sp.lamps.side;if(!side||/both/i.test(side))return false;const nm=streetAt(x,z,16);if(!nm)return false;
+  const q=roadProj(x,z,16,r=>r.ty<=5&&r.name===nm);if(!q)return false;return !sideAllowed(side,kerbDir(x-q.qx,z-q.qz))}
+/* research bollard rows (streets.json segments[].bollardsSeg with an explicit side, e.g. Kassaveti m/e "both kerbs" every 2.4 m, photo r16): where the map
+   generated no bollards along a kerb the research names, the row is filled at the researched spacing 0.3 m behind the kerb (the build-out kerb where there is one);
+   skips junctions, crossings, driveways, bus stops, parking sides, lamps, trees and anything solid. PLACED source 'streets.json bollardsSeg'. */
+function researchBollards(L){if(typeof ROADS==='undefined'||typeof roadPoint!=='function'||typeof streetSpecAt!=='function')return 0;let n=0;const G=new Map(),key=(x,z)=>Math.floor(x/4)*8192+Math.floor(z/4);
+  const add=(x,z,k)=>{const g=key(x,z);let a=G.get(g);if(!a)G.set(g,a=[]);a.push([x,z,k])},near=(x,z,d,k)=>{for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const a=G.get(key(x+i*4,z+j*4));if(a)for(const p of a)if((k===undefined||p[2]===k)&&Math.hypot(p[0]-x,p[1]-z)<d)return true}return false};
+  for(const b of MAP.bollards)add(b[0]/10,b[1]/10,0);for(const l of MAP.lamps)add(l[0]/10,l[1]/10,1);for(const t of MAP.street_trees)add(t[0]/10,t[1]/10,2);for(const b of MAP.props.bus||[])add(b[0]/10,b[1]/10,3);
+  const drv=(MAP.driveways||[]).map(d=>[d[0]/10,d[1]/10,(d[3]||3)/2+0.8]);
+  // every road of a street whose research has side-specific segments (in or out of the focus: Kassaveti east w742577734 is outside it but is photo r16)
+  const sided=new Set();for(const n in STREETS){const d=STREETS[n].data;if(d&&(d.segments||[]).some(g=>g.bollardsSeg&&g.bollardsSeg.side))sided.add(n)}
+  for(const r of ROADS){if(!r.fr||r.ty>5||!r.name||r.fr.L<8||!sided.has(r.name))continue;const Ln=r.fr.L;
+    for(const sd of[-1,1]){if(r.park&&r.park[sd])continue;for(let s=1.2;s<Ln-1.2;){const p0=roadPoint(r,s,0),sp=streetSpecAt(r.name,p0[0],p0[2]),seg=sp&&sp.seg,B=seg&&seg.bollardsSeg;
+        if(!B||!B.present||!(B.spacingM>0)||!B.side){s+=2;continue}const step=B.spacingM;
+        const ht=r.wMap&&typeof buildoutT==='function'?buildoutT(r,s):r.w/2,p=roadPoint(r,s,sd*(ht+0.3)),x=p[0],z=p[2];
+        if(sideAllowed(B.side,kerbDir(x-p0[0],z-p0[2]))&&jclear(r,s,3)&&xclear(r,s,2.2)&&lvl(x,z)>0.1&&!near(x,z,step*0.6,0)&&!near(x,z,0.9,1)&&!near(x,z,1.0,2)&&!near(x,z,8,3)&&!drv.some(d=>Math.hypot(d[0]-x,d[1]-z)<d[2])&&!collide({x,z},0.15,null)){
+          L[bollardStyle(x,z)].push([x,groundY(x,z),z,0]);add(x,z,0);addBoxC(x,z,0.06,'p');placed('bollard',x,z,'research row','streets.json bollardsSeg');n++}
+        s+=step}}}
+  return n}
 let _stopSlot=null;function stopSlot(){if(!_stopSlot)_stopSlot=newSlot('STOP','#c8102e','#fff','stop');return _stopSlot}
 function signalState(g,axis,t){const c=(t+g.off)%44;const ph=c<19?0:c<22?0.5:c<41?1:1.5;if(axis===0)return ph===0?'g':ph===0.5?'a':'r';return ph===1?'g':ph===1.5?'a':'r'}
 function updateLenses(t){if(!lensMesh||!LENS.length)return;const col=new THREE.Color();LENS.forEach((l,i)=>{const s=signalState(l.group,l.axis,t);lensMesh.setColorAt(i*3,col.setHex(s==='r'?0xff2a1a:0x2a0a08));lensMesh.setColorAt(i*3+1,col.setHex(s==='a'?0xffb400:0x2a2008));lensMesh.setColorAt(i*3+2,col.setHex(s==='g'?0x2aff7a:0x082a14))});lensMesh.instanceColor.needsUpdate=true}

@@ -1,0 +1,4263 @@
+{
+ "dir": "/tmp/claude-0/-home-user-roger-alerts/1b3b0d86-8923-5c5e-87ff-3268c67302f8/scratchpad/gk3",
+ "only": [
+  "ui",
+  "input",
+  "phys",
+  "cam"
+ ],
+ "ready_s": 43.275,
+ "params": {
+  "mini": {
+   "L": 3.62,
+   "W": 1.66,
+   "wb": 2.32,
+   "exotic": false,
+   "acc": 5.4,
+   "vmax_kmh": 158,
+   "brake": 11,
+   "grip": 1,
+   "steer": 0.66,
+   "mass": 950
+  },
+  "hatch": {
+   "L": 4.05,
+   "W": 1.75,
+   "wb": 2.56,
+   "exotic": false,
+   "acc": 6.5,
+   "vmax_kmh": 173,
+   "brake": 11,
+   "grip": 1,
+   "steer": 0.62,
+   "mass": 1200
+  },
+  "sedan": {
+   "L": 4.62,
+   "W": 1.78,
+   "wb": 2.68,
+   "exotic": false,
+   "acc": 6.2,
+   "vmax_kmh": 187,
+   "brake": 11,
+   "grip": 1,
+   "steer": 0.62,
+   "mass": 1350
+  },
+  "suv": {
+   "L": 4.42,
+   "W": 1.83,
+   "wb": 2.66,
+   "exotic": false,
+   "acc": 6,
+   "vmax_kmh": 180,
+   "brake": 11,
+   "grip": 1,
+   "steer": 0.62,
+   "mass": 1450
+  },
+  "van": {
+   "L": 4.98,
+   "W": 1.98,
+   "wb": 3,
+   "exotic": false,
+   "acc": 4.8,
+   "vmax_kmh": 151,
+   "brake": 11,
+   "grip": 0.9,
+   "steer": 0.58,
+   "mass": 1900
+  },
+  "ferrari": {
+   "L": 4.53,
+   "W": 1.94,
+   "wb": 2.65,
+   "exotic": true,
+   "acc": 11,
+   "vmax_kmh": 324,
+   "brake": 13.5,
+   "grip": 1.3,
+   "steer": 0.58,
+   "mass": 1485
+  },
+  "wedge": {
+   "L": 4.62,
+   "W": 2.03,
+   "wb": 2.7,
+   "exotic": true,
+   "acc": 11.5,
+   "vmax_kmh": 331,
+   "brake": 13,
+   "grip": 1.28,
+   "steer": 0.56,
+   "mass": 1575
+  },
+  "coupe": {
+   "L": 4.52,
+   "W": 1.85,
+   "wb": 2.45,
+   "exotic": true,
+   "acc": 10.2,
+   "vmax_kmh": 306,
+   "brake": 13,
+   "grip": 1.2,
+   "steer": 0.6,
+   "mass": 1480
+  },
+  "offroad": {
+   "L": 4.82,
+   "W": 1.93,
+   "wb": 2.89,
+   "exotic": true,
+   "acc": 8.6,
+   "vmax_kmh": 220,
+   "brake": 11,
+   "grip": 0.98,
+   "steer": 0.6,
+   "mass": 2560
+  },
+  "cabrio": {
+   "L": 4.6,
+   "W": 1.86,
+   "wb": 2.7,
+   "exotic": true,
+   "acc": 9.2,
+   "vmax_kmh": 274,
+   "brake": 12,
+   "grip": 1.14,
+   "steer": 0.6,
+   "mass": 1680
+  },
+  "scooter": {
+   "L": 1.95,
+   "W": 0.7,
+   "wb": 1.34,
+   "exotic": false,
+   "acc": 4.6,
+   "vmax_kmh": 104,
+   "brake": 9,
+   "grip": 1.05,
+   "steer": 0.5,
+   "mass": 260
+  },
+  "moto": {
+   "L": 2.1,
+   "W": 0.8,
+   "wb": 1.45,
+   "exotic": false,
+   "acc": 8.5,
+   "vmax_kmh": 223,
+   "brake": 11,
+   "grip": 1.1,
+   "steer": 0.48,
+   "mass": 380
+  },
+  "DRV": {
+   "h": 0.011111111111111112,
+   "auto": true,
+   "assistV": 16.7
+  },
+  "touchWindow": true,
+  "exoticsInWorld": [
+   {
+    "type": "ferrari",
+    "x": 100,
+    "z": 49
+   },
+   {
+    "type": "wedge",
+    "x": 195,
+    "z": 109
+   },
+   {
+    "type": "coupe",
+    "x": 696,
+    "z": -179
+   },
+   {
+    "type": "offroad",
+    "x": 758,
+    "z": -263
+   },
+   {
+    "type": "cabrio",
+    "x": -13,
+    "z": 91
+   }
+  ],
+  "carModes": {
+   "parked": 538,
+   "traffic": 11
+  }
+ },
+ "ui_landscape_844x390": {
+  "W": 844,
+  "H": 390,
+  "steerZone": "x<422 and y>109",
+  "rects": {
+   "bExit": {
+    "x": 654,
+    "y": 250,
+    "w": 54,
+    "h": 54,
+    "vis": true,
+    "pe": "auto"
+   },
+   "bHorn": {
+    "x": 718,
+    "y": 222,
+    "w": 54,
+    "h": 54,
+    "vis": true,
+    "pe": "auto"
+   },
+   "bHand": {
+    "x": 782,
+    "y": 220,
+    "w": 54,
+    "h": 54,
+    "vis": true,
+    "pe": "auto"
+   },
+   "bBrake": {
+    "x": 738,
+    "y": 284,
+    "w": 96,
+    "h": 96,
+    "vis": true,
+    "pe": "auto"
+   },
+   "bGas": {
+    "x": 658,
+    "y": 312,
+    "w": 70,
+    "h": 70,
+    "vis": true,
+    "pe": "auto"
+   },
+   "bUse": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "vis": false,
+    "pe": "auto"
+   },
+   "radar": {
+    "x": 10,
+    "y": 10,
+    "w": 118,
+    "h": 118,
+    "vis": true,
+    "pe": "auto"
+   },
+   "pauseBtn": {
+    "x": 790,
+    "y": 8,
+    "w": 44,
+    "h": 44,
+    "vis": true,
+    "pe": "auto"
+   },
+   "speedBox": {
+    "x": 407,
+    "y": 276,
+    "w": 30,
+    "h": 60,
+    "vis": true,
+    "pe": "none"
+   },
+   "joy": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "vis": false,
+    "pe": "none"
+   },
+   "where": {
+    "x": 12,
+    "y": 134,
+    "w": 260,
+    "h": 31,
+    "vis": true,
+    "pe": "none"
+   },
+   "toasts": {
+    "x": 12,
+    "y": 180,
+    "w": 0,
+    "h": 0,
+    "vis": false,
+    "pe": "none"
+   },
+   "objBox": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "vis": false,
+    "pe": "none"
+   }
+  },
+  "areaPct": {
+   "LOOK(camera)": 54,
+   "radar": 4.3,
+   "pauseBtn": 0.6,
+   "STEER": 35.2,
+   "bHorn": 0.7,
+   "bHand": 0.7,
+   "bExit": 0.7,
+   "bBrake": 1.7,
+   "bGas": 1.2,
+   "skip": 0.7
+  },
+  "padBox": {
+   "x": 626,
+   "y": 232,
+   "w": 210,
+   "h": 150
+  },
+  "padBoxPctThatRotatesCamera": 42.8,
+  "gaps_px": {
+   "gas_exit": 8,
+   "gas_brake": 10,
+   "brake_hand": 10,
+   "exit_horn": 10,
+   "horn_hand": 10
+  },
+  "thumbMissProbe": {
+   "8px_above_Gas": "LOOK(camera)",
+   "16px_above_Gas": "bExit",
+   "between_Gas_and_Brake": "LOOK(camera)",
+   "10px_left_of_Gas": "LOOK(camera)"
+  }
+ },
+ "ui_portrait_390x844": {
+  "W": 390,
+  "H": 844,
+  "steerZone": "x<195 and y>236",
+  "rects": {
+   "bExit": {
+    "x": 200,
+    "y": 704,
+    "w": 54,
+    "h": 54,
+    "vis": true,
+    "pe": "auto"
+   },
+   "bHorn": {
+    "x": 264,
+    "y": 676,
+    "w": 54,
+    "h": 54,
+    "vis": true,
+    "pe": "auto"
+   },
+   "bHand": {
+    "x": 328,
+    "y": 674,
+    "w": 54,
+    "h": 54,
+    "vis": true,
+    "pe": "auto"
+   },
+   "bBrake": {
+    "x": 284,
+    "y": 738,
+    "w": 96,
+    "h": 96,
+    "vis": true,
+    "pe": "auto"
+   },
+   "bGas": {
+    "x": 204,
+    "y": 766,
+    "w": 70,
+    "h": 70,
+    "vis": true,
+    "pe": "auto"
+   },
+   "bUse": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "vis": false,
+    "pe": "auto"
+   },
+   "radar": {
+    "x": 10,
+    "y": 10,
+    "w": 108,
+    "h": 108,
+    "vis": true,
+    "pe": "auto"
+   },
+   "pauseBtn": {
+    "x": 336,
+    "y": 8,
+    "w": 44,
+    "h": 44,
+    "vis": true,
+    "pe": "auto"
+   },
+   "speedBox": {
+    "x": 180,
+    "y": 604,
+    "w": 30,
+    "h": 60,
+    "vis": true,
+    "pe": "none"
+   },
+   "joy": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "vis": false,
+    "pe": "none"
+   },
+   "where": {
+    "x": 12,
+    "y": 124,
+    "w": 179,
+    "h": 31,
+    "vis": true,
+    "pe": "none"
+   },
+   "toasts": {
+    "x": 12,
+    "y": 258,
+    "w": 0,
+    "h": 0,
+    "vis": false,
+    "pe": "none"
+   },
+   "objBox": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "vis": false,
+    "pe": "none"
+   }
+  },
+  "areaPct": {
+   "LOOK(camera)": 53.9,
+   "radar": 3.5,
+   "pauseBtn": 0.6,
+   "STEER": 36.4,
+   "bHand": 0.7,
+   "bHorn": 0.7,
+   "bExit": 0.7,
+   "bBrake": 1.6,
+   "bGas": 1.2,
+   "skip": 0.7
+  },
+  "padBox": {
+   "x": 172,
+   "y": 686,
+   "w": 210,
+   "h": 150
+  },
+  "padBoxPctThatRotatesCamera": 33.3,
+  "gaps_px": {
+   "gas_exit": 8,
+   "gas_brake": 10,
+   "brake_hand": 10,
+   "exit_horn": 10,
+   "horn_hand": 10
+  },
+  "thumbMissProbe": {
+   "8px_above_Gas": "LOOK(camera)",
+   "16px_above_Gas": "bExit",
+   "between_Gas_and_Brake": "LOOK(camera)",
+   "10px_left_of_Gas": "STEER"
+  }
+ },
+ "input": {
+  "joyIdAfterThumbDown": 11,
+  "throttleIntentWithThumbDown": 1,
+  "curve": [
+   {
+    "dx_px": 0,
+    "jx": 0,
+    "afterDeadzoneAndCurve": 0
+   },
+   {
+    "dx_px": 3,
+    "jx": 0.05,
+    "afterDeadzoneAndCurve": 0
+   },
+   {
+    "dx_px": 5,
+    "jx": 0.084,
+    "afterDeadzoneAndCurve": 0.002
+   },
+   {
+    "dx_px": 8,
+    "jx": 0.134,
+    "afterDeadzoneAndCurve": 0.028
+   },
+   {
+    "dx_px": 10,
+    "jx": 0.167,
+    "afterDeadzoneAndCurve": 0.048
+   },
+   {
+    "dx_px": 15,
+    "jx": 0.251,
+    "afterDeadzoneAndCurve": 0.103
+   },
+   {
+    "dx_px": 20,
+    "jx": 0.334,
+    "afterDeadzoneAndCurve": 0.167
+   },
+   {
+    "dx_px": 30,
+    "jx": 0.502,
+    "afterDeadzoneAndCurve": 0.322
+   },
+   {
+    "dx_px": 40,
+    "jx": 0.669,
+    "afterDeadzoneAndCurve": 0.513
+   },
+   {
+    "dx_px": 50,
+    "jx": 0.836,
+    "afterDeadzoneAndCurve": 0.741
+   },
+   {
+    "dx_px": 60,
+    "jx": 1,
+    "afterDeadzoneAndCurve": 1
+   },
+   {
+    "dx_px": 70,
+    "jx": 1,
+    "afterDeadzoneAndCurve": 1
+   },
+   {
+    "dx_px": 90,
+    "jx": 1,
+    "afterDeadzoneAndCurve": 1
+   },
+   {
+    "dx_px": 120,
+    "jx": 1,
+    "afterDeadzoneAndCurve": 1
+   }
+  ],
+  "joyBaseXafterDrag": 260,
+  "jxAfterComingBack70px": -0.5,
+  "afterLift": {
+   "jx": 0,
+   "joy": null,
+   "throttle": 0
+  },
+  "touchInTopLeftBand": {
+   "becameSteer": false,
+   "becameLook": true
+  },
+  "missGasBy10px_roll30px": {
+   "becameLook": true,
+   "camYawChangeDeg": 9.5,
+   "autoFollowPausedFor_s": 1.5
+  },
+  "autoThrottleSetting": true
+ },
+ "accel_hatch": {
+  "type": "hatch",
+  "t30": 1.3,
+  "d30": 5.5,
+  "t50": 2.27,
+  "d50": 16.5,
+  "t80": 3.73,
+  "d80": 43.5,
+  "t100": 4.77,
+  "d100": 69.5,
+  "t150": 8.17,
+  "d150": 189.3,
+  "kmh_every_2s": [
+   46,
+   85,
+   121,
+   148,
+   169,
+   176,
+   176,
+   176,
+   176,
+   176
+  ],
+  "kmh_after_metres": {
+   "25": 63,
+   "40": 78,
+   "60": 94,
+   "80": 107,
+   "120": 127
+  }
+ },
+ "accel_ferrari": {
+  "type": "ferrari",
+  "t30": 0.77,
+  "d30": 3.3,
+  "t50": 1.3,
+  "d50": 9.4,
+  "t80": 2.13,
+  "d80": 24.6,
+  "t100": 2.67,
+  "d100": 38,
+  "t150": 4.17,
+  "d150": 90.2,
+  "kmh_every_2s": [
+   75,
+   145,
+   202,
+   251,
+   287,
+   315,
+   330,
+   330,
+   330,
+   0
+  ],
+  "kmh_after_metres": {
+   "25": 81,
+   "40": 104,
+   "60": 124,
+   "80": 143,
+   "120": 171
+  }
+ },
+ "accel_suv": {
+  "type": "suv",
+  "t30": 1.4,
+  "d30": 5.9,
+  "t50": 2.43,
+  "d50": 17.5,
+  "t80": 4.03,
+  "d80": 46.7,
+  "t100": 5.2,
+  "d100": 76.2,
+  "t150": 8.8,
+  "d150": 203.5,
+  "kmh_every_2s": [
+   42,
+   80,
+   114,
+   142,
+   163,
+   180,
+   184,
+   184,
+   184,
+   184
+  ],
+  "kmh_after_metres": {
+   "25": 60,
+   "40": 74,
+   "60": 91,
+   "80": 103,
+   "120": 122
+  }
+ },
+ "stop_hatch": {
+  "type": "hatch",
+  "lift_30": {
+   "s": 3.13,
+   "m": 12.9
+  },
+  "brake_30": {
+   "s": 0.93,
+   "m": 3.1
+  },
+  "brakeWithThumb_30": {
+   "s": 0.93,
+   "m": 3.1
+  },
+  "lift_50": {
+   "s": 5.13,
+   "m": 35.2
+  },
+  "brake_50": {
+   "s": 1.43,
+   "m": 8.7
+  },
+  "brakeWithThumb_50": {
+   "s": 1.43,
+   "m": 8.7
+  },
+  "brakeHeld4s_from30": {
+   "stopAt_s": 0.93,
+   "kmh_trace": [
+    [
+     0,
+     28.7
+    ],
+    [
+     0.5,
+     11.5
+    ],
+    [
+     0.5,
+     10.2
+    ],
+    [
+     0.5,
+     8.9
+    ],
+    [
+     1,
+     -0.3
+    ],
+    [
+     1,
+     -0.8
+    ],
+    [
+     1,
+     -1.3
+    ],
+    [
+     1.5,
+     -7.3
+    ],
+    [
+     1.5,
+     -7.8
+    ],
+    [
+     1.5,
+     -8.3
+    ],
+    [
+     2,
+     -14.4
+    ],
+    [
+     2,
+     -14.8
+    ],
+    [
+     2,
+     -15.3
+    ],
+    [
+     2.5,
+     -21.4
+    ],
+    [
+     2.5,
+     -21.8
+    ],
+    [
+     2.5,
+     -22.3
+    ],
+    [
+     3,
+     -25.2
+    ],
+    [
+     3,
+     -25.2
+    ],
+    [
+     3,
+     -25.2
+    ],
+    [
+     3.5,
+     -25.2
+    ],
+    [
+     3.5,
+     -25.2
+    ],
+    [
+     3.5,
+     -25.2
+    ],
+    [
+     4,
+     -25.3
+    ],
+    [
+     4,
+     -25.3
+    ]
+   ],
+   "endKmh": -25.3,
+   "note": "negative = reversing"
+  }
+ },
+ "stop_ferrari": {
+  "type": "ferrari",
+  "lift_30": {
+   "s": 3.13,
+   "m": 12.9
+  },
+  "brake_30": {
+   "s": 0.8,
+   "m": 2.6
+  },
+  "brakeWithThumb_30": {
+   "s": 0.8,
+   "m": 2.6
+  },
+  "lift_50": {
+   "s": 5.13,
+   "m": 35.2
+  },
+  "brake_50": {
+   "s": 1.2,
+   "m": 7.1
+  },
+  "brakeWithThumb_50": {
+   "s": 1.2,
+   "m": 7.1
+  },
+  "brakeHeld4s_from30": {
+   "stopAt_s": 0.8,
+   "kmh_trace": [
+    [
+     0,
+     28.4
+    ],
+    [
+     0.5,
+     7.3
+    ],
+    [
+     0.5,
+     5.7
+    ],
+    [
+     0.5,
+     4.1
+    ],
+    [
+     1,
+     -3.8
+    ],
+    [
+     1,
+     -4.6
+    ],
+    [
+     1,
+     -5.4
+    ],
+    [
+     1.5,
+     -15.7
+    ],
+    [
+     1.5,
+     -16.5
+    ],
+    [
+     1.5,
+     -17.3
+    ],
+    [
+     2,
+     -25.4
+    ],
+    [
+     2,
+     -25.4
+    ],
+    [
+     2,
+     -25.4
+    ],
+    [
+     2.5,
+     -25.4
+    ],
+    [
+     2.5,
+     -25.4
+    ],
+    [
+     2.5,
+     -25.4
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3.5,
+     0
+    ],
+    [
+     3.5,
+     0
+    ],
+    [
+     3.5,
+     0
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     0
+    ]
+   ],
+   "endKmh": 0,
+   "note": "negative = reversing"
+  }
+ },
+ "lockWithThumb_hatch": {
+  "type": "hatch",
+  "jx": 1,
+  "trace": [
+   {
+    "t": 1,
+    "kmh": 23,
+    "R": 4.6,
+    "steerDeg": 30.7
+   },
+   {
+    "t": 2,
+    "kmh": 46,
+    "R": 14.9,
+    "steerDeg": 26.1
+   },
+   {
+    "t": 3,
+    "kmh": 66,
+    "R": 31.8,
+    "steerDeg": 21.7
+   },
+   {
+    "t": 4,
+    "kmh": 85,
+    "R": 53.1,
+    "steerDeg": 17.8
+   },
+   {
+    "t": 5,
+    "kmh": 105,
+    "R": 80,
+    "steerDeg": 13.8
+   },
+   {
+    "t": 6,
+    "kmh": 121,
+    "R": 106.6,
+    "steerDeg": 10.5
+   },
+   {
+    "t": 7,
+    "kmh": 135,
+    "R": 135.4,
+    "steerDeg": 8.5
+   },
+   {
+    "t": 8,
+    "kmh": 148,
+    "R": 162.3,
+    "steerDeg": 8.5
+   },
+   {
+    "t": 9,
+    "kmh": 160,
+    "R": 189.1,
+    "steerDeg": 8.5
+   },
+   {
+    "t": 10,
+    "kmh": 169,
+    "R": 213.3,
+    "steerDeg": 8.5
+   }
+  ]
+ },
+ "lockWithThumb_ferrari": {
+  "type": "ferrari",
+  "jx": 1,
+  "trace": [
+   {
+    "t": 1,
+    "kmh": 39,
+    "R": 8.2,
+    "steerDeg": 25.6
+   },
+   {
+    "t": 2,
+    "kmh": 75,
+    "R": 30.6,
+    "steerDeg": 18.7
+   },
+   {
+    "t": 3,
+    "kmh": 112,
+    "R": 68.9,
+    "steerDeg": 11.5
+   },
+   {
+    "t": 4,
+    "kmh": 145,
+    "R": 116.6,
+    "steerDeg": 8
+   },
+   {
+    "t": 5,
+    "kmh": 175,
+    "R": 171.5,
+    "steerDeg": 8
+   },
+   {
+    "t": 6,
+    "kmh": 202,
+    "R": 231.2,
+    "steerDeg": 8
+   },
+   {
+    "t": 7,
+    "kmh": 229,
+    "R": 298,
+    "steerDeg": 8
+   },
+   {
+    "t": 8,
+    "kmh": 251,
+    "R": 357.7,
+    "steerDeg": 8
+   },
+   {
+    "t": 9,
+    "kmh": 269,
+    "R": 415.1,
+    "steerDeg": 8
+   },
+   {
+    "t": 10,
+    "kmh": 287,
+    "R": 471.8,
+    "steerDeg": 8
+   }
+  ]
+ },
+ "lockWithThumb_hatch_half": {
+  "type": "hatch",
+  "jx": 0.5,
+  "trace": [
+   {
+    "t": 1,
+    "kmh": 23,
+    "R": 15.9,
+    "steerDeg": 9.8
+   },
+   {
+    "t": 2,
+    "kmh": 46,
+    "R": 17.9,
+    "steerDeg": 8.3
+   },
+   {
+    "t": 3,
+    "kmh": 66,
+    "R": 31.8,
+    "steerDeg": 7
+   },
+   {
+    "t": 4,
+    "kmh": 85,
+    "R": 53.1,
+    "steerDeg": 5.7
+   },
+   {
+    "t": 5,
+    "kmh": 105,
+    "R": 80,
+    "steerDeg": 4.4
+   },
+   {
+    "t": 6,
+    "kmh": 121,
+    "R": 106.6,
+    "steerDeg": 3.3
+   },
+   {
+    "t": 7,
+    "kmh": 135,
+    "R": 135.4,
+    "steerDeg": 2.7
+   },
+   {
+    "t": 8,
+    "kmh": 148,
+    "R": 162.3,
+    "steerDeg": 2.7
+   },
+   {
+    "t": 9,
+    "kmh": 160,
+    "R": 189.1,
+    "steerDeg": 2.7
+   },
+   {
+    "t": 10,
+    "kmh": 169,
+    "R": 213.3,
+    "steerDeg": 2.7
+   }
+  ]
+ },
+ "radius_hatch": [
+  {
+   "kmh": 10,
+   "jx": 1,
+   "R_m": 3.7,
+   "kerbToKerb_m": 9.1,
+   "steerDeg": 33.3,
+   "latG": 0.21
+  },
+  {
+   "kmh": 20,
+   "jx": 1,
+   "R_m": 4.1,
+   "kerbToKerb_m": 10,
+   "steerDeg": 31.3,
+   "latG": 0.77
+  },
+  {
+   "kmh": 30,
+   "jx": 1,
+   "R_m": 6.8,
+   "kerbToKerb_m": 15.4,
+   "steerDeg": 29.2,
+   "latG": 1.04
+  },
+  {
+   "kmh": 40,
+   "jx": 1,
+   "R_m": 12.1,
+   "kerbToKerb_m": 25.9,
+   "steerDeg": 27.1,
+   "latG": 1.04
+  },
+  {
+   "kmh": 50,
+   "jx": 1,
+   "R_m": 18.8,
+   "kerbToKerb_m": 39.4,
+   "steerDeg": 25,
+   "latG": 1.04
+  },
+  {
+   "kmh": 70,
+   "jx": 1,
+   "R_m": 36.8,
+   "kerbToKerb_m": 75.4,
+   "steerDeg": 20.8,
+   "latG": 1.05
+  },
+  {
+   "kmh": 10,
+   "jx": 0.5,
+   "R_m": 12.9,
+   "kerbToKerb_m": 27.5,
+   "steerDeg": 10.7,
+   "latG": 0.06
+  },
+  {
+   "kmh": 20,
+   "jx": 0.5,
+   "R_m": 14.1,
+   "kerbToKerb_m": 30,
+   "steerDeg": 10,
+   "latG": 0.22
+  },
+  {
+   "kmh": 30,
+   "jx": 0.5,
+   "R_m": 15.3,
+   "kerbToKerb_m": 32.3,
+   "steerDeg": 9.3,
+   "latG": 0.46
+  }
+ ],
+ "radius_ferrari": [
+  {
+   "kmh": 10,
+   "jx": 1,
+   "R_m": 4,
+   "kerbToKerb_m": 10,
+   "steerDeg": 31.1,
+   "latG": 0.2
+  },
+  {
+   "kmh": 20,
+   "jx": 1,
+   "R_m": 4.5,
+   "kerbToKerb_m": 11,
+   "steerDeg": 29.2,
+   "latG": 0.7
+  },
+  {
+   "kmh": 30,
+   "jx": 1,
+   "R_m": 5.3,
+   "kerbToKerb_m": 12.5,
+   "steerDeg": 27.2,
+   "latG": 1.34
+  },
+  {
+   "kmh": 40,
+   "jx": 1,
+   "R_m": 9.3,
+   "kerbToKerb_m": 20.6,
+   "steerDeg": 25.3,
+   "latG": 1.35
+  },
+  {
+   "kmh": 50,
+   "jx": 1,
+   "R_m": 14.5,
+   "kerbToKerb_m": 31,
+   "steerDeg": 23.3,
+   "latG": 1.35
+  },
+  {
+   "kmh": 70,
+   "jx": 1,
+   "R_m": 28.4,
+   "kerbToKerb_m": 58.8,
+   "steerDeg": 19.4,
+   "latG": 1.36
+  },
+  {
+   "kmh": 10,
+   "jx": 0.5,
+   "R_m": 13.8,
+   "kerbToKerb_m": 29.5,
+   "steerDeg": 10,
+   "latG": 0.06
+  },
+  {
+   "kmh": 20,
+   "jx": 0.5,
+   "R_m": 15.4,
+   "kerbToKerb_m": 32.7,
+   "steerDeg": 9.3,
+   "latG": 0.2
+  },
+  {
+   "kmh": 30,
+   "jx": 0.5,
+   "R_m": 16.7,
+   "kerbToKerb_m": 35.4,
+   "steerDeg": 8.7,
+   "latG": 0.42
+  }
+ ],
+ "stepSteer_hatch": [
+  {
+   "kmh": 15,
+   "jx": 1,
+   "yawRate_ss": 1.068,
+   "steerDeg_ss": 32.3,
+   "t10": 0.07,
+   "t50": 0.17,
+   "t90": 0.37,
+   "release_t10": 0.27,
+   "headingAfterRelease_deg": 7.3
+  },
+  {
+   "kmh": 30,
+   "jx": 1,
+   "yawRate_ss": 1.225,
+   "steerDeg_ss": 29.2,
+   "t10": 0.07,
+   "t50": 0.13,
+   "t90": 0.3,
+   "release_t10": 0.3,
+   "headingAfterRelease_deg": 10
+  },
+  {
+   "kmh": 50,
+   "jx": 1,
+   "yawRate_ss": 0.738,
+   "steerDeg_ss": 25,
+   "t10": 0.03,
+   "t50": 0.1,
+   "t90": 0.27,
+   "release_t10": 0.33,
+   "headingAfterRelease_deg": 7.8
+  },
+  {
+   "kmh": 80,
+   "jx": 1,
+   "yawRate_ss": 0.462,
+   "steerDeg_ss": 18.8,
+   "t10": 0.03,
+   "t50": 0.1,
+   "t90": 0.3,
+   "release_t10": 0.4,
+   "headingAfterRelease_deg": 6.2
+  },
+  {
+   "kmh": 30,
+   "jx": 0.4,
+   "yawRate_ss": 0.378,
+   "steerDeg_ss": 6.5,
+   "t10": 0.07,
+   "t50": 0.17,
+   "t90": 0.33,
+   "release_t10": 0.27,
+   "headingAfterRelease_deg": 2.6
+  }
+ ],
+ "stepSteer_ferrari": [
+  {
+   "kmh": 15,
+   "jx": 1,
+   "yawRate_ss": 0.972,
+   "steerDeg_ss": 30.1,
+   "t10": 0.07,
+   "t50": 0.17,
+   "t90": 0.37,
+   "release_t10": 0.27,
+   "headingAfterRelease_deg": 6.6
+  },
+  {
+   "kmh": 30,
+   "jx": 1,
+   "yawRate_ss": 1.582,
+   "steerDeg_ss": 27.2,
+   "t10": 0.07,
+   "t50": 0.17,
+   "t90": 0.33,
+   "release_t10": 0.27,
+   "headingAfterRelease_deg": 11.4
+  },
+  {
+   "kmh": 50,
+   "jx": 1,
+   "yawRate_ss": 0.955,
+   "steerDeg_ss": 23.3,
+   "t10": 0.07,
+   "t50": 0.1,
+   "t90": 0.27,
+   "release_t10": 0.33,
+   "headingAfterRelease_deg": 9.2
+  },
+  {
+   "kmh": 80,
+   "jx": 1,
+   "yawRate_ss": 0.599,
+   "steerDeg_ss": 17.5,
+   "t10": 0.03,
+   "t50": 0.1,
+   "t90": 0.3,
+   "release_t10": 0.4,
+   "headingAfterRelease_deg": 7.4
+  },
+  {
+   "kmh": 30,
+   "jx": 0.4,
+   "yawRate_ss": 0.346,
+   "steerDeg_ss": 6.1,
+   "t10": 0.07,
+   "t50": 0.17,
+   "t90": 0.33,
+   "release_t10": 0.27,
+   "headingAfterRelease_deg": 2.3
+  }
+ ],
+ "fps_hatch": [
+  {
+   "mode": "1/120",
+   "x": -108.42,
+   "z": 239.9,
+   "yawDeg": -16.66,
+   "kmh": 169.43
+  },
+  {
+   "mode": "1/60",
+   "x": -108.47,
+   "z": 239.9,
+   "yawDeg": -16.7,
+   "kmh": 169.43
+  },
+  {
+   "mode": "1/30",
+   "x": -108.55,
+   "z": 239.88,
+   "yawDeg": -16.76,
+   "kmh": 169.4
+  },
+  {
+   "mode": "1/20",
+   "x": -108.41,
+   "z": 240.4,
+   "yawDeg": -16.75,
+   "kmh": 169.56
+  },
+  {
+   "mode": "0.05 (game clamp)",
+   "x": -108.41,
+   "z": 240.4,
+   "yawDeg": -16.75,
+   "kmh": 169.56
+  },
+  {
+   "mode": "jitter 16-50 ms",
+   "x": -105.98,
+   "z": 241.37,
+   "yawDeg": -15.84,
+   "kmh": 169.51
+  }
+ ],
+ "fps_ferrari": [
+  {
+   "mode": "1/120",
+   "x": -142.67,
+   "z": 425.97,
+   "yawDeg": -12.41,
+   "kmh": 287.45
+  },
+  {
+   "mode": "1/60",
+   "x": -142.99,
+   "z": 425.87,
+   "yawDeg": -12.48,
+   "kmh": 287.45
+  },
+  {
+   "mode": "1/30",
+   "x": -143.03,
+   "z": 425.81,
+   "yawDeg": -12.53,
+   "kmh": 287.35
+  },
+  {
+   "mode": "1/20",
+   "x": -143.18,
+   "z": 426.69,
+   "yawDeg": -12.54,
+   "kmh": 287.83
+  },
+  {
+   "mode": "0.05 (game clamp)",
+   "x": -143.18,
+   "z": 426.69,
+   "yawDeg": -12.54,
+   "kmh": 287.83
+  },
+  {
+   "mode": "jitter 16-50 ms",
+   "x": -139.8,
+   "z": 427.5,
+   "yawDeg": -11.86,
+   "kmh": 287.67
+  }
+ ],
+ "wall_hatch": [
+  {
+   "type": "hatch",
+   "deg": 10,
+   "kmh": 30,
+   "react": "hold thumb, stick straight",
+   "hits": 0,
+   "maxImpact": 0,
+   "hpLeft": 100,
+   "endKmh": 121,
+   "slidAlongWall_m": 106.8,
+   "headingChangeDeg": 10,
+   "unstuck": 0,
+   "trace": [
+    [
+     0.5,
+     41,
+     0
+    ],
+    [
+     1,
+     51,
+     0
+    ],
+    [
+     1.5,
+     39,
+     8
+    ],
+    [
+     2,
+     46,
+     10
+    ],
+    [
+     2.5,
+     57,
+     10
+    ],
+    [
+     3,
+     68,
+     10
+    ],
+    [
+     3.5,
+     78,
+     10
+    ],
+    [
+     4,
+     86,
+     10
+    ],
+    [
+     4.5,
+     96,
+     10
+    ],
+    [
+     5,
+     106,
+     10
+    ],
+    [
+     5.5,
+     113,
+     10
+    ],
+    [
+     6,
+     121,
+     10
+    ]
+   ]
+  },
+  {
+   "type": "hatch",
+   "deg": 25,
+   "kmh": 30,
+   "react": "hold thumb, stick straight",
+   "hits": 1,
+   "maxImpact": 6,
+   "hpLeft": 90,
+   "endKmh": 106,
+   "slidAlongWall_m": 81.2,
+   "headingChangeDeg": 25,
+   "unstuck": 0,
+   "trace": [
+    [
+     0.5,
+     41,
+     0
+    ],
+    [
+     1,
+     36,
+     2
+    ],
+    [
+     1.5,
+     19,
+     19
+    ],
+    [
+     2,
+     27,
+     24
+    ],
+    [
+     2.5,
+     37,
+     25
+    ],
+    [
+     3,
+     47,
+     25
+    ],
+    [
+     3.5,
+     57,
+     25
+    ],
+    [
+     4,
+     68,
+     25
+    ],
+    [
+     4.5,
+     78,
+     25
+    ],
+    [
+     5,
+     87,
+     25
+    ],
+    [
+     5.5,
+     97,
+     25
+    ],
+    [
+     6,
+     106,
+     25
+    ]
+   ]
+  },
+  {
+   "type": "hatch",
+   "deg": 45,
+   "kmh": 30,
+   "react": "hold thumb, stick straight",
+   "hits": 2,
+   "maxImpact": 9.9,
+   "hpLeft": 79,
+   "endKmh": 91,
+   "slidAlongWall_m": 60,
+   "headingChangeDeg": 45,
+   "unstuck": 0,
+   "trace": [
+    [
+     0.5,
+     41,
+     0
+    ],
+    [
+     1,
+     13,
+     7
+    ],
+    [
+     1.5,
+     8,
+     25
+    ],
+    [
+     2,
+     13,
+     37
+    ],
+    [
+     2.5,
+     21,
+     42
+    ],
+    [
+     3,
+     31,
+     45
+    ],
+    [
+     3.5,
+     42,
+     45
+    ],
+    [
+     4,
+     51,
+     45
+    ],
+    [
+     4.5,
+     62,
+     45
+    ],
+    [
+     5,
+     73,
+     45
+    ],
+    [
+     5.5,
+     81,
+     45
+    ],
+    [
+     6,
+     91,
+     45
+    ]
+   ]
+  },
+  {
+   "type": "hatch",
+   "deg": 90,
+   "kmh": 30,
+   "react": "hold thumb, stick straight",
+   "hits": 1,
+   "maxImpact": 13.9,
+   "hpLeft": 78,
+   "endKmh": 68,
+   "slidAlongWall_m": 29.7,
+   "headingChangeDeg": 92,
+   "unstuck": 1,
+   "trace": [
+    [
+     0.5,
+     41,
+     0
+    ],
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     1.5,
+     0,
+     0
+    ],
+    [
+     2,
+     0,
+     0
+    ],
+    [
+     2.5,
+     0,
+     0
+    ],
+    [
+     3,
+     2,
+     92
+    ],
+    [
+     3.5,
+     13,
+     92
+    ],
+    [
+     4,
+     25,
+     92
+    ],
+    [
+     4.5,
+     36,
+     92
+    ],
+    [
+     5,
+     46,
+     92
+    ],
+    [
+     5.5,
+     57,
+     92
+    ],
+    [
+     6,
+     68,
+     92
+    ]
+   ]
+  },
+  {
+   "type": "hatch",
+   "deg": 25,
+   "kmh": 50,
+   "react": "hold thumb, stick straight",
+   "hits": 2,
+   "maxImpact": 7.5,
+   "hpLeft": 82,
+   "endKmh": 111,
+   "slidAlongWall_m": 91.5,
+   "headingChangeDeg": 25,
+   "unstuck": 0,
+   "trace": [
+    [
+     0.5,
+     59,
+     0
+    ],
+    [
+     1,
+     20,
+     15
+    ],
+    [
+     1.5,
+     25,
+     22
+    ],
+    [
+     2,
+     34,
+     25
+    ],
+    [
+     2.5,
+     45,
+     25
+    ],
+    [
+     3,
+     54,
+     25
+    ],
+    [
+     3.5,
+     65,
+     25
+    ],
+    [
+     4,
+     75,
+     25
+    ],
+    [
+     4.5,
+     84,
+     25
+    ],
+    [
+     5,
+     94,
+     25
+    ],
+    [
+     5.5,
+     103,
+     25
+    ],
+    [
+     6,
+     111,
+     25
+    ]
+   ]
+  },
+  {
+   "type": "hatch",
+   "deg": 45,
+   "kmh": 50,
+   "react": "hold thumb, stick straight",
+   "hits": 2,
+   "maxImpact": 12.5,
+   "hpLeft": 74,
+   "endKmh": 97,
+   "slidAlongWall_m": 68.2,
+   "headingChangeDeg": 45,
+   "unstuck": 0,
+   "trace": [
+    [
+     0.5,
+     59,
+     0
+    ],
+    [
+     1,
+     7,
+     20
+    ],
+    [
+     1.5,
+     10,
+     33
+    ],
+    [
+     2,
+     18,
+     41
+    ],
+    [
+     2.5,
+     27,
+     44
+    ],
+    [
+     3,
+     37,
+     45
+    ],
+    [
+     3.5,
+     47,
+     45
+    ],
+    [
+     4,
+     58,
+     45
+    ],
+    [
+     4.5,
+     68,
+     45
+    ],
+    [
+     5,
+     78,
+     45
+    ],
+    [
+     5.5,
+     87,
+     45
+    ],
+    [
+     6,
+     97,
+     45
+    ]
+   ]
+  }
+ ],
+ "wall_hatch_react": [
+  {
+   "type": "hatch",
+   "deg": 45,
+   "kmh": 30,
+   "react": "brake",
+   "hits": 0,
+   "maxImpact": 0,
+   "hpLeft": 100,
+   "endKmh": -25,
+   "slidAlongWall_m": 0,
+   "headingChangeDeg": 0,
+   "unstuck": 0,
+   "trace": [
+    [
+     0.5,
+     10,
+     0
+    ],
+    [
+     1,
+     -1,
+     0
+    ],
+    [
+     1.5,
+     -8,
+     0
+    ],
+    [
+     2,
+     -15,
+     0
+    ],
+    [
+     2.5,
+     -22,
+     0
+    ],
+    [
+     3,
+     -25,
+     0
+    ],
+    [
+     3.5,
+     -25,
+     0
+    ],
+    [
+     4,
+     -25,
+     0
+    ],
+    [
+     4.5,
+     -25,
+     0
+    ],
+    [
+     5,
+     -25,
+     0
+    ],
+    [
+     5.5,
+     -25,
+     0
+    ],
+    [
+     6,
+     -25,
+     0
+    ]
+   ]
+  },
+  {
+   "type": "hatch",
+   "deg": 45,
+   "kmh": 30,
+   "react": "lift",
+   "hits": 0,
+   "maxImpact": 0,
+   "hpLeft": 100,
+   "endKmh": 0,
+   "slidAlongWall_m": 0,
+   "headingChangeDeg": 7,
+   "unstuck": 0,
+   "trace": [
+    [
+     0.5,
+     25,
+     0
+    ],
+    [
+     1,
+     20,
+     0
+    ],
+    [
+     1.5,
+     15,
+     0
+    ],
+    [
+     2,
+     3,
+     7
+    ],
+    [
+     2.5,
+     0,
+     7
+    ],
+    [
+     3,
+     0,
+     7
+    ],
+    [
+     3.5,
+     0,
+     7
+    ],
+    [
+     4,
+     0,
+     7
+    ],
+    [
+     4.5,
+     0,
+     7
+    ],
+    [
+     5,
+     0,
+     7
+    ],
+    [
+     5.5,
+     0,
+     7
+    ],
+    [
+     6,
+     0,
+     7
+    ]
+   ]
+  }
+ ],
+ "post_hatch": [
+  {
+   "type": "hatch",
+   "kmh": 30,
+   "offset_m": 0,
+   "hits": 1,
+   "maxImpact": 16.6,
+   "endKmh": 15,
+   "lateralDeflect_m": 0.64,
+   "headingChangeDeg": 29,
+   "hp": 73,
+   "unstuck": 1
+  },
+  {
+   "type": "hatch",
+   "kmh": 30,
+   "offset_m": 0.6,
+   "hits": 1,
+   "maxImpact": 13.8,
+   "endKmh": 13,
+   "lateralDeflect_m": -0.84,
+   "headingChangeDeg": -29,
+   "hp": 78,
+   "unstuck": 1
+  },
+  {
+   "type": "hatch",
+   "kmh": 30,
+   "offset_m": 0.9,
+   "hits": 1,
+   "maxImpact": 6.1,
+   "endKmh": 97,
+   "lateralDeflect_m": -1.65,
+   "headingChangeDeg": -2,
+   "hp": 90,
+   "unstuck": 0
+  },
+  {
+   "type": "hatch",
+   "kmh": 50,
+   "offset_m": 0.5,
+   "hits": 1,
+   "maxImpact": 18,
+   "endKmh": 23,
+   "lateralDeflect_m": 1.31,
+   "headingChangeDeg": 29,
+   "hp": 71,
+   "unstuck": 1
+  },
+  {
+   "type": "hatch",
+   "kmh": 30,
+   "offset_m": 0.5,
+   "hits": 1,
+   "maxImpact": 16,
+   "endKmh": 16,
+   "lateralDeflect_m": 0.59,
+   "headingChangeDeg": 29,
+   "hp": 74,
+   "unstuck": 1
+  }
+ ],
+ "stuck_hatch": {
+  "type": "hatch",
+  "teleportAfter_s": 2,
+  "movedBy_m": 28.5,
+  "yawChangeDeg": 92,
+  "unstuckN": 1
+ },
+ "camera_hatch": {
+  "type": "hatch",
+  "maxCamLagDeg": 18.4,
+  "trace": [
+   {
+    "lab": "acc",
+    "t": 0,
+    "kmh": 1,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 4.66,
+    "fov": 59.7,
+    "camH": 2.95
+   },
+   {
+    "lab": "acc",
+    "t": 0.1,
+    "kmh": 3,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 4.73,
+    "fov": 59.9,
+    "camH": 2.96
+   },
+   {
+    "lab": "acc",
+    "t": 0.2,
+    "kmh": 5,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 4.85,
+    "fov": 59.8,
+    "camH": 2.98
+   },
+   {
+    "lab": "acc",
+    "t": 0.3,
+    "kmh": 8,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 4.98,
+    "fov": 59.7,
+    "camH": 2.99
+   },
+   {
+    "lab": "acc",
+    "t": 0.4,
+    "kmh": 10,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 5.11,
+    "fov": 59.6,
+    "camH": 3
+   },
+   {
+    "lab": "acc",
+    "t": 0.5,
+    "kmh": 12,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 5.24,
+    "fov": 59.7,
+    "camH": 3.02
+   },
+   {
+    "lab": "acc",
+    "t": 0.6,
+    "kmh": 15,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 5.36,
+    "fov": 59.8,
+    "camH": 3.03
+   },
+   {
+    "lab": "acc",
+    "t": 0.7,
+    "kmh": 17,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 5.47,
+    "fov": 60,
+    "camH": 3.04
+   },
+   {
+    "lab": "acc",
+    "t": 0.8,
+    "kmh": 19,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 5.57,
+    "fov": 60.3,
+    "camH": 3.06
+   },
+   {
+    "lab": "acc",
+    "t": 0.9,
+    "kmh": 22,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 5.66,
+    "fov": 60.6,
+    "camH": 3.07
+   },
+   {
+    "lab": "acc",
+    "t": 1,
+    "kmh": 24,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 5.75,
+    "fov": 61,
+    "camH": 3.08
+   },
+   {
+    "lab": "acc",
+    "t": 1.1,
+    "kmh": 26,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 5.83,
+    "fov": 61.4,
+    "camH": 3.1
+   },
+   {
+    "lab": "acc",
+    "t": 1.2,
+    "kmh": 29,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 5.91,
+    "fov": 61.8,
+    "camH": 3.12
+   },
+   {
+    "lab": "acc",
+    "t": 1.3,
+    "kmh": 31,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 5.99,
+    "fov": 62.3,
+    "camH": 3.13
+   },
+   {
+    "lab": "acc",
+    "t": 1.4,
+    "kmh": 33,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 6.06,
+    "fov": 62.7,
+    "camH": 3.15
+   },
+   {
+    "lab": "acc",
+    "t": 1.5,
+    "kmh": 36,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 6.14,
+    "fov": 63.2,
+    "camH": 3.17
+   },
+   {
+    "lab": "acc",
+    "t": 1.6,
+    "kmh": 38,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 6.21,
+    "fov": 63.6,
+    "camH": 3.19
+   },
+   {
+    "lab": "acc",
+    "t": 1.7,
+    "kmh": 40,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 6.28,
+    "fov": 64.1,
+    "camH": 3.21
+   },
+   {
+    "lab": "acc",
+    "t": 1.8,
+    "kmh": 42,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 6.36,
+    "fov": 64.5,
+    "camH": 3.22
+   },
+   {
+    "lab": "acc",
+    "t": 1.9,
+    "kmh": 45,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 6.43,
+    "fov": 65,
+    "camH": 3.24
+   },
+   {
+    "lab": "acc",
+    "t": 2,
+    "kmh": 46,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 6.5,
+    "fov": 65.4,
+    "camH": 3.26
+   },
+   {
+    "lab": "acc",
+    "t": 2.1,
+    "kmh": 47,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 6.56,
+    "fov": 65.8,
+    "camH": 3.28
+   },
+   {
+    "lab": "acc",
+    "t": 2.2,
+    "kmh": 50,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 6.62,
+    "fov": 66.2,
+    "camH": 3.3
+   },
+   {
+    "lab": "acc",
+    "t": 2.3,
+    "kmh": 52,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 6.69,
+    "fov": 66.6,
+    "camH": 3.32
+   },
+   {
+    "lab": "acc",
+    "t": 2.4,
+    "kmh": 54,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 6.75,
+    "fov": 67,
+    "camH": 3.34
+   },
+   {
+    "lab": "acc",
+    "t": 2.5,
+    "kmh": 56,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 6.81,
+    "fov": 67.4,
+    "camH": 3.36
+   },
+   {
+    "lab": "acc",
+    "t": 2.6,
+    "kmh": 58,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 6.87,
+    "fov": 67.8,
+    "camH": 3.38
+   },
+   {
+    "lab": "acc",
+    "t": 2.7,
+    "kmh": 61,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 6.94,
+    "fov": 68.3,
+    "camH": 3.4
+   },
+   {
+    "lab": "acc",
+    "t": 2.8,
+    "kmh": 63,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 7,
+    "fov": 68.7,
+    "camH": 3.42
+   },
+   {
+    "lab": "acc",
+    "t": 2.9,
+    "kmh": 65,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 7.07,
+    "fov": 69.1,
+    "camH": 3.44
+   },
+   {
+    "lab": "acc",
+    "t": 3,
+    "kmh": 67,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 7.13,
+    "fov": 69.6,
+    "camH": 3.46
+   },
+   {
+    "lab": "acc",
+    "t": 3.1,
+    "kmh": 69,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 7.2,
+    "fov": 70,
+    "camH": 3.48
+   },
+   {
+    "lab": "acc",
+    "t": 3.2,
+    "kmh": 71,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 7.26,
+    "fov": 70.4,
+    "camH": 3.5
+   },
+   {
+    "lab": "acc",
+    "t": 3.3,
+    "kmh": 74,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 7.33,
+    "fov": 70.8,
+    "camH": 3.53
+   },
+   {
+    "lab": "acc",
+    "t": 3.4,
+    "kmh": 76,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 7.39,
+    "fov": 71.3,
+    "camH": 3.55
+   },
+   {
+    "lab": "acc",
+    "t": 3.5,
+    "kmh": 77,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 7.46,
+    "fov": 71.7,
+    "camH": 3.57
+   },
+   {
+    "lab": "acc",
+    "t": 3.6,
+    "kmh": 79,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 7.52,
+    "fov": 72.1,
+    "camH": 3.59
+   },
+   {
+    "lab": "acc",
+    "t": 3.7,
+    "kmh": 80,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 7.58,
+    "fov": 72.5,
+    "camH": 3.61
+   },
+   {
+    "lab": "acc",
+    "t": 3.8,
+    "kmh": 82,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 7.64,
+    "fov": 72.9,
+    "camH": 3.63
+   },
+   {
+    "lab": "acc",
+    "t": 3.9,
+    "kmh": 84,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 7.7,
+    "fov": 73.2,
+    "camH": 3.65
+   },
+   {
+    "lab": "acc",
+    "t": 4,
+    "kmh": 86,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 7.75,
+    "fov": 73.6,
+    "camH": 3.67
+   },
+   {
+    "lab": "acc",
+    "t": 4.1,
+    "kmh": 88,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 7.81,
+    "fov": 74,
+    "camH": 3.69
+   },
+   {
+    "lab": "acc",
+    "t": 4.2,
+    "kmh": 90,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 7.87,
+    "fov": 74.3,
+    "camH": 3.71
+   },
+   {
+    "lab": "acc",
+    "t": 4.3,
+    "kmh": 92,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 7.93,
+    "fov": 74.7,
+    "camH": 3.73
+   },
+   {
+    "lab": "acc",
+    "t": 4.4,
+    "kmh": 94,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 7.99,
+    "fov": 75.1,
+    "camH": 3.75
+   },
+   {
+    "lab": "acc",
+    "t": 4.5,
+    "kmh": 96,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 8.04,
+    "fov": 75.5,
+    "camH": 3.77
+   },
+   {
+    "lab": "acc",
+    "t": 4.6,
+    "kmh": 98,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 8.1,
+    "fov": 75.9,
+    "camH": 3.79
+   },
+   {
+    "lab": "acc",
+    "t": 4.7,
+    "kmh": 100,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 8.16,
+    "fov": 76.3,
+    "camH": 3.81
+   },
+   {
+    "lab": "acc",
+    "t": 4.8,
+    "kmh": 102,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 8.22,
+    "fov": 76.7,
+    "camH": 3.82
+   },
+   {
+    "lab": "acc",
+    "t": 4.9,
+    "kmh": 103,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 8.28,
+    "fov": 77,
+    "camH": 3.84
+   },
+   {
+    "lab": "turn",
+    "t": 0,
+    "kmh": 30,
+    "carYaw": 0,
+    "camLagDeg": 0.1,
+    "boom": 7.57,
+    "fov": 77.3,
+    "camH": 3.69
+   },
+   {
+    "lab": "turn",
+    "t": 0.1,
+    "kmh": 30,
+    "carYaw": -2,
+    "camLagDeg": 1.5,
+    "boom": 6.38,
+    "fov": 76,
+    "camH": 3.42
+   },
+   {
+    "lab": "turn",
+    "t": 0.2,
+    "kmh": 30,
+    "carYaw": -5,
+    "camLagDeg": 4.5,
+    "boom": 6.32,
+    "fov": 73.9,
+    "camH": 3.39
+   },
+   {
+    "lab": "turn",
+    "t": 0.3,
+    "kmh": 30,
+    "carYaw": -10,
+    "camLagDeg": 7.9,
+    "boom": 6.32,
+    "fov": 71.8,
+    "camH": 3.37
+   },
+   {
+    "lab": "turn",
+    "t": 0.4,
+    "kmh": 30,
+    "carYaw": -15,
+    "camLagDeg": 10.9,
+    "boom": 6.32,
+    "fov": 69.9,
+    "camH": 3.35
+   },
+   {
+    "lab": "turn",
+    "t": 0.5,
+    "kmh": 30,
+    "carYaw": -20,
+    "camLagDeg": 13.2,
+    "boom": 6.32,
+    "fov": 68.4,
+    "camH": 3.33
+   },
+   {
+    "lab": "turn",
+    "t": 0.6,
+    "kmh": 30,
+    "carYaw": -26,
+    "camLagDeg": 15,
+    "boom": 6.32,
+    "fov": 67.2,
+    "camH": 3.32
+   },
+   {
+    "lab": "turn",
+    "t": 0.7,
+    "kmh": 30,
+    "carYaw": -31,
+    "camLagDeg": 16.1,
+    "boom": 6.32,
+    "fov": 66.3,
+    "camH": 3.3
+   },
+   {
+    "lab": "turn",
+    "t": 0.8,
+    "kmh": 30,
+    "carYaw": -37,
+    "camLagDeg": 16.9,
+    "boom": 6.32,
+    "fov": 65.6,
+    "camH": 3.29
+   },
+   {
+    "lab": "turn",
+    "t": 0.9,
+    "kmh": 30,
+    "carYaw": -42,
+    "camLagDeg": 17.5,
+    "boom": 6.32,
+    "fov": 65.1,
+    "camH": 3.27
+   },
+   {
+    "lab": "turn",
+    "t": 1,
+    "kmh": 30,
+    "carYaw": -48,
+    "camLagDeg": 17.8,
+    "boom": 6.32,
+    "fov": 64.8,
+    "camH": 3.26
+   },
+   {
+    "lab": "turn",
+    "t": 1.1,
+    "kmh": 30,
+    "carYaw": -53,
+    "camLagDeg": 18,
+    "boom": 6.32,
+    "fov": 64.6,
+    "camH": 3.26
+   },
+   {
+    "lab": "turn",
+    "t": 1.2,
+    "kmh": 30,
+    "carYaw": -59,
+    "camLagDeg": 18.2,
+    "boom": 6.32,
+    "fov": 64.4,
+    "camH": 3.25
+   },
+   {
+    "lab": "turn",
+    "t": 1.3,
+    "kmh": 30,
+    "carYaw": -64,
+    "camLagDeg": 18.2,
+    "boom": 6.32,
+    "fov": 64.3,
+    "camH": 3.24
+   },
+   {
+    "lab": "turn",
+    "t": 1.4,
+    "kmh": 30,
+    "carYaw": -70,
+    "camLagDeg": 18.3,
+    "boom": 6.32,
+    "fov": 64.2,
+    "camH": 3.24
+   },
+   {
+    "lab": "turn",
+    "t": 1.5,
+    "kmh": 30,
+    "carYaw": -75,
+    "camLagDeg": 18.3,
+    "boom": 6.32,
+    "fov": 64.1,
+    "camH": 3.24
+   },
+   {
+    "lab": "turn",
+    "t": 1.6,
+    "kmh": 30,
+    "carYaw": -81,
+    "camLagDeg": 18.3,
+    "boom": 6.32,
+    "fov": 64.1,
+    "camH": 3.23
+   },
+   {
+    "lab": "turn",
+    "t": 1.7,
+    "kmh": 30,
+    "carYaw": -86,
+    "camLagDeg": 18.3,
+    "boom": 6.32,
+    "fov": 64.1,
+    "camH": 3.23
+   },
+   {
+    "lab": "turn",
+    "t": 1.8,
+    "kmh": 30,
+    "carYaw": -92,
+    "camLagDeg": 18.4,
+    "boom": 6.32,
+    "fov": 64,
+    "camH": 3.23
+   },
+   {
+    "lab": "turn",
+    "t": 1.9,
+    "kmh": 30,
+    "carYaw": -97,
+    "camLagDeg": 18.4,
+    "boom": 6.32,
+    "fov": 64,
+    "camH": 3.23
+   },
+   {
+    "lab": "turn",
+    "t": 2,
+    "kmh": 30,
+    "carYaw": -103,
+    "camLagDeg": 18.4,
+    "boom": 6.32,
+    "fov": 64,
+    "camH": 3.23
+   },
+   {
+    "lab": "turn",
+    "t": 2.1,
+    "kmh": 30,
+    "carYaw": -108,
+    "camLagDeg": 18.4,
+    "boom": 6.32,
+    "fov": 64,
+    "camH": 3.23
+   },
+   {
+    "lab": "turn",
+    "t": 2.2,
+    "kmh": 30,
+    "carYaw": -114,
+    "camLagDeg": 18.4,
+    "boom": 6.32,
+    "fov": 64,
+    "camH": 3.22
+   },
+   {
+    "lab": "turn",
+    "t": 2.3,
+    "kmh": 30,
+    "carYaw": -119,
+    "camLagDeg": 18.4,
+    "boom": 6.32,
+    "fov": 64,
+    "camH": 3.22
+   },
+   {
+    "lab": "turn",
+    "t": 2.4,
+    "kmh": 30,
+    "carYaw": -125,
+    "camLagDeg": 18.4,
+    "boom": 6.32,
+    "fov": 64,
+    "camH": 3.22
+   },
+   {
+    "lab": "straight",
+    "t": 0,
+    "kmh": 30,
+    "carYaw": -130,
+    "camLagDeg": 18.2,
+    "boom": 6.32,
+    "fov": 64,
+    "camH": 3.22
+   },
+   {
+    "lab": "straight",
+    "t": 0.1,
+    "kmh": 30,
+    "carYaw": -133,
+    "camLagDeg": 16,
+    "boom": 6.32,
+    "fov": 64,
+    "camH": 3.22
+   },
+   {
+    "lab": "straight",
+    "t": 0.2,
+    "kmh": 30,
+    "carYaw": -134,
+    "camLagDeg": 12.4,
+    "boom": 6.32,
+    "fov": 64,
+    "camH": 3.22
+   },
+   {
+    "lab": "straight",
+    "t": 0.3,
+    "kmh": 30,
+    "carYaw": -135,
+    "camLagDeg": 8.9,
+    "boom": 6.32,
+    "fov": 64,
+    "camH": 3.22
+   },
+   {
+    "lab": "straight",
+    "t": 0.4,
+    "kmh": 30,
+    "carYaw": -135,
+    "camLagDeg": 6.1,
+    "boom": 6.32,
+    "fov": 64,
+    "camH": 3.22
+   },
+   {
+    "lab": "straight",
+    "t": 0.5,
+    "kmh": 30,
+    "carYaw": -135,
+    "camLagDeg": 4,
+    "boom": 6.32,
+    "fov": 64,
+    "camH": 3.22
+   },
+   {
+    "lab": "straight",
+    "t": 0.6,
+    "kmh": 30,
+    "carYaw": -135,
+    "camLagDeg": 2.6,
+    "boom": 6.32,
+    "fov": 64,
+    "camH": 3.22
+   },
+   {
+    "lab": "straight",
+    "t": 0.7,
+    "kmh": 30,
+    "carYaw": -135,
+    "camLagDeg": 1.7,
+    "boom": 6.32,
+    "fov": 64,
+    "camH": 3.22
+   },
+   {
+    "lab": "straight",
+    "t": 0.8,
+    "kmh": 30,
+    "carYaw": -135,
+    "camLagDeg": 1.1,
+    "boom": 6.32,
+    "fov": 64,
+    "camH": 3.22
+   },
+   {
+    "lab": "straight",
+    "t": 0.9,
+    "kmh": 30,
+    "carYaw": -135,
+    "camLagDeg": 0.7,
+    "boom": 6.32,
+    "fov": 64,
+    "camH": 3.22
+   },
+   {
+    "lab": "straight",
+    "t": 1,
+    "kmh": 30,
+    "carYaw": -135,
+    "camLagDeg": 0.4,
+    "boom": 6.32,
+    "fov": 64,
+    "camH": 3.22
+   },
+   {
+    "lab": "straight",
+    "t": 1.1,
+    "kmh": 30,
+    "carYaw": -135,
+    "camLagDeg": 0.2,
+    "boom": 6.32,
+    "fov": 64,
+    "camH": 3.22
+   },
+   {
+    "lab": "straight",
+    "t": 1.2,
+    "kmh": 30,
+    "carYaw": -135,
+    "camLagDeg": 0.2,
+    "boom": 6.32,
+    "fov": 64,
+    "camH": 3.22
+   },
+   {
+    "lab": "straight",
+    "t": 1.3,
+    "kmh": 30,
+    "carYaw": -135,
+    "camLagDeg": 0.1,
+    "boom": 6.32,
+    "fov": 64,
+    "camH": 3.22
+   },
+   {
+    "lab": "straight",
+    "t": 1.4,
+    "kmh": 30,
+    "carYaw": -135,
+    "camLagDeg": 0.1,
+    "boom": 6.32,
+    "fov": 64,
+    "camH": 3.22
+   },
+   {
+    "lab": "straight",
+    "t": 1.5,
+    "kmh": 30,
+    "carYaw": -135,
+    "camLagDeg": 0,
+    "boom": 6.32,
+    "fov": 64,
+    "camH": 3.22
+   },
+   {
+    "lab": "straight",
+    "t": 1.6,
+    "kmh": 30,
+    "carYaw": -135,
+    "camLagDeg": 0,
+    "boom": 6.32,
+    "fov": 64,
+    "camH": 3.22
+   },
+   {
+    "lab": "straight",
+    "t": 1.7,
+    "kmh": 30,
+    "carYaw": -135,
+    "camLagDeg": 0,
+    "boom": 6.32,
+    "fov": 64,
+    "camH": 3.22
+   },
+   {
+    "lab": "straight",
+    "t": 1.8,
+    "kmh": 30,
+    "carYaw": -135,
+    "camLagDeg": 0,
+    "boom": 6.32,
+    "fov": 64,
+    "camH": 3.22
+   },
+   {
+    "lab": "straight",
+    "t": 1.9,
+    "kmh": 30,
+    "carYaw": -135,
+    "camLagDeg": 0,
+    "boom": 6.32,
+    "fov": 64,
+    "camH": 3.22
+   },
+   {
+    "lab": "straight",
+    "t": 2,
+    "kmh": 30,
+    "carYaw": -135,
+    "camLagDeg": 0,
+    "boom": 6.32,
+    "fov": 64,
+    "camH": 3.22
+   },
+   {
+    "lab": "straight",
+    "t": 2.1,
+    "kmh": 30,
+    "carYaw": -135,
+    "camLagDeg": 0,
+    "boom": 6.32,
+    "fov": 64,
+    "camH": 3.22
+   },
+   {
+    "lab": "straight",
+    "t": 2.2,
+    "kmh": 30,
+    "carYaw": -135,
+    "camLagDeg": 0,
+    "boom": 6.32,
+    "fov": 64,
+    "camH": 3.22
+   },
+   {
+    "lab": "straight",
+    "t": 2.3,
+    "kmh": 30,
+    "carYaw": -135,
+    "camLagDeg": 0,
+    "boom": 6.32,
+    "fov": 64,
+    "camH": 3.22
+   },
+   {
+    "lab": "straight",
+    "t": 2.4,
+    "kmh": 30,
+    "carYaw": -135,
+    "camLagDeg": 0,
+    "boom": 6.32,
+    "fov": 64,
+    "camH": 3.22
+   },
+   {
+    "lab": "straight",
+    "t": 2.5,
+    "kmh": 30,
+    "carYaw": -135,
+    "camLagDeg": 0,
+    "boom": 6.32,
+    "fov": 64,
+    "camH": 3.22
+   },
+   {
+    "lab": "straight",
+    "t": 2.6,
+    "kmh": 30,
+    "carYaw": -135,
+    "camLagDeg": 0,
+    "boom": 6.32,
+    "fov": 64,
+    "camH": 3.22
+   },
+   {
+    "lab": "straight",
+    "t": 2.7,
+    "kmh": 30,
+    "carYaw": -135,
+    "camLagDeg": 0,
+    "boom": 6.32,
+    "fov": 64,
+    "camH": 3.22
+   },
+   {
+    "lab": "straight",
+    "t": 2.8,
+    "kmh": 30,
+    "carYaw": -135,
+    "camLagDeg": 0,
+    "boom": 6.32,
+    "fov": 64,
+    "camH": 3.22
+   },
+   {
+    "lab": "straight",
+    "t": 2.9,
+    "kmh": 30,
+    "carYaw": -135,
+    "camLagDeg": 0,
+    "boom": 6.32,
+    "fov": 64,
+    "camH": 3.22
+   }
+  ]
+ },
+ "camera_ferrari": {
+  "type": "ferrari",
+  "maxCamLagDeg": 16.7,
+  "trace": [
+   {
+    "lab": "acc",
+    "t": 0,
+    "kmh": 1,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 5.99,
+    "fov": 63.9,
+    "camH": 3.16
+   },
+   {
+    "lab": "acc",
+    "t": 0.1,
+    "kmh": 5,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 5.55,
+    "fov": 63.4,
+    "camH": 3.08
+   },
+   {
+    "lab": "acc",
+    "t": 0.2,
+    "kmh": 9,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 5.56,
+    "fov": 62.6,
+    "camH": 3.07
+   },
+   {
+    "lab": "acc",
+    "t": 0.3,
+    "kmh": 13,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 5.58,
+    "fov": 61.9,
+    "camH": 3.07
+   },
+   {
+    "lab": "acc",
+    "t": 0.4,
+    "kmh": 17,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 5.61,
+    "fov": 61.5,
+    "camH": 3.07
+   },
+   {
+    "lab": "acc",
+    "t": 0.5,
+    "kmh": 21,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 5.67,
+    "fov": 61.4,
+    "camH": 3.07
+   },
+   {
+    "lab": "acc",
+    "t": 0.6,
+    "kmh": 25,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 5.74,
+    "fov": 61.4,
+    "camH": 3.08
+   },
+   {
+    "lab": "acc",
+    "t": 0.7,
+    "kmh": 29,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 5.82,
+    "fov": 61.7,
+    "camH": 3.1
+   },
+   {
+    "lab": "acc",
+    "t": 0.8,
+    "kmh": 33,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 5.91,
+    "fov": 62.1,
+    "camH": 3.12
+   },
+   {
+    "lab": "acc",
+    "t": 0.9,
+    "kmh": 37,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 6,
+    "fov": 62.6,
+    "camH": 3.14
+   },
+   {
+    "lab": "acc",
+    "t": 1,
+    "kmh": 41,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 6.11,
+    "fov": 63.2,
+    "camH": 3.16
+   },
+   {
+    "lab": "acc",
+    "t": 1.1,
+    "kmh": 45,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 6.22,
+    "fov": 63.8,
+    "camH": 3.19
+   },
+   {
+    "lab": "acc",
+    "t": 1.2,
+    "kmh": 49,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 6.33,
+    "fov": 64.5,
+    "camH": 3.22
+   },
+   {
+    "lab": "acc",
+    "t": 1.3,
+    "kmh": 53,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 6.44,
+    "fov": 65.2,
+    "camH": 3.25
+   },
+   {
+    "lab": "acc",
+    "t": 1.4,
+    "kmh": 56,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 6.56,
+    "fov": 66,
+    "camH": 3.28
+   },
+   {
+    "lab": "acc",
+    "t": 1.5,
+    "kmh": 60,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 6.67,
+    "fov": 66.7,
+    "camH": 3.31
+   },
+   {
+    "lab": "acc",
+    "t": 1.6,
+    "kmh": 64,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 6.79,
+    "fov": 67.5,
+    "camH": 3.35
+   },
+   {
+    "lab": "acc",
+    "t": 1.7,
+    "kmh": 66,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 6.91,
+    "fov": 68.2,
+    "camH": 3.38
+   },
+   {
+    "lab": "acc",
+    "t": 1.8,
+    "kmh": 69,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 7.02,
+    "fov": 69,
+    "camH": 3.42
+   },
+   {
+    "lab": "acc",
+    "t": 1.9,
+    "kmh": 72,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 7.12,
+    "fov": 69.6,
+    "camH": 3.45
+   },
+   {
+    "lab": "acc",
+    "t": 2,
+    "kmh": 76,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 7.22,
+    "fov": 70.3,
+    "camH": 3.48
+   },
+   {
+    "lab": "acc",
+    "t": 2.1,
+    "kmh": 80,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 7.33,
+    "fov": 71,
+    "camH": 3.52
+   },
+   {
+    "lab": "acc",
+    "t": 2.2,
+    "kmh": 84,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 7.44,
+    "fov": 71.7,
+    "camH": 3.55
+   },
+   {
+    "lab": "acc",
+    "t": 2.3,
+    "kmh": 88,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 7.54,
+    "fov": 72.4,
+    "camH": 3.59
+   },
+   {
+    "lab": "acc",
+    "t": 2.4,
+    "kmh": 91,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 7.65,
+    "fov": 73.1,
+    "camH": 3.62
+   },
+   {
+    "lab": "acc",
+    "t": 2.5,
+    "kmh": 95,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 7.76,
+    "fov": 73.8,
+    "camH": 3.66
+   },
+   {
+    "lab": "acc",
+    "t": 2.6,
+    "kmh": 99,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 7.88,
+    "fov": 74.6,
+    "camH": 3.7
+   },
+   {
+    "lab": "acc",
+    "t": 2.7,
+    "kmh": 103,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 7.99,
+    "fov": 75.3,
+    "camH": 3.73
+   },
+   {
+    "lab": "acc",
+    "t": 2.8,
+    "kmh": 106,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 8.1,
+    "fov": 76,
+    "camH": 3.77
+   },
+   {
+    "lab": "acc",
+    "t": 2.9,
+    "kmh": 110,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 8.21,
+    "fov": 76.8,
+    "camH": 3.8
+   },
+   {
+    "lab": "acc",
+    "t": 3,
+    "kmh": 113,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 8.33,
+    "fov": 77.5,
+    "camH": 3.83
+   },
+   {
+    "lab": "acc",
+    "t": 3.1,
+    "kmh": 115,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 8.43,
+    "fov": 78.1,
+    "camH": 3.86
+   },
+   {
+    "lab": "acc",
+    "t": 3.2,
+    "kmh": 118,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 8.54,
+    "fov": 78.6,
+    "camH": 3.89
+   },
+   {
+    "lab": "acc",
+    "t": 3.3,
+    "kmh": 121,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 8.63,
+    "fov": 79,
+    "camH": 3.92
+   },
+   {
+    "lab": "acc",
+    "t": 3.4,
+    "kmh": 125,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 8.73,
+    "fov": 79.3,
+    "camH": 3.94
+   },
+   {
+    "lab": "acc",
+    "t": 3.5,
+    "kmh": 129,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 8.83,
+    "fov": 79.5,
+    "camH": 3.97
+   },
+   {
+    "lab": "acc",
+    "t": 3.6,
+    "kmh": 132,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 8.93,
+    "fov": 79.6,
+    "camH": 3.99
+   },
+   {
+    "lab": "acc",
+    "t": 3.7,
+    "kmh": 136,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 9.04,
+    "fov": 79.8,
+    "camH": 4.01
+   },
+   {
+    "lab": "acc",
+    "t": 3.8,
+    "kmh": 139,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 9.14,
+    "fov": 79.8,
+    "camH": 4.04
+   },
+   {
+    "lab": "acc",
+    "t": 3.9,
+    "kmh": 143,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 9.24,
+    "fov": 79.9,
+    "camH": 4.06
+   },
+   {
+    "lab": "acc",
+    "t": 4,
+    "kmh": 146,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 9.32,
+    "fov": 79.9,
+    "camH": 4.08
+   },
+   {
+    "lab": "acc",
+    "t": 4.1,
+    "kmh": 149,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 9.39,
+    "fov": 79.9,
+    "camH": 4.1
+   },
+   {
+    "lab": "acc",
+    "t": 4.2,
+    "kmh": 153,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 9.44,
+    "fov": 80,
+    "camH": 4.11
+   },
+   {
+    "lab": "acc",
+    "t": 4.3,
+    "kmh": 155,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 9.48,
+    "fov": 80,
+    "camH": 4.12
+   },
+   {
+    "lab": "acc",
+    "t": 4.4,
+    "kmh": 157,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 9.51,
+    "fov": 80,
+    "camH": 4.12
+   },
+   {
+    "lab": "acc",
+    "t": 4.5,
+    "kmh": 160,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 9.54,
+    "fov": 80,
+    "camH": 4.13
+   },
+   {
+    "lab": "acc",
+    "t": 4.6,
+    "kmh": 163,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 9.55,
+    "fov": 80,
+    "camH": 4.13
+   },
+   {
+    "lab": "acc",
+    "t": 4.7,
+    "kmh": 166,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 9.57,
+    "fov": 80,
+    "camH": 4.14
+   },
+   {
+    "lab": "acc",
+    "t": 4.8,
+    "kmh": 170,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 9.58,
+    "fov": 80,
+    "camH": 4.14
+   },
+   {
+    "lab": "acc",
+    "t": 4.9,
+    "kmh": 173,
+    "carYaw": 0,
+    "camLagDeg": 0,
+    "boom": 9.58,
+    "fov": 80,
+    "camH": 4.14
+   },
+   {
+    "lab": "turn",
+    "t": 0,
+    "kmh": 30,
+    "carYaw": 0,
+    "camLagDeg": 0.1,
+    "boom": 8.36,
+    "fov": 79.8,
+    "camH": 3.87
+   },
+   {
+    "lab": "turn",
+    "t": 0.1,
+    "kmh": 30,
+    "carYaw": -1,
+    "camLagDeg": 1.3,
+    "boom": 6.42,
+    "fov": 78.1,
+    "camH": 3.44
+   },
+   {
+    "lab": "turn",
+    "t": 0.2,
+    "kmh": 30,
+    "carYaw": -5,
+    "camLagDeg": 4,
+    "boom": 6.32,
+    "fov": 75.6,
+    "camH": 3.4
+   },
+   {
+    "lab": "turn",
+    "t": 0.3,
+    "kmh": 30,
+    "carYaw": -9,
+    "camLagDeg": 7.1,
+    "boom": 6.32,
+    "fov": 73,
+    "camH": 3.38
+   },
+   {
+    "lab": "turn",
+    "t": 0.4,
+    "kmh": 30,
+    "carYaw": -13,
+    "camLagDeg": 9.9,
+    "boom": 6.32,
+    "fov": 70.8,
+    "camH": 3.36
+   },
+   {
+    "lab": "turn",
+    "t": 0.5,
+    "kmh": 30,
+    "carYaw": -18,
+    "camLagDeg": 12,
+    "boom": 6.32,
+    "fov": 69.1,
+    "camH": 3.34
+   },
+   {
+    "lab": "turn",
+    "t": 0.6,
+    "kmh": 30,
+    "carYaw": -23,
+    "camLagDeg": 13.6,
+    "boom": 6.32,
+    "fov": 67.7,
+    "camH": 3.32
+   },
+   {
+    "lab": "turn",
+    "t": 0.7,
+    "kmh": 30,
+    "carYaw": -28,
+    "camLagDeg": 14.7,
+    "boom": 6.32,
+    "fov": 66.6,
+    "camH": 3.3
+   },
+   {
+    "lab": "turn",
+    "t": 0.8,
+    "kmh": 30,
+    "carYaw": -33,
+    "camLagDeg": 15.4,
+    "boom": 6.32,
+    "fov": 65.9,
+    "camH": 3.29
+   },
+   {
+    "lab": "turn",
+    "t": 0.9,
+    "kmh": 30,
+    "carYaw": -38,
+    "camLagDeg": 15.9,
+    "boom": 6.32,
+    "fov": 65.3,
+    "camH": 3.28
+   },
+   {
+    "lab": "turn",
+    "t": 1,
+    "kmh": 30,
+    "carYaw": -43,
+    "camLagDeg": 16.2,
+    "boom": 6.32,
+    "fov": 64.9,
+    "camH": 3.27
+   },
+   {
+    "lab": "turn",
+    "t": 1.1,
+    "kmh": 30,
+    "carYaw": -48,
+    "camLagDeg": 16.4,
+    "boom": 6.32,
+    "fov": 64.6,
+    "camH": 3.26
+   },
+   {
+    "lab": "turn",
+    "t": 1.2,
+    "kmh": 30,
+    "carYaw": -53,
+    "camLagDeg": 16.5,
+    "boom": 6.32,
+    "fov": 64.4,
+    "camH": 3.25
+   },
+   {
+    "lab": "turn",
+    "t": 1.3,
+    "kmh": 30,
+    "carYaw": -58,
+    "camLagDeg": 16.6,
+    "boom": 6.32,
+    "fov": 64.3,
+    "camH": 3.24
+   },
+   {
+    "lab": "turn",
+    "t": 1.4,
+    "kmh": 30,
+    "carYaw": -63,
+    "camLagDeg": 16.6,
+    "boom": 6.32,
+    "fov": 64.2,
+    "camH": 3.24
+   },
+   {
+    "lab": "turn",
+    "t": 1.5,
+    "kmh": 30,
+    "carYaw": -68,
+    "camLagDeg": 16.7,
+    "boom": 6.32,
+    "fov": 64.2,
+    "camH": 3.24
+   },
+   {
+    "lab": "turn",
+    "t": 1.6,
+    "kmh": 30,
+    "carYaw": -73,
+    "camLagDeg": 16.7,
+    "boom": 6.32,
+    "fov": 64.1,
+    "camH": 3.23
+   },
+   {
+    "lab": "turn",
+    "t": 1.7,
+    "kmh": 30,
+    "carYaw": -78,
+    "camLagDeg": 16.7,
+    "boom": 6.32,
+    "fov": 64.1,
+    "camH": 3.23
+   },
+   {
+    "lab": "turn",
+    "t": 1.8,
+    "kmh": 30,
+    "carYaw": -83,
+    "camLagDeg": 16.7,
+    "boom": 6.32,
+    "fov": 64,
+    "camH": 3.23
+   },
+   {
+    "lab": "turn",
+    "t": 1.9,
+    "kmh": 30,
+    "carYaw": -88,
+    "camLagDeg": 16.7,
+    "boom": 6.32,
+    "fov": 64,
+    "camH": 3.23
+   },
+   {
+    "lab": "turn",
+    "t": 2,
+    "kmh": 30,
+    "carYaw": -93,
+    "camLagDeg": 16.7,
+    "boom": 6.32,
+    "fov": 64,
+    "camH": 3.23
+   },
+   {
+    "lab": "turn",
+    "t": 2.1,
+    "kmh": 30,
+    "carYaw": -98,
+    "camLagDeg": 16.7,
+    "boom": 6.32,
+    "fov": 64,
+    "camH": 3.23
+   },
+   {
+    "lab": "turn",
+    "t": 2.2,
+    "kmh": 30,
+    "carYaw": -103,
+    "camLagDeg": 16.7,
+    "boom": 6.32,
+    "fov": 64,
+    "camH": 3.22
+   },
+   {
+    "lab": "turn",
+    "t": 2.3,
+    "kmh": 30,
+    "carYaw": -108,
+    "camLagDeg": 16.7,
+    "boom": 6.32,
+    "fov": 64,
+    "camH": 3.22
+   },
+   {
+    "lab": "turn",
+    "t": 2.4,
+    "kmh": 30,
+    "carYaw": -113,
+    "camLagDeg": 16.7,
+    "boom": 6.32,
+    "fov": 64,
+    "camH": 3.22
+   },
+   {
+    "lab": "straight",
+    "t": 0,
+    "kmh": 30,
+    "carYaw": -118,
+    "camLagDeg": 16.6,
+    "boom": 6.32,
+    "fov": 64,
+    "camH": 3.22
+   },
+   {
+    "lab": "straight",
+    "t": 0.1,
+    "kmh": 30,
+    "carYaw": -121,
+    "camLagDeg": 14.5,
+    "boom": 6.32,
+    "fov": 64,
+    "camH": 3.22
+   },
+   {
+    "lab": "straight",
+    "t": 0.2,
+    "kmh": 30,
+    "carYaw": -122,
+    "camLagDeg": 11.3,
+    "boom": 6.32,
+    "fov": 64,
+    "camH": 3.22
+   },
+   {
+    "lab": "straight",
+    "t": 0.3,
+    "kmh": 30,
+    "carYaw": -122,
+    "camLagDeg": 8.1,
+    "boom": 6.32,
+    "fov": 64,
+    "camH": 3.22
+   },
+   {
+    "lab": "straight",
+    "t": 0.4,
+    "kmh": 30,
+    "carYaw": -122,
+    "camLagDeg": 5.5,
+    "boom": 6.32,
+    "fov": 64,
+    "camH": 3.22
+   },
+   {
+    "lab": "straight",
+    "t": 0.5,
+    "kmh": 30,
+    "carYaw": -123,
+    "camLagDeg": 3.7,
+    "boom": 6.32,
+    "fov": 64,
+    "camH": 3.22
+   },
+   {
+    "lab": "straight",
+    "t": 0.6,
+    "kmh": 30,
+    "carYaw": -123,
+    "camLagDeg": 2.4,
+    "boom": 6.32,
+    "fov": 64,
+    "camH": 3.22
+   },
+   {
+    "lab": "straight",
+    "t": 0.7,
+    "kmh": 30,
+    "carYaw": -123,
+    "camLagDeg": 1.5,
+    "boom": 6.32,
+    "fov": 64,
+    "camH": 3.22
+   },
+   {
+    "lab": "straight",
+    "t": 0.8,
+    "kmh": 30,
+    "carYaw": -123,
+    "camLagDeg": 1,
+    "boom": 6.32,
+    "fov": 64,
+    "camH": 3.22
+   },
+   {
+    "lab": "straight",
+    "t": 0.9,
+    "kmh": 30,
+    "carYaw": -123,
+    "camLagDeg": 0.6,
+    "boom": 6.32,
+    "fov": 64,
+    "camH": 3.22
+   },
+   {
+    "lab": "straight",
+    "t": 1,
+    "kmh": 30,
+    "carYaw": -123,
+    "camLagDeg": 0.4,
+    "boom": 6.32,
+    "fov": 64,
+    "camH": 3.22
+   },
+   {
+    "lab": "straight",
+    "t": 1.1,
+    "kmh": 30,
+    "carYaw": -123,
+    "camLagDeg": 0.2,
+    "boom": 6.32,
+    "fov": 64,
+    "camH": 3.22
+   },
+   {
+    "lab": "straight",
+    "t": 1.2,
+    "kmh": 30,
+    "carYaw": -123,
+    "camLagDeg": 0.1,
+    "boom": 6.32,
+    "fov": 64,
+    "camH": 3.22
+   },
+   {
+    "lab": "straight",
+    "t": 1.3,
+    "kmh": 30,
+    "carYaw": -123,
+    "camLagDeg": 0.1,
+    "boom": 6.32,
+    "fov": 64,
+    "camH": 3.22
+   },
+   {
+    "lab": "straight",
+    "t": 1.4,
+    "kmh": 30,
+    "carYaw": -123,
+    "camLagDeg": 0.1,
+    "boom": 6.32,
+    "fov": 64,
+    "camH": 3.22
+   },
+   {
+    "lab": "straight",
+    "t": 1.5,
+    "kmh": 30,
+    "carYaw": -123,
+    "camLagDeg": 0,
+    "boom": 6.32,
+    "fov": 64,
+    "camH": 3.22
+   },
+   {
+    "lab": "straight",
+    "t": 1.6,
+    "kmh": 30,
+    "carYaw": -123,
+    "camLagDeg": 0,
+    "boom": 6.32,
+    "fov": 64,
+    "camH": 3.22
+   },
+   {
+    "lab": "straight",
+    "t": 1.7,
+    "kmh": 30,
+    "carYaw": -123,
+    "camLagDeg": 0,
+    "boom": 6.32,
+    "fov": 64,
+    "camH": 3.22
+   },
+   {
+    "lab": "straight",
+    "t": 1.8,
+    "kmh": 30,
+    "carYaw": -123,
+    "camLagDeg": 0,
+    "boom": 6.32,
+    "fov": 64,
+    "camH": 3.22
+   },
+   {
+    "lab": "straight",
+    "t": 1.9,
+    "kmh": 30,
+    "carYaw": -123,
+    "camLagDeg": 0,
+    "boom": 6.32,
+    "fov": 64,
+    "camH": 3.22
+   },
+   {
+    "lab": "straight",
+    "t": 2,
+    "kmh": 30,
+    "carYaw": -123,
+    "camLagDeg": 0,
+    "boom": 6.32,
+    "fov": 64,
+    "camH": 3.22
+   },
+   {
+    "lab": "straight",
+    "t": 2.1,
+    "kmh": 30,
+    "carYaw": -123,
+    "camLagDeg": 0,
+    "boom": 6.32,
+    "fov": 64,
+    "camH": 3.22
+   },
+   {
+    "lab": "straight",
+    "t": 2.2,
+    "kmh": 30,
+    "carYaw": -123,
+    "camLagDeg": 0,
+    "boom": 6.32,
+    "fov": 64,
+    "camH": 3.22
+   },
+   {
+    "lab": "straight",
+    "t": 2.3,
+    "kmh": 30,
+    "carYaw": -123,
+    "camLagDeg": 0,
+    "boom": 6.32,
+    "fov": 64,
+    "camH": 3.22
+   },
+   {
+    "lab": "straight",
+    "t": 2.4,
+    "kmh": 30,
+    "carYaw": -123,
+    "camLagDeg": 0,
+    "boom": 6.32,
+    "fov": 64,
+    "camH": 3.22
+   },
+   {
+    "lab": "straight",
+    "t": 2.5,
+    "kmh": 30,
+    "carYaw": -123,
+    "camLagDeg": 0,
+    "boom": 6.32,
+    "fov": 64,
+    "camH": 3.22
+   },
+   {
+    "lab": "straight",
+    "t": 2.6,
+    "kmh": 30,
+    "carYaw": -123,
+    "camLagDeg": 0,
+    "boom": 6.32,
+    "fov": 64,
+    "camH": 3.22
+   },
+   {
+    "lab": "straight",
+    "t": 2.7,
+    "kmh": 30,
+    "carYaw": -123,
+    "camLagDeg": 0,
+    "boom": 6.32,
+    "fov": 64,
+    "camH": 3.22
+   },
+   {
+    "lab": "straight",
+    "t": 2.8,
+    "kmh": 30,
+    "carYaw": -123,
+    "camLagDeg": 0,
+    "boom": 6.32,
+    "fov": 64,
+    "camH": 3.22
+   },
+   {
+    "lab": "straight",
+    "t": 2.9,
+    "kmh": 30,
+    "carYaw": -123,
+    "camLagDeg": 0,
+    "boom": 6.32,
+    "fov": 64,
+    "camH": 3.22
+   }
+  ]
+ },
+ "errors": [],
+ "wall_s": 192
+}

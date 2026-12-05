@@ -1,0 +1,140 @@
+{
+ "dir": "/tmp/claude-0/-home-user-roger-alerts/1b3b0d86-8923-5c5e-87ff-3268c67302f8/scratchpad/gk3",
+ "ready_s": 45.244,
+ "why_stopped": {
+  "secs": 120,
+  "tod": 14,
+  "avgActive": 21.7,
+  "avgStopped": 18.3,
+  "stoppedReasonPct": {
+   "car ahead: traffic also stopped": 49.5,
+   "traffic light (red/amber)": 1.4,
+   "dead end (no onward road, waits 4 m before the end for ever)": 35.1,
+   "stop sign": 14,
+   "car ahead: traffic moving": 0
+  },
+  "stillStoppedOver5s": [
+   {
+    "id": 539,
+    "secs": 115.2,
+    "why": "dead end (no onward road, waits 4 m before the end for ever)",
+    "road": "Μιλτιάδου",
+    "x": 61,
+    "z": 111,
+    "dPlayer": 62,
+    "inView": false
+   },
+   {
+    "id": 553,
+    "secs": 115,
+    "why": "dead end (no onward road, waits 4 m before the end for ever)",
+    "road": "Γεωργίου Δροσίνη",
+    "x": -13,
+    "z": 54,
+    "dPlayer": 105,
+    "inView": true
+   },
+   {
+    "id": 555,
+    "secs": 114.7,
+    "why": "dead end (no onward road, waits 4 m before the end for ever)",
+    "road": "Αγίου Δημητρίου",
+    "x": 8,
+    "z": 212,
+    "dPlayer": 177,
+    "inView": false
+   },
+   {
+    "id": 545,
+    "secs": 112.1,
+    "why": "stop sign",
+    "road": "Κηφισίας",
+    "x": 0,
+    "z": -129,
+    "dPlayer": 208,
+    "inView": true
+   },
+   {
+    "id": 557,
+    "secs": 110.9,
+    "why": "dead end (no onward road, waits 4 m before the end for ever)",
+    "road": "",
+    "x": 27,
+    "z": 107,
+    "dPlayer": 82,
+    "inView": false
+   },
+   {
+    "id": 540,
+    "secs": 109.7,
+    "why": "dead end (no onward road, waits 4 m before the end for ever)",
+    "road": "Μιλτιάδου",
+    "x": -22,
+    "z": 85,
+    "dPlayer": 118,
+    "inView": true
+   },
+   {
+    "id": 549,
+    "secs": 98.7,
+    "why": "stop sign",
+    "road": "Κυριαζή",
+    "x": 93,
+    "z": 67,
+    "dPlayer": 11,
+    "inView": false
+   },
+   {
+    "id": 556,
+    "secs": 98.5,
+    "why": "stop sign",
+    "road": "Παπαδιαμάντη",
+    "x": 4,
+    "z": -135,
+    "dPlayer": 211,
+    "inView": true
+   },
+   {
+    "id": 543,
+    "secs": 7.1,
+    "why": "car ahead: traffic also stopped",
+    "road": "Παπαδιαμάντη",
+    "x": 19,
+    "z": -131,
+    "dPlayer": 202,
+    "inView": true
+   },
+   {
+    "id": 559,
+    "secs": 6.3,
+    "why": "car ahead: traffic also stopped",
+    "road": "Παπαδιαμάντη",
+    "x": 7,
+    "z": -134,
+    "dPlayer": 209,
+    "inView": true
+   },
+   {
+    "id": 551,
+    "secs": 5.4,
+    "why": "car ahead: traffic also stopped",
+    "road": "Γεωργίου Δροσίνη",
+    "x": -26,
+    "z": 86,
+    "dPlayer": 122,
+    "inView": true
+   },
+   {
+    "id": 546,
+    "secs": 5.3,
+    "why": "car ahead: traffic also stopped",
+    "road": "Γεωργίου Δροσίνη",
+    "x": -16,
+    "z": 64,
+    "dPlayer": 109,
+    "inView": true
+   }
+  ]
+ },
+ "errors": []
+}

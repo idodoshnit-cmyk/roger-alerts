@@ -11,7 +11,7 @@ const {launch,ROOT}=require('../harness');const fs=require('fs'),path=require('p
     const frames=async n=>{const f0=await page.evaluate(()=>window.__fc);await page.waitForFunction(([f0,n])=>window.__fc>=f0+n,[f0,n],{timeout:600000,polling:250})};
     await frames(3);
     console.log('TEX',JSON.stringify(await page.evaluate(()=>typeof TEX==='undefined'?null:({size:TEX.size,nsize:TEX.nsize,layers:TEX.layers,nlayers:TEX.nlayers,MB:+(TEX.bytes/1048576).toFixed(1),aniso:TEX.aniso,pr:pixelRatio,sh:Q.sh,dist:Q.dist}))));
-    if(nohud)await page.addStyleTag({content:'.ui,#mm,#topr,#pauseBtn,#btns,#joyZone,#sub,#obj,#banner,#bUse,#fps{display:none!important}'});
+    if(nohud)await page.addStyleTag({content:'.ui,#mm,#topr,#pauseBtn,#btns,#joyZone,#sub,#obj,#banner,#bUse,#fps,#hud,#hint,#keys,#radar,#where,#toasts,#touch,#objBox,#wpt,#street,#district,#clock{display:none!important}'});
     const places=await page.evaluate(()=>{const g=window.__gk,M=g.MAP(),S=g.SPECIAL(),o={};for(const k in S)o[k]={x:S[k].door[0],z:S[k].door[1],nx:S[k].nx,nz:S[k].nz,fx:S[k].x,fz:S[k].z};for(const k in M.key)if(!o[k])o[k]={x:M.key[k][0],z:M.key[k][1]};o.isa={x:M.isa.gate[0],z:M.isa.gate[1]};o.spawn={x:g.player.x,z:g.player.z};return o});
     for(const v of views){if(v.at){const p=places[v.at];if(!p){console.log('unknown place',v.at);continue}const d=v.dist||12,s=v.side||0,hh=v.h||1.7;if(p.nx!==undefined)v.cam=[p.x+p.nx*d-p.nz*s,hh,p.z+p.nz*d+p.nx*s,p.fx,v.th||2.6,p.fz];else{const a=v.ang||0.6;v.cam=[p.x+Math.cos(a)*d,hh,p.z+Math.sin(a)*d,p.x,v.th||2,p.z]}}
       const t0=Date.now();

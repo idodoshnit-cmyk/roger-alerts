@@ -39,7 +39,7 @@ function defTile(name,painter,o){o=o||{};let id=T[name];if(id===undefined){id=T[
     const fallback=()=>{console.warn('defTile("'+name+'"): '+(d.photo?'photographic layers cannot be added after boot':'no spare material layer left — register tiles at script load, before boot()'));return TILE[T.white].layer};
     if(d.alias){const a=TILE[T[d.alias]];d.layer=a&&a.layer>=0?a.layer:fallback()}
     else if(d.photo){const ex=TILE.find(t=>t&&t!==d&&t.photo===d.photo&&t.layer>=0);d.layer=old&&old.photo===d.photo?old.layer:(ex?ex.layer:fallback())}
-    else{const own=old&&old.own&&old.layer>=0;d.layer=own?old.layer:(TEX.free.length?TEX.free.shift():-1);if(d.layer<0)d.layer=fallback();else{d.own=true;if(d.src)loadImg(d.src).then(im=>uploadLayer(d.layer,imgBytes(im,TEX.size),TEX.size)).catch(e=>console.warn(e.message));else if(d.painter)repaintTile(d)}}
+    else{const own=old&&old.own&&old.layer>=0;d.layer=own?old.layer:(TEX.free.length?TEX.free.shift():-1);if(d.layer<0)d.layer=fallback();else{d.own=true;if(d.src)loadImg(d.src).then(im=>uploadLayer(d.layer,imgBytes(im,TEX.size),TEX.size,d.cut)).catch(e=>console.warn(e.message));else if(d.painter)repaintTile(d)}}
     writeLut()}
   return id}
 /* metres covered by one caller UV unit of a tile, as [u, v] (photographic tiles; [1,1] for TM.* twins; null for painted tiles, whose size is whatever the caller maps them to) */
@@ -94,7 +94,7 @@ const facadeBg=(g,S)=>{pBg(g,'plaster',S,null,0.8);pWeather(g,S)};
   P('asph',2.857,{spec:.045,shin:22,macro:.5,nrmK:.9});P('asph2',2.5,{spec:.045,shin:20,macro:.5,nrmK:.7});P('asphP',2,{spec:.04,shin:18,macro:.4,nrmK:.8});
   P('pavers',1.15,{spec:.03,shin:14,macro:.4});P('brick',1,{spec:.03,shin:14,macro:.4});P('marble',1.25,{spec:.05,shin:46,refl:.05,macro:.3});
   P('slabs',1.6,{spec:.03,shin:14,macro:.4});P('platf',1.1,{spec:.03,shin:16,macro:.35});P('gravel',1.1,{spec:.02,shin:8,macro:.4});P('parkG',1.2,{spec:.02,shin:8,macro:.45});
-  P('soil',2.5,{spec:.02,shin:6,macro:.5});P('grass',2,{spec:.02,shin:6,macro:.7,vc:.3});P('dryG',3,{spec:.02,shin:6,macro:.6,vc:.3});P('ballast',2.16,{spec:.03,shin:10,macro:.35});
+  P('soil',1.19,{spec:.02,shin:6,macro:.5});P('grass',2,{spec:.02,shin:6,macro:.7,vc:.3});P('dryG',3,{spec:.02,shin:6,macro:.6,vc:.3});P('ballast',2.16,{spec:.03,shin:10,macro:.35});
   P('curb',[1.5,2],{spec:.04,shin:24});P('tactile',[1.5,1.5],{spec:.03,shin:12});
   P('pool',2,{spec:.08,shin:160,refl:.45,flow:1,nrmK:.7});P('water',2,{spec:.08,shin:200,refl:.85,flow:.6,nrmK:.8});
   /* --- photographic walls and roofs --- */
@@ -114,7 +114,7 @@ const facadeBg=(g,S)=>{pBg(g,'plaster',S,null,0.8);pWeather(g,S)};
 
   /* --- procedural layers --- */
   const WALL={nrm:'plaster',nrmRep:1.5,nrmK:.8,spec:.02,shin:8,glass:1,glassDark:.62,needs:['plaster']};const W=o=>Object.assign({},WALL,o);
-  defTile('white',(g,S,m)=>{pRect(g,0,0,S,S,'#fff');m.fillStyle='#fff';m.fillRect(0,0,S,S)},{spec:.04,shin:20,glowK:2.6});
+  defTile('white',(g,S,m)=>{pRect(g,0,0,S,S,'#fff');m.fillStyle='#fff';m.fillRect(0,0,S,S)},{spec:.04,shin:20,glowK:2.6,macro:.12});
   defTile('paint',(g,S)=>{pBg(g,'asph',S,null,1);g.fillStyle='rgba(246,245,240,.94)';g.fillRect(0,0,S,S);speck(g,1500,['rgba(66,66,70,.55)','rgba(98,98,100,.4)','rgba(40,40,44,.5)'],.5,2);
     g.strokeStyle='rgba(60,60,64,.45)';g.lineWidth=.6;for(let k=0;k<7;k++){g.beginPath();let x=MR()*S,y=MR()*S;g.moveTo(x,y);for(let j=0;j<5;j++){x+=MR()*40-20;y+=MR()*40-20;g.lineTo(x,y)}g.stroke()}},{nrm:'asph',nrmK:.6,spec:.06,shin:30,needs:['asph']});
   defTile('solar',(g,S,m)=>{pRect(g,0,0,S,S,'#c3c7cb');for(let r=0;r<6;r++)for(let c=0;c<4;c++){const x=c*60+3,y=r*40+3;pGrad(g,x,y,54,34,'#22345a','#13203c');g.strokeStyle='rgba(150,175,220,.35)';g.lineWidth=.5;for(let k=1;k<6;k++){g.beginPath();g.moveTo(x+k*9,y);g.lineTo(x+k*9,y+34);g.stroke()}g.beginPath();g.moveTo(x,y+17);g.lineTo(x+54,y+17);g.stroke();m.fillStyle='#fff';m.fillRect(x,y,54,34)}},{spec:.08,shin:120,glass:.8,glassDark:.15,glowK:0});
@@ -179,11 +179,14 @@ const facadeBg=(g,S)=>{pBg(g,'plaster',S,null,0.8);pWeather(g,S)};
 /* ============================== TEXTURE ARRAY: build + upload ============================== */
 const arrTex=new THREE.DataArrayTexture(null,1,1,1),nrmTex=new THREE.DataArrayTexture(null,1,1,1);
 const lutData=new Float32Array(4*256*4),lutTex=new THREE.DataTexture(lutData,4,256,THREE.RGBAFormat,THREE.FloatType);lutTex.minFilter=lutTex.magFilter=THREE.NearestFilter;lutTex.generateMipmaps=false;
+/* grass LUT (256x1, R8): 1 = tile shows the lawn photo, 2 = dry grass photo; read by the height-field pass (82_sky.js) to plant 3-D grass blades */
+const grassLutData=new Uint8Array(256),grassLut=new THREE.DataTexture(grassLutData,256,1,THREE.RedFormat,THREE.UnsignedByteType);grassLut.minFilter=grassLut.magFilter=THREE.NearestFilter;grassLut.generateMipmaps=false;
+function writeGrassLut(){const lg=TILE[T.grass]?TILE[T.grass].layer:-9,ld=TILE[T.dryG]?TILE[T.dryG].layer:-9;for(let id=0;id<256;id++){const d=TILE[id];grassLutData[id]=!d||d.layer<0?0:d.layer===lg?1:d.layer===ld?2:0}grassLut.needsUpdate=true}
 function writeLut(){for(let id=0;id<256;id++){const d=TILE[id],o=id*16;if(!d){lutData.fill(0,o,o+16);lutData[o+1]=lutData[o+2]=1;lutData[o+3]=-1;continue}
     const nd=d.nrm&&T[d.nrm]!==undefined?TILE[T[d.nrm]]:null;let ru=d.rep[0],rv=d.rep[1];
     if(d.metric){const b=TILE[T[d.alias]],m=b&&b.photo&&TEX.man&&TEX.man.meta[b.photo]?TEX.man.meta[b.photo].m:2;ru=rv=1/(m||2)}
     lutData.set([d.layer<0?0:d.layer,ru,rv,nd&&nd.nlayer>=0?nd.nlayer:-1, d.nrmRep,d.nrmK,d.spec,d.shin, d.refl,d.glass,d.glassDark,d.glowK, d.macro,d.transl,d.flow,(d.cut?2:0)+clamp(d.vc,0,1)],o)}
-  lutTex.needsUpdate=true;if(T.noise!==undefined&&TILE[T.noise])U.noiseL.value=Math.max(0,TILE[T.noise].layer)}
+  lutTex.needsUpdate=true;writeGrassLut();if(T.noise!==undefined&&TILE[T.noise])U.noiseL.value=Math.max(0,TILE[T.noise].layer)}
 function loadImg(url){return new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>rej(new Error('could not load '+url));im.src=url})}
 const _cv=(s,rf)=>{const c=document.createElement('canvas');c.width=c.height=s;return[c,c.getContext('2d',{willReadFrequently:!!rf})]};
 let _texBusy=null,_painters=null;
@@ -201,24 +204,51 @@ function paintBytes(d,S){const P=_painters||(_painters={});if(P.S!==S){[P.c,P.g]
     for(let p=0;p<out.length;p+=4){const a=out[p+3];if(a<8){out[p]=r;out[p+1]=gg;out[p+2]=b}out[p+3]=a>110?255:0}}
   else{const mk=flip(P.mc);for(let p=0;p<out.length;p+=4)out[p+3]=255-Math.round(mk[p]*0.5)}
   return out}
-/* upload one layer of the colour array together with its mip chain (box filter), without touching the other layers */
-function uploadLayer(layer,px,S){const gl=renderer.getContext();glBindArr(gl,TEX.glCol);let w=S,src=px;
-  for(let lv=0;;lv++){gl.texSubImage3D(gl.TEXTURE_2D_ARRAY,lv,0,0,layer,w,w,1,gl.RGBA,gl.UNSIGNED_BYTE,src);if(w===1)break;const h=w>>1,dst=new Uint8Array(h*h*4);
-    for(let y=0;y<h;y++)for(let x=0;x<h;x++){const o=(y*h+x)*4,a=(y*2*w+x*2)*4,b=a+w*4;for(let k=0;k<4;k++)dst[o+k]=(src[a+k]+src[a+4+k]+src[b+k]+src[b+4+k]+2)>>2}
-    src=dst;w=h}
+/* mip chain of one colour layer, filtered in linear light (the GPU's sRGB mips would be the same for opaque layers).
+   cut = alpha cut-out layer: colour is averaged weighted by alpha (no dark fringes round leaves at a distance), fully transparent texels take the
+   layer's mean visible colour (bilinear filtering at the cut edge then blends toward leaf colour, not black), and every level's alpha is rescaled so
+   that the area passing the 0.5 cut equals the full-resolution coverage: distant foliage, railings and fences neither thin out and vanish nor
+   turn into solid squares. Returns [level0, level1, ...] as RGBA bytes (level0 is px itself, edited in place for cut layers). */
+const _s2l=new Float32Array(256);for(let i=0;i<256;i++){const c=i/255;_s2l[i]=c<=0.04045?c/12.92:Math.pow((c+0.055)/1.055,2.4)}
+const _l2s=new Uint8Array(4097);for(let i=0;i<=4096;i++){const c=i/4096;_l2s[i]=Math.round(255*(c<=0.0031308?c*12.92:1.055*Math.pow(c,1/2.4)-0.055))}
+const _hist=new Uint32Array(8193);const _ls=v=>_l2s[Math.max(0,Math.min(4096,Math.round(v*4096)))];
+function mipChain(px,S,cut){const n=S*S;let R=new Float32Array(n),G=new Float32Array(n),B=new Float32Array(n),A=new Float32Array(n);let cov0=0,mr=0,mg=0,mb=0,ma=0;
+  for(let i=0,p=0;i<n;i++,p+=4){const a=cut?px[p+3]/255:1;R[i]=_s2l[px[p]]*a;G[i]=_s2l[px[p+1]]*a;B[i]=_s2l[px[p+2]]*a;A[i]=a;if(cut){if(px[p+3]>=128)cov0++;mr+=R[i];mg+=G[i];mb+=B[i];ma+=a}}
+  cov0/=n;const fr=ma>0?mr/ma:0.2,fg=ma>0?mg/ma:0.3,fb=ma>0?mb/ma:0.1;
+  if(cut){const r8=_ls(fr),g8=_ls(fg),b8=_ls(fb);for(let p=0;p<px.length;p+=4)if(px[p+3]<10){px[p]=r8;px[p+1]=g8;px[p+2]=b8}}
+  const out=[px];let w=S,L=0;
+  while(w>1){L++;const h=w>>1,m=h*h,R2=new Float32Array(m),G2=new Float32Array(m),B2=new Float32Array(m),A2=new Float32Array(m);
+    for(let y=0;y<h;y++)for(let x=0;x<h;x++){const o=y*h+x,a=y*2*w+x*2,b=a+w;R2[o]=(R[a]+R[a+1]+R[b]+R[b+1])*0.25;G2[o]=(G[a]+G[a+1]+G[b]+G[b+1])*0.25;B2[o]=(B[a]+B[a+1]+B[b]+B[b+1])*0.25;A2[o]=(A[a]+A[a+1]+A[b]+A[b+1])*0.25}
+    let k=1;if(cut&&cov0>0.002&&cov0<0.998){/* equal alphas (regular patterns: railings, fences) are split by a tiny hashed jitter, so the cut dithers instead of all-or-nothing */
+      for(let i=0;i<m;i++){const hsh=Math.sin(i*12.9898+L*78.233)*43758.5453;A2[i]=Math.max(0,A2[i]+(hsh-Math.floor(hsh)-0.5)*0.006*Math.min(1,A2[i]*8))}
+      const K=Math.max(1,Math.min(m,Math.round(cov0*m))),HB=8192;_hist.fill(0);for(let i=0;i<m;i++)_hist[Math.min(HB,(A2[i]*HB)|0)]++;let c=0,b=HB;for(;b>0;b--){c+=_hist[b];if(c>=K)break}
+      k=b>0?Math.max(0.25,Math.min(16,0.5*HB/b*1.0005)):16}
+    const d=new Uint8Array(m*4);
+    for(let i=0,p=0;i<m;i++,p+=4){const a=A2[i];if(cut){if(a>1e-4){d[p]=_ls(R2[i]/a);d[p+1]=_ls(G2[i]/a);d[p+2]=_ls(B2[i]/a)}else{d[p]=_ls(fr);d[p+1]=_ls(fg);d[p+2]=_ls(fb)}d[p+3]=Math.min(255,Math.round(a*k*255))}
+      else{d[p]=_ls(R2[i]);d[p+1]=_ls(G2[i]);d[p+2]=_ls(B2[i])}}
+    if(!cut){/* non-cut layers keep their glass-mask alpha: box average of the previous level */const prev=out[out.length-1];for(let y=0;y<h;y++)for(let x=0;x<h;x++){const o=(y*h+x)*4,a=(y*2*w+x*2)*4,b=a+w*4;d[o+3]=(prev[a+3]+prev[a+7]+prev[b+3]+prev[b+7]+2)>>2}}
+    out.push(d);R=R2;G=G2;B=B2;A=A2;w=h}
+  return out}
+/* upload one layer of the colour array together with its mip chain, without touching the other layers */
+function uploadLayer(layer,px,S,cut){const gl=renderer.getContext();glBindArr(gl,TEX.glCol);const lv=mipChain(px,S,!!cut);let w=S;
+  for(let i=0;i<lv.length;i++){gl.texSubImage3D(gl.TEXTURE_2D_ARRAY,i,0,0,layer,w,w,1,gl.RGBA,gl.UNSIGNED_BYTE,lv[i]);w=Math.max(1,w>>1)}
   renderer.state.bindTexture(gl.TEXTURE_2D_ARRAY,null)}
 function imgBytes(img,S){const [c,g]=_cv(S,true);g.imageSmoothingQuality='high';g.setTransform(1,0,0,-1,0,S);g.drawImage(img,0,0,img.width,img.height,0,0,S,S);const p=g.getImageData(0,0,S,S).data;return new Uint8Array(p.buffer,p.byteOffset,p.length)}
-function repaintTile(d){if(!TEX.ready||!d.painter||d.layer<0)return;uploadLayer(d.layer,paintBytes(d,TEX.size),TEX.size)}
+function repaintTile(d){if(!TEX.ready||!d.painter||d.layer<0)return;uploadLayer(d.layer,paintBytes(d,TEX.size),TEX.size,d.cut)}
 /* Build (or rebuild for another quality preset) the colour and normal arrays. Reports progress through cb(0..1). */
 async function loadTextures(cb){if(_texBusy)return _texBusy;_texBusy=(async()=>{
-  const gl=renderer.getContext(),S=Q.tex||512,NS=Q.ntex||0,aniso=Q.aniso||4;let last=performance.now();const breathe=async()=>{if(performance.now()-last>10){await tick();last=performance.now()}};
+  const gl=renderer.getContext(),want=Q.tex||512,NS=Q.ntex||0,aniso=Q.aniso||4;let S=want;let last=performance.now();const breathe=async()=>{if(performance.now()-last>10){await tick();last=performance.now()}};
   const r=await fetch(TEXDIR+'manifest.json');if(!r.ok)throw new Error('materials manifest '+r.status);const man=await r.json(),CS=man.S;
   // layer numbering: photographic layers that some tile uses, then image layers, then procedural ones
   const where={};for(const kind of['colour','alpha','normal'])man[kind].forEach((sh,si)=>sh.l.forEach((n,i)=>{(where[n]=where[n]||{})[kind]=[si,i]}));
   let nl=0;const photoL={},jobs=[];for(const d of TILE){if(!d||d.alias)continue;if(d.photo){if(!where[d.photo]||!where[d.photo].colour)throw new Error('material "'+d.photo+'" missing from manifest');if(photoL[d.photo]===undefined)photoL[d.photo]=nl++;d.layer=photoL[d.photo]}}
   for(const d of TILE){if(!d||d.alias||d.photo)continue;d.layer=nl++;d.own=true;jobs.push(d)}
   const used=nl,spare=TEX.spare|0;nl+=spare;
+  /* GPU memory budget per preset (Q.texMB): other modules keep adding layers, so step the layer size down (512→448→384→320→256) until the colour array fits */
+  if(Q.texMB)for(const c of[512,448,384,320,256]){if(c>want)continue;S=c;if(c*c*4*nl*4/3<=Q.texMB*1e6)break}
   for(const d of TILE)if(d&&d.alias){const a=TILE[T[d.alias]];if(!a)throw new Error('alias of unknown tile '+d.alias);d.layer=a.layer}
+  /* layers used by an alpha cut-out tile get their own coverage-preserving mip chain (mipChain) instead of the GPU's */
+  const cutL=new Set(),cutMip=[];for(const d of TILE)if(d&&d.cut&&d.layer>=0)cutL.add(d.layer);
   // normal layers: every photographic layer that has a normal map and is referenced by some tile's nrm
   let nn=0;const nrmL={};for(const d of TILE){if(!d)continue;d.nlayer=-1}
   if(NS)for(const d of TILE){if(!d||!d.nrm)continue;const nd=TILE[T[d.nrm]];if(!nd||!nd.photo||!where[nd.photo].normal)continue;if(nrmL[nd.photo]===undefined)nrmL[nd.photo]=nn++;nd.nlayer=nrmL[nd.photo]}
@@ -227,18 +257,23 @@ async function loadTextures(cb){if(_texBusy)return _texBusy;_texBusy=(async()=>{
   const grab=(img,cell,size,ctx)=>{const sx=(cell%4)*CS,sy=Math.floor(cell/4)*CS;ctx.setTransform(1,0,0,-1,0,size);ctx.drawImage(img,sx,sy,CS,CS,0,0,size,size);ctx.setTransform(1,0,0,1,0,0);return ctx.getImageData(0,0,size,size).data};
   // alpha sheets first (small), kept until the colour sheets are done
   const alphaImg=await Promise.all(man.alpha.map(sh=>loadImg(TEXDIR+sh.f)));step();
-  TEX.src={};TEX.man=man;
+  TEX.src={};TEX.avg={};TEX.man=man;
   for(let si=0;si<man.colour.length;si++){const sh=man.colour[si];if(!sh.l.some(n=>photoL[n]!==undefined||TEX.keep.has(n)))continue;const img=await loadImg(TEXDIR+sh.f);last=performance.now();
     for(let i=0;i<sh.l.length;i++){const n=sh.l[i];
       if(TEX.keep.has(n)){const [kc,kg]=_cv(S,false);kg.imageSmoothingQuality='high';kg.drawImage(img,(i%4)*CS,Math.floor(i/4)*CS,CS,CS,0,0,S,S);TEX.src[n]=kc}
       if(photoL[n]===undefined)continue;const px=grab(img,i,S,lg);
+      {let r=0,g=0,b=0,c=0;for(let p=0;p<px.length;p+=4*61){r+=px[p];g+=px[p+1];b+=px[p+2];c++}TEX.avg[n]=[r/c/255,g/c/255,b/c/255]}
       if(where[n].alpha){const [asi,ai]=where[n].alpha;const [ac,ag]=_cv(S,true);ag.imageSmoothingQuality='high';const al=grab(alphaImg[asi],ai,S,ag);for(let p=0;p<px.length;p+=4)px[p+3]=al[p]}
+      if(cutL.has(photoL[n]))cutMip.push([photoL[n],mipChain(px,S,true)]);
       glBindArr(gl,glCol);gl.texSubImage3D(gl.TEXTURE_2D_ARRAY,0,0,0,photoL[n],S,S,1,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(px.buffer,px.byteOffset,px.length));step();await breathe()}}
   // image-based and procedural layers
   for(const d of jobs){let px;if(d.src){px=imgBytes(await loadImg(d.src),S)}
     else if(d.painter)px=paintBytes(d,S);else{px=new Uint8Array(S*S*4).fill(255)}
+    if(cutL.has(d.layer))cutMip.push([d.layer,mipChain(px,S,true)]);
     glBindArr(gl,glCol);gl.texSubImage3D(gl.TEXTURE_2D_ARRAY,0,0,0,d.layer,S,S,1,gl.RGBA,gl.UNSIGNED_BYTE,px);step();await breathe()}
-  glBindArr(gl,glCol);gl.generateMipmap(gl.TEXTURE_2D_ARRAY);step();await tick();
+  glBindArr(gl,glCol);gl.generateMipmap(gl.TEXTURE_2D_ARRAY);
+  for(const [lay,lv] of cutMip){let w=S;for(let i=1;i<lv.length;i++){w=Math.max(1,w>>1);gl.texSubImage3D(gl.TEXTURE_2D_ARRAY,i,0,0,lay,w,w,1,gl.RGBA,gl.UNSIGNED_BYTE,lv[i])}}
+  TEX.cutLayers=cutMip.length;cutMip.length=0;step();await tick();
   // normal maps (two channels; z is rebuilt in the shader)
   let glNrm=null;if(NS&&nn){glNrm=glNewArr(gl,gl.RG8,NS,nn,Math.min(aniso,4));const [nc,ng]=_cv(NS,true);ng.imageSmoothingQuality='high';const rg=new Uint8Array(NS*NS*2);
     for(let si=0;si<man.normal.length;si++){const sh=man.normal[si];if(!sh.l.some(n=>nrmL[n]!==undefined))continue;const img=await loadImg(TEXDIR+sh.f);last=performance.now();
@@ -250,11 +285,11 @@ async function loadTextures(cb){if(_texBusy)return _texBusy;_texBusy=(async()=>{
   const swap=(tex,glt,size,layers)=>{const p=renderer.properties.get(tex);if(p.__webglTexture&&p.__webglTexture!==glt)gl.deleteTexture(p.__webglTexture);p.__webglTexture=glt;p.__webglInit=true;tex.image={data:null,width:size,height:size,depth:layers}};
   swap(arrTex,glCol,S,nl);if(glNrm)swap(nrmTex,glNrm,NS,nn);else{const p=renderer.properties.get(nrmTex);if(p.__webglTexture){gl.deleteTexture(p.__webglTexture);p.__webglTexture=null}}
   TEX.free=[];for(let i=used;i<nl;i++)TEX.free.push(i);
-  TEX.glCol=glCol;TEX.glNrm=glNrm;TEX.size=S;TEX.nsize=glNrm?NS:0;TEX.layers=nl;TEX.nlayers=glNrm?nn:0;TEX.aniso=aniso;TEX.bytes=Math.round((S*S*4*nl+(glNrm?NS*NS*2*nn:0))*4/3);TEX.ready=true;
+  TEX.glCol=glCol;TEX.glNrm=glNrm;TEX.size=S;TEX.want=want;TEX.nsize=glNrm?NS:0;TEX.layers=nl;TEX.nlayers=glNrm?nn:0;TEX.aniso=aniso;TEX.bytes=Math.round((S*S*4*nl+(glNrm?NS*NS*2*nn:0))*4/3);TEX.ready=true;
   writeLut();for(const k of['atlas','cut','leaf'])if(MAT[k]){const want=!!glNrm;if(!!MAT[k].defines.GK_NRM!==want){if(want)MAT[k].defines.GK_NRM='';else delete MAT[k].defines.GK_NRM;MAT[k].needsUpdate=true}}
   if(cb)cb(1)})();try{await _texBusy}finally{_texBusy=null}}
 /* called by applyQuality(): rebuild the arrays when the preset asks for another resolution */
-function texQuality(){if(!TEX.ready||_texBusy)return;if((Q.tex||512)!==TEX.size||(Q.ntex||0)!==TEX.nsize)loadTextures().catch(e=>console.warn('texture rebuild failed',e))}
+function texQuality(){if(!TEX.ready||_texBusy)return;if((Q.tex||512)!==TEX.want||(Q.ntex||0)!==TEX.nsize)loadTextures().catch(e=>console.warn('texture rebuild failed',e))}
 const TEXDIR='tex/';
 function paintAtlas(){/* kept for old callers: the atlas is now built by initMaterials() */}
 
@@ -282,6 +317,9 @@ const GK_VWIND=`
  mvPosition.xyz+=mat3(viewMatrix)*gkD;gl_Position=projectionMatrix*mvPosition;vWp+=gkD;}
 #endif`;
 const GK_FPARS=`
+#ifdef GK_A2C
+#undef OPAQUE
+#endif
 uniform mediump sampler2DArray uArr;
 #ifdef GK_NRM
 uniform mediump sampler2DArray uNrm;
@@ -290,6 +328,9 @@ uniform sampler2D uLamp;uniform vec4 uLampR;uniform vec2 uLampH;uniform vec3 uLa
 uniform float uNight;uniform float uNoiseL;uniform float uHaze;uniform vec3 uGlowC;uniform vec3 uSkyZ;uniform vec3 uSkyH;uniform vec3 uSkyG;uniform vec4 uFogSun;uniform vec2 uSunXZ;
 varying vec4 vTuv;varying vec4 vP1;varying vec4 vP2;varying vec4 vP3;varying vec3 vWp;
 float gkSunVis=1.0;float gkAo=1.0;float gkFoot=0.0;
+#ifndef GK_AO
+const float gkCany=0.35;
+#endif
 #ifdef GK_AO
 /* height-field ambient occlusion (82_sky.js renders a top-down height map around the camera: R = top of solid geometry, G = top of foliage, metres above uHFR.w).
    Occludes only indirect light: contact shadow where walls meet the ground, darker narrow streets, shade under trees, darker crown interiors. */
@@ -328,11 +369,23 @@ vec4 texel=texture(uArr,vec3(vTuv.xy,floor(vTuv.w+0.5)));
  vec2 gkS=vec2(textureSize(uArr,0).xy);vec2 gkDx=dFdx(vTuv.xy)*gkS,gkDy=dFdy(vTuv.xy)*gkS;
  float gkLod=max(0.0,0.5*log2(max(dot(gkDx,gkDx),dot(gkDy,gkDy))+1e-8));
  float gm=0.0;
- if(vP3.w>1.5){if(texel.a*(1.0+0.25*gkLod)<0.5)discard;}else gm=clamp((1.0-texel.a)*2.0,0.0,1.0);   // only tiles registered with cut:true are cut out; others keep their glass mask
+ float gkCa=1.0,gkFw=fwidth(texel.a);// derivative taken in uniform control flow
+ if(vP3.w>1.5){float gkA=texel.a;
+ #ifdef GK_A2C
+  /* alpha to coverage (MSAA on): the cut edge becomes a sharpened coverage ramp one pixel wide -> smooth leaves, railings and fences without blending */
+  gkCa=clamp((gkA-0.5)/max(gkFw,1e-4)+0.5,0.0,1.0);if(gkCa<0.004)discard;
+ #else
+  if(gkA<0.5)discard;
+ #endif
+ }else gm=clamp((1.0-texel.a)*2.0,0.0,1.0);   // only tiles registered with cut:true are cut out; others keep their glass mask
 #else
  float gm=clamp((1.0-texel.a)*2.0,0.0,1.0);
 #endif
-diffuseColor.rgb*=texel.rgb;float gkVc=vP3.w-2.0*step(1.5,vP3.w);
+diffuseColor.rgb*=texel.rgb;
+#ifdef GK_A2C
+ diffuseColor.a=gkCa;
+#endif
+float gkVc=vP3.w-2.0*step(1.5,vP3.w);
 {vec3 gkN=texture(uArr,vec3((vWp.xz+vWp.y*vec2(0.61,0.37))*0.043,uNoiseL)).rgb;diffuseColor.rgb*=1.0+((gkN.r-0.5)*0.75+(gkN.g-0.5)*0.45)*vP1.w;}`;
 const GK_FCOLOR=`
 #if defined( USE_COLOR_ALPHA )
@@ -356,6 +409,18 @@ const GK_FPHONG=`
 #ifdef GK_AO
 gkAo=gkHFAO(vWp,normalize((vec4(normal,0.0)*viewMatrix).xyz));diffuseColor.rgb*=1.0-0.12*gkFoot;
 #endif
+#ifndef GK_CUT
+/* weathering of walls: long soft vertical rain/soot streaks and patchy grime on vertical photo surfaces (strength follows the tile's macro value; glass excluded) */
+{vec3 gkNw=(vec4(normal,0.0)*viewMatrix).xyz;float gkVt=(1.0-smoothstep(0.3,0.6,abs(gkNw.y)))*vP1.w*(1.0-gm);
+ if(gkVt>0.001){vec2 gkTw=normalize(vec2(-gkNw.z,gkNw.x)+vec2(1e-4,0.0));float gkU=dot(vWp.xz,gkTw);
+  float gkS=texture(uArr,vec3(gkU*0.23,vWp.y*0.045,uNoiseL)).r,gkS2=texture(uArr,vec3(gkU*0.71+0.37,vWp.y*0.11,uNoiseL)).g;
+  diffuseColor.rgb*=1.0-gkVt*(0.30*smoothstep(0.50,0.82,gkS)*(0.55+0.45*gkS2)+0.10*smoothstep(0.55,0.9,gkS2));}
+ /* summer lawns: sun-dried straw patches and greener damp hollows on up-facing green surfaces (grass, park ground) */
+ float gkGr=saturate((diffuseColor.g-max(diffuseColor.r,diffuseColor.b))*14.0)*smoothstep(0.65,0.92,gkNw.y);
+ if(gkGr>0.001){float gkP=texture(uArr,vec3(vWp.xz*0.027+vec2(0.31,0.17),uNoiseL)).g*0.65+texture(uArr,vec3(vWp.xz*0.11,uNoiseL)).r*0.35;
+  float gkDry=smoothstep(0.52,0.74,gkP)*gkGr;float gkL=dot(diffuseColor.rgb,vec3(0.299,0.587,0.114));
+  diffuseColor.rgb=mix(diffuseColor.rgb*(1.0-0.18*gkGr*smoothstep(0.42,0.2,gkP)),vec3(0.80,0.68,0.42)*gkL*1.55,gkDry*0.62);}}
+#endif
 BlinnPhongMaterial material;
 float gkGl=gm*vP2.w;
 material.diffuseColor=diffuseColor.rgb*(1.0-gm*vP3.x);
@@ -367,7 +432,18 @@ reflectedLight.indirectDiffuse*=gkAo;reflectedLight.indirectSpecular*=gkAo;
 {vec3 gkV=normalize(vViewPosition);float gkNV=saturate(dot(normal,gkV));
  vec3 gkRw=normalize((vec4(reflect(-gkV,normal),0.0)*viewMatrix).xyz);
  vec3 gkEnv=mix(uSkyH,uSkyZ,pow(saturate(gkRw.y),0.5));gkEnv=mix(uSkyG,gkEnv,smoothstep(-0.05,0.22,gkRw.y));
- reflectedLight.indirectSpecular+=gkEnv*(0.05+0.95*pow(1.0-gkNV,5.0))*max(vP2.z,gkGl);
+ float gkRk=max(vP2.z,gkGl);
+ /* shop windows and glazing reflect the street: the reflected ray meets a virtual row of facades ~9 m away (taller in narrow streets);
+    below their eaves the reflection shows a sunlit/shaded plaster wall with a grid of dark windows instead of open sky */
+ if(gkRk>0.02&&gkRw.y<0.6){float gkXZ=max(length(gkRw.xz),0.12);float gkT=9.0/gkXZ;vec3 gkP=vWp+gkRw*gkT;
+  float gkTop=5.5+18.0*gkCany;float gkHit=smoothstep(gkTop+0.6,gkTop-0.6,gkP.y-vWp.y+1.6)*smoothstep(-0.2,0.05,gkRw.y+0.25);
+  vec2 gkPd=normalize(gkRw.xz+vec2(1e-4,0.0));float gkU=dot(gkP.xz,vec2(-gkPd.y,gkPd.x));
+  float gkWin=step(0.42,fract(gkU/3.3))*step(0.3,fract(gkP.y/3.1))*step(fract(gkP.y/3.1),0.86);
+  float gkVar=texture(uArr,vec3(gkU*0.021,0.37,uNoiseL)).r;
+  vec3 gkFac=(uSkyH*0.55+uSkyZ*0.25+uGlowC*1.6)*mix(vec3(0.70,0.62,0.52),vec3(0.95,0.90,0.82),gkVar)*mix(1.0,0.22,gkWin);
+  gkFac+=uLampC*0.25*gkWin*uNight*step(0.55,gkVar);
+  gkEnv=mix(gkEnv,gkFac,gkHit);}
+ reflectedLight.indirectSpecular+=gkEnv*(0.05+0.95*pow(1.0-gkNV,5.0))*gkRk;
  vec3 gkL=texture2D(uLamp,(vWp.xz-uLampR.xy)*uLampR.zw).rgb;
  float gkH=vWp.y-(uLampH.x+gkL.b*uLampH.y);float gkNy=dot(normal,viewMatrix[1].xyz);
  reflectedLight.indirectDiffuse+=(uLampC*gkL.r+uShopC*gkL.g)*((1.0-smoothstep(2.0,7.5,gkH))*(0.5+0.5*gkNy)*uNight)*material.diffuseColor;
@@ -390,12 +466,14 @@ if(uHFK.w>0.5)gl_FragColor.rgb=vec3(gkAo,1.0-gkOcc,1.0-gkFoot)*(1.0-0.5*gkCany);
 function gkUniforms(sh){sh.uniforms.uLut={value:lutTex};sh.uniforms.uArr={value:arrTex};sh.uniforms.uNrm={value:nrmTex};sh.uniforms.uTime=U.time;sh.uniforms.uNight=U.night;sh.uniforms.uNoiseL=U.noiseL;
   sh.uniforms.uLamp=U.lamp;sh.uniforms.uLampR=U.lampR;sh.uniforms.uLampH=U.lampH;sh.uniforms.uLampC=U.lampC;sh.uniforms.uShopC=U.shopC;sh.uniforms.uSkyZ=U.skyZ;sh.uniforms.uSkyH=U.skyH;sh.uniforms.uSkyG=U.skyG;sh.uniforms.uFogSun=U.fogSun;sh.uniforms.uSunXZ=U.sunXZ;sh.uniforms.uHaze=U.haze;sh.uniforms.uGlowC=U.glowC;sh.uniforms.uWind=U.wind;sh.uniforms.uHF=U.hf;sh.uniforms.uHFR=U.hfR;sh.uniforms.uHFK=U.hfK}
 /* worldMat({cut, leaf}) — the shared world material. cut: alpha cut-out, double sided. leaf: foliage cards (normals not flipped, translucent). */
-function worldMat(o){o=o||{};const m=new THREE.MeshPhongMaterial({vertexColors:true,side:o.cut?THREE.DoubleSide:THREE.FrontSide});m.defines={GK_WORLD:''};if(o.cut)m.defines.GK_CUT='';if(o.leaf)m.defines.GK_LEAF='';if(TEX.nsize>0||(!TEX.ready&&Q.ntex>0))m.defines.GK_NRM='';if(Q.ao>0)m.defines.GK_AO='';if(Q.ao>1)m.defines.GK_AO2='';
+/* alpha to coverage needs a multisampled default framebuffer (Q.aa); otherwise cut-outs keep the hard 0.5 discard */
+function a2cOK(){try{const a=renderer.getContextAttributes();return !!(a&&a.antialias)&&SETTINGS.a2c!==false}catch(e){return false}}
+function worldMat(o){o=o||{};const m=new THREE.MeshPhongMaterial({vertexColors:true,side:o.cut?THREE.DoubleSide:THREE.FrontSide});m.defines={GK_WORLD:''};if(o.cut){m.defines.GK_CUT='';if(a2cOK()){m.defines.GK_A2C='';m.alphaToCoverage=true}}if(o.leaf)m.defines.GK_LEAF='';if(TEX.nsize>0||(!TEX.ready&&Q.ntex>0))m.defines.GK_NRM='';if(Q.ao>0)m.defines.GK_AO='';if(Q.ao>1)m.defines.GK_AO2='';
   m.onBeforeCompile=sh=>{gkUniforms(sh);
     sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>'+GK_VPARS).replace('#include <project_vertex>','#include <project_vertex>'+GK_VMAIN+(o.leaf?GK_VWIND:''));
     sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>'+GK_FPARS).replace('#include <map_fragment>',GK_FMAP).replace('#include <color_fragment>',GK_FCOLOR).replace('#include <specularmap_fragment>','float specularStrength=1.0;')
       .replace('#include <normal_fragment_maps>',GK_FNORMAL).replace('#include <lights_phong_fragment>',GK_FPHONG).replace('#include <lights_fragment_end>','#include <lights_fragment_end>'+GK_FEXTRA).replace('#include <fog_fragment>',GK_FFOG)};
-  m.customProgramCacheKey=()=>'gkWorld'+(o.cut?'C':'')+(o.leaf?'L':'')+('GK_AO2' in m.defines?'A2':'GK_AO' in m.defines?'A':'')+('GK_NRM' in m.defines?'N':'');
+  m.customProgramCacheKey=()=>'gkWorld'+(o.cut?'C':'')+('GK_A2C' in m.defines?'2':'')+(o.leaf?'L':'')+('GK_AO2' in m.defines?'A2':'GK_AO' in m.defines?'A':'')+('GK_NRM' in m.defines?'N':'');
   if(o.leaf)m.onBeforeRender=(r,s,c,g,obj)=>{if(obj.castShadow&&!obj.customDepthMaterial)obj.customDepthMaterial=MAT.depthCut};
   return m}
 /* depth material for alpha cut-outs so that foliage casts leaf-shaped shadows */
@@ -403,8 +481,9 @@ function cutDepthMat(){const m=new THREE.MeshDepthMaterial({depthPacking:THREE.R
   m.onBeforeCompile=sh=>{sh.uniforms.uLut={value:lutTex};sh.uniforms.uArr={value:arrTex};sh.uniforms.uTime=U.time;sh.uniforms.uWind=U.wind;
     sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nattribute vec4 aRect;uniform highp sampler2D uLut;uniform float uTime;uniform vec3 uWind;varying vec3 vTuvD;').replace('#include <uv_vertex>','#include <uv_vertex>\n{int gkId=int(aRect.x*255.0+0.5);vec4 gk0=texelFetch(uLut,ivec2(0,gkId),0);vTuvD=vec3(uv*gk0.yz,gk0.x);}')
       .replace('#include <project_vertex>','#include <project_vertex>'+GK_VWIND.replace('vWp+=gkD;',''));
-    sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform mediump sampler2DArray uArr;varying vec3 vTuvD;').replace('#include <map_fragment>','if(texture(uArr,vec3(vTuvD.xy,floor(vTuvD.z+0.5))).a<0.42)discard;')};
-  m.customProgramCacheKey=()=>'gkDepthCut';return m}
+    sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform mediump sampler2DArray uArr;varying vec3 vTuvD;').replace('#include <map_fragment>','{vec2 gkT=vTuvD.xy*float(textureSize(uArr,0).x);float gkLd=0.5*log2(max(dot(dFdx(gkT),dFdx(gkT)),dot(dFdy(gkT),dFdy(gkT)))+1e-6);if(textureLod(uArr,vec3(vTuvD.xy,floor(vTuvD.z+0.5)),clamp(gkLd,0.0,1.5)).a<0.42)discard;}')};
+  /* LOD clamped: seen from the sun at 3-6 cm per shadow texel a leaf card would sample a mip where the cut-out alpha has averaged away (no leaf shadows at all) */
+  m.customProgramCacheKey=()=>'gkDepthCut2';return m}
 
 /* legacy 2D atlas material (used by the sign atlas): per-vertex tile rectangle, night glow from the texture's alpha */
 let atlasTex=null,signTex;

@@ -34,3 +34,16 @@
   => Mythos front is ~5.45 m tall (row has ~5.5 m GF), arch 3.0 m span at s 2.85-5.85, two awnings (2.95-6.85, 6.85-10.1), balustrade only over the 2nd room, enclosures 2.97-5.35 / 6.55-9.85.
   Draft v3 in work/lm-junction/draft/89a_lm_junction.js (+ mythos_block.js): new Mythos front/hall diorama/2nd room/terrace, b293 edge split (notch), gy from pavement, mezzanine bands, parapet rail. NOT yet tested.
   NEXT: copy draft into work gk3, run g (v8.json: fixed m01 cam + hide minimap canvas + warm-up), fix, integrate, match images.
+- (step 11, Dec 5 02:25 resumed) run g (22:32, draft v3 in work) had run OK: 0 warn, 8 buildings, 19.7k tris, 44 ms; shots g_m01n/m01d/m02n/m04n/kassW/ab/paulC (spawn/se/air/phone missing: run cut).
+  INTEGRATED v3 into main 02:25 (md5 61093cd6). NEXT: match_1..3.jpg (B1), fixes from m02 compare: arch proportions + left steel window + white painted-brick pillar + pale vault + pale floor inside; ORDERS_DONE entry.
+- (02:50) patched work: jWBrick white piers, cream vault+pendants, muted floor, tan ring, jTerra terrace paving, right awning 0.35 lower. run h queued (v9.json, near-clip m01, m04 cam, roofs view) -> run_h.log/dump_h.json
+- (03:05) run h OK (0 err, 20.0k tris): cream vault/pendants/white piers/terracotta visible; m04 cam now frames the sign like mythos_04. Found: b293 hip roof on min-area rect
+  overhung Mythos (white eave floating in m01 sky) -> replaced hipRoofP with exact lower-envelope hip roof on the convex hull (offline test: faces tile eave polygon).
+  Pyrgos corner glazing (gf hook edges 2..7) is called (vm test tmp/t_vm.js) but h_se still shows a plain drum -> run i has pyrC close view to find what covers it.
+  jRing lighter/less contrast, jTerra no normal map, terrace paving to d 3.7. Run i queued (v10.json). junction.md Mythos section rewritten (v3 values).
+- (03:35) run i OK (0 err, 24.8k tris, hipEnv roof OK in nwHigh, Pyrgos corner glazing visible in se/pyrC, garlands). INTEGRATED into main 03:35. match_1..3.jpg made (from run h). NEXT: warmer bead colour, regenerate match images from final run, ORDERS_DONE entry.
+- (03:45) ring glow + floor checker toned down + warmer beads, INTEGRATED 03:45 (untested in work); run j ON MAIN queued (v11.json -> work/lm-junction/shots_main, run_j_main.log) = main boot check + final match shots.
+- (04:05) run j ON MAIN OK (0 err, 8 built, 24.8k tris); match_1..3 regenerated from j. ORDERS_DONE entry + junction.md written. Then: sign capsule 16-seg ends, INTEGRATED; run k on main (m04n+spawn) = final boot check.
+- (step 12, 04:15) run k ON MAIN OK (0 err, 8 built, 24.9k tris; smooth capsule sign). match_3 regenerated from k. Main == work (md5 c3acff22).
+  DONE this session: v3 Mythos + materials pass, b293 exact hip roof, Pyrgos corner glazing, garlands, terrace paving, match_1..3, ORDERS_DONE, junction.md.
+  NEXT (if resumed): match images exist only for Mythos (only open/ref photos); possible: lit-wall light pools, b295 lit glass front at s<1 (photo), PAUL/AB still inferred.

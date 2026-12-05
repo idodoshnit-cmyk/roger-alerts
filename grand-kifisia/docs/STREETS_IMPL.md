@@ -73,8 +73,31 @@ Status is kept honest in the last section.
 - 20_ground.js: red cement-tile sidewalk layer `T.redtile` (research red_tile) for streets whose sidewalk material is red_brick; yellow-painted kerbs round Platanos square;
   overhead cables between pole_arm poles of the same street.
 
+## Street verification and the fixes it drove (2026-12-04/05, MASTER_CHECKLIST A1 + A4)
+- `tools/streets/verify.js` (+ `sv_page.js`, `osm_ref.py` → `osm_ref.json`, `matches.json`, `compose.py`): measures the BUILT world from orthographic class passes
+  (atlas tile id + height above terrain per pixel) against an independent OSM reference and gk3/data/streets.json; appends every pass to docs/STREETS_VERIFY.md and writes one
+  overlay per street to docs/img/streets_verify/run<N>/. Usage: `GK_DIR=work/streets/gk3 node tools/streets/verify.js [--nodoc] [--label …]`, `--doc-from results.json` to log
+  a finished run, `EVAL='js'` prints a page evaluation, `matches.json` entries are photo matches (ref/<ref>.jpg) or `v_*` view-only screenshots (work/streets/verify/run<N>/).
+- `ROADMARKS` (20_ground.js, global): log of painted markings and road signs `{k:'arrow'|'zebra'|'unmarked'|'lane'|'stop'|'sign_oneway'|'sign_noentry', road, name, s, t, x, z, yaw}`.
+- Kerb build-outs (20_ground.js `segmentWidths/buildBuildouts/kerbShift/curbReplaced`, `BUILDOUT`, `r.wMap`): a research segment narrower than the map way is drawn at the research
+  width; the freed strip becomes raised pavement with a new kerb, tapering to the map kerb 4–9 m from junctions; synthetic kerb-line rows move with the kerb. r.w = drawn width.
+- Crossings: the road a crossing is on is the nearest car road along the mapped way direction (props.crossing[2]); the crossing stays on the surveyed node and is pushed only out of a
+  differently named cross street's carriageway (`jn[].xhw`); OSM `crossing=unmarked` → lowered kerb + tactile only, no stripes.
+- One-way streets: painted arrows only on one-way primary/secondary/tertiary roads; a blue one-way plate (white arrow, double-sided) stands on the right-hand corner of every end
+  where a differently named car road meets the one-way street at a shared vertex (entry), again on the corner past every intersection along the street (Greek practice:
+  traffic turning in sees it), and a red no-entry disc at the exit end; anywhere in the playable area (MAP.playable), not only the focus; a blocked corner falls back to the
+  other kerb and then steps 1.5 m away (50_props.js `oneWaySigns`, pools `oneway` / `noentry`; generated positions, not surveyed; run 6: 116 plates, 50 discs).
+- `lampWrongSide()` runs at the end of `buildRoads` (20_ground.js), before lm-park's `buildProps` wrapper copies MAP.lamps, so lamp poles and night light pools agree;
+  `MAP.lampsDropped` counts the removed lamps. `researchBollards()` covers every road of a street with side-specific segments, also outside the focus (Kassaveti east, r16).
+- Research rows (50_props.js): `researchBollards()` fills kerbs that a streets.json segment names in `bollardsSeg.side` (Kassaveti m/e: both kerbs every 2.4 m, photo r16) where the
+  map generated none; `lampWrongSide()` drops generated lamps on the side a segment's `lampsSeg.side` excludes (Kassaveti east: lamps on the south sidewalk only).
+
 ## Known gaps (updated as work proceeds)
 - Lamp, bollard and street-tree POSITIONS are synthetic (data agent); exact real positions are not in open data.
+- Street widths WIDER than the map (Kifisias north 9.5, Kolokotroni_2 5.0, Levidou_2/3 4.5, Kyriazi 4.0, Kyprou 4.5) need the map's sidewalk polygons: ordered from data
+  (docs/ORDERS.md 2026-12-04 22:55 and 2026-12-05 02:40); build-outs only narrow. Kassaveti east (w742577734) corridor is wider than the photo (map sidewalks 5.1/5.3 m vs 3.0).
+- Georgiou Drosini / Kyriakou junction (≈ −60, 140): the built junction is a wide paved area, so the 1–2 cross-sections there measure 9–11 m and a 3.4 m centre offset;
+  the OSM line of Drosini's south-east block crosses a paved strip with benches (OSM bench nodes on the centreline). Needs a photo before changing (map junction/fillet data).
 - Graffiti artworks and wall plaques (props.artwork / memorial) are not drawn (they are paint on walls owned by the buildings module).
 - Tactile strip down the middle of the red-tile sidewalks; Kassaveti buff pavers on the east end (sidewalk material is per street/segment, not per paver pattern).
 - Station building itself belongs to buildings/landmarks (55_rail.js draws the platform canopies, track, sleepers, third rail, forecourt railings).

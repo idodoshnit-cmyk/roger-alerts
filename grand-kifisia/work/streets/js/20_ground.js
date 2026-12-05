@@ -112,8 +112,8 @@ function gdecal(cx,cz,yaw,len,wid,tile,col,lift,uv,cut){const fx=Math.sin(yaw)*l
 
 function roadTopology(){const VH=new Map(),key=p=>Math.round(p[0]*10)+','+Math.round(p[1]*10);
   ROADS.forEach((r,ri)=>{r.i=ri;r.jn=[];if(r.ty>5)return;r.ps.forEach((p,vi)=>{const k=key(p);let a=VH.get(k);if(!a)VH.set(k,a=[]);a.push(ri,vi)})});
-  for(const r of ROADS){if(r.ty>5)continue;r.ps.forEach((p,vi)=>{const a=VH.get(key(p));let deg=0,ohw=0;for(let k=0;k<a.length;k+=2){const q=ROADS[a[k]],qv=a[k+1];deg+=(qv===0||qv===q.ps.length-1)?1:2;if(q!==r)ohw=Math.max(ohw,q.w/2)}
-    if(deg>=3)r.jn.push({s:r.cum[vi],hw:ohw||r.w/2})})}}
+  for(const r of ROADS){if(r.ty>5)continue;r.ps.forEach((p,vi)=>{const a=VH.get(key(p));let deg=0,ohw=0,xhw=0;for(let k=0;k<a.length;k+=2){const q=ROADS[a[k]],qv=a[k+1];deg+=(qv===0||qv===q.ps.length-1)?1:2;if(q!==r){ohw=Math.max(ohw,q.w/2);if(q.ty<=5&&q.name!==r.name)xhw=Math.max(xhw,q.w/2)}}
+    if(deg>=3)r.jn.push({s:r.cum[vi],hw:ohw||r.w/2,xhw})})}}
 
 /* block-paved carriageways seen in the research photos (streets.json styles.paving): Kolokotroni red-brown concrete blocks (r17/r18), Levidou pale grey blocks flush with the walkways (r19) */
 /* shared-surface blocks: carriageway raised flush with the walkways (a long raised table, ramps at both ends), no kerb — research streets.json Λεβίδου
@@ -194,7 +194,9 @@ function buildRoads(){if(STREETS_JSON&&!STREETS_JSON._applied){loadStreetSpecs(S
   if(typeof LVL!=='undefined'&&LVL)for(const S of SHARED_ST){const x0=Math.floor(Math.min(S.a[0],S.b[0])-S.hw),x1=Math.ceil(Math.max(S.a[0],S.b[0])+S.hw),z0=Math.floor(Math.min(S.a[1],S.b[1])-S.hw),z1=Math.ceil(Math.max(S.a[1],S.b[1])+S.hw);
     for(let py=Math.floor(z0-BOUNDS[1]);py<=Math.ceil(z1-BOUNDS[1]);py++)for(let px=Math.floor(x0-BOUNDS[0]);px<=Math.ceil(x1-BOUNDS[0]);px++){if(px<0||py<0||px>=lvW||py>=lvH)continue;const cx=BOUNDS[0]+px+0.5,cz=BOUNDS[1]+py+0.5,f=sharedLift(cx,cz);if(f<=0)continue;
       const q=roadProj(cx,cz,8,r=>r.ty<=5);if(!q||Math.abs(q.t)>q.r.w/2+0.4)continue;const i=py*lvW+px;LVL[i]=Math.max(LVL[i],f*0.165)}}
-  buildBuildouts();curbDrains();treePits()}
+  buildBuildouts();curbDrains();treePits();
+  // research lamp side (50_props.js lampWrongSide): dropped from MAP.lamps HERE, before lm-park's buildProps wrapper copies the array, so 82_sky's night light map agrees
+  if(typeof lampWrongSide==='function'){const keep=MAP.lamps.filter(l=>!lampWrongSide(l[0]/10,l[1]/10));MAP.lampsDropped=MAP.lamps.length-keep.length;if(keep.length<MAP.lamps.length){MAP.lamps.length=0;for(const l of keep)MAP.lamps.push(l)}}}
 /* sidewalk material of the street nearest to a point (see STREETS / loadStreetSpecs) */
 /* researched sidewalk colour (streets.json sidewalk.colour, e.g. Kyriazi charcoal slabs #4a4a4c) as a vertex tint relative to the mean colour of the photo material */
 const SWBASE={slabs:'#9c9a94',pavers:'#a8998c',marble:'#cfcac6',redtile:'#b0614a',brick:'#b0614a'};
@@ -220,9 +222,13 @@ function cycleTracks(){if(typeof STREETS==='undefined')return;const done=new Set
   return done}
 function markRoads(){const car=r=>r.ty<=5&&r.fr;
   // 1. project the mapped crossings, signals and stop signs onto their roads
-  const XING=[];for(const c of MAP.props.crossing){const x=c[0]/10,z=c[1]/10;const q=roadProj(x,z,8,car);if(!q){placed('crossing',x,z,'','no road');continue}const r=q.r,len=r.ty<=1?4:3;let s=q.s;
-    for(const j of r.jn)if(Math.abs(s-j.s)<j.hw+0.8+len/2)s=j.s+(j.s<r.fr.L/2?1:-1)*(j.hw+1.0+len/2);// a crossing mapped on the junction node itself belongs across the arm, clear of the other street
-    if(s<len/2||s>r.fr.L-len/2)s=clamp(q.s,len/2,r.fr.L-len/2);(r.xs=r.xs||[]).push(s);XING.push({r,s,len,x,z})}
+  const XING=[];for(const c of MAP.props.crossing){const x=c[0]/10,z=c[1]/10,ca=c[2];
+    // the road the crossing is ON: the nearest car road running along the mapped way direction c[2] (a node near a junction would otherwise snap to the cross street)
+    let q=null,q0=null;const seen=new Set();for(let k=0;k<3&&!q;k++){const p=roadProj(x,z,8,r=>car(r)&&!seen.has(r.i));if(!p)break;seen.add(p.r.i);if(!q0)q0=p;if(typeof ca!=='number'||Math.abs(p.tx*Math.cos(ca)+p.tz*Math.sin(ca))>0.6)q=p}
+    q=q||q0;if(!q){placed('crossing',x,z,'','no road');continue}const r=q.r,len=r.ty<=1?4:3,unm=c[4]==='unmarked';let s=q.s;
+    // keep the crossing on the surveyed node; only push it out of the crossing street's carriageway, towards the side the node is on
+    for(const j of r.jn){if(!j.xhw)continue;const need=j.xhw+0.3+len/2;if(Math.abs(s-j.s)<need){const sg=s>j.s+0.05?1:s<j.s-0.05?-1:(j.s<r.fr.L/2?1:-1);s=j.s+sg*need}}
+    if(s<len/2||s>r.fr.L-len/2)s=clamp(q.s,len/2,r.fr.L-len/2);(r.xs=r.xs||[]).push(s);XING.push({r,s,len,x,z,unm})}
   // 2. lane lines
   for(const r of ROADS){if(!car(r)||r.ty>2)continue;const L=r.fr.L,hw=r.w/2;const dash=(t,on,off)=>{rmark('lane',r,L/2,t,{style:'dash'});for(let s=1.5;s+on<L;s+=on+off)if(jclear(r,s+on/2,5)&&xclear(r,s+on/2,5))rline(r,s,s+on,t,0.12)};
     const solid=(t,wid,col)=>{rmark('lane',r,L/2,t,{style:'solid'});let a=null;for(let s=0;s<=L+0.01;s+=2){const ok=s<L&&jclear(r,s,2.5)&&xclear(r,s,2.6);if(ok&&a===null)a=s;if(!ok&&a!==null){if(s-a>3)rline(r,a,Math.min(L,s-2),t,wid,col);a=null}}if(a!==null&&L-a>3)rline(r,a,L,t,wid,col)};
@@ -237,12 +243,15 @@ function markRoads(){const car=r=>r.ty<=5&&r.fr;
     (r.park=r.park||{})[sd]=1;const tI=sd*(hw-2.15),tO=sd*(hw-0.1),ticks=new Set();
     for(const s of bays){rline(r,s-2.8,s+2.8,tI,0.1);for(const e of[s-2.8,s+2.8]){const k=Math.round(e*2);if(ticks.has(k))continue;ticks.add(k);rxline(r,e,Math.min(tI,tO),Math.max(tI,tO),0.1)}}}
   // 4. one-way arrows after junctions
-  for(const r of ROADS){if(!car(r)||!r.ow||r.ty>3||r.fr.L<38)continue;if(r.ty===3&&hf(r.i*77+5)>0.4)continue;const hw=r.w/2;let t=0;if(r.park){if(r.park[1]&&!r.park[-1])t=-1.07;else if(r.park[-1]&&!r.park[1])t=1.07}
-    const lanes=r.ty<=1?Math.max(2,Math.round(r.w/3.25)):1;for(let k=0;k<lanes;k++){const tc=lanes>1?-hw+r.w*(k+0.5)/lanes:t;for(let s=Math.min(16,r.fr.L*0.3);s<r.fr.L-14;s+=120)if(xclear(r,s+2.2,5)){rdecal(r,s,s+4.4,tc-0.62,tc+0.62,T.sdecal,WHITE_P,PAINT_LIFT,sdCell(SDC.arrow),true);rmark('arrow',r,s+2.2,tc)}}}
+  //    painted arrows on the one-way primary/secondary/tertiary roads only: one after the entry junction, then every 120 m. One-way RESIDENTIAL streets carry
+  //    no paint in the reference photos (r16 Kassaveti east, r19 Levidou) — they get the one-way / no-entry plates of 50_props.js oneWaySigns() instead
+  for(const r of ROADS){if(!car(r)||!r.ow||r.ty>2||r.fr.L<20)continue;const hw=r.w/2;let t=0;if(r.park){if(r.park[1]&&!r.park[-1])t=-1.07;else if(r.park[-1]&&!r.park[1])t=1.07}
+    const lanes=r.ty<=1?Math.max(2,Math.round(r.w/3.25)):1;for(let k=0;k<lanes;k++){const tc=lanes>1?-hw+r.w*(k+0.5)/lanes:t;for(let s=Math.min(14,r.fr.L*0.3);s<r.fr.L-(r.fr.L<40?8:14);s+=120)if(xclear(r,s+2.2,5)&&jclear(r,s+2.2,3.5)){rdecal(r,s,s+4.4,tc-0.62,tc+0.62,T.sdecal,WHITE_P,PAINT_LIFT,sdCell(SDC.arrow),true);rmark('arrow',r,s+2.2,tc)}}}
   // 5. zebra crossings at their mapped positions (0.5 m stripes, 0.5 m gaps) + tactile paving on both sidewalks
-  for(const c of XING){const r=c.r,hw=r.w/2,n=Math.max(2,Math.floor((r.w-0.5)/1.0));for(let i=0;i<n;i++){const t=(i-(n-1)/2)*1.0;rdecal(r,c.s-c.len/2,c.s+c.len/2,t-0.25,t+0.25,T.paint,WHITE_P)}
+  //    OSM crossing=unmarked (crossing:markings=no): lowered kerbs + tactile paving only, no paint
+  for(const c of XING){const r=c.r,hw=r.w/2,n=Math.max(2,Math.floor((r.w-0.5)/1.0));if(!c.unm)for(let i=0;i<n;i++){const t=(i-(n-1)/2)*1.0;rdecal(r,c.s-c.len/2,c.s+c.len/2,t-0.25,t+0.25,T.paint,WHITE_P)}
     for(const sd of[-1,1]){const p=roadPoint(r,c.s,sd*(hw+0.75));if(lvl(p[0],p[2])>0.1&&lvl(p[0],p[2])<0.3)gdecal(p[0],p[2],p[3],Math.min(c.len,2.4),0.8,TM.tactile,C1,0.012,[0,0,0.8,Math.min(c.len,2.4)])}
-    placed('crossing',c.x,c.z,r.name,'map.props.crossing');rmark('zebra',r,c.s,0,{mx:c.x,mz:c.z,len:c.len,n})}
+    placed('crossing',c.x,c.z,r.name,c.unm?'map.props.crossing (unmarked)':'map.props.crossing');rmark(c.unm?'unmarked':'zebra',r,c.s,0,{mx:c.x,mz:c.z,len:c.len,n})}
   // 6. stop lines: at stop signs (approach half) and at traffic signals
   const stopLine=(r,s,dir)=>{const hw=r.w/2,pl=r.park&&r.park[1]?2.2:0.15,pm=r.park&&r.park[-1]?2.2:0.15;if(s<0.6||s>r.fr.L-0.6)return;rmark('stop',r,s,0,{dir});if(r.ow)rxline(r,s,-hw+pm,hw-pl,0.4);else if(dir>0)rxline(r,s,0.1,hw-pl,0.4);else rxline(r,s,-hw+pm,-0.1,0.4)};
   for(const st of MAP.props.stop){const q=roadProj(st[0]/10,st[1]/10,8,car);if(!q)continue;const r=q.r;let js=null;for(const j of r.jn)if(js===null||Math.abs(j.s-q.s)<Math.abs(js.s-q.s))js=j;const dir=js?(js.s>=q.s?1:-1):(q.s>r.fr.L/2?1:-1);

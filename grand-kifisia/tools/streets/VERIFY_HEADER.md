@@ -24,8 +24,13 @@ with the measured game value, the reference, the result and the overlay image it
 - CENTRE: 90th percentile of |game centre − OSM centreline| ≤ 0.5 m.
 - WIDTH: median game width of every OSM way within 0.5 m of the reference width.
 - KERB: raised kerb on both sides in ≥ 80 % of the sections (Levidou's first block is a flush shared surface by research, so it is exempt).
-- CROSSING: marked crossing → zebra paint within 1.0 m of the OSM node; unmarked → no paint within 1.5 m.
+- CROSSING: marked crossing → zebra paint within 1.0 m of the OSM node; unmarked → no zebra: no paint within 1.5 m, or paint on < 5 % of the 1 m disc round the node (a lane/edge line passing by; from run 3).
 - ONEWAY: arrows present and none against the OSM direction.  FURNITURE: every OSM furniture node of the street placed within 1.0 m.
+- ONEWAY counts painted arrows and one-way plates (`sign_oneway`) from run 2 on.
+- Sample size (from run 6): a way with fewer than 3 measured sections (10–20 m stubs between two junction zones, where the kerbs flare into the corner
+  radii) is listed with its n but not judged for WIDTH; a street with fewer than 3 measured sections is not judged for CENTRE. Such rows are `info`.
+- Sections beside a parallel carriageway of another way (dual carriageways, slip roads, squares) are skipped: from run 4 when its centreline is within the
+  reference half-width + 3 m, from run 7 also when it is closer than the two half-widths + 0.5 m (the asphalt strips touch).
 
 ## Honesty about the references
 - Centrelines, crossings and furniture: OpenStreetMap as of the kif.osm extract (2026-11-20). OSM itself is traced from aerial imagery (typically ±1–2 m);

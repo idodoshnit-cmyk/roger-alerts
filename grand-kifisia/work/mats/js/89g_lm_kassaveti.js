@@ -14,7 +14,7 @@
 (function(){
 'use strict';
 if(typeof LM==='undefined'||typeof defTile!=='function'||typeof GB==='undefined')return;
-const KV=window.KV={built:[],warn:[],units:[],patched:[],tris:0,ms:0,version:2};
+const KV=window.KV={built:[],warn:[],units:[],patched:[],tris:0,ms:0,version:4};
 const H=hexc;
 
 /* ============================== MATERIAL TILES ============================== */
@@ -24,6 +24,11 @@ const TMt=(n,fb)=>(typeof TM!=='undefined'&&TM[n]!==undefined)?TM[n]:(T[fb||n]!=
 const FAM_SERIF='Georgia,"Times New Roman",serif',FAM_SANS='"Helvetica Neue",Helvetica,Arial,sans-serif',FAM_DIDOT='Didot,"Bodoni 72","Playfair Display",Georgia,serif';
 function fitFont(g,txt,w,h,fam,wt){let fs=Math.max(5,Math.floor(h));g.font=wt+' '+fs+'px '+fam;while(fs>4&&g.measureText(txt).width>w){fs-=1;g.font=wt+' '+fs+'px '+fam}return fs}
 function spots(g,S,n,y,r,a){for(let i=0;i<n;i++){const x=S*(i+0.5)/n;const l=g.createRadialGradient(x,y,1,x,y+r*0.4,r);l.addColorStop(0,'rgba(255,246,222,'+a+')');l.addColorStop(1,'rgba(255,246,222,0)');g.fillStyle=l;g.fillRect(x-r,y-r,2*r,2*r)}}
+// interior depth cue: darker ceiling band and side walls, a soft vignette, a faint street reflection streak (shop glass seen by day)
+function depth(g,S){const c=g.createLinearGradient(0,0,0,S*0.2);c.addColorStop(0,'rgba(20,18,16,0.55)');c.addColorStop(1,'rgba(20,18,16,0)');g.fillStyle=c;g.fillRect(0,0,S,S*0.2);
+  for(const sd of[0,1]){const e=g.createLinearGradient(sd?S:0,0,sd?S*0.82:S*0.18,0);e.addColorStop(0,'rgba(25,22,20,0.45)');e.addColorStop(1,'rgba(25,22,20,0)');g.fillStyle=e;g.fillRect(sd?S*0.82:0,0,S*0.18,S)}
+  const v=g.createRadialGradient(S/2,S*0.55,S*0.25,S/2,S*0.55,S*0.8);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,0.28)');g.fillStyle=v;g.fillRect(0,0,S,S);
+  g.fillStyle='rgba(255,255,255,0.07)';g.beginPath();g.moveTo(S*0.05,S);g.lineTo(S*0.55,0);g.lineTo(S*0.68,0);g.lineTo(S*0.18,S);g.fill()}
 let _r=1;const R01=()=>{_r=(_r*16807)%2147483647;return _r/2147483647};
 // boutique: racks of clothes, folded shelves, a mannequin, spotlights, light oak floor
 tile('kvShopC',(g,S,m)=>{_r=11;g.fillStyle='#efe9e0';g.fillRect(0,0,S,S);const fl=g.createLinearGradient(0,S*0.74,0,S);fl.addColorStop(0,'#c9b394');fl.addColorStop(1,'#9c8466');g.fillStyle=fl;g.fillRect(0,S*0.74,S,S*0.26);
@@ -32,7 +37,7 @@ tile('kvShopC',(g,S,m)=>{_r=11;g.fillStyle='#efe9e0';g.fillRect(0,0,S,S);const f
   for(let i=0;i<15;i++){const x=14+i*8.6,c=cols[(i*7)%cols.length];g.fillStyle=c;const hh=58+((i*13)%4)*9;g.beginPath();g.moveTo(x,S*0.3+3);g.lineTo(x+7,S*0.3+3);g.lineTo(x+8.5,S*0.3+hh);g.lineTo(x-1.5,S*0.3+hh);g.fill();g.fillStyle='rgba(0,0,0,0.18)';g.fillRect(x+6,S*0.3+3,1.5,hh-3)}
   g.fillStyle='#e2dbcf';g.fillRect(S*0.68,S*0.16,S*0.29,S*0.58);for(let r=0;r<4;r++){g.fillStyle='#b8ab97';g.fillRect(S*0.68,S*0.26+r*S*0.12,S*0.29,2);for(let i=0;i<5;i++){g.fillStyle=cols[(i*3+r*5)%cols.length];g.fillRect(S*0.69+i*13,S*0.26+r*S*0.12-9,11,9)}}
   g.fillStyle='#e9e5dd';g.beginPath();g.ellipse(S*0.6,S*0.38,6,7,0,0,TAU);g.fill();g.fillRect(S*0.6-10,S*0.42,20,34);g.fillStyle='#2a2a30';g.beginPath();g.moveTo(S*0.6-11,S*0.44);g.lineTo(S*0.6+11,S*0.44);g.lineTo(S*0.6+16,S*0.7);g.lineTo(S*0.6-16,S*0.7);g.fill();g.fillStyle='#9a9590';g.fillRect(S*0.6-1,S*0.7,2,S*0.04);
-  spots(g,S,6,10,34,0.95);m.fillStyle='#fff';m.fillRect(0,0,S,S)},{glass:0.5,glassDark:0.1,spec:0.25,shin:90,glowK:1.6});
+  spots(g,S,6,10,34,0.95);depth(g,S);m.fillStyle='#fff';m.fillRect(0,0,S,S)},{glass:0.75,glassDark:0.5,spec:0.35,shin:110,glowK:1.6});
 // café / patisserie / grill: warm wood, menu boards, glass counter with pastries, pendant lamps
 tile('kvShopF',(g,S,m)=>{_r=23;const bg=g.createLinearGradient(0,0,0,S);bg.addColorStop(0,'#6a4a32');bg.addColorStop(1,'#3e2a1c');g.fillStyle=bg;g.fillRect(0,0,S,S);
   for(let i=0;i<3;i++){g.fillStyle='#1e1a17';g.fillRect(16+i*76,S*0.14,62,40);g.fillStyle='rgba(245,240,225,0.85)';for(let k=0;k<5;k++)g.fillRect(22+i*76,S*0.14+7+k*6.6,30+((i+k)*7)%22,2)}
@@ -40,15 +45,27 @@ tile('kvShopF',(g,S,m)=>{_r=23;const bg=g.createLinearGradient(0,0,0,S);bg.addCo
   const pc=['#c98a3d','#e9cf9a','#7a3b22','#f2e6cf','#d65a6a','#b8742c','#f3c768'];for(let r=0;r<2;r++)for(let i=0;i<20;i++){g.fillStyle=pc[(i*3+r)%pc.length];g.beginPath();g.ellipse(8+i*11.8,S*0.61+r*S*0.075,4.6,3.2,0,0,TAU);g.fill()}
   g.fillStyle='#2c1e14';g.fillRect(0,S*0.72,S,S*0.28);g.fillStyle='#4a3424';g.fillRect(0,S*0.72,S,3);
   for(let i=0;i<5;i++){const x=S*(0.1+i*0.2);g.fillStyle='#1a1410';g.fillRect(x-0.5,0,1,S*0.26);g.fillStyle='#f0c070';g.beginPath();g.arc(x,S*0.27,5,Math.PI,0);g.fill();const l=g.createRadialGradient(x,S*0.3,1,x,S*0.34,40);l.addColorStop(0,'rgba(255,214,150,0.85)');l.addColorStop(1,'rgba(255,214,150,0)');g.fillStyle=l;g.fillRect(x-40,S*0.26,80,80)}
-  m.fillStyle='#fff';m.fillRect(0,0,S,S)},{glass:0.5,glassDark:0.08,spec:0.2,shin:80,glowK:1.7});
+  depth(g,S);m.fillStyle='#fff';m.fillRect(0,0,S,S)},{glass:0.7,glassDark:0.42,spec:0.3,shin:100,glowK:1.7});
 // tech / optics / bank / services: white display walls with lit shelves of small objects, white counter, bright
-tile('kvShopT',(g,S,m)=>{_r=37;g.fillStyle='#f4f4f2';g.fillRect(0,0,S,S);g.fillStyle='#d4d6d8';g.fillRect(0,S*0.76,S,S*0.24);g.fillStyle='rgba(0,0,0,0.06)';for(let i=0;i<8;i++)g.fillRect(i*30,S*0.76,1,S*0.24);
-  for(let p=0;p<3;p++){const x0=10+p*78;g.fillStyle='#e6e8ea';g.fillRect(x0,S*0.12,66,S*0.56);for(let r=0;r<5;r++){g.fillStyle='rgba(255,255,255,0.9)';g.fillRect(x0,S*0.16+r*S*0.105,66,2);for(let i=0;i<7;i++){g.fillStyle=['#202226','#3a3d44','#c9ccd1','#b88a4a','#5a7fa8'][(i+r+p)%5];g.fillRect(x0+4+i*9,S*0.16+r*S*0.105-11,6,11)}}}
-  g.fillStyle='#fbfbfa';g.fillRect(S*0.3,S*0.64,S*0.4,S*0.13);g.fillStyle='#c9ccd0';g.fillRect(S*0.3,S*0.64,S*0.4,2);spots(g,S,6,6,30,1);m.fillStyle='#fff';m.fillRect(0,0,S,S)},{glass:0.5,glassDark:0.1,spec:0.3,shin:100,glowK:1.6});
+tile('kvShopT',(g,S,m)=>{_r=37;g.fillStyle='#eeeeec';g.fillRect(0,0,S,S);const fl=g.createLinearGradient(0,S*0.76,0,S);fl.addColorStop(0,'#c9cbcd');fl.addColorStop(1,'#a7aaad');g.fillStyle=fl;g.fillRect(0,S*0.76,S,S*0.24);
+  // back wall: a big backlit lifestyle panel in the middle, slim wall shelves with a few larger objects at the sides (phones / frames / boxes)
+  const pg=g.createLinearGradient(S*0.34,0,S*0.66,S*0.6);pg.addColorStop(0,'#8fa9c2');pg.addColorStop(0.5,'#d9c6a8');pg.addColorStop(1,'#5d6f86');g.fillStyle=pg;g.fillRect(S*0.34,S*0.14,S*0.32,S*0.4);
+  g.fillStyle='rgba(255,255,255,0.55)';g.fillRect(S*0.38,S*0.44,S*0.16,4);g.fillRect(S*0.38,S*0.47,S*0.1,3);g.fillStyle='#d8d8d6';g.fillRect(S*0.335,S*0.135,S*0.33,2);
+  for(const x0 of[S*0.04,S*0.7]){for(let r=0;r<4;r++){const y=S*0.2+r*S*0.12;g.fillStyle='#ffffff';g.fillRect(x0,y,S*0.26,3);g.fillStyle='rgba(0,0,0,0.12)';g.fillRect(x0,y+3,S*0.26,2);
+    for(let k=0;k<4;k++){g.fillStyle=['#26282c','#c9ccd1','#b88a4a','#43566e','#e8e6e2'][(k+r*2+(x0>S/2?1:0))%5];g.fillRect(x0+5+k*15,y-12,9,12)}}}
+  // white counter with demo units, two stools
+  g.fillStyle='#fbfbfa';g.fillRect(S*0.28,S*0.64,S*0.44,S*0.12);g.fillStyle='#d2d4d6';g.fillRect(S*0.28,S*0.64,S*0.44,2);for(let k=0;k<5;k++){g.fillStyle='#2a2c30';g.fillRect(S*0.31+k*20,S*0.6,7,S*0.04)}
+  spots(g,S,6,6,30,0.9);depth(g,S);m.fillStyle='#fff';m.fillRect(0,0,S,S)},{glass:0.75,glassDark:0.5,spec:0.35,shin:120,glowK:1.6});
 // beauty / cosmetics / pharmacy: white gondolas packed with small coloured bottles and boxes
-tile('kvShopB',(g,S,m)=>{_r=53;g.fillStyle='#f7f5f2';g.fillRect(0,0,S,S);g.fillStyle='#e3ddd5';g.fillRect(0,S*0.78,S,S*0.22);
-  for(let r=0;r<7;r++){g.fillStyle='#ffffff';g.fillRect(0,S*0.12+r*S*0.09,S,2.5);for(let i=0;i<34;i++){const c=['#e8b4b8','#ffffff','#2b2b2b','#c9a46a','#9cc3d5','#d8e4c8','#b03a48','#f2e1c1','#6a4c93'][((i*5+r*3)+((i*i)%7))%9];const hh=6+((i*7+r)%4)*1.6;g.fillStyle=c;g.fillRect(3+i*7,S*0.12+r*S*0.09-hh,5,hh)}}
-  spots(g,S,7,6,26,1);m.fillStyle='#fff';m.fillRect(0,0,S,S)},{glass:0.5,glassDark:0.1,spec:0.3,shin:100,glowK:1.6});
+tile('kvShopB',(g,S,m)=>{_r=53;g.fillStyle='#ece8e2';g.fillRect(0,0,S,S);const fl=g.createLinearGradient(0,S*0.76,0,S);fl.addColorStop(0,'#d8d2c8');fl.addColorStop(1,'#b9b1a5');g.fillStyle=fl;g.fillRect(0,S*0.76,S,S*0.24);
+  // back wall: three lit white gondolas, products grouped in blocks of one brand colour (reads as merchandise, not noise)
+  const grp=['#d9a7ad','#f4f1ea','#3a3a3e','#c9a46a','#a9c6d4','#cfdcc0','#9e3a46','#e9dcc4','#7b6a9a','#e6c9a0'];
+  for(let p=0;p<3;p++){const x0=6+p*78,w=72;g.fillStyle='#faf9f6';g.fillRect(x0,S*0.1,w,S*0.62);g.fillStyle='rgba(0,0,0,0.12)';g.fillRect(x0+w-2,S*0.1,2,S*0.62);
+    for(let r=0;r<5;r++){const y=S*0.17+r*S*0.11;g.fillStyle='#d6d3cd';g.fillRect(x0,y,w,2);let x=x0+3;while(x<x0+w-6){const bw=10+((x*7+r*13+p*5)%3)*6,c=grp[(Math.floor(x/9)+r*3+p*7)%grp.length];const hh=7+((x+r)%3)*2;g.fillStyle=c;g.fillRect(x,y-hh,Math.min(bw,x0+w-3-x),hh);g.fillStyle='rgba(255,255,255,0.25)';g.fillRect(x,y-hh,Math.min(bw,x0+w-3-x),1.5);x+=bw+2}}}
+  // central display table with a few boxes, cashier counter at the right
+  g.fillStyle='#f3efe8';g.fillRect(S*0.32,S*0.66,S*0.36,S*0.1);g.fillStyle='#cfc8bc';g.fillRect(S*0.32,S*0.66,S*0.36,2);for(let i=0;i<6;i++){g.fillStyle=grp[(i*3)%grp.length];g.fillRect(S*0.34+i*13,S*0.62,9,S*0.04)}
+  g.fillStyle='#e9e4dc';g.fillRect(S*0.8,S*0.6,S*0.2,S*0.16);
+  spots(g,S,7,6,26,0.9);depth(g,S);m.fillStyle='#fff';m.fillRect(0,0,S,S)},{glass:0.75,glassDark:0.5,spec:0.35,shin:120,glowK:1.6});
 // flat window glass with curtains and a ceiling lamp hint
 tile('kvGlass',(g,S,m)=>{const gr=g.createLinearGradient(0,0,0,S);gr.addColorStop(0,'#8f887e');gr.addColorStop(0.55,'#6a6258');gr.addColorStop(1,'#48423b');g.fillStyle=gr;g.fillRect(0,0,S,S);
   g.fillStyle='rgba(238,228,206,0.78)';g.fillRect(0,0,S*0.18,S);g.fillRect(S*0.82,0,S*0.18,S);g.fillStyle='rgba(110,96,80,0.3)';for(let i=0;i<5;i++){g.fillRect(S*0.035*i+3,0,2,S);g.fillRect(S*0.82+S*0.035*i+3,0,2,S)}
@@ -149,15 +166,23 @@ const CAT_TINT={restaurant:'#ffe0bc',cafe:'#ffdcb4',fast_food:'#ffe2bf',bakery:'
 const BLD={
   // Kassaveti 1 — neoclassical corner block on Kifisias Ave / Kassaveti (photo ref/r11: cream plaster, grey stone pilasters, tall moulded first-floor windows,
   // salmon pediment over the corner wing, red-tile hip roof). The 4 m NW end (e2) is the plainer modern 3-storey block with balconies (Vivify).
-  w1075949217:{style:'neo',lv:2,gfH:4.9,fh:4.3,wall:'#e8dcbc',trim:'#f6f2e8',pil:'#a9a59c',roof:'hip',roofCol:'#b5573c',cornice:0.55,front:[2,4,5,7,8,10,0],modern:[2],
-    pediment:{e:4,s0:5.2,s1:11.7,col:'#e8907a'},balcEvery:2,winW:1.15,
+  // v3 (photo r11 + Ktimatologio orthophoto): the neoclassical core is the 15 x 11.7 m rectangle at the corner (vertices 4,5,6): gable roof with the ridge
+  // parallel to Kifisias (e4), full-width salmon pediment on e5 (the SSW face onto the Platanos/Kassaveti junction), hip at the back; the Kassaveti part and
+  // the narrow NW annex (Vivify, e2) have flat roofs behind a parapet. GF pale yellow with grey stone pilasters, upper floor cream, blue-grey frieze,
+  // salmon aprons under the windows, iron balconies (e4: one over the two far windows; e5: windows 2 and 4).
+  // v4: e2 (Vivify end bay) is part of the neoclassical front (window + apron, photo r11); the balconied 3-storey block left of it is Kifisias 236 (b290, plate '236').
+  // GF shops = tall openings between smooth grey pilasters, transom fanlights, name plaques on the wall band (neoShop).
+  w1075949217:{style:'neo',lv:2,gfH:4.9,fh:4.3,wall:'#e9e0c8',gfWall:'#d9c690',frieze:'#b4c2c9',apron:'#cc7461',trim:'#f6f2e8',pil:'#7f7d78',band:1.3,roof:'core',core:[4,5,6],roofCol:'#9c5442',cornice:0.55,
+    front:[2,4,5,7,8,10,0],rooftop:1,parts:[{edges:[2,3,4,5],datum:[5]},{edges:[6,7,8],datum:[7]},{edges:[9,10,0],datum:[10]}],split:9,
+    pediment:{e:5,s0:0,s1:14.95,col:'#d26c59',h:2.2},balcEvery:3,winW:1.15,
+    win:{2:{n:1,apron:[0]},4:{n:4,balc:[[0,1]],apron:[2,3]},5:{n:5,balc:[[1],[3]],apron:[0,2,4]}},
     units:{2:[[0.2,3.9,'vivify']],4:[[0.4,6.0,'credia'],[6.4,11.3,'repair']],5:[[0.5,4.7,'ojo'],[5.1,14.5,'bueno']],7:[[0.25,2.5,'thiros'],[2.7,4.9,'glamur']],
       8:[[0.3,4.1,'lila'],[4.3,8.1,'choriatiko'],[8.3,14.9,'deli']],10:[[0.2,3.4,'bottega'],[3.6,5.0,'lobby',{no:'1',plates:['Akouson','OJO Sunglasses','glamur']}],[5.2,8.6,'fixers'],[8.8,13.4,'swiss']]}},
   // Kassaveti 3 — 4-storey 1960-80 polykatoikia, continuous marble-edged balconies, top floor set back; Wagamama + Magnifique terraces
   w1075949840:{style:'poly',lv:4,gfH:4.3,fh:3.0,wall:'#f2ede1',gfMat:'marble',front:[21,16],rail:'alu',dep:1.3,setTop:1.6,shut:'#d6cfbf',frame:'#d8d8d2',awn:['#3d5f6a','#d8ccb2','#7a7f78',null],solar:3,
     units:{21:[[0.3,10.6,'wagamama'],[10.9,17.6,'magnifique'],[17.9,21.4,'sywear'],[21.7,24.2,'lobby',{no:'3',plates:[]}]]}},
   // Kassaveti 5 — Varsos (historic patisserie, 1892): 2-storey neoclassical, rusticated base, quoins, central balcony on consoles, green shutters, cornice + balustrade
-  w1075949838:{style:'neo',lv:2,gfH:4.6,fh:4.2,wall:'#e8cdb5',trim:'#f5efe4',pil:'#cdbfa8',roof:'flat',balus:1,cornice:0.5,front:[0],shutters:'#4f6b55',quoins:1,centreBalc:1,winW:1.1,raised:0.3,
+  w1075949838:{style:'neo',lv:2,gfH:4.6,fh:4.2,wall:'#e8cdb5',trim:'#f5efe4',pil:'#cdbfa8',pilMat:'ashlar',gfFrame:'#3d2e22',gfWall:'#e3c8ae',roof:'flat',balus:1,cornice:0.5,front:[0],shutters:'#4f6b55',quoins:1,centreBalc:1,winW:1.1,raised:0.3,
     units:{0:[[0.25,8.05,'varsos']]}},
   // Kassaveti 7-9 — 3-storey polykatoikia, continuous balconies with iron rails, solar heaters
   w1075949837:{style:'poly',lv:3,gfH:4.3,fh:3.0,wall:'#f1eee7',gfMat:'marble',front:[1],rail:'iron',railCol:'#2c2f30',dep:1.3,shut:'#cfc8b6',frame:'#e8e6e0',awn:['#b9b2a3','#4d6b5a',null,'#8a3a2a'],solar:3,
@@ -170,7 +195,7 @@ const BLD={
   w1075948791:{style:'poly',lv:4,gfH:4.2,fh:3.05,wall:'#e7cfae',gfMat:'stone',front:[16,11],rail:'masonry',dep:1.3,setTop:1.7,shut:'#7a5a3a',frame:'#4a3a2c',awn:['#d8ccb2','#7a4a3a',null],solar:3,planters:true,
     units:{16:[[0.2,3.2,'bibi'],[3.4,6.4,'chantro'],[6.6,9.6,'triumph'],[9.8,12.85,'loccitane']]}},
   // Kassaveti 6 — 4-storey polykatoikia, top floor set back
-  w1075948790:{style:'poly',lv:4,gfH:4.2,fh:3.0,wall:'#f2ede1',gfMat:'marble',front:[3],rail:'alu',dep:1.3,roof:'hipSheet',roofCol:'#6f7b72',roofIns:4.2,roofRise:2.2,shut:'#d6cfbf',frame:'#d8d8d2',awn:['#3d6a4c','#d8ccb2',null,'#8a8f86'],solar:0,
+  w1075948790:{style:'poly',lv:4,gfH:4.2,fh:3.0,wall:'#f2ede1',gfMat:'marble',front:[3],rail:'alu',dep:1.3,roof:'hipSheet',roofCol:'#46524c',roofMat:'flatroof',roofIns:4.2,roofRise:2.2,shut:'#d6cfbf',frame:'#d8d8d2',awn:['#3d6a4c','#d8ccb2',null,'#8a8f86'],solar:0,
     units:{3:[[0.3,2.4,'lobby',{no:'6',plates:['TISSA']}],[2.6,4.4,'tissa'],[4.6,8.0,'pharm6'],[8.2,11.0,'pischosv'],[11.2,16.2,'dust']]}},
   // b286 — 4-storey polykatoikia (Kassaveti / Miltiadou, Hotel des Roses at the back)
   w1075948788:{style:'poly',lv:4,gfH:4.2,fh:3.0,wall:'#ece4cf',gfMat:'marble',front:[2,9],rail:'alu',dep:1.3,shut:'#d6cfbf',frame:'#e6e4de',awn:['#d8ccb2','#3d5f8a',null],solar:4,
@@ -262,7 +287,8 @@ function terrace(f,s0,s1,gy,t,yAwn){const w=s1-s0;const n=Math.max(1,Math.min(t.
   if(t.planter){for(const s of[s0+0.35,s1-0.35]){const p=P(f,s,0.9);const y=terr(p[0],p[1])+0.16;O.box(p[0],y+0.3,p[1],0.5,0.6,0.5,Math.atan2(-f.uz,f.ux),H('#3a3a3a'),RECT[T.white]);O.cyl(p[0],y+0.6,p[1],0.3,0.16,0.7,7,H('#4d6b34'),RECT[TT('hedge',T.white)],true);addSeg(p[0]-0.25,p[1],p[0]+0.25,p[1],'p')}}}
 /* one shop unit. gy = shop floor level, gTop = ceiling of the ground floor (fascia area ends there or earlier) */
 function shopUnit(f,s0,s1,gy,gTop,key,s,opt,cfg,neo){const w=s1-s0;const cat=s.cat||'services';const it=TT('kvShop'+(CAT_INT[cat]||'T'));
-  const glassTop=Math.min(gTop-0.95,gy+(neo?3.25:2.95));const fr=H(s.frame||cfg.frame||'#2e2f31');
+  if(neo)return neoShop(f,s0,s1,gy,gTop,key,s,opt,cfg,it,cat);
+  const glassTop=Math.min(gTop-0.95,gy+2.95);const fr=H(s.frame||cfg.frame||'#2e2f31');
   const dw=Math.min(1.25,Math.max(0.9,w*0.32));const dpos=opt&&opt.corner?'c':(s.door||'c');const dc=w<2.2?(s0+s1)/2:dpos==='l'?s0+0.2+dw/2:dpos==='r'?s1-0.2-dw/2:(s0+s1)/2;
   const rev=cfg.gfMat==='stone'?H('#d9c7a6'):H('#e8e4dc');
   opening(O,f,s0,s1,gy+0.02,glassTop,0.2,{glass:it,glassCol:H(CAT_TINT[cat]||'#fff6ea'),gl:1,frame:fr,fw:0.07,mull:Math.max(1,Math.round(w/1.7)),tr:gy+2.45,door:[dc-dw/2,dc+dw/2],rev,revT:TMt(cfg.gfMat==='stone'?'ashlar':'marbleW','marble'),kick:0.32});
@@ -273,6 +299,26 @@ function shopUnit(f,s0,s1,gy,gTop,key,s,opt,cfg,neo){const w=s1-s0;const cat=s.c
   if(s.terr&&!(opt&&opt.second))terrace(f,s0,s1,gy,s.terr,glassTop);
   if(opt&&opt.second)return[s0,s1,gy+0.02,fy1];
   return[s0,s1,gy+0.02,fy1]}
+/* neoclassical ground floor (photo r11, Kassaveti 1): the shop is a row of tall openings (~1.6 m) between smooth grey stone pilasters with capitals,
+   grey-green painted frames, a transom with fanlights at ~2/3 height, a solid kick panel; the name is a plaque on the pale wall band above the openings
+   (no box fascia). Returns the hole [s0,s1,gy,glassTop]; the wall band above is drawn by the edge. */
+function neoShop(f,s0,s1,gy,gTop,key,s,opt,cfg,it,cat){const w=s1-s0;const glassTop=gTop-(cfg.band||1.0),pw=0.46;const k=Math.max(1,Math.round((w+pw)/2.15)),bw=(w-(k-1)*pw)/k;
+  const fr=H(s.frame||cfg.gfFrame||'#59625e'),pil=H(cfg.pil||'#8f8d87'),pm=TMt(cfg.pilMat||'marble','marble');const dw=Math.min(1.2,Math.max(0.9,bw*0.62));
+  const dpos=opt&&opt.corner?'c':(s.door||'c');const dc=w<2.2?(s0+s1)/2:dpos==='l'?s0+0.2+dw/2:dpos==='r'?s1-0.2-dw/2:(s0+s1)/2;
+  let doorBay=0,best=1e9;for(let j=0;j<k;j++){const c=s0+j*(bw+pw)+bw/2;if(Math.abs(c-dc)<best){best=Math.abs(c-dc);doorBay=j}}
+  for(let j=0;j<k;j++){const a=s0+j*(bw+pw),b=a+bw,c=(a+b)/2,isDoor=j===doorBay;
+    opening(O,f,a,b,gy+0.02,glassTop,0.24,{glass:it,glassCol:H(CAT_TINT[cat]||'#fff6ea'),gl:1,frame:fr,fw:0.085,mull:isDoor?2:(bw>1.5?2:1),tr:glassTop-0.95,door:isDoor?[c-dw/2,c+dw/2]:null,
+      rev:H('#d9d6cf'),revT:TMt('marbleW','marble'),kick:isDoor?0.3:0.55});
+    if(!isDoor&&CAT_INT[cat]==='T'&&cfg.guards!==false)railing(f,a+0.06,b-0.06,gy+0.02,'ironN',cfg,0.05,0.62);
+    if(j<k-1){const pa=b,pb=b+pw;fq(O,f,pa,pb,gy-0.05,glassTop,0,H(cfg.gfWall||'#dfd2a2'),TMt('plaster'));
+      bx(O,f,(pa+pb)/2,0.05,gy-0.05,pw,0.1,glassTop-gy+0.35,pil,pm);bx(O,f,(pa+pb)/2,0.08,gy-0.05,pw+0.06,0.16,0.42,shade(pil,0.85),pm);bx(O,f,(pa+pb)/2,0.09,glassTop+0.12,pw+0.1,0.18,0.18,shade(pil,1.08),pm)}}
+  // name plaque on the wall band (sized to the text), a thin moulded frame
+  const su=signUV(key.startsWith('p:')?key:'s:'+key);if(su){const hh=Math.min(0.5,gTop-glassTop-0.45),sw=Math.min(w-0.3,hh*10),sh=sw/10,c=(s0+s1)/2,yc=glassTop+0.2+(gTop-0.35-glassTop-0.2)/2;
+    bx(O,f,c,0.025,yc-sh/2-0.05,sw+0.1,0.05,sh+0.1,H(s.bg||'#1d1d1f'),T.white);fq(O,f,c-sw/2,c+sw/2,yc-sh/2,yc+sh/2,0.052,C1,su.tile,su.uv,su.sg.lit===false?0:1)}
+  if(s.awn&&s.awn.c)awning(f,s0+0.05,s1-0.05,glassTop+0.05,w>6?1.6:1.2,s.awn.t==='dome'?0.75:0.45,s.awn.c,s.awn.t);
+  if(s.cross)pharmCross(f,dpos==='l'?s1-0.3:s0+0.3,glassTop+0.4);
+  if(s.terr&&!(opt&&opt.second))terrace(f,s0,s1,gy,s.terr,glassTop);
+  return[s0,s1,gy+0.02,glassTop]}
 function lobbyUnit(f,s0,s1,gy,opt){const w=s1-s0;const dw=Math.min(1.6,w-0.5);const c=(s0+s1)/2;
   opening(O,f,c-dw/2,c+dw/2,gy+0.02,gy+2.75,0.3,{glass:TT('kvGlass'),glassCol:H('#d8cdb8'),gl:0.7,frame:H('#2f3032'),fw:0.07,mull:2,tr:gy+2.25,rev:H('#efece6'),revT:TMt('marbleW','marble'),door:[c-dw/2+0.04,c+dw/2-0.04]});
   bx(O,f,c,0.45,gy+2.9,dw+0.6,0.9,0.1,H('#efece6'),TMt('marble'));// marble canopy slab
@@ -306,12 +352,12 @@ function polyBays(f,y0,y1,k,cfg,seed,bal,wallC){const L=f.L;if(L<1.3){fq(O,f,0,L
 function sideWindows(f,y0,y1,k,cfg,seed,wallC){const L=f.L;const holes=[];if(L>=3.2){const nb=Math.max(1,Math.round(L/4.2)),bw=L/nb;for(let i=0;i<nb;i++){const c=(i+0.5)*bw,w=Math.min(1.1,bw-1.0);if(w<0.6)continue;const ya=y0+1.0,yb=y0+2.25;
     opening(O,f,c-w/2,c+w/2,ya,yb,0.14,{frame:H(cfg.frame||'#e6e4de'),gl:hf(seed+i*7+k)<0.25?1:0,shut:cfg.shut?[0,0.3,0.6,1][Math.floor(hf(seed*5+i+k)*4)]:0,shutCol:cfg.shut?H(cfg.shut):null,sill:true});holes.push([c-w/2,c+w/2,ya,yb])}}
   wallHoles(O,f,0,L,y0,y1,0,holes,wallC,TMt('plaster'))}
-function railing(f,s0,s1,y,type,cfg,d){const L=s1-s0;if(L<0.05)return;
+function railing(f,s0,s1,y,type,cfg,d,hh){const L=s1-s0;if(L<0.05)return;
   if(type==='masonry'){fq(O,f,s0,s1,y,y+0.95,d,H(cfg.wall),TMt('plaster'));fq(O,f,s0,s1,y,y+0.95,d-0.15,H(cfg.wall),TMt('plaster'),null,0,-1);hq(O,f,s0,s1,d-0.15,d+0.02,y+0.95,false,MARBLE,TMt('marble'));return}
   if(type==='glass'){fq(CUT,f,s0,s1,y+0.08,y+1.0,d,H('#bfd0d6'),TT('glassR',T.white),[0,L,0,1]);bx(O,f,(s0+s1)/2,d,y+1.0,L,0.06,0.05,H('#b8bcbf'),T.white);return}
   if(type==='balus'){const bh=0.62;bx(O,f,(s0+s1)/2,d-0.02,y,L,0.24,0.12,MARBLE,TMt('marble'));const v=uvR(0,0,240,120);fq(CUT,f,s0,s1,y+0.12,y+0.12+bh,d-0.02,C1,TT('kvBalus'),[0,L/0.55,v[2],v[3]]);
     bx(O,f,(s0+s1)/2,d-0.02,y+0.12+bh,L+0.04,0.3,0.12,MARBLE,TMt('marble'));return}
-  if(type==='ironN'){fq(CUT,f,s0,s1,y,y+0.95,d,H('#1f2224'),TT('kvIron'),[0,L/1.0,0,1]);bx(O,f,(s0+s1)/2,d,y+0.95,L,0.05,0.04,H('#1f2224'),T.white);return}
+  if(type==='ironN'){const h=hh||0.95;fq(CUT,f,s0,s1,y,y+h,d,H('#1f2224'),TT('kvIron'),[0,L/h,0,1]);bx(O,f,(s0+s1)/2,d,y+h,L,0.05,0.04,H('#1f2224'),T.white);return}
   const col=type==='alu'?H(cfg.railCol||'#c9cdd1'):H(cfg.railCol||'#2a2c2d');fq(CUT,f,s0,s1,y,y+1.0,d,col,TT('kvRail'),[0,L/(type==='alu'?1.0:1.2),0,1]);bx(O,f,(s0+s1)/2,d,y+1.0,L,0.06,0.05,col,T.white)}
 function roofStuff(R,top,cfg,seed){let minx=1e9,maxx=-1e9,minz=1e9,maxz=-1e9;for(const p of R){minx=Math.min(minx,p[0]);maxx=Math.max(maxx,p[0]);minz=Math.min(minz,p[1]);maxz=Math.max(maxz,p[1])}
   let n=0;for(let k=0;k<40&&n<(cfg.solar||0);k++){const x=lerp(minx+1.5,maxx-1.5,hf(seed*5+k*7)),z=lerp(minz+1.5,maxz-1.5,hf(seed*11+k*13));if(!pip(R,x,z)||!pip(R,x,z-1.8)||!pip(R,x+1.1,z)||!pip(R,x-1.1,z))continue;n++;
@@ -331,34 +377,46 @@ function skirtRoof(ps,sg,y,ins,rise,col,tex){const inner=outline(ps,sg,()=>-ins)
 /* neoclassical facade of one edge (2 storeys): pilasters + shop bays below a string course, tall moulded windows with hood cornices above,
    frieze + projecting cornice at the top */
 function neoEdge(f,i,gy,cfg,ctx){const L=f.L,wallC=H(cfg.wall),trim=H(cfg.trim),pil=H(cfg.pil||'#b0aaa0');const y1=gy+cfg.gfH,y2=y1+cfg.fh,top=y2;const seed=ctx.seed+i*31;
-  const modern=(cfg.modern||[]).indexOf(i)>=0;
+  const modern=(cfg.modern||[]).indexOf(i)>=0,plain=(cfg.plain||[]).indexOf(i)>=0;const gfC=cfg.gfWall?H(cfg.gfWall):shade(wallC,0.97);
   // ground floor
   const holes=[];const U=(cfg.units&&cfg.units[i])||[];for(const u of U){const r=unitAt(f,i,u,ctx,y1,true);if(r)holes.push(r)}
   if(!U.length&&L>2.5){const nb=Math.max(1,Math.round(L/3.2)),bw=L/nb;for(let k=0;k<nb;k++){const c=(k+0.5)*bw,w=Math.min(1.2,bw-0.8);if(w<0.5)continue;opening(O,f,c-w/2,c+w/2,gy+1.0,gy+3.2,0.2,{frame:H('#3a3632'),gl:0,shut:0.0,sill:true});holes.push([c-w/2,c+w/2,gy+1.0,gy+3.2])}}
-  wallHoles(O,f,0,L,ctx.loE[i],y1,0,holes,shade(wallC,0.97),TMt('plaster'));
-  // stone pilasters between the shop bays and at the corners
+  wallHoles(O,f,0,L,ctx.loE[i],y1,0,holes,gfC,TMt('plaster'));
+  // stone pilasters between the shop bays and at the corners (grey stone, slightly projecting, with a plinth block and a capital)
   const cuts=[0,L];for(const h of holes){cuts.push(h[0]-0.02,h[1]+0.02)}cuts.sort((a,b)=>a-b);
   for(let k=0;k<cuts.length-1;k++){const a=cuts[k],b=cuts[k+1];if(b-a<0.12)continue;let inHole=false;for(const h of holes)if(a>=h[0]-0.05&&b<=h[1]+0.05){inHole=true;break}if(inHole)continue;
-    bx(O,f,(a+b)/2,0.04,gy-0.05,b-a,0.08,y1-gy-0.3,pil,TMt('ashlar','marble'))}
+    const pm=TMt(cfg.pilMat||'marble','marble'),pTop=cfg.band?y1-cfg.band+0.35:y1-0.35;bx(O,f,(a+b)/2,0.05,gy-0.05,b-a,0.1,pTop-gy+0.05,pil,pm);bx(O,f,(a+b)/2,0.08,gy-0.05,b-a+0.06,0.16,0.45,shade(pil,0.85),pm);
+    bx(O,f,(a+b)/2,0.09,pTop-0.25,b-a+0.08,0.18,0.22,shade(pil,1.08),pm)}
   bx(O,f,L/2,0.12,y1-0.32,L+0.1,0.24,0.32,trim,TMt('marble'));// string course
   if(modern){for(let k=1;k<3;k++){const ya=y1+(k-1)*3.0;polyBays(f,ya,ya+3.0,k,Object.assign({},cfg,{frame:'#d8d8d2',shut:'#d6cfbf',awn:['#d8ccb2',null]}),seed,false,H('#f1eee7'))}return y1+6.0}
-  // first floor: tall windows every ~2.5 m
-  const winW=cfg.winW||1.15,nb=Math.max(1,Math.round(L/2.55)),bw=L/nb;const wh=[];
-  for(let k=0;k<nb;k++){const c=(k+0.5)*bw;if(bw<winW+0.5)continue;const ya=y1+0.55,yb=Math.min(y2-0.75,ya+2.55);const centre=cfg.centreBalc&&k===Math.floor(nb/2)&&nb%2===1;const balc=centre||(cfg.balcEvery&&((k+i)%cfg.balcEvery===0));
-    const y0w=balc?y1+0.08:ya;opening(O,f,c-winW/2,c+winW/2,y0w,yb,0.22,{frame:H('#5a4a3a'),mull:2,gl:hf(seed+k*5)<0.3?1:0,tr:yb-0.55,sill:!balc,rev:trim});wh.push([c-winW/2,c+winW/2,y0w,yb]);
-    // moulded architrave + hood cornice (+ small pediment on the central bay)
+  // first floor: tall windows (per-edge layout from the photo where known, else every ~2.55 m)
+  const ws=cfg.win&&cfg.win[i];const winW=cfg.winW||1.15,nb=ws?ws.n:Math.max(1,Math.round(L/2.55)),bw=L/nb;const wh=[];const ya=y1+0.55,yb=Math.min(y2-0.75,ya+2.55);
+  const inBalc=k=>ws?(ws.balc||[]).some(g=>g.indexOf(k)>=0):((cfg.centreBalc&&k===Math.floor(nb/2)&&nb%2===1)||(cfg.balcEvery&&((k+i)%cfg.balcEvery===0)));
+  for(let k=0;k<nb;k++){const c=(k+0.5)*bw;if(bw<winW+0.5)continue;const centre=cfg.centreBalc&&k===Math.floor(nb/2)&&nb%2===1;const balc=!plain&&inBalc(k);
+    const y0w=balc?y1+0.08:ya;opening(O,f,c-winW/2,c+winW/2,y0w,yb,0.22,{frame:H('#5a4a3a'),mull:2,gl:hf(seed+k*5)<0.3?1:0,tr:yb-0.55,sill:!balc,rev:trim,shut:plain?0.0:0,shutCol:null});wh.push([c-winW/2,c+winW/2,y0w,yb]);
+    if(plain)continue;
+    // moulded architrave + frieze + hood cornice (+ small pediment on the central bay)
     bx(O,f,c-winW/2-0.08,0.03,y0w,0.14,0.06,yb-y0w,trim,TMt('marble'));bx(O,f,c+winW/2+0.08,0.03,y0w,0.14,0.06,yb-y0w,trim,TMt('marble'));bx(O,f,c,0.04,yb,winW+0.3,0.08,0.18,trim,TMt('marble'));
-    bx(O,f,c,0.12,yb+0.2,winW+0.55,0.24,0.1,trim,TMt('marble'));
-    if(centre){const A=V(f,c-winW/2-0.3,0.12,yb+0.3),B=V(f,c+winW/2+0.3,0.12,yb+0.3),C=V(f,c,0.12,yb+0.75);t3(O,A,B,C,[0,0],[1,0],[0.5,0.5],trim,TMt('marble'),0,[f.nx,0,f.nz])}
-    if(cfg.shutters){const sc=H(cfg.shutters);for(const sd of[-1,1]){const s=c+sd*(winW/2+0.16+winW/4);if(s-winW/4<0.05||s+winW/4>L-0.05)continue;fq(O,f,s-winW/4,s+winW/4,y0w,yb,0.07,sc,TT('kvShut'),[0,1,0,1]);sq(O,f,s+sd*winW/4,0,0.07,y0w,yb,sd,shade(sc,0.75),T.white)}}
-    if(balc){const bw2=centre?winW+1.4:winW+0.5,dep=centre?0.9:0.5;bx(O,f,c,dep/2,y1,bw2,dep,0.14,MARBLE,TMt('marble'));
-      for(const sd of[-1,1])bx(O,f,c+sd*(bw2/2-0.2),0.2,y1-0.42,0.14,0.36,0.42,trim,TMt('marble'));// consoles
-      const g=FR(P(f,c-bw2/2,dep),P(f,c+bw2/2,dep),ctx.sg);railing(g,0,g.L,y1+0.14,'ironN',cfg,0);
-      for(const sd of[-1,1]){const g2=sd<0?FR(P(f,c-bw2/2,0),P(f,c-bw2/2,dep),ctx.sg):FR(P(f,c+bw2/2,dep),P(f,c+bw2/2,0),ctx.sg);railing(g2,0,g2.L,y1+0.14,'ironN',cfg,0)}}}
+    bx(O,f,c,0.05,yb+0.18,winW+0.36,0.1,0.06,shade(trim,0.92),TMt('marble'));bx(O,f,c,0.12,yb+0.24,winW+0.55,0.24,0.1,trim,TMt('marble'));
+    for(const sd of[-1,1])bx(O,f,c+sd*(winW/2+0.2),0.09,yb+0.02,0.1,0.16,0.22,trim,TMt('marble'));// little consoles under the hood
+    if(centre){const A=V(f,c-winW/2-0.3,0.12,yb+0.34),B=V(f,c+winW/2+0.3,0.12,yb+0.34),C=V(f,c,0.12,yb+0.79);t3(O,A,B,C,[0,0],[1,0],[0.5,0.5],trim,TMt('marble'),0,[f.nx,0,f.nz])}
+    // coloured apron panel under the window (salmon, as the pediment) with a moulded frame
+    const apr=cfg.apron&&!balc&&(!ws||!ws.apron||ws.apron.indexOf(k)>=0);
+    if(apr){bx(O,f,c,0.025,y1+0.1,winW+0.16,0.05,ya-y1-0.2,H(cfg.apron),TMt('plaster'));bx(O,f,c,0.035,y1+0.06,winW+0.26,0.07,0.05,trim,TMt('marble'));bx(O,f,c,0.035,ya-0.12,winW+0.26,0.07,0.05,trim,TMt('marble'))}
+    if(cfg.shutters){const sc=H(cfg.shutters);for(const sd of[-1,1]){const s=c+sd*(winW/2+0.16+winW/4);if(s-winW/4<0.05||s+winW/4>L-0.05)continue;fq(O,f,s-winW/4,s+winW/4,y0w,yb,0.07,sc,TT('kvShut'),[0,1,0,1]);sq(O,f,s+sd*winW/4,0,0.07,y0w,yb,sd,shade(sc,0.75),T.white)}}}
+  // balconies: one per group of windows (marble slab on consoles, wrought-iron rail)
+  const groups=ws?(ws.balc||[]):[...Array(nb).keys()].filter(k=>inBalc(k)).map(k=>[k]);
+  if(!plain)for(const g of groups){if(!g.length)continue;const k0=Math.min(...g),k1=Math.max(...g);const centre=!ws&&cfg.centreBalc&&k0===Math.floor(nb/2)&&nb%2===1;
+    const sA=(k0+0.5)*bw-winW/2-(centre?0.7:0.25),sB=(k1+0.5)*bw+winW/2+(centre?0.7:0.25),dep=centre||k1>k0?0.8:0.55;if(sA<0.1||sB>L-0.1)continue;const c=(sA+sB)/2,bw2=sB-sA;
+    bx(O,f,c,dep/2,y1,bw2,dep,0.14,MARBLE,TMt('marble'));
+    const nc=Math.max(2,Math.round(bw2/1.2)+1);for(let q=0;q<nc;q++)bx(O,f,sA+0.2+(bw2-0.4)*q/(nc-1),0.2,y1-0.42,0.14,0.36,0.42,trim,TMt('marble'));// consoles
+    const g0=FR(P(f,sA,dep),P(f,sB,dep),ctx.sg);railing(g0,0,g0.L,y1+0.14,'ironN',cfg,0);
+    for(const sd of[-1,1]){const g2=sd<0?FR(P(f,sA,0),P(f,sA,dep),ctx.sg):FR(P(f,sB,dep),P(f,sB,0),ctx.sg);railing(g2,0,g2.L,y1+0.14,'ironN',cfg,0)}}
   wallHoles(O,f,0,L,y1,y2,0,wh,wallC,TMt('plaster'));
   if(cfg.quoins){for(const s of[0.25,L-0.25])for(let y=gy+0.2,k=0;y<top-0.4;y+=0.42,k++)bx(O,f,s+(k%2?0:(s<1?0.12:-0.12)),0.025,y,k%2?0.5:0.74,0.05,0.36,trim,TMt('ashlar','marble'))}
   // frieze + cornice
-  bx(O,f,L/2,0.03,top-0.62,L,0.06,0.5,shade(trim,0.97),TMt('plaster'));bx(O,f,L/2,(cfg.cornice||0.5)/2,top-0.12,L+0.3,cfg.cornice||0.5,0.24,trim,TMt('marble'));
+  bx(O,f,L/2,0.03,top-0.84,L,0.06,0.72,cfg.frieze?H(cfg.frieze):shade(trim,0.97),TMt('plaster'));bx(O,f,L/2,0.045,top-0.88,L+0.02,0.09,0.06,trim,TMt('marble'));
+  bx(O,f,L/2,(cfg.cornice||0.5)/2,top-0.12,L+0.3,cfg.cornice||0.5,0.24,trim,TMt('marble'));
   bx(O,f,L/2,(cfg.cornice||0.5)*0.3,top-0.26,L+0.1,(cfg.cornice||0.5)*0.6,0.14,shade(trim,0.9),TMt('marble'));
   for(let s=0.3;s<L-0.2;s+=0.6)bx(O,f,s,0.12,top-0.36,0.12,0.24,0.1,trim,T.white);// modillions
   return top}
@@ -402,20 +460,68 @@ function buildOne(fp){const b=fp.b,id=b[11]&&b[11].id,cfg=BLD[id];if(!cfg)return
   for(const e in cfg.units||{}){const f=E[e];if(!f)continue;for(const u of cfg.units[e]){const s=SH[u[2]];if(!s||s.noSign||(u[3]&&u[3].corner))continue;ctx.pp[e+':'+u[0]]=patchPoi(s,idx,+e,f,Math.max(0,u[0]),Math.min(f.L,u[1]))||0}}
   const loE=E.map(f=>{let lo=1e9;for(const t of[0,0.25,0.5,0.75,1]){const p=P(f,f.L*t,0.3);lo=Math.min(lo,terr(p[0],p[1]))}return lo-0.4});ctx.loE=loE;
   if(cfg.style==='neo'){
-    let topY=gy+gfH+fh;for(let i=0;i<n;i++){const f=E[i];if(f.L<0.05)continue;if(!front.has(i))fq(O,f,0,f.L,base,gy,0,H('#cfcac0'),TMt('marbleW','marble'));
-      if(front.has(i)){topY=Math.max(topY,neoEdge(f,i,gy,cfg,ctx))}
-      else{const c=party[i]?shade(wallC,0.9):shade(wallC,0.95);if(party[i])fq(O,f,0,f.L,gy,gy+gfH+fh,0,c,TMt('plaster'));else{sideWindows(f,gy,gy+gfH,0,cfg,seed+i,c);sideWindows(f,gy+gfH,gy+gfH+fh,1,cfg,seed+i,c)}
-        bx(O,f,f.L/2,0.1,gy+gfH+fh-0.12,f.L,0.2,0.22,H(cfg.trim),TMt('marble'))}}
-    const top2=gy+gfH+fh;
+    // parts on a slope (cfg.parts): each part has its own level datum = mean pavement level along its datum edges, so a long building on the
+    // 7-8 % slope of Kassaveti steps its floors / cornice instead of lifting the whole ground floor to the top of the hill (v4)
+    const partOf=new Array(n).fill(-1),gyP=[];(cfg.parts||[]).forEach((pt,k)=>{for(const e of pt.edges)if(e<n)partOf[e]=k;let sm=0,c=0;for(const e of pt.datum){const f=E[e];if(!f)continue;for(const t of[0,0.5,1]){const p=P(f,f.L*t,0.6);sm+=terr(p[0],p[1])+0.17;c++}}gyP.push(c?sm/c+(cfg.raised||0):gy)});
+    const gyE=i=>partOf[i]>=0?gyP[partOf[i]]:gy,topOf=i=>gyE(i)+gfH+fh,topMax=Math.max(gy,...gyP)+gfH+fh;
+    let topY=gy+gfH+fh;for(let i=0;i<n;i++){const f=E[i];if(f.L<0.05)continue;const g=gyE(i),tp=partOf[i]>=0?g+gfH+fh:topMax;ctx.gyMax=g-(cfg.raised||0)+(cfg.parts?1.5:0.6);
+      if(!front.has(i))fq(O,f,0,f.L,base,g,0,H('#cfcac0'),TMt('marbleW','marble'));
+      if(front.has(i)){topY=Math.max(topY,neoEdge(f,i,g,cfg,ctx))}
+      else{const c=party[i]?shade(wallC,0.9):shade(wallC,0.95);if(party[i])fq(O,f,0,f.L,g,tp,0,c,TMt('plaster'));else{sideWindows(f,g,g+gfH,0,cfg,seed+i,c);sideWindows(f,g+gfH,g+gfH+fh,1,cfg,seed+i,c);if(tp>g+gfH+fh+0.05)fq(O,f,0,f.L,g+gfH+fh,tp,0,c,TMt('plaster'))}
+        bx(O,f,f.L/2,0.1,tp-0.12,f.L,0.2,0.22,H(cfg.trim),TMt('marble'))}}
+    const top2=cfg.roof==='core'?topOf(cfg.core[1]):gy+gfH+fh;
+    // flat roof + plastered parapet with a marble coping on the outer edges of a (sub-)polygon R; inner[] = edges that touch another roof part (no parapet)
+    const flatPart=(R,y,inner,front2)=>{polyRoof(O,R,y,H('#b4b1ab'),TMt('flatroof','plaster'));const m=R.length;for(let k=0;k<m;k++){if(inner&&inner[k])continue;const f=FR(R[k],R[(k+1)%m],sg);if(f.L<0.05)continue;
+      if(front2&&front2[k]&&cfg.balus){railing(f,0.15,f.L-0.15,y,'balus',cfg,-0.05);continue}
+      fq(O,f,0,f.L,y,y+0.6,0,shade(wallC,0.95),TMt('plaster'));fq(O,f,0,f.L,y,y+0.6,-0.18,shade(wallC,0.85),TMt('plaster'),null,0,-1);hq(O,f,0,f.L,-0.18,0.03,y+0.6,false,MARBLE,TMt('marble'))}};
+    let pedF=null;
     if(cfg.roof==='hip')skirtRoof(ps,sg,top2,3.2,1.25,cfg.roofCol||'#b5573c');
-    else{polyRoof(O,ps,top2,H('#d6d2ca'),TMt('flatroof','plaster'));for(let i=0;i<n;i++){const f=E[i];if(f.L<0.05)continue;if(front.has(i)&&cfg.balus)railing(f,0.15,f.L-0.15,top2,'balus',cfg,-0.05);else{fq(O,f,0,f.L,top2,top2+0.6,0,shade(wallC,0.95),TMt('plaster'));fq(O,f,0,f.L,top2,top2+0.6,-0.18,shade(wallC,0.85),TMt('plaster'),null,0,-1);hq(O,f,0,f.L,-0.18,0.03,top2+0.6,false,MARBLE,TMt('marble'))}}}
-    if(cfg.pediment){const pd=cfg.pediment,f=E[pd.e];if(f){const s0=pd.s0,s1=Math.min(f.L,pd.s1),w=s1-s0,hgt=w*0.2,y=top2+0.12;const A=V(f,s0,0.18,y),B=V(f,s1,0.18,y),C=V(f,(s0+s1)/2,0.18,y+hgt);
+    else if(cfg.roof==='core'){
+      // neoclassical core = parallelogram ps[a],ps[k],ps[e],Q (front edge k->e carries the pediment); gable roof, ridge parallel to edge a-k, hip at the back
+      const [ia,ik,ie]=cfg.core,A=ps[ia],K=ps[ik],Ep=ps[ie],Q=[A[0]+Ep[0]-K[0],A[1]+Ep[1]-K[1]];const dl=Math.hypot(A[0]-K[0],A[1]-K[1]),ux=(A[0]-K[0])/dl,uz=(A[1]-K[1])/dl;
+      // where the core's east side, continued away from the front, meets the outline -> splits the rest into the Kassaveti part and the NW annex
+      let hit=null;for(let j=0;j<n;j++){if(j===ia||j===(ia-1+n)%n||j===ik||j===ie||j===(ie-1+n)%n)continue;const p=ps[j],q=ps[(j+1)%n];const ex=q[0]-p[0],ez=q[1]-p[1];const den=ux*ez-uz*ex;if(Math.abs(den)<1e-6)continue;
+        const t=((p[0]-Q[0])*ez-(p[1]-Q[1])*ex)/den,u=((p[0]-Q[0])*uz-(p[1]-Q[1])*ux)/den;if(t>-0.05&&u>=0&&u<=1&&(!hit||t<hit.t))hit={t,j,P:[Q[0]+ux*Math.max(0,t),Q[1]+uz*Math.max(0,t)]}}
+      if(hit){const rest=[],sl=[hit.P];for(let j=ie;;j=(j+1)%n){rest.push(ps[j]);if(j===hit.j)break}rest.push(hit.P,Q);for(let j=(hit.j+1)%n;;j=(j+1)%n){sl.push(ps[j]);if(j===ia)break}sl.push(Q);
+        // the Kassaveti part (rest) sits on its own datum(s): optionally split across at vertex cfg.split (a jog in the facade) into two flat roofs.
+        // Edges on the core boundary or on the cut get a plastered step wall + parapet on the higher side, nothing on the lower side.
+        const onSeg=(m,a,b)=>{const dx=b[0]-a[0],dz=b[1]-a[1],L2=dx*dx+dz*dz;if(L2<1e-6)return false;const t=clamp(((m[0]-a[0])*dx+(m[1]-a[1])*dz)/L2,0,1);return Math.hypot(a[0]+dx*t-m[0],a[1]+dz*t-m[1])<0.06};
+        let pieces=[rest],cut=null;
+        if(cfg.split!=null){const v=cfg.split,p0=ps[v],q0=ps[(v+1)%n],d=[q0[0]-p0[0],q0[1]-p0[1]];const side=p=>d[0]*(p[1]-p0[1])-d[1]*(p[0]-p0[0]);
+          const clip=sg2=>{const out=[];for(let i=0;i<rest.length;i++){const a=rest[i],b=rest[(i+1)%rest.length],sa=sg2*side(a),sb=sg2*side(b);if(sa>=-1e-6)out.push(a);if((sa>1e-6&&sb<-1e-6)||(sa<-1e-6&&sb>1e-6)){const t=sa/(sa-sb);out.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t])}}return out};
+          const A=clip(1),B=clip(-1);if(A.length>=3&&B.length>=3){pieces=[A,B];cut=[p0,d,side]}else KV.warn.push('split failed')}
+        const pieceTop=R=>{for(const q of R){const j=ps.indexOf(q);if(j>=0&&(!cut||Math.abs(cut[2](q))>1e-3))return topOf(j)}return topOf(cfg.core[2])};
+        const tops=pieces.map(pieceTop);
+        pieces.forEach((R,pi)=>{const y=tops[pi],m=R.length,inner=[],steps=[];
+          for(let k=0;k<m;k++){const a=R[k],b=R[(k+1)%m],mid=[(a[0]+b[0])/2,(a[1]+b[1])/2];let other=null;
+            if(onSeg(mid,Q,hit.P)||onSeg(mid,Q,Ep))other=top2;else if(cut&&Math.abs(cut[2](a))<1e-3&&Math.abs(cut[2](b))<1e-3&&pieces.length>1)other=tops[1-pi];
+            if(other===null){inner.push(false);continue}if(y-other>0.3){inner.push(false);steps.push([a,b,other])}else inner.push(true)}
+          flatPart(R,y,inner,null);for(const [a,b,lo] of steps){const f=FR(a,b,sg);if(f.L>0.05)fq(O,f,0,f.L,lo-0.2,y,0,shade(wallC,0.93),TMt('plaster'))}});
+        KV.datums=Object.assign(KV.datums||{},{[id]:{core:+top2.toFixed(2),pieces:tops.map(t=>+t.toFixed(2))}});
+        const sin=sl.map((_,k)=>k>=sl.length-2);flatPart(sl,top2,sin,null);
+        if(cfg.rooftop){// small white rooftop room + chimney on the annex (photo r11)
+          let cx2=0,cz2=0;for(const p of sl){cx2+=p[0];cz2+=p[1]}cx2/=sl.length;cz2/=sl.length;O.box(cx2,top2+1.2,cz2,2.6,2.4,2.2,Math.atan2(-uz,ux),H('#f0eee8'),RECT[TMt('plaster')]);
+          O.box(cx2,top2+2.45,cz2,2.8,0.1,2.4,Math.atan2(-uz,ux),MARBLE,RECT[TMt('marble')]);O.box(cx2+ux*1.0+1.2,top2+1.6,cz2+uz*1.0,0.5,3.2,0.5,Math.atan2(-uz,ux),H('#e9e4da'),RECT[TMt('plaster')])}}
+      else{KV.warn.push('core split failed');}
+      const fe=FR(K,Ep,sg),w=fe.L,D=dl,hp=(cfg.pediment&&cfg.pediment.h)||w*0.15,y=top2+0.12,c=w/2,ov=0.32,roofC=H(cfg.roofCol||'#b5573c'),tl=TT('tiles',T.white);
+      const EL0=V(fe,-ov,ov,y),ER0=V(fe,w+ov,ov,y),EL1=V(fe,-ov,-D,y),ER1=V(fe,w+ov,-D,y),R0=V(fe,c,ov,y+hp),R1=V(fe,c,-D+(c+ov),y+hp);
+      q3(O,EL0,R0,R1,EL1,[0,0],[c+ov,0],[c+ov,D],[0,D],roofC,tl,0,[0,1,0]);q3(O,R0,ER0,ER1,R1,[0,0],[c+ov,0],[c+ov,D],[0,D],roofC,tl,0,[0,1,0]);
+      t3(O,EL1,ER1,R1,[0,0],[w,0],[c,c],shade(roofC,0.97),tl,0,[0,1,0]);
+      // ridge + hip cappings
+      for(const [p,q] of[[R0,R1],[R1,EL1],[R1,ER1]]){const L2=Math.hypot(q[0]-p[0],q[2]-p[2]),N=Math.abs(q[1]-p[1])>0.05?8:1,ry=Math.atan2(q[0]-p[0],q[2]-p[2]);// sloping hips: stepped short cappings that follow the slope
+        for(let k=0;k<N;k++){const t=(k+0.5)/N;O.box(p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t+0.03,p[2]+(q[2]-p[2])*t,0.22,0.12,Math.hypot(L2,q[1]-p[1])/N+0.02,ry,shade(roofC,0.82),RECT[tl])}}
+      // eave soffit + gutter along the long sides
+      for(const [p,q] of[[EL0,EL1],[ER0,ER1]]){const L2=Math.hypot(q[0]-p[0],q[2]-p[2]);O.box((p[0]+q[0])/2,y-0.06,(p[2]+q[2])/2,0.12,0.1,L2,Math.atan2(q[0]-p[0],q[2]-p[2]),H('#9a9690'),RECT[T.white])}
+      pedF=fe}
+    else flatPart(ps,top2,null,ps.map((_,i)=>front.has(i)));
+    if(cfg.pediment){const pd=cfg.pediment,f=pedF||E[pd.e];if(f){const s0=pd.s0,s1=Math.min(f.L,pd.s1),w=s1-s0,hgt=pd.h||w*0.2,y=top2+0.12;const A=V(f,s0,0.18,y),B=V(f,s1,0.18,y),C=V(f,(s0+s1)/2,0.18,y+hgt);
         t3(O,A,B,C,[s0,y],[s1,y],[(s0+s1)/2,y+hgt],H(pd.col),TMt('plaster'),0,[f.nx,0,f.nz]);
-        const g1=FR(P(f,s0-0.2,0.3),P(f,(s0+s1)/2,0.3),sg);// raking cornices
-        for(const [p0,p1] of[[[s0-0.25,y-0.05],[(s0+s1)/2,y+hgt+0.12]],[[(s0+s1)/2,y+hgt+0.12],[s1+0.25,y-0.05]]]){const a3=V(f,p0[0],0.34,p0[1]),b3=V(f,p1[0],0.34,p1[1]),a4=V(f,p0[0],0.34,p0[1]+0.22),b4=V(f,p1[0],0.34,p1[1]+0.22);
-          q3(O,a3,b3,b4,a4,[0,0],[1,0],[1,1],[0,1],H(cfg.trim),TMt('marble'),0,[f.nx,0,f.nz]);const a5=V(f,p0[0],-3.0,p0[1]+0.22),b5=V(f,p1[0],-3.0,p1[1]+0.22);q3(O,a4,b4,b5,a5,[0,0],[w,0],[w,3],[0,3],H(cfg.roofCol),TT('tiles',T.white),0,[0,1,0])}
-        // gable roof behind the pediment back into the hip
-        const D=V(f,(s0+s1)/2,-3.2,y+hgt);t3(O,A,C,V(f,s0,-3.2,y),[0,0],[1,0],[0,1],H(cfg.roofCol),TT('tiles',T.white),0,[0,1,0]);t3(O,B,C,V(f,s1,-3.2,y),[0,0],[1,0],[0,1],H(cfg.roofCol),TT('tiles',T.white),0,[0,1,0])}}
+        // raking cornices (front, top, soffit) meeting at the apex; a small acroterion block on the apex
+        for(const [p0,p1] of[[[s0-0.3,y-0.05],[(s0+s1)/2,y+hgt+0.12]],[[(s0+s1)/2,y+hgt+0.12],[s1+0.3,y-0.05]]]){const a3=V(f,p0[0],0.36,p0[1]),b3=V(f,p1[0],0.36,p1[1]),a4=V(f,p0[0],0.36,p0[1]+0.24),b4=V(f,p1[0],0.36,p1[1]+0.24);
+          q3(O,a3,b3,b4,a4,[0,0],[1,0],[1,1],[0,1],H(cfg.trim),TMt('marble'),0,[f.nx,0,f.nz]);const a6=V(f,p0[0],0.05,p0[1]+0.24),b6=V(f,p1[0],0.05,p1[1]+0.24);q3(O,a4,b4,b6,a6,[0,0],[1,0],[1,0.3],[0,0.3],H(cfg.trim),TMt('marble'),0,[0,1,0]);
+          const a7=V(f,p0[0],0.05,p0[1]),b7=V(f,p1[0],0.05,p1[1]);q3(O,a3,b3,b7,a7,[0,0],[1,0],[1,0.3],[0,0.3],shade(H(cfg.trim),0.8),TMt('marble'),0,[0,-1,0]);
+          const a8=V(f,p0[0],0.18,p0[1]-0.12),b8=V(f,p1[0],0.18,p1[1]-0.12);q3(O,a8,b8,b3,a3,[0,0],[1,0],[1,0.2],[0,0.2],shade(H(cfg.trim),0.92),TMt('marble'),0,[f.nx,0,f.nz])}
+        bx(O,f,(s0+s1)/2,0.2,y+hgt+0.3,0.35,0.3,0.3,H(cfg.trim),TMt('marble'))}}
   }else{
     // ---------- polykatoikia ----------
     const off=(e,k)=>{let d=[0,0,null];if(k>0&&front.has(e)){d=[0,cfg.dep||0,cfg.rail];if(cfg.setTop&&k===lv-1)d=[-cfg.setTop,cfg.dep||0,cfg.rail]}return d};
@@ -446,7 +552,7 @@ function buildOne(fp){const b=fp.b,id=b[11]&&b[11].id,cfg=BLD[id];if(!cfg)return
       prevOut=W}
     const Rf=prevOut;
     // low hip roof of grey-green metal sheet (b288: Ktimatologio orthophoto via buildings_spec roofDetail)
-    if(cfg.roof==='hipSheet'){skirtRoof(Rf,sg,top+0.3,cfg.roofIns||4,cfg.roofRise||2,cfg.roofCol||'#707874',TMt('metalL','metal'))}else{polyRoof(O,Rf,top,H('#d6d2ca'),TMt('flatroof','plaster'));
+    if(cfg.roof==='hipSheet'){skirtRoof(Rf,sg,top+0.3,cfg.roofIns||4,cfg.roofRise||2,cfg.roofCol||'#707874',TMt(cfg.roofMat||'metalL',cfg.roofMat?'plaster':'metal'))}else{polyRoof(O,Rf,top,H('#b4b1ab'),TMt('flatroof','plaster'));
     for(let i=0;i<n;i++){const f=FR(Rf[i],Rf[(i+1)%n],sg);if(f.L<0.05)continue;fq(O,f,0,f.L,top,top+0.85,0,front.has(i)?wallC:shade(wallC,0.93),TMt('plaster'));fq(O,f,0,f.L,top,top+0.85,-0.2,shade(wallC,0.85),TMt('plaster'),null,0,-1);
       hq(O,f,0,f.L,-0.2,0.04,top+0.85,false,MARBLE,TMt('marble'));fq(O,f,0,f.L,top+0.79,top+0.85,0.04,MARBLE,TMt('marble'))}
     roofStuff(Rf,top,cfg,seed)}}

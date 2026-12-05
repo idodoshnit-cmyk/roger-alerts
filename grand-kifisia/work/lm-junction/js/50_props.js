@@ -37,7 +37,7 @@ function instanced(geo,mat,list,cast){if(!list.length)return null;const im=new T
   list.forEach((p,i)=>{q.setFromAxisAngle(Y,p[3]||0);pv.set(p[0],p[1],p[2]);sv.setScalar(p[4]||1);m.compose(pv,q,sv);im.setMatrixAt(i,m)});im.castShadow=!!cast;im.receiveShadow=false;im.frustumCulled=false;scene.add(im);return im}
 
 /* ---------- the models ---------- */
-const PCOL={iron:hexc('#17181a'),ironL:hexc('#1c3328'),ironG:hexc('#1f3a2c'),gold:hexc('#c9a227'),pole:hexc('#9a968c'),galv:hexc('#9aa0a5'),glow:hexc('#fff1cf'),yellow:hexc('#e8b417'),wood:hexc('#9a6a3e'),binG:hexc('#3a4a44'),binB:hexc('#1f5fae'),dkgrey:hexc('#3d4247')};
+const PCOL={iron:hexc('#17181a'),ironL:hexc('#1c3328'),ironG:hexc('#1f3a2c'),gold:hexc('#c9a227'),pole:hexc('#9a968c'),galv:hexc('#9aa0a5'),glow:hexc('#ffe3a8'),yellow:hexc('#e8b417'),wood:hexc('#9a6a3e'),binG:hexc('#3a4a44'),binB:hexc('#1f5fae'),dkgrey:hexc('#3d4247')};
 function propGeo(kind,far){const g=new GB(),M=RECT[T.metal],ML=RECT[T.metalL],W=RECT[T.white],G=PCOL.ironG;let I=PCOL.iron;
   if(kind==='lamp0'){// kifisia_lantern (streets.json styles): dark-green cast-iron post, 4-sided tapered lantern, 4.0 m
     I=PCOL.ironL;
@@ -126,6 +126,16 @@ function propGeo(kind,far){const g=new GB(),M=RECT[T.metal],ML=RECT[T.metalL],W=
   if(kind==='stopsign'){// pole + red octagon (STOP lettering is a sign-atlas quad in front)
     g.cyl(0,0,0,0.035,0.035,2.6,6,PCOL.galv,ML,true);const R=0.4;for(let k=0;k<8;k++){const a0=(k+0.5)/8*TAU,a1=(k+1.5)/8*TAU;g.tri([0,2.2,0.045],[Math.cos(a0)*R,2.2+Math.sin(a0)*R,0.045],[Math.cos(a1)*R,2.2+Math.sin(a1)*R,0.045],[0.5,0.5],[0,0],[1,0],hexc('#c8102e'),W,0);
       g.tri([0,2.2,0.035],[Math.cos(a1)*R,2.2+Math.sin(a1)*R,0.035],[Math.cos(a0)*R,2.2+Math.sin(a0)*R,0.035],[0.5,0.5],[0,0],[1,0],hexc('#9aa0a5'),ML,0)}return g.build()}
+  if(kind==='oneway'){// Greek one-way plate: blue 0.84 x 0.21 m, white arrow towards +x, double-sided, on a galvanised post (top at 2.45 m)
+    g.cyl(0,0,0,0.03,0.03,far?2.5:2.55,far?4:6,PCOL.galv,ML,!far);const bl=hexc('#1d4f9a'),wh=hexc('#f4f4f0');g.box(0,2.3,0,0.84,0.21,0.02,0,bl,W);if(far)return g.build();
+    for(const sd of[1,-1]){const zf=sd*0.0115;g.box(-0.07,2.3,zf,0.5,0.05,0.003,0,wh,W);const hx=0.18,tip=0.33;
+      if(sd>0)g.tri([tip,2.3,zf+0.002],[hx,2.39,zf+0.002],[hx,2.21,zf+0.002],[0.5,0.5],[0,0],[1,0],wh,W,0);else g.tri([tip,2.3,zf-0.002],[hx,2.21,zf-0.002],[hx,2.39,zf-0.002],[0.5,0.5],[0,0],[1,0],wh,W,0)}
+    g.box(0,2.24,-0.02,0.06,0.04,0.03,0,PCOL.galv,ML);g.box(0,2.36,-0.02,0.06,0.04,0.03,0,PCOL.galv,ML);return g.build()}
+  if(kind==='noentry'){// Greek no-entry sign (red disc 0.6 m, white bar), faces +z, grey back; post top at 2.45 m
+    g.cyl(0,0,0,0.03,0.03,2.45,far?4:6,PCOL.galv,ML,!far);const R=0.3,N=far?10:20,cy=2.15,red=hexc('#c8102e');for(let k=0;k<N;k++){const a0=k/N*TAU,a1=(k+1)/N*TAU;
+      g.tri([0,cy,0.045],[Math.cos(a0)*R,cy+Math.sin(a0)*R,0.045],[Math.cos(a1)*R,cy+Math.sin(a1)*R,0.045],[0.5,0.5],[0,0],[1,0],red,W,0);
+      g.tri([0,cy,0.035],[Math.cos(a1)*R,cy+Math.sin(a1)*R,0.035],[Math.cos(a0)*R,cy+Math.sin(a0)*R,0.035],[0.5,0.5],[0,0],[1,0],hexc('#9aa0a5'),ML,0)}
+    g.box(0,cy,0.048,0.42,0.09,0.004,0,hexc('#f4f4f0'),W);return g.build()}
   if(kind==='scooter'){// parked 125 cc scooter, faces +z
     const body=hexc('#d9d9d6'),blk=hexc('#18191a');g.cyl(0,0.24,0.62,0.24,0.24,0.09,10,blk,M,true);g.cyl(0,0.22,-0.58,0.22,0.22,0.09,10,blk,M,true);
     sqfrust(g,0,-0.25,0.32,0.62,0.17,0.19,body,W,0,0,1,0.45,0.4);g.box(0,0.75,-0.3,0.3,0.1,0.62,0,blk,M);g.box(0,0.42,0.18,0.3,0.12,0.42,0,body,W);sqfrust(g,0,0.5,0.45,1.0,0.2,0.16,body,W,0,0,1,0.1,0.08);
@@ -138,7 +148,7 @@ function propGeo(kind,far){const g=new GB(),M=RECT[T.metal],ML=RECT[T.metalL],W=
    PPOOL[kind] = {mat: Float32Array(16·n) world matrices, xz: Float32Array(2·n), n, near: InstancedMesh, far: InstancedMesh|null, dN, dF, cast}
    updatePropLOD(cx,cz) copies the instances within dN into `near` and those within dF into `far`. */
 const PPOOL={};
-const PROP_D={lampP:[100,220],lampC:[90,200],bollardC:[55,120],lamp0:[95,210],lamp0D:[95,210],lampD:[95,210],bollardY:[55,120],lamp1:[95,210],lamp2:[120,240],bollard:[55,120],bollardB:[55,120],bench:[60,150],basket:[50,120],bin:[70,170],recycle:[70,170],signal:[110,220],stopsign:[80,0],scooter:[60,0],solar:[0,200],ac:[0,170]};
+const PROP_D={lampP:[100,220],lampC:[90,200],bollardC:[55,120],lamp0:[95,210],lamp0D:[95,210],lampD:[95,210],bollardY:[55,120],lamp1:[95,210],lamp2:[120,240],bollard:[55,120],bollardB:[55,120],bench:[60,150],basket:[50,120],bin:[70,170],recycle:[70,170],signal:[110,220],stopsign:[80,0],oneway:[70,140],noentry:[70,140],scooter:[60,0],solar:[0,200],ac:[0,170]};
 function propPool(kind,list,cast){if(!list.length)return;const n=list.length,mat=new Float32Array(n*16),xz=new Float32Array(n*2),m=new THREE.Matrix4(),q=new THREE.Quaternion(),pv=new THREE.Vector3(),sv=new THREE.Vector3(1,1,1),Y=new THREE.Vector3(0,1,0);
   list.forEach((p,i)=>{q.setFromAxisAngle(Y,p[3]||0);pv.set(p[0],p[1],p[2]);sv.setScalar(p[4]||1);m.compose(pv,q,sv);m.toArray(mat,i*16);xz[i*2]=p[0];xz[i*2+1]=p[2]});
   const d=PROP_D[kind]||[80,160],mk=geo=>{const im=new THREE.InstancedMesh(geo,MAT.atlas,n);im.count=0;im.frustumCulled=false;im.receiveShadow=false;im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);im.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(n*3).fill(1),3);scene.add(im);return im};
@@ -169,13 +179,40 @@ function nearestWay(x,z,maxd){let best=null,bd=maxd||25;for(const r of ROADS){co
 
 let lensMesh=null,poolMesh=null;const LENS=[];
 function buildLightPools(){/* street-lamp light now comes from the night light map of 82_sky.js (addLight / MAP.lamps); kept as a no-op for old callers */}
-function buildProps(){const L={lamp0:[],lamp0D:[],lamp1:[],lamp2:[],lampP:[],lampC:[],lampD:[],bollard:[],bollardY:[],bollardB:[],bollardC:[],bench:[],basket:[],bin:[],recycle:[],signal:[],stopsign:[],scooter:[]};
+/* ---------- night halos: every lamp head gets a soft additive glow card (one draw call for the whole map), so lit lanterns read as lit
+   without per-lamp lights or post-processing. Positions = lamp head of each model in propGeo (local offsets rotated by the post yaw). */
+const LAMPHEAD={lamp0:[[0,3.48,0,0.9]],lamp0D:[[-0.45,3.7,0,0.85],[0.45,3.7,0,0.85]],lamp1:[[0,3.73,0,1.0]],lamp2:[[2.05,9.62,0,1.7]],lampP:[[1.38,6.9,0,1.35]],
+  lampC:[[0,3.6,0,0.75]].concat([0,1,2].map(k=>{const a=k/3*TAU+0.5;return[Math.cos(a)*0.45,3.17,Math.sin(a)*0.45,0.7]})),lampD:[[-0.4,3.77,0,0.85],[0.4,3.77,0,0.85]]};
+let haloMesh=null;
+function buildLampHalos(L){const P=[];for(const k in LAMPHEAD){if(!L[k])continue;for(const p of L[k]){const c=Math.cos(p[3]||0),s=Math.sin(p[3]||0);
+    for(const h of LAMPHEAD[k])P.push(p[0]+h[0]*c+h[2]*s,p[1]+h[1],p[2]-h[0]*s+h[2]*c,h[3])}}
+  const n=P.length/4;if(!n)return;const base=new THREE.PlaneGeometry(1,1),g=new THREE.InstancedBufferGeometry();g.index=base.index;g.setAttribute('position',base.getAttribute('position'));g.setAttribute('uv',base.getAttribute('uv'));
+  const ip=new Float32Array(n*3),is=new Float32Array(n);for(let i=0;i<n;i++){ip[i*3]=P[i*4];ip[i*3+1]=P[i*4+1];ip[i*3+2]=P[i*4+2];is[i]=P[i*4+3]}
+  g.setAttribute('iPos',new THREE.InstancedBufferAttribute(ip,3));g.setAttribute('iSize',new THREE.InstancedBufferAttribute(is,1));g.instanceCount=n;
+  const m=new THREE.ShaderMaterial({uniforms:{uNight:U.night,uC:{value:new THREE.Color(1.0,0.78,0.48)}},transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
+    vertexShader:`attribute vec3 iPos;attribute float iSize;uniform float uNight;varying vec2 vUv;varying float vF;
+void main(){vUv=uv;vec4 mv=viewMatrix*vec4(iPos,1.0);float d=-mv.z;vF=clamp(1.0-d/320.0,0.0,1.0)*smoothstep(0.6,2.5,d);
+ float sz=iSize*(1.0+d*0.012);mv.xy+=position.xy*sz;mv.z+=min(0.45,d*0.5);gl_Position=projectionMatrix*mv;if(uNight<0.03)gl_Position=vec4(2.0,2.0,2.0,1.0);}`,
+    fragmentShader:`uniform float uNight;uniform vec3 uC;varying vec2 vUv;varying float vF;
+void main(){float r=length(vUv-0.5)*2.0;if(r>1.0)discard;float a=exp(-r*r*5.0)*0.75+exp(-r*r*40.0)*0.9;gl_FragColor=vec4(uC*a*uNight*vF,1.0);}`});
+  haloMesh=new THREE.Mesh(g,m);haloMesh.frustumCulled=false;haloMesh.renderOrder=5;scene.add(haloMesh)}
+function buildProps(){const L={lamp0:[],lamp0D:[],lamp1:[],lamp2:[],lampP:[],lampC:[],lampD:[],bollard:[],bollardY:[],bollardB:[],bollardC:[],bench:[],basket:[],bin:[],recycle:[],signal:[],stopsign:[],oneway:[],noentry:[],scooter:[]};
   for(const l of MAP.lamps){const x=l[0]/10,z=l[1]/10;let k=lampStyle(x,z,l[2]);let yaw=hf(l[0]+l[1])*TAU;
     if(k==='lamp2'||k==='lampP'){if((l[2]|0)===2)yaw=l[3]+(l[4]>0?Math.PI:0);else{const q=typeof roadProj==='function'?roadProj(x,z,20,r=>r.ty<=5):null;if(q)yaw=Math.atan2(q.qx-x,q.qz-z)}yaw-=Math.PI/2}
     const dbl=k==='lamp0'&&lantern2(x,z);if(dbl){k='lamp0D';yaw=dbl.yaw}
     L[k].push([x,k==='lampP'?terr(x,z):groundY(x,z),z,yaw]);addBoxC(x,z,k==='lampP'?0.17:0.15,'p');placed('lamp',x,z,k,'map.lamps')}
   for(const e of EXTRA.lamp2){L.lamp2.push([e[0],terr(e[0],e[1]),e[1],hf(e[0])*TAU]);addBoxC(e[0],e[1],0.18,'p')}
   for(const b of MAP.bollards){const x=b[0]/10,z=b[1]/10;L[bollardStyle(x,z)].push([x,groundY(x,z),z,0]);placed('bollard',x,z,'','map.bollards')}
+  // shared-surface blocks (SHARED_ST, 20_ground.js): research says a bollard row on BOTH edges of the lane (Levidou r19: "row of bollards | 3.8 m lane | row of bollards");
+  // the map has only one mapped row there, so the other edge is mirrored at the same spacing, skipping other carriageways and lamp posts
+  if(typeof SHARED_ST!=='undefined')for(const S of SHARED_ST){const dx=S.b[0]-S.a[0],dz=S.b[1]-S.a[1],Ln=Math.hypot(dx,dz),ux=dx/Ln,uz=dz/Ln,row=[];
+    for(const b of MAP.bollards){const x=b[0]/10,z=b[1]/10,s=(x-S.a[0])*ux+(z-S.a[1])*uz,d=(z-S.a[1])*ux-(x-S.a[0])*uz;if(s>0&&s<Ln&&Math.abs(d)<4)row.push([s,d])}
+    if(row.length<4)continue;const dm=row.reduce((a,r)=>a+r[1],0)/row.length,sp=row.length>1?clamp((row[row.length-1][0]-row[0][0])/Math.max(1,row.length-1),1.25,2.5):1.9;row.sort((a,b)=>a[0]-b[0]);
+    let sp2=1e9;for(let i=1;i<row.length;i++){const g=row[i][0]-row[i-1][0];if(g>0.5)sp2=Math.min(sp2,g)}const step=sp2<5?sp2:sp;
+    for(let s=S.s0+2;s<Ln-S.s1-2;s+=step){const x=S.a[0]+ux*s-uz*(-dm),z=S.a[1]+uz*s+ux*(-dm);
+      const q=typeof roadProj==='function'?roadProj(x,z,6,r=>r.ty<=5&&r.name!==S.name):null;if(q&&Math.abs(q.t)<q.r.w/2+0.8)continue;
+      if(MAP.lamps.some(l=>Math.hypot(l[0]/10-x,l[1]/10-z)<0.9))continue;L[bollardStyle(x,z)].push([x,groundY(x,z),z,0]);placed('bollard',x,z,'mirrored row (shared surface)','streets.json crossSection')}}
+  researchBollards(L);
   // benches face the nearest walkway (path, pavement or street); NPCs sit on them through SEATS (75_npc.js)
   for(const b of MAP.props.bench){const x=b[0]/10,z=b[1]/10;let yaw=hf(b[0])*TAU;if(typeof b[2]==='number')yaw=b[2];else{const w=nearestWay(x,z,30);if(w){if(w.d>0.4)yaw=Math.atan2(w.x-x,w.z-z);else yaw=Math.atan2(-w.tz,w.tx)}}
     L.bench.push([x,groundY(x,z),z,yaw]);addSeg(x-Math.cos(yaw)*0.9,z+Math.sin(yaw)*0.9,x+Math.cos(yaw)*0.9,z-Math.sin(yaw)*0.9,'p');placed('bench',x,z,'','map.props.bench');
@@ -183,9 +220,11 @@ function buildProps(){const L={lamp0:[],lamp0D:[],lamp1:[],lamp2:[],lampP:[],lam
   for(const b of MAP.props.basket){const x=b[0]/10,z=b[1]/10;const w=nearestWay(x,z,12);L.basket.push([x,groundY(x,z),z,w?Math.atan2(w.x-x,w.z-z):0]);addBoxC(x,z,0.15,'p');placed('bin',x,z,'litter','map.props.basket')}
   for(const b of MAP.props.recycle){const x=b[0]/10,z=b[1]/10;const q=typeof roadProj==='function'?roadProj(x,z,10,r=>r.ty<=5):null;L.recycle.push([x,groundY(x,z),z,q?Math.atan2(q.tx,q.tz)+Math.PI/2:hf(b[1])*TAU]);addBoxC(x,z,0.6,'p');placed('bin',x,z,'recycling','map.props.recycle')}
   // ESTIMATED (not in open data): 1100 l refuse bins at the kerb of residential streets, roughly every 70 m on alternate sides; skips junctions, crossings, bays
-  if(typeof roadPoint==='function')for(const r of ROADS){if(!r.fr||r.ty<3||r.ty>4||r.w<5.5||r.fr.L<30)continue;const mid=r.fr.ps[r.fr.ps.length>>1];if(!inFocus(mid[0],mid[1]))continue;let h=r.i*53+11;
-    for(let s=18+hf(h++)*30;s<r.fr.L-12;s+=55+hf(h++)*40){const sd=hf(h++)<0.5?1:-1;if(r.park&&r.park[sd])continue;if(typeof jclear==='function'&&(!jclear(r,s,6)||!xclear(r,s,6)))continue;const p=roadPoint(r,s,sd*(r.w/2-0.62));const x=p[0],z=p[2];
-      if(lvl(x,z)>0.05||collide({x,z},0.7,null))continue;const blue=hf(h++)<0.35;(blue?L.recycle:L.bin).push([x,p[1]-0.02,z,p[3]+Math.PI/2*sd]);addBoxC(x,z,0.6,'p')}}
+  //    on a kerb build-out (narrowed research segment, e.g. Kassaveti east r16: "an 1100 L wheeled bin standing on the sidewalk build-out") the bin stands on the build-out
+  if(typeof roadPoint==='function')for(const r of ROADS){const bo=!!(r.wMap&&typeof buildoutT==='function');if(!r.fr||r.ty<3||r.ty>4||(r.w<5.5&&!bo)||r.fr.L<30)continue;const mid=r.fr.ps[r.fr.ps.length>>1];if(!inFocus(mid[0],mid[1]))continue;let h=r.i*53+11;
+    for(let s=18+hf(h++)*30;s<r.fr.L-12;s+=55+hf(h++)*40){const sd=hf(h++)<0.5?1:-1;if(r.park&&r.park[sd])continue;if(typeof jclear==='function'&&(!jclear(r,s,6)||!xclear(r,s,6)))continue;const bt=bo?buildoutT(r,s):0;
+      const p=roadPoint(r,s,sd*(bo?bt+1.0:r.w/2-0.62));const x=p[0],z=p[2];if(bo)p[1]=groundY(x,z);
+      if((bo?lvl(x,z)<0.1:lvl(x,z)>0.05)||collide({x,z},0.7,null))continue;const blue=hf(h++)<0.35;(blue?L.recycle:L.bin).push([x,p[1]-0.02,z,p[3]+Math.PI/2*sd]);addBoxC(x,z,0.6,'p')}}
   // ESTIMATED: parked scooters along the shopping streets (very common in Kifisia)
   MAP.street_trees.forEach((t,i)=>{if(i%17===3&&inFocus(t[0]/10,t[1]/10)){const x=t[0]/10,z=t[1]/10;const q=typeof roadProj==='function'?roadProj(x,z,10,r=>r.ty<=5):null;if(!q)return;const sd=q.t>=0?1:-1,hw=q.r.w/2;if(q.r.park&&q.r.park[sd])return;
     const p=roadPoint(q.r,q.s+1.6,sd*(hw-0.55));if(lvl(p[0],p[2])>0.05||collide({x:p[0],z:p[2]},0.5,null))return;L.scooter.push([p[0],p[1],p[2],p[3]+(sd>0?0.25:Math.PI-0.25)])}});
@@ -194,8 +233,10 @@ function buildProps(){const L={lamp0:[],lamp0D:[],lamp1:[],lamp2:[],lampP:[],lam
     const yaw=Math.atan2(-dx*sd,-dz*sd);L.signal.push([px,groundY(px,pz),pz,yaw]);LENS.push({x:px,z:pz,y:groundY(px,pz)+3.25,yaw,ang,group:null});addBoxC(px,pz,0.12,'p')}}
   for(const s of MAP.props.stop){const x=s[0]/10,z=s[1]/10,ang=s[2],w=s[3];const px=x-Math.sin(ang)*(w/2+0.8),pz=z+Math.cos(ang)*(w/2+0.8);const nx=-Math.cos(ang),nz=-Math.sin(ang);L.stopsign.push([px,groundY(px,pz),pz,Math.atan2(nx,nz)]);
     const ch=chunkAt(px,pz);signAt(ch,px+nx*0.052,groundY(px,pz)+2.2,pz+nz*0.052,nx,nz,0.56,0.56,null,0,stopSlot());addBoxC(px,pz,0.06,'p');placed('stop_sign',x,z,'','map.props.stop')}
+  if(typeof roadPoint==='function'&&typeof ROADS!=='undefined')oneWaySigns(L);
   overheadCables(L.lampP);
   for(const k in L)if(L[k].length)propPool(k,L[k],k.startsWith('lamp')||k==='signal'||k==='bench');
+  try{buildLampHalos(L)}catch(e){console.warn('lamp halos',e)}
   if(typeof ROOFI!=='undefined'){propPool('solar',ROOFI.solar.map(p=>[p[0],p[1],p[2],p[3]]),false);propPool('ac',ROOFI.ac.map(p=>[p[0],p[1],p[2],p[3]]),false)}
   updatePropLOD(MAP.key.spawn?MAP.key.spawn[0]:0,MAP.key.spawn?MAP.key.spawn[1]:0,true);
   // signal lenses: one instanced mesh, colour per instance updated by the junction cycle
@@ -203,6 +244,48 @@ function buildProps(){const L={lamp0:[],lamp0D:[],lamp1:[],lamp2:[],lampP:[],lam
   LENS.forEach((l,i)=>{for(let k=0;k<3;k++){const fx=Math.sin(l.yaw),fz=Math.cos(l.yaw);m.makeTranslation(l.x+fx*0.13,l.y+0.3-k*0.3,l.z+fz*0.13);lensMesh.setMatrixAt(i*3+k,m);lensMesh.setColorAt(i*3+k,new THREE.Color(0x222222))}});lensMesh.count=LENS.length*3;lensMesh.frustumCulled=false;scene.add(lensMesh);
   // group lenses into junctions (signals within 35 m share one cycle)
   const groups=[];for(const l of LENS){let g=groups.find(g=>Math.hypot(g.x-l.x,g.z-l.z)<35);if(!g){g={x:l.x,z:l.z,ang:l.ang,off:hf(groups.length*97)*30};groups.push(g)}l.group=g;l.axis=Math.abs(Math.cos(l.ang-g.ang))>0.7?0:1}SIGNALS=groups}
+/* One-way streets (OSM oneway on the map road): where the street is ENTERED, a blue one-way plate on the right-hand corner (arrow along the traffic, read by the
+   cross traffic); where it is LEFT, a red no-entry disc on the wrong-way driver's right. Greek road-sign practice; the positions are generated from the street
+   graph (junction + 1.2 m clear of the cross street), not surveyed. Logged in ROADMARKS (k 'sign_oneway' / 'sign_noentry') for tools/streets/verify.js. */
+function oneWaySigns(L){let n=0;const K=p=>Math.round(p[0]*2)+','+Math.round(p[1]*2),V=new Map();
+  for(const r of ROADS){if(!r.fr||r.ty>5)continue;for(const p of r.ps){const k=K(p);let a=V.get(k);if(!a)V.set(k,a=[]);a.push(r)}}
+  // an end of a one-way road is a real entry/exit when another car road with a DIFFERENT name meets it there (not a continuation of the same street, not a dead end)
+  const meets=(r,p)=>{const a=V.get(K(p))||[];let w=0,other=false;for(const q of a)if(q!==r){if(q.name!==r.name)other=true;w=Math.max(w,q.w/2)}return other?w:0};
+  for(const r of ROADS){if(!r.fr||!r.ow||r.ty<1||r.ty>5||r.fr.L<10)continue;const Ln=r.fr.L,hw=r.w/2,P0=r.ps[0],P1=r.ps[r.ps.length-1];
+    const put=(s,side,kind)=>{if(s<0.5||s>Ln-0.5)return false;if(typeof xclear==='function'&&!xclear(r,s,1.6))return false;const a=roadPoint(r,Math.max(0,s-0.5),0),b=roadPoint(r,Math.min(Ln,s+0.5),0);const dx=b[0]-a[0],dz=b[2]-a[2],l=Math.hypot(dx,dz)||1,ux=dx/l,uz=dz/l;
+      for(const dt of[0.45,0.3,0.75]){const p=roadPoint(r,s,side*(hw+dt)),x=p[0],z=p[2];if(lvl(x,z)>0.45||collide({x,z},0.2,null))continue;
+        L[kind].push([x,groundY(x,z),z,kind==='oneway'?Math.atan2(-uz,ux):Math.atan2(ux,uz)]);addBoxC(x,z,0.05,'p');placed(kind==='oneway'?'oneway_sign':'noentry_sign',x,z,r.name||'','oneway road (generated)');
+        if(typeof rmark==='function')rmark(kind==='oneway'?'sign_oneway':'sign_noentry',r,s,side*(hw+dt));n++;return true}return false};
+    // tries the right-hand kerb first, then the left, stepping 1.5 m further from the junction when the kerb is blocked
+    const tryAt=(s0,dir,first,kind)=>{for(let k=0;k<4;k++){const s=s0+dir*k*1.5;if(put(s,first,kind)||put(s,-first,kind))return true}return false};
+    // anywhere in the playable area, not only the detailed focus (Dionysou, Kyprou, Georganta enter from streets at the focus edge)
+    const here=p=>inFocus(p[0],p[1])||(typeof inPlay==='function'&&inPlay(p[0],p[1]));
+    if(here(P0)){const w=meets(r,P0);if(w)tryAt(w+1.2,1,1,'oneway')}
+    if(Ln>20&&here(P1)){const w=meets(r,P1);if(w)tryAt(Ln-w-1.2,-1,-1,'noentry')}}
+  return n}
+/* which side of its street a kerb point is on, as a compass word (north = −z) */
+function kerbDir(ox,oz){return Math.abs(oz)>=Math.abs(ox)?(oz<0?'north':'south'):(ox>0?'east':'west')}
+function sideAllowed(text,dir){if(!text||/both/i.test(text))return true;if(!/north|south|east|west/i.test(text))return true;return new RegExp(dir+'\\s+(kerb|sidewalk|side)(?!\\s+not)','i').test(text)}
+/* research lamps side (streets.json segments[].lampsSeg.side, e.g. Kassaveti east "south sidewalk", photo r16): a generated map lamp on the other side is dropped */
+function lampWrongSide(x,z){const sp=specOf(x,z,16),side=sp&&sp.lamps&&sp.lamps.side;if(!side||/both/i.test(side))return false;const nm=streetAt(x,z,16);if(!nm)return false;
+  const q=roadProj(x,z,16,r=>r.ty<=5&&r.name===nm);if(!q)return false;return !sideAllowed(side,kerbDir(x-q.qx,z-q.qz))}
+/* research bollard rows (streets.json segments[].bollardsSeg with an explicit side, e.g. Kassaveti m/e "both kerbs" every 2.4 m, photo r16): where the map
+   generated no bollards along a kerb the research names, the row is filled at the researched spacing 0.3 m behind the kerb (the build-out kerb where there is one);
+   skips junctions, crossings, driveways, bus stops, parking sides, lamps, trees and anything solid. PLACED source 'streets.json bollardsSeg'. */
+function researchBollards(L){if(typeof ROADS==='undefined'||typeof roadPoint!=='function'||typeof streetSpecAt!=='function')return 0;let n=0;const G=new Map(),key=(x,z)=>Math.floor(x/4)*8192+Math.floor(z/4);
+  const add=(x,z,k)=>{const g=key(x,z);let a=G.get(g);if(!a)G.set(g,a=[]);a.push([x,z,k])},near=(x,z,d,k)=>{for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const a=G.get(key(x+i*4,z+j*4));if(a)for(const p of a)if((k===undefined||p[2]===k)&&Math.hypot(p[0]-x,p[1]-z)<d)return true}return false};
+  for(const b of MAP.bollards)add(b[0]/10,b[1]/10,0);for(const l of MAP.lamps)add(l[0]/10,l[1]/10,1);for(const t of MAP.street_trees)add(t[0]/10,t[1]/10,2);for(const b of MAP.props.bus||[])add(b[0]/10,b[1]/10,3);
+  const drv=(MAP.driveways||[]).map(d=>[d[0]/10,d[1]/10,(d[3]||3)/2+0.8]);
+  // every road of a street whose research has side-specific segments (in or out of the focus: Kassaveti east w742577734 is outside it but is photo r16)
+  const sided=new Set();for(const n in STREETS){const d=STREETS[n].data;if(d&&(d.segments||[]).some(g=>g.bollardsSeg&&g.bollardsSeg.side))sided.add(n)}
+  for(const r of ROADS){if(!r.fr||r.ty>5||!r.name||r.fr.L<8||!sided.has(r.name))continue;const Ln=r.fr.L;
+    for(const sd of[-1,1]){if(r.park&&r.park[sd])continue;for(let s=1.2;s<Ln-1.2;){const p0=roadPoint(r,s,0),sp=streetSpecAt(r.name,p0[0],p0[2]),seg=sp&&sp.seg,B=seg&&seg.bollardsSeg;
+        if(!B||!B.present||!(B.spacingM>0)||!B.side){s+=2;continue}const step=B.spacingM;
+        const ht=r.wMap&&typeof buildoutT==='function'?buildoutT(r,s):r.w/2,p=roadPoint(r,s,sd*(ht+0.3)),x=p[0],z=p[2];
+        if(sideAllowed(B.side,kerbDir(x-p0[0],z-p0[2]))&&jclear(r,s,3)&&xclear(r,s,2.2)&&lvl(x,z)>0.1&&!near(x,z,step*0.6,0)&&!near(x,z,0.9,1)&&!near(x,z,1.0,2)&&!near(x,z,8,3)&&!drv.some(d=>Math.hypot(d[0]-x,d[1]-z)<d[2])&&!collide({x,z},0.15,null)){
+          L[bollardStyle(x,z)].push([x,groundY(x,z),z,0]);add(x,z,0);addBoxC(x,z,0.06,'p');placed('bollard',x,z,'research row','streets.json bollardsSeg');n++}
+        s+=step}}}
+  return n}
 let _stopSlot=null;function stopSlot(){if(!_stopSlot)_stopSlot=newSlot('STOP','#c8102e','#fff','stop');return _stopSlot}
 function signalState(g,axis,t){const c=(t+g.off)%44;const ph=c<19?0:c<22?0.5:c<41?1:1.5;if(axis===0)return ph===0?'g':ph===0.5?'a':'r';return ph===1?'g':ph===1.5?'a':'r'}
 function updateLenses(t){if(!lensMesh||!LENS.length)return;const col=new THREE.Color();LENS.forEach((l,i)=>{const s=signalState(l.group,l.axis,t);lensMesh.setColorAt(i*3,col.setHex(s==='r'?0xff2a1a:0x2a0a08));lensMesh.setColorAt(i*3+1,col.setHex(s==='a'?0xffb400:0x2a2008));lensMesh.setColorAt(i*3+2,col.setHex(s==='g'?0x2aff7a:0x082a14))});lensMesh.instanceColor.needsUpdate=true}
@@ -282,6 +365,23 @@ function buildMappedExtras(){const P=MAP.props,M=RECT[T.metal],ML=RECT[T.metalL]
     for(const v of[-1,1]){const r0=Pt(0,0.75*v);O.box(r0[0],y+1.45,r0[1],1.5,0.05,0.05,-a,hexc('#2e86c1'),M)}addBoxC(c0[0],c0[1],0.8,'p')}
   for(const c of P.charging||[]){const x=c[0]/10,z=c[1]/10,{ch,y}=at(x,z),[nx,nz]=face(x,z);placed('charging',x,z,c[2]||'','map.props.charging');// EV charging post
     ch.o.box(x,y+0.75,z,0.36,1.5,0.22,Math.atan2(nx,nz),hexc('#e9ecef'),W);ch.o.box(x+nx*0.115,y+1.15,z+nz*0.115,0.22,0.3,0.01,Math.atan2(nx,nz),hexc('#2a8f4a'),W,1,1);addBoxC(x,z,0.2,'p')}
+  // underground car-park entrances (OSM amenity=parking_entrance): blue "P" sign on a galvanised post at the kerb next to the ramp, plus a yellow/black height bar
+  for(const p of P.parking_entrance||[]){const x=p[0]/10,z=p[1]/10,{ch,y}=at(x,z),[nx,nz]=face(x,z),ang=Math.atan2(nx,nz);placed('parking_entrance',x,z,p[3]||p[2]||'','map.props.parking_entrance');
+    const sx=x+nz*1.6,sz=z-nx*1.6,sy=groundY(sx,sz),g=chunkAt(sx,sz);g.o.cyl(sx,sy,sz,0.035,0.035,2.6,8,PCOL.galv,ML,true);g.o.box(sx,sy+2.3,sz,0.5,0.5,0.03,ang,hexc('#1d4f9a'),W);
+    const sl=pSlot();if(sl){signAt(g,sx+nx*0.018,sy+2.3,sz+nz*0.018,nx,nz,0.46,0.46,null,1,sl);signAt(g,sx-nx*0.018,sy+2.3,sz-nz*0.018,-nx,-nz,0.46,0.46,null,1,sl)}addBoxC(sx,sz,0.05,'p');
+    for(let k=0;k<6;k++){const u=(k-2.5)*0.5;ch.o.box(x-nz*u,y+2.25,z+nx*u,0.5,0.12,0.06,ang+Math.PI/2,hexc(k%2?'#1a1a1a':'#e8b417'),W)}}
+  // shared e-scooter dock (OSM bicycle_rental, operator from the map): a row of 5 parked scooters at the point
+  for(const b of P.bike_rental||[]){const x=b[0]/10,z=b[1]/10,[nx,nz]=face(x,z);placed('bike_rental',x,z,b[2]||'','map.props.bike_rental');const g=propGeo('scooter',false);
+    for(let k=0;k<5;k++){const o=(k-2)*0.7,px=x-nz*o,pz=z+nx*o;const m=new THREE.Mesh(g,MAT.atlas);m.position.set(px,groundY(px,pz),pz);m.rotation.y=Math.atan2(nx,nz)+0.15;m.castShadow=true;scene.add(m);chunkAt(px,pz).meshes.push(m)}addBoxC(x,z,0.6,'p')}
+  // public toilets (OSM amenity=toilets): small pale-grey cabin with a WC plate
+  for(const t of P.toilets||[]){const x=t[0]/10,z=t[1]/10,{ch,y}=at(x,z),[nx,nz]=face(x,z),ang=Math.atan2(nx,nz);placed('toilets',x,z,'','map.props.toilets');
+    ch.o.box(x,y+1.25,z,1.6,2.5,1.6,ang,hexc('#cfd2cf'),RECT[T.concrete]);ch.o.box(x,y+2.56,z,1.8,0.12,1.8,ang,hexc('#4a5a52'),M);ch.o.box(x+nx*0.81,y+1.05,z+nz*0.81,0.8,2.0,0.03,ang,hexc('#3d5a4a'),M);
+    const sl=wcSlot();if(sl)signAt(ch,x+nx*0.83,y+2.25,z+nz*0.83,nx,nz,0.5,0.25,null,1,sl);addBoxC(x,z,0.85,'p')}
+  // memorial plaque (OSM memorial=plaque): marble tablet on the nearest wall face, or on a low stone stand
+  for(const m of P.memorial||[]){const x=m[0]/10,z=m[1]/10,{ch,y}=at(x,z),[nx,nz]=face(x,z),ang=Math.atan2(nx,nz);placed('memorial',x,z,m[3]||m[2]||'','map.props.memorial');
+    ch.o.box(x,y+0.45,z,0.7,0.9,0.35,ang,hexc('#b9b2a4'),RECT[T.concrete]);ch.o.box(x+nx*0.18,y+0.62,z+nz*0.18,0.56,0.42,0.03,ang,hexc('#ece8df'),RECT[T.marble]||W);addBoxC(x,z,0.3,'p')}
+  // single mapped manhole (others are generated along the carriageways in 20_ground.js)
+  for(const m of P.manhole||[]){const x=m[0]/10,z=m[1]/10;if(typeof gdecal==='function')gdecal(x,z,0,0.66,0.66,T.sdecal,[0.86,0.84,0.8],0.012,sdCell(SDC.manhole));placed('manhole',x,z,'','map.props.manhole')}
   for(const b of P.bike_parking||[]){const x=b[0]/10,z=b[1]/10,{ch,y}=at(x,z),[nx,nz]=face(x,z);placed('bike_parking',x,z,'','map.props.bike_parking');const ux=-nz,uz=nx,n=Math.max(2,Math.min(6,Math.round((+b[2]||6)/2)));
     for(let k=0;k<n;k++){const o=(k-(n-1)/2)*0.9,px=x+ux*o,pz=z+uz*o;const g=chunkAt(px,pz).o;// Sheffield hoops
       const hp=[];for(let i=0;i<=8;i++){const a=i/8*Math.PI;hp.push([px+nx*Math.cos(a)*0.35,y+0.55+Math.sin(a)*0.25+(i===0||i===8?-0.55:0),pz+nz*Math.cos(a)*0.35])}const gb=new GB();
@@ -290,11 +390,14 @@ function buildMappedExtras(){const P=MAP.props,M=RECT[T.metal],ML=RECT[T.metalL]
     ch.o.cyl(x,y,z,0.13,0.11,0.95,10,hexc('#2b3a33'),M,true);ch.o.cyl(x,y+0.95,z,0.16,0.13,0.06,10,hexc('#2b3a33'),M,true);ch.o.box(x+0.12,y+0.85,z,0.14,0.03,0.03,0,hexc('#b08d57'),ML);addBoxC(x,z,0.15,'p')}
   for(const i of P.info||[]){const x=i[0]/10,z=i[1]/10,{ch,y}=at(x,z);placed('info',x,z,i[3]||i[2]||'','map.props.info');ch.o.cyl(x,y,z,0.05,0.05,2.4,6,hexc('#6b5a45'),RECT[T.wood],true);
     for(let k=0;k<2;k++){const a=hf(i[0]+k)*TAU;ch.o.box(x+Math.sin(a)*0.35,y+2.1-k*0.3,z+Math.cos(a)*0.35,0.12,0.18,0.7,a,hexc('#7a5a3a'),RECT[T.wood])}addBoxC(x,z,0.06,'p')}}
+let _pSlot,_wcSlot;function pSlot(){if(_pSlot===undefined)_pSlot=newSlot('P','#1d4f9a','#ffffff','plain');return _pSlot}function wcSlot(){if(_wcSlot===undefined)_wcSlot=newSlot('WC','#1d4f9a','#ffffff','plain');return _wcSlot}
 let _taxiSlot;function taxiSlot(){if(_taxiSlot===undefined)_taxiSlot=newSlot('TAXI','#1d4f9a','#ffffff','plain');return _taxiSlot}
 
 /* landmark elements from the research (gk3/data/places.json, positions in game metres): monuments, statues and busts, the old iron water tank of the Alsos,
    the dovecote, buffer stops, ornamental basins, the Platanos taxi rank. Each is built where the research puts it and registered with placed(). */
-function buildPlaceElements(){if(typeof placeEl!=='function')return;const M=RECT[T.metal],ML=RECT[T.metalL],W=RECT[T.white],marble=hexc('#e4e0d8'),bronze=hexc('#5a4a32');
+function buildPlaceElements(){if(typeof placeEl!=='function')return;const _pe=placeEl,LMP=typeof PARKLM!=='undefined'&&PARKLM.poly?PARKLM:null;placeEl=re=>_pe(re).filter(e=>!(LMP&&(LMP.inPark(e.x,e.z)||LMP.inKef(e.x,e.z))));try{buildPlaceElements0()}finally{placeEl=_pe}}
+/* elements inside the Alsos / Kefalari polygons are built by 89f_lm_park.js (PARKLM) — skipped here to avoid duplicates */
+function buildPlaceElements0(){const M=RECT[T.metal],ML=RECT[T.metalL],W=RECT[T.white],marble=hexc('#e4e0d8'),bronze=hexc('#5a4a32');
   const mesh=(g,x,y,z,ch)=>{const gm=g.build(),ps=gm.attributes.position;for(let i=0;i<ps.count;i++)ps.setXYZ(i,ps.getX(i)+x,ps.getY(i)+y,ps.getZ(i)+z);const ms=new THREE.Mesh(gm,MAT.atlas);ms.castShadow=true;ms.receiveShadow=true;scene.add(ms);ch.meshes.push(ms)};
   const sizeOf=(e,def)=>{const m=/(\d+(?:\.\d+)?)\s*x\s*(\d+(?:\.\d+)?)/.exec(e.size||'');return m?[+m[1],+m[2]]:def};
   // marble pedestal monument (square shaft with base and cornice, ~2.2 m)

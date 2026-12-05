@@ -5,6 +5,7 @@
    sky reflections on glass/water, night window glow, street-lamp light map) and the legacy 2D atlas material used by the sign atlas.
    Public contract (unchanged for the other modules):  T.<name> → tile id,  RECT[T.name] → value passed to GB,  UVs in tile repeats.
    Full documentation: docs/MATERIALS.md */
+if(!U.wet)U.wet={value:0};/* wet ground 0..1 (82_sky.js sets it from SETTINGS.wet / SKY.wet / ?wet=) */
 
 /* ============================== TILE REGISTRY ============================== */
 // The first 64 ids are the historical atlas slots (other modules were written against them); new tiles get ids from 64 up.
@@ -94,7 +95,7 @@ const facadeBg=(g,S)=>{pBg(g,'plaster',S,null,0.8);pWeather(g,S)};
   P('asph',2.857,{spec:.045,shin:22,macro:.5,nrmK:.9});P('asph2',2.5,{spec:.045,shin:20,macro:.5,nrmK:.7});P('asphP',2,{spec:.04,shin:18,macro:.4,nrmK:.8});
   P('pavers',1.15,{spec:.03,shin:14,macro:.4});P('brick',1,{spec:.03,shin:14,macro:.4});P('marble',1.25,{spec:.05,shin:46,refl:.05,macro:.3});
   P('slabs',1.6,{spec:.03,shin:14,macro:.4});P('platf',1.1,{spec:.03,shin:16,macro:.35});P('gravel',1.1,{spec:.02,shin:8,macro:.4});P('parkG',1.2,{spec:.02,shin:8,macro:.45});
-  P('soil',2.5,{spec:.02,shin:6,macro:.5});P('grass',2,{spec:.02,shin:6,macro:.7,vc:.3});P('dryG',3,{spec:.02,shin:6,macro:.6,vc:.3});P('ballast',2.16,{spec:.03,shin:10,macro:.35});
+  P('soil',1.19,{spec:.02,shin:6,macro:.5});P('grass',2,{spec:.02,shin:6,macro:.7,vc:.3});P('dryG',3,{spec:.02,shin:6,macro:.6,vc:.3});P('ballast',2.16,{spec:.03,shin:10,macro:.35});
   P('curb',[1.5,2],{spec:.04,shin:24});P('tactile',[1.5,1.5],{spec:.03,shin:12});
   P('pool',2,{spec:.08,shin:160,refl:.45,flow:1,nrmK:.7});P('water',2,{spec:.08,shin:200,refl:.85,flow:.6,nrmK:.8});
   /* --- photographic walls and roofs --- */
@@ -328,6 +329,15 @@ uniform sampler2D uLamp;uniform vec4 uLampR;uniform vec2 uLampH;uniform vec3 uLa
 uniform float uNight;uniform float uNoiseL;uniform float uHaze;uniform vec3 uGlowC;uniform vec3 uSkyZ;uniform vec3 uSkyH;uniform vec3 uSkyG;uniform vec4 uFogSun;uniform vec2 uSunXZ;
 varying vec4 vTuv;varying vec4 vP1;varying vec4 vP2;varying vec4 vP3;varying vec3 vWp;
 float gkSunVis=1.0;float gkAo=1.0;float gkFoot=0.0;
+uniform float uWet;float gkWr=0.0,gkPd=0.0;/* wet ground (U.wet 0..1): reflectance and puddle mask for the light terms */
+#ifdef GK_SSAO
+/* screen-space AO (82_sky.js SAO): half-resolution buffer R = AO, G = view depth; depth-aware 4-tap upsample so it does not bleed across silhouettes */
+uniform sampler2D uSAO;uniform vec4 uSAOR;
+float gkSsao(float z){vec2 ts=vec2(textureSize(uSAO,0));vec2 p=gl_FragCoord.xy*uSAOR.xy*ts-0.5;vec2 f=fract(p);ivec2 i0=ivec2(floor(p));ivec2 mx=ivec2(ts)-1;float s=0.0,w=1e-5,mt=0.0;
+ for(int j=0;j<4;j++){ivec2 o=ivec2(j-2*(j/2),j/2);vec2 t=texelFetch(uSAO,clamp(i0+o,ivec2(0),mx),0).rg;float dz=abs(t.y-z)/z;
+  float bw=(o.x==1?f.x:1.0-f.x)*(o.y==1?f.y:1.0-f.y)+0.001;float dw=1.0/(0.02+dz*40.0);s+=t.r*bw*dw;w+=bw*dw;mt=max(mt,1.0-smoothstep(0.03,0.09,dz));}
+ return mix(1.0,s/w,uSAOR.z*step(0.5,uSAOR.w)*mt);}/* mt: no buffer texel at this depth (thin or skipped geometry) -> no AO */
+#endif
 #ifndef GK_AO
 const float gkCany=0.35;
 #endif
@@ -336,7 +346,7 @@ const float gkCany=0.35;
    Occludes only indirect light: contact shadow where walls meet the ground, darker narrow streets, shade under trees, darker crown interiors. */
 uniform sampler2D uHF;uniform vec4 uHFR;uniform vec4 uHFK;
 #define GK_HUV(P) vec2(((P).x-uHFR.x)*uHFR.z,(uHFR.y-(P).y)*uHFR.z)
-float gkOcc=0.0,gkCany=0.0;
+float gkOcc=0.0,gkCany=0.0,gkLt=-1.0,gkCov=0.0;
 float gkHFAO(vec3 p,vec3 n){
  vec2 uv0=GK_HUV(p.xz);vec2 e=min(uv0,1.0-uv0);float fade=smoothstep(0.0,0.06,min(e.x,e.y))*uHFK.x;
  if(fade<=0.0)return 1.0;
@@ -355,9 +365,10 @@ float gkHFAO(vec3 p,vec3 n){
  gkFoot=(1.0-abs(n.y))*(1.0-smoothstep(0.0,1.5,hb))*step(-0.6,hb);
  // street canyon: how far the mean height of the ~12 m around rises above this point
  float cany=saturate((textureLod(uHF,uv0,uHFK.y).r-yq)/16.0);
- float lt=textureLod(uHF,uv0,0.0).g-y;
+ float lt=textureLod(uHF,uv0,0.0).g-y;gkLt=lt*fade;
+ gkCov=smoothstep(0.8,1.8,textureLod(uHF,uv0,0.0).r-y)*fade;// under a roof, balcony or canopy (stays dry in rain)
  #ifdef GK_LEAF
- float ao=(1.0-0.6*saturate(lt/3.2))*(1.0-0.25*cany);
+ float ao=(1.0-0.8*saturate(lt/2.8))*(1.0-0.3*cany);/* deep inside a crown little sky light arrives (photos: crown interiors sRGB 15-25) */
  #else
  float ao=(1.0-0.85*occ)*(1.0-0.38*gkFoot)*(1.0-0.3*cany)*(1.0-0.3*smoothstep(0.4,1.6,lt));
  #endif
@@ -406,6 +417,10 @@ const GK_FNORMAL=`
 #endif
 totalEmissiveRadiance+=diffuseColor.rgb*gm*vTuv.z*uNight*vP3.y;`;
 const GK_FPHONG=`
+#ifdef GK_LEAF
+/* foliage in photos of Kifisia is olive, not grass green: saturation 0.2-0.3 vs 0.45-0.53 in the game before (tools/tex/imgstats-style measurement, 2026-12-05) */
+diffuseColor.rgb=mix(vec3(dot(diffuseColor.rgb,vec3(0.2126,0.7152,0.0722))),diffuseColor.rgb,0.66);
+#endif
 #ifdef GK_AO
 gkAo=gkHFAO(vWp,normalize((vec4(normal,0.0)*viewMatrix).xyz));diffuseColor.rgb*=1.0-0.12*gkFoot;
 #endif
@@ -419,35 +434,74 @@ gkAo=gkHFAO(vWp,normalize((vec4(normal,0.0)*viewMatrix).xyz));diffuseColor.rgb*=
  float gkGr=saturate((diffuseColor.g-max(diffuseColor.r,diffuseColor.b))*14.0)*smoothstep(0.65,0.92,gkNw.y);
  if(gkGr>0.001){float gkP=texture(uArr,vec3(vWp.xz*0.027+vec2(0.31,0.17),uNoiseL)).g*0.65+texture(uArr,vec3(vWp.xz*0.11,uNoiseL)).r*0.35;
   float gkDry=smoothstep(0.52,0.74,gkP)*gkGr;float gkL=dot(diffuseColor.rgb,vec3(0.299,0.587,0.114));
-  diffuseColor.rgb=mix(diffuseColor.rgb*(1.0-0.18*gkGr*smoothstep(0.42,0.2,gkP)),vec3(0.80,0.68,0.42)*gkL*1.55,gkDry*0.62);}}
+  diffuseColor.rgb=mix(diffuseColor.rgb*(1.0-0.18*gkGr*smoothstep(0.42,0.2,gkP)),vec3(0.80,0.68,0.42)*gkL*1.55,gkDry*0.62);}
+ /* ground wear on up-facing photo surfaces (paving, asphalt, marble, gravel, soil, roofs; not lawns): large faint blotches, small dark stains (oil, gum, water marks),
+    grime where the ground meets walls, kerbs and steps (height-field occlusion), and dry leaves on the ground under tree crowns */
+ float gkUp=smoothstep(0.72,0.92,gkNw.y)*step(0.001,vP1.w)*(1.0-gm)*(1.0-gkGr);vec2 gkQ=vWp.xz;float gkFw=length(fwidth(gkQ));/* derivative outside the branch */
+ if(gkUp>0.001){
+  float gkB=texture(uArr,vec3(gkQ*0.047+vec2(0.13,0.71),uNoiseL)).r;float gkSt=texture(uArr,vec3(gkQ*0.23+vec2(0.57,0.11),uNoiseL)).g;
+  float gkD=0.09*smoothstep(0.55,0.85,gkB)+0.16*mix(smoothstep(0.80,0.88,gkSt),0.05,saturate(gkFw*0.23*3.0))*(0.5+gkB);
+  #ifdef GK_AO
+  gkD+=0.20*smoothstep(0.04,0.4,gkOcc);
+  float gkUT=smoothstep(0.6,2.0,gkLt)*(1.0-smoothstep(14.0,22.0,gkLt));
+  if(gkUT>0.001){float gkLv=texture(uArr,vec3(gkQ*1.07+vec2(0.31,0.83),uNoiseL)).g,gkLv2=texture(uArr,vec3(gkQ*1.07+vec2(0.77,0.19),uNoiseL)).r;
+   /* leaves drift into kerbs, wall bases and corners (height-field occlusion) and lie in loose drifts elsewhere; traffic keeps open ground sparse */
+   float gkDen=max(smoothstep(0.03,0.3,gkOcc),0.8*smoothstep(0.58,0.82,gkB))*0.7+0.3;float gkTh=mix(0.93,0.78,gkDen);
+   float gkC=mix(smoothstep(gkTh,gkTh+0.05,gkLv),0.9*(0.93-gkTh),saturate(gkFw*1.07*2.0))*gkUT*gkUp;
+   diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(0.16,0.085,0.035),vec3(0.30,0.20,0.075),gkLv2),gkC);}
+  #endif
+  diffuseColor.rgb*=1.0-gkD*gkUp;
+  /* after rain (U.wet): porous ground darkens, a thin water film makes it glossy, and water stands in hollows, along kerbs and wall bases (flat mirror normal) */
+  if(uWet>0.001){float gkWt=uWet*gkUp;float gkLow=gkB+0.12*gkSt;
+   #ifdef GK_AO
+   gkLow+=0.35*smoothstep(0.03,0.3,gkOcc);gkWt*=1.0-gkCov;
+   #endif
+   gkPd=smoothstep(0.70,0.75,gkLow)*smoothstep(0.35,0.8,uWet)*gkWt/uWet;
+   diffuseColor.rgb*=(1.0-0.42*gkWt)*(1.0-0.45*gkPd);gkWr=gkWt*(0.22+0.78*gkPd);
+   normal=normalize(mix(normal,viewMatrix[1].xyz,0.92*gkPd));}}}
 #endif
 BlinnPhongMaterial material;
 float gkGl=gm*vP2.w;
 material.diffuseColor=diffuseColor.rgb*(1.0-gm*vP3.x);
 material.specularColor=vec3(mix(vP2.x,0.08,gkGl));
 material.specularShininess=mix(vP2.y,320.0,gkGl);
-material.specularStrength=1.0;`;
+material.specularStrength=1.0;
+if(gkWr>0.0){material.specularColor=mix(material.specularColor,vec3(0.05),saturate(gkWr*3.0));material.specularShininess=mix(material.specularShininess,mix(90.0,1200.0,gkPd),saturate(gkWr*3.0));}`;
 const GK_FEXTRA=`
+#if defined(GK_SSAO)&&!defined(GK_CUT)
+float gkSs=gkSsao(vViewPosition.z);gkAo*=gkSs;
+#endif
 reflectedLight.indirectDiffuse*=gkAo;reflectedLight.indirectSpecular*=gkAo;
 {vec3 gkV=normalize(vViewPosition);float gkNV=saturate(dot(normal,gkV));
  vec3 gkRw=normalize((vec4(reflect(-gkV,normal),0.0)*viewMatrix).xyz);
  vec3 gkEnv=mix(uSkyH,uSkyZ,pow(saturate(gkRw.y),0.5));gkEnv=mix(uSkyG,gkEnv,smoothstep(-0.05,0.22,gkRw.y));
- float gkRk=max(vP2.z,gkGl);
+ float gkRk=max(max(vP2.z,gkGl),gkWr);
  /* shop windows and glazing reflect the street: the reflected ray meets a virtual row of facades ~9 m away (taller in narrow streets);
     below their eaves the reflection shows a sunlit/shaded plaster wall with a grid of dark windows instead of open sky */
  if(gkRk>0.02&&gkRw.y<0.6){float gkXZ=max(length(gkRw.xz),0.12);float gkT=9.0/gkXZ;vec3 gkP=vWp+gkRw*gkT;
-  float gkTop=5.5+18.0*gkCany;float gkHit=smoothstep(gkTop+0.6,gkTop-0.6,gkP.y-vWp.y+1.6)*smoothstep(-0.2,0.05,gkRw.y+0.25);
+  /* wet ground (gkWr > 0) is a rough mirror: the water film blurs the reflection (soft roof line, no window grid); only a puddle is sharp */
+  float gkWg=step(0.001,gkWr);float gkEw=0.6+6.0*gkWg*(1.0-gkPd);
+  float gkTop=5.5+18.0*gkCany;float gkHit=smoothstep(gkTop+gkEw,gkTop-gkEw,gkP.y-vWp.y+1.6)*smoothstep(-0.2,0.05,gkRw.y+0.25);
   vec2 gkPd=normalize(gkRw.xz+vec2(1e-4,0.0));float gkU=dot(gkP.xz,vec2(-gkPd.y,gkPd.x));
-  float gkWin=step(0.42,fract(gkU/3.3))*step(0.3,fract(gkP.y/3.1))*step(fract(gkP.y/3.1),0.86);
+  float gkWin=mix(step(0.42,fract(gkU/3.3))*step(0.3,fract(gkP.y/3.1))*step(fract(gkP.y/3.1),0.86),0.42,gkWg);
   float gkVar=texture(uArr,vec3(gkU*0.021,0.37,uNoiseL)).r;
   vec3 gkFac=(uSkyH*0.55+uSkyZ*0.25+uGlowC*1.6)*mix(vec3(0.70,0.62,0.52),vec3(0.95,0.90,0.82),gkVar)*mix(1.0,0.22,gkWin);
-  gkFac+=uLampC*0.25*gkWin*uNight*step(0.55,gkVar);
+  gkFac+=uLampC*0.25*gkWin*uNight*step(0.55,gkVar)*(1.0-0.8*gkWg);
   gkEnv=mix(gkEnv,gkFac,gkHit);}
+ #ifdef GK_AO
+ /* wet ground under tree crowns reflects the dark canopy, not the sky */
+ if(gkWr>0.0)gkEnv=mix(gkEnv,(uSkyH*0.16+uGlowC*0.4)*vec3(0.62,0.72,0.50),smoothstep(1.5,4.0,gkLt)*smoothstep(0.08,0.35,gkRw.y));
+ #endif
  reflectedLight.indirectSpecular+=gkEnv*(0.05+0.95*pow(1.0-gkNV,5.0))*gkRk;
  vec3 gkL=texture2D(uLamp,(vWp.xz-uLampR.xy)*uLampR.zw).rgb;
  float gkH=vWp.y-(uLampH.x+gkL.b*uLampH.y);float gkNy=dot(normal,viewMatrix[1].xyz);
  reflectedLight.indirectDiffuse+=(uLampC*gkL.r+uShopC*gkL.g)*((1.0-smoothstep(2.0,7.5,gkH))*(0.5+0.5*gkNy)*uNight)*material.diffuseColor;
- {vec3 gkNw=(vec4(normal,0.0)*viewMatrix).xyz;float gkW=saturate(dot(gkNw.xz,uSunXZ)*0.75+0.25+0.25*gkNw.y);reflectedLight.indirectDiffuse+=uGlowC*(gkW*gkW)*material.diffuseColor;}
+ reflectedLight.indirectSpecular+=(uLampC*gkL.r+uShopC*gkL.g)*(uNight*gkWr*(0.25+0.75*pow(1.0-gkNV,3.0))*0.5);/* glossy pools of lamp and shop light on wet ground */
+ {vec3 gkNw=(vec4(normal,0.0)*viewMatrix).xyz;float gkW=saturate(dot(gkNw.xz,uSunXZ)*0.75+0.25+0.25*gkNw.y);reflectedLight.indirectDiffuse+=uGlowC*(gkW*gkW)*material.diffuseColor
+ #ifdef GK_LEAF
+ *gkAo/* light bounced from the sunlit ground hardly reaches the inside of a crown */
+ #endif
+ ;}
  #ifdef GK_LEAF
   #if NUM_DIR_LIGHTS > 0
   reflectedLight.directDiffuse+=directionalLights[0].color*material.diffuseColor*(gkSunVis*RECIPROCAL_PI*vP3.z*saturate(dot(-normal,directionalLights[0].direction)*0.8+0.2));
@@ -462,18 +516,21 @@ const GK_FFOG=`
 #endif
 #ifdef GK_AO
 if(uHFK.w>0.5)gl_FragColor.rgb=vec3(gkAo,1.0-gkOcc,1.0-gkFoot)*(1.0-0.5*gkCany);// debug view: U.hfK.value.w=1
+#endif
+#if defined(GK_SSAO)&&!defined(GK_CUT)
+if(uSAOR.w>1.5)gl_FragColor.rgb=vec3(gkSs);// debug view: SAO.debug=true
 #endif`;
-function gkUniforms(sh){sh.uniforms.uLut={value:lutTex};sh.uniforms.uArr={value:arrTex};sh.uniforms.uNrm={value:nrmTex};sh.uniforms.uTime=U.time;sh.uniforms.uNight=U.night;sh.uniforms.uNoiseL=U.noiseL;
-  sh.uniforms.uLamp=U.lamp;sh.uniforms.uLampR=U.lampR;sh.uniforms.uLampH=U.lampH;sh.uniforms.uLampC=U.lampC;sh.uniforms.uShopC=U.shopC;sh.uniforms.uSkyZ=U.skyZ;sh.uniforms.uSkyH=U.skyH;sh.uniforms.uSkyG=U.skyG;sh.uniforms.uFogSun=U.fogSun;sh.uniforms.uSunXZ=U.sunXZ;sh.uniforms.uHaze=U.haze;sh.uniforms.uGlowC=U.glowC;sh.uniforms.uWind=U.wind;sh.uniforms.uHF=U.hf;sh.uniforms.uHFR=U.hfR;sh.uniforms.uHFK=U.hfK}
+function gkUniforms(sh){sh.uniforms.uLut={value:lutTex};sh.uniforms.uArr={value:arrTex};sh.uniforms.uNrm={value:nrmTex};sh.uniforms.uTime=U.time;sh.uniforms.uNight=U.night;sh.uniforms.uNoiseL=U.noiseL;sh.uniforms.uWet=U.wet;
+  sh.uniforms.uLamp=U.lamp;sh.uniforms.uLampR=U.lampR;sh.uniforms.uLampH=U.lampH;sh.uniforms.uLampC=U.lampC;sh.uniforms.uShopC=U.shopC;sh.uniforms.uSkyZ=U.skyZ;sh.uniforms.uSkyH=U.skyH;sh.uniforms.uSkyG=U.skyG;sh.uniforms.uFogSun=U.fogSun;sh.uniforms.uSunXZ=U.sunXZ;sh.uniforms.uHaze=U.haze;sh.uniforms.uGlowC=U.glowC;sh.uniforms.uWind=U.wind;sh.uniforms.uHF=U.hf;sh.uniforms.uHFR=U.hfR;sh.uniforms.uHFK=U.hfK;sh.uniforms.uSAO=U.ssao;sh.uniforms.uSAOR=U.ssaoR}
 /* worldMat({cut, leaf}) — the shared world material. cut: alpha cut-out, double sided. leaf: foliage cards (normals not flipped, translucent). */
 /* alpha to coverage needs a multisampled default framebuffer (Q.aa); otherwise cut-outs keep the hard 0.5 discard */
 function a2cOK(){try{const a=renderer.getContextAttributes();return !!(a&&a.antialias)&&SETTINGS.a2c!==false}catch(e){return false}}
-function worldMat(o){o=o||{};const m=new THREE.MeshPhongMaterial({vertexColors:true,side:o.cut?THREE.DoubleSide:THREE.FrontSide});m.defines={GK_WORLD:''};if(o.cut){m.defines.GK_CUT='';if(a2cOK()){m.defines.GK_A2C='';m.alphaToCoverage=true}}if(o.leaf)m.defines.GK_LEAF='';if(TEX.nsize>0||(!TEX.ready&&Q.ntex>0))m.defines.GK_NRM='';if(Q.ao>0)m.defines.GK_AO='';if(Q.ao>1)m.defines.GK_AO2='';
+function worldMat(o){o=o||{};const m=new THREE.MeshPhongMaterial({vertexColors:true,side:o.cut?THREE.DoubleSide:THREE.FrontSide});m.defines={GK_WORLD:''};if(o.cut){m.defines.GK_CUT='';if(a2cOK()){m.defines.GK_A2C='';m.alphaToCoverage=true}}if(o.leaf)m.defines.GK_LEAF='';if(TEX.nsize>0||(!TEX.ready&&Q.ntex>0))m.defines.GK_NRM='';if(Q.ao>0)m.defines.GK_AO='';if(Q.ao>1)m.defines.GK_AO2='';if(Q.ssao&&SETTINGS.ssao!==false)m.defines.GK_SSAO='';
   m.onBeforeCompile=sh=>{gkUniforms(sh);
     sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>'+GK_VPARS).replace('#include <project_vertex>','#include <project_vertex>'+GK_VMAIN+(o.leaf?GK_VWIND:''));
     sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>'+GK_FPARS).replace('#include <map_fragment>',GK_FMAP).replace('#include <color_fragment>',GK_FCOLOR).replace('#include <specularmap_fragment>','float specularStrength=1.0;')
       .replace('#include <normal_fragment_maps>',GK_FNORMAL).replace('#include <lights_phong_fragment>',GK_FPHONG).replace('#include <lights_fragment_end>','#include <lights_fragment_end>'+GK_FEXTRA).replace('#include <fog_fragment>',GK_FFOG)};
-  m.customProgramCacheKey=()=>'gkWorld'+(o.cut?'C':'')+('GK_A2C' in m.defines?'2':'')+(o.leaf?'L':'')+('GK_AO2' in m.defines?'A2':'GK_AO' in m.defines?'A':'')+('GK_NRM' in m.defines?'N':'');
+  m.customProgramCacheKey=()=>'gkWorld'+(o.cut?'C':'')+('GK_A2C' in m.defines?'2':'')+(o.leaf?'L':'')+('GK_AO2' in m.defines?'A2':'GK_AO' in m.defines?'A':'')+('GK_NRM' in m.defines?'N':'')+('GK_SSAO' in m.defines?'S':'');
   if(o.leaf)m.onBeforeRender=(r,s,c,g,obj)=>{if(obj.castShadow&&!obj.customDepthMaterial)obj.customDepthMaterial=MAT.depthCut};
   return m}
 /* depth material for alpha cut-outs so that foliage casts leaf-shaped shadows */

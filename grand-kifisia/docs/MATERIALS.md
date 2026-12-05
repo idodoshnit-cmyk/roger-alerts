@@ -3,6 +3,46 @@
 Owner: agent `mats`. Files: `gk3/js/10_atlas.js` (materials), `gk3/js/82_sky.js` (sky, sun, time of day), the renderer / quality / `GB.build()` block of `gk3/js/00_core.js`,
 `gk3/tex/**` (texture sheets), `tools/tex/**` (pipeline + test runner). Status line at the end ("Verified / known gaps") is kept honest.
 
+## 0. MASTER_CHECKLIST C1 — "it must look like a video" (status, how to check it yourself)
+**Current state (2026-12-05):** all of the below is in MAIN. Screens of the six viewpoints: `work/mats/shots/s2_*.png` (High preset, desktop default) and
+`t2_*.png` (Medium); A/B evidence of the tone curve `t1_kassaveti{A,,T}.png`, `t1_junction{A,}.png`; SSAO on/off/debug `s1_junction{,N,D}.png`, `s2_kassavetiD.png`; ground wear `w3_kasDown.png`; wet ground `w3_*Wet*.png` (incl. golden hour and night).
+**The six checklist viewpoints** (camera height 1.7 m above the ground; numbers are world metres; the same list is in `BENCH_VIEWS` in `82_sky.js`
+and in `work/mats/tmp/viewsV2.json` for `tools/tex/mshot.js`):
+
+| view | camera x, z | looks at x, z |
+|---|---|---|
+| junction (Kassaveti × Levidou, from Levidou) | 113, 38 | 94, 61 |
+| Kassaveti (from the junction toward Platanos) | 90, 57.5 | 20, 51.5 |
+| Starbucks courtyard (Kassaveti 19) | 171.5, 69.4 | 158.25, 66.55 |
+| Platanos square | −52.0, 51.2 | −70.2, 38.8 |
+| station (ISAP Kifisia) | −355.2, −87.25 | −375, −100.8 |
+| Alsos | −266.2, −53.9 | −282.7, −65.2 |
+
+**Frame-rate check on a real device:** open the game as `index.html#bench` and press Play. After 4 s the camera visits the spawn view and the six
+viewpoints (2 s warm-up + 6 s measured each) and shows a table: average fps, 5 %-low fps, the resolution the auto-resolution loop settled on, draw calls,
+triangles. The same data is in `window.__bench` and in the console (`[bench] …`). `gkBench()` in the console does the same at any time.
+This team has no phone or GPU desktop (the harness renders on the CPU at ~0.2 fps), so **no fps number in this document was measured on real hardware**.
+
+**What changed for C1 (2026-12-04), all in the shared world material, so every module that uses `MAT.atlas / MAT.cut / MAT.leaf` gets it:**
+| item | change | where |
+|---|---|---|
+| anti-aliased foliage, railings, fences | **alpha to coverage** on every cut-out when the canvas is multisampled (medium/high): the 0.5 cut becomes a sharpened one-pixel coverage ramp, so leaf and railing edges are smooth instead of stair-stepped and shimmering. Without MSAA the hard cut stays. `SETTINGS.a2c=false` turns it off | `10_atlas.js` `GK_A2C`, `a2cOK()` |
+| distant trees no longer turn into squares / vanish | every cut-out layer gets its **own mip chain** built on the CPU at load: colour averaged in linear light weighted by alpha (no dark fringes), transparent texels take the layer's mean leaf colour, and each level's alpha is rescaled so the area that survives the cut equals the full-resolution coverage (equal alphas split by a hashed jitter → dithered, not all-or-nothing). Replaces the old shader hack `alpha*(1+0.25*lod)`, which made far leaf cards solid squares. ≈ 15–30 ms per cut layer at load | `10_atlas.js` `mipChain()`, `loadTextures()`, `uploadLayer()` |
+| glass reflects the street | shop windows, glazing, polished stone and water now reflect a **virtual row of facades** about 9 m away (taller in narrow streets: the height-field canyon term), with a grid of dark windows and lit windows at night, instead of always reflecting open sky | `10_atlas.js` `GK_FEXTRA` |
+| painted surfaces not flat | `T.white` (frames, fascias, painted metal; used ~100× by the junction and Kassaveti landmark modules) now gets the world-space macro variation and weathering at strength 0.12 | `10_atlas.js` |
+| phones: cheaper shadows | the near shadow cascade is re-rendered every `Q.shEvery` frames (phones: every 2nd frame) — placement and rendering always together, so it never mismatches | `82_sky.js`, `00_core.js` (`QP.medium.shEvery` on phones) |
+| test the phone preset on a desktop | `localStorage gk2_settings {"phone":true}` makes `MOBILE` true (384² layers, 125 MB budget, shadows every 2nd frame, touch UI if the HUD uses `MOBILE`); `tools/tex/mshot.js … phone` sets it | `00_core.js` |
+| final grade in the post pass | the bloom composite now reads the frame and applies `BL.grade=[saturation, S-curve, gain]` and `BL.fx=[sharpen, grain]` (identity by default; see the values chosen below) | `82_sky.js` `postFX()` |
+| benchmark | `index.html#bench` / `gkBench()` (above) | `82_sky.js` |
+| **photographic tone curve** (2026-12-05) | three's ACES fit has a very strong toe: it mapped asphalt in shade to sRGB 24–30 (photo of Kassaveti, r16: 57–60), crushed every shadow and pushed saturation to 0.30–0.38 (photos 0.12–0.30) — the "CG look". Now `renderer.toneMapping = THREE.CustomToneMapping` with a camera-like curve: straight (slope 0.92) to 0.25, smooth exponential shoulder to white, tiny toe, per channel; same exposure scale, so `KEY.expo` keeps its meaning. Measured after: shade asphalt 49–53, sunlit white plaster ≈ 245, saturation 0.22. Night ambient and moonlight lowered to keep nights dark. `SKY.tmV = 1` shows the old ACES for comparison | `00_core.js` (tone chunk patch), `82_sky.js` |
+| **screen-space AO** (High, desktop default) | contact shadow the height field cannot see: wall–wall corners, window reveals, under balconies/benches/cars, around kerbs. A normal+depth pre-pass at ~½ resolution (max 560 px high) right before the main render (`scene.onBeforeRender`; foliage, cut-outs, transparent things, sky and grass skipped), 12-sample AO (radius `SAO.R` 1.1 m, strength `SAO.K` 2), depth-aware blur, depth-aware upsample in the world shader; darkens **indirect** light only. ≈ +95 draw calls. `SAO.debug = true` shows it, `SETTINGS.ssao = false` + `fxQuality()` turns it off | `82_sky.js` `SAO`, `10_atlas.js` `GK_SSAO` |
+| park soil | `T.soil` / `TM.soil` (Alsos and Kefalari "wood" areas, tree pits) = dry dusty Attic ground with pebbles (Poly Haven forest_ground_04, 3.15 m) instead of damp brown leaf litter | `tools/tex/build_layers.py`, `tex/` |
+| **ground wear** (2026-12-05) | every up-facing photo surface (asphalt, paving, marble, gravel, soil, roofs; lawns excluded): large faint blotches, small dark stains (oil, gum, water marks; averaged out with distance so they never shimmer), **grime where the ground meets walls, kerbs and steps** (height-field occlusion), and **dry plane leaves under tree crowns** (height-field foliage height above the point): they drift into kerbs, wall bases and corners and lie in loose drifts elsewhere | `10_atlas.js` `GK_FPHONG` |
+| **wet ground after rain** (2026-12-05) | `SETTINGS.wet = 0…1` (or the URL `?wet=1`, kept in `SKY.wet`; always 0 indoors): porous ground darkens, a water film makes it glossy (sharp sun glint, blurred reflection of the street: soft roof line of the virtual facades, sky above, the dark canopy under tree crowns), water stands in hollows and along kerbs and wall bases (flat mirror normal, sharper reflection); ground under roofs, balconies and canopies stays dry (height field); at night lamps and shop windows make glossy pools. Dry is the default (Athens is dry most days); the menu owner can offer it as a weather option | `10_atlas.js` (`U.wet`), `82_sky.js` |
+| **olive foliage, dark crown interiors** (2026-12-05) | measured on the reference photos (ref/r08, r12, r13, r16, r19): foliage saturation 0.20–0.31, crown interiors sRGB 15–25; the game had 0.44–0.53 (grass-green). Every leaf card (`MAT.leaf`) is now desaturated in the shader (mix 0.66 toward its luminance; 0.26–0.32 measured after, runs f1/f2), the height-field crown-interior occlusion is stronger (0.8 at 2.8 m under the crown top) and the light bounced from the sunlit ground is occluded inside crowns | `10_atlas.js` `GK_LEAF` |
+
+**Not proven here:** frame rates on a real phone/desktop GPU (the harness renders on the CPU). Use `#bench` on a device; the auto preset steps effects down if a phone stays below 30 fps.
+
 ## 1. What changed for everybody (read this first)
 - The old 2048² painted atlas is gone. The world is drawn with ONE shared material that samples a **WebGL2 texture array** (one 512² layer per material, true repeat
   wrapping, mipmaps, anisotropic filtering) of **photographic CC0 materials from Poly Haven**, lit **per pixel** with normal maps, a little specular, sky reflections on
@@ -16,6 +56,22 @@ Owner: agent `mats`. Files: `gk3/js/10_atlas.js` (materials), `gk3/js/82_sky.js`
 - New for you: `TM.<name>` (the same photo material with **UVs in metres**), `defTile()` (register your own painted or image layer), `texSrc()`, `tileM()`,
   `addLight()` (night light map), `useEnv()` (reflection map that follows the time of day), `SKY`, `sun2` (second shadow cascade).
 - WebGL 2 is now required (every phone browser since ~2021 has it). Without it the loading screen says so and boot stops with a clear message.
+
+## 1a. Graphics overhaul (owner directive 2026-11-21 12:50) — what is in the game now
+| asked for | what the game does | where |
+|---|---|---|
+| ACES tone mapping + correct sRGB | **replaced 2026-12-05 by a photographic tone curve** (see §0; ACES crushed the shadows). Before that: ACES filmic on every lit material; colour layers are sRGB textures decoded by the GPU, lighting in linear; a small colour grade inside the tone mapper (+6 % saturation, slightly cool shadows, warm highlights) | `00_core.js` renderer block |
+| PMREM environment lighting from the sky | the sky dome is rendered into a PMREM whenever the light changes; cars/glass use it (`useEnv`); the world material gets the same sky as zenith/horizon/ground colours for its diffuse sky light and a Fresnel sky reflection on glass, water, marble, wet asphalt | `82_sky.js` `skyEnv()`, `10_atlas.js` |
+| cascaded, stable, soft shadows | two cascades (near box around the look-at point every frame, wide box every 8th frame), centres snapped to shadow texels (no swimming), 9-tap PCF with quadratic weights, blended at the cascade edge; leaf cards cast leaf-shaped shadows (cut-out depth material, LOD-clamped so leaves do not vanish from the sun's view) | `00_core.js`, `82_sky.js` |
+| SSAO / contact AO | real **SSAO** on High since 2026-12-05 (§0), plus the **height-field AO**: a top-down height map of the static world around the camera (medium 512² over ±80 m = 31 cm per texel; high 1024² over ±128 m) is re-rendered when the camera moves; the world shader reads it for contact shadows at wall feet and kerbs, darker narrow street canyons, shade under trees and darker crown interiors. Stable (no screen-space noise or halos), cheap on phones (8 taps on medium, 16 on high) | `82_sky.js` HF, `10_atlas.js` GK_AO |
+| subtle bloom | after the frame: bright-pass at ¼ res, two blur levels (¼, ⅛), added back with a soft vignette in one pass. By day only sun glare and glints bloom; at night lamps, windows and signs glow | `82_sky.js` `postFX()` |
+| distance haze / aerial perspective | fog = the sky's horizon colour (warmer toward the sun), plus a height-dependent haze term in the world shader; the dome draws the hazy ridges of Penteli and Parnitha | `82_sky.js`, `10_atlas.js` |
+| PBR facades (normal + roughness) | photo colour + normal layers for every material that has relief, per-layer specular strength / shininess (roughness) and sky reflection; normal strength fades with distance (no sparkle) | `10_atlas.js` LUT |
+| wet / dirty variation | world-space macro variation on every photo surface; **weathering** on walls: soft vertical rain/soot streaks and patchy grime; **summer lawns**: sun-dried straw patches and greener hollows; **ground wear** (grime at wall/kerb bases, blotches, stains, leaf litter under crowns) and **wet ground** after rain (`SETTINGS.wet`, see §0) | `10_atlas.js` |
+| anti-aliasing | MSAA (multisampled canvas) on medium/high; textures are mip-mapped with anisotropic filtering (4× medium, 8× high) | `00_core.js` |
+| better trees and grass | trees: photo leaf cards with translucency, wind sway, leaf shadows; **3-D grass**: one instanced draw of real blades on every lawn near the camera (72×72 tufts × 4 blades on medium, 120×120 × 6 on high), planted from the height field, swaying in the wind, dry patches matching the ground, lamp-lit at night | `82_sky.js` GRASS |
+| presets, High default on desktop, automatic phone preset ≥ 30 fps | `auto` (default): desktop → **High**, phone/tablet (coarse pointer) → **Medium** with 384² layers. While playing, if the frame rate stays below `Q.fpsLo` after the resolution has already dropped to `Q.prMin`, it steps down: bloom off → AO + grass off → High→Medium→Low. Each step is logged to the console. Never steps up by itself; disabled under automation (navigator.webdriver) | `00_core.js` `autoQ()`, `82_sky.js` `autoQuality()` |
+| texture memory budget | `Q.texMB` per preset (low 60, medium 150, phone-medium 125, high 320 MB): the colour array steps its layer size 512→448→384→320→256 until it fits, however many layers the other modules register | `10_atlas.js` `loadTextures()` |
 
 ## 2. The contract
 ```js
@@ -48,7 +104,7 @@ Rows named `*_m` are the `TM.*` twins (listed for completeness; use them as `TM.
 | 5 | slabs | photo | PH concrete_pavement | 1.8 | 2.88 | slabs | 0.03/14 | macro 0.4 |
 | 6 | grass | photo | PH forrest_ground_01 | 2 | 4 | grass | 0.02/6 | macro 0.7 |
 | 7 | gravel | photo | PH gravel_floor | 2.25 | 2.48 | gravel | 0.02/8 | macro 0.4 |
-| 8 | soil | photo | PH forest_leaves_04 | 1.5 | 3.75 | soil | 0.02/6 | macro 0.5 |
+| 8 | soil | photo | PH forest_ground_04 | 3.15 | 3.75 | soil | 0.02/6 | macro 0.5 |
 | 9 | curb | photo | PH concrete_wall_009 + joints | 1 | 1.5 × 2 | curb | 0.04/24 |  |
 | 10 | paint | painted |  | — | see text | asph | 0.06/30 |  |
 | 11 | tactile | photo | generated: yellow blister paving on PH concrete_pavement | 0.8 | 1.2 | tactile | 0.03/12 |  |
@@ -128,7 +184,7 @@ Rows named `*_m` are the `TM.*` twins (listed for completeness; use them as `TM.
 | 85 | slabs_m | alias of slabs | PH concrete_pavement | 1.8 | 2.88 | slabs | 0.03/14 | macro 0.4 |
 | 86 | grass_m | alias of grass | PH forrest_ground_01 | 2 | 4 | grass | 0.02/6 | macro 0.7 |
 | 87 | gravel_m | alias of gravel | PH gravel_floor | 2.25 | 2.48 | gravel | 0.02/8 | macro 0.4 |
-| 88 | soil_m | alias of soil | PH forest_leaves_04 | 1.5 | 3.75 | soil | 0.02/6 | macro 0.5 |
+| 88 | soil_m | alias of soil | PH forest_ground_04 | 3.15 | 3.75 | soil | 0.02/6 | macro 0.5 |
 | 89 | curb_m | alias of curb | PH concrete_wall_009 + joints | 1 | 1.5 × 2 | curb | 0.04/24 |  |
 | 90 | tactile_m | alias of tactile | generated: yellow blister paving on PH concrete_pavement | 0.8 | 1.2 | tactile | 0.03/12 |  |
 | 91 | platf_m | alias of platf | PH concrete_tiles_02 | 1.825 | 2.01 | platf | 0.03/16 | macro 0.35 |
@@ -211,7 +267,7 @@ with a Fresnel term) → street-lamp/shop light from the light map at night → 
 - **Glass / emissive mask** (painted tiles): the painter's mask context `m`. By day masked pixels are darkened (`glassDark`) and reflect the sky; at night they emit
   `colour × glowK × glow` — with the vertex `glow` flag as the per-quad switch/brightness (lit window, dark window, shop window open/closed).
   Photo tiles have no mask. Cut-out tiles cannot have one (alpha is the cut-out).
-- sRGB: colour layers are sRGB textures (decoded by the GPU), lighting is linear, output is ACES tone-mapped sRGB. Do not gamma-correct anything yourself.
+- sRGB: colour layers are sRGB textures (decoded by the GPU), lighting is linear, output goes through the photographic tone curve (§0) to sRGB. Do not gamma-correct anything yourself.
 - Night glow of signs (`MAT.signs`) is unchanged: alpha 128 in the sign atlas = emissive.
 
 ## 6. Lights and shadows
@@ -233,7 +289,7 @@ with a Fresnel term) → street-lamp/shop light from the light map at night → 
 - The sun follows the real path for Kifisia (38.07°N) on a mid-August day in local time: sunrise ≈ 06:44, solar noon ≈ 13:29, sunset ≈ 20:14. `sunDir(hour, outVec3)` → elevation in degrees.
   `sunV` = direction to the sun, `lightV` = direction to the current key light (sun or moon), `SKY.elev` (deg), `SKY.night` (0 day … 1 night; lamps and windows come on
   as it rises — the same value is `U.night.value`).
-- Everything is keyed on the sun's elevation (table `KEY` in `82_sky.js`: sky zenith/horizon colours, sun colour/intensity, hemisphere light, exposure). Tone mapping is ACES.
+- Everything is keyed on the sun's elevation (table `KEY` in `82_sky.js`: sky zenith/horizon colours, sun colour/intensity, hemisphere light, exposure). Tone mapping is the photographic curve of §0 (CustomToneMapping), not ACES.
 - The sky is a dome shader (gradient, sun disc and glow, drifting clouds, stars and moon at night, the hazy ridges of Penteli and Parnitha on the horizon). Its horizon colour
   is exactly the fog colour, so distance fades into the sky. Fog: `scene.fog` near = 0.6 × `Q.dist`, far = `Q.dist` − 8; towards the sun the haze takes the warm horizon colour.
 - **Night light map** — a top-down texture of lamp light sampled by the world material, so lamps really light the pavement, walls and trees around them with no
@@ -248,10 +304,12 @@ with a Fresnel term) → street-lamp/shop light from the light map at night → 
 ## 8. Quality presets and memory
 | preset | pixel ratio | layers | normal maps | shadows | view distance | MSAA | texture memory (colour + normal arrays, with mips) |
 |---|---|---|---|---|---|---|---|
-| low | 0.7 | 256² | none | off | 170 m | off | ≈ 28 MB |
-| medium | 1.0 | 512² | 256² | 2 × 1024² | 240 m | on | ≈ 116 MB |
-| high | 1.4 | 512² | 512² | 2 × 2048² | 320 m | on | ≈ 136 MB |
-(82 colour layers incl. 4 spare; 41 normal layers.) Changing the preset in the pause menu rebuilds the arrays in the background (`texQuality()`, called by `applyQuality()`).
+| low | 0.7 | 256² (budget 60 MB) | none | off | 170 m | off | within 60 MB |
+| medium | 1.0 | ≤ 512², budget 150 MB → **384²** today | 256² | 2 × 1024² | 240 m | on | 129 MB measured |
+| medium on a phone | 1.0 | ≤ 384², budget 125 MB | 256² | 2 × 1024², near cascade every 2nd frame | 240 m | on | ≤ 125 MB |
+| high (desktop default) | 1.5 | 512² (budget 320 MB) | 512² | 2 × 2048² | 320 m | on | 245 MB measured |
+(2026-12-05: 163 colour layers — every module registers its own painted layers — and 41 normal layers; the layer size steps 512→448→384→320→256 until the preset's
+`texMB` budget fits. High adds SSAO and the 1024² height field.) Changing the preset in the pause menu rebuilds the arrays in the background (`texQuality()`, called by `applyQuality()`).
 `SETTINGS.aa=false` (localStorage `gk2_settings`) turns multisampling off. Download size of `gk3/tex/`: 8.2 MB (3 colour sheets .webp, 1 alpha sheet, 3 normal sheets .jpg, manifest).
 Texture loading at boot: decode 7 images, upload 80 layers, yielding to the page between layers; progress is reported through `setLoad()`.
 
@@ -271,3 +329,5 @@ All photographic sources are **CC0** from Poly Haven (polyhaven.com); the exact 
 - Verified in the headless harness (SwiftShader) on medium, in MAIN: boots without errors, day / golden hour / dusk / night views, both shadow cascades, night light map.
 - Verified 2026-11-21 09:40 with `tools/tex/mtest.js` on MAIN (all checks passed, no page errors): late `defTile()` after boot takes a spare layer, repaint keeps its layer, spare layers exhausted → warning + white fallback, `tileM()`, runtime preset switch low → high → medium (texture sizes 256/512/512, shadows off on low), no-WebGL2 message on the loading screen.
 - No real phone was available to this team: frame-rate numbers do not exist; budgets are judged by triangles, draw calls and texture memory.
+- 2026-12-05 (shots in work/mats/shots/): t1_* tone-curve A/B, t2_* six viewpoints + dusk + night on Medium, s1_*/s2_* High with SSAO on/off/debug and the Starbucks interior —
+  all without page errors. Main verified with every module's latest files: mainP_* (phone preset, 390×844).

@@ -149,8 +149,14 @@ const CAT_TINT={restaurant:'#ffe0bc',cafe:'#ffdcb4',fast_food:'#ffe2bf',bakery:'
 const BLD={
   // Kassaveti 1 — neoclassical corner block on Kifisias Ave / Kassaveti (photo ref/r11: cream plaster, grey stone pilasters, tall moulded first-floor windows,
   // salmon pediment over the corner wing, red-tile hip roof). The 4 m NW end (e2) is the plainer modern 3-storey block with balconies (Vivify).
-  w1075949217:{style:'neo',lv:2,gfH:4.9,fh:4.3,wall:'#e8dcbc',trim:'#f6f2e8',pil:'#a9a59c',roof:'hip',roofCol:'#b5573c',cornice:0.55,front:[2,4,5,7,8,10,0],modern:[2],
-    pediment:{e:4,s0:5.2,s1:11.7,col:'#e8907a'},balcEvery:2,winW:1.15,
+  // v3 (photo r11 + Ktimatologio orthophoto): the neoclassical core is the 15 x 11.7 m rectangle at the corner (vertices 4,5,6): gable roof with the ridge
+  // parallel to Kifisias (e4), full-width salmon pediment on e5 (the SSW face onto the Platanos/Kassaveti junction), hip at the back; the Kassaveti part and
+  // the narrow NW annex (Vivify, e2) have flat roofs behind a parapet. GF pale yellow with grey stone pilasters, upper floor cream, blue-grey frieze,
+  // salmon aprons under the windows, iron balconies (e4: one over the two far windows; e5: windows 2 and 4).
+  w1075949217:{style:'neo',lv:2,gfH:4.9,fh:4.3,wall:'#ece6d6',gfWall:'#dfd2a2',frieze:'#bfc8cc',apron:'#d98a72',trim:'#f6f2e8',pil:'#8f8d87',roof:'core',core:[4,5,6],roofCol:'#b5573c',cornice:0.55,
+    front:[2,4,5,7,8,10,0],plain:[2],rooftop:1,
+    pediment:{e:5,s0:0,s1:14.95,col:'#e2836c',h:2.2},balcEvery:3,winW:1.15,
+    win:{4:{n:4,balc:[[0,1]],apron:[2,3]},5:{n:5,balc:[[1],[3]],apron:[0,2,4]}},
     units:{2:[[0.2,3.9,'vivify']],4:[[0.4,6.0,'credia'],[6.4,11.3,'repair']],5:[[0.5,4.7,'ojo'],[5.1,14.5,'bueno']],7:[[0.25,2.5,'thiros'],[2.7,4.9,'glamur']],
       8:[[0.3,4.1,'lila'],[4.3,8.1,'choriatiko'],[8.3,14.9,'deli']],10:[[0.2,3.4,'bottega'],[3.6,5.0,'lobby',{no:'1',plates:['Akouson','OJO Sunglasses','glamur']}],[5.2,8.6,'fixers'],[8.8,13.4,'swiss']]}},
   // Kassaveti 3 — 4-storey 1960-80 polykatoikia, continuous marble-edged balconies, top floor set back; Wagamama + Magnifique terraces
@@ -331,34 +337,46 @@ function skirtRoof(ps,sg,y,ins,rise,col,tex){const inner=outline(ps,sg,()=>-ins)
 /* neoclassical facade of one edge (2 storeys): pilasters + shop bays below a string course, tall moulded windows with hood cornices above,
    frieze + projecting cornice at the top */
 function neoEdge(f,i,gy,cfg,ctx){const L=f.L,wallC=H(cfg.wall),trim=H(cfg.trim),pil=H(cfg.pil||'#b0aaa0');const y1=gy+cfg.gfH,y2=y1+cfg.fh,top=y2;const seed=ctx.seed+i*31;
-  const modern=(cfg.modern||[]).indexOf(i)>=0;
+  const modern=(cfg.modern||[]).indexOf(i)>=0,plain=(cfg.plain||[]).indexOf(i)>=0;const gfC=cfg.gfWall?H(cfg.gfWall):shade(wallC,0.97);
   // ground floor
   const holes=[];const U=(cfg.units&&cfg.units[i])||[];for(const u of U){const r=unitAt(f,i,u,ctx,y1,true);if(r)holes.push(r)}
   if(!U.length&&L>2.5){const nb=Math.max(1,Math.round(L/3.2)),bw=L/nb;for(let k=0;k<nb;k++){const c=(k+0.5)*bw,w=Math.min(1.2,bw-0.8);if(w<0.5)continue;opening(O,f,c-w/2,c+w/2,gy+1.0,gy+3.2,0.2,{frame:H('#3a3632'),gl:0,shut:0.0,sill:true});holes.push([c-w/2,c+w/2,gy+1.0,gy+3.2])}}
-  wallHoles(O,f,0,L,ctx.loE[i],y1,0,holes,shade(wallC,0.97),TMt('plaster'));
-  // stone pilasters between the shop bays and at the corners
+  wallHoles(O,f,0,L,ctx.loE[i],y1,0,holes,gfC,TMt('plaster'));
+  // stone pilasters between the shop bays and at the corners (grey stone, slightly projecting, with a plinth block and a capital)
   const cuts=[0,L];for(const h of holes){cuts.push(h[0]-0.02,h[1]+0.02)}cuts.sort((a,b)=>a-b);
   for(let k=0;k<cuts.length-1;k++){const a=cuts[k],b=cuts[k+1];if(b-a<0.12)continue;let inHole=false;for(const h of holes)if(a>=h[0]-0.05&&b<=h[1]+0.05){inHole=true;break}if(inHole)continue;
-    bx(O,f,(a+b)/2,0.04,gy-0.05,b-a,0.08,y1-gy-0.3,pil,TMt('ashlar','marble'))}
+    bx(O,f,(a+b)/2,0.05,gy-0.05,b-a,0.1,y1-gy-0.3,pil,TMt('ashlar','marble'));bx(O,f,(a+b)/2,0.08,gy-0.05,b-a+0.06,0.16,0.45,shade(pil,0.85),TMt('ashlar','marble'));
+    bx(O,f,(a+b)/2,0.09,y1-0.6,b-a+0.08,0.18,0.22,shade(pil,1.08),TMt('ashlar','marble'))}
   bx(O,f,L/2,0.12,y1-0.32,L+0.1,0.24,0.32,trim,TMt('marble'));// string course
   if(modern){for(let k=1;k<3;k++){const ya=y1+(k-1)*3.0;polyBays(f,ya,ya+3.0,k,Object.assign({},cfg,{frame:'#d8d8d2',shut:'#d6cfbf',awn:['#d8ccb2',null]}),seed,false,H('#f1eee7'))}return y1+6.0}
-  // first floor: tall windows every ~2.5 m
-  const winW=cfg.winW||1.15,nb=Math.max(1,Math.round(L/2.55)),bw=L/nb;const wh=[];
-  for(let k=0;k<nb;k++){const c=(k+0.5)*bw;if(bw<winW+0.5)continue;const ya=y1+0.55,yb=Math.min(y2-0.75,ya+2.55);const centre=cfg.centreBalc&&k===Math.floor(nb/2)&&nb%2===1;const balc=centre||(cfg.balcEvery&&((k+i)%cfg.balcEvery===0));
-    const y0w=balc?y1+0.08:ya;opening(O,f,c-winW/2,c+winW/2,y0w,yb,0.22,{frame:H('#5a4a3a'),mull:2,gl:hf(seed+k*5)<0.3?1:0,tr:yb-0.55,sill:!balc,rev:trim});wh.push([c-winW/2,c+winW/2,y0w,yb]);
-    // moulded architrave + hood cornice (+ small pediment on the central bay)
+  // first floor: tall windows (per-edge layout from the photo where known, else every ~2.55 m)
+  const ws=cfg.win&&cfg.win[i];const winW=cfg.winW||1.15,nb=ws?ws.n:Math.max(1,Math.round(L/2.55)),bw=L/nb;const wh=[];const ya=y1+0.55,yb=Math.min(y2-0.75,ya+2.55);
+  const inBalc=k=>ws?(ws.balc||[]).some(g=>g.indexOf(k)>=0):((cfg.centreBalc&&k===Math.floor(nb/2)&&nb%2===1)||(cfg.balcEvery&&((k+i)%cfg.balcEvery===0)));
+  for(let k=0;k<nb;k++){const c=(k+0.5)*bw;if(bw<winW+0.5)continue;const centre=cfg.centreBalc&&k===Math.floor(nb/2)&&nb%2===1;const balc=!plain&&inBalc(k);
+    const y0w=balc?y1+0.08:ya;opening(O,f,c-winW/2,c+winW/2,y0w,yb,0.22,{frame:H('#5a4a3a'),mull:2,gl:hf(seed+k*5)<0.3?1:0,tr:yb-0.55,sill:!balc,rev:trim,shut:plain?0.0:0,shutCol:null});wh.push([c-winW/2,c+winW/2,y0w,yb]);
+    if(plain)continue;
+    // moulded architrave + frieze + hood cornice (+ small pediment on the central bay)
     bx(O,f,c-winW/2-0.08,0.03,y0w,0.14,0.06,yb-y0w,trim,TMt('marble'));bx(O,f,c+winW/2+0.08,0.03,y0w,0.14,0.06,yb-y0w,trim,TMt('marble'));bx(O,f,c,0.04,yb,winW+0.3,0.08,0.18,trim,TMt('marble'));
-    bx(O,f,c,0.12,yb+0.2,winW+0.55,0.24,0.1,trim,TMt('marble'));
-    if(centre){const A=V(f,c-winW/2-0.3,0.12,yb+0.3),B=V(f,c+winW/2+0.3,0.12,yb+0.3),C=V(f,c,0.12,yb+0.75);t3(O,A,B,C,[0,0],[1,0],[0.5,0.5],trim,TMt('marble'),0,[f.nx,0,f.nz])}
-    if(cfg.shutters){const sc=H(cfg.shutters);for(const sd of[-1,1]){const s=c+sd*(winW/2+0.16+winW/4);if(s-winW/4<0.05||s+winW/4>L-0.05)continue;fq(O,f,s-winW/4,s+winW/4,y0w,yb,0.07,sc,TT('kvShut'),[0,1,0,1]);sq(O,f,s+sd*winW/4,0,0.07,y0w,yb,sd,shade(sc,0.75),T.white)}}
-    if(balc){const bw2=centre?winW+1.4:winW+0.5,dep=centre?0.9:0.5;bx(O,f,c,dep/2,y1,bw2,dep,0.14,MARBLE,TMt('marble'));
-      for(const sd of[-1,1])bx(O,f,c+sd*(bw2/2-0.2),0.2,y1-0.42,0.14,0.36,0.42,trim,TMt('marble'));// consoles
-      const g=FR(P(f,c-bw2/2,dep),P(f,c+bw2/2,dep),ctx.sg);railing(g,0,g.L,y1+0.14,'ironN',cfg,0);
-      for(const sd of[-1,1]){const g2=sd<0?FR(P(f,c-bw2/2,0),P(f,c-bw2/2,dep),ctx.sg):FR(P(f,c+bw2/2,dep),P(f,c+bw2/2,0),ctx.sg);railing(g2,0,g2.L,y1+0.14,'ironN',cfg,0)}}}
+    bx(O,f,c,0.05,yb+0.18,winW+0.36,0.1,0.06,shade(trim,0.92),TMt('marble'));bx(O,f,c,0.12,yb+0.24,winW+0.55,0.24,0.1,trim,TMt('marble'));
+    for(const sd of[-1,1])bx(O,f,c+sd*(winW/2+0.2),0.09,yb+0.02,0.1,0.16,0.22,trim,TMt('marble'));// little consoles under the hood
+    if(centre){const A=V(f,c-winW/2-0.3,0.12,yb+0.34),B=V(f,c+winW/2+0.3,0.12,yb+0.34),C=V(f,c,0.12,yb+0.79);t3(O,A,B,C,[0,0],[1,0],[0.5,0.5],trim,TMt('marble'),0,[f.nx,0,f.nz])}
+    // coloured apron panel under the window (salmon, as the pediment) with a moulded frame
+    const apr=cfg.apron&&!balc&&(!ws||!ws.apron||ws.apron.indexOf(k)>=0);
+    if(apr){bx(O,f,c,0.025,y1+0.1,winW+0.16,0.05,ya-y1-0.2,H(cfg.apron),TMt('plaster'));bx(O,f,c,0.035,y1+0.06,winW+0.26,0.07,0.05,trim,TMt('marble'));bx(O,f,c,0.035,ya-0.12,winW+0.26,0.07,0.05,trim,TMt('marble'))}
+    if(cfg.shutters){const sc=H(cfg.shutters);for(const sd of[-1,1]){const s=c+sd*(winW/2+0.16+winW/4);if(s-winW/4<0.05||s+winW/4>L-0.05)continue;fq(O,f,s-winW/4,s+winW/4,y0w,yb,0.07,sc,TT('kvShut'),[0,1,0,1]);sq(O,f,s+sd*winW/4,0,0.07,y0w,yb,sd,shade(sc,0.75),T.white)}}}
+  // balconies: one per group of windows (marble slab on consoles, wrought-iron rail)
+  const groups=ws?(ws.balc||[]):[...Array(nb).keys()].filter(k=>inBalc(k)).map(k=>[k]);
+  if(!plain)for(const g of groups){if(!g.length)continue;const k0=Math.min(...g),k1=Math.max(...g);const centre=!ws&&cfg.centreBalc&&k0===Math.floor(nb/2)&&nb%2===1;
+    const sA=(k0+0.5)*bw-winW/2-(centre?0.7:0.25),sB=(k1+0.5)*bw+winW/2+(centre?0.7:0.25),dep=centre||k1>k0?0.8:0.55;if(sA<0.1||sB>L-0.1)continue;const c=(sA+sB)/2,bw2=sB-sA;
+    bx(O,f,c,dep/2,y1,bw2,dep,0.14,MARBLE,TMt('marble'));
+    const nc=Math.max(2,Math.round(bw2/1.2)+1);for(let q=0;q<nc;q++)bx(O,f,sA+0.2+(bw2-0.4)*q/(nc-1),0.2,y1-0.42,0.14,0.36,0.42,trim,TMt('marble'));// consoles
+    const g0=FR(P(f,sA,dep),P(f,sB,dep),ctx.sg);railing(g0,0,g0.L,y1+0.14,'ironN',cfg,0);
+    for(const sd of[-1,1]){const g2=sd<0?FR(P(f,sA,0),P(f,sA,dep),ctx.sg):FR(P(f,sB,dep),P(f,sB,0),ctx.sg);railing(g2,0,g2.L,y1+0.14,'ironN',cfg,0)}}
   wallHoles(O,f,0,L,y1,y2,0,wh,wallC,TMt('plaster'));
   if(cfg.quoins){for(const s of[0.25,L-0.25])for(let y=gy+0.2,k=0;y<top-0.4;y+=0.42,k++)bx(O,f,s+(k%2?0:(s<1?0.12:-0.12)),0.025,y,k%2?0.5:0.74,0.05,0.36,trim,TMt('ashlar','marble'))}
   // frieze + cornice
-  bx(O,f,L/2,0.03,top-0.62,L,0.06,0.5,shade(trim,0.97),TMt('plaster'));bx(O,f,L/2,(cfg.cornice||0.5)/2,top-0.12,L+0.3,cfg.cornice||0.5,0.24,trim,TMt('marble'));
+  bx(O,f,L/2,0.03,top-0.66,L,0.06,0.54,cfg.frieze?H(cfg.frieze):shade(trim,0.97),TMt('plaster'));bx(O,f,L/2,0.045,top-0.7,L+0.02,0.09,0.06,trim,TMt('marble'));
+  bx(O,f,L/2,(cfg.cornice||0.5)/2,top-0.12,L+0.3,cfg.cornice||0.5,0.24,trim,TMt('marble'));
   bx(O,f,L/2,(cfg.cornice||0.5)*0.3,top-0.26,L+0.1,(cfg.cornice||0.5)*0.6,0.14,shade(trim,0.9),TMt('marble'));
   for(let s=0.3;s<L-0.2;s+=0.6)bx(O,f,s,0.12,top-0.36,0.12,0.24,0.1,trim,T.white);// modillions
   return top}
@@ -407,15 +425,42 @@ function buildOne(fp){const b=fp.b,id=b[11]&&b[11].id,cfg=BLD[id];if(!cfg)return
       else{const c=party[i]?shade(wallC,0.9):shade(wallC,0.95);if(party[i])fq(O,f,0,f.L,gy,gy+gfH+fh,0,c,TMt('plaster'));else{sideWindows(f,gy,gy+gfH,0,cfg,seed+i,c);sideWindows(f,gy+gfH,gy+gfH+fh,1,cfg,seed+i,c)}
         bx(O,f,f.L/2,0.1,gy+gfH+fh-0.12,f.L,0.2,0.22,H(cfg.trim),TMt('marble'))}}
     const top2=gy+gfH+fh;
+    // flat roof + plastered parapet with a marble coping on the outer edges of a (sub-)polygon R; inner[] = edges that touch another roof part (no parapet)
+    const flatPart=(R,y,inner,front2)=>{polyRoof(O,R,y,H('#d6d2ca'),TMt('flatroof','plaster'));const m=R.length;for(let k=0;k<m;k++){if(inner&&inner[k])continue;const f=FR(R[k],R[(k+1)%m],sg);if(f.L<0.05)continue;
+      if(front2&&front2[k]&&cfg.balus){railing(f,0.15,f.L-0.15,y,'balus',cfg,-0.05);continue}
+      fq(O,f,0,f.L,y,y+0.6,0,shade(wallC,0.95),TMt('plaster'));fq(O,f,0,f.L,y,y+0.6,-0.18,shade(wallC,0.85),TMt('plaster'),null,0,-1);hq(O,f,0,f.L,-0.18,0.03,y+0.6,false,MARBLE,TMt('marble'))}};
+    let pedF=null;
     if(cfg.roof==='hip')skirtRoof(ps,sg,top2,3.2,1.25,cfg.roofCol||'#b5573c');
-    else{polyRoof(O,ps,top2,H('#d6d2ca'),TMt('flatroof','plaster'));for(let i=0;i<n;i++){const f=E[i];if(f.L<0.05)continue;if(front.has(i)&&cfg.balus)railing(f,0.15,f.L-0.15,top2,'balus',cfg,-0.05);else{fq(O,f,0,f.L,top2,top2+0.6,0,shade(wallC,0.95),TMt('plaster'));fq(O,f,0,f.L,top2,top2+0.6,-0.18,shade(wallC,0.85),TMt('plaster'),null,0,-1);hq(O,f,0,f.L,-0.18,0.03,top2+0.6,false,MARBLE,TMt('marble'))}}}
-    if(cfg.pediment){const pd=cfg.pediment,f=E[pd.e];if(f){const s0=pd.s0,s1=Math.min(f.L,pd.s1),w=s1-s0,hgt=w*0.2,y=top2+0.12;const A=V(f,s0,0.18,y),B=V(f,s1,0.18,y),C=V(f,(s0+s1)/2,0.18,y+hgt);
+    else if(cfg.roof==='core'){
+      // neoclassical core = parallelogram ps[a],ps[k],ps[e],Q (front edge k->e carries the pediment); gable roof, ridge parallel to edge a-k, hip at the back
+      const [ia,ik,ie]=cfg.core,A=ps[ia],K=ps[ik],Ep=ps[ie],Q=[A[0]+Ep[0]-K[0],A[1]+Ep[1]-K[1]];const dl=Math.hypot(A[0]-K[0],A[1]-K[1]),ux=(A[0]-K[0])/dl,uz=(A[1]-K[1])/dl;
+      // where the core's east side, continued away from the front, meets the outline -> splits the rest into the Kassaveti part and the NW annex
+      let hit=null;for(let j=0;j<n;j++){if(j===ia||j===(ia-1+n)%n||j===ik||j===ie||j===(ie-1+n)%n)continue;const p=ps[j],q=ps[(j+1)%n];const ex=q[0]-p[0],ez=q[1]-p[1];const den=ux*ez-uz*ex;if(Math.abs(den)<1e-6)continue;
+        const t=((p[0]-Q[0])*ez-(p[1]-Q[1])*ex)/den,u=((p[0]-Q[0])*uz-(p[1]-Q[1])*ux)/den;if(t>-0.05&&u>=0&&u<=1&&(!hit||t<hit.t))hit={t,j,P:[Q[0]+ux*Math.max(0,t),Q[1]+uz*Math.max(0,t)]}}
+      if(hit){const rest=[],sl=[hit.P];for(let j=ie;;j=(j+1)%n){rest.push(ps[j]);if(j===hit.j)break}rest.push(hit.P,Q);for(let j=(hit.j+1)%n;;j=(j+1)%n){sl.push(ps[j]);if(j===ia)break}sl.push(Q);
+        const rin=rest.map((_,k)=>k>=rest.length-2);flatPart(rest,top2,rin,null);const sin=sl.map((_,k)=>k>=sl.length-2);flatPart(sl,top2,sin,null);
+        if(cfg.rooftop){// small white rooftop room + chimney on the annex (photo r11)
+          let cx2=0,cz2=0;for(const p of sl){cx2+=p[0];cz2+=p[1]}cx2/=sl.length;cz2/=sl.length;O.box(cx2,top2+1.2,cz2,2.6,2.4,2.2,Math.atan2(-uz,ux),H('#f0eee8'),RECT[TMt('plaster')]);
+          O.box(cx2,top2+2.45,cz2,2.8,0.1,2.4,Math.atan2(-uz,ux),MARBLE,RECT[TMt('marble')]);O.box(cx2+ux*1.0+1.2,top2+1.6,cz2+uz*1.0,0.5,3.2,0.5,Math.atan2(-uz,ux),H('#e9e4da'),RECT[TMt('plaster')])}}
+      else{KV.warn.push('core split failed');}
+      const fe=FR(K,Ep,sg),w=fe.L,D=dl,hp=(cfg.pediment&&cfg.pediment.h)||w*0.15,y=top2+0.12,c=w/2,ov=0.32,roofC=H(cfg.roofCol||'#b5573c'),tl=TT('tiles',T.white);
+      const EL0=V(fe,-ov,ov,y),ER0=V(fe,w+ov,ov,y),EL1=V(fe,-ov,-D,y),ER1=V(fe,w+ov,-D,y),R0=V(fe,c,ov,y+hp),R1=V(fe,c,-D+(c+ov),y+hp);
+      q3(O,EL0,R0,R1,EL1,[0,0],[c+ov,0],[c+ov,D],[0,D],roofC,tl,0,[0,1,0]);q3(O,R0,ER0,ER1,R1,[0,0],[c+ov,0],[c+ov,D],[0,D],roofC,tl,0,[0,1,0]);
+      t3(O,EL1,ER1,R1,[0,0],[w,0],[c,c],shade(roofC,0.97),tl,0,[0,1,0]);
+      // ridge + hip cappings
+      for(const [p,q] of[[R0,R1],[R1,EL1],[R1,ER1]]){const L2=Math.hypot(q[0]-p[0],q[2]-p[2]);const mx=(p[0]+q[0])/2,mz=(p[2]+q[2])/2,my=(p[1]+q[1])/2;O.box(mx,my+0.03,mz,0.22,0.12,Math.hypot(L2,q[1]-p[1]),Math.atan2(q[0]-p[0],q[2]-p[2]),shade(roofC,0.82),RECT[tl])}
+      // eave soffit + gutter along the long sides
+      for(const [p,q] of[[EL0,EL1],[ER0,ER1]]){const L2=Math.hypot(q[0]-p[0],q[2]-p[2]);O.box((p[0]+q[0])/2,y-0.06,(p[2]+q[2])/2,0.12,0.1,L2,Math.atan2(q[0]-p[0],q[2]-p[2]),H('#9a9690'),RECT[T.white])}
+      pedF=fe}
+    else flatPart(ps,top2,null,ps.map((_,i)=>front.has(i)));
+    if(cfg.pediment){const pd=cfg.pediment,f=pedF||E[pd.e];if(f){const s0=pd.s0,s1=Math.min(f.L,pd.s1),w=s1-s0,hgt=pd.h||w*0.2,y=top2+0.12;const A=V(f,s0,0.18,y),B=V(f,s1,0.18,y),C=V(f,(s0+s1)/2,0.18,y+hgt);
         t3(O,A,B,C,[s0,y],[s1,y],[(s0+s1)/2,y+hgt],H(pd.col),TMt('plaster'),0,[f.nx,0,f.nz]);
-        const g1=FR(P(f,s0-0.2,0.3),P(f,(s0+s1)/2,0.3),sg);// raking cornices
-        for(const [p0,p1] of[[[s0-0.25,y-0.05],[(s0+s1)/2,y+hgt+0.12]],[[(s0+s1)/2,y+hgt+0.12],[s1+0.25,y-0.05]]]){const a3=V(f,p0[0],0.34,p0[1]),b3=V(f,p1[0],0.34,p1[1]),a4=V(f,p0[0],0.34,p0[1]+0.22),b4=V(f,p1[0],0.34,p1[1]+0.22);
-          q3(O,a3,b3,b4,a4,[0,0],[1,0],[1,1],[0,1],H(cfg.trim),TMt('marble'),0,[f.nx,0,f.nz]);const a5=V(f,p0[0],-3.0,p0[1]+0.22),b5=V(f,p1[0],-3.0,p1[1]+0.22);q3(O,a4,b4,b5,a5,[0,0],[w,0],[w,3],[0,3],H(cfg.roofCol),TT('tiles',T.white),0,[0,1,0])}
-        // gable roof behind the pediment back into the hip
-        const D=V(f,(s0+s1)/2,-3.2,y+hgt);t3(O,A,C,V(f,s0,-3.2,y),[0,0],[1,0],[0,1],H(cfg.roofCol),TT('tiles',T.white),0,[0,1,0]);t3(O,B,C,V(f,s1,-3.2,y),[0,0],[1,0],[0,1],H(cfg.roofCol),TT('tiles',T.white),0,[0,1,0])}}
+        // raking cornices (front, top, soffit) meeting at the apex; a small acroterion block on the apex
+        for(const [p0,p1] of[[[s0-0.3,y-0.05],[(s0+s1)/2,y+hgt+0.12]],[[(s0+s1)/2,y+hgt+0.12],[s1+0.3,y-0.05]]]){const a3=V(f,p0[0],0.36,p0[1]),b3=V(f,p1[0],0.36,p1[1]),a4=V(f,p0[0],0.36,p0[1]+0.24),b4=V(f,p1[0],0.36,p1[1]+0.24);
+          q3(O,a3,b3,b4,a4,[0,0],[1,0],[1,1],[0,1],H(cfg.trim),TMt('marble'),0,[f.nx,0,f.nz]);const a6=V(f,p0[0],0.05,p0[1]+0.24),b6=V(f,p1[0],0.05,p1[1]+0.24);q3(O,a4,b4,b6,a6,[0,0],[1,0],[1,0.3],[0,0.3],H(cfg.trim),TMt('marble'),0,[0,1,0]);
+          const a7=V(f,p0[0],0.05,p0[1]),b7=V(f,p1[0],0.05,p1[1]);q3(O,a3,b3,b7,a7,[0,0],[1,0],[1,0.3],[0,0.3],shade(H(cfg.trim),0.8),TMt('marble'),0,[0,-1,0]);
+          const a8=V(f,p0[0],0.18,p0[1]-0.12),b8=V(f,p1[0],0.18,p1[1]-0.12);q3(O,a8,b8,b3,a3,[0,0],[1,0],[1,0.2],[0,0.2],shade(H(cfg.trim),0.92),TMt('marble'),0,[f.nx,0,f.nz])}
+        bx(O,f,(s0+s1)/2,0.2,y+hgt+0.3,0.35,0.3,0.3,H(cfg.trim),TMt('marble'))}}
   }else{
     // ---------- polykatoikia ----------
     const off=(e,k)=>{let d=[0,0,null];if(k>0&&front.has(e)){d=[0,cfg.dep||0,cfg.rail];if(cfg.setTop&&k===lv-1)d=[-cfg.setTop,cfg.dep||0,cfg.rail]}return d};
