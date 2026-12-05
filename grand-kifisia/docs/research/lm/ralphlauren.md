@@ -70,3 +70,24 @@ The courtyard paving, lamps and trees belong to the streets/ground agents.
 ## Known data conflicts (for data / interiors)
 - MAP.pois puts "Different Beast" (cafe) door at (167.84, 67.84) = in front of the RL bay window and "Da Vinci Gelato" at (162.46, 64.37) = on the RL stair landing.
   Both are really separate units in the Kassaveti 19 courtyard; their doors should not sit on the villa. The "Ralph Lauren Kifisia" door (165.11, 65.22) is correct (top of the steps).
+
+## v5–v8 (2026-12-04/05) — photo-match iterations (B1)
+Match images (ref | game, same camera as far as the fit allows): `docs/research/img/lm/ralphlauren/match_<n>.jpg` for photos 01, 02, 03, 0934 and the 2008 courtyard photo.
+Cameras: level "photo cameras" with general intrinsics (the photos are perspective-corrected), fitted by `tools/lm/ralphlauren/calib.py` from model points; the fit is
+ill-conditioned in depth (mostly one facade plane): the fitted cameras for 01 and 0934 land ≈ 2 m south of the game's street wall while the photos were taken just inside
+the courtyard, so the match cameras are moved ≈ 2–3 m forward with the focal length scaled to keep the facade framing (foregrounds differ slightly; the villa is what is compared).
+- **Stone**: procedural polygonal ("random rubble") honey limestone `rlStone` (seamless jittered Voronoi, 3 m tile, light lime joints, baked bevel, rust/cream patches);
+  v8 adds a warm grade because the game's sky ambient + grading turned it grey (v7 sample: game (189,182,172) vs photo 01 (173,154,136) on the sunlit gable).
+- **Dressed blocks** `rlQuoin` (drafted margin + pitched rock face) on every quoin, the arch voussoirs and the bay's banded rustication (`qbox`); v8: same colour family as the
+  wall (v7 bay piers read bright yellow (229,210,169) vs photo (144,124,105) in shade).
+- Bay display window: 6-pane fanlight, gold "RALPH LAUREN" on the glass (0934); night glow reduced (v7 blew out to white; photos 02/03 show the lit interior with mannequins).
+- Night up-lights ≈ 45 % weaker and narrower, frieze LED line 0.1 m (photos 02/03: soft warm grazing light, thin LED line).
+- East side: white marble plinth cladding below the sill band + two small black wall lanterns (photo 01); wider awnings (02/0934: ≈ 3.1 m RL, 2.7 m wing).
+- Shrubs: leaf-card shrubs (`rlShrub`) instead of plain blobs; rose clusters in the east bed.
+- Paving: the east-walkway ring shares the edge villa NE corner (177.9,48.2)–(179.3,47.2) with lm-starbucks' courtyard ring (ORDERS 12-05: continuous paving).
+- **West side stair** (from the 2008 courtyard photo `docs/research/img/shops/starbucks_01_courtyard_2008_REFONLY.jpg`, look-only): 4 white marble steps (≈ 1.15 m wide)
+  rising north along the west wall from just north of the SW corner to a landing (+0.64 m), white rendered parapet with a scrolled wrought-iron railing on the lane side,
+  a tall spear-topped iron gate hinged on the wall at the top step (open, as photographed), box balls in terracotta pots, and a navy blade sign "RALPH LAUREN" projecting
+  from the west wall further north (faces the courtyard). Interpretation: the photo shows the SW-corner quoins at its right edge with the sill band at ≈ 1 m above the landing,
+  so the stair is in the lane just north of the corner. lm-starbucks' camera fit for that photo fixed the camera position (only Starbucks points were fitted), so it does not
+  pin the stair; my courtyard-camera preview (`tools/lm/ralphlauren/preview.py`, tmp/pv_m08s.jpg) reproduces the photo's composition. Dimensions are estimates (no drawing).

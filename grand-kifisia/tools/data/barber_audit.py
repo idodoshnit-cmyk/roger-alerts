@@ -42,6 +42,19 @@ def add(name, addr, src, real, p, extra=''):
         if d is not None and d > 6: verdict += '; the sign is on the nearest street face of that building (%.0f m from the surveyed point: shop inside an arcade / upper floor)' % d
     else:
         verdict = 'VERIFIED address (%s)' % (p.get('posMethod') or 'census')
+    if same_st is False and real and p.get('b') is not None:      # r7: say why the sign is not on the address street
+        b_ = M['buildings'][p['b']]; co_ = unp(b_[10]); best_ = None
+        for ei_ in range(len(co_)):
+            try: f_ = b_[11]['fs'][ei_]
+            except Exception: f_ = -1
+            if f_ is None or f_ < 0 or sa(names[f_])[:6] != sa(st)[:6]: continue
+            a_, c_ = co_[ei_], co_[(ei_ + 1) % len(co_)]; dx_, dz_ = c_[0] - a_[0], c_[1] - a_[1]; L2_ = dx_ * dx_ + dz_ * dz_ or 1
+            u_ = max(0, min(1, ((real[0] - a_[0]) * dx_ + (real[1] - a_[1]) * dz_) / L2_)); dd_ = math.dist(real, (a_[0] + dx_ * u_, a_[1] + dz_ * u_))
+            if best_ is None or dd_ < best_: best_ = dd_
+        verdict += ('; its building b%s has a face on its address street %s only %.0f m from the surveyed point, so the sign stays on the face nearest the survey '
+                    '(OSM-surveyed position wins over the address tag)' % (p['b'], st, best_)) if best_ is not None else \
+                   ('; its building b%s has no face on its address street %s (the OSM addr tag names the plot\'s street; the surveyed point is inside b%s), so the sign is on the '
+                    'building\'s own street face' % (p['b'], st, p['b']))
     if p['bay'] == 'directory': verdict += ' — name on the building directory board'
     elif p['bay'] == 'plate': verdict += ' — door plate (upper floor)'
     rows.append((p['name'], addr or ('%s %s' % (p.get('street') or '', p.get('number') or '')).strip(), src, '%.1f, %.1f' % real if real else '-',

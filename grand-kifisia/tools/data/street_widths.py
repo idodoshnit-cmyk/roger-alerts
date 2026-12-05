@@ -33,14 +33,19 @@ for i, r in enumerate(M['roads']):
     if len(pts) < 2: continue
     roads.append(dict(i=i, ty=r[0], name=names[r[1]] if r[1] >= 0 else '', ow=r[2], w=r[3], foc=r[7], ls=LineString(pts)))
 rtree = STRtree([r['ls'] for r in roads])
-STJ = {}
+STJ = {}; SEG = {}       # r7: per-way research segments (segments[].osmWays + carriagewayM) are judged separately
 try:
-    for s in json.load(open(ROOT + '/gk3/data/streets.json'))['streets']: STJ.setdefault(s['name'], s)
+    for s in json.load(open(ROOT + '/gk3/data/streets.json'))['streets']:
+        STJ.setdefault(s['name'], s)
+        for g in s.get('segments', []) or []:
+            for w_ in g.get('osmWays', []) or []: SEG['w' + str(w_)] = dict(g, nameLatin=(s.get('nameLatin') or '') + ' ' + g.get('id', ''))
 except Exception: pass
 RX = M.get('roadx') or []
 res = collections.defaultdict(list)
 for r in roads:
     if r['ty'] > 5 or not r['name'] or not r['foc']: continue
+    wid_ = RX[r['i']].get('id') if r['i'] < len(RX) else None; key = r['name'] + (' [' + SEG[wid_]['id'] + ']' if wid_ in SEG else '')
+    if wid_ in SEG: STJ.setdefault(key, SEG[wid_])
     ls = r['ls']; L = ls.length
     for k in range(1, int(L // 8)):
         t = k * 8.0; c = ls.interpolate(t)
@@ -66,7 +71,7 @@ for r in roads:
             seg = LineString([(c.x + nx * sgn * 0.05, c.y + nz * sgn * 0.05), (c.x + nx * sgn * 30, c.y + nz * sgn * 30)]); hb = seg.intersection(BL)
             return c.distance(hb) if not hb.is_empty else None
         f1, f2 = fac(1), fac(-1)
-        res[r['name']].append(dict(x=round(c.x, 1), z=round(c.y, 1), kerb=round(e1 + e2, 2), off=round((e1 - e2) / 2, 2), w=r['w'], ty=r['ty'], facade=round(f1 + f2, 2) if f1 and f2 else None))
+        res[key].append(dict(x=round(c.x, 1), z=round(c.y, 1), kerb=round(e1 + e2, 2), off=round((e1 - e2) / 2, 2), w=r['w'], ty=r['ty'], facade=round(f1 + f2, 2) if f1 and f2 else None))
 out = []
 for n, S in sorted(res.items(), key=lambda kv: -len(kv[1])):
     k = [s['kerb'] for s in S]; w = [s['w'] for s in S]; off = [abs(s['off']) for s in S]

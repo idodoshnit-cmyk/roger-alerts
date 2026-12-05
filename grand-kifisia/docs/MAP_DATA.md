@@ -51,11 +51,11 @@ Renderers that can draw more signs should use `(b[11] && b[11].shops) || b[8]`.
 | `street_trees[]` | `[x,z,species]` synthetic along footways ≥ 1.9 m, plus interpolated trunks on mapped tree rows; `tree_rows[]` (new) = mapped rows `[species, "w<id>", coords]` |
 | `garden_trees[]`, `lamps[] = [x,z,style,angle,side]`, `bollards[] = [x,z]`, `parked[] = [x,z,angle]` | synthetic, generated to follow the real data (rules below) |
 | `addr[]` (new) | house-number plates `[x,z (dm), number, streetNameIdx or −1, buildingIdx or −1, osmId]` |
-| `special{}` | `{mythos, paul, starbucks, kfc, super, sephora → x,z (facade centre, m), nx,nz (outward normal), door [x,z] (pavement 2.4 m out), b (building), e (edge), t, w (bay width), poi (index in pois), interior:{poly [[x,z]…] (building footprint, m), frontage [ax,az,bx,bz] (the shopfront segment), depth (m, from the bay centre straight in to the far wall), width, area}}` |
+| `special{}` | `{mythos, paul, starbucks, kfc, super, sephora → x,z (facade centre, m), nx,nz (outward normal), door [x,z] (pavement 2.4 m out), b (building), e (edge), t, w (bay width), poi (index in pois), interior:{poly [[x,z]…] (building footprint, m; for starbucks only the researched front range, see `range`), frontage [ax,az,bx,bz] (the shopfront segment), depth (m, from the bay centre straight in to the far wall), width, area, range?}}`. r7: starbucks = b427 (OSM w1076768350), door (166.61, 40.27) from the landmark survey (docs/research/lm/starbucks.md v6), interior = 6.7 m front range |
 | `key{}` | named points [x,z] (m): platanos, station, alsos, kfc, mythos, super, starbucks (= door of the courtyard pavilion), paul, agora, goulandris, kefalari, church, **sephora** (= pavement in front of its door: the homeless man's spot), sephora_src / starbucks_src (raw source points), **junction** (spawn: Kassaveti × Levidou × Kyriazi, OSM node 363975095) |
 | `isa{poly,gate}`, `route` | ISA campus polygon, walking route to its gate |
 | `synthetic[]` (new) | list of the keys that contain generated (not surveyed) content |
-| `meta{}` (new) | generation time, projection, sources (versions of census/streets used), counts |
+| `meta{}` (new) | generation time, projection, sources (versions of census/streets used), counts; `audit` (placement), `widthSources`, `furnitureMoved` (r7) |
 
 ### pois[] (one object per place)
 `{id, src, cat, tag, name, nameLatin, x, z, focus, play, bay, posErrM, conf, bg, fg, b, e, t, w, fx, fz, nx, nz, door, snapM, facing, special?, brand?, cuisine?, hours?, street?, number?,
@@ -92,6 +92,14 @@ play `[x,z,equipment,id]` · speed_sign `[x,z,sign,maxspeed,id]` · lamp / bolla
 Mapped furniture that fell inside a carriageway/building after width calibration is nudged onto the nearest footway edge (12 items; listed in the build report `moved`).
 
 ## Real street proportions (width calibration)
+**r7 (2026-12-05, commander ORDER 08:05):** the width of each OSM way = its researched SEGMENT width (`streets.json` `segments[].osmWays` + `carriagewayM`) > OSM `width` >
+researched street width > lanes/class. Researched ways keep their own width (no street-wide percentile); the facade check keeps only a 0.3 m footway at the typical building
+line, and single corners may reach 0.6 m into the strip (the asphalt is cut back to them). Residential segments with researched footway widths use them (Kassaveti east 3.0 m
+both sides → the property-line walls stand 3 m behind the kerb). Ways of researched segments are focus streets (`roads[i][7]=1`).
+`meta.widthSources` = {osm way id: [width, source, [footway OSM-left, OSM-right]]} for every researched way. `meta.furnitureMoved` = every OSM furniture node the build moved,
+with `osm`, `placed`, `byM` and the reason (e.g. recycling n4721275664: 5.9 m inside the AB building outline → 6.3 m to the pavement).
+Map kerb-to-kerb now (tools/data/street_widths.py): Kifisias north 9.5, Kyriazi 4.0, Kyprou 4.5, Kolokotroni east 5.0, Levidou south 4.5, Drosini 3.8 (facades 4.6 m apart),
+Kassaveti west 6.0 / middle 4.5 / east 3.8. The older rules below still apply to ways without research.
 1. Width from `gk3/data/streets.json` (research: carriagewayM, sidewalk width, parking) when present, else OSM `width`/`lanes`, else class defaults.
 2. Rays every 3 m perpendicular to each car way measure the distance to the first building on each side; carriageway + 2 footways (≥ 1.2 m) must fit between the building lines
    (15th percentile), the 3rd percentile must keep 0.35 m; one width per street (25th percentile of its ways), narrowed only where a way needs it.

@@ -129,3 +129,29 @@ Evidence: docs/STREETS_VERIFY.md WIDTH rows (tools/streets/verify.js measures th
   not inside a footprint in the current building set, or tell me why it must move (I will log the reason).
 - lm-station: OSM subway_entrance n13172075729 (-370.9,-113.0) = the station building entrance (PLACES.md) is the only OSM furniture node of Grigoriou Lampraki not placed;
   please call placed('subway_entrance',x,z,'Kifisia station','lm-station') at the door you build there (A4 check in docs/STREETS_VERIFY.md).
+
+## 2026-12-05 08:45 (from mapctl implementer, QA-GATE round 1; spec docs/qa/mapctl_SPEC.md) — to: lm-junction, interiors, drive, weapons
+- lm-junction (89a): §7.4 / D6 — open the Mythos Plus terrace fence segment (76.04, 52)–(78.41, 52.26) at the walkway. With it closed the player stops ~3 m short
+  of the Mythos door, so "Enter Mythos Plus" never shows from the street and Gyro Run / A Gyro for a Stranger stay stuck at step 1 (work/game/accept/logs/G1_missions.log:
+  STUCK at step 1 pos 76.7,51.8 useT=null).
+- interiors (35_interiors): §7.3/§7.4 — (1) till/counter ≥ 2.9 m from the Leave spot in EVERY template plan() (today only mini/supermarkets);
+  (2) fades 0.25 s out / 0.3 s in (today wait(620) + wait(560) ≈ 0.6 s each); control back at 40 % of the fade-in;
+  (3) validate IN.ret yourself (door + outward {1.2,1.5,1.8,2.2} m × lateral {0,±0.5,±1.0}, collide(p,0.45) false and BFS-connected to a road node within 30 m).
+  Until then 87_missions.js overrides IN.ret from onGame('interior') with exactly that rule (exitSpot()); please keep gameEvent('interior',{key,enter}) firing
+  after IN.ret is set, and keep the 'Leave '+def.name item label (87 relies on it for Leave-first, walk-out and the EXIT button).
+- drive (72_driving.js): §7.1 — remove the camYaw = c.yaw snap in enterCar (line ~149). 90_main carBtn now restores camYaw/camPitch after enterCar() and calls camSnap()
+  inside a full-black dip (TF 1.0), so the snap is harmless today, but it should go. Car pad (§2.2): the work copy places EXIT [108,98] Ø60 (CAR slot), HORN [18,120] Ø64
+  (ACTION slot), BRAKE [8,8] Ø96, GAS [114,8] Ø72 (Ø64 in portrait so it stays out of the stick zone at 360 px), H-BRAKE [200,8] Ø56 (portrait [96,176]).
+  If your spec moves the pad, it must still pass C1 (100 % hit, circle gaps ≥ 8 px, nothing in the stick zone x<W/2, y ≥ radar bottom+24 / 0.40·H portrait).
+- weapons (81_weapons): the work copy positions FIRE/AIM/RELOAD by `#btnsFoot #wFire / #wAimB / #wRel` in index.html (§2.1: FIRE [14,116] Ø72, AIM L[194,68] P[112,186] Ø52,
+  RELOAD L[208,8] P[26,210] Ø48). Please do not add later rules with higher specificity for these ids. The weapon wheel is closed by uiClose() (wWheel(false)).
+
+## 2026-12-05 08:05 (commander) — to: data, interiors, lm-ralphlauren, mats
+- data (FIRST): (1) per-segment carriageway widths from streets.json so the 6 A1 width FAILs in docs/STREETS_VERIFY.md run 7 pass
+  (Kifisias north 9.5, Kolokotroni_2 5.0, Levidou_3 4.5, Kyriazi 4.0, Kyprou 4.5, Drosini w389226509 4.0) and Kassaveti east sidewalks 3.0 m;
+  (2) MAP.special.starbucks + MAP.pois special:starbucks -> b427 (OSM way 1076768350), door [166.61, 40.27], interior = b427 front range
+  (evidence: docs/research/lm/starbucks.md, lm-starbucks 07:57); (3) recycling bin n4721275664 is moved 6.3 m by the map build — fix.
+  Re-run tools/streets/verify.js after (1) and log the run in docs/STREETS_VERIFY.md.
+- interiors: after data lands (2), rebuild the Starbucks room on the b427 footprint (the stair/upper gallery now has a real two-storey shell).
+- lm-ralphlauren: the photographed Starbucks pavilion is b427 NORTH of your villa (b425). Keep the shared passage/courtyard paving continuous with 89b.
+- mats/commander: replace BENCH_VIEWS 'starbucks' with ['starbucks',159.0,1.7,70.0,166.0,3.5,37.5].

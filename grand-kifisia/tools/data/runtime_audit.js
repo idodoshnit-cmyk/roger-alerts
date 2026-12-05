@@ -21,8 +21,13 @@ const {launch}=require('../harness');const fs=require('fs');const [out,prefix,vj
       const meshH=o=>{if(!o)return null;o.updateMatrixWorld(true);const b=new THREE.Box3(),t=new THREE.Box3();let n=0;
         o.traverse(c=>{if(!c.isMesh||c.isSprite||!c.geometry)return;if(!c.geometry.boundingBox)c.geometry.computeBoundingBox();t.copy(c.geometry.boundingBox).applyMatrix4(c.matrixWorld);b.union(t);n++});
         return n?r(b.max.y-b.min.y):null};
-      try{R.player=meshH(ph&&ph.root)}catch(e){R.playerErr=String(e)}
-      R.npc=[];try{for(const n of NPCS.slice(0,60)){if(!n.h||!n.h.root)continue;R.npc.push({h:meshH(n.h.root),kid:!!(n.kid||n.child||(n.look&&n.look.kid)),name:n.name||'',scale:n.look&&n.look.height||null})}}catch(e){R.npcErr=String(e)}
+      // r7: stature = avatar model height (rb_people avatars[].h, metres) x root scale y. Mesh bounds are NOT valid for people: 60_people skins in the shader
+      // from quantised bind-pose data (the geometry bounding box is not the rendered body), so they are kept only as meshH for reference.
+      const stat=p=>{try{const a=p&&(p.av||(p.h&&p.h.av));const rt=p&&(p.root||(p.h&&p.h.root));return a&&a.h?r(a.h*(rt?rt.scale.y:1)):null}catch(e){return null}};
+      const ageOf=p=>{try{const a=p&&(p.av||(p.h&&p.h.av));return a?(a.age||''):''}catch(e){return ''}};
+      try{R.player=stat(ph);R.playerMesh=meshH(ph&&ph.root);R.playerAv=ph&&ph.av?{id:ph.look&&ph.look.av,h:ph.av.h,eye:ph.av.eye,hip:ph.av.hip,scale:r(ph.root.scale.y)}:null}catch(e){R.playerErr=String(e)}
+      R.npc=[];try{for(const n of NPCS.slice(0,80)){const P=n.h||n;if(!P||!P.root)continue;R.npc.push({h:stat(P),meshH:meshH(P.root),age:ageOf(P),kid:ageOf(P)==='child',name:n.name||'',scale:r(P.root.scale.y)})}}catch(e){R.npcErr=String(e)}
+      try{R.avatars=Object.entries(PPL.av||{}).map(([k,a])=>({k,h:a.h,eye:a.eye,age:a.age,sex:a.sex}))}catch(e){}
       // cars: type dimensions (+ measured near-mesh bounds when the type was set up)
       R.cars=[];try{for(const k in CARTYPES){const S=CARTYPES[k];const o={k,name:S.name,cls:S.cls,L:S.L,W:S.W,H:S.H,wb:S.wb};
         try{const m=typeof carMeshes!=='undefined'&&carMeshes[k];const g=m&&(m.near&&m.near.geometry||m.geometry||(m.near&&m.near.isGroup&&null));if(g){g.computeBoundingBox();const bb=g.boundingBox;o.meshL=r(bb.max.z-bb.min.z);o.meshW=r(bb.max.x-bb.min.x);o.meshH=r(bb.max.y-bb.min.y)}}catch(e){}

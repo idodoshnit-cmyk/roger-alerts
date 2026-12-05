@@ -383,7 +383,7 @@ function updateGrass(){const on=!GRASS.off&&Q.ao>0&&HF.ok===1&&HF.rt&&U.hfK.valu
    the average and the 5th-percentile frame rate, the pixel ratio the auto-resolution loop settled on, draw calls and triangles; the same table is
    in window.__bench and in the console. The preset is whatever the player chose ("auto" = High on desktops, Medium on phones). */
 const BENCH_VIEWS=[// [name, cam x, height above ground, z, look-at x, height, z]  (same numbers as work/mats/tmp/viewsV1.json)
-  ['spawn'],['junction',113,1.7,38,94,4,61],['kassaveti',90,1.7,57.5,20,3,51.5],['starbucks',171.5,1.7,69.4,158.25,3,66.55],
+  ['spawn'],['junction',113,1.7,38,94,4,61],['kassaveti',90,1.7,57.5,20,3,51.5],['starbucks',159.0,1.7,70.0,166.0,3.5,37.5]/* commander 2026-12-05 08:05: the photographed pavilion b427 */,
   ['platanos',-52.0,1.7,51.2,-70.2,2,38.8],['station',-355.2,1.7,-87.25,-375,2,-100.8],['alsos',-266.2,1.7,-53.9,-282.7,2,-65.2]];
 const BENCH={on:false,i:-1,t:0,dts:[],res:[],p0:null,auto:typeof location!=='undefined'&&/bench/.test(location.hash),wait:4};
 function gkBench(){if(BENCH.on)return;BENCH.on=true;BENCH.i=-1;BENCH.res=[];BENCH.p0={x:player.x,y:player.y,z:player.z};benchNext();

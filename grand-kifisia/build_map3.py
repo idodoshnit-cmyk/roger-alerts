@@ -153,9 +153,12 @@ DEFW = [13.0, 9.0, 7.5, 6.0, 5.0, 4.0, 6.0, 2.2, 2.0, 2.4]
 SURF = {'asphalt': 0, 'paving_stones': 1, 'sett': 1, 'cobblestone': 1, 'unhewn_cobblestone': 1, 'bricks': 2, 'concrete': 3,
         'concrete:plates': 3, 'paved': 0, 'gravel': 4, 'fine_gravel': 4, 'dirt': 4, 'ground': 4, 'compacted': 4, 'unpaved': 4, 'grass': 4}
 RSTREET = {}
+SEGW = {}           # OSM way id (str) -> research segment (streets.json streets[].segments[]: per-way carriagewayM / sidewalk widths)
 if STREETS:
     for s in STREETS.get('streets', []):
         if s.get('name'): RSTREET[s['name']] = s
+        for sg in s.get('segments', []) or []:
+            for w_ in sg.get('osmWays', []) or []: SEGW[str(w_)] = dict(sg, street=s.get('name'))
 def fnum(v):
     try: return float(str(v).replace(',', '.').split()[0])
     except Exception: return None
@@ -166,8 +169,12 @@ def park_tags(tg):
     r = tg.get('parking:right') or tg.get('parking:lane:right') or b
     f = lambda v: None if v is None else ('no' if v in ('no', 'no_parking', 'no_stopping', 'separate') else v)
     return f(l), f(r)
-def base_width(ty, tg, ow):
-    """carriageway width (kerb to kerb) before the facade-clearance check -> (metres, source)"""
+def base_width(ty, tg, ow, wid=None):
+    """carriageway width (kerb to kerb) before the facade-clearance check -> (metres, source).
+    r7 (ORDER 2026-12-05 08:05): the researched SEGMENT width of this OSM way wins (streets.json segments[].osmWays + carriagewayM, measured on
+    photos / aerials), then the OSM width tag, then the researched street width, then lanes/class."""
+    sg = SEGW.get(str(wid)) if wid is not None else None
+    if sg and fnum(sg.get('carriagewayM')) and ty <= 5: return fnum(sg['carriagewayM']), 'research:segment ' + str(sg.get('id'))
     w = fnum(tg.get('width'))
     if w and ty != 9: return w, 'tag:width'
     rs = RSTREET.get(tg.get('name', ''))
@@ -207,7 +214,7 @@ for wid, (refs, tg) in ways.items():
     if tg.get('area') == 'yes': continue
     ow = 1 if tg.get('oneway') in ('yes', '1', 'true') else (-1 if tg.get('oneway') == '-1' else 0)
     if hw in ('primary_link', 'secondary_link', 'tertiary_link') and 'oneway' not in tg: ow = 1
-    w, wsrc = base_width(ty, tg, ow != 0)
+    w, wsrc = base_width(ty, tg, ow != 0, wid)
     surf = SURF.get(tg.get('surface', ''), 4 if ty == 8 else 0)
     if ty in (6, 7) and 'surface' not in tg: surf = 3
     fw = tg.get('footway', '')
@@ -218,7 +225,7 @@ for wid, (refs, tg) in ways.items():
     rr = [r for r in refs if r in nodes]
     for vi, r in enumerate(rr): road_nodes.setdefault(r, []).append((ri, vi))
     roads.append(dict(id=wid, ty=ty, w=w, w0=w, wsrc=wsrc, surf=surf, name=tg.get('name', ''), ow=ow, side=side, hidden=hidden, tg=tg,
-                      pts=pts, refs=rr, ls=ls, infocus=ls.intersects(focus)))
+                      pts=pts, refs=rr, ls=ls, infocus=ls.intersects(focus) or (wid in SEGW and ty <= 5)))   # researched segments are always focus streets (Kassaveti east w742577734, r16)
 log('roads', len(roads))
 car_roads = [r for r in roads if r['ty'] <= 5 and not r['hidden']]
 ped_ways = [r for r in roads if r['ty'] in (6, 7, 8, 9) and not r['hidden']]
@@ -298,22 +305,25 @@ for r, (da, db) in zip(car_roads, cl):
     r['p3'] = [pct(d, 3) if np.isfinite(d).any() else None for d in (da, db)]          # nearest building corner
 # 1) width from tags/class, limited by the corridor: carriageway + 2 footways must fit between the building lines
 MIN_SW = 1.2
+MIN_SW_RES = 0.3     # r7: a RESEARCHED carriageway width (photo / aerial) is kept down to a 0.3 m footway at the typical building line (old narrow streets)
+PEN_RES = 0.6        # r7: ... and single building corners may reach up to 0.6 m into its strip: the asphalt is cut back to those facades locally
 def limit_w(r):
     w = r['w0']; a, b = r['p15']; lim = []
     minw = 2.6 if r['ty'] == 5 else 3.0
-    if a is not None and b is not None: lim.append(a + b - 2 * (MIN_SW if r['ty'] != 5 else 0.3))
+    msw = MIN_SW_RES if r['wsrc'].startswith('research') else MIN_SW
+    if a is not None and b is not None: lim.append(a + b - 2 * (msw if r['ty'] != 5 else 0.3))
     for v in (a, b):
-        if v is not None: lim.append(2 * (v - (MIN_SW if r['ty'] != 5 else 0.3)))
+        if v is not None: lim.append(2 * (v - (msw if r['ty'] != 5 else 0.3)))
     for v in r['p3']:
-        if v is not None: lim.append(2 * (v - 0.35))
+        if v is not None and msw is MIN_SW: lim.append(2 * (v - 0.35))       # researched widths: single corners are handled by the penetration test below
     if lim and min(lim) < w: return max(minw, min(lim)), True
     return w, False
 for r in car_roads:
     r['wown'], r['clamped'] = limit_w(r)
 # 2) one width per street (name+class+direction): the 25th percentile (by length) of its ways, narrowed further only where a way needs it
 groups = collections.defaultdict(list)
-for r in car_roads:
-    if r['name'] and r['ty'] <= 4: groups[(r['name'], r['ty'], r['ow'] != 0, r['tg'].get('lanes'))].append(r)
+for r in car_roads:      # r7: researched segments and researched streets keep their own width per way (no street-wide 25th percentile)
+    if r['name'] and r['ty'] <= 4 and not r['wsrc'].startswith('research'): groups[(r['name'], r['ty'], r['ow'] != 0, r['tg'].get('lanes'))].append(r)
 for g in groups.values():
     ws = sorted((r['wown'], r['ls'].length) for r in g); tot = sum(l for w, l in ws); acc = 0; wg = ws[0][0]
     for w, l in ws:
@@ -321,16 +331,26 @@ for g in groups.values():
         if acc >= tot * 0.25: wg = w; break
     for r in g: r['w'] = min(r['wown'], max(wg, 3.0)) if r['wown'] < r['w0'] or wg < r['w0'] else r['w0']
 for r in car_roads:
-    if not (r['name'] and r['ty'] <= 4): r['w'] = r['wown']
+    if not (r['name'] and r['ty'] <= 4) or r['wsrc'].startswith('research'): r['w'] = r['wown']
     if r['w'] < r['w0'] - 0.05: r['wsrc'] = r['wsrc'] + '+clearance'
     r['w'] = round(r['w'], 1)
 # 3) hard guarantee: no building inside a carriageway (shrink the offending way; report what remains)
 def strip(r, extra=0.0): return r['ls'].buffer(r['w'] / 2 + extra, cap_style='flat', join_style='round', resolution=6)
+def penetration(r, s):
+    """how deep (m) buildings reach into the carriageway strip s of road r (0 = clear)"""
+    it_ = buildings_union.intersection(s)
+    if it_.is_empty or it_.area <= 0.05: return 0.0
+    cs = shapely.get_coordinates(it_)
+    return float(r['w'] / 2 - shapely.distance(shapely.points(cs), r['ls']).min())
 bu_tree_hits = 0
 for it in range(12):
     bad = 0
     for r in car_roads:
         s = strip(r)
+        if r['wsrc'].startswith('research'):
+            if shapely.intersects(buildings_union, s) and penetration(r, s) > PEN_RES:
+                if r['w'] > 2.8: r['w'] = round(max(2.8, r['w'] - 0.2), 1); bad += 1; r['wsrc'] = r['wsrc'].replace('+clearance', '') + '+clearance'
+            continue
         if shapely.intersects(buildings_union, s) and buildings_union.intersection(s).area > 0.05:
             minw = 2.4 if r['ty'] == 5 else 2.8
             if r['w'] > minw: r['w'] = round(max(minw, r['w'] - 0.4), 1); bad += 1; r['wsrc'] = r['wsrc'].replace('+clearance', '') + '+clearance'
@@ -344,12 +364,31 @@ def default_sw(r):
     if r['center']: return 2.6
     return 2.0 if r['ty'] <= 3 else 1.5
 SW_MAX = 7.0
+def seg_sidewalks(r):
+    """researched footway widths of a RESIDENTIAL segment (streets.json sidewalkNorthM/SouthM/EastM/WestM) as (side A, side B), else None.
+    Side A normal = (-dz, dx): for a way heading east (dx > 0) A points south (+z); heading north (dz < 0) A points east (+x)."""
+    sg = SEGW.get(str(r['id']))
+    if not sg or sg.get('kind') != 'residential': return None
+    (x0, z0), (x1, z1) = r['pts'][0], r['pts'][-1]; dx, dz = x1 - x0, z1 - z0
+    if abs(dx) >= abs(dz):
+        sa, sb = ('sidewalkSouthM', 'sidewalkNorthM') if dx > 0 else ('sidewalkNorthM', 'sidewalkSouthM')
+    else:
+        sa, sb = ('sidewalkEastM', 'sidewalkWestM') if dz < 0 else ('sidewalkWestM', 'sidewalkEastM')
+    a, b = fnum(sg.get(sa)), fnum(sg.get(sb))
+    return (a, b) if (a or b) else None
 for r in car_roads:
     d = default_sw(r); sw = []
     for sidx in (0, 1):
         p = r['p15'][sidx]
         if p is None: sw.append(d)
         else: sw.append(round(min(SW_MAX, max(0.6, p - r['w'] / 2)), 1) if (p - r['w'] / 2) < SW_MAX + 2.5 else d)
+    ss = seg_sidewalks(r)
+    if ss:       # r7: the researched footway (photo r16: 3.0 m both sides, garden walls / railings at its back edge), never into a building
+        for sidx in (0, 1):
+            if ss[sidx]:
+                p = r['p15'][sidx]; v = ss[sidx] if p is None else min(ss[sidx], max(0.6, p - r['w'] / 2))
+                sw[sidx] = round(v, 1)
+        r['swsrc'] = 'research:segment ' + str(SEGW[str(r['id'])].get('id'))
     r['swA'], r['swB'] = sw                  # A = map-left (traveller's right), B = OSM left
 for r in roads:
     if 'swA' not in r: r['swA'] = r['swB'] = 0.0
@@ -1233,16 +1272,29 @@ def crosses_street(p, f):
         if main_roads[int(k)]['ls'].intersects(seg): return True
     return False
 ped_tree = STRtree([r['ls'] for r in roads if not r['hidden']]); ped_list = [r for r in roads if not r['hidden']]
+# r7: open ground reachable on foot = the space between buildings (closed where two outlines are < 1.2 m apart) that is connected to a street
+_open = context.difference(buildings_union.buffer(0.6, join_style='mitre'))
+_open_parts = [g for g in getattr(_open, 'geoms', [_open]) if g.geom_type == 'Polygon' and g.area > 4]
+_street_net = carriage.union(sidewalk) if 'sidewalk' in globals() else carriage
+_open_reach = [shapely.intersects(g, _street_net) for g in _open_parts]
+_open_tree = STRtree(_open_parts)
+log('open ground: %d parts, %d reachable from a street' % (len(_open_parts), sum(_open_reach)))
+def open_reachable(pt):
+    for j in _open_tree.query(pt):
+        if _open_reach[int(j)] and _open_parts[int(j)].contains(pt): return True
+    return False
 def courtyard_ok(bi, fx, fz, nx, nz, d):
     """a non-street edge may carry a surveyed shop only when the shop point is within 4 m of it and the edge faces open, walkable space
-    (no building 1.5-5 m in front of it) that a mapped way (passage, footway, street) reaches within 12 m: a real stoa / courtyard frontage"""
+    (no building 1.5-3 m in front of it) that a mapped way (passage, footway, street) reaches within 12 m, or (r7) that is open ground connected to a street
+    (arcade passages, gaps between detached blocks, open courtyards): a real stoa / courtyard frontage. Enclosed courtyards stay excluded."""
     if d > 4.0: return False
-    for k in (1.5, 3.0, 5.0):
+    for k in (1.5, 3.0):
         pt = Point(fx + nx * k, fz + nz * k)
         for j in btree.query(pt):
             if bpolys[int(j)][0].contains(pt): return False
     pt = Point(fx + nx * 3, fz + nz * 3)
-    return any(ped_list[int(j)]['ls'].distance(pt) < 12 for j in ped_tree.query(pt.buffer(12)))
+    if any(ped_list[int(j)]['ls'].distance(pt) < 12 for j in ped_tree.query(pt.buffer(12))): return True
+    return open_reachable(Point(fx + nx * 2.0, fz + nz * 2.0))
 def candidates(q, maxd=45.0):
     pt = Point(q['p']); out = []
     if 'force_b' in q:                     # researched building: its edges only; street-facing ones first, then the one nearest the source point
@@ -1331,7 +1383,10 @@ HARD_MIN = 2.4; SQUEEZE_MIN = 2.2; GAP = 0.3; FIRST_CAP = 5.0
 unplaced = []
 order = sorted(range(len(pois)), key=lambda i: (0 if pois[i].get('special') else 1, {'osm': 0, 'address': 0, 'census': 1, 'overture': 2}[pois[i]['src']], pois[i]['posErrM'], -pois[i]['conf']))
 # research overrides (docs/research/SHOPS.md action list): the shop stands in a courtyard, not on the street line -> explicit building + door side
-SPECIAL_FIX = {'starbucks': dict(osm='w1076768349', toward=(159.0, 66.0), why='SHOPS.md 1a: Starbucks = Kassaveti 19 courtyard pavilion (OSM way 1076768349), door on its SSE face toward the courtyard; b425 is Ralph Lauren')}
+SPECIAL_FIX = {'starbucks': dict(osm='w1076768350', at=(167.32, 38.04), toward=(166.61, 40.27), door=(166.61, 40.27), depth=6.7,
+                                why='docs/research/lm/starbucks.md v6 (2026-12-05, three photos fitted): Starbucks = Kassaveti 19 courtyard pavilion b427 (OSM way 1076768350), '
+                                    'front = its SSW edge (163.0,36.6)->(176.2,40.8), door bay 2.95-6.15 m from the west end (centre 167.32,38.04), door 166.61,40.27; '
+                                    'interior = the hipped front range (6.7 m deep, notch); b426 (w1076768349) is a separate one-storey unit, b425 is Ralph Lauren')}
 osm_bi = {b['osmid']: i for i, b in enumerate(out_b)}
 CENSUS_SHOPS = []
 for q in pois:     # Sephora (not in OSM): its verified address (Levidou 8, research SHOPS.md: EAST side) decides the side of the street
@@ -1340,7 +1395,7 @@ for q in pois:     # Sephora (not in OSM): its verified address (Levidou 8, rese
         if g_ and g_['side'] is not None: q['gside'] = (g_['road'], g_['side']); special_evidence['sephora']['address'] = dict(method=g_['method'], at=[r2(g_['p'][0]), r2(g_['p'][1])])
         elif parity_side(q):
             ps_ = parity_side(q); q['gside'] = (ps_[1], ps_[0]); special_evidence['sephora']['address'] = dict(method='house-number parity of Levidou (even side)', side=ps_[0])
-EXCL_CENSUS_B = {osm_bi.get('w1076768349'), osm_bi.get('w1076768348')} - {None}   # single-tenant: Starbucks pavilion, Ralph Lauren villa
+EXCL_CENSUS_B = {osm_bi.get('w1076768349'), osm_bi.get('w1076768350'), osm_bi.get('w1076768348')} - {None}   # single-tenant: Starbucks pavilion b427 + unit b426, Ralph Lauren villa
 CENSUS_SHOPS = []
 for i in order:
     q = pois[i]
@@ -1351,10 +1406,16 @@ for i in order:
         for ei in range(len(b['coords'])):
             a, c, nx, nz, Le = edge_geom(b, ei)
             if Le < 2.0: continue
-            m = ((a[0] + c[0]) / 2 + nx * 2, (a[1] + c[1]) / 2 + nz * 2); dd = math.dist(m, fx_['toward'])
-            if best is None or dd < best[0]: best = (dd, ei, Le)
+            if 'at' in fx_:      # exact researched bay centre: the edge it lies on, facing the door
+                seg_ = LineString([a, c]); dd = seg_.distance(Point(fx_['at'])) + (0 if (fx_['door'][0] - fx_['at'][0]) * nx + (fx_['door'][1] - fx_['at'][1]) * nz > 0 else 50)
+                u_ = min(1.0, max(0.0, seg_.project(Point(fx_['at'])) / Le))
+            else:
+                m = ((a[0] + c[0]) / 2 + nx * 2, (a[1] + c[1]) / 2 + nz * 2); dd = math.dist(m, fx_['toward']); u_ = 0.5
+            if best is None or dd < best[0]: best = (dd, ei, Le, u_)
         if best:
-            slots[(bi, best[1])].append(q); q['_e'] = (bi, best[1], 0.5, best[2], round(best[0], 1)); q['bay'] = 'shop'; q['p'] = fx_['toward']
+            slots[(bi, best[1])].append(q); q['_e'] = (bi, best[1], best[3], best[2], round(best[0], 1)); q['bay'] = 'shop'; q['p'] = fx_['toward']
+            if 'door' in fx_: q['_door'] = fx_['door']
+            if 'depth' in fx_: q['_depth'] = fx_['depth']
             special_evidence[q['special']]['override'] = fx_['why']; continue
     if q['src'] == 'census' and q['mode'] == 'shop': CENSUS_SHOPS.append(q); continue     # second pass, after the OSM bays are laid out
     cand = candidates(q, 12.0 if q['src'] in ('osm', 'address') and not q.get('special') else 45.0)
@@ -1490,6 +1551,7 @@ def finish(q):
     fx, fz = a[0] + (c[0] - a[0]) * t, a[1] + (c[1] - a[1]) * t
     dd = 2.4 if q.get('special') else 1.2
     q.update(b=bi, e=ei, t=round(t, 4), w=round(w, 2), fx=r2(fx), fz=r2(fz), nx=round(nx, 3), nz=round(nz, 3), door=[r2(fx + nx * dd), r2(fz + nz * dd)], snapM=round(d, 1))
+    if '_door' in q: q['door'] = [r2(q['_door'][0]), r2(q['_door'][1])]       # researched door spot (landmark survey)
     if b['fs'][ei] >= 0: q['facing'] = b['fs'][ei]
 for q in pois:
     if '_e' in q: finish(q)
@@ -1604,9 +1666,18 @@ for qi, q in enumerate(pois):
         inside = ray.intersection(b['poly'])
         seg = [g for g in getattr(inside, 'geoms', [inside]) if g.geom_type == 'LineString' and g.distance(Point(q['fx'], q['fz'])) < 0.5]
         depth = seg[0].length + 0.2 if seg else 0.0
+        ipoly = b['poly']; icoords = [[r2(x), r2(z)] for x, z in b['coords']]
+        if q.get('_depth'):      # the room is only the front range of the building (researched depth behind the front edge)
+            ex, ez = ux * 0.6, uz * 0.6; D = q['_depth']
+            band = Polygon([(a[0] - ex + nx * 0.5, a[1] - ez + nz * 0.5), (c[0] + ex + nx * 0.5, c[1] + ez + nz * 0.5), (c[0] + ex - nx * D, c[1] + ez - nz * D), (a[0] - ex - nx * D, a[1] - ez - nz * D)])
+            ip_ = b['poly'].intersection(band)
+            if ip_.geom_type == 'MultiPolygon': ip_ = max(ip_.geoms, key=lambda g: g.area)
+            if ip_.geom_type == 'Polygon' and ip_.area > 10:
+                ipoly = ip_.simplify(0.05); icoords = [[r2(x), r2(z)] for x, z in list(ipoly.exterior.coords)[:-1]]; depth = min(depth, D)
         special_out[q['special']] = dict(x=q['fx'], z=q['fz'], nx=q['nx'], nz=q['nz'], door=q['door'], b=q['b'], e=q['e'], t=q['t'], w=q['w'], poi=qi,
-                                         interior=dict(poly=[[r2(x), r2(z)] for x, z in b['coords']], frontage=[r2(fa[0]), r2(fa[1]), r2(fb[0]), r2(fb[1])], depth=round(depth, 1),
-                                                       width=q['w'], area=round(b['poly'].area)))
+                                         interior=dict(poly=icoords, frontage=[r2(fa[0]), r2(fa[1]), r2(fb[0]), r2(fb[1])], depth=round(depth, 1),
+                                                       width=q['w'], area=round(ipoly.area)))
+        if q.get('_depth'): special_out[q['special']]['interior']['range'] = 'front range %.1f m deep (of building area %d m2)' % (q['_depth'], round(b['poly'].area))
         special_evidence[q['special']].update(facade=[q['fx'], q['fz']], b=q['b'], building=b['osmid'], facing=names[q['facing']] if 'facing' in q else None, snapM=q['snapM'], bayW=q['w'], depth=round(depth, 1))
 log('specials placed', list(special_out))
 if 'sephora' in special_out:     # the raw source point lies in the street; key.sephora = the pavement in front of the real shopfront (homeless man's spot)
@@ -1788,7 +1859,12 @@ for kind in ('bench', 'basket', 'recycle', 'post_box', 'telephone', 'vending', '
         e = tgt.boundary.interpolate(tgt.boundary.project(pt)); dx, dz = e.x - pt.x, e.y - pt.y; l = math.hypot(dx, dz) or 1
         nx_, nz_ = e.x + dx / l * 0.45, e.y + dz / l * 0.45
         if carr_prep.contains(Point(nx_, nz_)) or shapely.contains_xy(buildings_union, nx_, nz_): continue
-        moved.append(dict(kind=kind, id=it[-1] if isinstance(it[-1], str) else '', frm=[it[0] / 10, it[1] / 10], to=[round(nx_, 1), round(nz_, 1)], by=round(l + 0.45, 2), why='in carriageway' if inc else 'in building'))
+        if inc: why_ = 'OSM point lies in the carriageway (%.1f m from the kerb) -> nearest footway edge' % l
+        else:
+            hb_ = [bpolys[int(j)] for j in btree.query(pt) if bpolys[int(j)][0].contains(pt)]
+            why_ = 'OSM point lies %.1f m inside the footprint of building %s%s (OSM outline) -> nearest point outside its walls' % (
+                l, hb_[0][3] if hb_ else '?', (' "' + hb_[0][1].get('name') + '"') if hb_ and hb_[0][1].get('name') else '')
+        moved.append(dict(kind=kind, id=it[-1] if isinstance(it[-1], str) else '', frm=[it[0] / 10, it[1] / 10], to=[round(nx_, 1), round(nz_, 1)], by=round(l + 0.45, 2), why=why_))
         it[0], it[1] = R(nx_), R(nz_)
 log({k: len(v) for k, v in props.items() if v}, 'moved', len(moved))
 seats = [[b[0], b[1], b[2], 0.45, 'bench', ''] for b in props['bench']]
@@ -2102,6 +2178,9 @@ data['meta']['audit'] = dict(rules='docs/research/PLACEMENT_AUDIT.md section C: 
     overtureNotBuilt=len(OV_UNBUILT), overtureUnbuilt=[dict(id=q['id'], name=q['name'], addr=q.get('ov_addr', ''), x=r2(q['p'][0]), z=r2(q['p'][1]), conf=q['conf']) for q in OV_UNBUILT if fprep.contains(Point(q['p']))],
     censusUnbuilt=[dict(id=x['id'], name=x['name'], street=x.get('street'), number=x.get('number'), tier=x.get('tier'), x=x['x'], z=x['z'], why=x['why']) for x in CS_UNBUILT] + [dict(id=q.get('census'), name=q['name'], street=q.get('street'), number=q.get('number'), tier=q.get('tier'), x=r2(q['p'][0]), z=r2(q['p'][1]), why=q.get('why')) for q in UNBUILT_POIS],
     duplicatesMerged=DUP_MERGED, directoryBecauseEdgeFull=SQUEEZED, censusSaysClosedOsmKept=CS_CLOSED_OSM)
+# r7: every OSM street-furniture node the build had to move (A4 verification logs the reason), and the per-way width source (A1)
+data['meta']['furnitureMoved'] = [dict(kind=m['kind'], id=m['id'], osm=m['frm'], placed=m['to'], byM=m['by'], why=m['why']) for m in moved]
+data['meta']['widthSources'] = {r['id']: [r['w'], r['wsrc'], [r['swB'], r['swA']]] for r in car_roads if r['wsrc'].startswith('research') or r['id'] in SEGW}
 s = json.dumps(data, separators=(',', ':'), ensure_ascii=False)
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 tmp = OUT + '.tmp'; open(tmp, 'w').write(s); json.load(open(tmp)); os.replace(tmp, OUT)

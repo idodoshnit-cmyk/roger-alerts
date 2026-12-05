@@ -24,13 +24,13 @@ const isGreek=s=>/[Ͱ-Ͽ]/.test(s||'');
    shadow cascade (0 = single cascade), dist: view distance (m), trees: garden tree density, real: realistic characters,
    tex: material layer size, ntex: normal-map layer size (0 = no normal mapping), aniso: anisotropic filtering, aa: multisampling (also SETTINGS.aa=false). */
 const SETTINGS=Object.assign({q:'auto',fps:false},store.get('settings',{}));
-const QP={low:{pr:0.7,sh:0,sh2:0,shN:40,shF:0,dist:170,trees:0.45,real:4,tex:256,ntex:0,aniso:2,aa:false,ao:0,bloom:0,prMin:0.6,fpsLo:28},
-  medium:{pr:1.0,sh:1024,sh2:1024,shN:30,shF:125,dist:240,trees:0.75,real:8,tex:512,ntex:256,aniso:4,aa:true,ao:1,bloom:1,prMin:0.75,fpsLo:30},
-  high:{pr:1.5,sh:2048,sh2:2048,shN:36,shF:150,dist:320,trees:1,real:14,tex:512,ntex:512,aniso:8,aa:true,ao:2,bloom:1,prMin:0.8,fpsLo:40}};
-/* ao: height-field ambient occlusion (0 off, 1 = 512² over 160 m, 2 = 1024² over 256 m, two radii), bloom: soft glow of bright light (82_sky.js).
+const QP={low:{pr:0.7,sh:0,sh2:0,shN:40,shF:0,dist:170,trees:0.45,real:4,tex:256,ntex:0,texMB:60,aniso:2,aa:false,ao:0,bloom:0,prMin:0.6,fpsLo:28},
+  medium:{pr:1.0,sh:1024,sh2:1024,shN:30,shF:125,dist:240,trees:0.75,real:8,tex:512,ntex:256,texMB:150,aniso:4,aa:true,ao:1,bloom:1,prMin:0.75,fpsLo:30},
+  high:{pr:1.5,sh:2048,sh2:2048,shN:36,shF:150,dist:320,trees:1,real:14,tex:512,ntex:512,texMB:320,aniso:8,aa:true,ao:2,ssao:1,bloom:1,prMin:0.8,fpsLo:40}};
+/* ao: height-field ambient occlusion (0 off, 1 = 512² over 160 m, 2 = 1024² over 256 m, two radii), ssao: screen-space contact AO (high only; SETTINGS.ssao=false turns it off), bloom: soft glow of bright light (82_sky.js).
    prMin/fpsLo: the auto-resolution loop in 90_main.js lowers the pixel ratio down to prMin while the frame rate is below fpsLo. */
 /* phones render at CSS resolution (pr 1.0), where 384² layers are indistinguishable from 512² beyond ~2 m but take 44 % less GPU memory */
-const MOBILE=typeof matchMedia==='function'&&matchMedia('(pointer:coarse)').matches;if(MOBILE)QP.medium.tex=384;
+const MOBILE=(typeof matchMedia==='function'&&matchMedia('(pointer:coarse)').matches)||SETTINGS.phone===true;/* SETTINGS.phone (localStorage gk2_settings {"phone":true}): test the phone preset on a desktop */if(MOBILE){QP.medium.tex=384;QP.medium.texMB=125;QP.medium.shEvery=2}
 /* "auto" quality: High on desktops/laptops, Medium on phones and tablets (82_sky.js steps an auto preset down at run time if the frame rate stays low) */
 function autoQ(){return MOBILE?'medium':'high'}
 let Q=QP[SETTINGS.q==='auto'?autoQ():SETTINGS.q]||QP.medium;
@@ -41,12 +41,31 @@ catch(e){$('loadTxt').textContent='This device could not start 3D graphics (WebG
 const GL2=renderer.capabilities.isWebGL2;
 if(!GL2)$('loadTxt').textContent='This browser has no WebGL 2, which the game needs. Please update your browser or try another device.';
 renderer.outputEncoding=THREE.sRGBEncoding;
-renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=0.6;
-/* colour grade applied inside ACES tone mapping (all lit materials): +6 % saturation, slightly cool shadows and warm highlights — the Athens summer look */
-(function(){const C=THREE.ShaderChunk,s=C.tonemapping_pars_fragment,k='color = ACESOutputMat * color;';const i=s.indexOf(k);
-  if(i>0)C.tonemapping_pars_fragment=s.slice(0,i+k.length)+`
+/* Tone mapping: a PHOTOGRAPHIC curve (CustomToneMapping) instead of three's ACES fit. The ACES fit has a very strong toe (it maps 0.05 → 0.013, 0.33 → 0.24),
+   which crushed every shadow to near-black and over-saturated colours: the "CG look". This curve is what a camera does: straight (slope .92) up to 0.25,
+   then a smooth exponential shoulder towards white, and only a tiny toe; per channel, so very bright warm light desaturates as on film.
+   Same exposure scale as before (x · exposure / 0.6), so 82_sky.js KEY.expo keeps its meaning. Measured targets (photo r16, Kassaveti): sunlit asphalt sRGB ≈ 140,
+   asphalt in shade ≈ 58, sunlit white plaster ≈ 245 (A/B test 2026-12-05: work/mats/shots/t1_*). toneMappingExposure ≥ 10 selects an A/B variant (10 + e: the old ACES fit, 20 + e: curve with a stronger toe). */
+renderer.toneMapping=THREE.CustomToneMapping;renderer.toneMappingExposure=0.6;
+(function(){const C=THREE.ShaderChunk,s=C.tonemapping_pars_fragment,k='vec3 CustomToneMapping( vec3 color ) { return color; }';
+  if(s.indexOf(k)<0){console.warn('tone curve patch not applied');renderer.toneMapping=THREE.ACESFilmicToneMapping;return}
+  C.tonemapping_pars_fragment=s.replace(k,`vec3 gkCurve( vec3 x, float k, float sl, float t ) {
+	x = max( x, 0.0 ); float ky = sl * k;
+	vec3 y = mix( x * sl, 1.0 - ( 1.0 - ky ) * exp( - ( x - k ) * sl / ( 1.0 - ky ) ), step( k, x ) );
+	return y * y / ( y + t ); }
+vec3 CustomToneMapping( vec3 color ) {
+	float gkE = toneMappingExposure; float gkV = floor( gkE / 10.0 ); gkE -= gkV * 10.0;
+	if ( gkV == 1.0 ) return ACESFilmicToneMapping( color * gkE / toneMappingExposure );
+	color *= gkE / 0.6;
+	color = gkV == 2.0 ? gkCurve( color, 0.25, 0.92, 0.025 ) : gkCurve( color, 0.25, 0.92, 0.01 );
+	float gkL = dot( color, vec3( 0.2126, 0.7152, 0.0722 ) );
+	color *= mix( vec3( 0.985, 1.0, 1.02 ), vec3( 1.015, 1.0, 0.98 ), smoothstep( 0.03, 0.6, gkL ) );
+	return saturate( color ); }`);
+  /* the old ACES path (variant 1) keeps its grade: +6 % saturation, cool shadows, warm highlights */
+  const s2=C.tonemapping_pars_fragment,k2='color = ACESOutputMat * color;',i=s2.indexOf(k2);
+  if(i>0)C.tonemapping_pars_fragment=s2.slice(0,i+k2.length)+`
 	color = max( color, 0.0 ); { float gkL = dot( color, vec3( 0.2126, 0.7152, 0.0722 ) ); color = mix( vec3( gkL ), color, 1.06 );
-	color *= mix( vec3( 0.975, 1.0, 1.035 ), vec3( 1.03, 1.0, 0.96 ), smoothstep( 0.02, 0.5, gkL ) ); }`+s.slice(i+k.length);else console.warn('grade patch not applied')})();
+	color *= mix( vec3( 0.975, 1.0, 1.035 ), vec3( 1.03, 1.0, 0.96 ), smoothstep( 0.02, 0.5, gkL ) ); }`+s2.slice(i+k2.length)})();
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 const scene=new THREE.Scene();
 const camera=new THREE.PerspectiveCamera(60,1,0.3,900);
@@ -104,7 +123,8 @@ const sun2=new THREE.DirectionalLight(0xffffff,0);sun2.castShadow=true;sun2.shad
 /* uniforms shared by the world material and the sky (10_atlas.js, 82_sky.js) */
 const U={night:{value:0},time:{value:0},noiseL:{value:0},lamp:{value:null},lampR:{value:new THREE.Vector4(0,0,1,1)},lampH:{value:new THREE.Vector2(0,1)},lampC:{value:new THREE.Color(0,0,0)},shopC:{value:new THREE.Color(0,0,0)},
   skyZ:{value:new THREE.Color(0.1,0.2,0.5)},skyH:{value:new THREE.Color(0.5,0.6,0.8)},skyG:{value:new THREE.Color(0.1,0.1,0.1)},fogSun:{value:new THREE.Vector4(1,1,1,0)},sunXZ:{value:new THREE.Vector2(1,0)},haze:{value:0.0005},glowC:{value:new THREE.Color(0,0,0)},wind:{value:new THREE.Vector3(0.8,0.6,0.07)},
-  hf:{value:null},hfR:{value:new THREE.Vector4(0,0,0.001,0)},hfK:{value:new THREE.Vector4(0,4,0,0)}};
+  hf:{value:null},hfR:{value:new THREE.Vector4(0,0,0.001,0)},hfK:{value:new THREE.Vector4(0,4,0,0)},
+  ssao:{value:null},ssaoR:{value:new THREE.Vector4(0,0,1,0)}};/* ssao: screen-space AO buffer (82_sky.js SAO), ssaoR = (1/buffer w, 1/buffer h, strength, on) */
 let pixelRatio=Math.min(window.devicePixelRatio||1,Q.pr);
 function applyQuality(){renderer.setPixelRatio(pixelRatio);const on=Q.sh>0;sun.castShadow=on;sun2.visible=on&&Q.sh2>0;
   for(const [l,size,half] of [[sun,Q.sh,Q.shN||55],[sun2,Q.sh2||0,Q.shF||125]]){if(!size)continue;l.shadow.mapSize.set(size,size);if(l.shadow.map){l.shadow.map.dispose();l.shadow.map=null}
@@ -137,7 +157,13 @@ class GB{constructor(){this.p=[];this.n=[];this.u=[];this.c=[];this.r=[];this.g=
     for(let i=0;i<n*3;i++){nor[i]=Math.round(clamp(this.n[i],-1,1)*127);col[i]=Math.round(clamp(this.c[i],0,1)*255)}for(let i=0;i<n*4;i++)rc[i]=Math.round(clamp(this.r[i],0,1)*65535);for(let i=0;i<n;i++)gl[i]=Math.round(clamp(this.g[i],0,1)*255);
     g.setAttribute('position',new THREE.Float32BufferAttribute(this.p,3));g.setAttribute('normal',new THREE.BufferAttribute(nor,3,true));g.setAttribute('uv',new THREE.Float32BufferAttribute(this.u,2));
     g.setAttribute('color',new THREE.BufferAttribute(col,3,true));g.setAttribute('aRect',new THREE.BufferAttribute(rc,4,true));g.setAttribute('aGlow',new THREE.BufferAttribute(gl,1,true));
+    /* leaf cards (4 vertices o..o+3, indices o,o+1,o+2,o,o+2,o+3, tile flagged in GB.card by 10_atlas.js): corner tag aCard (64 = 0, 192 = 1) for the
+       clump outline of MAT.leaf (GK_LEAF); only geometries that hold leaf tiles get the attribute, everything else is unchanged */
+    {const I=this.i,R=this.r;let cd=null;for(let v=0;v<n;v++)if(GB.card[Math.round(R[v*4]*255)]){cd=new Uint8Array(n*2);break}
+     if(cd){for(let j=0;j+5<I.length;){const o=I[j];if(I[j+1]===o+1&&I[j+2]===o+2&&I[j+3]===o&&I[j+4]===o+2&&I[j+5]===o+3&&GB.card[Math.round(R[o*4]*255)]){cd.set([64,64,192,64,192,192,64,192],o*2);j+=6}else j+=3}
+       g.setAttribute('aCard',new THREE.BufferAttribute(cd,2,true))}}
     g.setIndex(new THREE.BufferAttribute(n>65535?new Uint32Array(this.i):new Uint16Array(this.i),1));g.computeBoundingSphere();this.p=this.n=this.u=this.c=this.r=this.g=this.i=null;return g}}
+GB.card=new Uint8Array(256);/* tile id -> 1 for foliage-card layers (set by 10_atlas.js) */
 const hexc=h=>{const c=new THREE.Color(h);return[c.r,c.g,c.b]};
 const C1=[1,1,1];
 function shade(c,f){return[c[0]*f,c[1]*f,c[2]*f]}

@@ -193,3 +193,13 @@
   card borders on crowns (cards are windows into a tileable foliage photo; deep mips = dithered uniform square). WRITTEN (copy, untested): GB.build() tags leaf-card corners
   (attribute aCard, only on geometries with leaf tiles, GB.card[] set by 10_atlas for leaves/leafPine/leafCypress/leafOlive/leafOrange, not palm), GK_LEAF clump mask
   (rounded-square + noise outline) multiplies the cut alpha. Runs p4 (phone A/B vs m4) + l1 (High, crownUp/trunk/kassaveti/platanos/alsos).
+- 07:50 leaf debugging (phone Platanos): clump mask removed the straight card borders (p4) but the pale veil stayed; debug views d1/d2 (GK_DBGL 1-5: coverage 1,
+  texel + vertex colour normal) and d3 (sun off -> region dark saturated green; hemi off -> unchanged) => Blinn-Phong grazing Fresnel specular on fake leaf normals.
+  GK_LEAF specularStrength 0.2 (p6: region sat .14 -> .29, veil gone). Also leaf normals mirrored by view component when facing away (underside not lit like top).
+  l3 (High, 7 views) + p6 (phone) 0 errors.
+- 07:55 **INTEGRATED v17** (10_atlas.js + 00_core.js GB.build() via sync_core.py): leaf clump outline (aCard), leaf specular 0.2, back-side leaf normals, GK_DBGL debug views.
+  MAIN checks m5 (phone) + m6 (High C1 + gold/dusk/night) running.
+- 08:00 MAIN m5 (phone 4 views) + m6 (High, C1 + gold/dusk/night) 0 errors; sheet docs/img/mats/c1_m6.jpg. State: main == copy for js/10_atlas.js, js/82_sky.js, tex/,
+  00_core.js renderer block + GB.build(). ORDERS.md unchanged since 02:31 (nothing new for mats). NEXT ideas: same clump outline for leaf shadows (cutDepthMat still
+  casts square card shadows), cloud shadows on the ground, redPav use by streets.
+- 08:15 order (commander 08:05): BENCH_VIEWS starbucks -> [159.0,1.7,70.0,166.0,3.5,37.5]; s7 (High) + s8 (phone) 0 errors; **INTEGRATED** 82_sky.js. Docs + ORDERS_DONE updated.

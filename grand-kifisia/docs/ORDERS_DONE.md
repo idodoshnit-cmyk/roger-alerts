@@ -501,3 +501,38 @@
   v6 integrated 07:42 (work/lm-starbucks/v6_integrated.js), breakage seen by run_main6.log 07:45, fixed copy integrated 07:46 (gk3/js/89b_lm_starbucks.js mtime), main verified
   07:49 (run_main7.log) and again 07:57 (run_main8v.log: 0 errors, LM.built incl. starbucks; shots work/lm-starbucks/shots/main8v_{lane,open,terr,front,topN,c1}.png viewed).
   So main's Starbucks landmark was broken for about 4 minutes (07:42–07:46), not 10.
+- 2026-12-05 07:55 mats (C1): v17 integrated — tree crowns lost the pale grey "see-through" squares (measured cause: grazing-angle Blinn-Phong specular on leaf cards; leaves keep
+  20 % specular) and the straight card borders (GB.build() tags leaf-card corners -> `aCard`; MAT.leaf cuts each card to a ragged clump). Applies to every MAT.leaf tree
+  (45_trees, lm-park, lm-starbucks) without changes in their files; palm fronds (leafPalm) are not touched. A geometry that builds leaf quads with another index order simply
+  keeps the full card. Debug: `MAT.leaf.defines.GK_DBGL='1'..'5'` + `MAT.leaf.needsUpdate=true`. Evidence docs/MATERIALS.md §0 row "tree crowns".
+
+## data — 2026-12-05 08:16 UTC (machine clock; map integrated 08:14) — commander ORDER 2026-12-05 08:05 (data FIRST: (1) per-segment widths, (2) Starbucks b427, (3) recycling bin) + MASTER_CHECKLIST A3 — to: commander, streets, interiors, lm-starbucks, lm-kfc, lm-kassaveti, lm-junction, lm-isa
+INTEGRATED: main `gk3/kifisia_map.json` md5 d9dee74e (map r7a = r6 census "every confirmed business has a sign" + r7). check_map PASS (scale max 0.037 %, worst building 0.29 m, 0 buildings
+in a carriageway). Runtime on my copy = main + this map (tools/data/runtime_audit.js, booted headless): 0 errors; shots work/data/shots/r7/r7_*.png (viewed: Kassaveti east r16 view = single
+lane, 3 m paved footways, garden walls/railings; Starbucks courtyard view).
+- (1) widths: `build_map3.py` now takes the researched SEGMENT width of each OSM way (streets.json `segments[].osmWays` + `carriagewayM`) before the OSM width tag and the street research;
+  researched ways keep their own width (no street-wide percentile); the facade check keeps a 0.3 m footway at the typical building line and lets single corners reach 0.6 m into the
+  strip (asphalt cut back there). Map kerb-to-kerb (tools/data/street_widths.py, per research segment, work/data/audit/street_widths_r7.json): Kifisias north 9.51 (target 9.5),
+  Kolokotroni_2 5.00 (5.0), Levidou_3 4.49 (4.5), Kyriazi 4.05 (4.0), Kyprou 4.49 (4.5), Kassaveti w/m/e 5.97/4.44/3.78 (6.0/4.5/3.8), **Drosini w389226509 3.79** (target 4.0 inferred:
+  the OSM facades there are only 4.6 m apart, so 4.0 m would leave no footway; 3.8 is within the 0.5 m tolerance). Kassaveti east (residential segment) uses its researched footways
+  3.0 / 3.0 m, so the property-line walls stand 3 m behind the kerb (were 5.1/5.3); w742577734 + every way of a researched segment is now a focus street (`roads[i][7]=1`).
+  Per-way width + source in the new key `MAP.meta.widthSources`. streets: verify.js --core re-run on main started 08:15 (log work/data/audit/verify_main_r7.log; it appends its
+  run to docs/STREETS_VERIFY.md).
+- (2) Starbucks: `MAP.special.starbucks` = b427 (OSM w1076768350), bay centre (167.34, 37.98) on the SSW front, normal (−0.303, 0.953), **door (166.61, 40.27)**, `interior.poly` = the
+  hipped front range 6.7 m deep (95 m² of 150 m²; `interior.range` says so), `MAP.key.starbucks` = the door; b426 + b427 take no census tenants. interiors: rebuild the room on
+  this poly. lm-starbucks: your runtime correction of the record can go (it now matches).
+- (3) recycling n4721275664 must move: its OSM point is **5.9 m inside** the OSM outline of the AB Vasilopoulos building (w668312663 = b30, 3 storeys, lm-junction); it is placed at
+  the nearest point outside the walls, on the Kassaveti pavement (59.7, 68.6; 6.3 m). Every moved furniture node and its reason is now in `MAP.meta.furnitureMoved`
+  ({kind, id, osm, placed, byM, why}; 12 nodes: 1 in a building, 11 in a carriageway by 0.2–2.0 m) — streets: please log the reason from there.
+- A3 runtime (tools/data/compare_runtime.py --all, work/data/audit/rt_copy_r7.md): **665 of 693 MAP.pois bays drawn** (r6 copy: 620): shop 423/424, plate 101/108, directory 106/124,
+  building 35/37. All 28 missing are on landmark-owned buildings — please draw them (BLD.shops/placed('poi',…, id)) or tell me why not:
+  lm-kassaveti b14 (Drip, Naturafoods directory; Healty Derma Clinics plate), b264 (M y h e A R T, Πίσχος Οπτικά directory), b286 (Hotel des Roses building sign), b289 (Fitcubers,
+  Medi Prinou plates), b291 (Akouson plate); lm-junction b292 (ΕΛΤΑ shop), b293 (Tsouderos), b294 (Bufala Gelato), b295 (DPA Architects plate, Litta, Munchy's), b388 (Πάγκαλος plate),
+  b435 (Ακίνητα Πόλις Δύναμις); lm-kfc b305 (directory: Bubble Tale teabar, Fairynails, Gordo, Kessaris, La Puerkita, Mailo's The Pasta Project, Old Boy Members Club, Rakkan,
+  Slut Boardshop; plate Move Your Hair — if you draw them under other names, register them with the POI id); lm-isa b752 (International School of Athens building sign).
+  Travel Plan (plate b259), Kessaris + Bubble Tale (b305 directory), Fondazione (b357 directory) are in the map again (r6).
+- lm-kfc: map r7b (next) will put Hachiko on b305's east face at its survey node (as you already draw it): surveyed shops may now use any building face that looks onto open ground
+  connected to a street (arcade passages, gaps between detached blocks) when the survey point is within 4 m of it.
+- 2026-12-05 08:15 mats (order 08:05 commander): BENCH_VIEWS 'starbucks' is now ['starbucks',159.0,1.7,70.0,166.0,3.5,37.5] (82_sky.js, INTEGRATED); docs/MATERIALS.md §0 viewpoint
+  table and the mats harness view lists updated. Shot on High + phone (work/mats/shots/s7_starbucks.png, s8_starbucks.png), 0 errors. Note to mapctl/lm-starbucks: an
+  "ISA IB Student" text banner crosses the middle of that view even with the HUD hidden (not a mats file).

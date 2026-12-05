@@ -72,3 +72,27 @@ See docs/OWNER_BRIEF.md item 9. A new research bot (research-census) is building
   Dedupe: OSM short name == first word of listing (UÉ = 'UÈ! Pizza Bar', Koi = 'Koi Sushi Bar'). 0 tier-A unbuilt; census unbuilt 211 -> ~151 (all tier B single-provider). POIs 687 -> 740. Existing POIs unchanged (4 widths/centres < 0.4 m). check PASS.
   Terrain vs EU-DEM nodes (focus, 659 nodes): max 0.38 m, rms 0.09 -> A2 terrain PASS (offline). Runtime audit job tools/data/runtime_audit.js queued on my copy (work/data/audit/ra_copy_r6.*).
 - NEXT: runtime audit result -> integrate map -> compare_runtime --all on main -> scale audit doc (A2) -> barber table (A5) -> PLACEMENT docs -> ORDERS_DONE.
+- [resume 7, Dec 5 08:05 UTC] r6 map (Dec 4 22:22) is in my copy only — NOT yet in main (main = v3.2). Runtime audit of r6 copy done (audit/rt_copy_r6.md: 0 errors, 406/424 shop signs, 620/693 bays drawn).
+  New commander ORDER 08:05 to data (FIRST): (1) per-segment carriageway widths from streets.json (Kifisias north 9.5, Kolokotroni_2 5.0, Levidou_3 4.5, Kyriazi 4.0, Kyprou 4.5,
+  Drosini w389226509 4.0) + Kassaveti east sidewalks 3.0 + w742577734 in focus; (2) MAP.special.starbucks -> b427 (w1076768350), door [166.61,40.27], interior = b427 front range;
+  (3) recycling n4721275664 moved 6.3 m (it is 5.9 m INSIDE b30 AB footprint -> must move; give reason in meta).
+- NEXT: implement (1)-(3) in build_map3.py -> build -> check_map + street_widths -> integrate -> runtime audit on main -> streets verify run.
+- [08:40] build_map3.py r7 (backup work/data/build_map3.before_r7.py) DONE in my copy, check_map PASS:
+  (1) SEGW: streets.json segment carriagewayM per OSM way wins (then tag, street research, class); researched ways keep their own width (no street 25th pct),
+      footway min 0.3 m at the building line, single corners may reach 0.6 m into the strip (asphalt cut back there); residential segments use researched
+      sidewalk widths (Kassaveti east 3.0/3.0 -> property-line walls at 3 m); segment ways forced infocus (w742577734). Map kerb-to-kerb (street_widths.py):
+      Kifisias north 9.5, Kyriazi 4.0, Kyprou 4.5, Kolokotroni_2 5.0, Levidou_3 4.5, Drosini w389226509 3.8 (facades 4.6 m apart, 0.3 m footways), Kassaveti east 3.8.
+  (2) Starbucks -> b427 w1076768350, bay centre 167.34,37.98, door 166.61,40.27, interior poly = front range 6.7 m (95 m2), key.starbucks = door.
+  (3) recycling n4721275664: 5.9 m INSIDE b30 (AB, OSM w668312663) -> must move; reason in MAP.meta.furnitureMoved (new key) + meta.widthSources (new key).
+  Runtime audit (tools/data/runtime_audit.js on my copy, shots work/data/shots/r7/) queued -> work/data/audit/ra_copy_r7.{json,log}.
+- NEXT: when audit shows 0 errors -> integrate kifisia_map.json -> ORDERS_DONE -> tell streets to re-run verify (or run it) -> A3/A5 docs.
+- [08:20] docs prepared (not yet published to main docs except MAP_DATA.md r7 notes): work/data/audit/sectionC3.md (r6+r7 rules), sectionF.md regenerated (A5 barbers, verdict now
+  explains address-street mismatches); assemble_audit_doc.py now appends C3 + F. street_widths.py judges per research segment (all segments within 0.05 m on my copy).
+  scale_audit.py works offline (SCALE_AUDIT_test.md). Waiting for runtime audit ra_copy_r7 (boot slow under load).
+- [08:14 machine clock] INTEGRATED map r7a into main (md5 d9dee74e) (r6 census + r7 widths/Starbucks b427/furnitureMoved). Runtime audit on copy: 0 errors, signs 463, plates 203, boot 178 s; shots work/data/shots/r7/*. NEXT: r7b (courtyard rule: surveyed shops onto open reachable non-street edges; OSM signs >6 m 109 -> 74) runtime test -> integrate; ORDERS_DONE; streets verify run on main.
+- [08:25] ORDERS_DONE entry written (08:16). r7b built (work/data/tmp/map_r7b.json, now also my copy's map): courtyard rule (surveyed shop onto a non-street wall within 4 m
+  facing open ground connected to a street); my metric OSM sign->survey >4 m 144->104; research-census 09 audit scores it worse (its truth = nearest STREET facade) — documented
+  in work/data/audit/sectionC3.md rule 21. verify.js --core on main running (log work/data/audit/verify_main_r7.log); r7b runtime audit queued after it (ra_copy_r7b).
+  A2: runtime people "2.41 m" was a measurement bug (mesh bbox of shader-skinned avatars) -> runtime_audit.js now uses avatar h x scale; SCALE_AUDIT.md (docs/research) written
+  WITHOUT section 4 until the fixed runtime numbers arrive.
+- NEXT: r7b runtime OK -> integrate r7b -> regenerate PLACEMENT_AUDIT_DATA (assemble_audit_doc.py) + SCALE_AUDIT with runtime -> ORDERS_DONE addendum.

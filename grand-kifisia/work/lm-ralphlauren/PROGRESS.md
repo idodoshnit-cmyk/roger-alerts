@@ -35,3 +35,9 @@
   Tools: tools/lm/ralphlauren/grid.py (pixel grid crops), calib.py (level shift-camera fit; ill-conditioned -> use as rough guide only).
   NEXT: v5 = procedural polygonal stone (Voronoi, light mortar, baked bevel), rlQuoin rock-faced block tile + qbox, wider awnings, 6-pane bay fanlight,
   leaf-card shrubs; shot.js 'pc' photo-camera views + HUD hidden -> match images.
+- [step 12] 2026-12-05 08:05 RESUMED. Copy has v5 (polygonal rlStone, rlQuoin+qbox quoins/voussoirs/bay rustication, gold lettering, 6-pane fanlight,
+  east marble plinth + lanterns, wider awnings, rlShrub leaf cards, roses) NOT integrated; v6 shot run (tmp/v6.json) died at reboot.
+  New order 12-05 08:05: Starbucks pavilion = b427 north of b425; keep the shared passage/courtyard paving continuous with 89b.
+- [step 12b] 08:20 paving ring fix (toL(179.3,47.2) shared edge with 89b) in copy; stubtest OK. v7 shot run on copy started (tmp/v7.json -> shots/v7_*.jpg, log tmp/v7.log): p0934,p01,p02n,p03n,m08 (lm-starbucks 2008 cam),north,nejoin,lane.
+- [step 12c] 08:45 west side stair in the lane (2008 photo): 4 marble steps u -1.15..0, w -0.35..-1.25, landing to w -3.45, rendered parapet+iron railing, open spear-topped gate, potted box balls, navy RALPH LAUREN blade sign at w -5.6 (y 2.45-3.45); collision segs; RL_VILLA.sideStair. stubtest OK; offline preview tmp/pv_m08s.jpg plausible (camera in courtyard ~5 m S of SW corner).
+- [step 13] 09:05 v7 shots seen (tmp/m7_*.jpg): day stone too grey/pale, bay rustication+quoins bright yellow, night bay blown white (rlShop glowK 2.4), LED band thick; photo cameras for 01/0934 fit ~2 m outside the street wall -> v8 cameras moved inside (f scaled). v8 in copy: warm grade on rlStone/rlQuoin, bay bands W1, glowK 1.05, up-lights ~-45%, LED 0.1 m. v8 run started (tmp/v8.json, log tmp/v8.log).

@@ -91,13 +91,18 @@ L += ['- Sidewalks, plazas and kerbs sit on top of the terrain at their real ste
       'retaining walls, which come from OSM (highway=steps, barrier=retaining_wall) and the landmark modules.', '']
 # ---- 4. things in the running game
 if RA:
-    L += ['## 4. Objects in the running game (measured in a headless boot, mesh bounds)', '']
+    L += ['## 4. Objects in the running game (measured in a headless boot)', '',
+          'People: stature = the avatar model height (`gk3/models/rb_people.json` avatars[].h, metres) × the person\'s root scale, read from the live `Person` objects. '
+          '(Mesh bounding boxes are not used for people: js/60_people.js skins in the shader from quantised bind-pose data, so the geometry box is not the rendered body.) '
+          'Cars: the type dimensions js/70_vehicles.js builds (and the near-LOD mesh box). Buildings: the floor and door heights js/32_facades.js uses.', '']
     rows = ['| object | real reference | game | verdict |', '|---|---|---|---|']
-    if RA.get('player'): rows.append('| player character height | adult man 1.75–1.80 m | %.2f m | %s |' % (RA['player'], 'OK' if 1.65 <= RA['player'] <= 1.90 else 'CHECK'))
+    if RA.get('player'):
+        pa = RA.get('playerAv') or {}
+        rows.append('| player character height | adult man 1.75–1.80 m | %.2f m%s | %s |' % (RA['player'], (' (avatar %s, eye %.2f m, hip %.2f m)' % (pa.get('id'), float(pa.get('eye') or 0), float(pa.get('hip') or 0))) if pa else '', 'OK' if 1.65 <= RA['player'] <= 1.90 else 'CHECK'))
     ad = [n['h'] for n in RA.get('npc', []) if n.get('h') and not n.get('kid')]; kd = [n['h'] for n in RA.get('npc', []) if n.get('h') and n.get('kid')]
     if ad: rows.append('| street NPC adults (%d) | Greek adults 1.55–1.95 m (mean ≈ 1.70) | median %.2f m, range %.2f–%.2f m | %s |' % (len(ad), statistics.median(ad), min(ad), max(ad), 'OK' if 1.55 <= statistics.median(ad) <= 1.85 else 'CHECK'))
     if kd: rows.append('| children (%d) | 1.0–1.5 m | %.2f–%.2f m | OK |' % (len(kd), min(kd), max(kd)))
-    REALCAR = {'mini': (3.6, 4.1), 'hatch': (3.9, 4.4), 'sedan': (4.4, 4.95), 'suv': (4.3, 4.9), 'van': (4.7, 5.5), 'taxi': (4.5, 4.95), 'ferrari': (4.5, 4.75), 'exotic': (4.3, 4.9)}
+    REALCAR = {'bus': (10.5, 12.5), 'scooter': (1.7, 2.0), 'moto': (2.0, 2.2), 'mini': (3.6, 4.1), 'hatch': (3.9, 4.4), 'sedan': (4.4, 4.95), 'suv': (4.3, 4.9), 'van': (4.7, 5.5), 'taxi': (4.5, 4.95), 'ferrari': (4.5, 4.75), 'exotic': (4.3, 4.9)}
     for c in RA.get('cars', []):
         rr = next((v for k, v in REALCAR.items() if k in (c['k'] + ' ' + (c.get('name') or '')).lower()), (3.5, 5.6))
         ok = rr[0] - 0.1 <= (c.get('L') or 0) <= rr[1] + 0.1
