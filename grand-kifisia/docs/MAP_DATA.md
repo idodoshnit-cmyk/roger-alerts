@@ -44,6 +44,7 @@ Renderers that can draw more signs should use `(b[11] && b[11].shops) || b[8]`.
 | shop bay (in `shops[]`) | `[edgeIndex, t (0..1 along edge, bay centre), signText, bg, fg, kind, poiIndex, bayWidthM]` (v2 had the first 6) |
 | `pois[]` (new) | every point of interest, see below |
 | `areas[]` | `[kind, [rings]]` parks, plazas, pools, pitches, parking…; `area_tags[]` (new, parallel): `{id, name, sport, surface, access, parking, leisure, amenity, landuse, natural, capacity, fee}` |
+| `forecourts[]` (r7h) | `[[outer ring], [hole]…]` (dm, same polygon format as `areas` rings): the open, walkable ground in front of every shopfront that faces a courtyard / arcade / passage (non-street edge, `setb[e] < 0`), i.e. a ±0.5 m-widened, 5 m-deep strip in front of the bay, clipped to open ground (no buildings), > 1 m² each. For the ground module to PAVE (these courts rendered as garden grass, e.g. Ama lounge / Blanc at Αργυροπούλου 3, b492). No garden tree is generated inside a forecourt (+1 m). 37 polygons, ≈1680 m² |
 | `pitches[]` | `[cx,cz,L,W,ang,sport, surface (new), areaIdx (new)]` (m) |
 | `rail[]`, `train[]` | Line 1 tracks / train path (dm) |
 | `props{}` | mapped street furniture, see below (all OSM, x,z dm, last field = OSM id) |
@@ -59,7 +60,7 @@ Renderers that can draw more signs should use `(b[11] && b[11].shops) || b[8]`.
 
 ### pois[] (one object per place)
 `{id, src, cat, tag, name, nameLatin, x, z, focus, play, bay, posErrM, conf, bg, fg, b, e, t, w, fx, fz, nx, nz, door, snapM, facing, special?, brand?, cuisine?, hours?, street?, number?,
-level?, phone?, website?, operator?, outdoor?, takeaway?, ov_addr?, posMethod?, census?, tier?, osm?, overture?, also?, datasets?, area_m2?, sj?, sjName?, listingXZ?, dups?}`
+level?, phone?, website?, operator?, outdoor?, takeaway?, ov_addr?, posMethod?, census?, tier?, osm?, overture?, also?, datasets?, area_m2?, sj?, sjName?, listingXZ?, dups?, formerName?, branch?, est?, inside?, why?, confirmed?, single?}`
 - v3.1 (2026-11-21 14:20, PLACEMENT AUDIT): `listingXZ` = the census listing's own coordinate when the POI was built at its verified address instead; `dups` = ids merged into this POI (same name within 60 m); `posMethod` for census POIs = `address-exact` | `address-interp` | `address-listings`. No `ov:` POIs any more (Overture alone is never built).
 - `sj` = index of the matching entry in `gk3/data/shops.json` `shops[]` (research-shops facade/sign/awning/interior spec), `sjName` = that entry's name (check `shops[sj].name === sjName`;
   if shops.json was regenerated after the map, fall back to your own match). Matched by OSM id, else normalised name within 60 m; 382 of 392 entries linked (meta.sources.shops).
@@ -103,6 +104,9 @@ Kassaveti west 6.0 / middle 4.5 / east 3.8. The older rules below still apply to
 **r7b shop placement:** an OSM-surveyed shop whose point lies inside its building within 4 m of a NON-street wall uses that wall when the ground in front (1.5 and 3 m out) is
 open and connected to a street on foot (arcades, courtyards, gaps between detached blocks; enclosed courtyards excluded) — e.g. Hachiko on b305's east face, the b443 forecourt
 shops. Such bays are ordinary shop bays (`buildings[i][7][e]=2`, `b[11].shops`). See docs/research/PLACEMENT_AUDIT_DATA.md §C3.
+**r7g:** that distance is 5 m (`COURT_D`), and the open-ground test point is kept ≥ 1 m inside the edge (concave stoa corners). Αίγλη stoa (Κολοκοτρώνη 8-10): The Body Shop 22 →
+2.3 m from its surveyed point, M kids 25.8 → 4.0, White Angel 26 → 9.8; Ama lounge 15.7 → 4.2; Blanc 20.5 → 4.6; Fama signs on the passage wall between b443 and b449, 7 m from
+its point instead of 27 m on Κολοκοτρώνη. OSM signs more than 4 m beyond their nearest wall: 21 → 16 (tools/data/osm_excess.py). The ground in front of those bays is `forecourts[]` (r7h).
 1. Width from `gk3/data/streets.json` (research: carriagewayM, sidewalk width, parking) when present, else OSM `width`/`lanes`, else class defaults.
 2. Rays every 3 m perpendicular to each car way measure the distance to the first building on each side; carriageway + 2 footways (≥ 1.2 m) must fit between the building lines
    (15th percentile), the 3rd percentile must keep 0.35 m; one width per street (25th percentile of its ways), narrowed only where a way needs it.
@@ -139,6 +143,19 @@ charging 6, artworks 5, play equipment 3, + singles. Synthetic: street trees ~19
   on its street only, else its `directory` (e.g. the "Κολοκοτρώνη 1" listings → b33 Φοίνικας). Last-resort geocoder: research-census `tools/census/addr.py` (exact number attested
   by an independent listing, error ≤ 18 m, listing ≤ 35 m away; `posMethod` stays `address-listings`). Bays widen only without moving their centre away from the source point;
   `directory` names share one board position per cluster (< 6 m apart along the facade) — several POIs can therefore have identical `fx,fz` with `bay:"directory"`.
+- r6/r7 (2026-12-04/05, MASTER_CHECKLIST A3 "every real business has a sign"): census entries that are CONFIRMED (tier A, or tier B listed by ≥ 2 independent providers) are
+  never dropped: when their address is not on the surveyed numbering they are built at an ESTIMATED position (research-census address model, else the listing) → POI fields
+  `est` (the reason, in words), `confirmed:1`, `posMethod:"estimate-…"`. A public institution's building (museum/library/school/church…) and the single-tenant landmarks
+  (Starbucks b426/b427, Ralph Lauren b425) never carry another census name (r7d; r7f also for plates/directories); a shops.json pin lets the tenant itself in (r7e: census
+  "Polo Ralph Lauren" → shops.json "Ralph Lauren" → `shop` bay on b425).
+- r7e (2026-12-05): a census-only shop whose address frontage is taken by OSM-surveyed bays stays on the building AT ITS ADDRESS (gaps ≥ 2.2 m there, else that building's
+  `directory`); it no longer slides 14–24 m onto the next building (research-census WRONG_BUILDING 23 → 16).
+- r7f (2026-12-05): research-census contract "tiers A + B are the build set": a tier-B entry with ONE fresh listing whose address is not on the surveyed numbering is built in a
+  deferred second census pass, deduplicated against every business already built (distinctive-word subset rule within 300 m, Greek/Latin homoglyphs and Greeklish χ/ξ folded;
+  generic names, kiosks, banks, public, church, hotel, transport excluded), as a NAME on the `directory` board of the building at its estimated position — never a shopfront
+  (one listing does not prove which unit it occupies). POI field `single:1` + `est`. 112 such names (98 in the focus).
+- Every sign the research-census audit flags (WRONG_BUILDING / WRONG_SIDE) and every business it lists as missing has its written reason in
+  docs/research/PLACEMENT_AUDIT_DATA.md §C4 (tools/data/wrong_building_table.py).
 - Same normalised name/brand within 60 m → one POI. `meta.audit` = {rules, overtureNotBuilt, censusUnbuilt, duplicatesMerged, directoryBecauseEdgeFull, censusSaysClosedOsmKept}.
 
 ## Special shops — evidence and uncertainty

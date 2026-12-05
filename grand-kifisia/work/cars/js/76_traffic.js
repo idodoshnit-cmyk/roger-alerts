@@ -11,7 +11,7 @@
    API: placeTraffic(c,cx,cz,r0,r1,hidden), updateTraffic(dt,px,pz,t), initTraffic(), trafficLost(c), trfStats(), TRF (state + tuning in TRF.cfg).
    CARS fields used here: ri,dir,s (road, travel direction ±1, arc length), lo/loT (lateral offset from the lane, + = right), path (junction curve),
    next (planned junction), commit (junction key reserved), why (what the car is waiting for), stuck (s), ov (overtake), busStop, dbl, moved. */
-const TRF={pool:[],bus:null,spawnT:0,frust:new THREE.Frustum(),pm:new THREE.Matrix4(),sph:new THREE.Sphere(),stopNodes:null,sigNodes:null,deg:null,init:false,dbl:[],jx:new Map(),
+const TRF={nodeXZ:new Map(),pool:[],bus:null,spawnT:0,frust:new THREE.Frustum(),pm:new THREE.Matrix4(),sph:new THREE.Sphere(),stopNodes:null,sigNodes:null,deg:null,init:false,dbl:[],jx:new Map(),
   recT:0,cap:0,
   cfg:{s0:2.0,sStat:3.6,T:1.1,a:2.2,b:3.2,minD:60,latA:2.6,stuckT:5,maxLook:44,hideNear:25},
   st:{spawn:0,hide:0,hideStuck:0,hideVis:0,ov:0,ovAbort:0,back:0,commit:0,recycled:0,uturn:0,deadHide:0,playerRelease:0,playerHide:0,bumped:0,wrongWay:0,abandoned:0,exoHome:0},
@@ -58,7 +58,11 @@ function trfProfile(){const G=new Map(),cell=24;const key=(i,j)=>i*100003+j;
     for(let k=0;k<n;k++){const lo=fL[k],hi=fR[k],room=hi-lo;
       if(r.ow){const mid=(lo+hi)/2,bias=room>5.6?room/4:clamp((room-2.4)/2,0,0.5);A[k]=mid+bias;B[k]=mid-bias}
       else{const hiA=hi,loA=Math.max(lo,-0.3);A[k]=hiA-loA>=2.1?clamp(def,loA+1.0,hiA-1.05):(loA+hiA)/2;const loB=lo,hiB=Math.min(hi,0.3);B[k]=hiB-loB>=2.1?clamp(-def,loB+1.05,hiB-1.0):(loB+hiB)/2}}
-    for(const P of[A,B]){for(let k=1;k<n;k++)P[k]=clamp(P[k],P[k-1]-0.55,P[k-1]+0.55);for(let k=n-2;k>=0;k--)P[k]=clamp(P[k],P[k+1]-0.55,P[k+1]+0.55)}
+    /* hard bounds (a car body must stay clear of the parked cars), made 0.55-per-sample Lipschitz so the smoothed lane is clamped without being bent back into a parked car */
+    const U=new Float32Array(n),D=new Float32Array(n);for(let k=0;k<n;k++){U[k]=fR[k]-1.05;D[k]=fL[k]+1.05}
+    for(let k=1;k<n;k++){U[k]=Math.min(U[k],U[k-1]+0.55);D[k]=Math.max(D[k],D[k-1]-0.55)}for(let k=n-2;k>=0;k--){U[k]=Math.min(U[k],U[k+1]+0.55);D[k]=Math.max(D[k],D[k+1]-0.55)}
+    for(const P of[A,B]){for(let k=1;k<n;k++)P[k]=clamp(P[k],P[k-1]-0.55,P[k-1]+0.55);for(let k=n-2;k>=0;k--)P[k]=clamp(P[k],P[k+1]-0.55,P[k+1]+0.55);
+      for(let k=0;k<n;k++)P[k]=U[k]>=D[k]?clamp(P[k],D[k],U[k]):(U[k]+D[k])/2}
     r.lpA=A;r.lpB=B;r.fL=fL;r.fR=fR}}
 function laneAt(r,dir,s){const a=dir>0?r.lpA:r.lpB;if(!a)return laneOff(r)*dir;const f=clamp(s,0,r.L)/3;const i=Math.min(a.length-2,Math.floor(f));const t=clamp(f-i,0,1);return a[i]+(a[i+1]-a[i])*t}
 function freeAt(r,s){if(!r.fL)return[-r.w/2,r.w/2];const i=clamp(Math.round(s/3),0,r.fL.length-1);return[r.fL[i],r.fR[i]]}
@@ -74,7 +78,8 @@ function trfChooseNext(c){const r=ROADS[c.ri];const key=c.dir>0?r.k1:r.k0;let l=
   const live=l.filter(e=>!trfIsDead(e.ri,e.end===0?1:-1));if(live.length)l=live;/* T2: never into a dead end when there is a way on */
   for(const e of l){const r2=ROADS[e.ri],d2=e.end===0?1:-1;const h1=trfHeadAt(e.ri,d2,false);const turn=wrapA(Math.atan2(h1[0],h1[1])-Math.atan2(h0[0],h0[1]));if(Math.abs(turn)>2.5)continue;
     const far=d2>0?r2.k1:r2.k0;const cont=(ROADNODES.get(far)||[]).some(f=>f.ri!==e.ri&&carOK(ROADS[f.ri],f.end));
-    const w=(1.25-Math.abs(turn)/2.5)*(r2.ty<=2?1.4:1)*(cont?1:0.08)*(0.35+Math.random());if(w>bw){bw=w;best={ri:e.ri,dir:d2,turn,key,deg:TRF.deg.get(key)||2}}}
+    let jam=0;for(const o of TRF.pool)if(!o.hidden&&o!==c&&o.ri===e.ri&&Math.abs(o.vf||0)<1)jam++;/* congestion: spread the flow over the other exits */
+    const w=(1.25-Math.abs(turn)/2.5)*(r2.ty<=2?1.4:1)*(cont?1:0.08)*(0.35+Math.random())/(1+jam*(r2.L<24?3:1));if(w>bw){bw=w;best={ri:e.ri,dir:d2,turn,key,deg:TRF.deg.get(key)||2}}}
   return best}
 /* junction curve: cubic Bézier from (ax,az) heading ha to the next lane at d1, heading hb; 12 points with cumulative length */
 function trfCurve(ax,az,ha,nri,ndir,out){const r2=ROADS[nri],d1=trfD0(r2);const sB=ndir>0?d1:r2.L-d1;const B=trfLane(nri,ndir,sB,0,{x:0,z:0});const hb=trfHeadAt(nri,ndir,false);
@@ -91,17 +96,25 @@ function jxList(key){let l=TRF.jx.get(key);if(!l)TRF.jx.set(key,l=[]);return l}
 function jxRelease(c){if(!c.commit)return;const l=TRF.jx.get(c.commit);if(l){const i=l.indexOf(c);if(i>=0)l.splice(i,1)}c.commit=null}
 /* may car c enter the junction now? returns '' or the reason it must wait */
 function trfGate(c,S,t,gapExit){const n=c.next,key=n.key;const r=ROADS[c.ri];
-  const sig=TRF.sigNodes&&TRF.sigNodes.get(key);
+  let sig=TRF.sigNodes&&TRF.sigNodes.get(key);
+  /* a short link between two signalled junctions is inside one junction complex: a car on it does not stop for the second light (no spill-back deadlock) */
+  if(sig&&r.L<22&&TRF.sigNodes.has(c.dir>0?r.k0:r.k1))sig=null;
   if(sig){const fx=Math.sin(c.yaw),fz=Math.cos(c.yaw);const s=signalState(sig,Math.abs(Math.cos(Math.atan2(fz,fx)-sig.ang))>0.7?0:1,t);if(s==='r')return'red';if(s==='a'&&c.vf<6)return'red'}
   if(c.release>0)return gapExit<S.L*0.5+1?'box':'';/* T4: released for the player (red lights still apply) */
   else if(TRF.stopNodes&&TRF.stopNodes.has(key)&&c.stopDone!==key)return'stop';
+  /* the player's car in the junction box, or driving into it: wait (never drive into the side of the player) */
+  {const P=player.car;if(P&&!P.hidden){let nk=TRF.nodeXZ.get(key);if(!nk){const a=key.split(',');nk=[+a[0]/10,+a[1]/10];TRF.nodeXZ.set(key,nk)}
+    const dx=nk[0]-P.x,dz=nk[1]-P.z,d=Math.hypot(dx,dz);const pv=P.vf||0;const toward=(Math.sin(P.yaw)*dx+Math.cos(P.yaw)*dz)*Math.sign(pv||1)>0;
+    if((d<7.5&&Math.abs(pv)>0.3)||(d<16&&Math.abs(pv)>1&&toward))return'yield'}}
   const l=jxList(key);for(const o of l){if(o===c||o.hidden)continue;if(o.from===c.ri*2+(c.dir>0?1:0))continue;/* followers from the same lane: car-following handles them */
-    const op=o.path||(o.next&&o.next.cv);if(!op)continue;if(trfConflict(n.cv,0,op,o.path?o.path.u:0))return'yield'}
-  /* fairness: a car that has waited long at this junction for a conflicting path goes first */
-  for(const o of TRF.pool){if(o===c||o.hidden||!o.next||o.next.key!==key||o.commit||!(o.gw>4)||o.gw<=(c.gw||0))continue;if(o.ri===c.ri&&o.dir===c.dir)continue;if(trfConflict(n.cv,0,o.next.cv,0))return'yield'}
+    const op=o.path||(o.next&&o.next.cv);if(!op)continue;if(trfConflict(n.cv,0,op,o.path?o.path.u:0)){if(o.blk===c&&Math.abs(o.vf||0)<0.5)c.backReq=1;/* it waits for me, I wait for it: I back off */return'yield'}}
+  /* fairness: a car that has waited long at this junction for a conflicting path goes first. A car waiting on a short link inside a junction
+     complex (it skips the second light) gets that priority after 0.5 s, so the link empties and the first junction never fills up behind it. */
+  const pc=trfPri(c);for(const o of TRF.pool){if(o===c||o.hidden||!o.next||o.next.key!==key||o.commit||o.why!=='yield')continue;/* only cars held by a conflict (not by a red light or a full exit) */const po=trfPri(o);if(!(po>2.5)||po<=pc)continue;if(o.ri===c.ri&&o.dir===c.dir)continue;if(trfConflict(n.cv,0,o.next.cv,0))return'yield'}
   /* do not block the box: the exit must have room for the whole car */
   if(gapExit<n.cv.len+S.L*0.5+2.2)return'box';
   return''}
+function trfPri(o){const r=ROADS[o.ri];return(o.gw||0)+(r&&r.L<24&&(TRF.deg.get(o.dir>0?r.k0:r.k1)||0)>=3&&(o.gw||0)>0?2:0)}
 function trfCommit(c){const l=jxList(c.next.key);if(l.indexOf(c)<0)l.push(c);c.commit=c.next.key;c.from=c.ri*2+(c.dir>0?1:0);c.gw=0;TRF.st.commit++}
 /* ---- spawning / despawning */
 function trfHide(c,why){jxRelease(c);c.hidden=true;c.x=0;c.z=-9999;c.path=null;c.next=null;c.ov=null;c.lo=c.loT=0;c.stuck=0;c.vf=0;TRF.st.hide++;if(why==='stuck')TRF.st.hideStuck++;
@@ -228,8 +241,12 @@ function trfDrive(c,dt,t){const S=CARTYPES[c.type];const r=ROADS[c.ri];if(!r){tr
       if(near){if(TRF.stopNodes&&TRF.stopNodes.has(nx.key)&&!TRF.sigNodes.has(nx.key)&&c.stopDone!==nx.key){const first=!(gap0<99&&H.o&&gap0-S.L*0.5<dStop+0.5);/* nobody between me and the stop line */
           if(v<0.4&&(dStop<C.s0+0.8||first)){c.stopT=(c.stopT||0)+dt;if(c.stopT>1.0){c.stopDone=nx.key;c.stopT=0}}else if(v>=0.4)c.stopT=0}
         const gapExit=gap0<99?gap0-S.L*0.5-dStop:99;const g=trfGate(c,S,t,gapExit);
-        if(!g)trfCommit(c);else{acc=Math.min(acc,trfIDM(v,c.cruise||10,Math.max(0.05,dStop+0.4),v,0.4));if(v<0.5&&dStop<3){why=g;c.gw=(c.gw||0)+dt}}}}
+        if(!g)trfCommit(c);else{acc=Math.min(acc,trfIDM(v,c.cruise||10,Math.max(0.05,dStop+0.4),v,0.4));if(v<0.5&&dStop<3){why=g;if(g==='yield')c.gw=(c.gw||0)+dt}}}}
     else if(dStop<2)trfCommit(c)}
+  /* mutual wait at a junction (a committed car is held by me while I yield to it): back off up to 3 m if the lane behind is free */
+  if(c.backReq){c.backReq=0;if(!c.path&&(c.backD||0)<3){let free=true;const bx=c.x-Math.sin(c.yaw)*(S.L*0.5+2.5),bz=c.z-Math.cos(c.yaw)*(S.L*0.5+2.5);
+      for(const k of CARS){if(k===c||k.hidden)continue;if(k.mode==='parked'&&!k.dbl&&!k.moved)continue;if(Math.hypot(k.x-bx,k.z-bz)<3.0){free=false;break}}
+      if(free){c.vf=Math.max(-1.5,Math.min(c.vf,0)-3*dt);c.back=0.25;c.backD=(c.backD||0)+Math.abs(c.vf)*dt;TRF.st.back+=dt}}}else if(c.vf>1)c.backD=0;
   if(c.deadEnd&&!c.path){const dl=trfRemain(c)-S.L*0.5-1;acc=Math.min(acc,trfIDM(v,c.cruise||10,Math.max(0.05,dl),v,0.3));
     if(v<0.5&&dl<6){why='deadend';c.deadT=(c.deadT||0)+dt;
       if(c.deadT>0.8&&!r.ow&&r.w>=4.8&&S.L<7){/* turn round in the street (one smooth U-turn path onto the other lane) */
@@ -262,7 +279,7 @@ function trfDrive(c,dt,t){const S=CARTYPES[c.type];const r=ROADS[c.ri];if(!r){tr
   /* ---- integrate speed */
   acc=clamp(acc,-9,C.a);const pv=c.vf;if(c.back>0){c.back-=dt}else{c.vf=Math.max(0,c.vf+acc*dt)}c.brk=acc<-0.8||(c.vf<0.2&&acc<0);
   /* ---- waiting / stuck bookkeeping (why the car is stationary) */
-  c.why=c.vf<0.5?(why||'slow'):'';if(c.vf<0.3){c.wait=(c.wait||0)+dt;if(!LEGIT[c.why]||c.wait>(c.why==='red'?60:10))c.stuck=(c.stuck||0)+dt}else{c.wait=0;c.stuck=Math.max(0,(c.stuck||0)-dt*2)}
+  c.why=c.vf<0.5?(why||'slow'):'';c.blk=c.vf<0.5?blocker:null;if(c.vf<0.3){c.wait=(c.wait||0)+dt;if(!LEGIT[c.why]||c.wait>(c.why==='red'?60:10))c.stuck=(c.stuck||0)+dt}else{c.wait=0;c.stuck=Math.max(0,(c.stuck||0)-dt*2)}
   /* ---- lateral offset (overtaking, bus bay) */
   const lr=Math.min(1.5,0.4+0.22*Math.abs(c.vf));const dlo=clamp(c.loT-c.lo,-lr*dt,lr*dt);c.lo+=dlo;
   /* ---- move along the lane / the junction curve */

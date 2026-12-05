@@ -211,14 +211,26 @@ function gpsUpdate(dt){const p=player.car||player,d=gpsDest();GPS.dest=d;
   GPS.kind=d.kind;
   if(GPS.pts){GPS.prog=GPS.cum[GPS.i]+Math.hypot(GPS.px-GPS.pts[GPS.i][0],GPS.pz-GPS.pts[GPS.i][1]);GPS.remain=Math.max(0,GPS.len-GPS.prog)}else GPS.remain=Math.hypot(d.x-p.x,d.z-p.z);
   GPS.arrow=gpsArrowTarget(p)}
-/* arrival (§5.4): USE shows the destination's own option within 3 m, or within 2.5 m of its USE point; by car within 12 m below 3 m/s */
+/* arrival (§5.4): USE shows the destination's own option within 3 m, or within 2.5 m of its USE point (a door: 1.0 m); by car within 12 m below 3 m/s */
 function gpsArrival(d,p){const dist=Math.hypot(d.x-p.x,d.z-p.z);
   if(player.car){const v=Math.abs(player.car.vf||0);if(dist<12&&v<3&&!GPS.carArr){GPS.carArr=true;toast('Arrived: get out here','pin');if(typeof uiSound==='function')uiSound('ok')}return}
   GPS.carArr=false;let named=false;
   if(dist<=3.0&&typeof useTarget!=='undefined'&&useTarget&&typeof useTarget.label==='string'&&d.label){const L=foldTxt(useTarget.label),n=foldTxt(d.label);named=n.length>1&&L.includes(n)}
-  if(dist<=2.5||named){GPS.arrived={t:performance.now(),x:p.x,z:p.z,d:dist,named};GPS.flash=performance.now();toast('Arrived: '+d.label,'pin');if(typeof uiSound==='function')uiSound('ok')}}
+  /* a shop door: arrive when its own USE option shows (the label is what the player acts on), at the latest on the USE point itself */
+  if(d.door?(named||dist<=1.0):(dist<=2.5||named)){GPS.arrived={t:performance.now(),x:p.x,z:p.z,d:dist,named};GPS.flash=performance.now();toast('Arrived: '+d.label,'pin');if(typeof uiSound==='function')uiSound('ok')}}
 /* the 3D pointer's target (§5.3): the route point L ahead (15–40 m on foot, 25–45 m by car), on foot shifted onto the player's pavement */
-function gpsArrowTarget(p){const d=GPS.dest;if(!d)return null;if(GPS.arrived)return{x:d.x,z:d.z,end:true};
+/* on foot the pointer never asks for a straight line through a wall: a lookahead point (or the door) hidden behind a building, garden wall or fence
+   (camRay kinds b/w/f, three parallel rays 0.7 m apart = the body's width) is pulled back along the route to the furthest point in clear view */
+const walkSeen=(ax,az,bx,bz)=>{if(typeof camRay!=='function'||typeof grid==='undefined')return true;const dx=bx-ax,dz=bz-az,l=Math.hypot(dx,dz);if(l<0.5)return true;const nx=-dz/l*0.35,nz=dx/l*0.35;
+  return camRay(ax,az,bx,bz,false,1)>=0.999&&camRay(ax+nx,az+nz,bx+nx,bz+nz,false,1)>=0.999&&camRay(ax-nx,az-nz,bx-nx,bz-nz,false,1)>=0.999};
+const ARWC={x:1e9,z:1e9,pts:null,prog:-1,r:null};
+function gpsArrowTarget(p){const r0=gpsArrowTarget0(p);if(!r0||player.car||!GPS.pts||GPS.fallback||GPS.arrived)return r0;
+  if(ARWC.r&&ARWC.pts===GPS.pts&&Math.hypot(p.x-ARWC.x,p.z-ARWC.z)<0.25&&Math.abs(GPS.prog-ARWC.prog)<0.25)return ARWC.r;
+  let r=r0;if(!walkSeen(p.x,p.z,r0.x,r0.z)){r=null;const sp=player.mv||0,L=Math.min(GPS.len-GPS.prog,clamp(sp*2.5,15,40));
+    for(let LL=L-2;LL>=2;LL-=2){const q=atLen(GPS.pts,GPS.cum,Math.min(GPS.len,GPS.prog+LL));if(walkSeen(p.x,p.z,q[0],q[1])){r={x:q[0],z:q[1],end:false,pulled:+LL.toFixed(1)};break}}
+    if(!r){const q=atLen(GPS.pts,GPS.cum,Math.min(GPS.len,GPS.prog+2));r={x:q[0],z:q[1],end:false,pulled:2}}}
+  ARWC.x=p.x;ARWC.z=p.z;ARWC.pts=GPS.pts;ARWC.prog=GPS.prog;ARWC.r=r;return r}
+function gpsArrowTarget0(p){const d=GPS.dest;if(!d)return null;if(GPS.arrived)return{x:d.x,z:d.z,end:true};
   if(!GPS.pts||GPS.fallback)return{x:d.x,z:d.z,end:true,straight:true};
   const sp=player.car?Math.abs(player.car.vf||0):player.mv;const L=player.car?clamp(sp*2.5,25,45):clamp(sp*2.5,15,40);const at=GPS.prog+L;
   if(at>=GPS.len-0.5)return{x:d.x,z:d.z,end:true};
@@ -247,7 +259,7 @@ function gpsNext(){if(!GPS.pts||!GPS.dest)return null;const pr=GPS.prog||0;const
   return{text:nm+(side?(side>0?' on the right':' on the left'):''),dist:GPS.remain,type:'dest',dir:side,final:true}}
 /* read-only state for scripted checks (#debug: __gk.nav) */
 function navState(){const d=GPS.dest;const b=d?(HUDS.navShown||navBanner()):null;
-  return{dest:d?{x:d.x,z:d.z,label:d.label||'',kind:d.kind}:null,mode:GPS.drive?'drive':'walk',routeLen:GPS.pts?GPS.len:0,remaining:d?GPS.remain:0,banner:b?b.t:'',bannerD:b?b.d:'',
+  return{dest:d?{x:d.x,z:d.z,label:d.label||'',kind:d.kind,door:!!d.door}:null,mode:GPS.drive?'drive':'walk',routeLen:GPS.pts?GPS.len:0,remaining:d?GPS.remain:0,banner:b?b.t:'',bannerD:b?b.d:'',
     arrowTarget:GPS.arrow?{x:GPS.arrow.x,z:GPS.arrow.z}:null,arrived:!!GPS.arrived,arrivedAt:GPS.arrived?GPS.arrived.d:null,fallback:!!GPS.fallback,reroutes:GPS.rerouteN,offT:GPS.offT,
     pts:GPS.pts?GPS.pts.map(q=>[+q[0].toFixed(2),+q[1].toFixed(2)]):null,prog:GPS.prog,man:(GPS.man||[]).map(m=>({cum:+m.cum.toFixed(1),type:m.type,dir:m.dir,name:m.name}))}}
 /* nearest point of the current route to (x,z): sets GPS.i (segment), GPS.px/pz; returns {d} */
@@ -264,7 +276,7 @@ let streetCache={t:'',r:null};
 function streetName(){const p=player.car||player;const n=navNearestNamed(p.x,p.z);return n?latin(n):'Kifisia'}
 function navNearestNamed(x,z,maxD){let best='',bd=maxD||30;for(const r of ROADS){if(!r.name||r.ty>6)continue;const ps=r.ps;for(let i=0;i<ps.length-1;i++){const a=ps[i],b=ps[i+1];if((a[0]<x-bd&&b[0]<x-bd)||(a[0]>x+bd&&b[0]>x+bd)||(a[1]<z-bd&&b[1]<z-bd)||(a[1]>z+bd&&b[1]>z+bd))continue;const dx=b[0]-a[0],dz=b[1]-a[1],L2=dx*dx+dz*dz||1,u=clamp(((x-a[0])*dx+(z-a[1])*dz)/L2,0,1),d=Math.hypot(x-a[0]-dx*u,z-a[1]-dz*u);if(d<bd){bd=d;best=r.name}}}return best}
 const DISTRICTS=[['Kifisia Centre','platanos',260],['Station','station',170],['Alsos','alsos',120],['Kefalari','kefalari',230],['Kolokotroni','agora',170]];
-function districtName(){const p=player.car||player;if(player.interior){const I=typeof INTERIORS!=='undefined'&&INTERIORS&&INTERIORS[player.interior];if(I&&I.name)return I.name;const P=POIS.find(q=>q.special===player.interior);return P?P.name:'Indoors'}
+function districtName(){const p=player.car||player;if(player.interior){const I=typeof INTERIORS!=='undefined'&&INTERIORS&&INTERIORS[player.interior];if(I&&I.name)return enName(I.name);const P=POIS.find(q=>q.special===player.interior);return P?enName(P.name):'Indoors'}
   if(MAP.isa&&Math.hypot(p.x-MAP.isa.gate[0],p.z-MAP.isa.gate[1])<150)return'ISA · Kefalari';let best='Kifisia',bd=1e9;for(const [n,k,r] of DISTRICTS){const q=MAP.key[k];if(!q)continue;const d=Math.hypot(p.x-q[0],p.z-q[1])/r;if(d<1&&d<bd){bd=d;best=n}}return best}
 
 /* ============================== SEARCH (docs/qa/mapctl_SPEC.md §4.3) ==============================
@@ -277,7 +289,17 @@ const RAWCAT={fast_food:'food',restaurant:'food',bakery:'cafe',ice_cream:'cafe',
 const catOf=raw=>RAWCAT[raw]||POICAT[raw]||'other';
 const SPCAT={mythos:'food',super:'market',paul:'cafe',starbucks:'cafe',kfc:'food',sephora:'beauty',hondos:'beauty'};
 /* names shown in English letters: Greek names are transliterated (a pharmacy sign reads ΦΑΡΜΑΚΕΙΟ) */
-const showName=n=>{if(!isGreek(n))return n;const l=latin(n),f=foldTxt(n);return /^farmakei/.test(f)?'Pharmacy'+(f.length>10?' '+l.slice(9).trim():''):l.charAt(0)+l.slice(1).toLowerCase()};
+const showName=n=>enName(n);
+/* every UI string that carries a name from the data (USE pill, shop sheet, place line, map labels, search) is in English letters:
+   the research data's own Latin name (shops.json nameLatin) when the whole name matches, else only the Greek runs are transliterated
+   (so "Κηφισιά Cinemax 3" -> "Kifisia Cinemax 3"; Latin parts such as "KFC" are kept). World signs are not touched. */
+let ENMAP=null;const GRRUN=/[\u0370-\u03ff\u1f00-\u1fff]+(?:[\s.'’-]+[\u0370-\u03ff\u1f00-\u1fff]+)*/g;
+const enRun=n=>{if(/^farmakei/.test(foldTxt(n))){const rest=n.replace(/^\s*\S+\s*/,'');return'Pharmacy'+(rest?' '+enRun(rest):'')}return n.replace(GRRUN,w=>greeklish(w))};
+function enName(n){n=String(n==null?'':n);if(!isGreek(n))return n;
+  if(!ENMAP){const m=new Map();try{const S=(typeof IN_SHOPS!=='undefined'?IN_SHOPS:(typeof INTERIORS!=='undefined'&&INTERIORS._&&INTERIORS._.IN.shopsData&&INTERIORS._.IN.shopsData.shops))||[];
+    for(const s of S)if(s.name&&s.nameLatin&&isGreek(s.name)&&!isGreek(s.nameLatin))m.set(s.name.trim(),s.nameLatin.trim())}catch(e){}if(!m.size)return enRun(n);ENMAP=m}
+  return ENMAP.get(n.trim())||enRun(n)}
+function enLabel(l){l=String(l==null?'':l);if(!isGreek(l))return l;const m=/^(Enter|Leave|Order at|Talk to|Shop at|Buy at) (.+)$/.exec(l);return m?m[1]+' '+enName(m[2]):enName(l)}
 /* names for research places (places.json) */
 const PLACENAME={platanos_square:'Platanos Square',agios_dimitrios:'Agios Dimitrios Church',cinema_chloe:'Cinema Chloe (open-air)',cinema_bomboniera:'Cinema Bomboniera (open-air)',
   drosinis_museum:'Drosinis Museum & Library',town_hall:'Kifisia Town Hall',police:'Kifisia Police Station',zirinio:'Zirinio Stadium',villa_kazouli:'Villa Kazouli',archaeological_collection:'Archaeological Collection',
@@ -304,8 +326,9 @@ const ALIAS=[
   [['cinema','movies','movie','cinemas'],{names:['cinema chloe open air','cinema bomboniera open air'],raw:['cinema']}]];
 const SIDX={list:null,n:-1};
 function searchIndex(){const D=(typeof INTERIORS!=='undefined'&&INTERIORS._)?INTERIORS._.DOORS:[];if(SIDX.list&&SIDX.n===D.length)return SIDX.list;
-  const L=[],near=(x,z,f,r)=>L.some(e=>e.f===f&&Math.hypot(e.x-x,e.z-z)<r);
-  const add=e=>{if(!e.name)return;e.f=foldTxt(e.name);if(!e.f)return;if(e.kind!=='street'&&e.kind!=='mission'&&near(e.x,e.z,e.f,e.kind==='place'?200:30))return;e.name=showName(e.name);e.w=' '+e.f;e.col=e.col||(CATSTYLE[e.cat]||CATSTYLE.other)[0];L.push(e)};
+  const L=[],near=(x,z,f,r)=>L.find(e=>e.f===f&&Math.hypot(e.x-x,e.z-z)<r);
+  /* a door merging into a landmark of the same name gives it its USE point: GO then leads to the door you can enter, and arrival waits for "Enter …" */
+  const add=e=>{if(!e.name)return;e.f=foldTxt(e.name);if(!e.f)return;if(e.kind!=='street'&&e.kind!=='mission'){const o=near(e.x,e.z,e.f,e.kind==='place'?200:30);if(o){if(e.door&&!o.door){o.door=e.door;o.key=e.key;o.x=e.x;o.z=e.z;if(e.items&&!o.items)o.items=e.items}return}}e.name=showName(e.name);e.w=' '+e.f;e.col=e.col||(CATSTYLE[e.cat]||CATSTYLE.other)[0];L.push(e)};
   /* landmarks first, so a door of the same name merges into them */
   for(const P of PLACES){if(P.minor)continue;add({name:P.name,sub:(CATSTYLE[P.cat]||CATSTYLE.other)[2],x:P.x,z:P.z,cat:P.cat,kind:'place',land:true})}
   try{const J=PLACES_JSON&&PLACES_JSON.places||[];for(const p of J){if(p.x==null||p.key==='spawn_junction'||p.key==='station'||p.key==='alsos'||p.key==='agora'||p.key==='isa'||p.key==='goulandris'||p.key==='kefalari')continue;
@@ -432,9 +455,9 @@ function bigMapDraw0(){const g=BM.g;const W=BM.w,H=BM.h,s=BM.s,d=BM.dpr;g.setTra
   const marks=[],obst=[],hitB=(b,list)=>{for(const q of list)if(b[0]<q[2]&&b[2]>q[0]&&b[1]<q[3]&&b[3]>q[1])return true;return false};
   const mark=(x,z,r,col,ic,letter,text,pr,tcol,w)=>{if(!vis(x,z,10))return;const X=SX(x),Y=SY(z);marks.push({X,Y,r,col,ic,letter,text,pr,tcol,w})};
   const nameS=chipOn?2.4:3.4;
-  if(s>=1.5)for(const P of POIS){if(P.special)continue;if(chipF&&!chipF(P))continue;const st=CATSTYLE[P.cat]||CATSTYLE.other;mark(P.x,P.z,s>=2.6?7:2.6,st[0],s>=2.6?st[1]:null,null,s>=nameS?P.name:null,1,MT.poi,600)}
+  if(s>=1.5)for(const P of POIS){if(P.special)continue;if(chipF&&!chipF(P))continue;const st=CATSTYLE[P.cat]||CATSTYLE.other;mark(P.x,P.z,s>=2.6?7:2.6,st[0],s>=2.6?st[1]:null,null,s>=nameS?enName(P.name):null,1,MT.poi,600)}
   for(const P of PLACES){if(P.minor&&s<1.2)continue;const st=CATSTYLE[P.cat]||CATSTYLE.other;mark(P.x,P.z,9,st[0],st[1],null,P.minor?null:P.name,4,MT.place,700)}
-  for(const P of POIS){if(!P.special)continue;const st=CATSTYLE[P.cat]||CATSTYLE.other;mark(P.x,P.z,9,st[0],st[1],null,P.name,3,MT.place,700)}
+  for(const P of POIS){if(!P.special)continue;const st=CATSTYLE[P.cat]||CATSTYLE.other;mark(P.x,P.z,9,st[0],st[1],null,enName(P.name),3,MT.place,700)}
   if(typeof MISSIONS!=='undefined')for(const m of MISSIONS){const a=mAt(m),act=mission&&mission.id===m.id;mark(a.x,a.z,11,SAVE.done[m.id]&&!act?MT.done:'#ffc832',null,m.icon,m.title,act?7:6,act?MT.misOn:MT.mis,800)}
   for(const k of marks){if(k.r<3){g.fillStyle=k.col;g.beginPath();g.arc(k.X,k.Y,k.r,0,TAU);g.fill()}else{mapBadge(g,k.X,k.Y,k.r,k.col,k.ic,k.letter);obst.push([k.X-k.r,k.Y-k.r,k.X+k.r,k.Y+k.r])}}
   /* labels: one collision pass in priority order (§4.4). Occupied: the UI (4 px padding), the player (40 px circle), the badges */
@@ -444,11 +467,18 @@ function bigMapDraw0(){const g=BM.g;const W=BM.w,H=BM.h,s=BM.s,d=BM.dpr;g.setTra
     const C=[[X+gap,Y,'left'],[X-gap,Y,'right'],[X,Y-gap-hh,'center'],[X,Y+gap+hh,'center']];
     /* mission badges are always labelled (§11 B6): further positions around the badge before giving up */
     if(more)C.push([X+gap,Y-hh*2.3,'left'],[X+gap,Y+hh*2.3,'left'],[X-gap,Y-hh*2.3,'right'],[X-gap,Y+hh*2.3,'right'],[X,Y-gap-hh*3.4,'center'],[X,Y+gap+hh*3.4,'center'],[X+gap,Y-hh*4.6,'left'],[X-gap,Y+hh*4.6,'right']);
-    for(const o of C){const x0=o[2]==='left'?o[0]:o[2]==='right'?o[0]-tw:o[0]-tw/2,bx=[x0-2,o[1]-hh,x0+tw+2,o[1]+hh];if(!free(bx))continue;boxes.push(bx);labs.push({t,x:o[0],y:o[1],px,col,al:o[2],w,box:bx});return true}return false};
+    for(const o of C){const x0=o[2]==='left'?o[0]:o[2]==='right'?o[0]-tw:o[0]-tw/2,bx=[x0-2,o[1]-hh,x0+tw+2,o[1]+hh];if(!free(bx))continue;boxes.push(bx);labs.push({t,x:o[0],y:o[1],px,col,al:o[2],w,box:bx});return true}
+    /* a mission title that fits nowhere on one line is wrapped onto two (same positions, half the width) */
+    const ws=String(t).split(' ');if(!more||ws.length<2)return false;let bi=1,bw=1e9;for(let i=1;i<ws.length;i++){const a=g.measureText(ws.slice(0,i).join(' ')).width,b=g.measureText(ws.slice(i).join(' ')).width;if(Math.max(a,b)<bw){bw=Math.max(a,b);bi=i}}
+    const lines=[ws.slice(0,bi).join(' '),ws.slice(bi).join(' ')],h2=px*1.18;
+    const C2=[[X+gap,Y,'left'],[X-gap,Y,'right'],[X,Y-gap-h2,'center'],[X,Y+gap+h2,'center'],[X+gap,Y-h2*1.6,'left'],[X+gap,Y+h2*1.6,'left'],[X-gap,Y-h2*1.6,'right'],[X-gap,Y+h2*1.6,'right']];
+    for(const o of C2){const x0=o[2]==='left'?o[0]:o[2]==='right'?o[0]-bw:o[0]-bw/2,bx=[x0-2,o[1]-h2,x0+bw+2,o[1]+h2];if(!free(bx))continue;boxes.push(bx);labs.push({t,lines,x:o[0],y:o[1],px,col,al:o[2],w,box:bx});return true}return false};
   const Q=[];/* [priority, fn] */
   if(sel&&vis(sel.x,sel.z,0))Q.push([9,()=>place(sel.name,SX(sel.x),SY(sel.z),12,13,MT.wpTxt,800)]);
   if(GPS.wp&&!(sel&&Math.hypot(sel.x-GPS.wp.x,sel.z-GPS.wp.z)<2)&&vis(GPS.wp.x,GPS.wp.z,0))Q.push([8,()=>place(GPS.wp.label,SX(GPS.wp.x),SY(GPS.wp.z)-16,10,12.5,MT.wpTxt,700)]);
-  for(const k of marks)if(k.text){const px=k.pr>=6?12.5:k.pr>=3?12:12;Q.push([k.pr,()=>place(k.text,k.X,k.Y,k.r,px,k.tcol,k.w,k.pr>=6)])}
+  /* one label per place: the selection / waypoint label replaces the badge's own label */
+  const dupe=k=>(sel&&k.text===sel.name&&Math.hypot(k.X-SX(sel.x),k.Y-SY(sel.z))<10)||(GPS.wp&&k.text===GPS.wp.label&&Math.hypot(k.X-SX(GPS.wp.x),k.Y-SY(GPS.wp.z))<10);
+  for(const k of marks)if(k.text&&!dupe(k)){const px=k.pr>=6?12.5:k.pr>=3?12:12;Q.push([k.pr,()=>place(k.text,k.X,k.Y,k.r,px,k.tcol,k.w,k.pr>=6)])}
   /* streets between the famous five and shops */
   const sfs=s>2.4?13:12;const streets=[];
   for(const L of MAPV.labels){if(!vis(L.x,L.z,0))continue;if(L.ty>2&&s<0.75)continue;if(L.ty>3&&s<1.3)continue;streets.push(L)}
@@ -456,7 +486,7 @@ function bigMapDraw0(){const g=BM.g;const W=BM.w,H=BM.h,s=BM.s,d=BM.dpr;g.setTra
     let a=L.a;if(a>Math.PI/2)a-=Math.PI;if(a<-Math.PI/2)a+=Math.PI;const ca=Math.abs(Math.cos(a)),sa=Math.abs(Math.sin(a)),hw=tw/2+3,hh=sfs*0.62;const ex=hw*ca+hh*sa,ey=hw*sa+hh*ca;const bx=[X-ex,Y-ey,X+ex,Y+ey];
     if(!free(bx))continue;boxes.push(bx);seen.push([L.t,X,Y]);labs.push({t:L.t,x:X,y:Y,px:sfs,col:L.ty===0?MT.main:MT.street,al:'center',w:L.ty<=2?700:600,rot:a,box:bx})}}]);
   Q.sort((a,b)=>b[0]-a[0]);for(const q of Q)q[1]();
-  for(const L of labs){if(L.rot!=null){g.save();g.translate(L.x,L.y);g.rotate(L.rot);mapText(g,L.t,0,0,L.px,L.col,'center',L.w);g.restore()}else mapText(g,L.t,L.x,L.y,L.px,L.col,L.al,L.w)}
+  for(const L of labs){if(L.rot!=null){g.save();g.translate(L.x,L.y);g.rotate(L.rot);mapText(g,L.t,0,0,L.px,L.col,'center',L.w);g.restore()}else if(L.lines){mapText(g,L.lines[0],L.x,L.y-L.px*0.56,L.px,L.col,L.al,L.w);mapText(g,L.lines[1],L.x,L.y+L.px*0.56,L.px,L.col,L.al,L.w)}else mapText(g,L.t,L.x,L.y,L.px,L.col,L.al,L.w)}
   BM.labels=labs.map(L=>({t:L.t,px:L.px,box:L.box.map(v=>+v.toFixed(1))}));
   /* destination + waypoint */
   const dd=GPS.dest;if(dd&&dd.kind==='obj'){const X=SX(dd.x),Y=SY(dd.z);g.save();g.translate(X,Y);g.rotate(Math.PI/4);g.fillStyle=MT.ring;g.fillRect(-8.5,-8.5,17,17);g.fillStyle=MT.obj;g.fillRect(-6.5,-6.5,13,13);g.restore()}

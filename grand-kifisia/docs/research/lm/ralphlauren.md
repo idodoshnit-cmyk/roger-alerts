@@ -99,3 +99,24 @@ the courtyard, so the match cameras are moved ≈ 2–3 m forward with the focal
 - Known remaining differences (from the match images): the photo cameras for 01/0934 are only approximately recovered, so foreground items (bench bed, hoop rails,
   junipers) and the courtyard edge differ in position; the bay's rock-faced banding is flatter than the real deep-jointed rustication; the gable bargeboards are thinner
   than the real carved boards; the stone reads finer than reality at > 15 m; seasonal garland on the bay balcony not modelled.
+
+## v10 (2026-12-05 ~12:30 UTC, integrated) — from the v9 match images
+- **Junipers** (photo 01 foreground): were hard dark cones 4.2 / 3.1 m that filled the photo-01 camera view; at the fitted camera the photo's shrub tops sit ≈ 2.5 m
+  (left, rounded bush) and ≈ 2.2 m (right, soft cone) above the paving -> rebuilt as stacked leaf-card masses (`rlShrub`) with those heights.
+- **East lantern post** moved from villa-local (12.75, 3.75) to (15.6, 0.3) (in front of the arcade corner, at the east end of the low brick bed): photo 01 shows no post beside
+  the bay; Commons 0934 shows the post beyond the bed's east end; photo 02 has it at its right edge. (The ray from the fitted 0934 camera passes through both points; 01 decides.)
+- **Night windows**: casement panes are now a warm lit interior (amber at night, photos 02/03) with glowK 0.5 (0.95 saturated to white); darker by day (glassDark 0.5).
+- **Dressed blocks** (`rlQuoin`): paler, greyer cream than the rubble wall (photos 01/0934: the quoins and the bay blocks read lighter than the wall), deeper joint line,
+  per-block honey/grey tint; quoins project 0.05 m (was 0.035).
+- **Bay piers**: each 0.3 m course is now two bonded blocks with the vertical joint alternating at 38 % / 62 % (0934), not one long band.
+- **Stone**: per-stone brightness range widened and edge bevel stronger (photo 01 stone std ≈ 58 vs game ≈ 36 in v9).
+- Not mine but visible in the match views (reported): the stone garden wall + hedge in front of the steps in the 02/03 cameras is 40_walls' `kassaveti_e` north
+  'garden_green_bars' segment; the lantern in front of the stair in 02/03 is lm-starbucks' gate lantern (163.78, 72.62) — neither photo shows a post there
+  (note in kassaveti19_site.md).
+- v10b: dressed voussoir arches over the bay's display window (11) and side lights (5) (0934). Integrated.
+- Match images now: match_1_01 (ref | game, fitted camera), match_5_2008 (ref | game, courtyard camera); match_2_02 / match_3_03 are three panels: ref | game from a
+  courtyard camera at w = 8.6 m (focal scaled to keep the facade framing; shows the steps and open paving as the photos do) | game from the fitted camera (which lands
+  behind the street wall / across the street because the fit is ill-conditioned in depth); match_4_0934 = ref | fitted camera | camera 3 m closer.
+- Known remaining differences (honest): at night the whole wall reads brighter and warmer than the photos (global night ambient; my up-lights are only part of it) and the
+  wing's red roof shows where the photos are dark; the rubble texture is a flat albedo (no per-stone normal map in the engine), so it reads smoother than the real rock-faced
+  stone under grazing light; the bay's rock-faced blocks are flatter than reality; window glazing is a generic 4-column grid (real casements: 2 leaves x 2 panes + arched transom).

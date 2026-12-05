@@ -13,14 +13,17 @@
    in-car touch routing (capture-phase listener: steer zone / pad box / look), in-car keys, and the in-car chase camera (wraps updateCamera).
    API kept: driveCar(dt), nearestCar(), enterCar(), exitCar(force), carHit(c,imp,front,hx,hz), carFree(c,x,z,yaw), carCircles(c,out),
    wheelGround(c), carWorldCollide(c,S,d,h), carCarCollide(c,S,d), updateLoose(dt), unstuckCar(c) (non-player cars only), DRV.
-   Debug (spec §9): DRV.in + DRV.dbg.lockIn, DRV.dbg.forceRoad={w,ty}, DRV.dbg.noGuard, DRV.m / DRV.mReset(), __gk.drive(), __gk.hudRects(). */
+   Debug (spec §9): DRV.in + DRV.dbg.lockIn, DRV.dbg.forceRoad={w,ty}, DRV.dbg.noGuard, DRV.m / DRV.mReset(), __gk.drive(), __gk.hudRects().
+   Deliberate deviations from the spec §8 constants (each measured with the F probes, dt 1/60): exotic R_min 5.2 (spec 5.6: F13 Ferrari turned only
+   57° in 6 s), a_lat 6.5 (6.0), jerk down 20 (14), ω_n while steering fast 15 (12), kV 3.0 when the corner governor is slowing the car (1.6):
+   together F5 hatch from 45 km/h 15.0 → 14.4 m forward. Camera: reverse feed-forward of the car's yaw rate 0.55 (C5 14° → 6°). */
 const DRV={h:1/120,g:9.81,loose:[],eng:{rpm:800,red:6000,idle:800,load:0,gear:1,voice:'i4',slip:0,scrape:0,shift:0,v:0,on:false,vol:1,horn:'car'},
   hitT:0,revT:0,stk:{x:0,z:0,t:0},unstuckN:0,exitReq:0,jxs:0,circ:[],oc:[],
   P:{h:1/120,assistDt:1/30,
     throwL:80,throwP:64,dead:0.05,
-    wnIn:18,wnInFast:12,wnOut:18,tauR:0.07,aLat:6.0,aLatEx:7.5,aCorner:3.2,
+    wnIn:18,wnInFast:15,wnOut:18,tauR:0.07,aLat:6.5,aLatEx:7.5,aCorner:3.2,
     cruise:[22,32,45,50],boost:[30,50,65,80],boostEx:[30,50,80,110],cruisePave:15,boostPave:20,
-    kV:1.6,kVBoost:3.0,jerkUp:8,jerkUpBoost:20,jerkDn:14,jerkBrake:20,decMax:7.5,
+    kV:1.6,kVBoost:3.0,kVCorner:3.0,jerkUp:8,jerkUpBoost:20,jerkDn:20,jerkBrake:20,decMax:7.5,
     coast:4.5,coastK:0.012,brake:8.0,brakeEx:10,revV:3.3,revA:2.5,
     guardA:4.0,guardABoost:7.0,guardStop:1.2,guardCreep:1.2,guardHz:75,personR:0.6,personT:1.2,
     kerbLook:3,kerbCreep:2.5,pave:0.06,
@@ -79,7 +82,7 @@ function buildKerbRails(){if(KERB.built||typeof roadProj!=='function'||!grid||!g
 
 /* ============================== MODEL HELPERS ============================== */
 const KMH=3.6;
-function drvRmin(S){if(S.cls==='moto')return 3.0;if(S.L>7)return Math.max(5.8,1.5*S.wb);if(S.exotic)return 5.6;return S.L>4.8?5.8:S.L<3.8?4.8:5.2}
+function drvRmin(S){if(S.cls==='moto')return 3.0;if(S.L>7)return Math.max(5.8,1.5*S.wb);if(S.exotic)return 5.2;return S.L>4.8?5.8:S.L<3.8?4.8:5.2}
 function drvKmax(S,v){return Math.min(1/drvRmin(S),(S.exotic?DRV.P.aLatEx:DRV.P.aLat)/Math.max(0.25,v*v))}
 function drvShape(u){const a=Math.abs(u);if(a<DRV.P.dead)return 0;const y=Math.min(1,(a-DRV.P.dead)/(1-DRV.P.dead));return Math.sign(u)*y*(0.5+0.5*y)}
 function drvNewState(c){return{acc:0,ah:0,a:0,dl:0,dlv:0,r:0,wallT:0,clock:0,gv:99,gvSet:false,guard:99,guardWhy:'',kerbCap:99,cruiseCap:32/KMH,boostCap:50/KMH,roadK:1,road:null,onCarriage:true,
@@ -123,8 +126,9 @@ function drvGather(c,R){GNEAR.length=0;GPPL.length=0;const R2=R*R;
 function drvBlocked(c,S,x,z,yaw,ts){const fx=Math.sin(yaw),fz=Math.cos(yaw),rx=-Math.cos(yaw),rz=Math.sin(yaw);const a=GPTS;const PR=DRV.P.personR,tp=Math.min(ts,DRV.P.personT);
   for(let k=0;k<8;k++){const la=a[k*3],lb=a[k*3+1],rr=a[k*3+2];const px=x+fx*la+rx*lb,pz=z+fz*la+rz*lb;
     _dgp.x=px;_dgp.z=pz;if(collide(_dgp,rr))return'wall';_dgp.x=px;_dgp.z=pz;if(kerbCollide(_dgp,rr))return'rail';
-    for(let i=0;i<GNEAR.length;i++){const g=GNEAR[i];const t=g.mv?Math.min(ts,3):0;const dx=px-(g.x+g.vx*t),dz=pz-(g.z+g.vz*t);if(dx*dx+dz*dz>40)continue;
-      const lx=dx*g.co-dz*g.si,lz=dx*g.si+dz*g.co;if(Math.abs(lx)<g.hw&&Math.abs(lz)<g.hl)return g.o}
+    for(let i=0;i<GNEAR.length;i++){const g=GNEAR[i];/* a moving car is tested where it will be when the player gets there, ±0.5 s (timing is never exact) */
+      const t0=g.mv?Math.min(ts,3):0;for(let q=g.mv?-1:0;q<=(g.mv?1:0);q++){const t=Math.max(0,t0+q*0.5);const dx=px-(g.x+g.vx*t),dz=pz-(g.z+g.vz*t);if(dx*dx+dz*dz>40)continue;
+        const lx=dx*g.co-dz*g.si,lz=dx*g.si+dz*g.co;if(Math.abs(lx)<g.hw&&Math.abs(lz)<g.hl)return g.o}}
     for(let i=0;i<GPPL.length;i++){const g=GPPL[i];/* person now and along its velocity for up to 1.2 s (segment test) */
       const ex=g.vx*tp,ez=g.vz*tp,L2=ex*ex+ez*ez;let u=0;if(L2>1e-6)u=clamp(((px-g.x)*ex+(pz-g.z)*ez)/L2,0,1);const dx=px-(g.x+ex*u),dz=pz-(g.z+ez*u);if(dx*dx+dz*dz<PR*PR)return'person'}}
   return null}
@@ -148,12 +152,23 @@ function drvWants(I){return(I.touch||I.boost)&&!I.brk&&!I.rev}
 function drvAssist(c,S,I,adt){const st=DRV.s,P=DRV.P;const t0=performance.now();const av=Math.abs(c.vf);
   drvRoad(c,st);
   const rev=st.unpin>0||(I.rev&&c.vf<=0.3&&!I.brk)||(c.vf<-0.5&&!I.touch&&!I.boost);
-  const u=st.unpin>0?st.unpinDir:clamp(I.jx,-1,1);const kap=drvKmax(S,Math.max(av,2))*u;const aG=I.boost?P.guardABoost:P.guardA;
+  const u=st.unpin>0?st.unpinDir:clamp(I.jx+(st.nudge||0),-1,1);const kap=drvKmax(S,Math.max(av,2))*u;const aG=I.boost?P.guardABoost:P.guardA;
   const dmax=clamp(av*av/(2*aG)+0.35*av+4,5,P.guardHz);let free=99,why=null;
   if(!DRV.dbg.noGuard){free=drvFreeArc(c,S,kap,dmax,rev);why=st.guardHit}
   st.guard=free;st.guardWhy=drvBlockKind(why);st.guardObj=why;
   const gk=!why?'':why==='person'?'person':(typeof why==='object'&&(why.mode==='traffic'||why.mode==='bus'))?'mover':'static';
   st.guardOdo=st.odo;st.guardKind=gk;st.aG=aG;const gv=drvGuardV(free,gk,aG,av);
+  /* squeeze: a parked car, post or wall edge ahead that the car would just clip while the player steers (nearly) straight on → a small steering
+     offset toward the free side, the smallest that clears it (≤ 0.25 of lock when moving, ≤ 0.6 at walking pace); it fades as soon as it is not needed */
+  {let nt=0;const ku=drvKmax(S,Math.max(av,2));
+    if(!rev&&st.unpin<=0&&drvWants(I)&&Math.abs(I.jx)<0.6&&av<14&&!DRV.dbg.noGuard){
+      const u0=clamp(I.jx,-1,1);let f0=free,w0=why;if((st.nudge||0)!==0){f0=drvFreeArc(c,S,ku*u0,dmax,false,false);w0=st.guardHit}
+      const k0=!w0?'':w0==='person'?'person':(typeof w0==='object'&&(w0.mode==='traffic'||w0.mode==='bus'))?'mover':'static';
+      if(k0==='static'&&f0<dmax&&f0>0.9){const need=Math.min(dmax,f0+4),cap=av<3?0.6:0.25,pref=Math.sign(st.nudge||0)||1;let best=null;
+        for(const d of[0.08,0.16,0.25,0.4,0.6]){if(d>cap+1e-6)break;for(const sg of[pref,-pref]){const f=drvFreeArc(c,S,ku*clamp(u0+sg*d,-1,1),dmax,false,false);if(f>=need){best={d:sg*d,f};break}}if(best)break}
+        if(best)nt=best.d}
+      st.guardHit=why}
+    st.nudgeT=nt;const nr=1.6*adt;st.nudge=clamp((st.nudge||0)+clamp(nt-(st.nudge||0),-nr,nr),-0.6,0.6)}
   let kc=99;if(!DRV.dbg.noGuard){const kf=drvKerbFree(c,S,kap,rev);if(kf<99)kc=Math.max(P.kerbCreep,Math.sqrt(2*aG*kf))}
   st.gv=gv;st.kerbCap=kc;st.gvSet=true;
   /* who holds the player (for traffic rule T4 and the tests) */
@@ -170,9 +185,10 @@ function drvAssist(c,S,I,adt){const st=DRV.s,P=DRV.P;const t0=performance.now();
     if(st.unpin<=0){st.unpin=0;st.prog.t=st.clock;st.prog.x=c.x;st.prog.z=c.z}}
   else if(st.straightPin&&Math.hypot(c.x-st.straightPin[0],c.z-st.straightPin[1])>3)st.straightPin=null;
   /* pointing straight at a wall (no steering, no contact) after one back-up: wait for the player to steer instead of backing up again */
-  const straightWait=Math.abs(I.jx)<=0.1&&!(st.wallT>0)&&!!st.straightPin;
+  if(st.straightPin&&!st.straightPin[2])st.straightPin[2]=st.clock;
+  const straightWait=Math.abs(I.jx)<=0.1&&!(st.wallT>0)&&!!st.straightPin&&st.clock-st.straightPin[2]<4;/* … for 4 s at most: never stuck */
   if(st.unpin<=0&&wants&&st.reset<=0&&!straightWait&&(st.clock-st.prog.t>P.pinT)&&(st.wallT>0||(gv<0.3&&!heldByMover))){
-    if(Math.abs(I.jx)<=0.1)st.straightPin=[c.x,c.z];
+    if(Math.abs(I.jx)<=0.1)st.straightPin=[c.x,c.z,0];
     let dir;if(Math.abs(I.jx)>0.1)dir=-Math.sign(I.jx);
     else if(st.wallT>0&&Math.abs(st.lastSide)>0.2)dir=st.lastSide>0?1:-1;
     else{const fR=drvFreeArc(c,S,drvKmax(S,2),6,false),fL=drvFreeArc(c,S,-drvKmax(S,2),6,false);dir=fR>=fL?-1:1}
@@ -212,7 +228,7 @@ function drvResetTick(c,dt){const st=DRV.s;st.reset-=dt;if(st.resetPhase===0&&st
 
 /* ============================== ONE FIXED PHYSICS STEP ============================== */
 function drvStep(c,S,d,h,I){const st=DRV.s,P=DRV.P;let v=c.vf;const av=Math.abs(v);
-  const u=st.unpin>0?st.unpinDir:clamp(I.jx,-1,1);st.lastU=u;
+  const u=st.unpin>0?st.unpinDir:clamp(I.jx+(st.nudge||0),-1,1);st.lastU=u;
   /* steering wheel: critically damped spring toward the shaped stick */
   const wn=u===0?P.wnOut:lerp(P.wnIn,P.wnInFast,clamp(av/16.7,0,1));st.dlv+=(wn*wn*(u-st.dl)-2*wn*st.dlv)*h;st.dl=clamp(st.dl+st.dlv*h,-1,1);
   /* mode and governed target */
@@ -235,10 +251,11 @@ function drvStep(c,S,d,h,I){const st=DRV.s,P=DRV.P;let v=c.vf;const av=Math.abs(
   let aCmd,gBind=false;
   if(mode==='brake'||mode==='hold'||mode==='exit'){const b=mode==='hold'?12:mode==='exit'?P.exitBrake:(ex?P.brakeEx:P.brake);aCmd=v>0?-b:v<0?b:0;if(Math.abs(v)<0.3){v=0;aCmd=0}}
   else if(mode==='coast'){const dec=P.coast+P.coastK*av;aCmd=v>0?-dec:v<0?dec:0;if(Math.abs(v)<0.15){v=0;aCmd=0}}
-  else{if(tgt>=0)aCmd=clamp(kV*(tgt-v),-P.decMax,A);else aCmd=clamp(kV*(tgt-v),-A,P.decMax);
+  else{if(why==='corner'&&v>tgt)kV=Math.max(kV,P.kVCorner);/* slowing for a tight turn: settle faster (F5: 90° from 45 km/h within 15 m) */
+    if(tgt>=0)aCmd=clamp(kV*(tgt-v),-P.decMax,A);else aCmd=clamp(kV*(tgt-v),-A,P.decMax);
     /* guard binding: brake to stop short of the obstacle (feed-forward v²/2d, so the car does not lag behind the guard curve) */
     if(why==='guard'&&av>Math.abs(tgt)+0.05&&st.guard<99){const fr=st.guard-(st.odo-st.guardOdo);const stop=st.guardKind==='static'&&Math.abs(tgt)>0?0.72:P.guardStop;
-      const aff=Math.min(Math.max(P.decMax,ex?P.brakeEx:P.brake),av*av/(2*Math.max(0.05,fr-stop)));const sg=v>=0?-1:1;if(sg<0)aCmd=Math.min(aCmd,-aff);else aCmd=Math.max(aCmd,aff);gBind=true}
+      const dd=fr-stop,amx=Math.max(P.decMax,ex?P.brakeEx:P.brake);const aff=dd<=0.05?amx:Math.min(amx,av*av/(2*dd));const sg=v>=0?-1:1;if(sg<0)aCmd=Math.min(aCmd,-aff);else aCmd=Math.max(aCmd,aff);gBind=true}
     /* no throttle while scraping a wall */
     if(st.wallT>0&&av>1&&Math.sign(aCmd)===Math.sign(v))aCmd=0}
   /* jerk limit (brake / coast / hold engage at 20 m/s³) */
@@ -252,6 +269,7 @@ function drvStep(c,S,d,h,I){const st=DRV.s,P=DRV.P;let v=c.vf;const av=Math.abs(
   let a=st.a;if(Math.abs(v)>0.5)a+=DRV.g*Math.sin(c.pitch||0)*0.6;a-=0.00028*v*Math.abs(v);
   let nv=v+a*h;
   if(v>0&&nv<0&&mode!=='rev'&&mode!=='unpin')nv=0;
+  if(gBind&&Math.abs(tgt)<1e-3&&Math.abs(nv)<0.12)nv=0;/* the guard says stop: do not creep on at a few cm/s */
   if(v<0&&nv>0&&(firm||mode==='rev'||mode==='unpin'))nv=0;
   if(v===0&&nv<0&&(mode==='cruise'||mode==='boost'))nv=0;
   c.vf=nv;v=nv;
@@ -287,7 +305,9 @@ function driveCar(dt){const c=player.car;if(!c)return;const S=CARTYPES[c.type],d
   const jump=Math.hypot(c.x-x0,c.z-z0);if(st.skipTele)st.skipTele=false;else if(jump>Math.max(1.0,2*Math.abs(c.vf)*dt+0.5)){DRV.m.teleports++;DRV.m.teleLog.push([+st.clock.toFixed(2),+x0.toFixed(1),+z0.toFixed(1),+c.x.toFixed(1),+c.z.toFixed(1)])}
   /* metrics */
   const av=Math.abs(c.vf);DRV.m.dist+=jump<5?jump:0;DRV.m.vmax=Math.max(DRV.m.vmax,av);if(lvl(c.x,c.z)>=P.pave&&!DRV.dbg.forceRoad)DRV.m.pavementS+=dt;
-  if(drvWants(I)&&av<0.28&&st.reset<=0){st.stuckRun+=dt}else{if(st.stuckRun>2)DRV.m.stuck.push({t:+st.clock.toFixed(1),dur:+st.stuckRun.toFixed(1),x:+c.x.toFixed(1),z:+c.z.toFixed(1),why:st.guardWhy||(st.wallT>0?'wall':'')});st.stuckRun=0}
+  if(drvWants(I)&&av<0.28&&st.reset<=0){st.stuckRun+=dt;if(st.guardKind==='mover'||st.guardKind==='person')st.stuckHeld=true;const lim=st.stuckHeld?5:2;/* waits for traffic / people count after 5 s */
+    if(st.stuckRun>lim&&!st.stuckRec){st.stuckRec={t:+st.clock.toFixed(1),dur:0,x:+c.x.toFixed(1),z:+c.z.toFixed(1),why:st.guardWhy||(st.wallT>0?'wall':'')};DRV.m.stuck.push(st.stuckRec)}
+    if(st.stuckRec)st.stuckRec.dur=+st.stuckRun.toFixed(1)}else{st.stuckRun=0;st.stuckRec=null;st.stuckHeld=false}
   {const A=DRV.m.assistMs;if(A.length>20&&(DRV.m._p95n=(DRV.m._p95n||0)+1)%30===0){const s=A.slice().sort((a,b)=>a-b);DRV.m.assistMsP95=+s[Math.floor(s.length*0.95)].toFixed(3)}}
   /* guard lamp: guard binds for more than 0.3 s */
   if(DRV.capWhy==='guard'&&(mode==='cruise'||mode==='boost'))st.assistLampT+=dt;else st.assistLampT=0;st.lamp=st.assistLampT>0.3;
@@ -423,8 +443,9 @@ function drvTouchStart(e){if(!drvActive()||!DUI.ok)return;const t0=e.target;if(!
   e.preventDefault();e.stopImmediatePropagation();if(typeof setInputMode==='function')setInputMode('touch');if(typeof audioOn==='function')try{audioOn()}catch(er){}
   drvLayout();const L=DUI.L;
   for(const t of e.changedTouches){const id=t.identifier,x=t.clientX,y=t.clientY;if(DIN.owned.has(id))continue;if(DRV.dbg.tlog)DRV.dbg.tlog.push({x,y,id,tgt:t0.id||t0.tagName});
-    const btn=t0.closest?t0.closest('.dbtn'):null;
-    if(btn&&DUI.pad.contains(btn)){drvPress(btn.dataset.k,id);continue}
+    /* controls are hit-tested geometrically (circle + 4 px), not by the element box, so the boundary is exact and identical for every control */
+    {let hit=null,hd=1e9;for(const k in L.c){const q=L.c[k];const d=Math.hypot(x-q.x,y-q.y);if(d<=q.r+4.01&&d-q.r<hd){hd=d-q.r;hit=k}}
+      if(hit){drvPress(hit,id);continue}}
     if(drvInZone(L.pad,x,y)){/* pad box: snap to the nearest of BRAKE / BOOST / R within 20 px, else nothing */
       let best=null,bd=1e9;for(const k of['brake','boost','rev']){const q=L.c[k];const d=Math.hypot(x-q.x,y-q.y)-q.r;if(d<=20&&d<bd){bd=d;best=k}}
       if(best)drvPress(best,id);else DIN.owned.set(id,'none');continue}
@@ -488,7 +509,7 @@ body.kb #drvPad .dbtn{display:none}
 #drvPad .dbtn,#drvPad .dbtn:active,#drvPad .dbtn.on{position:absolute;box-sizing:border-box;border-radius:50%;padding:0;margin:0;border:0!important;background:transparent!important;box-shadow:none!important;
   pointer-events:auto;touch-action:none;-webkit-tap-highlight-color:transparent;color:#fff;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px;
   font:700 14px/1 var(--f-cond);letter-spacing:.08em;text-transform:uppercase;text-shadow:0 1px 2px #000;transform:none;opacity:1;user-select:none;-webkit-user-select:none}
-#drvPad .dbtn::before{content:'';position:absolute;inset:4px;border-radius:50%;border:2px solid rgba(255,255,255,.5);background:rgba(11,14,18,.55);box-shadow:0 2px 10px rgba(0,0,0,.35);z-index:-1;transition:background .08s,transform .08s}
+#drvPad .dbtn::before{content:'';position:absolute;inset:4.75px;border-radius:50%;border:2px solid rgba(255,255,255,.5);background:rgba(11,14,18,.55);box-shadow:0 2px 10px rgba(0,0,0,.35);z-index:-1;transition:background .08s,transform .08s}
 #drvPad .dbtn>*{pointer-events:none}
 #drvPad .dbtn.on::before{background:rgba(255,200,50,.9);transform:scale(.95)}
 #drvPad .dbtn.on{color:#111;text-shadow:none}
@@ -528,13 +549,14 @@ function drvLayout(force){const W=innerWidth,H=innerHeight,lefty=!!(typeof SETTI
   const port=H>W;const sa=drvSafe();const spec=port?{brake:[16,20,88],boost:[118,12,72],exit:[108,98,60],rev:[18,124,60],horn:[106,178,52]}:{brake:[16,16,100],boost:[136,12,80],exit:[108,98,60],rev:[18,128,60],horn:[100,172,52]};
   const c={};for(const k in spec){const [r,b,d]=spec[k];let cx=W-sa.r-r-d/2;const cy=H-sa.b-b-d/2;if(lefty)cx=W-cx;c[k]={x:cx,y:cy,r:d/2,d}}
   const spd=port?{w:112,h:52,x:W-sa.r-16-112,y:H-sa.b-246-52}:{w:120,h:56,x:W-sa.r-16-120,y:sa.t+72};if(lefty)spd.x=W-spd.x-spd.w;
-  let pad;if(port){const bl=c.boost.x-c.boost.r-4;pad={x0:bl,x1:W,y0:Math.min(spd.y,c.horn.y-c.horn.r)-6,y1:H}}else{pad={x0:c.boost.x-c.boost.r-16,x1:W,y0:c.horn.y-c.horn.r-16,y1:H}}
+  const bxR=lefty?W-c.boost.x:c.boost.x;/* pad box in right-handed coordinates, mirrored below */
+  let pad;if(port){const bl=bxR-c.boost.r-4;pad={x0:bl,x1:W,y0:Math.min(spd.y,c.horn.y-c.horn.r)-6,y1:H}}else{pad={x0:bxR-c.boost.r-16,x1:W,y0:c.horn.y-c.horn.r-16,y1:H}}
   if(lefty){const a=W-pad.x1,b=W-pad.x0;pad.x0=a;pad.x1=b}
   const rad=document.getElementById('radar');const rb=rad?rad.getBoundingClientRect().bottom:128;
   const sy0=port?Math.max(rb+24,0.40*H):rb+24;let steer;
   if(!lefty)steer={x0:0,x1:port?Math.min(W/2,pad.x0-4):W/2,y0:sy0,y1:H};else steer={x0:port?Math.max(W/2,pad.x1+4):W/2,x1:W,y0:sy0,y1:H};
   const L={W,H,port,lefty,c,spd,pad,steer};DUI.L=L;
-  if(DUI.ok){for(const k in c){const b=DUI.b[k];if(!b)continue;const q=c[k];const s=q.d+8;b.style.left=(q.x-s/2)+'px';b.style.top=(q.y-s/2)+'px';b.style.width=s+'px';b.style.height=s+'px';b.style.right='auto';b.style.bottom='auto';
+  if(DUI.ok){for(const k in c){const b=DUI.b[k];if(!b)continue;const q=c[k];const s=q.d+9.5;b.style.left=(q.x-s/2)+'px';b.style.top=(q.y-s/2)+'px';b.style.width=s+'px';b.style.height=s+'px';b.style.right='auto';b.style.bottom='auto';
       b.style.fontSize=(k==='brake'?(port?15:16):k==='boost'?14:k==='horn'?11:12)+'px'}
     const sp=DUI.speed;sp.style.left=spd.x+'px';sp.style.top=spd.y+'px';sp.style.width=spd.w+'px';sp.style.height=spd.h+'px';sp.style.right='auto';sp.style.bottom='auto'}
   return L}
@@ -561,14 +583,16 @@ function drvCamRay(ax,az,bx,bz){stamp++;let best=1;const dx=bx-ax,dz=bz-az;const
 const _dcv=new THREE.Vector3();
 function drvCamera(dt){const c=player.car,S=CARTYPES[c.type],rp=DRV.rp;const port=camera.aspect<1;const v=c.vf||0,kmh=Math.abs(v)*KMH;const rev=v<-0.5||(DRV.s&&(DRV.s.mode==='rev'||DRV.s.mode==='unpin'));
   dt=Math.max(1e-4,Math.min(0.1,dt));
-  if(!DCAM.ok){DCAM.ok=true;DCAM.yaw=camYaw;DCAM.w=0;DCAM.pitch=clamp(camPitch,0.05,0.6);DCAM.pv=0;const dx=camera.position.x-c.x,dz=camera.position.z-c.z;DCAM.d=clamp(Math.hypot(dx,dz)||6,3,8);DCAM.dv=0;DCAM.hold=0;DCAM.rise=0;DCAM.riseV=0;DCAM.y=rp.y;DCAM.yv=0;DCAM.fov=camera.fov;DCAM.fv=0;DCAM.ease=1;DCAM.lastW=0}
+  if(!DCAM.ok){DCAM.ok=true;DCAM.yaw=camYaw;DCAM.w=0;DCAM.pitch=clamp(camPitch,0.05,0.6);DCAM.pv=0;const dx=camera.position.x-c.x,dz=camera.position.z-c.z;DCAM.d=clamp(Math.hypot(dx,dz)||6,3,8);DCAM.dv=0;DCAM.hold=0;DCAM.rise=0;DCAM.riseV=0;DCAM.y=rp.y;DCAM.yv=0;DCAM.fov=camera.fov;DCAM.fv=0;DCAM.ease=1;DCAM.lastW=0;DCAM.lastCar=rp.yaw}
   /* ---- yaw: manual look pauses auto-follow; it resumes 1.0 s after the last look move, easing in over 0.5 s */
   const idle=(performance.now()-(typeof lastDrag!=='undefined'?lastDrag:0))/1000;const looking=(typeof input!=='undefined'&&input.looking)||idle<1.0;
   if(DCAM.recentre){DCAM.recentre=false;DCAM.yaw=rp.yaw;DCAM.w=0;camYaw=DCAM.yaw}
   if(looking){DCAM.w=wrapA(camYaw-DCAM.yaw)/dt;DCAM.yaw=camYaw;DCAM.ease=0;DCAM.manual=true}
   else{DCAM.manual=false;DCAM.ease=Math.min(1,DCAM.ease+dt/0.5);const err=wrapA(DCAM.yaw-rp.yaw);const stT=lerp(0.45,0.25,clamp(Math.abs(v)/15,0,1));const om=2/stT;
-    let al=(-om*om*err-2*om*DCAM.w)*DCAM.ease;const AM=400/57.2958,WM=120/57.2958;al=clamp(al,-AM,AM);
+    const wc=DCAM.lastCar===undefined?0:wrapA(rp.yaw-DCAM.lastCar)/dt;const kff=rev?0.55:0;
+    let al=(-om*om*err-2*om*(DCAM.w-kff*wc))*DCAM.ease;const AM=400/57.2958,WM=120/57.2958;al=clamp(al,-AM,AM);
     DCAM.w=clamp(DCAM.w+al*dt,-WM,WM);DCAM.yaw=wrapA(DCAM.yaw+DCAM.w*dt);camYaw=DCAM.yaw}
+  DCAM.lastCar=rp.yaw;
   /* ---- pitch, boom, fov */
   const pitT=(Math.min(20,12+0.1*kmh)+(port?3:0)+(rev?5:0))/57.2958;
   if(looking)DCAM.pitch=clamp(camPitch,-0.1,0.9);else{DCAM.pitch=sdamp(DCAM.pitch,pitT,DCAM.pv,0.6,dt);DCAM.pv=_sdV;camPitch=DCAM.pitch}
@@ -588,12 +612,12 @@ function drvCamera(dt){const c=player.car,S=CARTYPES[c.type],rp=DRV.rp;const por
   DCAM.rise=sdamp(DCAM.rise,riseT,DCAM.riseV,0.18,dt);DCAM.riseV=_sdV;
   const d=DCAM.d,hz=Math.min(d*Math.cos(pit),hA);let cx=px-sy*hz,cz=pz-cy*hz,cyy=piv+d*Math.sin(pit)+DCAM.rise;
   const floor=groundY(cx,cz)+0.35;if(cyy<floor)cyy=floor;
-  /* shake only for crashes, ≤ 5 cm */
-  if(camShake>0.001){DCAM.t=(DCAM.t||0)+dt;const a=Math.min(1,camShake)*0.05,tt=DCAM.t;cx+=Math.sin(tt*41)*a;cyy+=Math.sin(tt*53+0.7)*a;cz+=Math.sin(tt*67+1.3)*a;camShake=Math.max(0,camShake-dt*2.5)}else camShake=0;
-  camera.position.set(cx,cyy,cz);
+  /* shake only for crashes, ≤ 5 cm, as a pure translation of camera and aim point (the view never rotates: C1) */
+  let ox=0,oy=0,oz=0;if(camShake>0.001){DCAM.t=(DCAM.t||0)+dt;const a=Math.min(1,camShake)*0.05,tt=DCAM.t;ox=Math.sin(tt*41)*a;oy=Math.sin(tt*53+0.7)*a;oz=Math.sin(tt*67+1.3)*a;camShake=Math.max(0,camShake-dt*2.5)}else camShake=0;
+  camera.position.set(cx+ox,cyy+oy,cz+oz);
   if(Math.abs(camera.fov-DCAM.fov)>0.02){camera.fov=DCAM.fov;camera.updateProjectionMatrix()}
   /* framing band: look at the car centre, then tilt up so it sits at 64 % (landscape) / 56 % (portrait) of the height */
-  const ccy=rp.y+S.H*0.5;_dcv.set(px,ccy,pz);camera.lookAt(_dcv);const aim=port?0.56:0.64;const th=Math.tan(camera.fov*Math.PI/360);camera.rotateX(Math.atan((2*aim-1)*th));
+  const ccy=rp.y+S.H*0.5;_dcv.set(px+ox,ccy+oy,pz+oz);camera.lookAt(_dcv);const aim=port?0.56:0.64;const th=Math.tan(camera.fov*Math.PI/360);camera.rotateX(Math.atan((2*aim-1)*th));
   if(typeof CAMS!=='undefined'){CAMS.ok=false;CAMS.x=px;CAMS.z=pz;CAMS.y=piv;CAMS.d=Math.min(d,camDist||4.4)}
   if(typeof camP!=='undefined'){camP.copy(camera.position);camT.set(px,ccy,pz)}}
 /* install: wrap updateCamera (80_player.js loads after this file), the UI, the debug hooks */

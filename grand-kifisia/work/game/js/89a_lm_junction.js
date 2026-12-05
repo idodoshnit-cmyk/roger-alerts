@@ -239,7 +239,7 @@ function units(f,shops,m0,m1){const L=f.L;const U=shops.map(s=>{const w=clamp(s[
    cream woven armchairs, patio heaters. Through the glass: a shallow 3-D model of the grill hall (brick aisle, white brick wall, beige
    tiled counter, ochre barrel vault, track spots, "garden in" neon) so the interior has real parallax. */
 const MY={gfH:5.45,a0:2.85,a1:5.85,ys:2.64,ring:0.40,door:[4.82,5.85],pier:[6.25,6.54],sign:{s:4.95,w:1.26,h:0.6,y:3.09,d:0.12},
-  awL:[2.95,6.85],awR:[6.85,10.1],awTop:5.2,awFront:3.38,proj:2.9,encL:[2.97,4.16,5.35],encR:[6.55,7.65,8.75,9.85],encD:2.9,encH:1.54,
+  awL:[2.95,6.85],awR:[6.85,10.1],awTop:5.2,awFront:3.38,proj:2.9,encL:[2.97,3.87,4.77],encR:[6.55,7.65,8.75,9.85],encD:2.9,encH:1.54,
   room2:[0.05,2.95],pier2:[2.95,3.4],split:3.4};
 /* painted interior / detail tiles (glow mask everywhere: they are lit rooms at night) */
 function brickPaint(g,S,col,jo,rows,cols,stag,vary){g.fillStyle=jo;g.fillRect(0,0,S,S);const bh=S/rows,bw=S/cols;
@@ -347,7 +347,9 @@ function mythAwning(f,s0,s1,gy,dy){const c=H('#101012'),yT=gy+MY.awTop,yF=gy+MY.
   const sl=Math.hypot(pr,yT-yF);q3(O,A,Bv,C,D,[0,0],[L,0],[L,sl],[0,sl],c,T.jFabric,0,[f.nx*0.5,1,f.nz*0.5]);q3(O,A,Bv,C,D,[0,0],[L,0],[L,sl],[0,sl],shade(c,0.7),T.jFabric,0,[-f.nx*0.5,-1,-f.nz*0.5]);
   const vh=0.24,v=uvR(0,120,240,182);for(const k of[1,-1])CUT.wall(k>0?C[0]:D[0],k>0?C[2]:D[2],k>0?D[0]:C[0],k>0?D[2]:C[2],yF-vh,yF-vh,yF,yF,f.nx*k,f.nz*k,0,L/1.3,v[2],v[3],c,RECT[T.jBalus],0);
   bx(O,f,(s0+s1)/2,pr,yF-0.03,L,0.05,0.05,c,T.white);for(const s of[s0+0.05,s1-0.05]){const a=V(f,s,0.05,yT-0.35),b=V(f,s,pr-0.1,yF+0.05);O.quad(a,[a[0],a[1]+0.04,a[2]],[b[0],b[1]+0.04,b[2]],b,[0,0],[1,0],[1,1],[0,1],H('#1a1a1c'),RECT[T.white],0)}}
-/* Mythos terrace: awnings, posts with fairy lights, two glass wind-screen enclosures with decals, tables, armchairs, heaters, menu */
+/* (mapctl QA-gate r1, 2026-12-05: left wind-screen enclosure now ends at the door's left edge, s 4.77, as in mythos_01 — the walkway in front of
+   the door is open from the street; it used to cover half the door and box in the exit spot. Tables/heater/decal moved inside it.)
+   Mythos terrace: awnings, posts with fairy lights, two glass wind-screen enclosures with decals, tables, armchairs, heaters, menu */
 function mythosTerrace(f,gy){const BL=H('#141416'),BEAD=H('#e8a040'),ed=MY.encD,eh=MY.encH;
   mythAwning(f,MY.awL[0],MY.awL[1],gy);mythAwning(f,MY.awR[0]+0.02,MY.awR[1],gy,0.35);
   // terracotta tile paving of the terrace (mythos_01/02: the same warm tiles from the shopfront to the enclosure line)
@@ -369,12 +371,12 @@ function mythosTerrace(f,gy){const BL=H('#141416'),BEAD=H('#e8a040'),ed=MY.encD,
     // glass: faint cut-out frame tile so the panes read as glass edges
     const a=P(f,s0,ed),b=P(f,s1,ed);addSeg(a[0],a[1],b[0],b[1],'f');for(const s of[s0,s1]){const p=P(f,s,ed),q=P(f,s,0.75);addSeg(p[0],p[1],q[0],q[1],'f')}}
   // round navy decals on the front glass (both faces)
-  for(const s of[4.75,8.2])disc(O,f,s,ed+0.012,gy+1.12,0.27,C1,T.jBrand,[BR.decal[0]+0.002,BR.decal[1]-0.002,BR.decal[2]+0.002,BR.decal[3]-0.002],1,18,true);
+  for(const s of[4.12,8.2])disc(O,f,s,ed+0.012,gy+1.12,0.27,C1,T.jBrand,[BR.decal[0]+0.002,BR.decal[1]-0.002,BR.decal[2]+0.002,BR.decal[3]-0.002],1,18,true);
   // marble tables with cream armchairs (2 in the left enclosure, 3 in the right)
-  const tables=[[3.55,1.3],[4.75,2.2],[7.1,1.25],[8.2,2.15],[9.3,1.25]];for(const [ts,td] of tables){const p=P(f,ts,td);O.cyl(p[0],gy,p[1],0.18,0.04,0.04,8,H('#1e1e1e'),RECT[T.white],true);O.cyl(p[0],gy+0.04,p[1],0.035,0.035,0.7,6,H('#1e1e1e'),RECT[T.white],false);
+  const tables=[[3.5,1.3],[4.12,2.25],[7.1,1.25],[8.2,2.15],[9.3,1.25]];for(const [ts,td] of tables){const p=P(f,ts,td);O.cyl(p[0],gy,p[1],0.18,0.04,0.04,8,H('#1e1e1e'),RECT[T.white],true);O.cyl(p[0],gy+0.04,p[1],0.035,0.035,0.7,6,H('#1e1e1e'),RECT[T.white],false);
     O.cyl(p[0],gy+0.74,p[1],0.32,0.32,0.03,14,H('#f1eee8'),RECT[TM.marble],true);for(const o of[-0.55,0.55])chair(f,ts+o,td,gy,o>0?-1:1,0)}
   // patio heaters (stainless, dark burner head, reflector)
-  for(const [hs,hd] of[[4.15,2.35],[7.03,2.35]]){const p=P(f,hs,hd),M=H('#9a9ea1');O.cyl(p[0],gy,p[1],0.24,0.22,0.08,12,M,RECT[TM.metalL],true);O.cyl(p[0],gy+0.08,p[1],0.12,0.1,0.32,10,shade(M,0.9),RECT[TM.metalL],true);
+  for(const [hs,hd] of[[4.45,1.05],[7.03,2.35]]){const p=P(f,hs,hd),M=H('#9a9ea1');O.cyl(p[0],gy,p[1],0.24,0.22,0.08,12,M,RECT[TM.metalL],true);O.cyl(p[0],gy+0.08,p[1],0.12,0.1,0.32,10,shade(M,0.9),RECT[TM.metalL],true);
     O.cyl(p[0],gy+0.4,p[1],0.035,0.035,1.55,6,M,RECT[TM.metalL],false);O.cyl(p[0],gy+1.95,p[1],0.1,0.1,0.3,10,H('#2a2a2c'),RECT[TM.metalL],false);O.cyl(p[0],gy+2.25,p[1],0.12,0.42,0.1,16,M,RECT[TM.metalL],true);O.cyl(p[0],gy+2.35,p[1],0.06,0.03,0.08,8,M,RECT[TM.metalL],true)}
   // the menu clipped to the right enclosure (two A4 sheets in a frame)
   fq(O,f,9.0,9.62,gy+0.32,gy+1.15,ed+0.03,H('#1a1a1a'),T.white);fq(O,f,9.03,9.3,gy+0.6,gy+1.1,ed+0.035,H('#f4f1e8'),T.white);fq(O,f,9.32,9.59,gy+0.6,gy+1.1,ed+0.035,H('#f4f1e8'),T.white)}

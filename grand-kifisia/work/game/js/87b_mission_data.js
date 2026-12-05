@@ -15,7 +15,11 @@ const faceTo=(p,x,z)=>Math.atan2(x-p.x,z-p.z);
 /* tweens on the simulation clock: tween(seconds, u=>…, done) */
 const TWEENS=[];function tween(secs,fn,done){TWEENS.push({t:0,secs,fn,done})}
 FRAME_HOOKS.push(dt=>{for(let i=TWEENS.length-1;i>=0;i--){const o=TWEENS[i];o.t+=dt;const u=Math.min(1,o.t/o.secs);o.fn(u);if(u>=1){TWEENS.splice(i,1);if(o.done)o.done()}}});
-const mythosDoor=()=>XZ(SPECIAL.mythos.door);
+/* a shop's own USE point from the interiors registry (where "Enter …" shows: 0.85 m out from the real door); the map's door point is only the fallback.
+   Mythos: the map's point is 2.4 m out in front of the terrace, 1.8 m from the USE point, where no USE option shows. */
+const SHOPUSE={};
+function shopUse(k){if(SHOPUSE[k])return SHOPUSE[k];try{const X=typeof INTERIORS!=='undefined'&&INTERIORS&&INTERIORS._;if(X&&X.DOORS){const d=X.DOORS.find(q=>q.def&&q.def.key===k);if(d)return SHOPUSE[k]={x:d.px,z:d.pz}}}catch(e){}return null}
+const mythosDoor=()=>shopUse('mythos')||XZ(SPECIAL.mythos.door);
 const stationDoorPt=()=>STATION.front?{x:STATION.front.x,z:STATION.front.z}:XZ(MAP.key.station);
 
 /* ============================== THE SCHOOL FENCE (always climbable, so nobody is ever locked in or out) ============================== */

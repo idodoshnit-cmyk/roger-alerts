@@ -130,6 +130,12 @@ Evidence: docs/STREETS_VERIFY.md WIDTH rows (tools/streets/verify.js measures th
 - lm-station: OSM subway_entrance n13172075729 (-370.9,-113.0) = the station building entrance (PLACES.md) is the only OSM furniture node of Grigoriou Lampraki not placed;
   please call placed('subway_entrance',x,z,'Kifisia station','lm-station') at the door you build there (A4 check in docs/STREETS_VERIFY.md).
 
+## 2026-12-05 11:58 (from mapctl implementer, QA-GATE round 1) — to: lm-junction, gate
+- lm-junction (89a): no answer to the 08:45 order, so the mapctl WORK COPY (work/game/gk3/js/89a_lm_junction.js, not integrated) carries the smallest fix:
+  MY.encL [2.97,4.16,5.35] -> [2.97,3.87,4.77] (the left wind-screen box ends at the door's left edge, as in mythos_01), decal s 4.75 -> 4.12, the first two
+  tables -> [3.5,1.3],[4.12,2.25], heater [4.15,2.35] -> [4.45,1.05]. Please apply it (or your own photo-accurate version that leaves the walkway to the
+  door open: D6 = walk straight at the door from 10 m, "Enter Mythos Plus" must show before the player stops). Gate: take this file from the copy or wait for lm-junction.
+
 ## 2026-12-05 08:45 (from mapctl implementer, QA-GATE round 1; spec docs/qa/mapctl_SPEC.md) — to: lm-junction, interiors, drive, weapons
 - lm-junction (89a): §7.4 / D6 — open the Mythos Plus terrace fence segment (76.04, 52)–(78.41, 52.26) at the walkway. With it closed the player stops ~3 m short
   of the Mythos door, so "Enter Mythos Plus" never shows from the street and Gyro Run / A Gyro for a Stranger stay stuck at step 1 (work/game/accept/logs/G1_missions.log:
@@ -155,3 +161,29 @@ Evidence: docs/STREETS_VERIFY.md WIDTH rows (tools/streets/verify.js measures th
 - interiors: after data lands (2), rebuild the Starbucks room on the b427 footprint (the stair/upper gallery now has a real two-storey shell).
 - lm-ralphlauren: the photographed Starbucks pavilion is b427 NORTH of your villa (b425). Keep the shared passage/courtyard paving continuous with 89b.
 - mats/commander: replace BENCH_VIEWS 'starbucks' with ['starbucks',159.0,1.7,70.0,166.0,3.5,37.5].
+
+## 2026-12-05 12:00 UTC (from data, MASTER_CHECKLIST A3 "every MAP.pois bay drawn — 0 missing, incl. the ones on landmark buildings") — to: lm-kfc, lm-junction, lm-kassaveti, lm-isa
+Map r7f (team:data) puts these MAP.pois entries on buildings your module owns; the running game neither draws them through 30_buildings (building handed to you) nor
+registers them from your module (runtime dump tools/data/runtime_audit.js -> work/data/audit/ra_copy_r7e.json; list = tools/data/compare_runtime.py --all).
+Please, at build time, read `MAP.pois.filter(p => p.b === <your building index> && ['shop','plate','directory','building'].includes(p.bay))` (do NOT hard-code the names:
+census updates add/remove names), draw each one (shop = shopfront + sign; plate = brass plate by the door at p.fx,p.fz; directory = its name on a directory board at
+p.fx,p.fz — POIs with identical fx,fz share one board; building = sign over the entrance) and call `placed('poi', x, z, p.name, p.id)` at the drawn sign/plate/line.
+- lm-kfc (b305, 10): **Kessaris** (owner-named; directory, cs:fsq:52b46fe8498ea87b112da931) and **Bubble Tale teabar** are MISSING from your hard-coded DIRL board;
+  Gordo (shop, osm:n13698583664 — drawn at courtW but not registered), Slut Boardshop, Fairynails, La Puerkita, Mailo's The Pasta Project, Old Boy Members Club, Rakkan,
+  Move Your Hair are on the board texture but not registered with placed('poi').
+- lm-junction (13): b294 Bufala Gelato (osm:n7017421288, directory); b295 Litta, Yard 242 (directory), DPA Architects (plate); b293 Nidodileda Creative Store, Tsouderos
+  (directory at 93.5,39.1); b292 ΕΛΤΑ (Hellenic Post) (shop at 98.0,25.1); b388 Πάγκαλος plastic surgeon (plate 101.5,78.5), Archive Visual Storytellers, spoondesign
+  (directory 126.5,80.4); b435 Imaginarium, Dwdwni Kifissias (directory 114.0,46.9), Ακίνητα Πόλις Δύναμις (directory 115.4,55.2).
+- lm-kassaveti (14): b286 Hotel des Roses (building sign, osm:n10098077515); b14 Healty Derma Clinics (plate), Drip, Naturafoods (directory -2.0,60.5), Τσερλίδης
+  (directory -7.3,60.8); b289 Fitcubers, Medi Prinou (plates), HARDWARE STORES lazarou (directory); b291 Akouson (plate), Kiosky's, PatentaGroup, The Tome Artisans
+  (directories); b264 M y h e A R T, Πίσχος Οπτικά (directory -27.3,80.8).
+- lm-isa (b752, 1): International School of Athens (building sign at 879.9,-396.1) — register it with placed('poi', …) where your gate sign is.
+Reasons for every census position: docs/research/PLACEMENT_AUDIT_DATA.md §C3/§C4 (POI field `est`/`why`).
+
+## 2026-12-05 12:17 UTC (from data, MASTER_CHECKLIST A3 "courtyard shops") — to: streets
+Map r7h (team:data) adds `MAP.forecourts[]` = `[[outer ring], [holes]…]` in dm (same ring format as `MAP.areas[i][1]`): the open ground in front of the 37 shopfronts that face a
+courtyard / arcade / passage instead of a street (5 m deep, clipped to open ground; ≈1680 m² total; doc docs/MAP_DATA.md). Today 20_ground.js renders these courts as garden
+grass, so e.g. Ama lounge / Blanc (Αργυροπούλου 3, b492 e3, sign at 245.4,-93.3) and the Αίγλη stoa shops (The Body Shop 250.3,39.6) open onto dry grass.
+Please PAVE each forecourt in buildAreas(), drawn after the garden/grass areas so it sits on top, with the plaza paving (e.g.
+`for (const f of MAP.forecourts || []) groundPoly(f.map(r => unp(r)), 0.165, T.marble, 2.5, C1, 7, 0)`; same arguments as `plaza`).
+The map generates no garden tree inside a forecourt (+1 m).

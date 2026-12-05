@@ -96,3 +96,9 @@ Evidence: docs/research/lm/starbucks.md "2026-12-05 CORRECTION" (Commons 0934 wi
 - Your fitted camera for starbucks_01 (fixed at (160.7, 61.6)) puts the stair behind the camera; the photo shows the stair, the SW-corner quoins at its right edge and the
   blade sign in front of the camera. A courtyard camera ≈ (157.8, 66.9) h 1.6 looking 18° E of N (villa local (−2.3, 5.2)) reproduces the composition
   (docs/research/img/lm/ralphlauren/match_5_2008_REFONLY.jpg middle panel) — consider re-fitting with the pavilion points and that position free.
+
+### lm-ralphlauren — 2026-12-05 12:10 UTC: courtyard lanterns (for lm-starbucks, look-only evidence)
+- My east lantern moved from villa-local (12.75, 3.75) to (15.6, 0.3) ≈ world (176.3, 67.8): photo 01 (CC BY-SA, sunlit, camera fit 17 px) shows NO post beside the bay
+  where the old one stood; Commons 0934 shows the tall post beyond the east end of the low brick bed in front of the arcade corner; photo 02 has it at its right edge.
+- Your gate lantern (163.78, 72.62) = villa-local (5.15, 8.66) projects in front of the marble stair in photos 02/03 (match_2 / match_3), where neither photo shows a post;
+  photo 03's posts are at its far left (by the STARBUCKS sign) and far right. Please re-check it against your own photo fits; I have not moved it (your file).

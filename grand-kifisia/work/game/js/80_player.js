@@ -62,28 +62,36 @@ let edgeMsgT=0;
 /* direction lock (docs/qa/mapctl_SPEC.md §6.3): while the thumb holds a direction, the stick's reference yaw B is fixed; it is re-taken from the
    camera only when the stick swings more than 25° or after 120 ms in the dead zone. Camera drags add to B, so the auto-follow camera can swing
    behind without bending the path (the cause of "running in circles"). Gait (§6.2): walk 0.9–1.6 m/s, a flat 4.4 m/s run with hysteresis. */
-const CTL={latched:false,B:0,aRef:0,relT:1,run:false,target:0,ignore:0,waitLift:false};
+const CTL={latched:false,B:0,aRef:0,relT:1,run:false,target:0,ignore:0,waitLift:false,hIn:null};
 const LATCH_A=25*Math.PI/180;
-function updatePlayer(dt){const car=player.car;const st=readStick(!!car);let jx=st.x,jy=st.z;
-  {const X=typeof INTERIORS!=='undefined'&&INTERIORS&&INTERIORS._;if(X&&X.IN&&X.IN.busy&&!car)jx=jy=0;/* input frozen during the shop fades */}
+function updatePlayer(dt){const car=player.car;const st=readStick(!!car);let jx=st.x,jy=st.z;const rawHeld=Math.hypot(jx,jy)>1e-4;let hold=false;
+  {const X=typeof INTERIORS!=='undefined'&&INTERIORS&&INTERIORS._;if(X&&X.IN&&X.IN.busy&&!car){jx=jy=0;hold=true}/* input frozen during the shop fades (the direction lock is kept: a thumb held through the exit fade keeps walking out) */}
+  if(player.interior&&!car)CTL.hIn=player.yaw;/* last indoor heading (87_missions turns the stick lock by heading change at the exit) */
   if(CTL.ignore>0){CTL.ignore-=dt;if(CTL.waitLift)jx=jy=0}/* after entering a shop: the stick waits for the thumb to lift (or 0.3 s) */
   STATS.played+=dt;
   if(car){driveCar(dt,jx,jy);const v=Math.abs(car.vf||0);STATS.driven+=v*dt;if(v>STATS.topSpeed)STATS.topSpeed=v;player.vx=Math.sin(car.yaw)*car.vf;player.vz=Math.cos(car.yaw)*car.vf;player.mv=v;player.spd=0;player.step=0;return}
   if(player.busy>0){player.busy-=dt;player.spd=player.mv=player.vx=player.vz=0;ph.root.position.set(player.x,player.y,player.z);ph.root.rotation.y=player.yaw;ph.update(dt,0,false);return}
   if(player.knock>0){player.knock-=dt;if(player.knock<=0)ph.stop();player.spd=player.mv=player.vx=player.vz=0;ph.update(dt,0,false);player.y=groundY(player.x,player.z);ph.root.position.set(player.x,player.y,player.z);return}
-  if(player.frozen)jx=jy=0;
-  const mag=Math.min(1,Math.hypot(jx,jy));const aim=CAMS.aim;
+  if(player.frozen){jx=jy=0;hold=true}
+  let mag=Math.min(1,Math.hypot(jx,jy));const aim=CAMS.aim;
   let base=camYaw;
   if(aim){CTL.latched=false;CTL.relT=1}
   else if(mag>1e-4){const a=Math.atan2(jx,-jy);CTL.relT=0;/* a: stick angle on screen, 0 = up, + = right */
     if(!CTL.latched){CTL.B=camYaw;CTL.aRef=a;CTL.latched=true}else if(Math.abs(wrapA(a-CTL.aRef))>LATCH_A){CTL.B=camYaw;CTL.aRef=a}base=CTL.B}
+  else if(hold&&rawHeld)CTL.relT=0;/* frozen by a transition while the thumb is still down: keep the latched reference */
   else{CTL.relT+=dt;if(CTL.relT>0.12)CTL.latched=false}
-  const sy=Math.sin(base),cy=Math.cos(base);const mx=-sy*jy-cy*jx,mz=-cy*jy+sy*jx;
+  const sy=Math.sin(base),cy=Math.cos(base);let mx=-sy*jy-cy*jx,mz=-cy*jy+sy*jx;
   CTL.run=CTL.run?mag>0.48:mag>=0.62;if(mag<=1e-4)CTL.run=false;
   const sprint=(input.sprint||keys.ShiftLeft||keys.ShiftRight)&&mag>0.48;
   let target=mag<=1e-4?0:sprint?PMOVE.SPRINT:CTL.run?PMOVE.RUN:0.9+0.7*Math.min(1,mag/0.48);
   if(keys.KeyX)target=Math.min(target,PMOVE.WALK);/* hold X to walk (Ctrl is not used: Ctrl+W closes the tab) */
-  if(player.interior)target=Math.min(target,2.6);CTL.target=target;
+  if(player.interior)target=Math.min(target,2.6);
+  /* scripted short walk (getting into a car: to the driver door at 2.4 m/s for at most 0.6 s); the stick is ignored meanwhile */
+  const AW=player.autoWalk;if(AW){const dx=AW.x-player.x,dz=AW.z-player.z,d=Math.hypot(dx,dz);AW.t+=dt;
+    /* the dip starts during the last steps (the swap waits for full black anyway), so the door walk adds little to the tap-to-drive time */
+    if(AW.done&&(d<0.45||AW.t>=AW.max-0.18)){const f=AW.done;AW.done=null;f()}
+    if(d<0.12||AW.t>=AW.max){player.autoWalk=null;target=0;if(AW.done)AW.done()}else{mx=dx/d;mz=dz/d;mag=1;target=Math.min(2.4,0.5+d*4)}}
+  CTL.target=target;
   /* heading follows the stick: exponential ease with a speed-dependent rate cap, so it never snaps and never wobbles */
   if(aim){target=Math.min(target,2.6);player.yaw=wrapA(player.yaw+wrapA(camYaw-player.yaw)*(1-Math.exp(-18*dt)));if(mag>0.02)player.hdg=Math.atan2(mx,mz)}
   else if(mag>0.02){const d=wrapA(Math.atan2(mx,mz)-player.yaw),ad=Math.abs(d),s01=clamp(player.spd/PMOVE.SPRINT,0,1);
@@ -146,7 +154,8 @@ function camRay(ax,az,bx,bz,indoor,trees){stamp++;let best=1;const dx=bx-ax,dz=b
 function camSnap(){const c=player.car;CAMS.x=c?c.x:player.x;CAMS.z=c?c.z:player.z;CAMS.y=(c?(c.y||terr(c.x,c.z))+1.15:player.y+1.5);CAMS.ptx=CAMS.x;CAMS.ptz=CAMS.z;CAMS.pty=CAMS.y;CAMS.afv=0;CAMS.vx=CAMS.vy=CAMS.vz=CAMS.ax=CAMS.az=CAMS.avx=CAMS.avz=CAMS.dv=CAMS.yv=CAMS.pv=CAMS.lvx=CAMS.lvy=0;CAMS.d=Math.min(CAMS.d,c?7:camDist);CAMS.ok=true}
 function updateCamera(dt){if(CUT&&freeCam!==CUT.f)CUT.end(true,true);if(freeCam){freeCam(dt);CAMS.ok=false;return}
   /* time since the last camera drag, counted in game time (a long frame or a pause never ends the 1 s wait early); lastDrag <= 0 means "long ago" */
-  if(lastDrag!==CAMS.ld){CAMS.ld=lastDrag;CAMS.idle=lastDrag<=0?99:0}else CAMS.idle=Math.min(99,(CAMS.idle||0)+dt);
+  /* CAMS.dragSeen (not CAMS.ld: that is the portrait look-down spring — sharing the name pointed the camera straight down after every drag) */
+  if(lastDrag!==CAMS.dragSeen){CAMS.dragSeen=lastDrag;CAMS.idle=lastDrag<=0?99:0}else CAMS.idle=Math.min(99,(CAMS.idle||0)+dt);
   const c=player.car,indoor=!!player.interior,idle=CAMS.idle,portrait=camera.aspect<1;
   const tx=c?c.x:player.x,tz=c?c.z:player.z,ty=c?(c.y||terr(c.x,c.z))+1.15:player.y+1.5;
   if(!CAMS.ok||Math.abs(CAMS.x-tx)+Math.abs(CAMS.z-tz)>14)camSnap();

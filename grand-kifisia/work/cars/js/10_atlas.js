@@ -111,6 +111,8 @@ const facadeBg=(g,S)=>{pBg(g,'plaster',S,null,0.8);pWeather(g,S)};
   P('bark',[.92,.81],{spec:.015,shin:6});/* plane bark: photo covers ~1.2 m round x 1.6 m along the trunk (patches 10-25 cm as on the Kifisia planes) */P('barkPine',[.8333,.8],{spec:.015,shin:6});P('barkDark',[1.6667,1.5],{spec:.015,shin:6});P('barkPalm',[.8333,1],{spec:.015,shin:6});
   P('hedge',1,{spec:.02,shin:10,macro:.35,nrmK:.8,vc:.3});P('orangeF',1,{spec:.02,shin:10,macro:.3,nrmK:.8,vc:.3});
   for(const n of['leaves','leafPine','leafCypress','leafOlive','leafOrange','leafPalm'])defTile(n,null,{photo:n,cut:true,spec:.02,shin:14,transl:.55,vc:.3});
+  /* foliage cards get a ragged clump outline in GK_LEAF (GB.build() tags their corners); palm fronds are shaped by their geometry and keep the full card */
+  if(GB.card)for(const n of['leaves','leafPine','leafCypress','leafOlive','leafOrange'])GB.card[T[n]]=1;
   defTile('noise',null,{photo:'noise'});
   for(const d of TILE.slice())if(d&&d.photo&&d.name!=='noise')TM[d.name]=defTile(d.name+'_m',null,Object.assign({},d,{photo:null,alias:d.name,metric:true}));
   /* --- aliases --- */
@@ -302,7 +304,10 @@ function paintAtlas(){/* kept for old callers: the atlas is now built by initMat
 /* ============================== WORLD MATERIAL ============================== */
 const GK_VPARS=`
 attribute vec4 aRect;attribute float aGlow;uniform highp sampler2D uLut;uniform float uTime;uniform vec3 uWind;
-varying vec4 vTuv;varying vec4 vP1;varying vec4 vP2;varying vec4 vP3;varying vec3 vWp;`;
+varying vec4 vTuv;varying vec4 vP1;varying vec4 vP2;varying vec4 vP3;varying vec3 vWp;
+#ifdef GK_LEAF
+attribute vec2 aCard;varying vec3 vCard;
+#endif`;
 const GK_VMAIN=`
 {int gkId=int(aRect.x*255.0+0.5);
  vec4 gk0=texelFetch(uLut,ivec2(0,gkId),0),gk1=texelFetch(uLut,ivec2(1,gkId),0),gk2=texelFetch(uLut,ivec2(2,gkId),0),gk3=texelFetch(uLut,ivec2(3,gkId),0);
@@ -312,7 +317,10 @@ const GK_VMAIN=`
  #ifdef USE_INSTANCING
  gkW=instanceMatrix*gkW;
  #endif
- vWp=(modelMatrix*gkW).xyz;}`;
+ vWp=(modelMatrix*gkW).xyz;}
+#ifdef GK_LEAF
+{vec2 gkC=abs(aCard*255.0-128.0);vCard=vec3(step(0.0,aCard*255.0-128.0),(gkC.x>63.5&&gkC.x<64.5&&gkC.y>63.5&&gkC.y<64.5)?1.0:0.0);}/* card corner (0/1, 0/1) and "is a tagged card" */
+#endif`;
 const GK_VWIND=`
 #ifdef USE_INSTANCING
 {// wind: the crown leans with slow gusts (more the higher above the trunk base) and every leaf card flutters a little; phase from the tree's position
@@ -333,6 +341,9 @@ uniform mediump sampler2DArray uNrm;
 uniform sampler2D uLamp;uniform vec4 uLampR;uniform vec2 uLampH;uniform vec3 uLampC;uniform vec3 uShopC;
 uniform float uNight;uniform float uNoiseL;uniform float uHaze;uniform vec3 uGlowC;uniform vec3 uSkyZ;uniform vec3 uSkyH;uniform vec3 uSkyG;uniform vec4 uFogSun;uniform vec2 uSunXZ;
 varying vec4 vTuv;varying vec4 vP1;varying vec4 vP2;varying vec4 vP3;varying vec3 vWp;
+#ifdef GK_LEAF
+varying vec3 vCard;
+#endif
 float gkSunVis=1.0;float gkAo=1.0;float gkFoot=0.0;
 uniform float uWet;float gkWr=0.0,gkPd=0.0;/* wet ground (U.wet 0..1): reflectance and puddle mask for the light terms */
 #ifdef GK_SSAO
@@ -385,7 +396,16 @@ vec4 texel=texture(uArr,vec3(vTuv.xy,floor(vTuv.w+0.5)));
  vec2 gkS=vec2(textureSize(uArr,0).xy);vec2 gkDx=dFdx(vTuv.xy)*gkS,gkDy=dFdy(vTuv.xy)*gkS;
  float gkLod=max(0.0,0.5*log2(max(dot(gkDx,gkDx),dot(gkDy,gkDy))+1e-8));
  float gm=0.0;
- float gkCa=1.0,gkFw=fwidth(texel.a);// derivative taken in uniform control flow
+ #ifdef GK_LEAF
+ /* a leaf card is a window into a tileable foliage photo: on its own it shows straight card borders and, once the mips have averaged the leaves away,
+    a flat see-through square. Tagged cards (vCard.z) get a ragged rounded clump outline: rounded-square distance from the card centre, edge broken up by noise */
+ vec2 gkCq=abs(vCard.xy*2.0-1.0);float gkCr=pow(pow(gkCq.x,3.0)+pow(gkCq.y,3.0),0.33333);
+ float gkCn=texture(uArr,vec3((vTuv.xy+vCard.xy*1.7)*0.31,uNoiseL)).g;
+ float gkM=mix(1.0,clamp((0.93+(gkCn-0.5)*0.6-gkCr)*6.0+0.5,0.0,1.0),vCard.z);
+ #else
+ float gkM=1.0;
+ #endif
+ float gkCa=1.0,gkFw=fwidth(texel.a*gkM);// derivative taken in uniform control flow
  #ifdef GK_LEAF
  /* leaf cards seen edge-on thin out instead of showing as flat streaks / straight polygon edges (face normal from screen derivatives) */
  vec3 gkFn=cross(dFdx(vViewPosition),dFdy(vViewPosition));float gkNv=abs(dot(gkFn,vViewPosition))*inversesqrt(max(dot(gkFn,gkFn)*dot(vViewPosition,vViewPosition),1e-20));
@@ -393,7 +413,7 @@ vec4 texel=texture(uArr,vec3(vTuv.xy,floor(vTuv.w+0.5)));
  #else
  float gkEdge=1.0;
  #endif
- if(vP3.w>1.5){float gkA=texel.a*gkEdge;
+ if(vP3.w>1.5){float gkA=texel.a*gkEdge*gkM;
  #ifdef GK_A2C
   /* alpha to coverage (MSAA on): the cut edge becomes a sharpened coverage ramp one pixel wide -> smooth leaves, railings and fences without blending */
   gkCa=clamp((gkA-0.5)/max(gkFw,1e-4)+0.5,0.0,1.0);if(gkCa<0.004)discard;
@@ -401,6 +421,9 @@ vec4 texel=texture(uArr,vec3(vTuv.xy,floor(vTuv.w+0.5)));
   if(gkA<0.5)discard;
  #endif
  }else gm=clamp((1.0-texel.a)*2.0,0.0,1.0);   // only tiles registered with cut:true are cut out; others keep their glass mask
+#ifdef GK_DBGL
+ vec3 gkDbg=vec3(gkCa,min(gkFw,1.0),texel.a);/* debug (MAT.leaf.defines.GK_DBGL): R coverage, G alpha derivative, B raw alpha */
+#endif
 #else
  float gm=clamp((1.0-texel.a)*2.0,0.0,1.0);
 #endif
@@ -419,6 +442,10 @@ const GK_FCOLOR=`
 const GK_FNORMAL=`
 #ifdef GK_LEAF
  normal=normal*faceDirection;
+ /* leaf normals point out of the crown (and up) so the light wraps round it; seen from the far side (looking up into a canopy from the street) that made the
+    underside shine like the sun- and sky-lit top: pale grey cards. Mirror the normal's view component when it faces away: the underside then gets the
+    ground-side sky light and the translucent sun glow (GK_FPHONG), the sideways part of the crown shading is kept; soft over N.V 0..-0.35 (no popping) */
+ {vec3 gkV=normalize(vViewPosition);float gkNv0=dot(normal,gkV);normal=normalize(normal-2.0*smoothstep(0.0,-0.35,gkNv0)*gkNv0*gkV);}
 #endif
 #ifdef GK_NRM
 {vec2 gkUv=vTuv.xy*vP1.y;vec2 gkXY=texture(uNrm,vec3(gkUv,floor(max(vP1.x,0.0)+0.5))).rg*2.0-1.0;vec3 gkQ0=dFdx(-vViewPosition),gkQ1=dFdy(-vViewPosition);vec2 gkS0=dFdx(gkUv),gkS1=dFdy(gkUv);
@@ -478,6 +505,11 @@ material.diffuseColor=diffuseColor.rgb*(1.0-gm*vP3.x);
 material.specularColor=vec3(mix(vP2.x,0.08,gkGl));
 material.specularShininess=mix(vP2.y,320.0,gkGl);
 material.specularStrength=1.0;
+#ifdef GK_LEAF
+/* a foliage card is a clump of leaves at random angles under one fake out-of-crown normal: no coherent mirror direction, so the Blinn-Phong lobe (its Schlick
+   Fresnel goes to 1 at grazing angles) painted sunlit crowns as a pale grey veil (measured: saturation .14 vs .38, gone with the sun off). Keep a faint sheen only */
+material.specularStrength=0.2;
+#endif
 if(gkWr>0.0){material.specularColor=mix(material.specularColor,vec3(0.05),saturate(gkWr*3.0));material.specularShininess=mix(material.specularShininess,mix(90.0,1200.0,gkPd),saturate(gkWr*3.0));}`;
 const GK_FEXTRA=`
 #if defined(GK_SSAO)&&!defined(GK_CUT)
@@ -520,6 +552,21 @@ reflectedLight.indirectDiffuse*=gkAo;reflectedLight.indirectSpecular*=gkAo;
   #endif
  #endif
 }`;
+/* debug views of the foliage (MAT.leaf.defines.GK_DBGL = 1 coverage/alpha, 2 albedo, 3 view normal, 4 vertex colour, 5 texture colour) */
+const GK_FDBG=`
+#ifdef GK_DBGL
+ #if GK_DBGL==2
+ gl_FragColor=vec4(diffuseColor.rgb,1.0);
+ #elif GK_DBGL==3
+ gl_FragColor=vec4(normal*0.5+0.5,1.0);
+ #elif GK_DBGL==4
+ gl_FragColor=vec4(vColor.rgb,1.0);
+ #elif GK_DBGL==5
+ gl_FragColor=vec4(texel.rgb,1.0);
+ #else
+ gl_FragColor=vec4(gkDbg,1.0);
+ #endif
+#endif`;
 const GK_FFOG=`
 #ifdef USE_FOG
  float fogFactor=1.0-(1.0-smoothstep(fogNear,fogFar,vFogDepth))*exp(-vFogDepth*uHaze);
@@ -541,7 +588,7 @@ function worldMat(o){o=o||{};const m=new THREE.MeshPhongMaterial({vertexColors:t
   m.onBeforeCompile=sh=>{gkUniforms(sh);
     sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>'+GK_VPARS).replace('#include <project_vertex>','#include <project_vertex>'+GK_VMAIN+(o.leaf?GK_VWIND:''));
     sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>'+GK_FPARS).replace('#include <map_fragment>',GK_FMAP).replace('#include <color_fragment>',GK_FCOLOR).replace('#include <specularmap_fragment>','float specularStrength=1.0;')
-      .replace('#include <normal_fragment_maps>',GK_FNORMAL).replace('#include <lights_phong_fragment>',GK_FPHONG).replace('#include <lights_fragment_end>','#include <lights_fragment_end>'+GK_FEXTRA).replace('#include <fog_fragment>',GK_FFOG)};
+      .replace('#include <normal_fragment_maps>',GK_FNORMAL).replace('#include <lights_phong_fragment>',GK_FPHONG).replace('#include <lights_fragment_end>','#include <lights_fragment_end>'+GK_FEXTRA).replace('#include <fog_fragment>',GK_FFOG+GK_FDBG)};
   m.customProgramCacheKey=()=>'gkWorld'+(o.cut?'C':'')+('GK_A2C' in m.defines?'2':'')+(o.leaf?'L':'')+('GK_AO2' in m.defines?'A2':'GK_AO' in m.defines?'A':'')+('GK_NRM' in m.defines?'N':'')+('GK_SSAO' in m.defines?'S':'');
   if(o.leaf)m.onBeforeRender=(r,s,c,g,obj)=>{if(obj.castShadow&&!obj.customDepthMaterial)obj.customDepthMaterial=MAT.depthCut};
   return m}

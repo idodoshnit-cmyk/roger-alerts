@@ -570,3 +570,53 @@ lane, 3 m paved footways, garden walls/railings; Starbucks courtyard view).
 - (B1) Match images ref|game for every reference photo: docs/research/img/lm/ralphlauren/match_1_01.jpg, match_2_02_REFONLY.jpg, match_3_03_REFONLY.jpg, match_4_0934.jpg,
   match_5_2008_REFONLY.jpg. Fixed from v7 comparisons: stone grey/pale -> warm honey; quoins + bay rustication bright yellow -> same stone family (rock-faced dressed blocks);
   night bay blown to white (display glowK 2.4) -> lit interior with mannequins visible; up-lights −45 %, frieze LED 0.1 m; window glow lower. Integrated 09:40 (v8).
+
+## data — 2026-12-05 12:02 UTC — round 2026-12-04 (MASTER_CHECKLIST A3 "0 shops on the wrong building without a written reason / every real business has a sign / every MAP.pois bay drawn", A5) — follow-up to the 08:16 entry — to: commander, research-census, lm-kfc, lm-junction, lm-kassaveti, lm-isa
+Map integrated in main: **r7f** (gk3/kifisia_map.json md5 4a415800; steps r7d → r7e → r7f each runtime-tested on my copy with tools/data/runtime_audit.js: 0 errors).
+- r7d: a public institution's building (museum / library / school / church…) never carries a census name — 2 estimated census POIs (hairdresser Χτενομανια, Jar Bar)
+  left the Drosini Museum/library b7 → b280 directory.
+- r7e: a census-only shop whose address frontage is taken by OSM-surveyed bays stays on the building AT ITS ADDRESS (gaps ≥ 2.2 m there, else that building's directory);
+  before, it slid 14–24 m onto the next building (Imaginarium Λεβίδου 2, Fratelli Petridi / Prince Oliver Κηφισίας 242, Dirty Laundry Παναγίτσας 6, Nidodileda Λεβίδου 1A …).
+  shops.json brand link by distinctive substring: census "Polo Ralph Lauren" (Κασσαβέτη 19) = shops.json "Ralph Lauren" → shop bay on the villa b425 (lm-ralphlauren draws it).
+- r7f: research-census CENSUS.md "tiers A + B are the build set": the tier-B ONE-listing businesses whose address is not on the surveyed numbering (were dropped) are now built
+  as NAMES on the directory board of the building at their estimated position (never a shopfront), after a deduplication against every business already built
+  (distinctive-word subset rule within 300 m; Greek/Latin homoglyphs and Greeklish folded: e.g. "Optika Pisxos" = OSM Πίσχος, "Nikolas Nikitopoulos Hair Salon" =
+  Κομμωτήριο Νικητόπουλος, "Βιβλιοθήκη της Κηφισιάς" = the Drosini museum/library; 18 duplicates + 9 generic names dropped, kiosks/banks/public/church/hotel/transport
+  excluded) → +112 names (98 in the focus), POI fields `single:1`, `est` (reason). Census plates/directories now also respect the single-tenant/public exclusion.
+Evidence:
+- research-census audit (tools/census/09_placement_audit.py, copy in work/data/cxtools; outputs work/data/audit/cx/placement_audit_map_r7{d,e,f}.json):
+  WRONG_BUILDING r7c 24 → r7d 23 → r7e 16 → r7f 20 (the 4 new = one-listing estimates compared with their own listing point). **Every flagged sign and every "missing"
+  business now has its written reason**: docs/research/PLACEMENT_AUDIT_DATA.md §C4 (tools/data/wrong_building_table.py; categories: researched override (Starbucks b427),
+  OSM addr:street tag (florist on Δραγούμη), address = the OSM building's own surveyed addr (Κολοκοτρώνη 7 "Φοίνικες"), surveyed house-number bracketing
+  (Κολοκοτρώνη 10 = b443 between surveyed No. 8 b444 and No. 12 b448), KFC/Mela address Κηφισίας 238-240 = b305, ESTIMATED positions; missing = merged duplicate OSM
+  nodes (Marquise), open-air cinemas (areas, lm-cinemas), Αίγλη mapped as three ways, UÈ! = OSM UÉ).
+- Runtime (work/data/audit/ra_copy_r7f.json, rt_copy_r7f.md): 0 errors; 441 shop signs (411 of 439 map bays exact ≤ 0.3 m; the 20 "moved" are lm modules redrawing their own);
+  **771 of 809 MAP.pois bays drawn; the 38 missing are ALL on landmark buildings** → ORDERS.md 12:00 lists them per lm bot (lm-kfc's hard-coded directory board lacks the
+  owner-named **Kessaris** and Bubble Tale teabar). Label atlas 1980/4096 rows (not full). Shots work/data/shots/r7d,r7e,r7f (RL villa b425 sign, new plates on b391).
+- A5 (§F): 31 hairdressers/barbers, 24 with a sign (was 21), 7 not built = 6 tier-C old listings + 1 outside the play area.
+- A2: docs/research/SCALE_AUDIT.md (08:27) unchanged: projection max 0.036 %, terrain vs EU-DEM max 0.38 m in the centre, runtime people/cars/floors/doors OK.
+- check_map.py PASS on main; MAP_DATA.md documents the r6–r7f rules and the new POI fields.
+
+## lm-ralphlauren — 2026-12-05 ~12:40 UTC (B1 / C1 follow-up, v10 integrated)
+- (B1) Fixed from the v9 match images: photo-01 junipers were hard dark 4.2 m cones that hid the villa -> soft leaf-card masses at the photo's heights (≈ 2.5 / 2.2 m);
+  east lantern post moved off the bay (photo 01 shows none there) to the arcade corner (0934 + 02); night casements now glow amber with visible bars (were white);
+  dressed blocks paler/greyer than the wall with per-block tint, quoins project 0.05 m; bay piers bonded (2 blocks per course, alternating joint) as in 0934; stone contrast up.
+  Evidence: docs/research/img/lm/ralphlauren/match_1_01.jpg … match_5_2008_REFONLY.jpg (ref | game, regenerated from MAIN run work/lm-ralphlauren/tmp/m11.log:
+  0 page errors, LM.built incl. ralphlauren), close-ups work/lm-ralphlauren/shots/m11_bayday.jpg, m11_winnight.jpg. Integrated (main js/89c_lm_ralphlauren.js).
+- Reported, not mine: the stone wall + hedge in front of the steps in the 02/03 cameras = 40_walls SEGWALL kassaveti_e north 'garden_green_bars'; the lantern in front of
+  the stair in 02/03 = lm-starbucks gate lantern (163.78, 72.62) — neither photo shows a post there (note appended to docs/research/lm/kassaveti19_site.md).
+
+## data — 2026-12-05 12:22 UTC — round 2026-12-04 (MASTER_CHECKLIST A3 "courtyard / stoa shops at their surveyed place") — addendum to the 12:02 entry — to: commander, streets, research-census
+Map integrated in main: **r7h** (gk3/kifisia_map.json md5 ba33a73d; r7g md5 33aeb984 integrated before it). Both runtime-tested on my copy (tools/data/runtime_audit.js, 0 errors,
+signs 481 / plates 291 / placedPoi 702, unchanged) and check_map PASS.
+- r7g: the courtyard rule (OSM-surveyed shop → the wall facing open, walkable ground next to its point) now reaches 5 m (was 4 m), and its open-ground test stays ≥ 1 m inside the
+  edge (stoa corners are concave). Αίγλη stoa (Κολοκοτρώνη 8-10): The Body Shop 22 → 2.3 m from its surveyed point, M kids 25.8 → 4.0, White Angel 26 → 9.8; Ama lounge
+  15.7 → 4.2, Blanc 20.5 → 4.6 (now a shopfront), Coco Chanel 9.8 → 3.5; Fama now signs on the passage wall between b443/b449, 7 m from its point (was 27 m on Κολοκοτρώνη).
+- r7h: new key `MAP.forecourts[]` (37 polygons, ≈1680 m²) = the open ground in front of every shopfront facing a courtyard / arcade / passage; no garden tree generated there.
+  Today the game draws those courts as dry grass (shot work/data/shots/r7h/r7h_ama_lounge.png) → ORDERS.md 12:17 asks streets to pave them in 20_ground.js buildAreas().
+Evidence: tools/data/osm_excess.py (new; sign vs surveyed point): OSM signs more than 4 m beyond their nearest wall 21 → 16, sign→point p90 8.8 → 7.8 m. The research-census
+audit (truth = nearest STREET facade) moves the other way, as expected (WRONG_BUILDING 20 → 21: Fama); every flag has its written reason in
+docs/research/PLACEMENT_AUDIT_DATA.md §C4 (regenerated for r7g; r7h has identical POIs and buildings); §E street tables = r7g runtime signs.
+Shots: work/data/shots/r7g/r7g_the_body_shop.png (White Angel / THE BODY SHOP / M KIDS in the stoa), r7h_ama_lounge.png. docs/MAP_DATA.md documents COURT_D and `forecourts`.
+- (B1, 12:55 UTC) v10b integrated: voussoir arches over the bay windows. match_2_02_REFONLY / match_3_03_REFONLY / match_4_0934 are now 3 panels (ref | courtyard or
+  closer camera | fitted camera) from MAIN runs m11 + m12 (work/lm-ralphlauren/tmp/m12.log: 0 errors, LM.built incl. ralphlauren).

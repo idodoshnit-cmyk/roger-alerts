@@ -62,3 +62,20 @@
   (s6/s7 visual work kept aside in work/cars/bak_r1/70_vehicles.copy_s7.js, not adopted this round: needs a viewer check), 72_driving.js = MAIN (to be rewritten),
   76_traffic.js = v2 (work/cars/bak_r1/76_traffic.v2.js) + deadlock fixes to come. Plan: all in-car input/pad/camera/HUD from 72_driving.js
   (capture-phase listeners, injected CSS, updateCamera wrap) so 90_main.js / index.html / 80_player.js need NO edit.
+- [11:40 resume] New implementer instance (round 1 continues). Found prior instance's unlogged work: copy 72_driving.js (68 KB, new model), 76_traffic.js (v2+fixes),
+  70_vehicles.js (Ferrari pos + parkAtKerb), qa/impl/{feel.js,drv_page.js,layout.js,eval.js}, accept/drive/F.json (08:17, older than 72 at 08:39) + L.json (08:53).
+  Known fails from those: L1 boost edge, L2 near EXIT/HORN, L7, C5 screenDir 70%, F11 ferrari boost cross, F13 ferrari 56°, F6 governed overshoot. Continuing from there.
+- [12:10] Changes since resume (copy only): 72 — controls hit-tested geometrically (circle+4 px), button box 0.75 px bigger (L1/L2 edges); exotic Rmin 5.2;
+  aLat 6.5, jerkDn 20, wnInFast 15, kVCorner 3.0 (F5 hatch 45 km/h 15.0 → ~14.4 m); prompt stop when the guard target is 0; camera reverse feed-forward 0.55
+  (C5 14° → 6.3°). 76 — internal-link rule (short link between two signalled junctions skips the 2nd light); lane profile clamped to hard parked-car
+  bounds after smoothing (T3 overlaps with parked car 79 on Adrianou gone); fairness: only cars held by a conflict count (not red/box waiters — they
+  starved green traffic at Platanos: 30–38 s waits), short-link cars get priority after 1 s. Tools: qa/impl/repl.js + q.sh (persistent page),
+  trf_page.js + mksoak.sh (T1/T2/T3/T7 soaks, root cause per stop), r_page.js + play2.js (R1/R2/R6 runner, touch-only pilot), layout.js T.up fixed.
+  Soak (spawn, 300 s, noon) T1/T2/T3/T7 pass once; Kifisias/Platanos soaks had Platanos-complex waits → fixed above, re-running.
+- [12:40] R1 runner works (qa/impl/r_page.js: touch-only teen/skilled/novice/reckless pilot, DRV.m metrics, camera C1–C3 samples; mkr1.sh + runbatch.sh
+  run it in the repl page; play2.js = standalone version with frame strips). First Ferrari-teen loop: leg D never finished — stuck for 80 s behind
+  parked car 80 on Adrianou (guard binds, pilot steers straight, "straight wait" waited for ever, DRV.m.stuck did not count an ongoing stall).
+  Fixed in 72: squeeze nudge (static obstacle ahead on a nearly straight path → smallest steering offset ≤0.25 (≤0.6 at walking pace) that
+  clears it), straight wait expires after 4 s, stuck metric counted live (2 s; 5 s when held by traffic/people). Also: lefty pad box was
+  mirrored wrong (L4/L7 lefty failed), crash shake is now a pure translation (C1 α spikes 515°/s²). 76: congestion-aware exit choice.
+  After the nudge: Ferrari-teen R1 PASS once (138 s, 0 crashes/stuck/resets); previous run failed on traffic (slow car ahead 25 s, 4.1 m/s hit).

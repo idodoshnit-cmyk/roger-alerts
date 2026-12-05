@@ -96,3 +96,36 @@ Private copy: work/game/gk3. Shots: work/game/shots. Test scripts: work/game/tes
 - 09:00 UTC QA-GATE r1: B L run (old 86_map): B1 30/30, B3 24/24, B4 6/6, B5 9/10 (ISA: fit clamped by minS + pan clamp), B6 11/12 (one mission label dropped at 2.4 px/m), B7 400/400 + 35/35 routed but 5 pairs crossed a building on a footway edge from the data.
   FIXED: footway segments that cross a building (camRay) are never walked or snapped to (navSegBlocked, lazy cache); fit may go to 0.6x the whole-map zoom and the pan clamp always allows the fitted centre; mission labels try 12 positions. 80_player: auto-follow idle (1 s after a drag) counted in game time, not wall time.
   Tests added: C7 corner, C9 feel at 20/30/60 Hz, B8 pointer (inside the B10 walks), A10 soak (A10.js). Quick re-check B2/B5/B6/B7 running (B_quick_L.json); chain2: C re-run (C1,C2,C7,C9,C11 -> C_r2.json), then A P, B P, A10.
+- 11:40 UTC Dec 5 RESUMED (QA-GATE r1, new session; the box rebooted, chain2/queue runs of 09:00 died mid-C). Synced 00_core, 10_atlas, 82_sky, 89c, kifisia_map.json from main
+  (owned files untouched on main). Re-running A L/P + B L/P (accept/logs/r1b/). Next: D5 (no movement 2 s after exit, re-enter prompts), D4 347/432 exit spots, C1 car/armed at 740/360.
+- 12:00 UTC fixes in copy: (1) 80_player: the direction lock survives transition freezes while the thumb is held (D5: after a walk-out the held stick kept
+  re-latching to the new camera and walked back into the door, moved2s 0.01 m); (2) 87_missions exitSpot: "connected" = within 1.6 m of any walkable
+  street/footway SEGMENT (was: of a node), search radius 70 m (Starbucks courtyard), ISA campus counts as connected, cached per interior -> D4 463/464 (+21 doors
+  outside the playable area, N/A); (3) 90_main carBtn + 80_player player.autoWalk: §7.1 walk to the door (2.4 m/s, ≤ 0.6 s, camera eases to the car heading
+  ≤ 240°/s) before the full dip; (4) 86_map: no duplicate label when a badge is selected; (5) WORK COPY ONLY, NOT MY FILE: 89a_lm_junction.js MY.encL
+  [2.97,4.16,5.35] -> [2.97,3.87,4.77] (left wind-screen box ends at the door's left edge as in mythos_01; table/heater/decal moved inside) — lm-junction has not
+  answered the 08:45 order; the gate must take this file from my copy or have lm-junction apply it.
+  Tests: B10 and G1-2 rewritten to step the game deterministically (real touch for the stick; 0.2 s of game time per steering update) — in real time the loaded box
+  ran ~0.25 s of game per wall second and every walk timed out. D7 now its own check (EXIT tap, stand at the exit spot 2.45 s). C1 masks the USE pill shape.
+- 11:52 UTC (real clock; the "12:00" entry above was written at ~11:47) QA-GATE r1: r1b results so far (copy, GK_PRIO=1): A1 L all 3/3 (incl. shop x), A2 true; B1 30/30, B2 ok, B3 24/24, B4 6/6,
+  B5 10/10, B6 11/12 (Gyro label dropped once at 2.4 px/m, spawn), B7 400/400 0 crossings + 35/35; D1 ok both (run loaded before the car-door walk), D4 463/464 (ISA, fixed after),
+  D5 0/10 on the wall-clock 2 s (box at ~0.25x speed) -> D5 now measures the 2 s in game time with the thumb held. FIXED: re-enter guard (SHOPX) counts game time (simT), not
+  performance.now (D7 test samples game time too); UI names in English: enName()/enLabel() in 86_map (shops.json nameLatin, else Greek runs transliterated) on the
+  USE pill, shop sheet title, place line, big-map labels and search ("Enter Κηφισιά Cinemax 3" was shown). A7 save check reads localStorage on a plain text page.
+- 12:01 UTC QA-GATE r1 (copy): FIXED (1) on-foot GPS pointer never points through a wall: a lookahead point hidden behind a building/garden wall/fence (3 parallel
+  camRay rays, body width) is pulled back along the route to the furthest visible point (B10 Starbucks: autopilot stuck 54 s against a corner, minDist 32.6 m);
+  (2) a door destination arrives only when its own USE option shows (or on the USE point) — Mythos arrived at 2.48 m with an empty USE label; (3) Gyro Run /
+  Stranger mission target = the interiors' USE point for Mythos (the map point is 1.8 m out in front of the terrace, where no USE shows: missions script STUCK
+  step 1 useT=null); (4) portrait turn banner was capped at 44vw ("Stra…"): cap is landscape-only now; (5) the waypoint pointer slides below the radar/money/
+  clock/☰/banner instead of covering the clock; (6) big-map mission labels wrap onto two lines when no single-line spot is free (B6 spawn 2.4: Gyro label dropped).
+  Tests: D6 added (Mythos from 10 m, real stick); D5/D7 measure game time; G1-3 waits in game time; G1-4 quits the leftover mission first; B10 checks the USE label.
+  Stopped stale runs (A L after A3, B L at B10, G1 at G1-2: they had loaded the old code). New queue accept/logs/r1c: probe, D, missions script, G1, B L.
+- 12:19 UTC QA-GATE r1 (copy): FOUND+FIXED a serious bug of mine (since the 09:00 change): the drag-idle tracker reused CAMS.ld, which is also the
+  portrait look-down spring -> after ANY camera drag (and every overlay close, which sets lastDrag) camT.y became piv - <timestamp>: the camera looked
+  straight down at the pavement and the 1 s auto-follow idle never ran (B13 banner shots, dbg3: ld=286684 after closing the map). Renamed to CAMS.dragSeen.
+  Runs before 12:19 that drag the camera or close overlays (C9/C10, B13 shots, A-series screenshots) carry this bug and must be re-run.
+  Also: Mythos street door follows the lm-junction facade door (87_missions alignShopDoors: moved 2.09 m right, out from behind the terrace wind-screen;
+  verified: "Enter Mythos Plus" at its USE point during Gyro step 1); exit facing = straight out unless blocked within 6.5 m (exitYaw), and a thumb held
+  through the exit turns the stick lock with the body (CTL.hIn); car-door walk starts the dip in its last steps (D1 control 0.55 s / 0.62 s, was 0.70 / 0.78).
+  Results r1c (code of ~12:01): probe 0 errors; D1 ok; D4 464/464 + 1268/1268 Leave cells; D7 6/6 (game time); D5 12/20 (OPAP 0 m, KFC 0.6, Alda 4.8,
+  Cinemax 2.9: obstacles straight out -> exitYaw); D6 1/3 (Mythos door behind the wind-screen -> door alignment); G1-3 3/3; G1-4 7/7 (START labels, beams >= 4.5 m from doors).

@@ -42,7 +42,7 @@ function shopDesc(k,name){if(k&&typeof k==='object'){const d=k,c=d.category||d.k
   if(I&&I.menu&&I.menu.items&&I.menu.items.length){const c=I.category||I.kind||(I.shop&&I.shop.category)||k,food=POICAT[c]?!!FOODCATS[POICAT[c]]:!!S;
     return{key:k,t:name||I.menu.title||(S&&S.t)||I.name||'Shop',s:I.menu.sub||(S&&S.s)||'',items:I.menu.items.map(it=>[it[0],+it[1]||0,it[2]||shopTag(it[0],food)])}}
   return S?{key:k,t:name||S.t||'Shop',s:S.s,items:S.items}:null}
-function openShop(k,name){const S=shopDesc(k,name);if(!S||!S.items.length){subtitle('Nothing for sale here right now.',2);return}const title=S.t;const need=mission&&mission.step&&mission.step.needs&&mission.step.needs.shop===S.key?mission.step.needs:null;
+function openShop(k,name){const S=shopDesc(k,name);if(!S||!S.items.length){subtitle('Nothing for sale here right now.',2);return}const title=typeof enName==='function'?enName(S.t):S.t;const need=mission&&mission.step&&mission.step.needs&&mission.step.needs.shop===S.key?mission.step.needs:null;
   const mine=need?S.items.filter(it=>it[2]===need.tag):[];const cheapest=mine.length?Math.min(...mine.map(it=>it[1])):0;const free=need&&mine.length&&player.money<cheapest;
   sheet(`<div class="eyebrow">${esc(S.s||'')}</div><h2>${esc(title)}</h2><p>You have <b class="cash">${money2(player.money)}</b>${free?' — not enough, but the man at the till waves it off: <b>“This one is on the house.”</b>':''}</p><div class="list">${S.items.map((it,i)=>{const hot=need&&it[2]===need.tag,f=free&&hot;return`<button type="button" class="item${hot?' hot':''}" data-i="${i}"><span class="nm">${esc(it[0])}</span>${hot?'<span class="tag live">Mission</span>':''}<span class="pr">${f?'FREE':money2(it[1])}</span></button>`}).join('')}</div><div class="row"><button class="cta alt" id="sX" type="button">Close</button>${player.interior?'<button class="cta alt" id="sLeave" type="button">Leave shop</button>':''}</div>`,false,{kind:'shop'});
   $('card').querySelectorAll('.item').forEach(b=>b.onclick=()=>{const it=S.items[+b.dataset.i];const f=free&&it[2]===need.tag;if(!f&&!spend(it[1],it[0])){b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),400);return}if(f)sfx('buy');closeSheet();
@@ -127,24 +127,50 @@ function walkOutTick(dt){const X=inIN();if(!X||!player.interior||!X.IN.alive||X.
 /* a free exit spot connected to the street: candidates outward 1.2–2.2 m x lateral 0/±0.5/±1.0, collision-free and BFS-connected to a road node */
 const _ex={x:0,z:0};
 function exFree(x,z,r){_ex.x=x;_ex.z=z;const h=collide(_ex,r||0.45,null);return!h&&inPlay(x,z)}
+/* "connected to the street" = the walk reaches a point within r of a walkable street/footway centreline (any point of a segment, not only
+   its end nodes: long straight streets have vertices tens of metres apart). Segments are hashed into 8 m cells once. */
 let NAVH=null;
-function navNodeNear(x,z,r){if(!NAVH){NAVH=new Map();if(typeof NAV==='undefined'||!NAV.ok)return false;for(let i=0;i<NAV.x.length;i++){const k=Math.floor(NAV.x[i]/8)*65536+Math.floor(NAV.z[i]/8);let a=NAVH.get(k);if(!a)NAVH.set(k,a=[]);a.push(i)}}
-  const gx=Math.floor(x/8),gz=Math.floor(z/8);for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const a=NAVH.get((gx+i)*65536+gz+j);if(!a)continue;for(const n of a)if(Math.hypot(NAV.x[n]-x,NAV.z[n]-z)<r)return true}return false}
-function exConnected(x,z){const S=0.5,R=30,N=Math.ceil(R/S);const seen=new Set(),q=[[0,0]];seen.add('0,0');let h=0;
-  while(h<q.length&&h<9000){const [i,j]=q[h++];const px=x+i*S,pz=z+j*S;if(navNodeNear(px,pz,1.6))return true;
+function navNodeNear(x,z,r){if(!NAVH){if(typeof NAV==='undefined'||!NAV.ok||typeof ROADS==='undefined')return false;NAVH=new Map();
+    for(const rd of ROADS){if(!rd._n||(typeof navWalkOK==='function'&&!navWalkOK(rd)))continue;const ps=rd.ps;for(let i=0;i<ps.length-1;i++){const a=ps[i],b=ps[i+1],L=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.ceil(L/4));const seen=new Set();
+      for(let s=0;s<=n;s++){const k=Math.floor((a[0]+(b[0]-a[0])*s/n)/8)*65536+Math.floor((a[1]+(b[1]-a[1])*s/n)/8);if(seen.has(k))continue;seen.add(k);let c=NAVH.get(k);if(!c)NAVH.set(k,c=[]);c.push(a[0],a[1],b[0],b[1])}}}}
+  const gx=Math.floor(x/8),gz=Math.floor(z/8);for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const a=NAVH.get((gx+i)*65536+gz+j);if(!a)continue;
+    for(let q=0;q<a.length;q+=4){const ax=a[q],az=a[q+1],dx=a[q+2]-ax,dz=a[q+3]-az,L2=dx*dx+dz*dz||1e-9,u=clamp(((x-ax)*dx+(z-az)*dz)/L2,0,1);if(Math.hypot(x-ax-dx*u,z-az-dz*u)<r)return true}}return false}
+function exConnected(x,z){/* inside the fenced ISA campus the way out is over the fence (the mission's climb points): the campus is the 'street' there */
+  if(typeof ISA!=='undefined'&&ISA.poly&&pip(ISA.poly,x,z))return true;
+  const S=0.5,R=70,N=Math.ceil(R/S);const seen=new Set(),q=[[0,0]];seen.add('0,0');let h=0;/* courtyard shops (Starbucks) are 30–40 m from the street */
+  while(h<q.length&&h<40000){const [i,j]=q[h++];const px=x+i*S,pz=z+j*S;if(navNodeNear(px,pz,1.6))return true;
     for(const [a,b] of[[1,0],[-1,0],[0,1],[0,-1]]){const ni=i+a,nj=j+b;if(ni*ni+nj*nj>N*N)continue;const k=ni+','+nj;if(seen.has(k))continue;seen.add(k);if(exFree(x+ni*S,z+nj*S,0.3))q.push([ni,nj])}}
   return false}
-function exitSpot(def){const d=def.door;if(!d)return null;const nx=d.nx,nz=d.nz,lx=-nz,lz=nx;const yaw=Math.atan2(nx,nz);
-  for(const o of[1.2,1.5,1.8,2.2])for(const l of[0,0.5,-0.5,1.0,-1.0]){const x=d.x+nx*o+lx*l,z=d.z+nz*o+lz*l;if(exFree(x,z)&&exConnected(x,z))return{x,z,yaw,ok:true}}
+function exitSpot(def){if(def._exS)return def._exS;const r=exitSpot0(def);if(r)def._exS=r;return r}/* static world: computed once per interior */
+/* facing on the way out: straight out of the door unless a wall, fence, kiosk or tree is in the way within 6.5 m; then the nearest turn (±20°…±80°)
+   with a clear straight run, so a thumb held through the exit keeps walking out instead of into a post (D5) */
+function exitYaw(x,z,y0){let best=y0,bl=-1;for(const da of[0,0.35,-0.35,0.7,-0.7,1.05,-1.05,1.4,-1.4]){const a=y0+da,sx=Math.sin(a),sz=Math.cos(a);let l=0;
+    for(let t=0.5;t<=6.5;t+=0.5){_ex.x=x+sx*t;_ex.z=z+sz*t;if(collide(_ex,0.35,null)||!inPlay(_ex.x,_ex.z))break;l=t}
+    if(l>=6.5)return a;if(l>bl+0.6){bl=l;best=a}}return best}
+function exitSpot0(def){const d=def.door;if(!d)return null;const nx=d.nx,nz=d.nz,lx=-nz,lz=nx;const yaw=Math.atan2(nx,nz);
+  for(const o of[1.2,1.5,1.8,2.2])for(const l of[0,0.5,-0.5,1.0,-1.0]){const x=d.x+nx*o+lx*l,z=d.z+nz*o+lz*l;if(exFree(x,z)&&exConnected(x,z))return{x,z,yaw:exitYaw(x,z,yaw),ok:true}}
   /* otherwise the nearest free, connected point within 4 m along the frontage */
-  for(let a=0.5;a<=4;a+=0.5)for(const sg of[1,-1])for(const o of[1.2,1.8,2.5]){const x=d.x+nx*o+lx*a*sg,z=d.z+nz*o+lz*a*sg;if(exFree(x,z)&&exConnected(x,z))return{x,z,yaw,ok:true}}
+  for(let a=0.5;a<=4;a+=0.5)for(const sg of[1,-1])for(const o of[1.2,1.8,2.5]){const x=d.x+nx*o+lx*a*sg,z=d.z+nz*o+lz*a*sg;if(exFree(x,z)&&exConnected(x,z))return{x,z,yaw:exitYaw(x,z,yaw),ok:true}}
   return{x:d.x+nx*1.1,z:d.z+nz*1.1,yaw,ok:false}}
 onGame('interior',e=>{const X=inIN();if(!X)return;
   if(e.enter){const def=INTERIORS[e.key];if(def){try{const r=exitSpot(def);if(r)X.IN.ret={x:r.x,z:r.z,yaw:r.yaw}}catch(err){console.warn(err)}}if(typeof CTL!=='undefined'){CTL.ignore=0.3;CTL.waitLift=true}}
-  else{const def=INTERIORS[e.key];SHOPX.name=def?def.name:'';SHOPX.x=player.x;SHOPX.z=player.z;SHOPX.t=performance.now();if(typeof camYaw!=='undefined'){camYaw=player.yaw;lastDrag=0}}});
+  else{const def=INTERIORS[e.key];SHOPX.name=def?def.name:'';SHOPX.x=player.x;SHOPX.z=player.z;SHOPX.t=simT;/* game time: a long frame or a slow device cannot shorten the guard */
+    /* a thumb held through the exit: the locked stick reference turns with the body (indoor heading -> exit facing), so 'out' stays 'out' */
+    if(typeof CTL!=='undefined'&&CTL.latched&&CTL.hIn!=null)CTL.B=wrapA(CTL.B+wrapA(player.yaw-CTL.hIn));
+    if(typeof camYaw!=='undefined'){camYaw=player.yaw;lastDrag=0}}});
+/* Mythos Plus: the interiors registry puts the door at the middle of the map frontage (MAP.special), 1.6 m left of the real door that the
+   lm-junction facade builds from the photos (regShop door, s 4.82-5.85) — right behind the terrace wind-screen, so "Enter Mythos Plus" could not be
+   reached from the street (D6, "Mythos fence box"). Until interiors/lm-junction agree on one point (docs/ORDERS.md 2026-12-05 11:58), the street door
+   follows the facade's door: def.door + the DOORS USE point (0.85 m out). Only moves a door 0.5-4 m along its own normal plane; nothing else changes. */
+const DALIGN={done:false,tries:0,moved:[]};
+function alignShopDoors(){const X=inIN();if(!X||!X.DOORS||!X.DOORS.length||typeof BLD==='undefined'||!BLD||!Array.isArray(BLD.shops)||!BLD.shops.length){if(++DALIGN.tries>600)DALIGN.done=true;return}DALIGN.done=true;
+  try{for(const r of BLD.shops){if(r.lm!=='lm-junction'||!r.door||!/mythos/i.test(String(r.name)))continue;const def=INTERIORS.mythos;if(!def||!def.door)continue;const dd=def.door;
+    const ox=r.door[0]+dd.nx*0.06,oz=r.door[1]+dd.nz*0.06,m=Math.hypot(ox-dd.x,oz-dd.z),off=Math.abs((ox-dd.x)*dd.nx+(oz-dd.z)*dd.nz);if(m<0.5||m>4||off>0.5)continue;
+    const D=X.DOORS.find(d=>d.def===def);dd.x=ox;dd.z=oz;if(def.exit){def.exit.x=dd.x+dd.nx*1.3;def.exit.z=dd.z+dd.nz*1.3}if(D){D.px=dd.x+dd.nx*0.85;D.pz=dd.z+dd.nz*0.85}
+    delete def._exS;if(typeof SHOPUSE!=='undefined')delete SHOPUSE.mythos;if(typeof SIDX!=='undefined'){SIDX.list=null;SIDX.n=-1}DALIGN.moved.push(['mythos',+m.toFixed(2)])}}catch(e){console.warn('alignShopDoors',e)}}
 const hasInterior=k=>typeof INTERIORS!=='undefined'&&INTERIORS&&!!INTERIORS[k];
 function interactions(){useTarget=null;if(!running)return;const p=player;if(player.car||DLG.open||player.busy>0||player.frozen||HUDS.cine){showUse(null);return}const near=(x,z,r)=>Math.hypot(x-p.x,z-p.z)<r;
-  if(!shopsReady)initShops();const opts=_opts;opts.length=0;
+  if(!shopsReady)initShops();if(!DALIGN.done)alignShopDoors();const opts=_opts;opts.length=0;
   /* mission step first */
   if(mission&&mission.step&&!mission.over){const s=mission.step,m=mission;if(s.type==='interact'){const a=s.at(m);if(a&&near(a.x,a.z,s.r||2.6))opts.push({d:-1,label:typeof s.label==='function'?s.label(m):s.label,fn:()=>{if(s.use&&s.use(m)===false)return;if(mission===m&&m.step===s)missionNext()}})}
     if(s.opts)s.opts(m,opts,near)}
@@ -156,13 +182,13 @@ function interactions(){useTarget=null;if(!running)return;const p=player;if(play
   for(let i=0;i<INTER.length;i++){const it=INTER[i];if(!near(it.x,it.z,it.r||2.2))continue;if(it.when&&!it.when())continue;if(it.fn)opts.push({label:typeof it.label==='function'?it.label():it.label,fn:it.fn,d:Math.hypot(it.x-p.x,it.z-p.z)});else opts.push({label:'Buy at the periptero',fn:()=>openShop('kiosk')})}
   if(!mission&&TRAIN.state==='dwell'&&!opts.length&&lvl(p.x,p.z)>0.4){for(const c of TRAIN.cars){if(Math.hypot(c.position.x-p.x,c.position.z-p.z)<9.5){opts.push({label:'Ride Line 1',fn:()=>{const M=MISSIONS.find(m=>m.id==='train');if(M)startMission(M.id)}});break}}}
   if(player.interior){const lv=leaveItem();if(lv&&near(lv.x,lv.z,1.2))opts.push({label:lv.label,fn:lv.fn,d:-2})}
-  else if(SHOPX.name&&performance.now()-SHOPX.t<2500&&Math.hypot(p.x-SHOPX.x,p.z-SHOPX.z)<1.5){const bad='Enter '+SHOPX.name;for(let i=opts.length-1;i>=0;i--)if(opts[i].label===bad)opts.splice(i,1)}
+  else if(SHOPX.name&&simT-SHOPX.t<2.5&&Math.hypot(p.x-SHOPX.x,p.z-SHOPX.z)<1.5){const bad='Enter '+SHOPX.name;for(let i=opts.length-1;i>=0;i--)if(opts[i].label===bad)opts.splice(i,1)}
   if(!mission&&!player.interior){const M=beamNear(1.7);if(M)opts.push({label:'▶ START '+M.title.toUpperCase(),fn:()=>{offerHide();startMission(M.id)},d:-1})}
   if(!player.ball){const np=nearestPerson(2.3);if(np&&!np.noTalk)opts.push({label:np.useLabel||('Talk'+(np.name?' to '+np.name:'')),fn:()=>talkTo(np),low:true})}
   if(GEV.interactions)gameEvent('interactions',{opts,near});/* other modules add contextual actions here: onGame('interactions',d=>d.opts.push({label,fn,low?})) */
   /* the mission step wins; otherwise the nearest thing (a door right beside a counter offers Leave, not Order); talk is the fallback */
   let best=null,bd=1e9;for(const o of opts)if(!o.low){const d=o.d===undefined?1:o.d;if(d<bd){bd=d;best=o}}useTarget=best||opts[0]||null;showUse(useTarget)}
-function showUse(t){const b=$('bUse');const lbl=t?t.label:null;if(HUDS.last.use===lbl)return;HUDS.last.use=lbl;if(!t){b.hidden=true;return}b.hidden=false;$('useTxt').textContent=t.label;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}
+function showUse(t){const b=$('bUse');const lbl=t?t.label:null;if(HUDS.last.use===lbl)return;HUDS.last.use=lbl;if(!t){b.hidden=true;return}b.hidden=false;$('useTxt').textContent=typeof enLabel==='function'?enLabel(t.label):t.label;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}
 function use(){if(DLG.open){dlgPick(0);return}if(useTarget){HUDS.uses++;const t=useTarget;gameEvent('use',{label:t.label});if(typeof uiSound==='function')uiSound('click');t.fn()}}
 
 /* ============================== MISSION FRAMEWORK ==============================

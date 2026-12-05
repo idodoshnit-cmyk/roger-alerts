@@ -97,7 +97,16 @@ function carBtn(){if(!running||DLG.open||TF.next)return;
   if(player.car){const c=player.car;if(Math.abs(c.vf||0)>4||typeof DRV==='undefined'){exitCar();if(!player.car)gameEvent('exitCar',{car:c});return}
     tfDip(()=>{if(player.car!==c)return;exitCar();if(!player.car)gameEvent('exitCar',{car:c})})}
   /* getting in: a full black dip (1.0); the swap happens in the dark, the camera keeps its yaw (no snap) and then eases behind the car */
-  else if(!player.interior&&nearestCar()){player.frozen=true;input.jx=input.jy=0;tfDip(()=>{player.frozen=false;if(player.car||player.interior)return;const cy=camYaw,cpt=camPitch;enterCar();if(player.car){camYaw=cy;camPitch=cpt;camSnap();lastDrag=0;STATS.cars++;input.sprint=false;gameEvent('enterCar',{car:player.car})}},1.0)}}
+  else if(!player.interior&&!player.autoWalk){const c=nearestCar();if(!c)return;input.jx=input.jy=0;input.sprint=false;
+    const go=()=>{player.frozen=true;CARIN.c=null;if(typeof carDoor==='function')try{carDoor(c)}catch(e){}
+      tfDip(()=>{player.frozen=false;player.autoWalk=null;if(player.car||player.interior)return;const cy=camYaw,cpt=camPitch;enterCar();if(player.car){camYaw=cy;camPitch=cpt;camSnap();lastDrag=0;STATS.cars++;input.sprint=false;gameEvent('enterCar',{car:player.car})}},1.0)};
+    /* §7.1: turn to the door on the side you stand and walk to it (2.4 m/s, at most 0.6 s) while the camera eases toward the car's heading; then the full dip */
+    const S=(typeof CARTYPES!=='undefined'&&CARTYPES[c.type])||{W:1.8},lx=Math.cos(c.yaw),lz=-Math.sin(c.yaw),fx=Math.sin(c.yaw),fz=Math.cos(c.yaw);
+    const side=((player.x-c.x)*lx+(player.z-c.z)*lz)>=0?1:-1,dx=c.x+lx*side*(S.W/2+0.42)+fx*0.25,dz=c.z+lz*side*(S.W/2+0.42)+fz*0.25,d=Math.hypot(dx-player.x,dz-player.z);
+    if(d<0.6||d>4.2||(typeof collide==='function'&&collide({x:dx,z:dz},0.3)))go();else{CARIN.c=c;player.autoWalk={x:dx,z:dz,t:0,max:0.6,done:go}}}}
+const CARIN={c:null};
+/* while walking to the car door the camera swings toward the car's heading (sdamp-like ease, at most 240°/s) */
+function carInTick(dt){const c=CARIN.c;if(!c||!player.autoWalk){if(c&&!player.autoWalk&&!TF.next)CARIN.c=null;return}const d=wrapA(c.yaw-camYaw);camYaw+=clamp(d*(1-Math.exp(-dt*4.4)),-4.19*dt,4.19*dt);lastDrag=performance.now()}
 function jump(){if(!running||DLG.open)return;if(playerJump()&&typeof ambJump==='function')ambJump()}
 function act(){if(!running||player.frozen||DLG.open)return;
   if(player.car){sfx('horn');for(const p of NPCS)if(!p.static&&Math.hypot(p.x-player.x,p.z-player.z)<15)p.panic=3;gameEvent('horn',{});return}
@@ -106,7 +115,7 @@ function act(){if(!running||player.frozen||DLG.open)return;
   ph.play('punch',true);STATS.punches++;setTimeout(()=>{if(ph.override==='punch')ph.stop()},550);const fx=Math.sin(player.yaw),fz=Math.cos(player.yaw);
   for(const p of NPCS){if(p.static||p.state==='down')continue;const dx=p.x-player.x,dz=p.z-player.z,d=Math.hypot(dx,dz);if(d<1.5&&(dx*fx+dz*fz)>0){setTimeout(()=>{p.state='down';p.timer=4;p.panic=6;p.h.play('lie');sfx('thud');gameEvent('punch',{npc:p})},180);break}}}
 /* per-frame input upkeep: the sprint toggle lets go when the stick has been released for a moment */
-function inputTick(dt){tfTick(dt);
+function inputTick(dt){tfTick(dt);carInTick(dt);
   /* the run ring turns gold while running; the ghost stick shows until the player has walked 10 m with the stick (once per save) */
   const rn=JOY.id!==null&&!player.car&&CTL.run;if(JOY.run!==rn){JOY.run=rn;joyEl.classList.toggle('run',rn)}
   if(!SAVE.flags.stick){if(JOY.id!==null&&!player.car){JOY.moved+=player.mv*dt;if(JOY.moved>10){SAVE.flags.stick=1}}const g=!SAVE.flags.stick&&inputMode==='touch'&&!player.car&&JOY.id===null;if(JOY.gh!==g){JOY.gh=g;$('joyG').hidden=!g}}else if(JOY.gh){JOY.gh=false;$('joyG').hidden=true}
@@ -136,9 +145,9 @@ addEventListener('resize',()=>{radarResize();if(MENU.open&&MENU.tab==='map'){big
 
 /* loading-screen slideshow with real Kifisia photos */
 (function(){const caps=['Platanos Square','Kifisia ISAP station','Kassaveti Street','Kolokotroni Street','Kifisia from above','Line 1 platforms'];
-  const tips=['Kassaveti and Levidou are two of the oldest shopping streets in the northern suburbs of Athens.','Line 1 (ΗΣΑΠ) starts at Kifisia. Neratziotissa, a few stops south, is the stop for The Mall Athens.','Yellow taxis wait at Platanos Square, next to the old plane tree.','Mythos Plus on Kassaveti has been serving gyros in Kifisia since 2003.','Gold beams mark missions. Tap the radar for the full map, your missions and the settings.','Tap anywhere on the map to set a GPS waypoint — the route follows the real streets.'];
+  const tips=['Kassaveti and Levidou are two of the oldest shopping streets in the northern suburbs of Athens.','Line 1 (ΗΣΑΠ) starts at Kifisia. Neratziotissa, a few stops south, is the stop for The Mall Athens.','Yellow taxis wait at Platanos Square, next to the old plane tree.','Mythos Plus on Kassaveti has been serving gyros in Kifisia since 2003.','Gold beams mark missions. Tap the radar for the full map, your missions and the settings.','On the map, tap a place (or search one), then GO › — the GPS route follows the real streets.'];
   const box=$('slides');caps.forEach((c,i)=>{const d=document.createElement('div');d.className='sl'+(i===0?' on':'');d.style.backgroundImage=`url(photos/k${i}.jpg)`;d.style.animationDelay=(-i*3)+'s';box.appendChild(d)});
-  let i=0;const iv=setInterval(()=>{if($('start').hidden){clearInterval(iv);return}const s=box.children;s[i].classList.remove('on');i=(i+1)%s.length;s[i].classList.add('on');$('slideCap').textContent=caps[i];$('tip').textContent=tips[i%tips.length]},5200)})();
+  let i=0;const iv=setInterval(()=>{if($('start').hidden){clearInterval(iv);return}const s=box.children;s[i].classList.remove('on');i=(i+1)%s.length;s[i].classList.add('on');const k=i;setTimeout(()=>{$('slideCap').textContent=caps[k]},800);/* the caption changes half way through the 1.6 s cross-fade */$('tip').textContent=tips[i%tips.length]},5200)})();
 /* title fly-over */
 function titleCam(){let t=0;freeCam=(dt)=>{t+=dt*0.04;const P=MAP.key.platanos;const r=95;const x=P[0]+60+Math.cos(t)*r,z=P[1]+Math.sin(t)*r;camera.position.set(x,terr(x,z)+42,z);camera.lookAt(P[0]+60,terr(P[0],P[1])+4,P[1])}}
 

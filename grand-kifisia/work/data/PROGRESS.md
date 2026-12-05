@@ -1,6 +1,7 @@
 # OWNER-INSTANCE: this workstream ("data") is being worked on by the agent labelled "team:data" started by the project lead in a dedicated workflow.
 # If you are ANY OTHER process started with id "data": STOP. Do not create or modify anything. Report: "handled by the dedicated team:data instance".
 # (The owning instance keeps these three header lines at the top of this file and writes its progress below.)
+# STATUS: COMPLETE and integrated — nothing left to do
 
 
 ## Log (team:data)
@@ -99,3 +100,31 @@ See docs/OWNER_BRIEF.md item 9. A new research bot (research-census) is building
 - [08:27] INTEGRATED map r7b (md5 eeef582f): runtime on copy 0 errors, 669/697 bays drawn (28 missing all on landmark buildings), people stature fixed method (player 1.81, NPC median 1.77). verify run 8 on main: all WIDTH PASS (126 pass / 4 fail: Adrianou subway entrance=lm-station, Kassaveti recycle=inside AB building, Drosini CENTRE=runtime ground render (map carriage present), bench n11345878072 1.5 m=runtime (map exact)). NEXT: docs regen + ORDERS_DONE addendum.
 - [08:33] r7c: WRONG_BUILDING review (24 flags) -> 7 WRONG_STREET are PLATE_CAP overflow boards moved to a non-address-street face (b33 e13, b478 e5); patched overflow to prefer address-street faces; building r7c to work/data/tmp/map_r7c.json. Others: reasons being written into sectionC3.
 - [08:42] INTEGRATED map r7c (md5 d548b7a0): plate-cap overflow boards now prefer a face of the ADDRESS street, then a side wall right next to it facing open ground (b33 Kolokotroni 1: 4 names 63.7 m -> 15.8 m from their listing, Time of art 56.7 -> 41.7; b478 Kolokotroni 7: 3 names 18.6 -> 8.4 m). Only 10 POIs changed vs r7b; runtime on copy 0 errors, 669/697 bays drawn (same 28 landmark-owned missing), runtime plates at the new spots within 0.05 m. NEXT: WRONG_BUILDING reasons table in sectionC3 + regen PLACEMENT_AUDIT_DATA.
+- [resume 8, 11:40 UTC] main = r7c (d548b7a0). My copy = r7d (built 08:44, never runtime-tested: process was cut off): public-institution buildings (museum/library/school/church) closed to census shop signs -> 2 ESTIMATED census POIs (Χτενομανια, Jar Bar) moved b7 Drosini museum -> b280 directory. Only change vs r7c. check_map PASS. syncwork pulled 89c/82_sky. Runtime audit r7d queued (work/data/audit/ra_copy_r7d.*, shots work/data/shots/r7d).
+- NEXT: r7d runtime OK -> integrate; WRONG_BUILDING reasons table (sectionC3) -> regen PLACEMENT_AUDIT_DATA; ORDERS_DONE addendum r7b/c/d; re-check ORDERS.
+- [~11:45] r7d runtime on copy: 0 errors (ra_copy_r7d.log) -> INTEGRATED r7d into main (md5 b7e9cfa3).
+  r7e (backup work/data/build_map3.before_r7e.py): census second pass stays on the ADDRESS building (gaps >= 2.2 m there, else that building's directory board; research-census WRONG_BUILDING 23 -> 16);
+  shops.json brand-substring link (>= 8 letters, < 40 m: 'Polo Ralph Lauren' census -> shops.json Ralph Lauren -> pinned b425 villa, single-tenant exclusion lets its own tenant in). check PASS. Runtime audit r7e queued.
+- [~11:50] r7e runtime on copy: 0 errors, boot 60 s; 668/697 bays drawn (29 missing, ALL on landmark buildings: lm-kassaveti b14/b264/b286/b289/b291, lm-junction b292-b295/b388/b435, lm-kfc b305 (9), lm-isa b752). Shots r7e_* OK (RL villa sign). INTEGRATED r7e into main.
+  Census audit r7e: WRONG_BUILDING 16 (r7c 24), all with written reasons -> work/data/audit/sectionC4.md (tools/data/wrong_building_table.py), 8 'missing' all explained. assemble_audit_doc.py appends C4.
+- NEXT: regen PLACEMENT_AUDIT_DATA.md; ORDERS.md note to lm bots (undrawn POIs list); ORDERS_DONE entry; MAP_DATA r7d/e notes.
+- [~11:56] r7f (backup work/data/build_map3.before_r7f.py) in my copy, check PASS, runtime audit queued (ra_copy_r7f.*): research-census CENSUS.md "tiers A+B = build set" + A3 "every real business has a sign":
+  tier-B ONE-listing entries whose address is not on the surveyed numbering (were dropped) -> deferred 2nd census pass, deduplicated against every built business (distinctive-word subset rule, 300 m, Greek/Latin homoglyphs, Greeklish),
+  generic names / kiosks / banks / public / church / hotel / transport excluded -> 112 NAMES on the directory board of the building at the estimated position (bay 'directory', POI field single:1 + est reason). No existing POI moved (5 boards regrouped <= 1.8 m).
+  Also census plates/directories now obey the single-tenant/public building exclusion. Census audit r7f: WRONG_BUILDING 20 (4 new = estimated singles, reasons auto-written).
+- [~12:00] ORDERS.md note appended (to lm-kfc/junction/kassaveti/isa: draw + placed('poi') every MAP.pois entry on their buildings; Kessaris + Bubble Tale missing from lm-kfc's hard-coded board).
+  MAP_DATA.md updated (r6-r7f rules, POI fields est/confirmed/single). sectionC4 regenerated for r7f. Waiting for a browser slot (all 5 busy) for ra_copy_r7f.
+- NEXT: r7f runtime 0 errors -> integrate r7f -> regen PLACEMENT_AUDIT_DATA (assemble_audit_doc.py) -> ORDERS_DONE entry -> STATUS.
+- [~12:02] r7f runtime on copy: 0 errors, 771/809 bays drawn (38 missing, ALL on landmark buildings -> ORDERS.md note 12:00), label atlas 1980/4096 rows. INTEGRATED r7f into main. check PASS on main. PLACEMENT_AUDIT_DATA regenerated (C4, D, E r7e runtime, F).
+- [~12:06] r7g (backup work/data/build_map3.before_r7g.py): courtyard rule distance 4.0 -> 5.0 m and the open-ground test point kept >= 1 m inside the edge (concave corners):
+  Αίγλη stoa (Κολοκοτρώνη 8-10) White Angel 26 -> 9.8 m, M kids 25.8 -> 4.0, The Body Shop 22 -> 2.3, Ama lounge 15.7 -> 4.2, Blanc 20.5 -> 4.6 (now a shopfront), Coco Chanel 9.8 -> 3.5.
+  tools/data/osm_excess.py (new): OSM signs excess over nearest wall > 4 m 21 -> 16, sign->point p90 8.8 -> 7.8. research-census metric (truth = street facade) worse as expected (osmOver4 74 -> 80; Fama WRONG_BUILDING b449 vs b443, point lies in the passage between them).
+  check PASS; runtime audit r7g queued (ra_copy_r7g.*).
+- [12:10 machine clock] NOTE: earlier entries of this resume were first stamped with guessed times (12:20-13:30); corrected to the machine clock (~). ORDERS.md note = 12:00, ORDERS_DONE entry = 12:02.
+- [12:13] r7g runtime on copy (ra_copy_r7g.*): 0 errors, signs 481 / plates 291 / placedPoi 702; shots r7g_the_body_shop / ama_lounge / coco_chanel looked at (stoa signs on the stoa walls).
+  INTEGRATED r7g into main (md5 33aeb984). PLACEMENT_AUDIT_DATA regenerated (C4 r7g census audit with reasons, E = r7g runtime, F barbers).
+- [12:14] r7h: MAP.forecourts[] (37 polys, ~1680 m2, open ground in front of courtyard/arcade shopfronts; no garden trees there; only 2 garden trees changed, POIs/buildings identical to r7g).
+  Plot work/data/audit/forecourts_r7h.png checked; check PASS; runtime on copy 0 errors (counts unchanged). Court still renders as grass (ground module does not read it yet).
+- [12:20] INTEGRATED r7h into main (md5 ba33a73d). MAP_DATA.md: forecourts key + r7g COURT_D rule. ORDERS.md 12:17 -> streets: pave MAP.forecourts. ORDERS_DONE 12:22 addendum.
+- [12:25] Checked: Travel Plan (plate b259) and Fondazione (directory b357) drawn + registered at runtime; Kessaris is in MAP.pois (directory b305) but listed by the runtime only
+  under landmarkPois (lm-kfc's hard-coded board, file unchanged since 11-24) -> ORDERS.md 12:00 stands. lm-junction/kassaveti/isa unchanged since the order too. Done; status line added.

@@ -71,6 +71,13 @@ for i, s in enumerate(SJ):
         add(s['name'], addr, 'shops.json / OSM %s' % (s.get('osm') or ''), real, None, 'not built: ' + ('outside the play area' if not inplay else 'merged with a same-name shop within 60 m or not in the map'))
     else: add(s['name'], addr or None, 'shops.json + OSM %s' % (s.get('osm') or ''), real, p)
 # 2) census hairdressers / barbers
+def _ph(x): return re.sub(r'\D', '', str(x or ''))[-10:]
+PH = {}      # phone -> name of a BUILT business (census entry with a map POI, or a POI's own phone)
+for c in CS:
+    q = by_cs.get(c['id'])
+    if q is not None and _ph(c.get('phone')): PH.setdefault(_ph(c.get('phone')), q['name'])
+for q in pois:
+    if q.get('bay') in ('shop', 'plate', 'directory', 'building') and _ph(q.get('phone')): PH.setdefault(_ph(q.get('phone')), q['name'])
 for c in CS:
     if c.get('category') not in ('hairdresser', 'barber') or not c.get('inPlayable'): continue
     real = (float(c['x']), float(c['z']))
@@ -82,6 +89,8 @@ for c in CS:
         add(c['name'], addr, src, real, p)
     else:
         why = unb[c['id']]['why'] if c['id'] in unb else ('tier C (old/weak listing, existence today unknown)' if c['tier'] == 'C' else 'closed' if c['tier'] == 'X' else 'matched to another entry')
+        same = PH.get(_ph(c.get('phone'))) if _ph(c.get('phone')) else None
+        if same and same != c['name']: why += ' — same phone as the built "%s": the same business, already signed' % same
         add(c['name'], addr, src, real, None, 'not built: ' + why)
 # 3) any other hairdresser in the map
 for p in pois:

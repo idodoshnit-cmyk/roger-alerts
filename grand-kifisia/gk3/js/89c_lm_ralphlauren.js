@@ -21,15 +21,15 @@ function rlNoise(n,seed){let s=seed;const R=()=>{s=(s*16807)%2147483647;return s
 defTile('rlStone',(g,S)=>{const cv=g.canvas,N=cv.width,id=g.getImageData(0,0,N,N),d=id.data;let s=9;const R=()=>{s=(s*16807)%2147483647;return s/2147483647};
   const n=8,AN=1.18,pal=[[228,206,176],[216,190,154],[208,174,134],[222,190,162],[200,182,160],[234,218,192],[212,170,124],[198,168,134],[224,198,168],[214,188,156],[218,180,142],[186,172,154],[196,160,122]];// v9: 0.375 m stones, + grey-beige and rust-brown stones (photo 01 close-up)
   const sx=[],sy=[],wt=[],cr=[],cg=[],cb=[];
-  for(let j=0;j<n;j++)for(let i=0;i<n;i++){sx.push((i+0.04+0.92*R())/n);sy.push((j+0.04+0.92*R())/n);wt.push((R()-0.5)*0.06/n);
-    const p=pal[Math.floor(R()*pal.length)],k=0.9+R()*0.18,w=(R()-0.5)*8;cr.push(p[0]*k+w);cg.push(p[1]*k+w*0.6);cb.push(p[2]*k-w*0.3)}
+  for(let j=0;j<n;j++)for(let i=0;i<n;i++){sx.push((i+0.04+0.92*R())/n);sy.push((j+0.04+0.92*R())/n);wt.push((R()-0.5)*0.08/n);
+    const p=pal[Math.floor(R()*pal.length)],k=0.84+R()*0.28,w=(R()-0.5)*8;cr.push(p[0]*k+w);cg.push(p[1]*k+w*0.6);cb.push(p[2]*k-w*0.3)}// v10: wider per-stone brightness (photo 01 std ~58 vs game ~36)
   const n1=rlNoise(12,5),n2=rlNoise(37,11),n3=rlNoise(23,17),n4=rlNoise(41,29),mw=0.0033,bev=0.011,lx=-0.55,ly=-0.83;// light from above-left (canvas y down)
   for(let y=0;y<N;y++){const v=(y+0.5)/N;for(let x=0;x<N;x++){const u=(x+0.5)/N;const ci=Math.floor(u*n),cj=Math.floor(v*n);let d1=9,d2=9,k1=0,ex=0,ey=0;
     for(let dj=-2;dj<=2;dj++)for(let di=-2;di<=2;di++){const ii=((ci+di)%n+n)%n,jj=((cj+dj)%n+n)%n,k=jj*n+ii;const dx=sx[k]+((ci+di)<0?-1:(ci+di)>=n?1:0)-u,dy=sy[k]+((cj+dj)<0?-1:(cj+dj)>=n?1:0)-v;const dd=Math.sqrt(dx*dx+dy*dy*AN*AN)-wt[k];
       if(dd<d1){d2=d1;d1=dd;k1=k;ex=-dx;ey=-dy}else if(dd<d2)d2=dd}
     const e=(d2-d1)*0.5,p=(y*N+x)*4,mt=n1(u,v),gr=n2(u*7,v*7),hs=(((x*73856093)^(y*19349663))>>>0)%1000/1000-0.5;let r,gg,b;
     if(e<mw){const f=e/mw,ao=0.78+0.22*f;r=(228+mt*12+hs*10)*ao;gg=(220+mt*10+hs*9)*ao;b=(204+mt*8+hs*8)*ao}
-    else{const L=Math.hypot(ex,ey)||1,dot=(ex*lx+ey*ly)/L,bw=Math.max(0,1-(e-mw)/bev),sh=1+dot*0.2*bw-0.07*bw*bw;const m2=0.92+mt*0.12+(gr-0.5)*0.16+hs*0.05;
+    else{const L=Math.hypot(ex,ey)||1,dot=(ex*lx+ey*ly)/L,bw=Math.max(0,1-(e-mw)/bev),sh=1+dot*0.26*bw-0.09*bw*bw;const m2=0.92+mt*0.12+(gr-0.5)*0.16+hs*0.05;
       const ru=clamp((n3(u+k1*0.37,v+k1*0.11)-0.55)*2.2,0,0.42),li=clamp((n4(u*1.3+k1*0.19,v*1.3)-0.55)*2.2,0,0.5);// rust-orange stains and pale cream patches inside each stone
       r=(cr[k1]+(206-cr[k1])*ru+(240-cr[k1])*li)*m2*sh;gg=(cg[k1]+(146-cg[k1])*ru+(228-cg[k1])*li)*m2*sh;b=(cb[k1]+(98-cb[k1])*ru+(206-cb[k1])*li)*m2*sh}
     d[p]=clamp(r*0.93,0,255);d[p+1]=clamp(gg*0.86,0,255);d[p+2]=clamp(b*0.78,0,255);d[p+3]=255}}// v8: warm grade (sky ambient + grading desaturate it in game)
@@ -39,17 +39,17 @@ defTile('rlQuoin',(g,S)=>{const cv=g.canvas,N=cv.width,id=g.getImageData(0,0,N,N
   const H=(u,v)=>h1(u,v)*0.6+h2(u,v)*0.3+h3(u,v)*0.1;const mg=0.085,eps=1/N;
   for(let y=0;y<N;y++){const v=(y+0.5)/N;for(let x=0;x<N;x++){const u=(x+0.5)/N,p=(y*N+x)*4;const de=Math.min(u,1-u,v,1-v);let k;
     const hs=(((x*73856093)^(y*19349663))>>>0)%1000/1000-0.5;
-    if(de<0.012)k=0.72;else if(de<mg)k=1.04+hs*0.03-(de<0.02?0.08:0);
-    else{const gx=(H(u+eps*2,v)-H(u-eps*2,v))*N*0.5,gy=(H(u,v+eps*2)-H(u,v-eps*2))*N*0.5;const t=clamp((de-mg)/0.05,0,1);k=(1+clamp((-gx*0.55-gy*0.83)*0.018,-0.16,0.14)*t)*(0.95+H(u,v)*0.1)+hs*0.035}
-    const m=h1(u*0.5+0.3,v*0.5);d[p]=clamp((196*k+m*10)*0.93,0,255);d[p+1]=clamp((176*k+m*6)*0.86,0,255);d[p+2]=clamp(146*k*0.78,0,255);d[p+3]=255}}
+    if(de<0.013)k=0.62;else if(de<mg)k=1.04+hs*0.03-(de<0.02?0.08:0);
+    else{const gx=(H(u+eps*2,v)-H(u-eps*2,v))*N*0.5,gy=(H(u,v+eps*2)-H(u,v-eps*2))*N*0.5;const t=clamp((de-mg)/0.05,0,1);k=(1+clamp((-gx*0.55-gy*0.83)*0.022,-0.18,0.15)*t)*(0.93+H(u,v)*0.13)+hs*0.035}
+    const m=h1(u*0.5+0.3,v*0.5);d[p]=clamp((224*k+m*10)*0.93,0,255);d[p+1]=clamp((211*k+m*6)*0.86,0,255);d[p+2]=clamp(192*k*0.78,0,255);/* v10: paler, greyer cream than the wall (0934 bay, 01 quoins) */d[p+3]=255}}
   g.putImageData(id,0,0)},{nrm:'ashlar',nrmK:0.5,spec:.03,shin:10,macro:.1});
 /* small-paned white casement glazing: periodic grid, 4 panes across x 4 panes up per tile (u 0..1 = full window width) */
 defTile('rlCase',(g,S,m)=>{const fc='#f4f2ec';
-  for(let r=0;r<4;r++)for(let c=0;c<4;c++){const x=c*60,y=r*60;const gr=g.createLinearGradient(0,y,0,y+60);gr.addColorStop(0,'#9aa3a8');gr.addColorStop(1,'#5d625f');g.fillStyle=gr;g.fillRect(x,y,60,60);
-    g.fillStyle=(c===0||c===3)?'rgba(244,238,226,.55)':'rgba(255,236,200,.18)';g.fillRect(x+(c===0?4:c===3?20:8),y,c===0||c===3?36:44,60);m.fillStyle='#fff';m.fillRect(x,y,60,60)}
+  for(let r=0;r<4;r++)for(let c=0;c<4;c++){const x=c*60,y=r*60;const gr=g.createLinearGradient(0,y,0,y+60);gr.addColorStop(0,'#c99c66');gr.addColorStop(1,'#7a5a3c');g.fillStyle=gr;g.fillRect(x,y,60,60);// v10: warm lit interior (photos 02/03 amber at night)
+    g.fillStyle=(c===0||c===3)?'rgba(250,222,170,.32)':'rgba(255,214,150,.1)';g.fillRect(x+(c===0?4:c===3?20:8),y,c===0||c===3?36:44,60);m.fillStyle='#fff';m.fillRect(x,y,60,60)}
   g.fillStyle=fc;m.fillStyle='#000';for(const y of[0,60,120,180,240]){g.fillRect(0,y-3.5,S,7);m.fillRect(0,y-3.5,S,7)}
   for(const x of[0,60,180,240]){g.fillRect(x-3.5,0,7,S);m.fillRect(x-3.5,0,7,S)}g.fillRect(113,0,14,S);m.fillRect(113,0,14,S);
-  g.fillStyle='rgba(0,0,0,.18)';for(const y of[3.5,63.5,123.5,183.5])g.fillRect(0,y,S,2)},{spec:.08,shin:90,glass:1,glassDark:.35,glowK:0.95});
+  g.fillStyle='rgba(0,0,0,.18)';for(const y of[3.5,63.5,123.5,183.5])g.fillRect(0,y,S,2)},{spec:.08,shin:90,glass:1,glassDark:.5,glowK:0.5});// v10: lower glow keeps the amber (0.9 saturated to white in photo-03 view)
 /* bay display window: fanlight row with vertical bars on top, then one big lit pane showing the boutique (mannequins, framed pictures) */
 defTile('rlShop',(g,S,m)=>{pGrad(g,0,0,S,S,'#f3ead8','#d9cbb2');
   g.fillStyle='#e9dfcc';g.fillRect(0,150,S,90);g.fillStyle='#b9a27e';g.fillRect(0,212,S,28);// floor
@@ -145,7 +145,7 @@ function fbox(F,g,s0,s1,y0,y1,t0,t1,col,tile,sc,gl,skip){const f=c=>!skip||skip.
   if(f('r'))fq(F,g,[s1,y0,t1],[s1,y0,t0],[s1,y1,t0],[s1,y1,t1],col,tile,sc,gl);if(f('l'))fq(F,g,[s0,y0,t0],[s0,y0,t1],[s0,y1,t1],[s0,y1,t0],col,tile,sc,gl);
   if(f('t'))fq(F,g,[s0,y1,t1],[s1,y1,t1],[s1,y1,t0],[s0,y1,t0],col,tile,sc,gl);if(f('d'))fq(F,g,[s0,y0,t0],[s1,y0,t0],[s1,y0,t1],[s0,y0,t1],col,tile,sc,gl)}
 /* dressed block in frame F whose front face carries one whole rlQuoin tile (drafted margin follows the block edges); thin sides sample the margin */
-let _qk=0;function qbox(F,g,s0,s1,y0,y1,t0,t1,col){const c=shade(col,0.93+hf(++_qk*7.3)*0.12),tl=T.rlQuoin,E=[[0,0],[0.04,0],[0.04,1],[0,1]];
+let _qk=0;function qbox(F,g,s0,s1,y0,y1,t0,t1,col){const b=0.9+hf(++_qk*7.3)*0.16,ht=hf(_qk*3.1+0.5)*hf(_qk*1.7),c=[col[0]*b,col[1]*b*(1-0.07*ht),col[2]*b*(1-0.16*ht)],tl=T.rlQuoin,E=[[0,0],[0.04,0],[0.04,1],[0,1]];
   fq(F,g,[s0,y0,t1],[s1,y0,t1],[s1,y1,t1],[s0,y1,t1],c,tl,1,0,[[0,0],[1,0],[1,1],[0,1]]);
   fq(F,g,[s1,y0,t1],[s1,y0,t0],[s1,y1,t0],[s1,y1,t1],c,tl,1,0,E);fq(F,g,[s0,y0,t0],[s0,y0,t1],[s0,y1,t1],[s0,y1,t0],c,tl,1,0,E);
   fq(F,g,[s0,y1,t1],[s1,y1,t1],[s1,y1,t0],[s0,y1,t0],c,tl,1,0,[[0,0.96],[1,0.96],[1,1],[0,1]]);fq(F,g,[s0,y0,t0],[s1,y0,t0],[s1,y0,t1],[s0,y0,t1],c,tl,1,0,[[0,0],[1,0],[1,0.04],[0,0.04]])}
@@ -221,7 +221,7 @@ function opening(F,q,o){if(q.kind==='hole')return;const g=o.g||G,tile=o.tile===u
   // block surround (alternating dressed blocks on both jambs)
   if(q.sur){const bc=W1;let y=q.y0,k=0;while(y<ys-0.05){const h=Math.min(0.34,ys-y),L=k%2?0.26:0.42;qbox(F,g,s0-L,s0,y+0.015,y+h-0.015,0,0.035,bc);qbox(F,g,s1,s1+L,y+0.015,y+h-0.015,0,0.035,bc);y+=h;k++}}}
 /* long-and-short quoins at a corner between frame F (at s=sEnd, running back along -s) and the next wall (Fn, at s=0, along +s) */
-function quoins(F,sEnd,Fn,y0,y1,skipY,o){o=o||{};const bc=o.col||W1,hgt=0.33,pr=0.035;let y=y0,k=0;
+function quoins(F,sEnd,Fn,y0,y1,skipY,o){o=o||{};const bc=o.col||W1,hgt=0.33,pr=0.05;let y=y0,k=0;
   while(y<y1-0.08){const h=Math.min(hgt,y1-y);if(!(skipY&&y+h>skipY[0]&&y<skipY[1])){const La=k%2?0.32:0.58,Lb=k%2?0.58:0.32;
     if(F)qbox(F,G,sEnd-La,sEnd+pr,y+0.012,y+h-0.012,0,pr,bc);if(Fn)qbox(Fn,G,-pr,Lb,y+0.012,y+h-0.012,0,pr,bc)}y+=h;k++}}
 /* projecting moulded band along a wall: stacked boxes [y0,y1,proj,tile,col] */
@@ -273,12 +273,13 @@ function buildVilla(ctx){
   wall(Fg,0,gs(Ue),YB,gProf,[{s0:gs(BAY.b0),s1:gs(BAY.b1),y0:YB,y1:6.05,kind:'hole'},fWin,aWin],{uo:1.7});
   // ---------- BAY (canted, 3 faces) ----------
   const Bl=frame([BAY.b0,0],[BAY.f0,BAY.pj]),Bf=frame([BAY.f0,BAY.pj],[BAY.f1,BAY.pj]),Br=frame([BAY.f1,BAY.pj],[BAY.b1,0]);
-  const bwin={s0:0.7,s1:2.6,y0:1.8,y1:4.9,rise:0.45,dep:0.32,tile:T.rlShop,gl:1,n:12,frame:'#f4f2ec',uv:(s,y)=>[(s-0.7)/1.9,(y-1.8)/3.1]};
+  const pier=(Fs,a,b)=>{let y=1.78,k=0;while(y<5.25){const y0=y+0.025,y1=Math.min(5.3,y+0.3)-0.025,j=a+(b-a)*(k%2?0.62:0.38);qbox(Fs,G,a,j-0.012,y0,y1,0,0.07,W1);qbox(Fs,G,j+0.012,b,y0,y1,0,0.07,W1);y+=0.3;k++}};
+  const bwin={s0:0.7,s1:2.6,y0:1.8,y1:4.9,rise:0.45,dep:0.32,tile:T.rlShop,gl:1,n:12,vous:11,frame:'#f4f2ec',uv:(s,y)=>[(s-0.7)/1.9,(y-1.8)/3.1]};
   wall(Bf,0,Bf.L,YB,5.3,[bwin]);
-  for(const Fs of[Bl,Br]){const m=Fs.L/2;wall(Fs,0,Fs.L,YB,5.3,[{s0:m-0.25,s1:m+0.25,y0:1.85,y1:4.85,rise:0.25,dep:0.3,tile:T.rlShop,gl:1,n:8,frame:'#f4f2ec',uv:(s,y)=>[(s-m+0.25)/0.5*0.3+0.35,(y-1.85)/3.0]}]);
+  for(const Fs of[Bl,Br]){const m=Fs.L/2;wall(Fs,0,Fs.L,YB,5.3,[{s0:m-0.25,s1:m+0.25,y0:1.85,y1:4.85,rise:0.25,dep:0.3,tile:T.rlShop,gl:1,n:8,vous:5,frame:'#f4f2ec',uv:(s,y)=>[(s-m+0.25)/0.5*0.3+0.35,(y-1.85)/3.0]}]);
     // banded rusticated piers either side of the side light
-    for(const [a,b] of[[0.04,m-0.25],[m+0.25,Fs.L-0.04]]){let y=1.78;while(y<5.25){qbox(Fs,G,a,b,y+0.025,Math.min(5.3,y+0.3)-0.025,0,0.07,W1);y+=0.3}}}
-  for(const [a,b] of[[0.04,0.7],[2.6,Bf.L-0.04]]){let y=1.78;while(y<5.25){qbox(Bf,G,a,b,y+0.025,Math.min(5.3,y+0.3)-0.025,0,0.07,W1);y+=0.3}}
+    for(const [a,b] of[[0.04,m-0.25],[m+0.25,Fs.L-0.04]])pier(Fs,a,b)}
+  for(const [a,b] of[[0.04,0.7],[2.6,Bf.L-0.04]])pier(Bf,a,b);
   // bay plinth sill band, vent, cornice, balcony floor and pierced balustrade
   for(const Fs of[Bl,Bf,Br]){band(Fs,0,Fs.L,[[1.6,1.78,0.08,TM.marble,lin('#f2efe9'),1]],0.0);band(Fs,0,Fs.L,CORN,0.0)}
   fbox(Bf,G,1.35,1.95,0.45,0.85,0,0.02,lin('#e9e6e0'),T.white,1,0,'b');fbox(Bf,G,1.42,1.88,0.5,0.8,0.02,0.025,lin('#2a2b2c'),TM.metal,1,0,'b');
@@ -491,21 +492,22 @@ function buildVilla(ctx){
       for(const [p,q] of[[[u0,w0],[u1,w0]],[[u1,w0],[u1,w1]],[[u1,w1],[u0,w1]],[[u0,w1],[u0,w0]]]){const A=P(p[0],0,p[1]),B=P(q[0],0,q[1]);addSeg(A[0],A[2],B[0],B[2],'p')}return yt-0.07};
     const shrub=rlShrub;
     const roses=(u,y,w,sd)=>{for(let k=0;k<9;k++){const a=hf(sd*5+k)*TAU,rr=0.12+hf(sd+k*3)*0.22;blob(G,u+Math.cos(a)*rr,y+hf(k+sd*7)*0.2,w+Math.sin(a)*rr*0.8,0.045,0.04,0.045,lin(k%3?'#b8243a':'#d63c55'),T.white,1,6,k+sd)}};
-    const juniper=(u,w,y,r,h,sd)=>{const c=P(u,0,w);for(let k=0;k<3;k++){const rr=r*(1-k*0.18),hh=h*(0.62-k*0.08),yy=Y0+y+h*0.17*k;G.cyl(c[0]+(hf(sd+k)-0.5)*0.1,yy,c[2]+(hf(sd*3+k)-0.5)*0.1,rr,0.02,hh,9,shade(lin(k%2?'#5f7a45':'#56703f'),0.95+hf(sd+k*5)*0.1),RECT[HG],false,0,1.5)}
-      blob(G,u,y+0.35,w,r*0.95,0.45,r*0.95,lin('#5a7442'),HG,1.5,8,sd)};
+    const juniper=(u,w,y,r,h,sd,egg)=>{for(const [o,hh,rr,k] of egg?[[0,0.55,0.9,0],[0.3,0.45,1.0,1],[0.58,0.42,0.8,2]]:[[0,0.5,1.0,0],[0.28,0.42,0.86,1],[0.52,0.34,0.66,2],[0.74,0.26,0.4,3]])// v10: stacked lumpy leaf-card masses (photo 01: soft sunlit columns), not hard cones
+      rlShrub(u+(hf(sd*7+k)-0.5)*0.14*r,y+h*o,w+(hf(sd*3+k)-0.5)*0.14*r,r*rr,h*hh,shade(lin(k%2?'#6a8a4a':'#5f7f42'),0.95+hf(sd+k*5)*0.12),sd*10+k)};
     // (1) low bed right of the bay, along the east part of the front (0934 / photo 2: clipped shrubs ~1 m, roses)
     {const y=bed(11.0,14.6,0.25,3.3,0.42,false);shrub(11.7,y,1.1,0.55,0.95,lin('#6f8a4a'),21);shrub(12.7,y,0.9,0.6,1.05,lin('#7d9550'),23);shrub(13.8,y,1.3,0.55,0.9,lin('#748c4c'),25);shrub(12.3,y,2.5,0.5,0.8,lin('#86a05a'),27);shrub(13.7,y,2.6,0.5,1.1,lin('#6a8546'),29);
       roses(11.6,y+0.88,2.6,3);roses(13.1,y+0.92,1.9,7)}
     // (2) timber-capped brick bed with two tall junipers further south-east (photo 1 foreground)
-    {const y=bed(10.6,13.9,5.2,8.0,0.5,true);juniper(11.4,6.4,y,0.95,4.2,3);juniper(13.0,6.9,y,0.75,3.1,8);shrub(12.4,y,7.6,0.45,0.7,lin('#7d9550'),31)/* v9: moved 2.4 m west after a position-grid camera fit of photo 01 (both junipers left of the bay in the photo) */}
+    {const y=bed(10.6,13.9,5.2,8.0,0.5,true);juniper(11.4,6.4,y,0.85,2.1,3,true);juniper(13.0,6.9,y,0.5,1.75,8);/* v10: heights from photo 01 at the fitted camera (tops ≈ 2.5 / 2.2 m: the left one a rounded bush, the right one a soft cone) */shrub(12.4,y,7.6,0.45,0.7,lin('#7d9550'),31)/* v9: moved 2.4 m west after a position-grid camera fit of photo 01 (both junipers left of the bay in the photo) */}
     // (3) bench bed left-front of the steps (0934): brick box of clipped box shrubs, a slatted timber bench along its south face on a low brick base
     {const u0=0.2,u1=3.9,w0=5.3,w1=6.75;const y=bed(u0,u1,w0,w1,0.5,false);for(let k=0;k<5;k++)shrub(u0+0.45+k*0.7,y,w0+0.7+(hf(k*13)-0.5)*0.2,0.5,0.75+hf(k*5)*0.2,lin(k%2?'#5f7d3e':'#6a8746'),40+k);
       const yb=gyL((u0+u1)/2,w1+0.3);const Fn={a:[u0+0.1,w1+0.52],d:[1,0],L:u1-u0-0.2};fbox(Fn,G,0,Fn.L,yb-0.1,yb+0.36,-0.52,0,BR,TM.brickw,1,0,'');
       for(let k=0;k<4;k++)fbox(Fn,G,-0.05,Fn.L+0.05,yb+0.36,yb+0.43,-0.5+k*0.135,-0.5+k*0.135+0.115,shade(TIM,0.92+0.08*(k%2)),TM.wood,1,0,'');
       for(const s2 of[Fn.L-0.12,Fn.L+0.02]){fbox(Fn,G,s2,s2+0.05,yb-0.05,yb+0.43,-0.45,-0.4,IRON,TM.metal,1,0,'');fbox(Fn,G,s2,s2+0.05,yb-0.05,yb+0.43,-0.1,-0.05,IRON,TM.metal,1,0,'')}
       {const A=P(u0+0.1,0,w1+0.52),B=P(u1-0.1,0,w1+0.52);addSeg(A[0],A[2],B[0],B[2],'p')}}
-    // (4) Victorian lantern posts at the step foot (0934 left; photo 2 right)
-    for(const [u,w] of[[-0.6,3.25],[12.75,3.75]]){const y=gyL(u,w),c=P(u,y,w);G.cyl(c[0],c[1],c[2],0.16,0.13,0.45,8,IRON,RECT[TM.metal],true,0,1);G.cyl(c[0],c[1]+0.45,c[2],0.07,0.055,2.7,8,IRON,RECT[TM.metal],false,0,1);
+    // (4) Victorian lantern posts: one at the step foot (0934 left), one at the east end of the low bed in front of the arcade corner
+    //     (v10: 0934 shows it beyond the bed's end, photo 01 shows no post beside the bay, photo 02 has it at the right edge -> u 15.6, w 0.3)
+    for(const [u,w] of[[-0.6,3.25],[15.6,0.3]]){const y=gyL(u,w),c=P(u,y,w);G.cyl(c[0],c[1],c[2],0.16,0.13,0.45,8,IRON,RECT[TM.metal],true,0,1);G.cyl(c[0],c[1]+0.45,c[2],0.07,0.055,2.7,8,IRON,RECT[TM.metal],false,0,1);
       G.cyl(c[0],c[1]+3.1,c[2],0.1,0.07,0.12,8,IRON,RECT[TM.metal],true,0,1);G.cyl(c[0],c[1]+3.22,c[2],0.14,0.2,0.48,6,lin('#fff3d6'),RECT[T.white],false,1,1);G.cyl(c[0],c[1]+3.7,c[2],0.24,0.02,0.26,6,IRON,RECT[TM.metal],true,0,1);
       blob(G,u,y+4.0,w,0.04,0.06,0.04,IRON,TM.metal,1,5,7);addBoxC(c[0],c[2],0.18,'p');if(typeof addLight==='function')addLight(c[0],c[2],7,0,0.85)}
     // (5) black steel hoop rails (0934: in front of the bay and beside the bench bed)

@@ -13,7 +13,7 @@ function setTxt(id,t){if(HUDS.last[id]!==t){HUDS.last[id]=t;$(id).textContent=t}
 
 /* ---------- text feedback ---------- */
 function subtitle(t,s,who){if(!t){$('sub').classList.remove('on');HUDS.sub=0;return}$('subWho').textContent=who?who:'';$('subWho').hidden=!who;$('subTxt').textContent=t;$('sub').classList.add('on');HUDS.sub=s||3}
-function banner(t,s,fail,extra){const e=$('banner');e.querySelector('.t').textContent=t;e.querySelector('.s').textContent=s||'';const r=e.querySelector('.r');r.textContent=extra||'';r.hidden=!extra;e.classList.toggle('fail',!!fail);e.classList.remove('on');void e.offsetWidth;e.classList.add('on');HUDS.ban=fail?3.4:4.2;
+function banner(t,s,fail,extra){if(HUDS.cine){HUDS.banQ=[t,s,fail,extra];return}/* never on top of a title card: it waits for the cinematic to end (§2.4) */const e=$('banner');e.querySelector('.t').textContent=t;e.querySelector('.s').textContent=s||'';const r=e.querySelector('.r');r.textContent=extra||'';r.hidden=!extra;e.classList.toggle('fail',!!fail);e.classList.remove('on');void e.offsetWidth;e.classList.add('on');HUDS.ban=fail?3.4:4.2;
   if(typeof stinger==='function'&&AC)stinger(fail?'fail':'pass');else sfx(fail?'fail':'pass')}
 function objective(html,timer){const e=$('obj');if(!html){$('objBox').hidden=true;HUDS.last.obj='';return}$('objBox').hidden=false;if(HUDS.last.obj!==html){const was=HUDS.last.obj;HUDS.last.obj=html;e.innerHTML=html;e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop');if(was!==undefined&&typeof stinger==='function'&&running)stinger('obj')}
   if(timer!==undefined)hudTimer(timer)}
@@ -32,7 +32,7 @@ function spend(amount,label){if(player.money+1e-6<amount){subtitle('Not enough m
 function cashFlash(a,b){HUDS.cash={from:a,to:b,t:0,dur:1.2,tick:0}}
 function hudHurt(n){HUDS.hurt=Math.min(1,HUDS.hurt+n/40+0.25);if(SETTINGS.haptics&&navigator.vibrate){try{navigator.vibrate(Math.min(120,20+n*3))}catch(e){}}}
 /* ---------- cinematic bars (cut-scenes, mission intros) ---------- */
-function cinema(on,title,sub){HUDS.cine=!!on;document.body.classList.toggle('cine',!!on);$('cineT').textContent=title||'';$('cineS').textContent=sub||''}
+function cinema(on,title,sub){HUDS.cine=!!on;document.body.classList.toggle('cine',!!on);$('cineT').textContent=title||'';$('cineS').textContent=sub||'';if(!on&&HUDS.banQ){const q=HUDS.banQ;HUDS.banQ=null;banner(q[0],q[1],q[2],q[3])}}
 function hudShow(on){$('hud').hidden=!on}
 /* weapon / item slot under the clock: hudWeapon('Paint pistol','12 / 48') — hudWeapon(null) hides it */
 function hudWeapon(name,ammo){const e=$('wslot');if(!name){e.hidden=true;return}e.hidden=false;setTxt('wName',name);setTxt('wAmmo',ammo==null?'':String(ammo))}
@@ -77,6 +77,9 @@ function hudPointer(){const el=$('wpt'),D=GPS.dest,A=GPS.arrow;if(!D||!A||HUDS.c
   const mx=46,mt=58,mb=H>W?300:96;let off=behind||x<mx||x>W-mx||y<mt||y>H-mb,ang=0;
   if(off){let dx=x-W/2,dy=y-H/2;if(behind){dx=-dx;dy=Math.abs(dy)+H}const k=Math.min((W/2-mx)/Math.max(1,Math.abs(dx)),(dy<0?(H/2-mt):(H/2-mb))/Math.max(1,Math.abs(dy)));x=W/2+dx*k;y=H/2+dy*k;ang=Math.atan2(dy,dx)}
   x=clamp(x,mx,W-mx);
+  /* never on top of the radar, the money/clock, ☰, the turn banner or the objective: slide below them (the distance text hangs ~30 px under the icon) */
+  {const now=performance.now();if(!HUDS.avoid||now-HUDS.avoid.t>400){const L=[];for(const id of['radar','topr','pauseBtn','topc','objBox']){const e=$(id);if(!e||e.hidden||!e.offsetParent)continue;const r=e.getBoundingClientRect();if(r.width>0&&r.height>0)L.push(r)}HUDS.avoid={t:now,L}}
+   for(let k=0;k<3;k++){let moved=false;for(const r of HUDS.avoid.L)if(x>r.left-20&&x<r.right+20&&y>r.top-20&&y<r.bottom+34){y=r.bottom+34;moved=true}if(!moved)break}}
   if(!HUDS.wptOn){HUDS.wptOn=true;el.hidden=false}el.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;el.classList.toggle('off',off);el.classList.toggle('wp',D.kind==='wp');el.classList.toggle('end',!!A.end);$('wptIc').style.transform=off?`rotate(${(ang+Math.PI/2).toFixed(2)}rad)`:'';
   const m=GPS.pts&&!GPS.fallback?GPS.remain:dist;let t=m>=1000?(m/1000).toFixed(1)+' km':m<100?Math.max(5,Math.round(m/5)*5)+' m':Math.round(m/10)*10+' m';if(A.end&&m<60&&D.label)t=D.label+' · '+t;
   if(HUDS.last.wptD!==t){HUDS.last.wptD=t;$('wptD').textContent=t}}

@@ -157,7 +157,13 @@ class GB{constructor(){this.p=[];this.n=[];this.u=[];this.c=[];this.r=[];this.g=
     for(let i=0;i<n*3;i++){nor[i]=Math.round(clamp(this.n[i],-1,1)*127);col[i]=Math.round(clamp(this.c[i],0,1)*255)}for(let i=0;i<n*4;i++)rc[i]=Math.round(clamp(this.r[i],0,1)*65535);for(let i=0;i<n;i++)gl[i]=Math.round(clamp(this.g[i],0,1)*255);
     g.setAttribute('position',new THREE.Float32BufferAttribute(this.p,3));g.setAttribute('normal',new THREE.BufferAttribute(nor,3,true));g.setAttribute('uv',new THREE.Float32BufferAttribute(this.u,2));
     g.setAttribute('color',new THREE.BufferAttribute(col,3,true));g.setAttribute('aRect',new THREE.BufferAttribute(rc,4,true));g.setAttribute('aGlow',new THREE.BufferAttribute(gl,1,true));
+    /* leaf cards (4 vertices o..o+3, indices o,o+1,o+2,o,o+2,o+3, tile flagged in GB.card by 10_atlas.js): corner tag aCard (64 = 0, 192 = 1) for the
+       clump outline of MAT.leaf (GK_LEAF); only geometries that hold leaf tiles get the attribute, everything else is unchanged */
+    {const I=this.i,R=this.r;let cd=null;for(let v=0;v<n;v++)if(GB.card[Math.round(R[v*4]*255)]){cd=new Uint8Array(n*2);break}
+     if(cd){for(let j=0;j+5<I.length;){const o=I[j];if(I[j+1]===o+1&&I[j+2]===o+2&&I[j+3]===o&&I[j+4]===o+2&&I[j+5]===o+3&&GB.card[Math.round(R[o*4]*255)]){cd.set([64,64,192,64,192,192,64,192],o*2);j+=6}else j+=3}
+       g.setAttribute('aCard',new THREE.BufferAttribute(cd,2,true))}}
     g.setIndex(new THREE.BufferAttribute(n>65535?new Uint32Array(this.i):new Uint16Array(this.i),1));g.computeBoundingSphere();this.p=this.n=this.u=this.c=this.r=this.g=this.i=null;return g}}
+GB.card=new Uint8Array(256);/* tile id -> 1 for foliage-card layers (set by 10_atlas.js) */
 const hexc=h=>{const c=new THREE.Color(h);return[c.r,c.g,c.b]};
 const C1=[1,1,1];
 function shade(c,f){return[c[0]*f,c[1]*f,c[2]*f]}
