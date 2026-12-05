@@ -426,9 +426,23 @@ function downlight(x,y,z,o){o=o||{};X.L.cyl(x,y-0.005,z,o.r||0.07,o.r||0.07,0.00
 /* a linear LED / fluorescent fixture */
 function strip(x,y,z,len,ry,o){o=o||{};X.L.push(x,y,z,ry||0);X.L.box(0,-0.05,0,len,0.05,o.w||0.12,hx('#e8e8e6'),SEMI,{f:'xXzZb'});X.L.box(0,-0.052,0,len-0.04,0.004,(o.w||0.12)-0.03,hx(o.c||'#fdfcf6'),EMIT,{gl:1,f:'b'});X.L.pop();
   for(let s=-len/2+0.6;s<=len/2-0.5;s+=1.4)pool(x+Math.cos(ry||0)*s,y-1.2,z-Math.sin(ry||0)*s,o.light||'#fff4e2',o.i==null?0.35:o.i,2.8)}
-function plant(x,z,o){o=o||{};const L=X.L,h=o.h||1.4,r=RNG(Math.round(x*77+z*31)),pot=hx(o.pot||'#8f8f8c');L.cyl(x,0,z,0.2,0.24,0.4,12,pot,M(o.potT||'fl_concrete'),{cap:true,tt:M('fl_concrete'),tc:hx('#3b2c20')});
-  const lc=[hx('#3f6b2a'),hx('#4f7d33'),hx('#2f5a22')];for(let i=0;i<(o.n||14);i++){const a=r()*TAU2,el=0.35+r()*0.9,len=0.25+r()*h*0.5,bx=x+Math.cos(a)*0.05,bz=z+Math.sin(a)*0.05,by=0.4+r()*h*0.35,tx=bx+Math.cos(a)*Math.cos(el)*len*0.7,tz=bz+Math.sin(a)*Math.cos(el)*len*0.7,ty=by+Math.sin(el)*len;
-    L.tube([bx,0.38,bz],[tx,ty,tz],0.008,4,hx('#4a3a22'),FLAT);L.ball(tx,ty,tz,0.07+r()*0.07,0.05+r()*0.04,0.07+r()*0.07,6,4,lc[i%3],M('fabric'))}colRound(x,z,0.24)}
+/* one leaf blade: base b, unit direction d, length len, width wid, folded along the midrib (fold), tip drooping by droop*len; double sided */
+function leaf(b,d,len,wid,col,t,droop,fold){const L=X.L;let ux=0,uy=1,uz=0;if(Math.abs(d[1])>0.93){ux=1;uy=0}let sx=d[1]*uz-d[2]*uy,sy=d[2]*ux-d[0]*uz,sz=d[0]*uy-d[1]*ux;const sl=Math.hypot(sx,sy,sz)||1;sx/=sl;sy/=sl;sz/=sl;
+  const nx=sy*d[2]-sz*d[1],ny=sz*d[0]-sx*d[2],nz=sx*d[1]-sy*d[0],f=wid*(fold==null?0.22:fold),m=0.36,dr=(droop||0)*len,h=wid/2;
+  const md=[b[0]+d[0]*len*m,b[1]+d[1]*len*m-dr*0.15,b[2]+d[2]*len*m],tp=[b[0]+d[0]*len,b[1]+d[1]*len-dr,b[2]+d[2]*len];
+  const lf=[md[0]+sx*h+nx*f,md[1]+sy*h+ny*f,md[2]+sz*h+nz*f],rt=[md[0]-sx*h+nx*f,md[1]-sy*h+ny*f,md[2]-sz*h+nz*f],c2=[col[0]*0.82,col[1]*0.86,col[2]*0.8];
+  L.tri(b,rt,tp,[0.5,0],[1,m],[0.5,1],col,t);L.tri(b,tp,lf,[0.5,0],[0.5,1],[0,m],col,t);L.tri(b,tp,rt,[0.5,0],[0.5,1],[1,m],c2,t);L.tri(b,lf,tp,[0.5,0],[0,m],[0.5,1],c2,t)}
+/* pot plant: o.kind 'ficus' (default: small glossy ovate leaves on branching stems), 'broad' (big paddle leaves from the soil), 'fern' (arching fronds) */
+function plant(x,z,o){o=o||{};const L=X.L,h=o.h||1.4,r=RNG(Math.round(x*77+z*31)),pot=hx(o.pot||'#8f8f8c'),kind=o.kind||(h<1.0?'fern':'ficus');L.cyl(x,0,z,0.2,0.24,0.4,12,pot,M(o.potT||'fl_concrete'),{cap:true,tt:M('fl_concrete'),tc:hx('#3b2c20')});
+  const pal=o.pal||['#3d6a2a','#4b7a32','#2e5a22','#57843a','#36622a'],lc=k=>{const c=hx(pal[k%pal.length]),v=0.85+r()*0.3;return[c[0]*v,c[1]*v,c[2]*v]},st=hx('#5a4a2e'),T=SEMI;
+  if(kind==='broad'){for(let i=0;i<(o.n||11);i++){const a=r()*TAU2,el=0.75+r()*0.6,len=h*r.r(0.45,0.8),bx=x+Math.cos(a)*0.06,bz=z+Math.sin(a)*0.06,ex=bx+Math.cos(a)*Math.cos(el)*len*0.55,ez=bz+Math.sin(a)*Math.cos(el)*len*0.55,ey=0.4+Math.sin(el)*len*0.55;
+      L.tube([bx,0.4,bz],[ex,ey,ez],0.009,4,hx('#4f6a2a'),FLAT);const dd=[Math.cos(a)*0.75,0.45,Math.sin(a)*0.75],dl=Math.hypot(dd[0],dd[1],dd[2]);leaf([ex,ey,ez],[dd[0]/dl,dd[1]/dl,dd[2]/dl],len*0.55,len*0.3,lc(i),T,0.35,0.12)}colRound(x,z,0.24);return}
+  if(kind==='fern'){for(let i=0;i<(o.n||16);i++){const a=r()*TAU2,len=h*r.r(0.55,0.9),d=[Math.cos(a)*0.7,0.7,Math.sin(a)*0.7],dl=Math.hypot(d[0],d[1],d[2]);leaf([x+Math.cos(a)*0.04,0.4,z+Math.sin(a)*0.04],[d[0]/dl,d[1]/dl,d[2]/dl],len,0.09,lc(i),T,0.55,0.05)}colRound(x,z,0.24);return}
+  /* ficus: trunk + branches, each ending in a spray of small leaves */
+  L.tube([x,0.38,z],[x+r.r(-0.03,0.03),0.4+h*0.45,z+r.r(-0.03,0.03)],0.018,5,st,FLAT);
+  for(let i=0;i<(o.n||14);i++){const a=r()*TAU2,el=0.35+r()*0.9,len=0.25+r()*h*0.5,bx=x+Math.cos(a)*0.03,bz=z+Math.sin(a)*0.03,by=0.4+r()*h*0.35,tx=bx+Math.cos(a)*Math.cos(el)*len*0.7,tz=bz+Math.sin(a)*Math.cos(el)*len*0.7,ty=by+Math.sin(el)*len;
+    L.tube([bx,by,bz],[tx,ty,tz],0.006,3,st,FLAT);const nl=6+Math.floor(r()*4);for(let k=0;k<nl;k++){const u=0.35+0.65*k/nl,px=bx+(tx-bx)*u,py=by+(ty-by)*u,pz=bz+(tz-bz)*u,b2=a+r.r(-1.6,1.6),e2=r.r(-0.1,0.9),d=[Math.cos(b2)*Math.cos(e2),Math.sin(e2),Math.sin(b2)*Math.cos(e2)];
+      leaf([px,py,pz],d,r.r(0.08,0.13),r.r(0.04,0.06),lc(i+k),T,0.25)}}colRound(x,z,0.24)}
 /* bottles/jars/cups on a counter etc. */
 function cup(x,y,z,o){o=o||{};X.L.cyl(x,y,z,0.035,0.045,0.11,10,hx(o.hex||'#ffffff'),GLOSS);X.L.cyl(x,y+0.11,z,0.047,0.047,0.012,10,hx(o.lid||'#ffffff'),SEMI,{cap:true})}
 function till(x,y,z,ry,o){o=o||{};const L=X.L;L.push(x,y,z,ry||0);L.box(0,0,0,0.38,0.08,0.34,hx('#222326'),SEMI);L.cyl(0,0.08,-0.05,0.03,0.03,0.18,8,hx('#2a2a2c'),SEMI);
@@ -1074,7 +1088,14 @@ function emblem(x,y,z,R,big){const L=X.L,c=hx('#a86a34'),t=M('plaster');const n=
   pool(x+0.6,y,z,'#ffcf8a',0.25,1.6)}
 function emblemS(x,y,z,R){const L=X.L,c=hx('#a86a34'),t=M('plaster');const n=24;for(let i=0;i<n;i++){const a=i/n*TAU2,b=(i+1)/n*TAU2;L.tube([x+Math.cos(a)*R,y+Math.sin(a)*R,z],[x+Math.cos(b)*R,y+Math.sin(b)*R,z],0.025,5,c,t)}
   const s=R*0.6;L.push(x,y,z-0.01,PI);for(const bx of[-s*0.5,s*0.5])L.box(bx,-s*0.55,0,s*0.2,s*1.1,0.04,c,t);L.push(-s*0.25,s*0.1,0,0,0,-0.55);L.box(0,-s*0.35,0,s*0.18,s*0.75,0.04,c,t);L.pop();L.push(s*0.25,s*0.1,0,0,0,0.55);L.box(0,-s*0.35,0,s*0.18,s*0.75,0.04,c,t);L.pop();L.pop()}
-function bamboo(x,z){const L=X.L,r=RNG(Math.round(x*50+z*9));L.box(x,0,z,0.4,0.45,1.1,hx('#8f8f8c'),M('fl_concrete'),{f:'xXzZt'});colBox(x,z,0.42,1.12,0);for(let k=0;k<9;k++){const bx=x+r.r(-0.12,0.12),bz=z+r.r(-0.45,0.45),h=r.r(1.4,1.9);L.cyl(bx,0.45,bz,0.012,0.01,h-0.4,5,hx('#7a8a3a'),SEMI);for(let q=0;q<4;q++)L.ball(bx+r.r(-0.15,0.15),0.45+h*r.r(0.45,0.95),bz+r.r(-0.15,0.15),r.r(0.1,0.16),0.06,r.r(0.1,0.16),6,3,hx(r.p(['#4f7a2e','#5f8a36','#3f6a26'])),M('fabric'))}}
+/* bamboo (Phyllostachys) in a grey fibre-cement trough: 8 culms 2.0-2.7 m with node rings, twigs at the nodes from 40 % height up, each with 3-5 narrow drooping leaves (photo 08: dense, light green, up to the beams) */
+function bamboo(x,z){const L=X.L,r=RNG(Math.round(x*50+z*9));L.box(x,0,z,0.4,0.45,1.1,hx('#8f8f8c'),M('fl_concrete'),{f:'xXzZt'});L.box(x,0.449,z,0.36,0.002,1.06,hx('#3a2a1c'),M('fl_concrete'),{f:'t'});colBox(x,z,0.42,1.12,0);
+  const lp=['#6f9a3a','#7aa63e','#5e8a30','#86ac48','#4f7a2a'],cc=hx('#9aa04e'),nc=hx('#6e7034');
+  for(let k=0;k<8;k++){const bx=x+r.r(-0.13,0.13),bz=z+r.r(-0.47,0.47),H=r.r(2.0,2.7),lx=r.r(-0.08,0.08),lz=r.r(-0.08,0.08),P=u=>[bx+lx*u*u,0.45+H*u,bz+lz*u*u];
+    L.tube(P(0),P(0.5),0.011,5,cc,SEMI);L.tube(P(0.5),P(1),0.008,4,cc,SEMI);for(let u=0.12;u<0.98;u+=0.11){const q=P(u);L.cyl(q[0],q[1],q[2],0.0125,0.0125,0.012,5,nc,FLAT)}
+    for(let u=0.42;u<1.0;u+=r.r(0.07,0.11)){const q=P(u),a=r()*TAU2,tl=r.r(0.1,0.22),t2=[q[0]+Math.cos(a)*tl,q[1]+tl*0.25,q[2]+Math.sin(a)*tl];L.tube(q,t2,0.003,3,nc,FLAT);
+      const nl=3+Math.floor(r()*3);for(let m=0;m<nl;m++){const b2=a+r.r(-0.9,0.9),e2=r.r(-0.35,0.25),d=[Math.cos(b2)*Math.cos(e2),Math.sin(e2),Math.sin(b2)*Math.cos(e2)],c=hx(lp[(k+m)%lp.length]),v=0.85+r()*0.3;
+        leaf(t2,d,r.r(0.13,0.2),r.r(0.018,0.026),[c[0]*v,c[1]*v,c[2]*v],SEMI,0.45,0.08)}}}}
 /* sepia photographs (painted): the Kifisia carriage, a neoclassical villa, Platanos square */
 function sepia(g,W,H,k){const r=RNG(k.length*31);const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#e8dcc0');gr.addColorStop(1,'#a89272');g.fillStyle=gr;g.fillRect(0,0,W,H);g.fillStyle='rgba(60,45,30,.75)';g.strokeStyle='rgba(60,45,30,.75)';
   if(k==='amaxa'){g.fillRect(W*0.45,H*0.45,W*0.22,H*0.2);g.lineWidth=3;for(const wx of[0.49,0.63]){g.beginPath();g.arc(W*wx,H*0.7,H*0.08,0,TAU2);g.stroke()}g.fillRect(W*0.2,H*0.5,W*0.2,H*0.1);for(const lx of[0.22,0.27,0.34,0.38])g.fillRect(W*lx,H*0.6,3,H*0.18);g.fillRect(W*0.36,H*0.42,W*0.05,H*0.1);

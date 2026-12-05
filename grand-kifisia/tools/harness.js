@@ -31,7 +31,7 @@ async function launch(opt={}){
   const t0=Date.now();await page.goto(`http://localhost:${port}/#debug`);
   const h={page,errors,logs,port,
     async waitReady(timeout=420000){const end=Date.now()+timeout;while(Date.now()<end){const st=await page.evaluate(()=>({play:!document.getElementById('play').hidden,txt:document.getElementById('loadTxt').textContent}));if(st.play)return (Date.now()-t0)/1000;if(/Could not/.test(st.txt))throw new Error('BOOT FAILED: '+st.txt+'\n'+errors.join('\n'));await page.waitForTimeout(1000)}throw new Error('load timeout\n'+errors.join('\n'))},
-    async play(){const s=await h.waitReady();await page.click('#play');await page.waitForTimeout(1500);return s},
+    async play(){const s=await h.waitReady();await page.evaluate(()=>document.getElementById('play').click());await page.waitForTimeout(1500);return s},
     // opt.touch=true -> hasTouch/isMobile page (use page.touchscreen / dispatch TouchEvents); env GK_PRIO=1 -> reserved QA slots.
     // view: {cam:[x,yAbove,z,tx,tyAbove,tz]} free camera (heights are metres above the terrain) | {player:[x,z],yaw} teleport and use the normal chase camera | tod: hour 0-24 | wait: ms
     async view(v={}){await page.evaluate(v=>{const g=window.__gk;if(v.tod!=null)g.setTod(v.tod);if(v.player){g.player.x=v.player[0];g.player.z=v.player[1];g.player.y=g.groundY(v.player[0],v.player[1]);if(v.yaw!=null)g.player.yaw=v.yaw}

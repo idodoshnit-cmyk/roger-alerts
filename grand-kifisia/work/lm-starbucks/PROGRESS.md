@@ -16,3 +16,4 @@
 - 2026-12-04 22:05 resumed (10-day gap, machine fresh, load <1). Synced copy (20 files). Owner directive 12-04: MASTER_CHECKLIST B1 (match_<n>.jpg per ref photo), A3 (bays on b426), C1 (Starbucks courtyard viewpoint). Running v3 shots on copy now.
 - 22:12 v3 shots on synced copy: boots clean (no errors, LM.built incl starbucks, 13 seats, court 292 tris). INTEGRATED v3 into main. Next: verify main boot, then v4 (match images, detail).
 - 22:40 v4 written in copy (open terrace + glass screen + terrace umbrellas/tables, stone upper wall w/ 3 recessed openings, dark fascia band, eave dM+0.45, chimney s=-4.3, 2023 aggregate paving 3 m panels, new interior/French tiles, frieze). Running v4 (views4.json). Backup v3: work/lm-starbucks/v3_backup.js
+- 2026-12-05 03:57 resumed. v4 shots exist (run_v4.log: boots clean, no errors, LM.built incl starbucks). Reviewing v4 shots; then integrate v4.

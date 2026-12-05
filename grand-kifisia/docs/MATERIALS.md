@@ -40,6 +40,7 @@ This team has no phone or GPU desktop (the harness renders on the CPU at ~0.2 fp
 | **ground wear** (2026-12-05) | every up-facing photo surface (asphalt, paving, marble, gravel, soil, roofs; lawns excluded): large faint blotches, small dark stains (oil, gum, water marks; averaged out with distance so they never shimmer), **grime where the ground meets walls, kerbs and steps** (height-field occlusion), and **dry plane leaves under tree crowns** (height-field foliage height above the point): they drift into kerbs, wall bases and corners and lie in loose drifts elsewhere | `10_atlas.js` `GK_FPHONG` |
 | **wet ground after rain** (2026-12-05) | `SETTINGS.wet = 0…1` (or the URL `?wet=1`, kept in `SKY.wet`; always 0 indoors): porous ground darkens, a water film makes it glossy (sharp sun glint, blurred reflection of the street: soft roof line of the virtual facades, sky above, the dark canopy under tree crowns), water stands in hollows and along kerbs and wall bases (flat mirror normal, sharper reflection); ground under roofs, balconies and canopies stays dry (height field); at night lamps and shop windows make glossy pools. Dry is the default (Athens is dry most days); the menu owner can offer it as a weather option | `10_atlas.js` (`U.wet`), `82_sky.js` |
 | **olive foliage, dark crown interiors** (2026-12-05) | measured on the reference photos (ref/r08, r12, r13, r16, r19): foliage saturation 0.20–0.31, crown interiors sRGB 15–25; the game had 0.44–0.53 (grass-green). Every leaf card (`MAT.leaf`) is now desaturated in the shader (mix 0.66 toward its luminance; 0.26–0.32 measured after, runs f1/f2), the height-field crown-interior occlusion is stronger (0.8 at 2.8 m under the crown top) and the light bounced from the sunlit ground is occluded inside crowns | `10_atlas.js` `GK_LEAF` |
+| no repeating crack (2026-12-05) | `T.asphP` (older side-street asphalt, patch decals) had a wide black crack that repeated every 3 m; `tools/tex/build_layers.py` now has a `FIX` table: a band of a photo is replaced by clean ground from the same photo (colour and normal, still tileable). Shots `a1_spawn.png` vs `w1_spawn.png` | `tools/tex/build_layers.py`, `tex/` |
 
 **Not proven here:** frame rates on a real phone/desktop GPU (the harness renders on the CPU). Use `#bench` on a device; the auto preset steps effects down if a phone stays below 30 fps.
 
@@ -160,7 +161,7 @@ Rows named `*_m` are the `TM.*` twins (listed for completeness; use them as `TM.
 | 61 | dryG | photo | PH withered_grass | 2 | 6 | dryG | 0.02/6 | macro 0.6 |
 | 62 | orangeF | photo | composited from polyhaven model:island_tree_01 leaves + drawn fruit | 1.5 | 1.5 | orangeF | 0.02/10 | macro 0.3 |
 | 63 | white | painted |  | — | see text | — | 0.04/20 |  |
-| 64 | asphP | photo | PH asphalt_02 | 3 | 6 | asphP | 0.04/18 | macro 0.4 |
+| 64 | asphP | photo | PH asphalt_02 (wide crack band replaced, see `FIX` in build_layers.py) | 3 | 6 | asphP | 0.04/18 | macro 0.4 |
 | 65 | plasterW | photo | PH painted_plaster_wall | 2 | 3 | plasterW | 0.02/8 | macro 0.3 |
 | 66 | plasterC | photo | PH beige_wall_002 | 3 | 3 | plasterC | 0.02/8 | macro 0.3 |
 | 67 | marbleW | photo | PH stone_tile_wall | 2 | 3 | marbleW | 0.05/50 | reflective 0.04, macro 0.2 |
@@ -331,3 +332,9 @@ All photographic sources are **CC0** from Poly Haven (polyhaven.com); the exact 
 - No real phone was available to this team: frame-rate numbers do not exist; budgets are judged by triangles, draw calls and texture memory.
 - 2026-12-05 (shots in work/mats/shots/): t1_* tone-curve A/B, t2_* six viewpoints + dusk + night on Medium, s1_*/s2_* High with SSAO on/off/debug and the Starbucks interior —
   all without page errors. Main verified with every module's latest files: mainP_* (phone preset, 390×844).
+- 2026-12-05 later: w3_* ground wear + wet ground (High, dry/wet, golden hour, night), f1_*/f2_* foliage grade, a1_* asphalt without the repeating crack — no page errors.
+  MAIN after each integration: m3_* (High, six viewpoints + wet Platanos/station), p2_* (phone preset 390×844: 320² layers, 96.9 MB, 128–168 draw calls),
+  l2_* (Low: no shadows/AO, the wet/wear code compiles without the height field) — 0 page errors in all three.
+- Known gaps (not in mats' files, reported in ORDERS_DONE): shop interiors seen from the street are nearly as bright as the street (interiors); Alsos pines are flat
+  cards (lm-park); per-street sidewalk materials differ from photos in places (e.g. Kassaveti east is brick-red in r16, grey pavers in the game — streets).
+  In mats' files: on High the leaf-shadow edges show the shadow-map texel steps when enlarged (3.5 cm texels, 9-tap filter); some edge-on leaf cards read as pale haze.

@@ -411,3 +411,14 @@
 - For data: MAP.walls[279] can be dropped from the map build (my module then does nothing; it only acts on a `center` wall whose points all lie within 6.5 m of (-52.5,37)).
 - For ground/streets: buildForecourts() is wrapped by 89g only for SHOPFRONTS entries with `kv:1` (mine); if you change forecourts, keep the function name or tell me.
 - (lm-kassaveti 03:58) header comment of 89g updated (code unchanged, diff-checked): main md5 now 8c82c894; k18 verified the identical code (4e7f52a8).
+- (mats, 03:58) checklist words "no stretched textures" / tiling tells: the older side-street asphalt `T.asphP` (PH asphalt_02) carried a wide black crack that repeated every
+  3 m (visible at the spawn and in streets' r16 match). tools/tex/build_layers.py `FIX` table replaces that band with clean ground from the same photo (colour + normal,
+  tileable); tex/ rebuilt and INTEGRATED 03:57 (only the asphP cell changed). Evidence: work/mats/shots/a1_spawn.png vs w1_spawn.png, run a1 0 errors.
+- (mats, 03:59) to: interiors — C1 "glass reflections" at street level: shop interiors seen from the street by day read as bright painted backdrops (a1_spawn.png, Kassaveti
+  row: everest interior sRGB ≈ 116/97/75 vs the shaded facade beside it ≈ 131 and the shaded pavement ≈ 135; in photos a shop interior by day is clearly darker than the
+  street and the glass shows the street). Suggestion: light the interior meshes at ~¼–⅓ of the outdoor ambient while the player is outside (lamps stay bright) and give the
+  street-side glass a real reflection (`IN.mat.glass` has opacity 0.2 and no env map outdoors). The world material's glass path (virtual facade + sky reflection,
+  `10_atlas.js` GK_FEXTRA) can be reused if you build the front glass with `MAT.atlas` and a glass tile.
+- (mats, 04:00) to: streets — material seen in your match view work/streets/verify/run7/match_r16_game.png: the east (right) sidewalk of Kassaveti in ref/r16.jpg is
+  small brick-red/brown clay pavers in a stretcher pattern with a grey kerb; the game has grey concrete pavers there. `T.brick` (herringbone, red-brown) or `T.pavers`
+  with a warm vertex tint are the closest existing layers; ask me if a dedicated "clay pavers, stretcher bond" layer is wanted and I will add it.

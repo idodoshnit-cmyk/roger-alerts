@@ -205,14 +205,15 @@ function build(ctx){const t0=performance.now();let fp=ctx&&ctx.footprints&&ctx.f
 
   /* ===== open first-floor terrace on the bays (2008 photo: balustrade + glass wind-screen, umbrellas below the lettering, people at the rail) ===== */
   {const d0=dM,d1=dB+0.12,yb=H.beam,yt=H.deck;lbox(O,(sS+sN)/2,(d0+d1)/2,yb-0.24,sN-sS+0.04,yt-yb+0.24,d1-d0,C.slab,TM.plaster,true);
-    vrect(O,sS-0.02,d1+0.004,sN+0.02,d1+0.004,yb-0.24,yt,NE(),C1,T.sbFrieze,0,Math.max(1,Math.round((sN-sS)/1.4)),1);// frieze bandlbox(O,(sS+sN)/2,(d0+d1)/2,yt,sN-sS-0.02,0.015,d1-d0-0.04,C.deck,TM.wood);// rendered slab edge (cream band in the 2008 photo) + timber deck
+    vrect(O,sS-0.02,d1+0.004,sN+0.02,d1+0.004,yb-0.24,yt,NE(),C1,T.sbFrieze,0,Math.max(1,Math.round((sN-sS)/1.4)),1);// frieze band on the rendered slab edge (cream band in the 2008 photo)
+    lbox(O,(sS+sN)/2,(d0+d1)/2,yt,sN-sS-0.02,0.015,d1-d0-0.04,C.deck,TM.wood);// timber deck
     const rd=dB+0.05,y0=yt,ys=[0.1,0.98];const sA=sS+0.06,sB=sN-0.06;
     const rail=(pa,pb)=>{// posts, rails and balusters between two local points (s,d)
       const L=Math.hypot(pb[0]-pa[0],pb[1]-pa[1]);const np=Math.max(1,Math.ceil(L/1.7));for(let k=0;k<=np;k++){const t=k/np;lbox(O,pa[0]+(pb[0]-pa[0])*t,pa[1]+(pb[1]-pa[1])*t,y0,0.1,1.06,0.1,C.timberD,TM.wood)}
       const P=(t,y)=>L3(pa[0]+(pb[0]-pa[0])*t,pa[1]+(pb[1]-pa[1])*t,y);beam(O,P(0,y0+ys[1]+0.03),P(1,y0+ys[1]+0.03),0.13,0.06,C.timberD,TM.wood);beam(O,P(0,y0+ys[0]),P(1,y0+ys[0]),0.06,0.06,C.timberD,TM.wood);
       beam(O,P(0,y0+0.55),P(1,y0+0.55),0.04,0.05,C.timberD,TM.wood);const nbl=Math.floor(L/0.13);for(let k=1;k<nbl;k++){const t=k/nbl;beam(O,P(t,y0+ys[0]+0.03),P(t,y0+ys[1]),0.04,0.04,C.rail,TM.wood)}};
     rail([sA,rd],[sB,rd]);rail([sA,dM+0.05],[sA,rd]);rail([sB,dM+0.05],[sB,rd]);
-    const gy0=y0+1.1,gy1=y0+2.12;const screen=(pa,pb)=>{const L=Math.hypot(pb[0]-pa[0],pb[1]-pa[1]);const np=Math.max(1,Math.round(L/1.35));// clear glass between thin aluminium posts
+    const gy0=y0+1.1,gy1=y0+1.75;const screen=(pa,pb)=>{const L=Math.hypot(pb[0]-pa[0],pb[1]-pa[1]);const np=Math.max(1,Math.round(L/1.35));// clear glass between thin aluminium posts
       for(let k=0;k<=np;k++){const t=k/np;lbox(O,pa[0]+(pb[0]-pa[0])*t,pa[1]+(pb[1]-pa[1])*t,y0+1.04,0.045,gy1-y0-1.0,0.045,C.alu,T.metal)}
       beam(O,L3(pa[0],pa[1],gy1+0.03),L3(pb[0],pb[1],gy1+0.03),0.05,0.035,C.alu,T.metal);glassQuad(L3(pa[0],pa[1],gy0),L3(pb[0],pb[1],gy0),L3(pb[0],pb[1],gy1),L3(pa[0],pa[1],gy1))};
     screen([sA,rd],[sB,rd]);screen([sA,dM+0.05],[sA,rd]);screen([sB,dM+0.05],[sB,rd]);
@@ -221,7 +222,14 @@ function build(ctx){const t0=performance.now();let fp=ctx&&ctx.footprints&&ctx.f
       chair(CUT,s-0.56,d,yt,Math.PI/2);chair(CUT,s+0.56,d,yt,-Math.PI/2)}
     // diagonal brackets under the cantilevered parts (where there is no bay below)
     for(const e of E)if(e.kind==='rec'){const s=(e.s0+e.s1)/2;beam(O,L3(s,dM+0.06,2.45),L3(s,dB-0.02,H.beam-0.02),0.09,0.09,C.timberD,TM.wood)}
-    beam(O,L3(sS+0.3,dM+0.06,2.45),L3(sS+0.3,dB-0.02,H.beam-0.02),0.09,0.09,C.timberD,TM.wood)}
+    beam(O,L3(sS+0.3,dM+0.06,2.45),L3(sS+0.3,dB-0.02,H.beam-0.02),0.09,0.09,C.timberD,TM.wood)
+    // dark retractable awning right under the lettering band, over the balcony (Commons 0934, c. 2023): charcoal canvas on thin arms, short valance
+    {const ya=H.glass1-0.05,yb2=H.glass1-0.38,da=dM+0.03,db=dB+0.32,sa=sS+0.15,sb=sN-0.15,cv=hexc('#2a2c2b');
+      q4(O,L3(sa,da,ya),L3(sb,da,ya),L3(sb,db,yb2),L3(sa,db,yb2),[0,0],[sb-sa,0],[sb-sa,db-da],[0,db-da],cv,T.sbCanvas,0,[0,1,0.6].map((v,i)=>i===1?1:(i===0?F.nx*0.6:F.nz*0.6)));
+      q4(O,L3(sa,db,yb2),L3(sb,db,yb2),L3(sb,da,ya-0.01),L3(sa,da,ya-0.01),[0,0],[sb-sa,0],[sb-sa,db-da],[0,db-da],shade(cv,0.6),T.sbCanvas,0,[0,-1,0]);
+      vrect(O,sa,db,sb,db,yb2-0.2,yb2,NE(),shade(cv,0.85),T.sbCanvas,0,Math.max(1,Math.round((sb-sa)/2)),1);
+      for(let s=sa+0.2;s<sb;s+=Math.max(1.6,(sb-sa-0.4)/Math.round((sb-sa)/2.4)))beam(O,L3(s,da,ya-0.35),L3(s,db-0.05,yb2+0.02),0.035,0.035,C.alu,T.metal);
+      beam(O,L3(sa,db,yb2-0.02),L3(sb,db,yb2-0.02),0.05,0.05,C.alu,T.metal)}}
 
   /* ===== hipped roof with deep eaves ===== */
   const pitch=27*Math.PI/180;const s0=sS-0.55,s1=sN+0.55,d0=dW-0.55,d1=dM+0.45,hw=(d1-d0)/2,dc=(d0+d1)/2,yE=H.eave,rise=hw*Math.tan(pitch),yR=yE+rise,sl=hw/Math.cos(pitch);
@@ -245,7 +253,7 @@ function build(ctx){const t0=performance.now();let fp=ctx&&ctx.footprints&&ctx.f
     SB.roof={yE:yF+yE,yR:yF+yR}}
 
   /* ===== lettering ===== */
-  {const sEnd=Math.min(sN-0.5,0.3),sBeg=sS+0.6,L=Math.min(6.4,sEnd-sBeg),sm=(sBeg+sEnd)/2;tquad(sm-L/2,dM+0.026,sm+L/2,dM+0.026,H.glass1+0.03,H.wall1+0.01,ruv('A'),NE());SB.fascia={s0:sm-L/2,s1:sm+L/2}}
+  {const sEnd=Math.min(sN-0.5,1.4),sBeg=sS+0.6,L=Math.min(7.2,sEnd-sBeg),sm=(sBeg+sEnd)/2;tquad(sm-L/2,dM+0.026,sm+L/2,dM+0.026,H.glass1+0.03,H.wall1+0.01,ruv('A'),NE());SB.fascia={s0:sm-L/2,s1:sm+L/2}}
   if(doorE){const e=doorE,sm=(e.s0+e.s1)/2,poi=(typeof MAP!=='undefined'&&MAP.pois||[]).find(p=>p.id==='special:starbucks'),L=Math.min(poi&&poi.w>1?poi.w:3.1,e.L)-0.1;tquad(sm-L/2,e.d+0.125,sm+L/2,e.d+0.125,H.gfTop+0.03,H.beam-0.03,ruv('B'),NE());SB.door=W2(sm,e.d);
     // register the MAP.pois shop bay in the runtime "what was built" registry (tools/data/compare_runtime.py)
     if(typeof BLD!=='undefined'&&BLD&&Array.isArray(BLD.shops)){const c=W2(sm,e.d+0.125),r2=v=>Math.round(v*100)/100;BLD.shops.push({name:poi?poi.name:'STARBUCKS COFFEE',x:r2(c[0]),z:r2(c[1]),nx:r2(e.on[0]),nz:r2(e.on[1]),door:sp&&sp.door||null,w:r2(L),cat:'cafe',b:poi?poi.b:426,src:'lm-starbucks',id:poi?poi.id:'special:starbucks',special:'starbucks',kind:'shop',by:'lm-starbucks'})}
@@ -315,8 +323,8 @@ function buildCourt(ps,E,yPave,courtLvl,doorE,H){const yP=yPave-yF;// local y of
   // light honey-timber planter boxes (0934, c. 2023) along the facade, either side of the door
   for(const [s,d,l] of [[sDoor-2.05,dB+0.55,1.1],[sDoor+2.05,dB+0.55,1.1],[-8.0,dB+2.9,0.9]]){const p=W2(s,d),y=terr(p[0],p[1])+courtLvl+0.025-yF;lbox(O,s,d,y,l,0.5,0.42,C.planter,TM.wood);
     for(let k=0;k<3;k++)lbox(O,s,d+0.215,y+0.06+k*0.15,l-0.02,0.012,0.01,shade(C.planter,0.7),TM.wood);const w=W2(s,d);shrubRow(w[0],yF+y+0.5,w[1],F.tx,F.tz,l-0.15,0.36,0.42,Math.round(s*10));addBoxC(w[0],w[1],0.3,'p')}
-  // square market umbrellas (3 m / 2.6 m, dark green, "STARBUCKS COFFEE" valances) — one on the balcony
-  const umb=[[-6.95,dB+2.6,3.0,0],[-1.6,dB+2.0,2.6,0],[-6.6,dB+5.2,2.8,0],[Math.max(F.sS+1.5,-6.3),F.dM+0.74,2.8,H.deck,1.36],[-0.9,F.dM+0.74,2.8,H.deck,1.36]];
+  // square market umbrellas (3 m / 2.6 m, charcoal, "STARBUCKS COFFEE" valances) on the ground terrace
+  const umb=[[-6.95,dB+2.6,3.0,0],[-1.6,dB+2.0,2.6,0],[-6.6,dB+5.2,2.8,0]];// 2023 (Commons 0934): no umbrellas on the balcony any more, a dark awning under the lettering instead
   for(const [s,d,sz,yb,szD] of umb){const p=W2(s,d);const y=yb?yb:terr(p[0],p[1])+courtLvl+0.025-yF;umbrella(s,d,y,sz,!!yb,szD);if(!yb)addBoxC(p[0],p[1],0.12,'p')}
   // A-frame menu board by the door
   if(doorE){const s=sDoor+1.35,d=dB+0.9,p=W2(s,d),y=terr(p[0],p[1])+courtLvl+0.025-yF;const A=L3(s-0.3,d+0.18,y),B=L3(s+0.3,d+0.18,y),Cc=L3(s+0.3,d,y+0.95),D=L3(s-0.3,d,y+0.95);

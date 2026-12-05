@@ -168,3 +168,6 @@
 - 03:55 asphP (PH asphalt_02) had a wide black crack that repeated every 3 m on older side streets + patch decals (seen at Platanos/spawn/r16 match):
   build_layers.py FIX table + strip_swap (band replaced by clean ground from the same photo, stays tileable; colour + normal). Rebuilt -> tmp/texout3 (only the asphP cell
   changed beyond webp noise), copied into the copy's tex/. Run a1 (platanos, spawn, kassaveti).
+- 03:57 **INTEGRATED tex/** (asphP crack removed; a1 shots OK, 0 errors). MATERIALS.md rows + ORDERS_DONE note.
+- 04:00 notes to interiors (shop interiors too bright from the street, no reflective glass) and streets (Kassaveti east clay pavers) in ORDERS_DONE; MATERIALS.md §11 updated.
+  State: main == copy for js/10_atlas.js, js/82_sky.js, js/00_core.js, tex/. NEXT ideas: leaf edge-on haze (fade by |N.V|), softer High shadow filter, clay-paver layer if asked.

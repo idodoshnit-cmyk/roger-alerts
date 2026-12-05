@@ -78,3 +78,5 @@ Old first draft (not used any more, kept for reference): work/interiors/old/35_i
 - [22:20] INTEGRATED into main: snap/m15 build (Mythos v3 + 24/11 fixes: OPAP/bank menus, minimarket till spacing) + interiors/c1,n1. main js/35_interiors.js md5 7f8f27b2.
   New Starbucks written: src/86_starbucks.js (TPL.sbux2, overrides SPECIALS.starbucks), core: X.extra hook (objects added after the env capture, disposer on exit).
   Test m16 (snap/m16, plan16 = 8 Starbucks views + order) queued. NOT integrated yet.
+- [05/12 03:58 resume] m16 looked OK (new Starbucks: herringbone oak, cream plaster, oak joists, bar+pastry case+3 menu boards, French doors, stair, green banquette, IB student w/ laptop, order OK, 0 errors).
+  INTEGRATED m16 build into main (35_interiors.js md5 8c7fd1e0). NEXT: main smoke test (main changed a lot: 00_core, 10_atlas, 82_sky...), then F1 polish vs references, F2 Mythos side-by-side, F3.
