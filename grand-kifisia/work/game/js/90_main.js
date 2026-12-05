@@ -41,12 +41,12 @@ addEventListener('pagehide',()=>{if(!booting)saveGame()});
 addEventListener('keydown',e=>{const c=e.code;if(e.target&&e.target.tagName==='INPUT')return;keys[c]=true;if(!e.repeat&&inputMode!=='kb'&&c!=='Escape')setInputMode('kb');
   if(c==='Space'||c==='Tab'||c.startsWith('Arrow'))e.preventDefault();if(e.repeat)return;
   if(cutSkip&&HUDS.cine&&(c==='Escape'||c==='Enter'||c==='Space')){cutSkip();return}
-  if(MENU.open){if(c==='Escape'||c==='KeyM'||c==='KeyP'||c==='Tab')closeMenu();else menuKey(c);return}
+  if(MENU.open){if(c==='Escape'||c==='KeyM'||c==='KeyP'||c==='Tab'||c==='Backspace')closeMenu();else menuKey(c);return}
   if(!$('sheet').hidden){if(c==='Escape'&&!sheetModal)closeSheet();else if(c==='Enter'){const b=$('card').querySelector('.cta');if(b)b.click()}return}
   if(!running)return;
   if(DLG.open){if(c==='Digit1'||c==='Digit2'||c==='Digit3')dlgPick(+c.slice(5)-1);else if(c==='Enter'||c==='Space'||c==='KeyE')dlgPick(0);else if(c==='Escape')dlgClose();return}
   if(typeof xactKey==='function'&&xactKey(c,true))return;
-  if(c==='KeyF')carBtn();else if(c==='KeyE'||c==='Enter')use();else if(c==='KeyJ'||c==='KeyH')act();else if(c==='Space'){if(!player.car)jump()}else if(c==='KeyM')openMenu('map');else if(c==='Escape'||c==='KeyP'||c==='Tab')openMenu();
+  if(c==='KeyF')carBtn();else if(c==='KeyE'||c==='Enter')use();else if(c==='KeyJ'||c==='KeyH')act();else if(c==='Space'){if(!player.car)jump()}else if(c==='KeyM')openMenu('map',{quick:true});else if(c==='Escape'||c==='KeyP'||c==='Tab')openMenu();
   else if(c==='KeyC'){camYaw=player.car?player.car.yaw:player.yaw;lastDrag=0}});
 addEventListener('keyup',e=>{keys[e.code]=false;if(running&&typeof xactKey==='function')xactKey(e.code,false)});
 /* on-screen buttons: down() on press, up() on release of the same touch */
@@ -57,7 +57,10 @@ function bind(id,down,up){const el=$(id);let tid=null;
   el.addEventListener('mousedown',e=>{e.preventDefault();e.stopPropagation();audioOn();down();if(up){const u=()=>{up();removeEventListener('mouseup',u)};addEventListener('mouseup',u)}})}
 bind('bCar',()=>carBtn());bind('bExit',()=>carBtn());bind('bJump',()=>jump());bind('bSprint',()=>{input.sprint=!input.sprint;JOY.idle=0},false);bind('bAct',()=>act());bind('bHorn',()=>act());
 bind('bGas',()=>input.gas=true,()=>input.gas=false);bind('bBrake',()=>input.rev=true,()=>input.rev=false);bind('bHand',()=>input.brake=true,()=>input.brake=false);
-bind('bUse',()=>use());bind('radar',()=>openMenu('map'));bind('pauseBtn',()=>openMenu());bind('skip',()=>{if(cutSkip)cutSkip()});
+bind('bUse',()=>use());bind('radar',()=>openMenu('map',{quick:true}));
+/* closing the map/menu: tap outside the floating map, or the phone's Back (one history entry is pushed while a menu is open) */
+$('menuBack').addEventListener('click',e=>{e.preventDefault();closeMenu()});
+addEventListener('popstate',()=>{if(MENU.skipPop){MENU.skipPop=false;return}MENU.hist=false;if(MENU.open&&!MENU.title){closeMenu()}});bind('pauseBtn',()=>openMenu());bind('skip',()=>{if(cutSkip)cutSkip()});
 /* one tap: get into the nearest car / get out. A short dip of the screen (TF) hides the moment the character disappears into the car or
    reappears beside it; when the car is still moving, 72_driving brakes to a stop first and the dip follows the last metres of braking. */
 const TF={v:0,t:0,el:null,next:null,hold:0};

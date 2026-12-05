@@ -1,0 +1,4 @@
+const FAM_SERIF='Georgia,"Times New Roman",serif',FAM_SANS='"Helvetica Neue",Helvetica,Arial,sans-serif',FAM_DIDOT='Didot,"Bodoni 72","Playfair Display",Georgia,serif';
+function fitFont(g,txt,w,h,fam,wt){let fs=Math.max(5,Math.floor(h));g.font=wt+' '+fs+'px '+fam;while(fs>4&&g.measureText(txt).width>w){fs-=1;g.font=wt+' '+fs+'px '+fam}return fs}
+function spots(g,S,n,y,r,a){for(let i=0;i<n;i++){const x=S*(i+0.5)/n;const l=g.createRadialGradient(x,y,1,x,y+r*0.4,r);l.addColorStop(0,'rgba(255,246,222,'+a+')');l.addColorStop(1,'rgba(255,246,222,0)');g.fillStyle=l;g.fillRect(x-r,y-r,2*r,2*r)}}
+let _r=1;const R01=()=>{_r=(_r*16807)%2147483647;return _r/2147483647};

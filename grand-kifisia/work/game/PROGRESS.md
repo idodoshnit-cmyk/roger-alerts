@@ -72,3 +72,14 @@ Private copy: work/game/gk3. Shots: work/game/shots. Test scripts: work/game/tes
 - 14:10 copy (after the g8 snapshot, untested): big-map STREET style (light street-atlas look, owner: "map exactly like Google Maps") as default + NIGHT toggle
   (86_map MAPTHEMES/MT/setMapStyle/mapStyleName, bigMapDraw wraps bigMapDraw0; radar always night), map-tab button mSty + Settings "Map style", light panel CSS
   (#tabBody.mapLight in index.html), search-result highlight ring (BM.hl). tests/g2.js shoots both styles at 3 zooms portrait+landscape.
+- 22:05 UTC (Dec 4) RESUMED (session 9). New owner items 18+19 + MASTER_CHECKLIST: my lines G3 (map close ✕/outside/back/Esc/M, waypoint, search, GPS route map+minimap+arrow+distance, clear on arrival),
+  D2 (phone control), G1 (missions end-to-end), G2 (intro/menu/map style), G7. g8 run (Nov 24) failed: page.screenshot timeouts under load (1/16 shops) -> nothing integrated since Nov 21 18:42.
+  Synced copy from main (19 files; removed stale models anims/michelle/rpm from copy -> work/game/tmp/stale), index.html = main + my #xact + mapLight CSS.
+- 22:20 snapshot run tests/h.js h1 (log tmp/h1.log) = gate for integrating the Nov-24 copy work (shops/xact/missions/maps both styles).
+- 22:45 G3 written in copy (snap2, test tests/map3.js chained after h1 -> tmp/m3a.log): quick map (radar tap / M) = floating panel over dimmed game (#menu.qm + #menuBack),
+  big gold ✕ (#mapX), tap outside (#menuBack), phone Back (history.pushState while a menu is open; popstate closes), Esc/M/Backspace, MENU button -> full tabs (menuFull()).
+  Route card (#mapInfo.route: name, distance, ETA, via street, CLEAR, GO). Turn-by-turn: route() returns rs[] (road per segment), navManeuvers()/navText()/gpsNext() in 86_map,
+  HUD banner #nav in new #topc column (85_hud hudNav, icons NAVIC). Radar shows a "MAP" tag. Resume button has ✕ and is bigger.
+- 22:10 (real clock; earlier entries this session have wrong times) FOUND+FIXED a real bug: route() Dijkstra used Float32Array distances -> popped double d > float32 dist[v]
+  -> nodes skipped -> most routes returned null -> GPS fell back to a straight line through buildings. HOTFIXED IN MAIN (86_map.js one line, Float64Array; base.md5 updated).
+  Offline route/turn test: tests/node/nav.js (no browser). Also in copy: bigMapFit (search frames whole route), turn rings on big map, fling inertia. snap2 refreshed.

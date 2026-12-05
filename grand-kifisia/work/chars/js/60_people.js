@@ -223,7 +223,7 @@ class Person {
     this.skel = new THREE.Skeleton(PPL.dummy, PPL.ident); this.skel.update = function () {};
     this.fade = 0; this.fadeDur = 0.25; this.t = h * 50; this.act = null; this.carry = null; this.prop = null; this.actProp = false;
     this.aq = new Float32Array(5 * 4); this.lookT = null; this.lookYaw = 0; this.lookPitch = 0; this.lookW = 0; this.lean = 0; this.pitch = 0; this.lastYaw = null; this.yawRate = 0; this.lastSpd = 0; this.airW = 0; this.lastY = null; this.vy = 0; this.land = 0;
-    this.ik = true; this.pelY = 0; this.footY = [0, 0]; this.jaw = 0; this.talking = false; this.jawOpen = null; this.blink = 0; this.blinkT = 1 + h * 4; this.blinkHold = null; this.sy = null; this.landV = 0; this.wasAir = false; this.seatH = null; this.noIK = false; this.posture = spec.posture != null ? spec.posture : (a.age === 'senior' ? 0.05 : 0); this.nodT = 0;
+    this.ik = true; this.pelY = 0; this.footY = [0, 0]; this.jaw = 0; this.talking = false; this.jawOpen = null; this.blink = 0; this.blinkT = 1 + h * 4; this.blinkHold = null; this.sy = null; this.landV = 0; this.wasAir = false; this.seatH = null; this.noIK = false; this.posture = spec.posture != null ? spec.posture : (a.age === 'senior' ? 0.05 : 0); this.nodT = 0; this.wshift = 0; this.feet = null;
     this.setStyle(spec);
     this.stand = this._activity(ACTIONS[spec.idle || 'idle']);
     PPL.list.push(this); this.setLOD(force ? 0 : 1); this.forceNear = !!force;
@@ -307,7 +307,7 @@ class Person {
   update(dt, speed, air) { if (!this.av) return; const nb = this.lod === 0 ? PPL.NB : PPL.NBODY; this.t += dt; PPL.stat.anim++; this.hurry = speed > 0.6; speed = speed || 0;
     if (!this.texOK && this.av.texReady) { this.texOK = true; if (this.mesh[this.lod]) this.mesh[this.lod].visible = true; } /* nobody is drawn before their texture has arrived */
     { const ry = this.root.rotation.y; let yr = 0; if (this.lastYaw != null && dt > 0) { let d = ry - this.lastYaw; d -= Math.round(d / TAU) * TAU; yr = clamp(d / dt, -6, 6); } this.lastYaw = ry; this.yawRate += (yr - this.yawRate) * Math.min(1, dt * 10); }
-    let lspeed = speed; if (speed < 0.35 && !air) { const tv = Math.min(0.55, Math.abs(this.yawRate) * 0.22) * this.scale; if (tv > 0.12 && tv > speed) lspeed = tv; }
+    let lspeed = speed; if (speed < 0.35 && !air && !(this.lod === 0 && this.ik && !this.noIK)) { const tv = Math.min(0.55, Math.abs(this.yawRate) * 0.22) * this.scale; if (tv > 0.12 && tv > speed) lspeed = tv; }
     if (this.act) this._evalAct(dt, nb); else this._evalLoco(dt, lspeed, !!air, nb);
     if (this.fade > 0) { this.fade -= dt / this.fadeDur; if (this.fade > 0) { const w = this.fade * this.fade * (3 - 2 * this.fade); poseBlend(this.lq, this.snap, w, nb); const r = this.rp, s = this.snapR; r[0] += (s[0] - r[0]) * w; r[1] += (s[1] - r[1]) * w; r[2] += (s[2] - r[2]) * w; } }
     if (this.gest) this._gesture(dt, nb);
@@ -318,7 +318,8 @@ class Person {
     const gy = r.position.y; if (this.sy == null || Math.abs(gy - this.sy) > 0.6 || !grounded) this.sy = gy; else this.sy += (gy - this.sy) * Math.min(1, dt * 9);
     if (air) this.wasAir = true; else if (this.wasAir) { this.wasAir = false; this.landV = -Math.min(2.2, Math.max(0.5, -this.vy * 0.35)); }
     if (this.land !== 0 || this.landV !== 0) { this.landV += (-this.land * 90 - this.landV * 11) * dt; this.land += this.landV * dt; if (this.land > 0) { this.land = 0; this.landV = 0; } if (Math.abs(this.land) < 1e-4 && Math.abs(this.landV) < 0.01) { this.land = 0; this.landV = 0; } }
-    const useIK = grounded && this.lod === 0 && this.ik && Math.abs(groundY(r.position.x, r.position.z) - gy) < 0.3; if (!useIK) { this.pelY *= Math.max(0, 1 - dt * 8); }
+    const useIK = grounded && this.lod === 0 && this.ik && Math.abs(groundY(r.position.x, r.position.z) - gy) < 0.3; if (!useIK) { this.pelY *= Math.max(0, 1 - dt * 8); if (this.feet) this._plantReset(); }
+    if (useIK && this.wshift) this.rp[0] += this.wshift;
     if (def && def.seat === 1 && this.seatH != null) { const c = this.act.loop; this.rp[1] += this.seatH / sc + 0.1 * this.av.hip / 0.9 - (c.py || 0.59) * this.av.hip / c.hip; }
     const shift = (this.sy - gy) / sc + this.pelY + this.land; this.rp[1] += shift;
     this._fk(nb); if (useIK) this._footIK(dt, shift); this._skin(nb); if (this.prop) this._prop(); if (this.gest && this.gest.lp) this._prop(this.gest.lp); if (this.wear) this._wearUpd(); }
@@ -329,12 +330,31 @@ class Person {
     if (this.jaw > 0.002) { const o = BN.JAW * 4, h = this.jaw * 0.5, sz = Math.sin(h), cz = Math.cos(h), x = lq[o], y = lq[o + 1], z = lq[o + 2], w = lq[o + 3]; lq[o] = x * cz + y * sz; lq[o + 1] = y * cz - x * sz; lq[o + 2] = z * cz + w * sz; lq[o + 3] = w * cz - z * sz; }
     this.blinkT -= dt; if (this.blinkT < -0.14) this.blinkT = 1.8 + Math.random() * 4.5; this.blink = this.blinkT < 0 ? Math.sin(-this.blinkT / 0.14 * Math.PI) : 0; if (this.blinkHold != null) this.blink = this.blinkHold; }
   /* plant the feet on the real ground (slopes, curbs, steps) with two-bone IK; the pelvis follows the lower foot */
+  /* plant the feet on the real ground (slopes, curbs, steps) with two-bone IK; the pelvis follows the lower foot.
+     Foot locking: a foot that is down stays exactly where it touched the ground (no skating while blending, turning or changing speed);
+     standing still, a turn of the body makes the feet step round one at a time (weight on the other foot) instead of spinning on the spot. */
   _footIK(dt, shift) { const r = this.root, wp = this.wp, sn = Math.sin(r.rotation.y), cs = Math.cos(r.rotation.y), sx = r.scale.x, sc = r.scale.y, sz = r.scale.z, k = Math.min(1, dt * 16), a = this.av; let lo = 0;
     for (let f = 0; f < 2; f++) { const ft = f ? BN.RFOOT : BN.LFOOT, o = ft * 3, ax = wp[o] * sx, az = wp[o + 2] * sz, wx = r.position.x + ax * cs + az * sn, wz = r.position.z - ax * sn + az * cs;
       let g = (groundY(wx, wz) - r.position.y) / sc; if (g > 0.4) g = 0.4; else if (g < -0.5) g = -0.5; this.footY[f] += (g - this.footY[f]) * k; if (f === 0 || this.footY[f] < lo) lo = this.footY[f]; }
     this.pelY += (clamp(lo, -0.3, 0.2) - this.pelY) * Math.min(1, dt * 8);
-    for (let f = 0; f < 2; f++) { const th = f ? BN.RTHIGH : BN.LTHIGH, o = (th + 2) * 3; const lift = this.footY[f] - shift; if (Math.abs(lift) < 0.004) continue;
-      ikLeg(this, th, wp[o], wp[o + 1] + lift, wp[o + 2]); } }
+    const F = this.feet || (this.feet = [{ pl: false, lx: 0, lz: 0, ox: 0, oz: 0, st: -1, s0x: 0, s0z: 0, dur: 0.3 }, { pl: false, lx: 0, lz: 0, ox: 0, oz: 0, st: -1, s0x: 0, s0z: 0, dur: 0.3 }]);
+    const standing = this.gv * this.scale < 0.3, hs = this.scale, stepping = F[0].st >= 0 || F[1].st >= 0, yr = Math.abs(this.yawRate); let ws = 0;
+    const err = [0, 0];
+    for (let f = 0; f < 2; f++) { const P = F[f], ft = f ? BN.RFOOT : BN.LFOOT, o = ft * 3, ax = wp[o] * sx, az = wp[o + 2] * sz, Ax = r.position.x + ax * cs + az * sn, Az = r.position.z - ax * sn + az * cs;
+      const hA = wp[o + 1] - shift - a.rwp[o + 1];
+      if (P.st >= 0) { P.st += dt / P.dur; if (P.st >= 1) { P.st = -1; P.pl = true; P.lx = Ax; P.lz = Az; P.ox = 0; P.oz = 0; } else { const u = sstep(P.st); P.ox = P.s0x * (1 - u); P.oz = P.s0z * (1 - u); ws += Math.sign(wp[(f ? BN.LFOOT : BN.RFOOT) * 3] - wp[BN.PELVIS * 3]) * Math.sin(P.st * Math.PI); } }
+      else if (P.pl) { if (hA > 0.035 && !standing) P.pl = false; else { let ex = P.lx - Ax, ez = P.lz - Az, d = Math.hypot(ex, ez);
+          if (d > 0.6 * hs) { P.lx = Ax; P.lz = Az; ex = ez = d = 0; }
+          else if (!standing && d > 0.1 * hs) { const m = 0.1 * hs / d; ex *= m; ez *= m; P.lx = Ax + ex; P.lz = Az + ez; d = 0.1 * hs; }
+          P.ox = ex; P.oz = ez; err[f] = d; } }
+      else { const kk = Math.exp(-dt * 16); P.ox *= kk; P.oz *= kk; if (hA < 0.02) { P.pl = true; P.lx = Ax + P.ox; P.lz = Az + P.oz; } } }
+    /* standing: the foot that has been dragged furthest from where the body wants it steps there (one foot at a time) */
+    if (standing && !stepping) { const f = err[0] > err[1] ? 0 : 1, thr = (yr > 2 ? 0.06 : 0.085) * hs; if (err[f] > thr) { const P = F[f]; P.st = 0; P.pl = false; P.s0x = P.ox; P.s0z = P.oz; P.dur = clamp(0.34 - yr * 0.025, 0.17, 0.34); } }
+    this.wshift += (ws * 0.03 - this.wshift) * Math.min(1, dt * 14);
+    for (let f = 0; f < 2; f++) { const P = F[f], th = f ? BN.RTHIGH : BN.LTHIGH, o = (th + 2) * 3; const lift = this.footY[f] - shift + (P.st >= 0 ? 0.075 * Math.sin(P.st * Math.PI) : 0);
+      const cx = (P.ox * cs - P.oz * sn) / sx, cz = (P.ox * sn + P.oz * cs) / sz; if (Math.abs(lift) < 0.004 && Math.abs(cx) + Math.abs(cz) < 0.004) continue;
+      ikLeg(this, th, wp[o] + cx, wp[o + 1] + lift, wp[o + 2] + cz); } }
+  _plantReset() { if (this.feet) for (const P of this.feet) { P.pl = false; P.st = -1; P.ox = P.oz = 0; } this.wshift = 0; }
 
   _evalActivity(s, dt, nb, out, outR) { const a = this.av; s.lt += dt; clipSample(s.loop, s.lt, out, outR, nb); const k = a.hip / s.loop.hip; outR[0] *= k; outR[1] *= k; outR[2] *= k;
     if (s.fid) { s.ft += dt; const d = s.fid.dur, w = sstep(Math.min(1, s.ft / 0.5)) * sstep(Math.min(1, (d - s.ft) / 0.5)); clipSample(s.fid, s.ft, S_B, S_RB, nb); poseBlend(out, S_B, w, nb); const k2 = a.hip / s.fid.hip; outR[0] += (S_RB[0] * k2 - outR[0]) * w; outR[1] += (S_RB[1] * k2 - outR[1]) * w; outR[2] += (S_RB[2] * k2 - outR[2]) * w; if (s.ft >= d) { s.fid = null; s.next = s.fe[0] + Math.random() * (s.fe[1] - s.fe[0]); } }

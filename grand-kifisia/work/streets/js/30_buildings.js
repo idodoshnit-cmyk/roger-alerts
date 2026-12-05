@@ -10,19 +10,19 @@
      (newSlot / signAt / addSign / brandSlot) is kept unchanged for other modules. */
 
 /* ============================== research data ============================== */
-const BDATA={shops:null,census:null};
-async function bldLoad(){if(MAP&&MAP.buildings){BLD.nAll=MAP.buildings.length;MAP.buildings.forEach((b,i)=>{b._i=i})}const get=u=>fetch(u).then(r=>r.ok?r.json():null).catch(()=>null);[BDATA.shops,BDATA.census]=await Promise.all([get('data/shops.json'),get('data/census.json')])}
+const BDATA={shops:null,census:null,spec:null};
+async function bldLoad(){if(MAP&&MAP.buildings){BLD.nAll=MAP.buildings.length;MAP.buildings.forEach((b,i)=>{b._i=i})}const get=u=>fetch(u).then(r=>r.ok?r.json():null).catch(()=>null);[BDATA.shops,BDATA.census,BDATA.spec]=await Promise.all([get('data/shops.json'),get('data/census.json'),get('data/buildings_spec.json')])}
 
 /* registry of what was built (other modules may read it): SHOPS_BUILT[i] = {name, x, z (facade point), nx, nz, door:[x,z], w, group, cat, b (building index), src, id} */
 const BLD={list:[],shops:[],plates:[],unplaced:[],stats:{}};const SHOPS_BUILT=BLD.shops;
 
 /* ============================== near-detail LOD cells ============================== */
 const BCELL=64,BCELLS=new Map();let BGLASS=null,LABMAT=null;
-function bcell(x,z){const k=Math.floor(x/BCELL)+','+Math.floor(z/BCELL);let c=BCELLS.get(k);if(!c){c={k,cx:(Math.floor(x/BCELL)+0.5)*BCELL,cz:(Math.floor(z/BCELL)+0.5)*BCELL,o:new GB(),cut:new GB(),gl:new GB(),lab:new GB(),shut:new GB(),meshes:[],shutM:null};BCELLS.set(k,c)}return c}
+function bcell(x,z){const k=Math.floor(x/BCELL)+','+Math.floor(z/BCELL);let c=BCELLS.get(k);if(!c){c={k,cx:(Math.floor(x/BCELL)+0.5)*BCELL,cz:(Math.floor(z/BCELL)+0.5)*BCELL,o:new GB(),cut:new GB(),gl:new GB(),lab:new GB(),shut:new GB(),far:new GB(),meshes:[],shutM:null,farM:null};BCELLS.set(k,c)}return c}
 function bldNearD(){return Q===QP.low?78:Q===QP.high?140:108}
 /* shops close at night: roller shutters come down (21:30–08:30) on the shops that have them (cafés, bars, restaurants, pharmacies stay open) */
 function shopsClosed(){const t=typeof tod==='number'?tod:12;return t>=21.5||t<8.5}
-function bldVis(cx,cz){const d2=Math.pow(bldNearD(),2),cl=shopsClosed();for(const c of BCELLS.values()){const dx=c.cx-cx,dz=c.cz-cz,v=dx*dx+dz*dz<d2;for(const m of c.meshes)m.visible=v;if(c.shutM)c.shutM.visible=v&&cl}}
+function bldVis(cx,cz){const d2=Math.pow(bldNearD(),2),cl=shopsClosed();for(const c of BCELLS.values()){const dx=c.cx-cx,dz=c.cz-cz,v=dx*dx+dz*dz<d2;for(const m of c.meshes)m.visible=v;if(c.farM)c.farM.visible=!v;if(c.shutM)c.shutM.visible=v&&cl}}
 
 /* ============================== label atlas (crisp sign text) ============================== */
 const LAB={W:4096,H:4096,y:0,shelves:[],cache:new Map(),c:null,g:null,tex:null,full:false,n:0};
@@ -125,6 +125,7 @@ function allocateFromPois(){const S=(BDATA.shops&&BDATA.shops.shops)||[];const b
       if(ss.keepText){sp.sign.text=ss.text;sp.sign.sub=ss.sub}}
     else if(r){sp=shopSpecFrom(r,'shops');sp.x=p.x;sp.z=p.z;sp.id=p.id}
     else{sp=shopSpecFrom({name:p.name,nameLatin:p.nameLatin,category:p.cat,x:p.x,z:p.z,number:p.number,bg:p.bg,fg:p.fg,hours:p.hours},'census');sp.id=p.id;sp.src=p.src}
+    if(sp&&!sp.special&&p.formerName&&p.name&&sp.sign){sp.name=p.name;sp.sign.text=p.name;sp.sign.sub=''}/* census rebrand (e.g. HSBC -> CrediaBank): the current name wins over an older research sign */
     sp.street=p.street;sp.poi=p;
     if(bay==='shop'){sp.want=p.w||sp.want;sp.minW=Math.min(sp.minW||2.4,p.w||2.4);B.shopsE[E.i].push({sp,s:t*E.L,fixed:true});nShop++}
     else if(bay==='building'){(B.bsigns||(B.bsigns=[])).push({sp,E,s:t*E.L});nBsign++}
@@ -139,12 +140,19 @@ function allocateShops(){if(MAP.pois&&MAP.pois.length&&MAP.pois[0].b!==undefined
     if(!ok)BLD.unplaced.push({name:sp.name,x:sp.x,z:sp.z,src:sp.src,reason:cand.length?'no free frontage on the facades within 36 m':'no building facade within 36 m'})}
   for(const sp of plates){const c=near(sp.x,sp.z,30);if(c.length){c[0][1].plates.push(sp)}else BLD.unplaced.push({name:sp.name,x:sp.x,z:sp.z,src:sp.src,reason:'upper-floor business: no building within 30 m'})}
   layoutEdges()}
-function layoutEdges(){
-  for(const B of BLD.list)for(const E of B.E){const it=B.shopsE[E.i];if(!it.length)continue;it.sort((p,q)=>p.s-q.s);const m=0.3,gap=0.3,A=E.L-2*m,G=gap*(it.length-1);
-    let want=0,minw=0;for(const o of it){o.want=Math.min(o.sp.want||4.5,A);o.minW=Math.min(o.sp.minW||2.4,o.want);want+=o.want;minw+=o.minW}
-    if(want+G<=A)for(const o of it)o.w=o.want;else{const extra=Math.max(0,A-G-minw),span=Math.max(1e-6,want-minw);for(const o of it)o.w=o.minW+(o.want-o.minW)*Math.min(1,extra/span)}
-    let prev=m-gap;for(const o of it){o.s0=Math.max(o.s-o.w/2,prev+gap,m);prev=o.s0+o.w}let next=E.L-m+gap;for(let k=it.length-1;k>=0;k--){const o=it[k];o.s0=Math.min(o.s0,next-gap-o.w);next=o.s0}
-    for(const o of it){o.s0=Math.max(o.s0,0.05);o.s1=Math.min(o.s0+o.w,E.L-0.05)}}}
+/* 1-D layout of the shop bays on one facade edge. MAP.pois bays (fixed) keep their real centre and width (data/placement audit = truth):
+   only where two real bays overlap is the overlap split at its middle; a bay is shifted only when it would otherwise become narrower than 1.6 m.
+   Every deviation > 0.25 m from (edge, t, w) is logged in BLD.moved (reported by docs/BUILDINGS_IMPL.md). */
+function layoutEdges(){const m=0.15,gap=0.2;
+  for(const B of BLD.list)for(const E of B.E){const it=B.shopsE[E.i];if(!it.length)continue;it.sort((p,q)=>p.s-q.s);const A=E.L-2*m;
+    for(const o of it){o.want=Math.min(o.sp.want||4.5,A);o.minW=Math.min(o.sp.minW||2.4,o.want);o.s0=o.s-o.want/2;o.s1=o.s+o.want/2;
+      if(o.s0<m){o.s0=m;if(o.s1-o.s0<Math.min(1.6,o.want))o.s1=o.s0+Math.min(1.6,o.want)}if(o.s1>E.L-m){o.s1=E.L-m;if(o.s1-o.s0<Math.min(1.6,o.want))o.s0=o.s1-Math.min(1.6,o.want)}}
+    for(let k=0;k+1<it.length;k++){const p=it[k],q=it[k+1];if(p.s1+gap>q.s0){const c=clamp((p.s1+q.s0)/2,p.s0+0.8,q.s1-0.8);p.s1=c-gap/2;q.s0=c+gap/2}}
+    // safety pass: never overlap, keep >= 1.0 m, stay on the edge
+    let prev=-1e9;for(const o of it){if(o.s1-o.s0<1.0)o.s1=o.s0+1.0;if(o.s0<prev+gap){const w=o.s1-o.s0;o.s0=prev+gap;o.s1=o.s0+w}prev=o.s1}
+    let next=1e9;for(let k=it.length-1;k>=0;k--){const o=it[k];if(o.s1>Math.min(next-gap,E.L-0.05)){const w=o.s1-o.s0;o.s1=Math.min(next-gap,E.L-0.05);o.s0=Math.max(0.05,o.s1-w)}next=o.s0}
+    for(const o of it){o.s0=Math.max(o.s0,0.05);o.s1=Math.min(Math.max(o.s1,o.s0+0.6),E.L-0.05);o.w=o.s1-o.s0;const sh=(o.s0+o.s1)/2-o.s;
+      if(o.sp.poi&&(Math.abs(sh)>0.25||o.w<(o.sp.poi.w||o.want)-0.25))(BLD.moved||(BLD.moved=[])).push({name:o.sp.name,id:o.sp.id,b:B.i,e:E.i,shift:+sh.toFixed(2),w:+o.w.toFixed(2),want:o.sp.poi.w||null})}}}
 
 /* ============================== buildings: the shell ============================== */
 function bldHeights(B){const has=B.shopsE.some(a=>a.length>0);B.hasShop=has;const st=B.style;
@@ -259,6 +267,11 @@ function upperDetail(B,E,N,wc,front,lvB,nb){const gy=B.gy,gfh=B.gfh,fh=B.fh,L=E.
       ebox(N.o,E,t-0.4,t+0.4,0.02,d+0.14,yy,yy+0.56,hexc('#ecebe7'),TM.metalL,0,'flrt');eq(N.o,E,t-0.33,t+0.08,d+0.145,yy+0.07,yy+0.49,hexc('#8d9296'),T.rail,0,0.5,0,0.5)}
     // potted plants on balconies
     if(B.balc&&front&&L>=3.4&&hf(B.h*11+fl)<0.5){const t=L*(0.2+hf(B.h+fl*5)*0.6),Pp=EP(E,t,0.75);N.o.cyl(Pp[0],y,Pp[1],0.2,0.24,0.38,6,hexc('#a8552f'),RECT[TM.plaster],true);N.cut.cyl(Pp[0],y+0.35,Pp[1],0.32,0.1,0.7,5,hexc('#4f7a3a'),RECT[T.leaves],false)}}
+  // relief on the painted window bays of street fronts: protruding sills, roller-shutter boxes, neoclassical window cornices
+  if(front&&nb>0)for(let fl=1;fl<lvB;fl++){const y0=gy+gfh+(fl-1)*fh;for(let k=0;k<nb;k++){const t=bayTile(B,front,fl,k,i);const s0=L*k/nb,w=L/nb;
+      if(t===T.win){ebox(N.o,E,s0+0.225*w-0.04,s0+0.775*w+0.04,0,0.07,y0+0.2*fh,y0+0.235*fh,hexc('#efece6'),TM.marble,0,'flrtu');ebox(N.o,E,s0+0.25*w,s0+0.75*w,0,0.05,y0+0.6*fh,y0+0.76*fh,shade(wc,0.97),TM.plaster,0,'flrtu')}
+      else if(t===T.neo||t===T.neoC){ebox(N.o,E,s0+0.25*w,s0+0.75*w,0,0.08,y0+0.07*fh,y0+0.1*fh,hexc('#f6f3ec'),TM.marble,0,'flrtu');ebox(N.o,E,s0+0.24*w,s0+0.76*w,0,0.13,y0+0.88*fh,y0+0.93*fh,hexc('#f8f6f1'),TM.plaster,0,'flrtu')}
+      else if(t===T.villaW){ebox(N.o,E,s0+0.32*w,s0+0.68*w,0,0.07,y0+0.28*fh,y0+0.31*fh,hexc('#efece6'),TM.marble,0,'flrtu')}}}
   // vertical corner pilaster on street corners of apartment blocks
   if(front&&(B.style==='apt'||B.style==='modern')){const top=B.top;ebox(N.o,E,0,0.32,0,0.06,gy+gfh,top,shade(wc,0.97),TM.plaster,0,'flr')}}
 
@@ -364,20 +377,22 @@ function applyBuildingSpecs(){
     if(b){let tB=B;if(typeof b.mapBuilding==='number'&&BLD.byIdx[b.mapBuilding])tB=BLD.byIdx[b.mapBuilding];specToOvr(tB.ovr,b,'research:'+sp.name)}
     if(sp.special==='mythos'){const ov=B.ovr;ov.colour=ov.colour||SPECIALSPEC.mythos.facade;ov.gfh=4.6;ov.floors=ov.floors||2;ov.heightM=ov.heightM||8.5;ov.noPent=true}}
   if(BDATA.shops)for(const r of BDATA.shops.shops){const b=r.building;if(!b||typeof b.mapBuilding!=='number')continue;const B=BLD.byIdx[b.mapBuilding];if(B&&!B.ovr.src)specToOvr(B.ovr,b,'research:'+r.name)}
-  for(const B of BLD.list){const ov=B.ovr;if(ov.style)B.style=ov.style;if(ov.floors)B.lv=ov.floors}}
+  if(typeof archApplyAll==='function')archApplyAll();
+  for(const B of BLD.list){if(B.P)continue;const ov=B.ovr;if(ov.style)B.style=ov.style;if(ov.floors)B.lv=ov.floors}}
 function buildBuildings(){const t0=performance.now();BLD.byIdx=[];
   /* indices are those of the full MAP.buildings (MAP.pois / MAP.special refer to them): 89_landmarks.js may hand us a filtered list, so use b._i set by bldLoad() */
   BLD.excluded=new Set();if(BLD.nAll&&MAP.buildings.length&&MAP.buildings[0]._i!=null){const seen=new Set(MAP.buildings.map(b=>b._i));for(let i=0;i<BLD.nAll;i++)if(!seen.has(i))BLD.excluded.add(i)}
   MAP.buildings.forEach((b,k)=>{const i=b._i!=null?b._i:k;const B=prepBuilding(b,i);BLD.byIdx[i]=B;if(B)BLD.list.push(B)});
-  allocateShops();applyBuildingSpecs();for(const B of BLD.list)bldHeights(B);
-  for(const B of BLD.list){buildShell(B);if(B.rv)placed('building',B.rv[0],B.rv[1],B.name||'',(B.tags&&B.tags.id)||('b'+B.i))}
+  allocateShops();applyBuildingSpecs();for(const B of BLD.list){if(B.P){try{archHeights(B)}catch(e){console.error('archHeights',B.i,e);B.P=null}}if(!B.P)bldHeights(B)}
+  for(const B of BLD.list){try{if(B.P)buildShellP(B);else buildShell(B)}catch(e){console.error('building shell',B.i,e)}if(B.rv)placed('building',B.rv[0],B.rv[1],B.name||'',(B.tags&&B.tags.id)||('b'+B.i))}
   houseNumbers();
-  Object.assign(BLD.stats,{buildings:BLD.list.length,shops:BLD.shops.length,plates:BLD.plates.length,unplaced:BLD.unplaced.length,ms:Math.round(performance.now()-t0),labelRows:LAB.y,labels:LAB.n,labelFull:LAB.full});
+  Object.assign(BLD.stats,{buildings:BLD.list.length,shops:BLD.shops.length,plates:BLD.plates.length,unplaced:BLD.unplaced.length,ms:Math.round(performance.now()-t0),labelRows:LAB.y,labels:LAB.n,labelFull:LAB.full,arch:typeof ARCH!=='undefined'?{n:ARCH.n,matched:ARCH.matched,src:ARCH.src,cls:ARCH.cls,openings:ARCH.nOpen}:null});
   bldFinalize();console.log('[buildings] '+JSON.stringify(BLD.stats));window.__bld=BLD}
 function bldFinalize(){labFinish();BGLASS=new THREE.MeshStandardMaterial({color:0x9fb2ba,roughness:0.05,metalness:0.2,transparent:true,opacity:0.22,depthWrite:false,side:THREE.DoubleSide});if(typeof useEnv==='function')useEnv(BGLASS);
   for(const c of BCELLS.values()){const add=(G,mat,sh)=>{if(!G.size())return;const m=new THREE.Mesh(G.build(),mat);m.castShadow=!!sh;m.receiveShadow=true;m.visible=false;scene.add(m);c.meshes.push(m)};
     add(c.o,MAT.atlas,true);add(c.cut,MAT.cut,false);add(c.gl,BGLASS,false);if(LABMAT)add(c.lab,LABMAT,false);
-    if(c.shut.size()){const m=new THREE.Mesh(c.shut.build(),MAT.atlas);m.receiveShadow=true;m.visible=false;scene.add(m);c.shutM=m}c.o=c.cut=c.gl=c.lab=c.shut=null}
+    if(c.shut.size()){const m=new THREE.Mesh(c.shut.build(),MAT.atlas);m.receiveShadow=true;m.visible=false;scene.add(m);c.shutM=m}if(c.far.size()){const m=new THREE.Mesh(c.far.build(),MAT.atlas);m.castShadow=true;m.receiveShadow=true;m.visible=true;scene.add(m);c.farM=m}c.o=c.cut=c.gl=c.lab=c.shut=c.far=null}
+  if(typeof facFinalize==='function')facFinalize();
   if(typeof updateChunkVis==='function'&&!updateChunkVis._bld){const f=updateChunkVis;updateChunkVis=function(cx,cz){f(cx,cz);bldVis(cx,cz)};updateChunkVis._bld=true}}
 
 /* ---------- legacy 2D sign atlas (kept for other modules: walls, props, rail use newSlot/signAt) ---------- */

@@ -213,6 +213,9 @@ function genericShop(f,s0,s1,gy,gfH,shop,id,cfg){const name=shop?shop[2]:'',kind
   if(!shop){fq(O,f,s0+0.07,s1-0.07,gy+0.1,top-0.07,-0.19,H('#cfc9bc'),TM.shutterM);return}
   fascia(O,f,s0+0.02,s1-0.02,top+0.1,gy+3.95,su?su.sg.bg:shop[3],key);
   const aw=sp&&sp.awning;if(aw&&aw.type&&aw.type!=='none'&&aw.colour)awning(O,CUT,f,s0+0.05,s1-0.05,top+0.02,1.35,0.5,aw.colour);
+  // tall shop ground floor (~5.5 m on Kassaveti, mythos_01): a mezzanine window band above the fascia
+  if(gfH>4.8&&w>1.6){const y0=gy+4.25,y1=gy+gfH-0.35;if(y1-y0>0.5){const nm=Math.max(1,Math.round((w-0.3)/1.25));fq(O,f,s0+0.12,s1-0.12,y0,y1,0.012,C1,T.jGlass,[0,nm,0,1],hf(Math.round(s0*7+gy*3))<0.5?1:0);
+    for(let i=0;i<=nm;i++){const s=s0+0.12+(w-0.24)*i/nm;fq(O,f,s-0.035,s+0.035,y0,y1,0.03,fr,T.white)}fq(O,f,s0+0.1,s1-0.1,y0-0.04,y0+0.03,0.03,fr,T.white);fq(O,f,s0+0.1,s1-0.1,y1-0.03,y1+0.04,0.03,fr,T.white);bx(O,f,(s0+s1)/2,0.06,y0-0.1,w-0.1,0.12,0.06,C_SILL,TM.marble)}}
   SHOPFRONTS.push({a:P(f,s0,0),c:P(f,s1,0),nx:f.nx,nz:f.nz,L:w});placed('lm_shop',(P(f,s0,0)[0]+P(f,s1,0)[0])/2,(P(f,s0,0)[1]+P(f,s1,0)[1])/2,name,'lm-junction');regShop(shop,f,s0,s1,dc)}
 /* register a drawn shop: move its MAP.pois record onto the drawn unit (so the interiors module puts the door at the drawn door)
    and add it to BLD.shops (runtime sign registry read by tools/data/compare_runtime.py). shop = map bay [edge,t,name,bg,fg,kind,poiIdx,w]. */
@@ -228,67 +231,155 @@ function units(f,shops,m0,m1){const L=f.L;const U=shops.map(s=>{const w=clamp(s[
   for(let i=0;i<U.length-1;i++){const a=U[i],b=U[i+1];if(a.s1>b.s0-0.4){const m=(a.s1+b.s0)/2;a.s1=Math.max(a.s0+1.8,m-0.2);b.s0=Math.min(b.s1-1.8,m+0.2);if(a.s1>b.s0-0.3){b.s0=a.s1+0.3}}}
   return U.filter(u=>u.s1-u.s0>1.2).map(u=>({s0:Math.max(m0,u.s0),s1:Math.min(L-m1,u.s1),shop:u.shop}))}
 
-/* ---------- Mythos Plus (b294 edge 0): salmon plaster, terracotta-ringed semicircular arch with black steel glazing, capsule light box,
-   black scalloped awning shared with the neighbour, two glass wind-screen enclosures with rattan chairs, gas heaters. (photos: docs/research/img/shops/mythos_01, _02) */
-function mythosFront(f,gy,gfH,cfg){const L=f.L,top=gy+gfH;const SAL=H('#c27a55'),BRK=H('#c96a37'),WBR=H('#ebe6dc');
-  const a0=1.55,a1=4.85,r=(a1-a0)/2,cx=(a0+a1)/2,ys=gy+2.62,ring=0.42,R2=r+ring,dep=0.32,N=14;
-  // wall: left pier, right piers (white brick pier 5.30-5.78), spandrel above the arch
-  fq(O,f,0,a0-ring,gy,top,0,SAL,TM.plasterW);fq(O,f,a1+ring,5.30,gy,top,0,SAL,TM.plasterW);fq(O,f,5.78,L,gy,top,0,SAL,TM.plasterW);
-  fq(O,f,5.30,5.78,gy,top,0.04,WBR,TM.brickw);sq(O,f,5.30,0,0.04,gy,top,-1,WBR,TM.brickw);sq(O,f,5.78,0,0.04,gy,top,1,WBR,TM.brickw);fq(O,f,5.30,5.78,gy+gfH-0.5,top,0,WBR,TM.brickw);
-  const want=[f.nx,0,f.nz];
+/* ---------- Mythos Plus (b294 edge 0) — photo-matched to mythos_01 / _02 / _04 (camera solve: docs/research/lm/junction.md "Mythos v3").
+   s = metres along b294 edge 0 from its west end; the second room continues on b293 edge 0 (collinear) from s = 6.54.
+   A 5.45 m tall street front (the whole row has ~5.5 m ground floors), a 3.0 m semicircular arch ringed with radiating terracotta tiles,
+   black steel factory glazing (fixed screen left, door right), capsule light box in front of the fanlight, white brick pier, globe lamps and a
+   wall fan; two black drop awnings with scalloped valances; two glass wind-screen enclosures with navy round decals, marble tables,
+   cream woven armchairs, patio heaters. Through the glass: a shallow 3-D model of the grill hall (brick aisle, white brick wall, beige
+   tiled counter, ochre barrel vault, track spots, "garden in" neon) so the interior has real parallax. */
+const MY={gfH:5.45,a0:2.85,a1:5.85,ys:2.64,ring:0.40,door:[4.82,5.85],pier:[6.25,6.54],sign:{s:4.95,w:1.26,h:0.6,y:3.09,d:0.12},
+  awL:[2.95,6.85],awR:[6.85,10.1],awTop:5.2,awFront:3.38,proj:2.9,encL:[2.97,4.16,5.35],encR:[6.55,7.65,8.75,9.85],encD:2.9,encH:1.54,
+  room2:[0.05,2.95],pier2:[2.95,3.4],split:3.4};
+/* painted interior / detail tiles (glow mask everywhere: they are lit rooms at night) */
+function brickPaint(g,S,col,jo,rows,cols,stag,vary){g.fillStyle=jo;g.fillRect(0,0,S,S);const bh=S/rows,bw=S/cols;
+  for(let r=0;r<rows;r++)for(let c=-1;c<=cols;c++){const x=c*bw+(stag&&r%2?bw/2:0),y=r*bh;const k=1+(((r*7+c*13)%9)-4)*vary;g.fillStyle=shadeHex(col,k);g.fillRect(x+1.2,y+1.2,bw-2.4,bh-2.4)}}
+defTile('jRing',(g,S,m)=>{// radiating terracotta tiles of the arch ring: thin tiles side by side along u, full length along v
+  g.fillStyle='#e9d9c0';g.fillRect(0,0,S,S);for(let i=0;i<8;i++){const k=1+((i*5)%7-3)*0.05;g.fillStyle=shadeHex('#cf6f34',k);g.fillRect(i*30+2,2,26,S-4);g.fillStyle='rgba(255,220,170,0.16)';g.fillRect(i*30+2,2,26,6)}},{spec:0.06,shin:24,nrm:'brick',nrmK:0.6});
+defTile('jMyFloor',(g,S,m)=>{brickPaint(g,S,'#b8663a','#7a4a30',8,4,true,0.05);m.fillStyle='#fff';m.fillRect(0,0,S,S)},{spec:0.12,shin:40,glowK:0.9});
+defTile('jMyWall',(g,S,m)=>{brickPaint(g,S,'#f1ece3','#d8d0c4',10,4,true,0.02);m.fillStyle='#fff';m.fillRect(0,0,S,S)},{spec:0.05,shin:20,glowK:0.9});
+defTile('jMyTile',(g,S,m)=>{g.fillStyle='#cdb48c';g.fillRect(0,0,S,S);for(let i=0;i<24;i++){g.fillStyle=shadeHex('#dcc39b',1+((i*7)%5-2)*0.03);g.fillRect(i*10+1,0,8,S)}m.fillStyle='#fff';m.fillRect(0,0,S,S)},{spec:0.15,shin:50,glowK:0.9});
+defTile('jMyVault',(g,S,m)=>{brickPaint(g,S,'#c9962e','#a87a24',6,3,true,0.04);m.fillStyle='#fff';m.fillRect(0,0,S,S)},{spec:0.1,shin:30,glowK:0.9});
+defTile('jMyKitchen',(g,S,m)=>{g.fillStyle='#9a9590';g.fillRect(0,0,S,S);g.fillStyle='#b9b4aa';g.fillRect(0,0,S,S*0.55);g.fillStyle='#3a3836';g.fillRect(0,S*0.55,S,6);
+  for(let i=0;i<5;i++){g.fillStyle='#d8d6d2';g.fillRect(14+i*46,S*0.62,30,S*0.3)}g.fillStyle='#e8701e';g.fillRect(20,S*0.2,26,S*0.3);g.fillRect(70,S*0.22,22,S*0.28);m.fillStyle='#fff';m.fillRect(0,0,S,S)},{spec:0.2,shin:60,glowK:0.9});
+// the second room: warm yellow walls, the big navy emblem and "SOMETHING NEW IS COMING SOON" (plain text, mythos_01 / mythos_16)
+defTile('jMy2Back',(g,S,m)=>{g.fillStyle='#f1b431';g.fillRect(0,0,S,S);g.fillStyle='rgba(255,236,170,0.45)';g.fillRect(0,0,S,S*0.25);
+  g.fillStyle='#1e2a4d';g.textAlign='center';g.textBaseline='middle';fitFont(g,'SOMETHING NEW',S*0.62,S*0.1,FAM_SANS,'');g.fillText('SOMETHING NEW',S/2,S*0.12);
+  g.beginPath();g.arc(S/2,S*0.55,S*0.26,0,TAU);g.fill();g.strokeStyle='#d8c9a0';g.lineWidth=2;g.beginPath();g.arc(S/2,S*0.55,S*0.235,0,TAU);g.stroke();
+  g.fillStyle='#e8c25a';fitFont(g,'mythos',S*0.36,S*0.13,FAM_SANS,'bold');g.fillText('mythos',S/2,S*0.52);g.fillStyle='#f4efe2';fitFont(g,'plus',S*0.16,S*0.07,FAM_SERIF,'italic');g.fillText('plus',S*0.53,S*0.61);
+  g.fillStyle='#1e2a4d';fitFont(g,'IS COMING SOON',S*0.6,S*0.07,FAM_SANS,'');g.fillText('IS COMING SOON',S/2,S*0.9);m.fillStyle='#fff';m.fillRect(0,0,S,S)},{spec:0.05,shin:20,glowK:1.1});
+defTile('jMy2Wall',(g,S,m)=>{g.fillStyle='#efb02e';g.fillRect(0,0,S,S);g.fillStyle='rgba(255,240,190,0.35)';g.fillRect(0,0,S,S*0.3);m.fillStyle='#fff';m.fillRect(0,0,S,S)},{spec:0.05,shin:20,glowK:1.1});
+/* flat disc parallel to the facade (both faces): decals, fans, lamps */
+function disc(B,f,s,d,y,r,col,tile,uv,gl,n,both){n=n||16;const c=V(f,s,d,y);const pts=[];for(let i=0;i<=n;i++){const a=i/n*TAU;pts.push([Math.cos(a),Math.sin(a)])}
+  const U=p=>uv?[uv[0]+(p[0]*0.5+0.5)*(uv[1]-uv[0]),uv[2]+(p[1]*0.5+0.5)*(uv[3]-uv[2])]:[p[0]*r,p[1]*r],cu=U([0,0]);
+  for(let i=0;i<n;i++){const p=pts[i],q=pts[i+1];const P1=V(f,s+p[0]*r,d,y+p[1]*r),Q1=V(f,s+q[0]*r,d,y+q[1]*r);t3(B,c,P1,Q1,cu,U(p),U(q),col,tile,gl,[f.nx,0,f.nz]);
+    if(both){const Pm=[-p[0],p[1]],Qm=[-q[0],q[1]];t3(B,c,P1,Q1,cu,U(Pm),U(Qm),col,tile,gl,[-f.nx,0,-f.nz])}}}
+/* small sphere (globe lamp) from stacked frustums */
+function globe(x,y,z,r,col,gl){const K=4;for(let i=0;i<K;i++){const a0=-Math.PI/2+i*Math.PI/K,a1=a0+Math.PI/K;O.cyl(x,y+Math.sin(a0)*r,z,Math.max(0.01,Math.cos(a0)*r),Math.max(0.01,Math.cos(a1)*r),(Math.sin(a1)-Math.sin(a0))*r,10,col,RECT[T.white],i===K-1,gl||0)}}
+function wallFan(f,s,y,d0){const BL=H('#17181a');bx(O,f,s,0.06,y-0.05,0.08,0.12,0.1,BL,T.white);bx(O,f,s,0.16,y-0.03,0.04,0.2,0.05,BL,T.white);
+  disc(O,f,s,d0||0.3,y,0.26,H('#2b2c2f'),T.white,null,0,14,true);disc(O,f,s,(d0||0.3)+0.01,y,0.2,H('#45474b'),T.white,null,0,14,true);disc(O,f,s,(d0||0.3)+0.02,y,0.07,H('#1c1d1f'),T.white,null,0,8,true)}
+function mythosFront(f,gy,gfH,cfg){const L=f.L,top=gy+gfH,SAL=H('#c47b58'),WBR=H('#ece7dd'),BL=H('#141416');
+  const a0=MY.a0,a1=MY.a1,r=(a1-a0)/2,cx=(a0+a1)/2,ys=gy+MY.ys,ring=MY.ring,R2=r+ring,dep=0.30,N=16,want=[f.nx,0,f.nz],p0=MY.pier[0];
+  // wall: left (to the ring), jambs below the springing (plaster), right strip, white brick pier, spandrel above the ring
+  fq(O,f,0,a0-ring,gy,top,0,SAL,TM.plasterW);fq(O,f,a0-ring,a0,gy,ys,0,SAL,TM.plasterW);fq(O,f,a1,a1+ring,gy,ys,0,SAL,TM.plasterW);
+  if(p0>a1+ring+0.01)fq(O,f,a1+ring,p0,gy,top,0,SAL,TM.plasterW);
+  fq(O,f,p0,L,gy,top,0.035,WBR,TM.brickw);sq(O,f,p0,0,0.035,gy,top,-1,WBR,TM.brickw);
   for(let i=0;i<N;i++){const t0=Math.PI-i*Math.PI/N,t1=Math.PI-(i+1)*Math.PI/N;const s0=cx+R2*Math.cos(t0),y0=ys+R2*Math.sin(t0),s1=cx+R2*Math.cos(t1),y1=ys+R2*Math.sin(t1);
     q3(O,V(f,s0,0,y0),V(f,s1,0,y1),V(f,s1,0,top),V(f,s0,0,top),[s0,y0],[s1,y1],[s1,top],[s0,top],SAL,TM.plasterW,0,want);
-    // terracotta ring (radiating tiles), proud 3 cm
-    const i0=[cx+r*Math.cos(t0),ys+r*Math.sin(t0)],i1=[cx+r*Math.cos(t1),ys+r*Math.sin(t1)],o0=[s0,y0],o1=[s1,y1];
-    q3(O,V(f,i0[0],0.03,i0[1]),V(f,i1[0],0.03,i1[1]),V(f,o1[0],0.03,o1[1]),V(f,o0[0],0.03,o0[1]),[i*0.38,0],[(i+1)*0.38,0],[(i+1)*0.38,0.42],[i*0.38,0.42],BRK,TM.brickw,0,want);
-    // intrados (soffit) of the arch
-    const cm=(t0+t1)/2;q3(O,V(f,i0[0],0.03,i0[1]),V(f,i1[0],0.03,i1[1]),V(f,i1[0],-dep,i1[1]),V(f,i0[0],-dep,i0[1]),[0,0],[0.38,0],[0.38,dep],[0,dep],shade(BRK,0.85),TM.brickw,0,[-Math.cos(cm)*f.ux,-Math.sin(cm),-Math.cos(cm)*f.uz]);
-    // fanlight glass
-    t3(O,V(f,cx,-dep,ys),V(f,i0[0],-dep,i0[1]),V(f,i1[0],-dep,i1[1]),[0.5,(ys-gy)/(ys+r-gy)],[(i0[0]-a0)/(a1-a0),(i0[1]-gy)/(ys+r-gy)],[(i1[0]-a0)/(a1-a0),(i1[1]-gy)/(ys+r-gy)],C1,T.jGrill,1,want)}
-  // brick jambs below the springing line + reveals
-  fq(O,f,a0-ring,a0,gy,ys,0.03,BRK,TM.brickw);fq(O,f,a1,a1+ring,gy,ys,0.03,BRK,TM.brickw);sq(O,f,a0-ring,0,0.03,gy,ys,-1,BRK,TM.brickw);sq(O,f,a1+ring,0,0.03,gy,ys,1,BRK,TM.brickw);
-  sq(O,f,a0,0.03,-dep,gy,ys,1,shade(BRK,0.85),TM.brickw);sq(O,f,a1,0.03,-dep,gy,ys,-1,shade(BRK,0.85),TM.brickw);
-  fq(O,f,a0,a1,gy,ys,-dep,C1,T.jGrill,[0,1,0,(ys-gy)/(ys+r-gy)],1);
-  // black steel factory glazing: fixed 2×3 screen left, double door right (a1-1.6..a1), bars continue into the fanlight
-  const d=-dep+0.03,BL=H('#141416'),bw=0.055,doorL=a1-1.62;const vbar=(s,yb)=>{const yt=ys+Math.sqrt(Math.max(0,r*r-(s-cx)*(s-cx)));fq(O,f,s-bw/2,s+bw/2,yb,yt,d,BL,T.white)};
-  [a0+0.03,a0+(doorL-a0)/2,doorL,doorL+0.81,a1-0.03].forEach(s=>vbar(s,gy));for(const y of[gy+0.05,gy+0.95,gy+1.8,ys])fq(O,f,a0,a1,y-bw/2,y+bw/2,d,BL,T.white);
-  for(const fy of[ys+0.85]){const hw=Math.sqrt(r*r-(fy-ys)*(fy-ys));fq(O,f,cx-hw,cx+hw,fy-bw/2,fy+bw/2,d,BL,T.white)}
-  bx(O,f,doorL+0.68,d+0.05,gy+0.5,0.035,0.06,1.25,H('#9a9ea2'),T.white);bx(O,f,doorL+0.94,d+0.05,gy+0.5,0.035,0.06,1.25,H('#9a9ea2'),T.white);
-  hq(O,f,a0,a1,-dep,0.03,gy+0.02,false,H('#7a4a32'),TM.brick);
-  // capsule light box hung in front of the fanlight (1.9 × 0.75 m, centre-right)
-  const cs=cx+0.35,cy=gy+2.88,cw=1.9,ch2=0.75,cr=ch2/2,cd=0.1,uv=BR.myth;const U=(s,y)=>[uv[0]+(s-(cs-cw/2))/cw*(uv[1]-uv[0]),uv[2]+(y-(cy-ch2/2))/ch2*(uv[3]-uv[2])];
-  const capsule=[];for(let i=0;i<=8;i++){const a=-Math.PI/2+i*Math.PI/8;capsule.push([cs+cw/2-cr+Math.cos(a)*cr,cy+Math.sin(a)*cr])}for(let i=0;i<=8;i++){const a=Math.PI/2+i*Math.PI/8;capsule.push([cs-cw/2+cr+Math.cos(a)*cr,cy+Math.sin(a)*cr])}
-  for(let i=0;i<capsule.length;i++){const p=capsule[i],q=capsule[(i+1)%capsule.length];t3(O,V(f,cs,cd,cy),V(f,p[0],cd,p[1]),V(f,q[0],cd,q[1]),U(cs,cy),U(p[0],p[1]),U(q[0],q[1]),C1,T.jBrand,1,want);
-    q3(O,V(f,p[0],cd,p[1]),V(f,q[0],cd,q[1]),V(f,q[0],cd-0.12,q[1]),V(f,p[0],cd-0.12,p[1]),[0,0],[0.1,0],[0.1,0.1],[0,0.1],BL,T.white,0,[f.ux*((p[0]+q[0])/2-cs),(p[1]+q[1])/2-cy,f.uz*((p[0]+q[0])/2-cs)])}
-  for(const o of[-0.6,0.6])bx(O,f,cs+o,cd-0.06,cy+cr,0.02,0.02,ys+Math.sqrt(Math.max(0,r*r-(cs+o-cx)*(cs+o-cx)))-cy-cr,BL,T.white);
-  SHOPFRONTS.push({a:P(f,a0,0),c:P(f,a1,0),nx:f.nx,nz:f.nz,L:a1-a0});placed('lm_shop',P(f,cx,0)[0],P(f,cx,0)[1],'Mythos Plus','lm-junction');regShop([0,0,'MYTHOS plus',0,0,'food',5],f,0,L,doorL+0.81);
-  // small round lamp + electrical boxes on the left pier (photo)
-  bx(O,f,0.55,0.04,gy+2.2,0.16,0.08,0.2,H('#e8e6e0'),T.white);bx(O,f,0.85,0.04,gy+2.2,0.16,0.08,0.2,H('#e8e6e0'),T.white);
-  JN.mythos={a:P(f,0,0),c:P(f,L,0)}}
-/* Mythos terrace + shared awning, laid along b294 edge 0 extended 4.5 m over the neighbour (the two fronts are collinear) */
-function mythosTerrace(f,gy){const BL=H('#151515'),AW=11.0,proj=3.0,yT=gy+4.3,yF=gy+3.16;
-  awning(O,CUT,f,0.0,AW,yT,proj,yT-yF,'#0a0a0a','#0a0a0a');
-  for(const s of[0.25,3.85,7.35,10.75]){bx(O,f,s,proj-0.05,gy,0.06,0.06,yF-gy-0.25,BL,T.white);addBoxC(P(f,s,proj-0.05)[0],P(f,s,proj-0.05)[1],0.06,'p')}
-  // fairy lights along the front edge and spiralled round the posts (small glowing beads)
-  const BEAD=H('#ffe6a0');for(let i=0;i<=44;i++){const s=i*AW/44;bx(O,f,s,proj+0.02,yF-0.32-0.04*Math.sin(i*1.3),0.04,0.04,0.04,BEAD,T.white,1)}
-  for(const s0 of[0.25,3.85,7.35,10.75])for(let k=0;k<18;k++){const a=k*1.2,y=gy+0.4+k*0.14;bx(O,f,s0+Math.cos(a)*0.06,proj-0.05+Math.sin(a)*0.06,y,0.035,0.035,0.035,BEAD,T.white,1)}
-  // two glass wind-screen enclosures (black posts, 1.5 m glass — drawn as frames: the glass itself is see-through)
-  const encl=[[0.35,3.75],[4.45,7.85]],eh=1.5,ed=2.6;for(const [s0,s1] of encl){
-    for(const s of[s0,(s0+s1)/2,s1])bx(O,f,s,ed,gy,0.05,0.05,eh,BL,T.white);for(const dd of[0.9,1.75])for(const s of[s0,s1])bx(O,f,s,dd,gy,0.04,0.04,eh,BL,T.white);
-    bx(O,f,(s0+s1)/2,ed,gy+eh-0.04,s1-s0,0.05,0.04,BL,T.white);bx(O,f,(s0+s1)/2,ed,gy,s1-s0,0.06,0.08,BL,T.white);
-    for(const s of[s0,s1]){bx(O,f,s,ed/2+0.05,gy+eh-0.04,0.05,ed,0.04,BL,T.white);bx(O,f,s,ed/2+0.05,gy,0.06,ed,0.08,BL,T.white)}
-    const a=P(f,s0,ed),b=P(f,s1,ed);addSeg(a[0],a[1],b[0],b[1],'f');for(const s of[s0,s1]){const p=P(f,s,ed),q=P(f,s,0.7);addSeg(p[0],p[1],q[0],q[1],'f')}
-    // round navy decal on the glass, both faces
-    const dc=(s0+s1)/2;fq(O,f,dc-0.3,dc+0.3,gy+0.55,gy+1.15,ed+0.03,C1,T.jBrand,BR.decal,1);fq(O,f,dc-0.3,dc+0.3,gy+0.55,gy+1.15,ed-0.03,C1,T.jBrand,[BR.decal[1],BR.decal[0],BR.decal[2],BR.decal[3]],1,-1);
-    // tables (marble tops) with cream woven bistro armchairs
-    for(let i=0;i<2;i++)for(let j=0;j<2;j++){const ts=s0+(s1-s0)*(0.27+i*0.46),td=0.75+j*1.05;const p=P(f,ts,td);O.cyl(p[0],gy,p[1],0.05,0.05,0.72,6,H('#2a2a2a'),RECT[T.white],false);O.cyl(p[0],gy+0.72,p[1],0.32,0.32,0.03,12,H('#efece6'),RECT[TM.marble],true);
-      for(const sd of[-1,1]){const cs=ts+sd*0.5;chair(f,cs,td,gy,sd>0?-1:1)}}
-    // mushroom gas heater
-    const hp=P(f,s0+0.25,ed-0.3);O.cyl(hp[0],gy,hp[1],0.18,0.12,0.08,10,H('#5a5c5e'),RECT[TM.metalL],true);O.cyl(hp[0],gy+0.08,hp[1],0.04,0.04,2.05,6,H('#6e7072'),RECT[TM.metalL],false);O.cyl(hp[0],gy+2.12,hp[1],0.06,0.45,0.16,12,H('#7d8082'),RECT[TM.metalL],true)}
-  // A4 menu on the right screen
-  fq(O,f,7.3,7.62,gy+0.95,gy+1.38,ed+0.035,H('#f4f1e8'),T.white)}
-function chair(f,s,d,gy,face){const C=H('#d8c9a2'),p=P(f,s,d);bx(O,f,s,d,gy+0.42,0.46,0.46,0.06,C,TM.wood);bx(O,f,s+face*0.21,d,gy+0.48,0.05,0.46,0.42,C,TM.wood);
-  for(const ds of[-0.19,0.19])bx(O,f,s,d+ds,gy+0.48,0.4,0.04,0.2,C,TM.wood);for(const a of[[-0.19,-0.19],[0.19,-0.19],[-0.19,0.19],[0.19,0.19]])bx(O,f,s+a[0],d+a[1],gy,0.03,0.03,0.42,H('#3a3a38'),T.white)}
+    const i0=[cx+r*Math.cos(t0),ys+r*Math.sin(t0)],i1=[cx+r*Math.cos(t1),ys+r*Math.sin(t1)];const seg=Math.PI*R2/N;
+    q3(O,V(f,i0[0],0.025,i0[1]),V(f,i1[0],0.025,i1[1]),V(f,s1,0.025,y1),V(f,s0,0.025,y0),[i*seg/0.27,0],[(i+1)*seg/0.27,0],[(i+1)*seg/0.27,1],[i*seg/0.27,1],C1,T.jRing,0,want);
+    const cm=(t0+t1)/2;q3(O,V(f,i0[0],0.025,i0[1]),V(f,i1[0],0.025,i1[1]),V(f,i1[0],-dep,i1[1]),V(f,i0[0],-dep,i0[1]),[0,0],[seg/0.27,0],[seg/0.27,0.4],[0,0.4],shade(C1,0.86),T.jRing,0,[-Math.cos(cm)*f.ux,-Math.sin(cm),-Math.cos(cm)*f.uz]);
+    // ring edge returns (outer lip, 2.5 cm)
+    q3(O,V(f,s0,0,y0),V(f,s1,0,y1),V(f,s1,0.025,y1),V(f,s0,0.025,y0),[0,0],[1,0],[1,1],[0,1],shade(H('#cf6f34'),0.8),T.white,0,[Math.cos(cm)*f.ux,Math.sin(cm),Math.cos(cm)*f.uz])}
+  // reveals below the springing
+  sq(O,f,a0,0,-dep,gy,ys,1,shade(SAL,0.86),TM.plasterW);sq(O,f,a1,0,-dep,gy,ys,-1,shade(SAL,0.86),TM.plasterW);
+  // black steel factory glazing in the arch plane (open: the hall behind is modelled); fixed screen left, door right, bars run up into the fanlight
+  const d=-dep+0.02,bw=0.05;const yTop=s=>ys+Math.sqrt(Math.max(0,r*r-(s-cx)*(s-cx)));
+  const vb=(s,yb,w)=>fq(O,f,s-(w||bw)/2,s+(w||bw)/2,yb,yTop(s),d,BL,T.white);
+  const cols=[a0+0.03,a0+0.03+(MY.door[0]-a0)/4,a0+0.03+2*(MY.door[0]-a0)/4,a0+0.03+3*(MY.door[0]-a0)/4,MY.door[0],a1-0.03];cols.forEach((s,i)=>vb(s,gy,i===4?0.08:bw));
+  for(const y of[gy+0.04,gy+1.0,gy+1.83])fq(O,f,a0,MY.door[0],y-bw/2,y+bw/2,d,BL,T.white);
+  for(const y of[gy+1.0,gy+1.83])fq(O,f,MY.door[0]+0.06,a1-0.06,y-0.025,y+0.025,d+0.01,BL,T.white);
+  fq(O,f,a0,a1,ys-0.05,ys+0.05,d,BL,T.white);{const fy=ys+0.78,hw=Math.sqrt(Math.max(0,r*r-0.78*0.78));fq(O,f,cx-hw,cx+hw,fy-bw/2,fy+bw/2,d,BL,T.white)}
+  for(let i=0;i<N;i++){const t0=Math.PI-i*Math.PI/N,t1=t0-Math.PI/N;q3(O,V(f,cx+r*Math.cos(t0),d,ys+r*Math.sin(t0)),V(f,cx+r*Math.cos(t1),d,ys+r*Math.sin(t1)),V(f,cx+(r-0.07)*Math.cos(t1),d,ys+(r-0.07)*Math.sin(t1)),V(f,cx+(r-0.07)*Math.cos(t0),d,ys+(r-0.07)*Math.sin(t0)),[0,0],[1,0],[1,1],[0,1],BL,T.white,0,want)}
+  // door: long steel pull bar on its left leaf edge, kick plate
+  bx(O,f,MY.door[0]+0.2,d+0.06,gy+0.3,0.03,0.05,1.9,H('#b9bdc0'),TM.metalL);for(const yy of[gy+0.3,gy+2.18])bx(O,f,MY.door[0]+0.2,d+0.03,yy,0.02,0.06,0.03,H('#b9bdc0'),TM.metalL);
+  hq(O,f,a0,a1,-dep,0.03,gy+0.012,false,H('#6e4a36'),TM.marble);
+  // doormat
+  hq(O,f,MY.door[0]+0.05,MY.door[1]-0.05,0.08,0.68,gy+0.012,false,H('#2a2a2c'),T.white);
+  mythosHall(f,gy,cx,r,ys,dep);
+  // capsule light box hung in front of the fanlight on two rods (1.26 × 0.6 m)
+  const S=MY.sign,cs=S.s,cy=gy+S.y,cw=S.w,ch2=S.h,cr=ch2/2,cd=S.d,uv=BR.myth;const U=(s,y)=>[uv[0]+(s-(cs-cw/2))/cw*(uv[1]-uv[0]),uv[2]+(y-(cy-ch2/2))/ch2*(uv[3]-uv[2])];
+  const cap=[];for(let i=0;i<=8;i++){const a=-Math.PI/2+i*Math.PI/8;cap.push([cs+cw/2-cr+Math.cos(a)*cr,cy+Math.sin(a)*cr])}for(let i=0;i<=8;i++){const a=Math.PI/2+i*Math.PI/8;cap.push([cs-cw/2+cr+Math.cos(a)*cr,cy+Math.sin(a)*cr])}
+  for(let i=0;i<cap.length;i++){const p=cap[i],q=cap[(i+1)%cap.length];t3(O,V(f,cs,cd,cy),V(f,p[0],cd,p[1]),V(f,q[0],cd,q[1]),U(cs,cy),U(p[0],p[1]),U(q[0],q[1]),C1,T.jBrand,1,want);
+    t3(O,V(f,cs,cd-0.1,cy),V(f,p[0],cd-0.1,p[1]),V(f,q[0],cd-0.1,q[1]),[0,0],[0.1,0],[0.1,0.1],BL,T.white,0,[-f.nx,0,-f.nz]);
+    q3(O,V(f,p[0],cd,p[1]),V(f,q[0],cd,q[1]),V(f,q[0],cd-0.1,q[1]),V(f,p[0],cd-0.1,p[1]),[0,0],[0.1,0],[0.1,0.1],[0,0.1],BL,T.white,0,[f.ux*((p[0]+q[0])/2-cs),(p[1]+q[1])/2-cy,f.uz*((p[0]+q[0])/2-cs)])}
+  for(const o of[-0.42,0.42])bx(O,f,cs+o,cd-0.05,cy+cr,0.018,0.018,Math.max(0.05,yTop(cs+o)-cy-cr),H('#2a2a2a'),T.white);
+  // globe lamps (left wall; right of the arch), electrical boxes on the left pier, wall fan on the white pier
+  for(const [s,yy] of[[2.18,2.45],[6.36-0.25,2.48]]){const p=P(f,s,0.2);bx(O,f,s,0.08,gy+yy-0.04,0.05,0.16,0.05,BL,T.white);globe(p[0],gy+yy-0.12,p[1],0.13,H('#fff3dc'),1)}
+  bx(O,f,1.98,0.04,gy+2.86,0.17,0.08,0.22,H('#e8e6e0'),T.white);bx(O,f,2.24,0.04,gy+2.9,0.15,0.08,0.18,H('#e8e6e0'),T.white);bx(O,f,2.11,0.03,gy+1.2,0.02,0.03,1.66,H('#d8d6d0'),T.white);
+  wallFan(f,6.4,gy+2.72,0.28);
+  SHOPFRONTS.push({a:P(f,a0,0),c:P(f,a1,0),nx:f.nx,nz:f.nz,L:a1-a0});placed('lm_shop',P(f,cx,0)[0],P(f,cx,0)[1],'Mythos Plus','lm-junction');
+  regShop([0,0,'MYTHOS plus',0,0,'food',5],f,0,L,(MY.door[0]+MY.door[1])/2);
+  JN.mythos={a:P(f,0,0),c:P(f,L,0),v:3}}
+/* the grill hall behind the arch glazing (inside the footprint, behind the collision line): 7 m of it, modelled so the view through the glass has depth */
+function mythosHall(f,gy,cx,r,ys,dep){const D0=-dep-0.01,D1=-7.5,sL=0.25,sR=MY.pier[0]-0.05,yC=gy+3.55,yV=gy+4.75,K=0.82;
+  const c=v=>shade(C1,v);
+  hq(O,f,sL,sR,D1,D0,gy+0.01,false,c(K),T.jMyFloor,1);
+  // right: white painted brick wall; left: kitchen wall behind the counter
+  sq(O,f,sR,D1,D0,gy,yC,-1,c(K),T.jMyWall,1);sq(O,f,sL,D1,D0,gy,yC,1,c(K*0.95),T.jMyKitchen,1);
+  // barrel vault (ochre tiles) over the aisle: 8 facets between the side walls
+  const NV=8,w=sR-sL,ccx=(sL+sR)/2;for(let i=0;i<NV;i++){const a0=Math.PI-i*Math.PI/NV,a1=a0-Math.PI/NV;const s0=ccx+Math.cos(a0)*w/2,s1=ccx+Math.cos(a1)*w/2,y0=yC+Math.sin(a0)*(yV-yC),y1=yC+Math.sin(a1)*(yV-yC);
+    q3(O,V(f,s0,D0,y0),V(f,s1,D0,y1),V(f,s1,D1,y1),V(f,s0,D1,y0),[s0,0],[s1,0],[s1,-D1],[s0,-D1],c(K),T.jMyVault,1,[-Math.cos((a0+a1)/2)*f.ux,-Math.sin((a0+a1)/2),-Math.cos((a0+a1)/2)*f.uz])}
+  // back wall: dark portal with the "garden in" neon and greenery
+  fq(O,f,sL,sR,gy,yV,D1,c(0.55),T.jMyWall,null,1,1);fq(O,f,ccx-1.2,ccx+1.2,gy,gy+2.6,D1+0.02,H('#2a221c'),T.white,null,0,1);
+  fq(O,f,ccx-0.75,ccx+0.75,gy+1.9,gy+2.4,D1+0.04,C1,T.jBrand,BR.neon,1,1);
+  for(let i=0;i<9;i++){const s=ccx-1.1+i*0.275;bx(O,f,s,D1+0.12,gy+2.4+((i*7)%3)*0.08,0.26,0.16,0.22,H('#3f6b34'),T.hedge,0)}
+  // L-shaped beige tiled counter on the left (cream stone top), two gyro spits glowing at the street end
+  const cL=sL+0.05,cR=sL+0.85;bx(O,f,(cL+cR)/2,-4.0,gy,cR-cL,5.6,1.06,c(0.95),T.jMyTile,1);bx(O,f,(cL+cR)/2+0.03,-4.0,gy+1.06,cR-cL+0.12,5.7,0.05,H('#efe6d2'),TM.marble,0);
+  bx(O,f,cL+0.9,-1.35,gy,1.0,0.6,1.06,c(0.95),T.jMyTile,1);bx(O,f,cL+0.9,-1.35,gy+1.06,1.1,0.7,0.05,H('#efe6d2'),TM.marble,0);
+  for(const ss of[0.75,1.15]){const p=P(f,sL+ss,-1.9);O.cyl(p[0],gy+1.1,p[1],0.13,0.11,0.55,8,H('#9a4a22'),RECT[T.white],true,1);O.cyl(p[0],gy+1.0,p[1],0.02,0.02,0.85,4,H('#8a8c8e'),RECT[T.white],false)}
+  // track lights along the vault (bright dots) and two pendant lamps
+  for(let k=0;k<6;k++)for(const ss of[ccx-0.9,ccx+0.9]){const dd=-0.9-k*1.1;bx(O,f,ss,dd,yC+0.55,0.08,0.08,0.06,H('#fff6dc'),T.white,1)}
+  // two tables in the middle of the hall (the aisle from the door runs along the white wall)
+  for(const dd of[-3.0,-5.0]){const p=P(f,3.1,dd);O.cyl(p[0],gy,p[1],0.04,0.04,0.74,6,H('#222'),RECT[T.white],false);O.cyl(p[0],gy+0.74,p[1],0.3,0.3,0.03,12,H('#efece6'),RECT[TM.marble],true);
+    for(const o of[-0.5,0.5])chair(f,3.1+o,dd,gy,o>0?-1:1,0)}}
+/* cream woven bistro armchair: seat, curved back + arms (U of boxes), thin legs. face: +1 = looks toward +s, -1 = -s; dface (0/±1) turns it toward ±d */
+function chair(f,s,d,gy,face,dface){const C=H('#d6c49c'),Cd=H('#b8a47c');const k=dface||face||1,alongD=!!dface;
+  const box=(a,b,y0,wa,wb,h,col)=>{if(alongD)bx(O,f,s+b,d+a,y0,wb,wa,h,col,T.white);else bx(O,f,s+a,d+b,y0,wa,wb,h,col,T.white)};
+  box(0,0,gy+0.43,0.46,0.46,0.06,C);box(-k*0.21,0,gy+0.46,0.06,0.48,0.42,Cd);for(const o of[-0.21,0.21])box(-k*0.04,o,gy+0.49,0.38,0.05,0.2,C);
+  for(const a of[[-0.19,-0.19],[0.19,-0.19],[-0.19,0.19],[0.19,0.19]])box(a[0],a[1],gy,0.035,0.035,0.43,Cd)}
+/* black drop awning with scalloped valance (both faces), front tube */
+function mythAwning(f,s0,s1,gy){const c=H('#101012'),yT=gy+MY.awTop,yF=gy+MY.awFront,pr=MY.proj,L=s1-s0;const A=V(f,s0,0.03,yT),Bv=V(f,s1,0.03,yT),C=V(f,s1,pr,yF),D=V(f,s0,pr,yF);
+  const sl=Math.hypot(pr,yT-yF);q3(O,A,Bv,C,D,[0,0],[L,0],[L,sl],[0,sl],c,T.jFabric,0,[f.nx*0.5,1,f.nz*0.5]);q3(O,A,Bv,C,D,[0,0],[L,0],[L,sl],[0,sl],shade(c,0.7),T.jFabric,0,[-f.nx*0.5,-1,-f.nz*0.5]);
+  const vh=0.24,v=uvR(0,120,240,182);for(const k of[1,-1])CUT.wall(k>0?C[0]:D[0],k>0?C[2]:D[2],k>0?D[0]:C[0],k>0?D[2]:C[2],yF-vh,yF-vh,yF,yF,f.nx*k,f.nz*k,0,L/1.3,v[2],v[3],c,RECT[T.jBalus],0);
+  bx(O,f,(s0+s1)/2,pr,yF-0.03,L,0.05,0.05,c,T.white);for(const s of[s0+0.05,s1-0.05]){const a=V(f,s,0.05,yT-0.35),b=V(f,s,pr-0.1,yF+0.05);O.quad(a,[a[0],a[1]+0.04,a[2]],[b[0],b[1]+0.04,b[2]],b,[0,0],[1,0],[1,1],[0,1],H('#1a1a1c'),RECT[T.white],0)}}
+/* Mythos terrace: awnings, posts with fairy lights, two glass wind-screen enclosures with decals, tables, armchairs, heaters, menu */
+function mythosTerrace(f,gy){const BL=H('#141416'),BEAD=H('#ffcf7a'),ed=MY.encD,eh=MY.encH;
+  mythAwning(f,MY.awL[0],MY.awL[1],gy);mythAwning(f,MY.awR[0],MY.awR[1],gy);
+  for(const s of[MY.awL[0],MY.awL[1],MY.awR[1]]){bx(O,f,s,MY.proj,gy,0.05,0.05,MY.awFront-0.05,BL,T.white);const p=P(f,s,MY.proj);addBoxC(p[0],p[1],0.06,'p');
+    for(let k=0;k<46;k++){const a=k*0.9,y=gy+0.5+k*0.062;bx(O,f,s+Math.cos(a)*0.05,MY.proj+Math.sin(a)*0.05,y,0.022,0.022,0.022,BEAD,T.white,1)}}
+  // a string of lights along the left awning's front edge (sagging between the posts)
+  for(let i=0;i<=40;i++){const t=i/40,s=lerp(MY.awL[0],MY.awR[1],t),sag=0.12*Math.sin(((s-MY.awL[0])/(MY.awL[1]-MY.awL[0]))%1*Math.PI);bx(O,f,s,MY.proj+0.04,gy+MY.awFront-0.28-Math.abs(sag),0.022,0.022,0.022,BEAD,T.white,1)}
+  const encl=[MY.encL,MY.encR];for(const P0 of encl){const s0=P0[0],s1=P0[P0.length-1];
+    for(const s of P0)bx(O,f,s,ed,gy,0.045,0.045,eh,BL,T.white);for(const s of[s0,s1])for(const dd of[0.75,1.82])bx(O,f,s,dd,gy,0.04,0.04,eh,BL,T.white);
+    for(const y of[gy,gy+0.71,gy+eh-0.04])bx(O,f,(s0+s1)/2,ed,y,s1-s0,0.04,0.04,BL,T.white);
+    for(const s of[s0,s1])for(const y of[gy,gy+0.71,gy+eh-0.04])bx(O,f,s,(ed+0.75)/2,y,0.04,ed-0.75,0.04,BL,T.white);
+    // glass: faint cut-out frame tile so the panes read as glass edges
+    const a=P(f,s0,ed),b=P(f,s1,ed);addSeg(a[0],a[1],b[0],b[1],'f');for(const s of[s0,s1]){const p=P(f,s,ed),q=P(f,s,0.75);addSeg(p[0],p[1],q[0],q[1],'f')}}
+  // round navy decals on the front glass (both faces)
+  for(const s of[4.75,8.2])disc(O,f,s,ed+0.012,gy+1.12,0.27,C1,T.jBrand,[BR.decal[0]+0.002,BR.decal[1]-0.002,BR.decal[2]+0.002,BR.decal[3]-0.002],1,18,true);
+  // marble tables with cream armchairs (2 in the left enclosure, 3 in the right)
+  const tables=[[3.55,1.3],[4.75,2.2],[7.1,1.25],[8.2,2.15],[9.3,1.25]];for(const [ts,td] of tables){const p=P(f,ts,td);O.cyl(p[0],gy,p[1],0.18,0.04,0.04,8,H('#1e1e1e'),RECT[T.white],true);O.cyl(p[0],gy+0.04,p[1],0.035,0.035,0.7,6,H('#1e1e1e'),RECT[T.white],false);
+    O.cyl(p[0],gy+0.74,p[1],0.32,0.32,0.03,14,H('#f1eee8'),RECT[TM.marble],true);for(const o of[-0.55,0.55])chair(f,ts+o,td,gy,o>0?-1:1,0)}
+  // patio heaters (stainless, dark burner head, reflector)
+  for(const [hs,hd] of[[4.15,2.35],[7.03,2.35]]){const p=P(f,hs,hd),M=H('#9a9ea1');O.cyl(p[0],gy,p[1],0.24,0.22,0.08,12,M,RECT[TM.metalL],true);O.cyl(p[0],gy+0.08,p[1],0.12,0.1,0.32,10,shade(M,0.9),RECT[TM.metalL],true);
+    O.cyl(p[0],gy+0.4,p[1],0.035,0.035,1.55,6,M,RECT[TM.metalL],false);O.cyl(p[0],gy+1.95,p[1],0.1,0.1,0.3,10,H('#2a2a2c'),RECT[TM.metalL],false);O.cyl(p[0],gy+2.25,p[1],0.12,0.42,0.1,16,M,RECT[TM.metalL],true);O.cyl(p[0],gy+2.35,p[1],0.06,0.03,0.08,8,M,RECT[TM.metalL],true)}
+  // the menu clipped to the right enclosure (two A4 sheets in a frame)
+  fq(O,f,9.0,9.62,gy+0.32,gy+1.15,ed+0.03,H('#1a1a1a'),T.white);fq(O,f,9.03,9.3,gy+0.6,gy+1.1,ed+0.035,H('#f4f1e8'),T.white);fq(O,f,9.32,9.59,gy+0.6,gy+1.1,ed+0.035,H('#f4f1e8'),T.white)}
+/* Mythos Plus second room (b293 edge 0, s 0.05..2.95 of that edge): black steel glazing, yellow room with the navy emblem, white brick pier to the right */
+function mythos2(f,s0,s1,gy,gfH){const BL=H('#141416'),SAL=H('#c47b58'),WBR=H('#ece7dd'),top=gy+gfH,yG=gy+4.4,D=-3.6,K=0.85;
+  // room box (lit at night)
+  hq(O,f,s0,s1,D,-0.02,gy+0.01,false,H('#c8a27a'),TM.wood,0);sq(O,f,s0+0.01,D,-0.02,gy,yG,1,shade(C1,K),T.jMy2Wall,1);sq(O,f,s1-0.01,D,-0.02,gy,yG,-1,shade(C1,K),T.jMy2Wall,1);
+  fq(O,f,s0,s1,gy,yG,D,shade(C1,K),T.jMy2Back,[0,1,0,1],1,1);hq(O,f,s0,s1,D,-0.02,yG,true,H('#1d1d1f'),T.white,0);
+  for(const ss of[s0+0.6,(s0+s1)/2,s1-0.6])bx(O,f,ss,-1.6,yG-0.08,0.07,0.07,0.06,H('#fff4da'),T.white,1);
+  for(const [ts,td] of[[s0+0.75,-1.5],[s1-0.8,-2.5]]){const p=P(f,ts,td);O.cyl(p[0],gy,p[1],0.04,0.04,0.74,6,H('#222'),RECT[T.white],false);O.cyl(p[0],gy+0.74,p[1],0.3,0.3,0.03,12,H('#efece6'),RECT[TM.marble],true);chair(f,ts,td-0.55,gy,0,1);chair(f,ts,td+0.55,gy,0,-1)}
+  // glazing frame: verticals, transom at 3.07 m, bottom rail; plaster above the glass
+  const d=-0.02;for(const s of[s0,s0+(s1-s0)/3,s0+2*(s1-s0)/3,s1])fq(O,f,s-0.03,s+0.03,gy,yG,d+0.01,BL,T.white);for(const y of[gy+0.05,gy+3.07,yG-0.03])fq(O,f,s0,s1,y-0.03,y+0.03,d+0.01,BL,T.white);
+  fq(O,f,s0-0.05,s1,yG,top,0,SAL,TM.plasterW);hq(O,f,s0,s1,d,0,yG,true,shade(SAL,0.8),TM.plasterW);
+  // white brick pier (2.95..3.4) with the second wall fan
+  fq(O,f,MY.pier2[0],MY.pier2[1],gy,top,0.035,WBR,TM.brickw);sq(O,f,MY.pier2[0],0,0.035,gy,top,-1,WBR,TM.brickw);sq(O,f,MY.pier2[1],0,0.035,gy,top,1,WBR,TM.brickw);
+  wallFan(f,(MY.pier2[0]+MY.pier2[1])/2,gy+3.1,0.3);
+  placed('lm_shop',P(f,(s0+s1)/2,0)[0],P(f,(s0+s1)/2,0)[1],'Mythos Plus (2nd room)','lm-junction')}
 
 /* ---------- PAUL (b434 edge 3): dark-brown painted timber shopfront, stall risers, small-paned upper lights, serif fascia, brass lanterns, blade sign,
    dark awning, bistro terrace with woven chairs and planters (brand-typical; this branch is not photo-verified — see junction.md) */
@@ -311,7 +402,7 @@ function paulFront(f,s0,s1,gy,cfg){const TB=H('#2b1d14'),GOLD=H('#b89a5a'),top=g
   O.wall(bs.c[0],bs.c[1],bs.a[0],bs.a[1],gy+3.0,gy+3.0,gy+3.7,gy+3.7,-f.ux,-f.uz,BR.blade[0],BR.blade[1],BR.blade[2],BR.blade[3],C1,RECT[T.jBrand],1);bx(O,f,s0+0.15,0.55,gy+3.72,0.04,0.9,0.04,GOLD,T.white);
   awning(O,CUT,f,s0+0.1,s1-0.1,gy+3.05,1.5,0.45,'#2b1d14','#2b1d14');
   // terrace: bistro tables, woven chairs, planters at both ends
-  for(let i=0;i<6;i++){const ts=s0+0.9+i*(w-1.8)/5,td=2.3;const p=P(f,ts,td);O.cyl(p[0],gy,p[1],0.04,0.04,0.72,6,H('#1f1f1f'),RECT[T.white],false);O.cyl(p[0],gy+0.72,p[1],0.3,0.3,0.03,12,H('#2a2421'),RECT[TM.marble],true);chair(f,ts,td-0.55,gy,1);chair(f,ts,td+0.55,gy,-1)}
+  for(let i=0;i<6;i++){const ts=s0+0.9+i*(w-1.8)/5,td=2.3;const p=P(f,ts,td);O.cyl(p[0],gy,p[1],0.04,0.04,0.72,6,H('#1f1f1f'),RECT[T.white],false);O.cyl(p[0],gy+0.72,p[1],0.3,0.3,0.03,12,H('#2a2421'),RECT[TM.marble],true);chair(f,ts,td-0.55,gy,0,1);chair(f,ts,td+0.55,gy,0,-1)}
   for(const s of[s0+0.25,s1-0.25]){bx(O,f,s,1.1,gy,0.5,0.5,0.55,H('#2b2622'),TM.wood);const p=P(f,s,1.1);O.cyl(p[0],gy+0.55,p[1],0.3,0.22,0.55,8,H('#4f6b3a'),RECT[T.hedge],true)}
   SHOPFRONTS.push({a:P(f,s0,0),c:P(f,s1,0),nx:f.nx,nz:f.nz,L:w});placed('lm_shop',P(f,(s0+s1)/2,0)[0],P(f,(s0+s1)/2,0)[1],'PAUL','lm-junction');regShop([0,0,'PAUL',0,0,'bakery',1],f,s0,s1,s0+0.3+(bw+0.3)+bw/2)}
 
@@ -349,22 +440,15 @@ CFG[IDS.ab]={lv:3,gfH:4.2,fh:3.0,wall:'#e3dccd',gfMat:'marble',front:[1,2,3,4],s
       return holes}
     if(e===3){abFront(f,0.3,f.L-0.3,gy,this,null);return[[0.3,f.L-0.3,gy+0.02,gy+3.15]]}
     return null}};
-CFG[IDS.nw]={lv:3,gfH:4.2,fh:3.0,wall:'#f1eee7',gfMat:'marble',front:[0,1],shopEdges:[0,1],rail:'iron',railCol:'#2c2f30',dep:1.3,setTop:1.7,shut:'#cfc8b6',frame:'#e8e6e0',awn:['#b9b2a3','#7a1f1f',null,'#2f5a3a'],solar:0,roof:'hip',roofCol:'#c06f4c',
-  off(e,k,d){if(e===0)return k===1?[-2.4,0.15,'balus']:[-2.4,0,'glass'];return d},
-  // Kassaveti front (edge 0): the first 4.4 m is Mythos Plus's second room under the shared black awning (mythos_01: yellow-lit glazing with the round
-  // emblem, black steel frames, white brick pier); the rest is UÉ, whose dark sign shows at the right edge of that photo
-  gf(e,f,gy,gfH,id,b){if(e!==0||f.L<6)return null;const m1=4.4;mythos2(f,0.12,m1,gy);const holes=[[0.12,m1,gy+0.02,gy+3.1]];
-    const ue=shopsOf(b).find(s=>s[0]===0);if(ue){genericShop(f,m1+0.5,f.L-0.25,gy,gfH,ue,id,this);holes.push([m1+0.5,f.L-0.25,gy+0.02,gy+3.05])}
-    fq(O,f,m1,m1+0.5,gy,gy+gfH,0.04,H('#ebe6dc'),TM.brickw);sq(O,f,m1,0,0.04,gy,gy+gfH,-1,H('#ebe6dc'),TM.brickw);sq(O,f,m1+0.5,0,0.04,gy,gy+gfH,1,H('#ebe6dc'),TM.brickw);
-    return holes}};
-/* Mythos Plus second room (on b293 edge 0, under the shared awning): black steel glazing, warm yellow interior, round emblem inside the glass */
-function mythos2(f,s0,s1,gy){const BL=H('#141416');opening(O,f,s0,s1,gy+0.02,gy+3.1,0.2,{glass:T.jCafe,glassCol:H('#ffd27a'),gl:1,frame:BL,fw:0.06,mull:3,tr:gy+2.55,rev:H('#c27a55'),revT:TM.plasterW});
-  const c=(s0+s1)/2+0.3;fq(O,f,c-0.6,c+0.6,gy+1.35,gy+2.55,-0.12,C1,T.jBrand,BR.decal,1);
-  fq(O,f,s0-0.1,s1,gy+3.1,gy+4.2,0.015,H('#c27a55'),TM.plasterW);placed('lm_shop',P(f,(s0+s1)/2,0)[0],P(f,(s0+s1)/2,0)[1],'Mythos Plus (2nd room)','lm-junction')}
-CFG[IDS.myth]={keepCol:1,keepH:1,lv:2,gfH:4.6,fh:3.4,wall:'#ece4cf',gfMat:'plaster',front:[0],shopEdges:[0],rail:'balus',dep:0,frame:'#141416',shut:null,solar:2,upWall:'#efe8da',
-  off(e,k,d){return e===0?[-2.5,0.15,'balus']:d},gf(e,f,gy,gfH){if(e===0){mythosFront(f,gy,gfH,this);mythosTerrace(f,gy);return 'done'}return null}};
+CFG[IDS.nw]={lv:3,keepH:1,gfH:MY.gfH,fh:3.0,wall:'#f1eee7',gfMat:'marble',split:[0,MY.split],front:[0,2,3],shopEdges:[3],rail:'iron',railCol:'#2c2f30',dep:1.3,setTop:1.7,shut:'#cfc8b6',frame:'#e8e6e0',awn:['#b9b2a3','#7a1f1f',null,'#2f5a3a'],solar:0,roof:'hip',roofCol:'#c06f4c',
+  // edges after the split: 0 = Mythos 2nd room + white pier (0..3.4 m, terrace with white balustrade above, mythos_01), 1 = 1 cm notch, 2 = UÉ (glass-railed floor above), 3.. = old 1..
+  off(e,k,d){if(e===0)return k===1?[-3.0,0.05,'balus']:[-3.0,-3.0,null];if(e===2)return k===1?[0,1.2,'glass']:[-1.7,0,'glass'];return d},
+  gf(e,f,gy,gfH,id,b){if(e===0){mythos2(f,MY.room2[0],MY.room2[1],gy,gfH);return 'done'}
+    if(e===2&&f.L>3){const ue=shopsOf(b).find(s=>s[0]===0);if(ue){const mz=genericShop(f,0.45,f.L-0.25,gy,gfH,ue,id,this);return[[0.45,f.L-0.25,gy+0.02,gy+3.05]]}}return null}};
+CFG[IDS.myth]={keepCol:1,keepH:1,lv:2,gfH:MY.gfH,fh:3.0,wall:'#ece4cf',gfMat:'plaster',front:[0],shopEdges:[0],rail:'balus',dep:0,frame:'#141416',shut:null,solar:2,upWall:'#8f8a84',slabEdge:'#5d6063',parCol:'#5d6063',
+  off(e,k,d){return e===0?[-4.0,0.0,'parapet']:d},gf(e,f,gy,gfH){if(e===0){mythosFront(f,gy,gfH,this);mythosTerrace(f,gy);return 'done'}return null}};
 CFG[IDS.kost]={lv:3,gfH:3.6,fh:3.1,wall:'#f2ebdd',gfMat:'stone',front:[1,6],shopEdges:[1,6],off:(e,k,d)=>e===6?[0,0,null]:d,rail:'masonry',dep:1.0,shut:'#7a5a3a',frame:'#4a3a2c',solar:0};// edge 6 (NE side, free): Nidodileda shop, no balconies// orthophoto: flat dark roof
-CFG[IDS.k9]={lv:3,keepLv:1,gfH:4.2,fh:3.0,wall:'#f1eee7',gfMat:'copper',// mythos_01 photo: left neighbour 2-3 storeys, rust/copper cladding on the ground floor
+CFG[IDS.k9]={lv:3,keepLv:1,keepH:1,gfH:MY.gfH,fh:3.0,wall:'#f1eee7',gfMat:'copper',// mythos_01 photo: left neighbour 2-3 storeys, rust/copper cladding on the ground floor
   front:[1],shopEdges:[1],rail:'alu',dep:1.3,shut:'#d8d2c4',frame:'#3b3c3e',awn:['#c9c2b0',null,'#5a6e5a',null],solar:3,tileEave:2.2};// orthophoto: tiled pent strip along the Kassaveti front of the roof
 CFG[IDS.paul]={lv:2,gfH:4.4,fh:3.0,wall:'#f2ede1',gfMat:'marble',front:[3,4,5],shopEdges:[3,5],rail:'iron',railCol:'#2a2c2d',dep:1.3,setTop:1.6,shut:'#d6cfbf',frame:'#e6e4de',awn:['#d8ccb2','#3d5f8a',null,'#9a3b2a'],solar:3,
   gf(e,f,gy,gfH,id,b){if(e!==3)return null;const shops=shopsOf(b).filter(s=>s[0]===3);const U=units(f,shops,0.35,0.35);const holes=[];
@@ -375,20 +459,25 @@ CFG[IDS.pyr]={lv:4,gfH:4.2,fh:3.0,wall:'#e9e2d0',gfMat:'marble',front:[1,2,3,4,5
   roof:'atrium',roofCol:'#b4683f',tower:{c:[104.6,75.6],r:3.25,h:3.5,dome:'#d6d8d8'}};// orthophoto: one tiled hip roof round a glazed atrium + domed round corner tower
 
 /* ============================== GENERIC POLYKATOIKIA BUILDER ============================== */
-function buildBlock(fp){const b=fp.b,id=b[11]&&b[11].id,cfg=CFG[id];if(!cfg)return false;let ps=fp.ps.slice();const n=ps.length;const sg=polyArea(ps)>0?1:-1;
+function buildBlock(fp){const b=fp.b,id=b[11]&&b[11].id,cfg=CFG[id];if(!cfg)return false;let ps=fp.ps.slice();const sg=polyArea(ps)>0?1:-1;
+  // cfg.split=[edge,s]: cut that edge at s with a 1 cm notch so the two parts get their own upper-floor offsets (edge indices after it shift by 2)
+  let remap=e=>e;if(cfg.split){const [se,ss]=cfg.split,a=ps[se],c=ps[(se+1)%ps.length],f0=FR(a,c,sg);if(ss>0.3&&ss<f0.L-0.3){const p1=P(f0,ss,0),p2=P(f0,ss,-0.01);ps.splice(se+1,0,p1,p2);
+    remap=(e,t)=>e<se?e:e>se?e+2:(t*f0.L<ss?se:se+2)}}
+  const n=ps.length;
   const seed=(b[5]|0)+7;const front=new Set(cfg.front.filter(e=>e<n));
   // research-arch spec (data/buildings_spec.json) wins for storeys / storey heights / wall colour when it is loaded
   const sp=BSPEC&&BSPEC[id];if(sp){if(sp.levels>=1&&sp.levels<=8&&!cfg.keepLv)cfg.lv=sp.levels;if(sp.gfH>2.8&&sp.gfH<6&&!cfg.keepH)cfg.gfH=sp.gfH;if(sp.floorH>2.6&&sp.floorH<4)cfg.fh=sp.floorH;if(sp.facade&&/^#[0-9a-f]{6}$/i.test(sp.facade.colour||'')&&!cfg.keepCol)cfg.wall=sp.facade.colour;JN.spec=(JN.spec||0)+1}
   const wallC=H(cfg.wall),upC=H(cfg.upWall||cfg.wall);
   let gmin=Infinity,gmax=-Infinity;for(const p of ps){const y=terr(p[0],p[1]);gmin=Math.min(gmin,y);gmax=Math.max(gmax,y)}
-  const gy=gmax+0.17,base=gmin-0.6,lv=cfg.lv,gfH=cfg.gfH,fh=cfg.fh;(JN.gy=JN.gy||{})[id]=gmax+0.17;const yAt=k=>k===0?gy:gy+gfH+(k-1)*fh;const top=yAt(lv);
+  let gF=-Infinity;for(const i of front){const a=ps[i],c=ps[(i+1)%n],f0=FR(a,c,sg);if(f0.L<1)continue;for(let k=0;k<=4;k++){const q=P(f0,f0.L*(0.1+0.2*k),0.7);gF=Math.max(gF,groundY(q[0],q[1]))}}
+  const gy=isFinite(gF)&&gF>gmax-1.5&&gF<gmax+1.0?gF+0.02:gmax+0.17,base=Math.min(gmin,gy)-0.6,lv=cfg.lv,gfH=cfg.gfH,fh=cfg.fh;(JN.gy=JN.gy||{})[id]=gmax+0.17;const yAt=k=>k===0?gy:gy+gfH+(k-1)*fh;const top=yAt(lv);
   const cx=ps.reduce((s,p)=>s+p[0],0)/n,cz=ps.reduce((s,p)=>s+p[1],0)/n;const ch=chunkAt(cx,cz);O=ch.o;CUT=ch.cut;const v0=O.size()+CUT.size();
   const E=[];for(let i=0;i<n;i++)E.push(FR(ps[i],ps[(i+1)%n],sg));
   for(let i=0;i<n;i++)if(E[i].L>0.05)addSeg(ps[i][0],ps[i][1],ps[(i+1)%n][0],ps[(i+1)%n][1],'b');
   // per floor offsets
   const off=(e,k)=>{let d=[0,0,null];if(k>0&&front.has(e)){d=[0,cfg.dep||0,cfg.rail];if(cfg.setTop&&k===lv-1)d=[-cfg.setTop,cfg.dep||0,cfg.rail]}if(cfg.off&&front.has(e)&&k>0)d=cfg.off(e,k,d);return d};
   const gfMatT=cfg.gfMat==='copper'?TM.metal:cfg.gfMat==='marble'?TM.marbleW:cfg.gfMat==='stone'?TM.ashlar:TM.plasterW,gfMatC=cfg.gfMat==='copper'?H('#93573a'):cfg.gfMat==='marble'?H('#e6e2d8'):cfg.gfMat==='stone'?H('#d9c7a6'):wallC;
-  const shopsBy={};for(const s of shopsOf(b))(shopsBy[s[0]]=shopsBy[s[0]]||[]).push(s);
+  const shopsBy={};for(const s of shopsOf(b)){const e=remap(s[0],s[1]);(shopsBy[e]=shopsBy[e]||[]).push(s)}
   // ---------- ground floor ----------
   for(let i=0;i<n;i++){const f=E[i];if(f.L<0.05)continue;const isF=front.has(i);
     // plinth from the lowest terrain to the ground-floor level
@@ -412,9 +501,9 @@ function buildBlock(fp){const b=fp.b,id=b[11]&&b[11].id,cfg=CFG[id];if(!cfg)retu
       const a=W[i],c=W[j],ra=Rr[i],rc=Rr[j];const Ap=[a[0],ys,a[1]],Cp=[c[0],ys,c[1]],RA=[ra[0],ys,ra[1]],RC=[rc[0],ys,rc[1]];
       O.hq(Ap,Cp,RC,RA,[a[0],a[1]],[c[0],c[1]],[rc[0],rc[1]],[ra[0],ra[1]],H('#d9d4ca'),RECT[TM.marble],0,false);
       O.hq([a[0],ys-0.2,a[1]],[c[0],ys-0.2,c[1]],[rc[0],ys-0.2,rc[1]],[ra[0],ys-0.2,ra[1]],[0,0],[1,0],[1,1],[0,1],shade(wallC,0.78),RECT[TM.plaster],0,true);
-      const fr=FR(ra,rc,sg);if(fr.L>0.05){fq(O,fr,0,fr.L,ys-0.2,ys+0.04,0.0,MARBLE,TM.marble);railing(fr,0,fr.L,ys+0.04,o[2],cfg,-0.06)}
+      const fr=FR(ra,rc,sg);if(fr.L>0.05){fq(O,fr,0,fr.L,ys-0.2,ys+0.04,0.0,cfg.slabEdge?H(cfg.slabEdge):MARBLE,cfg.slabEdge?TM.concrete:TM.marble);railing(fr,0,fr.L,ys+0.04,o[2],cfg,-0.06)}
       // returns of the railing / slab ends where the next/previous edge is not a balcony edge
-      for(const [p,q,dir] of[[a,ra,-1],[c,rc,1]]){const nb=dir<0?(i-1+n)%n:j;const on=off(nb,k);if(front.has(nb)&&on[1]-on[0]>=0.05)continue;const g=FR(p,q,sg);if(g.L<0.1)continue;
+      for(const [p,q,dir] of[[a,ra,-1],[c,rc,1]]){const nb=dir<0?(i-1+n)%n:j;const on=off(nb,k);if(front.has(nb)&&on[1]-on[0]>=0.05)continue;{const pa=ps[nb],pb=ps[(nb+1)%n];if(Math.hypot(pb[0]-pa[0],pb[1]-pa[1])<0.05&&o[0]<-1)continue}const g=FR(p,q,sg);if(g.L<0.1)continue;
         fq(O,g,0,g.L,ys-0.2,ys+0.04,0,MARBLE,TM.marble,null,0,1);fq(O,g,0,g.L,ys-0.2,ys+0.04,0,MARBLE,TM.marble,null,0,-1);railing(g,0,g.L,ys+0.04,o[2],cfg,0)}}
     // floor/terrace slab where this floor steps back from the one below (roof of the lower floor)
     prevOut=W}
@@ -441,6 +530,7 @@ function bays(f,y0,y1,k,cfg,seed,bal,wallC){const L=f.L;if(L<1.3){fq(O,f,0,L,y0,
       if(cfg.planters&&hf(seed+i*23+k)<0.6){const s=c+w/2+0.3;if(s<L-0.3){const p=P(f,s,(cfg.dep||1.3)-0.35);O.cyl(p[0],y0,p[1],0.22,0.18,0.42,8,H('#a0522d'),RECT[T.white],true);O.cyl(p[0],y0+0.42,p[1],0.32,0.1,0.6,7,H('#4d6b34'),RECT[T.hedge],true)}}}}
   wallHoles(O,f,0,L,y0,y1,0,holes,wallC,TM.plaster)}
 function railing(f,s0,s1,y,type,cfg,d){const L=s1-s0;if(L<0.05)return;
+  if(type==='parapet'){const c=H(cfg.parCol||'#6c6f72');fq(O,f,s0,s1,y,y+0.24,d+0.06,c,TM.concrete);fq(O,f,s0,s1,y,y+0.24,d-0.12,shade(c,0.9),TM.concrete,null,0,-1);hq(O,f,s0,s1,d-0.12,d+0.06,y+0.24,false,shade(c,1.08),TM.concrete);return}
   if(type==='masonry'){fq(O,f,s0,s1,y,y+0.95,d,H(cfg.wall),TM.plaster);fq(O,f,s0,s1,y,y+0.95,d-0.15,H(cfg.wall),TM.plaster,null,0,-1);hq(O,f,s0,s1,d-0.15,d+0.02,y+0.95,false,MARBLE,TM.marble);return}
   if(type==='glass'){fq(CUT,f,s0,s1,y+0.08,y+1.0,d,H('#bfd0d6'),T.glassR,[0,L,0,1]);bx(O,f,(s0+s1)/2,d,y+1.0,L,0.06,0.05,H('#b8bcbf'),T.white);return}
   if(type==='balus'){const bh=0.68;bx(O,f,(s0+s1)/2,d-0.02,y,L,0.24,0.12,MARBLE,TM.marble);const v=uvR(0,0,240,120);fq(CUT,f,s0,s1,y+0.12,y+0.12+bh,d-0.02,C1,T.jBalus,[0,L/0.6,v[2],v[3]]);

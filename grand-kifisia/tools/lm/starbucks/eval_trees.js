@@ -1,0 +1,4 @@
+(()=>{const out=[];const m=new THREE.Matrix4(),p=new THREE.Vector3(),q=new THREE.Quaternion(),sc=new THREE.Vector3();
+scene.traverse(o=>{if(!o.isInstancedMesh)return;const g=o.geometry;if(!g.boundingSphere)g.computeBoundingSphere();const r=g.boundingSphere.radius;
+ for(let i=0;i<o.count;i++){o.getMatrixAt(i,m);m.decompose(p,q,sc);if(p.x>146&&p.x<168&&p.z>50&&p.z<75&&sc.x>0.01)out.push([+p.x.toFixed(1),+p.z.toFixed(1),+(r*sc.x).toFixed(1),+(sc.y).toFixed(2),o.material&&o.material.name||'',o.name||''])}});
+const S=window.LM_STARBUCKS;return {inst:out.slice(0,60),n:out.length,SB:S&&{upper:S.upper,roof:S.roof,seats:S.seats,treesRemoved:S.treesRemoved,glass:!!S.glassMesh},LM:LM.built,owned:LM.owned&&LM.owned.starbucks,shops:(typeof BLD!=='undefined'&&BLD.shops||[]).filter(s=>s.b===426||s.special==='starbucks')}})()

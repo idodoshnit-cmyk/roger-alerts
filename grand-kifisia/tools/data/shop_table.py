@@ -58,6 +58,9 @@ for q in M['pois']:
     elif bay == 'plate': status = 'verified (%s), door plate (upper floor / office)' % how
     elif bay == 'building': status = 'verified (%s), sign over the building entrance' % how
     else: status = 'verified (%s), free-standing (%s)' % (how, bay)
+    if q.get('est'):     # A3 (2026-12-04): confirmed business whose address is not on the surveyed numbering -> built at an estimated position
+        status = 'ESTIMATED position (+-%.0f m), %s: %s' % (q.get('posErrM') or 0, {'shop': 'shopfront', 'directory': 'name on the building directory board', 'plate': 'door plate', 'building': 'sign over the building entrance'}.get(bay, bay), q['est'].split(' -> ')[-1])
+    elif q.get('why') and bay in ('directory',) and 'nearest building' in q.get('why', ''): status += ' — ' + q['why']
     rows.append((st, hn(q.get('number')), q['name'] or q['cat'], '%s %s' % (LAT[st], q.get('number') or ''), src,
                  '%.1f, %.1f' % (q['fx'], q['fz']) if q.get('fx') is not None else '-', '%.1f, %.1f' % (q['x'], q['z']), '%.1f' % d if d is not None else '', status))
     for dup in q.get('dups', []):

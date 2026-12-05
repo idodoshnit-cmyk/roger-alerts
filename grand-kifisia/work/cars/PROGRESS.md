@@ -51,3 +51,8 @@
   Running tt2 (ttest traffic watch + beauty shots) on copy -> then integrate 70 + shared taxi edit in MAIN.
 - [13:40] Proportions pass in copy (work/cars/exp for the viewer, copied into gk3 copy): hatch/sedan/exec/suv/suvL windscreen base moved back (longer bonnet, more raked screen, B-pillar moved), seats moved. Offline side-profile plotter work/cars/tools/prof (prof.js + plot.py). Browser queue very slow (load 19).
 - [14:10] exp only (not yet in gk3 copy): leanEnds() shear (front fascia leans back 0.32, tail 0.14; normals fixed), longer tapered headlight wrap, crossover re-profiled (higher belt, sloping roof, raked tailgate, wider D-pillar). Viewed a_*.png (s7v): proportions OK, fronts flat -> lean. Queue: q1 (tt2 + p2 on copy) then q2 viewer b on exp.
+- [session 8, 22:05 4 Dec] Resumed after 10 days. NEW ORDERS 2026-12-04 22:00: cars = MASTER_CHECKLIST E1 (driving simple/smooth, scripted drive Kifisias Ave +
+  loop junction->Platanos->station never stuck/crash, chase cam look-ahead, touch steer stick + analog gas/brake) + E2 (traffic never blocks: overtake/go round,
+  unstick/despawn after 5 s, never spawn in view/<40 m/in junctions, 5-min soak log) + E3 (>=4 exotics). Main unchanged for my files since 21 Nov.
+  Copy: 70_vehicles s6 work unintegrated; exp/js/70_vehicles.js (lean ends) never viewed. PLAN: sync copy -> E2 traffic rewrite + soak tool -> E1 driving assists
+  (road-follow assist, auto-brake before walls, analog pedals) + drive-loop test -> integrate each -> then vehicle models (exp) after a viewer check.

@@ -1002,6 +1002,55 @@ if CENSUS:
     BUILDING_CATS = {'school', 'kindergarten', 'hotel', 'church', 'museum', 'cinema', 'theatre', 'mall', 'police', 'bowling'}
     def _unbuilt(c, p, why):
         CS_UNBUILT.append(dict(id=c.get('id'), name=c.get('name'), street=c.get('street'), number=c.get('number'), tier=c.get('tier'), x=r2(p[0]), z=r2(p[1]), why=why)); cs_stats['unbuilt:' + why.split(' (')[0]] += 1
+    def _prov(s_):
+        s_ = str(s_)
+        if s_.startswith('overture:'):
+            m_ = re.search(r'\(([^)]*)\)$', s_); sub_ = (m_.group(1) if m_ else 'overture').lower()
+            return 'fsq' if 'foursquare' in sub_ else 'overture-' + sub_
+        return s_.split(':')[0]
+    _PH = collections.defaultdict(list)
+    for c_ in CENSUS.get('places', []):
+        if c_.get('phone'): _PH[re.sub(r'\D', '', str(c_['phone']))[-10:]].append(c_)
+    def _providers(c):
+        """-> (set of independent providers, newest lastSeen) of a census entry, pooled with same-phone entries on the same street within 40 m
+        (e.g. 'Κομμωτήριο Νικητόπουλος' Μιλτιάδου 10 (vrisko) = 'Νικόλας Mens Hairsalon' Μιλτιάδου (Foursquare 2020): one barber shop)"""
+        S_ = {_prov(x) for x in (c.get('sources') or [])}; ls_ = c.get('lastSeen') or 0
+        ph_ = re.sub(r'\D', '', str(c.get('phone') or ''))[-10:]
+        if ph_:
+            for o_ in _PH.get(ph_, []):
+                if o_ is c or not o_.get('street') or snorm(o_['street']) != snorm(c.get('street') or ''): continue
+                try:
+                    if math.dist((float(o_['x']), float(o_['z'])), (float(c['x']), float(c['z']))) > 40: continue
+                except Exception: continue
+                S_ |= {_prov(x) for x in (o_.get('sources') or [])}; ls_ = max(ls_, o_.get('lastSeen') or 0)
+                if o_.get('open') is False or o_.get('tier') == 'X': return (set(), 0)
+        return (S_, ls_)
+    def _tierA_estimate(c, p, why0):
+        """MASTER_CHECKLIST A3 'every real business has a sign' (OWNER_BRIEF 19): a tier-A census entry (confirmed by the census: OSM survey, web-verified
+        or two fresh independent listings) whose address cannot be verified on the surveyed OSM numbering is still built, at an ESTIMATED position:
+        the research-census address model (exact/interpolated number on that street, error <= 25 m, within 80 m of the listing) else the listing itself;
+        side of its street from the learnt house-number parity, else the side the point lies on.  The reason is kept in POI field 'est'."""
+        n_ = hn(c.get('number')); pe = p; how = 'listing'; err = max(12.0, float(c.get('posErrM') or 12))
+        if CAM is not None and n_ is not None and c.get('street'):
+            try: cg = CAM.geocode(c['street'], n_)
+            except Exception: cg = None
+            rs0_ = street_roads(c['street'])
+            far_ = min((r['ls'].distance(Point(p)) for r in rs0_), default=1e9) > 30      # the listing is not even on its addressed street
+            if cg and ((str(cg.get('how', '')).startswith(('exact', 'interp')) and float(cg.get('errM', 99)) <= 25 and math.dist((cg['x'], cg['z']), p) <= 80)
+                       or (far_ and float(cg.get('errM', 99)) <= 35 and min((r['ls'].distance(Point(cg['x'], cg['z'])) for r in rs0_), default=1e9) < 30)):
+                pe = (float(cg['x']), float(cg['z'])); how = 'address-model'; err = max(8.0, float(cg['errM']))
+        road = side = None
+        rs_ = street_roads(c.get('street')) if c.get('street') else []
+        dst = min((r['ls'].distance(Point(pe)) for r in rs_), default=1e9)
+        if dst < 30:
+            so = side_of(c['street'], pe, 30)
+            if so:
+                road = so[1]; ps_ = PARITY.get((so[1], n_ % 2)) if n_ is not None else None
+                side = ps_ if ps_ is not None else (so[0] if dst > 2.5 else None)
+        pv_ = _providers(c)
+        conf_txt = 'tier A (census-confirmed business)' if c.get('tier') == 'A' else 'tier B listed by %d independent providers (%s)' % (len(pv_[0]), ', '.join(sorted(pv_[0])))
+        why = why0 + ' -> %s: built at an ESTIMATED position (%s, +-%.0f m)' % (conf_txt, 'address model' if how == 'address-model' else 'listing coordinate', err)
+        return dict(p=pe, method='estimate', road=road, side=side, how=how, err=round(err, 1), why=why)
     for c in CENSUS.get('places', []):
         try:
             if c.get('lat') is not None and c.get('lon') is not None: p = P(float(c['lat']), float(c['lon']))
@@ -1016,6 +1065,11 @@ if CENSUS:
         if hit is None and n:
             for nb, q in allp:
                 if same_place(n, nb, math.dist(p, q['p'])): hit = q; break
+            if hit is None:     # short OSM name that is the first word of the listing name, e.g. OSM 'UÉ' = census 'UÈ! Pizza Bar' (same corner)
+                n0_ = re.split(r'[^a-z0-9]+', strip_acc(translit(c.get('name') or '').lower()).strip(' !.,'))
+                n0_ = next((t for t in n0_ if t), '')
+                for nb, q in allp:
+                    if nb and 2 <= len(nb) <= 4 and nb == n0_ and math.dist(p, q['p']) < 30: hit = q; break
             if hit is None:
                 k = special_of(c.get('name') or '', p, 90)
                 if k: hit = next(q for q in pois if q.get('special') == k)
@@ -1029,9 +1083,22 @@ if CENSUS:
             continue
         if c.get('open') is False or c.get('tier') == 'X': cs_stats['closed'] += 1; continue
         if c.get('tier') not in ('A', 'B'): cs_stats['tierC_not_built'] += 1; continue
-        if not c.get('street') or hn(c.get('number')) is None: _unbuilt(c, p, 'no house number'); continue
-        g = geocode(c['street'], c['number'], p)
-        if g is not None and math.dist(g['p'], p) > 35: _unbuilt(c, p, 'listing position %.0f m from its address' % math.dist(g['p'], p)); continue
+        est_ = None; prov_ = _providers(c)
+        # A3 "every real business has a sign": confirmed = tier A, or tier B listed by >= 2 independent providers (e.g. Foursquare + vrisko.gr,
+        # Foursquare + Overture/Meta; same-phone listings on the same street pooled) with a listing seen since 2019 or a current vrisko.gr entry
+        own_ = {_prov(x) for x in (c.get('sources') or [])}
+        conf_ = c.get('tier') == 'A' or ((len(own_) >= 2 or ('vrisko' in own_ and len(prov_[0]) >= 2)) and (prov_[1] >= 2019 or 'vrisko' in prov_[0]))
+        if c.get('tier') != 'A' and (c.get('category') in ('atm',) or norm(c.get('name') or '') in ('katastima', 'shop', 'store', 'office', 'grafeio', 'atm', '')): conf_ = False
+        if conf_ and c.get('tier') != 'A': cs_stats['tierB_two_providers'] += 1
+        if not c.get('street') or hn(c.get('number')) is None:
+            if conf_: est_ = _tierA_estimate(c, p, 'no house number in the listings')
+            if est_ is None: _unbuilt(c, p, 'no house number'); continue
+            g = est_
+        else: g = geocode(c['street'], c['number'], p)
+        if est_ is None and g is not None and math.dist(g['p'], p) > 35:
+            if conf_: est_ = _tierA_estimate(c, p, 'listing position %.0f m from its surveyed address' % math.dist(g['p'], p))
+            if est_ is None: _unbuilt(c, p, 'listing position %.0f m from its address' % math.dist(g['p'], p)); continue
+            g = est_
         if g is None:
             # V3: no surveyed numbering around this number -> accepted only when the census confirms it (tier A = two fresh independent listings or a
             # web/official source) AND its position lies on its addressed street with an unambiguous side; built at that position on that side
@@ -1054,16 +1121,23 @@ if CENSUS:
                     so2 = side_of(c['street'], (cg['x'], cg['z']), 30)
                     if so2: so = so2; p = (cg['x'], cg['z']); cs_stats['censusmodel'] += 1
             if not (c.get('tier') == 'A' and multi and so):
-                _unbuilt(c, p, 'address not on surveyed numbering, not confirmed by two sources (%s %s)' % (c['street'], c['number'])); continue
-            g = dict(p=p, method='listings', road=so[1], side=so[0])
+                if conf_: est_ = _tierA_estimate(c, p, 'house number %s %s not on the surveyed OSM numbering' % (c['street'], c['number']))
+                if est_ is None: _unbuilt(c, p, 'address not on surveyed numbering, not confirmed by two sources (%s %s)' % (c['street'], c['number'])); continue
+                g = est_
+            else: g = dict(p=p, method='listings', road=so[1], side=so[0])
         cat = CAT_ALIAS.get(c.get('category') or '', c.get('category') or 'shop')
         mode = 'building' if cat in BUILDING_CATS else ('plate' if cat in PLATE_CATS or c.get('streetLevel') is False else 'shop')
         q = dict(id='cs:' + str(c.get('id')), src='census', cat=cat, tag='census=' + str(c.get('category')), mode=mode, p=g['p'], tier=c.get('tier'),
                  name=c.get('name') or c.get('nameLatin') or '', nameLatin=c.get('nameLatin') or translit(c.get('name') or ''), posErrM=4 if g['method'] == 'exact' else 8 if g['method'] == 'interp' else max(8, c.get('posErrM') or 12),
                  posMethod='address-' + g['method'], conf=c.get('confidence') if c.get('confidence') is not None else 0.5, census=c.get('id'),
-                 street=str(c['street']), number=str(c['number']), gside=(g['road'], g['side']), listingXZ=[r2(p[0]), r2(p[1])])
+                 street=str(c.get('street') or ''), number=str(c.get('number') or ''), gside=(g['road'], g['side']), listingXZ=[r2(p[0]), r2(p[1])])
         if c.get('sources'): q['datasets'] = c['sources'] if isinstance(c['sources'], list) else [c['sources']]
-        ab_ = addr_building(c['street'], c['number'], g['p'])
+        if est_ is not None:
+            q['posErrM'] = est_['err']; q['posMethod'] = 'estimate-' + est_['how']; q['est'] = est_['why']; cs_stats['tierA_estimated'] += 1
+            if est_['road'] is None: del q['gside']
+        if c.get('inside'): q['inside'] = 1
+        if conf_: q['confirmed'] = 1
+        ab_ = addr_building(c['street'], c['number'], g['p']) if c.get('street') else None
         if ab_ is not None: q['abld'] = ab_; cs_stats['at_addressed_building'] += 1
         pois.append(q); allp.append((n, q)); cs_stats['added_' + g['method']] += 1
     log('census:', dict(cs_stats))
@@ -1220,6 +1294,36 @@ def candidates(q, maxd=45.0):
             out.append((score, int(i), ei, u, Le, d))
     out.sort()
     return out
+def plate_on_address_street(q, maxd=35.0, only_b=None):
+    pt = Point(q['p']); best = None
+    for i in btree.query(pt.buffer(maxd)):
+        if int(i) in EXCL_CENSUS_B or (only_b is not None and int(i) != only_b): continue
+        b = out_b[int(i)]
+        for ei in range(len(b['coords'])):
+            if b['setb'][ei] < 0 or street_match(q, b, ei) <= 0: continue
+            a, c, nx, nz, Le = edge_geom(b, ei)
+            if Le < 2.2: continue
+            dx, dz = c[0] - a[0], c[1] - a[1]
+            u = max(0.0, min(1.0, ((q['p'][0] - a[0]) * dx + (q['p'][1] - a[1]) * dz) / (Le * Le)))
+            f = (a[0] + dx * u, a[1] + dz * u); d = math.dist(q['p'], f)
+            if d > maxd or crosses_street(q['p'], f): continue
+            if best is None or d < best[0]: best = (d, int(i), ei, u, Le, d)
+    return best
+def nearest_any_edge(q, maxd=30.0):
+    """last resort for a census-confirmed business with no facade of its street: the nearest edge of any building (not the single-tenant landmarks)"""
+    pt = Point(q['p']); out = []
+    for i in btree.query(pt.buffer(maxd)):
+        if int(i) in EXCL_CENSUS_B: continue
+        b = out_b[int(i)]
+        for ei in range(len(b['coords'])):
+            a, c, nx, nz, Le = edge_geom(b, ei)
+            if Le < 2.2: continue
+            dx, dz = c[0] - a[0], c[1] - a[1]
+            u = max(0.0, min(1.0, ((q['p'][0] - a[0]) * dx + (q['p'][1] - a[1]) * dz) / (Le * Le)))
+            d = math.dist(q['p'], (a[0] + dx * u, a[1] + dz * u))
+            if d <= maxd: out.append((d + (0 if b['setb'][ei] >= 0 else 3), int(i), ei, u, Le, d))
+    out.sort()
+    return out
 slots = collections.defaultdict(list)         # (bi, ei) -> POIs with a shopfront bay
 def minw(q): return BRAND[q['special']]['w'] if q.get('special') else MINW.get(q['cat'], 3.0)
 def maxw(q): return BRAND[q['special']]['w'] if q.get('special') else MAXW.get(q['cat'], 7.5)
@@ -1256,6 +1360,9 @@ for i in order:
     cand = candidates(q, 12.0 if q['src'] in ('osm', 'address') and not q.get('special') else 45.0)
     if not cand: cand = candidates(q, 25.0 if q['src'] in ('osm', 'address') and not q.get('special') else 90.0)
     if not cand and q['src'] in ('osm', 'address'): cand = candidates(q, 45.0)
+    if not cand and q['src'] == 'census' and q.get('confirmed'):      # A3: a confirmed business is never dropped: nearest facade within 30 m, as a plate / directory name
+        cand = [c_ for c_ in candidates({k_: v_ for k_, v_ in q.items() if k_ != 'gside'}, 30.0) if c_[1] not in EXCL_CENSUS_B] or nearest_any_edge(q, 30.0)
+        if cand: q['why'] = 'no facade of its street on the address side near the address -> name on the nearest building (directory)'; q['mode'] = 'plate'; q['_dir'] = 1
     if not cand:
         if q['src'] == 'census': q['bay'] = 'unbuilt'; q['why'] = 'no facade of its street on the address side near the address'; continue
         if q['src'] in ('osm', 'address'):     # no facade reachable without crossing a street: kept as a free-standing point (kiosk/park/station object), never moved
@@ -1267,13 +1374,19 @@ for i in order:
     if q['mode'] == 'shop':
         score, bi, ei, u, Le, d = cand[0]
         slots[(bi, ei)].append(q); q['_e'] = (bi, ei, u, Le, d); q['bay'] = 'shop'; continue
-    q['bay'] = 'plate' if q['mode'] == 'plate' else 'building'
+    q['bay'] = ('directory' if q.get('_dir') else 'plate') if q['mode'] == 'plate' else 'building'
     if 'own_b' in q:
         own = [c for c in cand if c[1] == q['own_b']]
         if own:   # whole-building POI: the longest street-facing edge among the nearest ones
             d0 = own[0][0]; own.sort(key=lambda c: (-(c[4] if c[0] < d0 + 12 else 0), c[0])); cand = own
     score, bi, ei, u, Le, d = cand[0]
     q['_e'] = (bi, ei, u, Le, d)
+    if q['bay'] == 'plate' and q.get('street') and street_match(q, out_b[bi], ei) <= 0:
+        # A5 (2026-12-04): an upper-floor business's door plate belongs at the entrance on the street of its ADDRESS (e.g. Brumel, Κολοκοτρώνη 1, inside the
+        # Φοίνικας arcade b33; Barber's & Co, Λεβίδου 16, upper floor inside the block): the nearest facade of its address street within 35 m, never across a main road
+        alt = plate_on_address_street(q, 45.0, only_b=bi)       # the same building only (the surveyed point says which building it is in)
+        if alt: q['_e'] = alt[1:]; q['why'] = 'upper-floor business: door plate at the entrance of its building on its address street %s (%.0f m from the surveyed point)' % (q['street'], alt[5])
+        else: q['why'] = 'upper-floor business: its building b%d has no facade on its address street %s; plate on the building\'s street face' % (bi, q['street'])
 # an edge with more surveyed shops than fit at 2.2 m each: the farthest-snapped ordinary ones go on the building directory board (same building, never moved)
 SQUEEZED = []
 for (bi, ei), items in slots.items():
@@ -1315,7 +1428,7 @@ for (bi, ei), items in slots.items():
 # second pass: census-only shops (verified address) take only frontage the surveyed shops left free, near their address
 CS_PLACED = 0; CS_DIR = 0
 for q in sorted(CENSUS_SHOPS, key=lambda q: (q['posErrM'], -q['conf'])):
-    cand = candidates(q, 15.0); done = False; reach = 12
+    cand = candidates(q, 25.0 if q.get('est') else 15.0); done = False; reach = 18 if q.get('est') else 12
     if q.get('abld') is not None:     # its address is a surveyed building's own address: that building only (street-facing edges of its street first)
         q_ = dict(q, force_b=q['abld']); fb = candidates(q_)
         cand = [c_ for c_ in fb if street_match(q, out_b[q['abld']], c_[2]) > 0]      # only facades on the street of its address; full -> directory of this building
@@ -1335,8 +1448,13 @@ for q in sorted(CENSUS_SHOPS, key=lambda q: (q['posErrM'], -q['conf'])):
         if best:
             q['_e'] = (bi, ei, u, Le, d); q['_bay'] = (best[1] - best[2] / 2, best[1] + best[2] / 2); q['bay'] = 'shop'
             slots[(bi, ei)].append(q); done = True; CS_PLACED += 1; break
+    if q.get('est'): cand = [c_ for c_ in cand if c_[1] not in EXCL_CENSUS_B]      # an estimated position never lands on a single-tenant landmark
     if not done and cand:          # verified address but its frontage is taken by surveyed shops: its name goes on the directory board of that building
         q['_e'] = cand[0][1:]; q['bay'] = 'directory'; q['why'] = 'frontage at its address occupied by OSM-surveyed shops -> building directory board'; CS_DIR += 1
+    elif not done and q.get('confirmed'):     # A3: confirmed business, no facade of its street on the address side: name on the nearest building's directory
+        c2 = [c_ for c_ in candidates({k_: v_ for k_, v_ in q.items() if k_ != 'gside'}, 30.0) if c_[1] not in EXCL_CENSUS_B] or nearest_any_edge(q, 30.0)
+        if c2: q['_e'] = c2[0][1:]; q['bay'] = 'directory'; q['why'] = 'no facade of its street on the address side within 15 m -> directory board of the nearest building'; CS_DIR += 1
+        else: q['bay'] = 'unbuilt'; q['why'] = 'no facade of its street on the address side within 15 m, no building within 30 m'
     elif not done:
         q['bay'] = 'unbuilt'; q['why'] = 'no facade of its street on the address side within 15 m'
 log('census-only shops built: %d of %d verified; %d on the building directory (no free frontage)' % (CS_PLACED, len(CENSUS_SHOPS), CS_DIR))
@@ -1401,6 +1519,65 @@ for (bi, ei), items in plates.items():
     for q, s in zip(items, ts):
         t = max(0.0, s) / Le; fx, fz = a[0] + (c[0] - a[0]) * t, a[1] + (c[1] - a[1]) * t
         q.update(t=round(t, 4), fx=r2(fx), fz=r2(fz), door=[r2(fx + nx * 1.2), r2(fz + nz * 1.2)])
+# A3 "every MAP.pois bay drawn": js/30_buildings.js / 32_facades.js stack at most 5 brass plates per spot (spot = edge + 0.5 m slot, after pushing the plate
+# out of a shop bay by 0.25 m) and silently drop the rest.  Emulate that grouping and give every overflow group of 5 its own spot: the nearest free wall
+# position on the same edge (outside shop bays, >= 0.5 m from other spots), else the nearest street-facing edge of the same building.
+PLATE_CAP = 5; PLATE_MOVED = 0
+_pb = collections.defaultdict(list)
+for q in pois:
+    if q.get('bay') in ('plate', 'directory') and q.get('b') is not None: _pb[q['b']].append(q)
+for bi, lst in _pb.items():
+    b = out_b[bi]; n_e = len(b['coords'])
+    occ = collections.defaultdict(list)
+    for q in pois:
+        if q.get('bay') == 'shop' and q.get('b') == bi:
+            L_ = edge_geom(b, q['e'])[4]; occ[q['e']].append((q['t'] * L_ - q['w'] / 2, q['t'] * L_ + q['w'] / 2))
+    def _push(ei, s_, L_):
+        s_ = min(max(s_, 0.3), L_ - 0.3)
+        for s0, s1 in occ[ei]:
+            if s0 - 0.25 < s_ < s1 + 0.25: s_ = s0 - 0.25 if s_ - s0 < s1 - s_ else s1 + 0.25
+        return min(max(s_, 0.25), L_ - 0.25)
+    groups = collections.defaultdict(list)
+    for q in lst:
+        L_ = edge_geom(b, q['e'])[4]; groups[(q['e'], round(_push(q['e'], q['t'] * L_, L_) * 2))].append(q)
+    used = set(groups)
+    for key, g in list(groups.items()):
+        if len(g) <= PLATE_CAP: continue
+        g.sort(key=lambda q: (0 if q['src'] in ('osm', 'address') else 1, q.get('posErrM') or 9, q['name']))
+        extra = g[PLATE_CAP:]
+        for k0 in range(0, len(extra), PLATE_CAP):
+            chunk = extra[k0:k0 + PLATE_CAP]; ei0 = key[0]; L0 = edge_geom(b, ei0)[4]; s_orig = chunk[0]['t'] * L0; best = None
+            for ei in [ei0] + sorted([e_ for e_ in range(n_e) if e_ != ei0 and b['setb'][e_] >= 0], key=lambda e_: math.dist(chunk[0]['p'], edge_geom(b, e_)[0])):
+                L_ = edge_geom(b, ei)[4]
+                if L_ < 1.2: continue
+                for k in range(int((L_ - 0.6) / 0.5) + 1):
+                    s_ = 0.3 + k * 0.5
+                    if abs(_push(ei, s_, L_) - s_) > 1e-6: continue
+                    kk = (ei, round(s_ * 2))
+                    if kk in used or (ei, kk[1] - 1) in used or (ei, kk[1] + 1) in used: continue
+                    dd = abs(s_ - s_orig) if ei == ei0 else 1000 + math.dist(chunk[0]['p'], edge_geom(b, ei)[0])
+                    if best is None or dd < best[0]: best = (dd, ei, s_, L_)
+                if best is not None and best[1] == ei0: break
+            if best is None:    # the street edge is full of shopfronts: the side walls next to its corners, if they face open ground (arcade / passage mouth)
+                for ei, ss_ in ((((ei0 + 1) % n_e), lambda L_: [0.6 + 0.5 * k for k in range(4)]), (((ei0 - 1) % n_e), lambda L_: [L_ - 0.6 - 0.5 * k for k in range(4)])):
+                    L_ = edge_geom(b, ei)[4]
+                    if L_ < 2.0: continue
+                    a, c, nx, nz, Le = edge_geom(b, ei)
+                    for s_ in ss_(L_):
+                        if not (0.3 <= s_ <= L_ - 0.3): continue
+                        kk = (ei, round(_push(ei, s_, L_) * 2))
+                        if kk in used or (ei, kk[1] - 1) in used or (ei, kk[1] + 1) in used: continue
+                        fp = Point(a[0] + (c[0] - a[0]) * s_ / Le + nx * 1.0, a[1] + (c[1] - a[1]) * s_ / Le + nz * 1.0)
+                        if any(bpolys[int(j)][0].contains(fp) for j in btree.query(fp)): continue
+                        best = (0, ei, _push(ei, s_, L_), L_); break
+                    if best is not None: break
+            if best is None: continue
+            _, ei, s_, L_ = best; used.add((ei, round(s_ * 2)))
+            a, c, nx, nz, Le = edge_geom(b, ei); t = s_ / Le; fx, fz = a[0] + (c[0] - a[0]) * t, a[1] + (c[1] - a[1]) * t
+            for q in chunk:
+                q.update(e=ei, t=round(t, 4), fx=r2(fx), fz=r2(fz), nx=round(nx, 3), nz=round(nz, 3), door=[r2(fx + nx * 1.2), r2(fz + nz * 1.2)]); PLATE_MOVED += 1
+                if b['fs'][ei] >= 0: q['facing'] = b['fs'][ei]
+log('plate spots over the renderer cap (%d): %d plates given an own spot' % (PLATE_CAP, PLATE_MOVED))
 UNBUILT_POIS = [q for q in pois if q.get('bay') == 'unbuilt']
 pois = [q for q in pois if q.get('bay') != 'unbuilt']
 bay_counts = collections.Counter(q.get('bay') for q in pois)
@@ -1856,7 +2033,7 @@ def poi_out(q):
     o = dict(id=q['id'], src=q['src'], cat=q['cat'], tag=q['tag'], name=q['name'], nameLatin=q['nameLatin'], x=r2(q['p'][0]), z=r2(q['p'][1]),
              focus=1 if fprep.contains(Point(q['p'])) else 0, play=1 if pprep.contains(Point(q['p'])) else 0, bay=q.get('bay', 'none'), posErrM=q['posErrM'], conf=q['conf'], bg=q['bg'], fg=q['fg'])
     for f_ in ('b', 'e', 't', 'w', 'fx', 'fz', 'nx', 'nz', 'door', 'snapM', 'facing', 'special', 'brand', 'cuisine', 'hours', 'street', 'number', 'level', 'phone', 'website', 'operator', 'outdoor',
-               'takeaway', 'ov_addr', 'posMethod', 'census', 'tier', 'osm', 'also', 'datasets', 'area_m2', 'sj', 'sjName', 'listingXZ', 'dups', 'formerName', 'branch'):
+               'takeaway', 'ov_addr', 'posMethod', 'census', 'tier', 'osm', 'also', 'datasets', 'area_m2', 'sj', 'sjName', 'listingXZ', 'dups', 'formerName', 'branch', 'est', 'inside', 'why', 'confirmed'):
         if q.get(f_) not in (None, '', []): o[f_] = q[f_]
     if 'overture' in q and q['src'] != 'overture': o['overture'] = q['overture']['id']
     return o

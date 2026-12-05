@@ -32,3 +32,34 @@ if missing:
     for p, why in missing: L.append(f"| {p['name']} | b{p['b']} | {why} |")
 txt = '\n'.join(L); print(txt)
 if out: open(out, 'w').write(txt + '\n')
+
+# ---- --all: MASTER_CHECKLIST A3 "every MAP.pois bay drawn" (shop / plate / directory / building), from tools/data/runtime_audit.js output ----
+# drawn = the POI id is in BLD.shops (renderer or a landmark module), or PLACED has a 'poi' entry with that id / that name within 40 m,
+#         or BLD.plates has that name on that building
+if '--all' in sys.argv and 'placedPoi' in D:
+    ids = {s.get('id') for s in D.get('signs', []) if s.get('id')}
+    pl_src = {p[3] for p in D['placedPoi'] if p[3]}
+    pl_name = collections_dd = {}
+    for x, z, nm, src in D['placedPoi']: pl_name.setdefault(nm, []).append((x, z))
+    plates = {(p['name'], p.get('b')) for p in D.get('plates', [])}
+    sig_name = {}
+    for s in D.get('signs', []): sig_name.setdefault(s['name'], []).append((s['x'], s['z']))
+    lmids = {p['id'] for p in D.get('landmarkPois', [])}
+    miss = []; tot = 0; byk = {}
+    for p in M['pois']:
+        if p.get('bay') not in ('shop', 'plate', 'directory', 'building'): continue
+        tot += 1; byk.setdefault(p['bay'], [0, 0]); byk[p['bay']][0] += 1
+        ok_ = p['id'] in ids or p['id'] in pl_src or (p['name'], p.get('b')) in plates
+        if not ok_:
+            for (x, z) in pl_name.get(p['name'], []) + sig_name.get(p['name'], []):
+                if math.hypot(x - (p.get('fx') or p['x']), z - (p.get('fz') or p['z'])) < 40: ok_ = True; break
+        if ok_: byk[p['bay']][1] += 1
+        else: miss.append(p)
+    L2 = ['\n## every MAP.pois bay (A3): %d of %d drawn; missing %d' % (tot - len(miss), tot, len(miss)),
+          'per bay kind (total, drawn): ' + ', '.join('%s %d/%d' % (k, v[1], v[0]) for k, v in byk.items())]
+    if miss:
+        L2.append('\n| POI | bay | building | landmark building? | source | x, z |\n|---|---|---|---|---|---|')
+        for p in sorted(miss, key=lambda p: (p.get('b') or -1, p['name'])):
+            L2.append('| %s | %s | b%s | %s | %s | %.1f, %.1f |' % (p['name'], p['bay'], p.get('b'), 'yes' if p['id'] in lmids else '', p['src'], p.get('fx') or p['x'], p.get('fz') or p['z']))
+    t2 = '\n'.join(L2); print(t2)
+    if out: open(out, 'a').write(t2 + '\n')

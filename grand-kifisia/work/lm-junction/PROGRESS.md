@@ -25,3 +25,12 @@
 - (step 8, Nov24 13:13 resumed after reboot) main unchanged since Nov21; run d started on work copy (regShop + Nidodileda not yet in main).
 - (step 8b 13:50) run d OK (0 errors, 22/23 bays drawn, all <=0.06 m except AB 6.2 m, UÉ 3.35 m (photo), Manolea missing (26-char truncated name)). Fixed in work: nmatch() prefix match, Mythos registered over whole edge, AB on its map bay + filmUnit() corner remainder. Run e (v6.json) next, then integrate.
 - (14:20) run e #1 died in browser queue (timeout 2400 too short; queue ~40 min). Rerun e started 14:20 with timeout 7000. junction.md got 'Shop bays' section. NEXT: check d/e shots ab/abW/abN/myth, compare_runtime on dump_e, integrate, ORDERS_DONE entry.
+- (step 9, Dec 4 22:10 resumed) Owner items 18/19 + MASTER_CHECKLIST: my lines = B1 (match_<n>.jpg ref|game for every ref photo: mythos_01/02/04), A3 (0 missing bays), C1 (junction viewpoint).
+  run e never ran. Synced work copy from main (syncwork, owned js/89a + tex/lm/junction). New tool tools/lm/junction/run3.js (per-view size/fov/hud:false/tod).
+  Run f queued 22:10 (v7.json: m01n/m01d/m02n/m04n match views 900x900 + spawn/ab/abN/paulC/se/ne/air/phone) -> dump_f.json, run_f.log.
+  NEXT: on run f OK -> compare_runtime, integrate (work 89a has regShop/Nidodileda/nmatch/filmUnit, main still Nov21), make match_1..3.jpg, then visual fixes.
+- (step 10, 22:35) run f OK (0 errors, 8 buildings, 17.3k tris); compare_runtime: 0 missing on my buildings (only UÉ 3.35 m deliberate, PAUL 0.34). INTEGRATED into main 22:35 (regShop/Nidodileda/nmatch/filmUnit).
+  Camera solve of mythos_01 (heater 2.25 m + enclosure + bollards): facade scale 70 px/m, cam 8.7 m out, h 1.49, f=610 px (hfov 73), principal row 581.
+  => Mythos front is ~5.45 m tall (row has ~5.5 m GF), arch 3.0 m span at s 2.85-5.85, two awnings (2.95-6.85, 6.85-10.1), balustrade only over the 2nd room, enclosures 2.97-5.35 / 6.55-9.85.
+  Draft v3 in work/lm-junction/draft/89a_lm_junction.js (+ mythos_block.js): new Mythos front/hall diorama/2nd room/terrace, b293 edge split (notch), gy from pavement, mezzanine bands, parapet rail. NOT yet tested.
+  NEXT: copy draft into work gk3, run g (v8.json: fixed m01 cam + hide minimap canvas + warm-up), fix, integrate, match images.

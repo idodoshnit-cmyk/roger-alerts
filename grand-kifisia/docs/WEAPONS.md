@@ -44,10 +44,17 @@ The items are added to that shop's own interior menu (`INTERIORS[key].menu`, ord
 - **Mission "Alsos Paintball"** (beacon by the range, €50 + bonus): the one place paint survives — a pop-up paintball field with 13 inflatable bunkers, 3 v 3 with loaner
   paint markers (projectiles with drag + drop, paint splats). Bots take cover, peek and shoot; hit = hands up, 10 s out. First to 8.
 
-## Controls
-- Touch: tap the **weapon slot** under the clock → weapon wheel. With a gun drawn the Punch button becomes **FIRE** (hold = aim + fire; drag on it to steer the aim),
-  plus **AIM** (toggle) and **R** (reload). Aim-assist (~4° cone) eases the camera onto the nearest valid person/target on touch.
-- Keyboard/mouse: **1–4** pick, **Q** next (Shift+Q previous), **R** reload, hold **right mouse** or **K** (toggle) to aim, **left click** or **J** to fire while a gun is drawn.
+## Controls (MASTER_CHECKLIST G4 "guns, accessible")
+- **Everybody carries a holstered pistol from the first second** (15 + 30 rounds; also given to old saves). More guns and ammunition: Fun Ocean Outdoors.
+- Touch: the gold **GUN** button (bottom right, left of SPRINT; pulses until the first draw) — **tap = draw / holster**, **hold = weapon wheel**.
+  With a gun drawn the Punch button becomes the **trigger** (hold = aim + fire; drag on it to steer the aim), plus **AIM** (toggle) and **R** (reload).
+  Aim-assist (~4° cone) eases the camera onto the nearest valid person/target on touch; it never locks onto a protected person. The weapon slot under the clock
+  shows the weapon and `magazine / reserve`; tapping it opens the wheel too.
+- Keyboard/mouse: **G** draw / holster, **X** weapon wheel, **1–4** pick, **Q** next (Shift+Q previous), **R** reload, hold **right mouse** or **K** (toggle) to aim,
+  **left click** or **J** to fire while a gun is drawn. The GUN button is shown above the key list as well (clickable).
+- Teaching: an onboarding hint (`ONB` step `gun` in 85_hud.js, right after "move" and "look") — "You carry a pistol. Tap GUN to draw it"; on the first draw a
+  short card explains trigger / aim / reload / wheel and the rules (closes after 12 s, 4 shots, a tap or holstering; `SAVE.flags.wpnTut`).
+- When weapons are blocked (inside a shop, near the school, a mission) the GUN button is greyed with a red no-sign and a tap says why.
 
 ## Public API (globals)
 | name | meaning |
@@ -57,18 +64,18 @@ The items are added to that shop's own interior menu (`INTERIORS[key].menu`, ord
 | `weaponBlock()` | `null` when weapons are allowed, else `'indoors'|'car'|'school'|'mission'|'talk'|'ball'|'busy'` |
 | `nearSchool(x,z)` | inside ISA or within 150 m of it |
 | `wProtected(npc)` | true for anybody who may never be targeted |
-| `wGive(id, quiet)`, `wSelect(id)`, `wAddAmmo(n, id?)`, `wReload()` | inventory |
+| `wGive(id, quiet)`, `wSelect(id)`, `wAddAmmo(n, id?)`, `wReload()`, `wDraw()` (GUN button: draw last gun / holster), `wWheel(on)` | inventory |
 | `wHeat(v)`, `wStars()` | wanted level |
 | `WRANGE.start()`, `WRANGE.stop()`, `WRANGE.on`, `WRANGE.score` | the shooting range |
 | events | `gameEvent('shotHit',{npc})`, `'paintHit'`, `'rangeStart'`, `'rangeEnd' {score,prize,best,why}`; purchases use tags `w:pistol|w:smg|w:rifle|w:ammo_pistol|w:ammo_smg|w:ammo_rifle` on the normal `buy` event |
-| save | `SAVE.flags.wpn = {owned, ammo, cur, fines, best}` |
+| save | `SAVE.flags.wpn = {owned, ammo, cur, last, drawn, fines, best}`, `SAVE.flags.wpnTut` |
 | test hook | `window.__wpn` (always present) |
 Missions may set `noWeapons:true`, or lend a weapon with `WPN.loan = {id, ammo:{mag, res:-1}, col?}` (clear it in cleanup).
 
 ## Hooks used (all feature-detected)
 `FRAME_HOOKS`, `setAimMode`, `aimRay`, `weaponsAllowed`, `hudWeapon`, `onGame('buy')` (sets `d.eat=false` for weapon items), `INTERIORS[key].menu`, `INTER`, `say/dlgPick/dlgClose`,
 `addMoney/spend`, `banner/toast/objective/hudTimer/subtitle`, `MISSIONS`, `placePlayer`, `lookBy`; characters: `Ped`, `randomLook`, `isProtected`, `npcReact` (when present),
-`ACTIONS.aim_pistol/hold_pistol/aim_rifle/hold_rifle/hands_up/crouch`, `person.setCarry/setProp/handWorld/aimPitch/bonePos`, NPC knockdown fields (`state='down'`, `timer`, `panic`, `play('lie')`).
+`ACTIONS.aim_pistol/hold_pistol/aim_rifle/hold_rifle/hands_up/crouch`, `person.setCarry(name,{noProp:true})/setProp/handWorld/aimPitch/bonePos/fire()/reload()` (recoil and reload gestures), `ONB` (onboarding hints), NPC knockdown fields (`state='down'`, `timer`, `panic`, `play('lie')`).
 `registerAction()` exists in 80_player.js but nothing builds its buttons (`xactBuild` is not defined in main), so this module builds its own buttons, wheel and reticle (CSS injected from the JS).
 
 ## Known gaps

@@ -132,7 +132,7 @@ async function boot(){try{
   await tick();setLoad(0.8,'Uploading to the graphics card…');{const im=sgx.getImageData(0,0,SG,SG),d=im.data;for(let i=3;i<d.length;i+=4)if(d[i]===255)d[i]=128;sgx.putImageData(im,0,0)}signTex.needsUpdate=true;finalize();buildMapCanvas();
   await tick();setLoad(0.88,'Parking cars, starting the trains…');makeClips();initCars();buildTrain();
   const tcol=['#d9d9d9','#1e1e1e','#7a0f16','#284b7a','#5b6b5e','#e8e2d4','#3a3f47','#8d99ae','#ffffff','#9aa0a6','#2f4f6f','#b8b0a0'];const types=['hatch','hatch','hatch','sedan','suv','hatch','sedan'];
-  const P=MAP.key.platanos;MAP.parked.forEach((p,i)=>{const x=p[0]/10,z=p[1]/10;const nearPl=Math.hypot(x-P[0],z-P[1])<45;const ty=nearPl&&i%9===0?'taxi':(hf(i*7)<0.04?'van':types[i%types.length]);addCar(ty,x,z,p[2]===undefined?0:Math.PI/2-p[2],ty==='taxi'?'#f2c200':(ty==='van'?'#f2f2f0':tcol[i%tcol.length]),'parked')});
+  const P=MAP.key.platanos;MAP.parked.forEach((p,i)=>{const x=p[0]/10,z=p[1]/10;const nearPl=Math.hypot(x-P[0],z-P[1])<45;const ty=nearPl&&i%2===0?'taxi':(hf(i*7)<0.04?'van':types[i%types.length]);addCar(ty,x,z,p[2]===undefined?0:Math.PI/2-p[2],ty==='taxi'?'#f2c200':(ty==='van'?'#f2f2f0':tcol[i%tcol.length]),'parked')});
   for(const t in carMeshes)if(carMeshes[t].n)carMeshes[t].cdirty=true;/* data: skip car types with no instance (instanceColor is null) */
   await tick();setLoad(0.94,'Filling the streets with people…');
   setLoad(0.95,'Bringing the people of Kifisia to life…');try{await loadReal()}catch(e){console.warn('realistic people unavailable',e)}

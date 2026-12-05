@@ -2,10 +2,10 @@
 // usage: node tools/tex/mshot.js <prefix> '<views json>|file' [WxH] [low|medium|high|auto] [nohud] [noaa]
 // It waits for rendered FRAMES instead of wall-clock time, so it stays correct when the shared machine is slow (SwiftShader can need seconds per frame).
 const {launch,ROOT}=require('../harness');const fs=require('fs'),path=require('path');
-(async()=>{const prefix=process.argv[2]||'m';let views=process.argv[3]||'[{"name":"start"}]';if(fs.existsSync(views))views=fs.readFileSync(views,'utf8');views=JSON.parse(views);const [W,H]=(process.argv[4]||'900x420').split('x').map(Number);const q=process.argv[5],nohud=process.argv.includes('nohud'),noaa=process.argv.includes('noaa');
+(async()=>{const prefix=process.argv[2]||'m';let views=process.argv[3]||'[{"name":"start"}]';if(fs.existsSync(views))views=fs.readFileSync(views,'utf8');views=JSON.parse(views);const [W,H]=(process.argv[4]||'900x420').split('x').map(Number);const q=process.argv[5],nohud=process.argv.includes('nohud'),noaa=process.argv.includes('noaa'),phone=process.argv.includes('phone');
   const t00=Date.now();const h=await launch({width:W,height:H});const page=h.page;page.setDefaultTimeout(600000);console.log('browser slot after',((Date.now()-t00)/1000).toFixed(0)+'s');
   try{
-    if((q&&q!=='auto')||noaa){await page.evaluate(([q,noaa])=>{const s={fps:false};if(q&&q!=='auto')s.q=q;if(noaa)s.aa=false;localStorage.setItem('gk2_settings',JSON.stringify(s))},[q,noaa]);await page.reload()}
+    if((q&&q!=='auto')||noaa||phone){await page.evaluate(([q,noaa,phone])=>{const s={fps:false};if(q&&q!=='auto')s.q=q;if(noaa)s.aa=false;if(phone)s.phone=true;localStorage.setItem('gk2_settings',JSON.stringify(s))},[q,noaa,phone]);await page.reload()}
     const secs=await h.waitReady(900000);console.log('loaded in',secs.toFixed(1)+'s');for(const l of h.logs.filter(l=>l.startsWith('[load]')&&!/undefined/.test(l)))console.log(' ',l);
     await page.evaluate(()=>{window.__fc=0;const f=()=>{window.__fc++;requestAnimationFrame(f)};requestAnimationFrame(f);document.getElementById('play').click()});
     const frames=async n=>{const f0=await page.evaluate(()=>window.__fc);await page.waitForFunction(([f0,n])=>window.__fc>=f0+n,[f0,n],{timeout:600000,polling:250})};

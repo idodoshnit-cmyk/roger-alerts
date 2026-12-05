@@ -29,10 +29,12 @@ const WZONE={x:-336,z:-56,ang:0.26,r:30};
 /* ============================== STATE ============================== */
 const WPN={ready:false,cur:'fists',owned:{fists:1},ammo:{},holster:null,aiming:false,fireDown:false,fireEdge:false,aimDown:false,aimLatch:false,lastFire:-9,cool:0,reload:0,
   col:0,bloom:0,still:0,mis:0,misT:0,guard:null,fines:0,lastFine:-1e9,shots:0,hits:0,loan:null,outT:0,target:null,prot:null,simT:0,msgT:{},wheel:false,gun:{},muz:new THREE.Vector3(),
-  aimP:new THREE.Vector3()};
-function wSave(){try{if(typeof SAVE==='undefined')return;SAVE.flags=SAVE.flags||{};const a={};for(const k in WPN.ammo)a[k]=[WPN.ammo[k].mag,WPN.ammo[k].res];SAVE.flags.wpn={owned:WPN.owned,ammo:a,cur:WPN.cur,fines:WPN.fines,best:WPN.best||0}}catch(e){}}
+  aimP:new THREE.Vector3(),last:'pistol',drawn:0};
+function wSave(){try{if(typeof SAVE==='undefined')return;SAVE.flags=SAVE.flags||{};const a={};for(const k in WPN.ammo)a[k]=[WPN.ammo[k].mag,WPN.ammo[k].res];SAVE.flags.wpn={owned:WPN.owned,ammo:a,cur:WPN.cur,last:WPN.last,drawn:WPN.drawn,fines:WPN.fines,best:WPN.best||0}}catch(e){}}
 function wLoad(){try{const s=typeof SAVE!=='undefined'&&SAVE.flags&&SAVE.flags.wpn;if(!s)return;Object.assign(WPN.owned,s.owned||{});for(const k in s.ammo||{})WPN.ammo[k]={mag:s.ammo[k][0],res:s.ammo[k][1]};
-  if(s.cur&&WPN.owned[s.cur])WPN.cur=s.cur;WPN.fines=s.fines||0;WPN.best=s.best||0}catch(e){}}
+  if(s.cur&&WPN.owned[s.cur])WPN.cur=s.cur;if(s.last&&WDEF[s.last])WPN.last=s.last;WPN.fines=s.fines||0;WPN.best=s.best||0;WPN.drawn=s.drawn||0}catch(e){}}
+/* G4: everybody carries a holstered pistol from the first second of the game (a full magazine + 30 rounds) */
+function wStarter(){if(!WPN.owned.pistol){WPN.owned.pistol=1;WPN.ammo.pistol={mag:WDEF.pistol.mag,res:30}}else if(!WPN.ammo.pistol)WPN.ammo.pistol={mag:WDEF.pistol.mag,res:30}}
 function wGive(id,quiet){const D=WDEF[id];if(!D)return;const had=!!WPN.owned[id];WPN.owned[id]=1;if(!WPN.ammo[id])WPN.ammo[id]={mag:D.mag,res:D.start<0?-1:Math.max(0,D.start-D.mag)};
   else if(!had){WPN.ammo[id].mag=D.mag}wSelect(id,true);wSave();if(!quiet)wToast(D.name+' — tap the weapon slot (or 1–4) to switch.','star')}
 function wAddAmmo(n,id){const ids=id?[id]:['pistol','smg','rifle'];let ok=false;for(const k of ids){if(!WPN.owned[k])continue;const A=WPN.ammo[k];if(A&&A.res>=0){A.res+=n;ok=true}}wSave();return ok}
@@ -66,7 +68,7 @@ function wNoise(t0,dur,type,f,q,vol,f2){const ac=AC,s=ac.createBufferSource();s.
 function wTone(t0,dur,type,f,f2,vol){const ac=AC,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t0);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t0+dur);g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(vol,t0+0.005);g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);o.connect(g).connect(WA.out);o.start(t0);o.stop(t0+dur+0.02)}
 /* k: pop|rifle|water|splat|splash|thud|click|reload|ding|buzz|whistle|hitme; d = distance in metres from the listener */
 function wSnd(k,d){const ac=wAud();if(!ac)return;const t=ac.currentTime,a=d==null?1:clamp(6/(6+d*d*0.06),0,1);if(a<0.03)return;
-  if(k==='pop'||k==='rifle'){const r=k==='rifle';wNoise(t,0.05,'bandpass',r?2100:1700,0.9,0.22*a);wTone(t,0.07,'sine',r?170:140,55,0.18*a);wNoise(t+0.01,0.09,'highpass',3500,0.5,0.05*a)}
+  if(k==='pop'){const r=true;wNoise(t,0.05,'bandpass',r?2100:1700,0.9,0.22*a);wTone(t,0.07,'sine',r?170:140,55,0.18*a);wNoise(t+0.01,0.09,'highpass',3500,0.5,0.05*a)}
   else if(k==='water'){wNoise(t,0.09,'lowpass',2600,0.6,0.07*a,1400)}
   else if(k==='splat'){wNoise(t,0.11,'lowpass',1300,1.2,0.2*a,260);wTone(t,0.05,'triangle',220,90,0.06*a)}
   else if(k==='splash'){wNoise(t,0.14,'highpass',1800,0.4,0.05*a)}
@@ -84,6 +86,7 @@ function wSnd(k,d){const ac=wAud();if(!ac)return;const t=ac.currentTime,a=d==nul
   else if(k==='ric'){wNoise(t,0.04,'highpass',3000,0.6,0.08*a);if(Math.random()<0.5)wTone(t+0.01,0.22,'sine',2600+Math.random()*900,900,0.025*a)}
   else if(k==='casing'){wTone(t,0.05,'sine',4200+Math.random()*900,3900,0.025*a);wTone(t+0.07,0.04,'sine',3800,3600,0.012*a)}
   else if(k==='mag'){wTone(t,0.02,'square',900,500,0.05);wNoise(t+0.02,0.08,'bandpass',1400,1.2,0.06);wNoise(t+0.55,0.05,'lowpass',700,1,0.1);wTone(t+0.57,0.03,'square',700,400,0.05)}
+  else if(k==='holster'){wNoise(t,0.12,'bandpass',1200,0.7,0.05,600);wTone(t+0.1,0.02,'square',1300,700,0.04)}
   else if(k==='rack'){wNoise(t,0.04,'bandpass',2600,1.5,0.08);wNoise(t+0.12,0.05,'bandpass',1900,1.5,0.1)}
   else if(k==='hitme'){wNoise(t,0.16,'lowpass',900,1,0.25,200);wTone(t,0.12,'sine',90,45,0.2)}}
 
@@ -366,7 +369,18 @@ function wShot(D,M,dir){const L=D.range;const people=wPeople();let hit=null,hp=n
   wSnd(metal?'ric':'impact',cd);if(!wInZone(px,pz)&&metal)wHeat(5);return hit}
 /* a person is hit: knocked down (no blood, no injury shown), stays down a few seconds, gets up and runs */
 const W_SCREAM=['Run!','Gun!','Oh my God!','Get down!','Help!','Police!','Everybody run!'];
+/* a STANDING person of the street pool (chatting, waiting at a stop, window-shopping) becomes a walker for the knockdown → get up → flee sequence of 75_npc.js;
+   they go back to the pool once out of sight (wPoolTick). Seated people and staff with a fixed place only flinch (npcReact). */
+function wNearestWalk(x,z){if(typeof ROADS==='undefined'||typeof pedOK!=='function')return null;let best=null;for(let ri=0;ri<ROADS.length;ri++){const r=ROADS[ri];if(!r||!r.ps||!r.cum||!pedOK(r))continue;const ps=r.ps,c=r.cum;
+    for(let i=1;i<ps.length;i++){const a=ps[i-1],b=ps[i],dx=b[0]-a[0],dz=b[1]-a[1],L2=dx*dx+dz*dz||1e-9,u=clamp(((x-a[0])*dx+(z-a[1])*dz)/L2,0,1),ex=a[0]+dx*u-x,ez=a[1]+dz*u-z,d=ex*ex+ez*ez;if(!best||d<best.d)best={ri,s:c[i-1]+(c[i]-c[i-1])*u,d}}}return best}
+function wToWalker(n){try{if(!n.static||n.fixed||n.cast||n.protected||typeof STREET==='undefined'||!STREET.pool||typeof roadPos!=='function'||typeof walkOff!=='function')return false;const h=n.h,a=h.act&&h.act.def;if(a&&(a.seat||a.flat))return false;
+  const k=STREET.pool.indexOf(n);if(k<0)return false;const b=wNearestWalk(n.x,n.z);if(!b||b.d>30*30)return false;const r=ROADS[b.ri];const a1=roadPos(r,b.s,walkOff(r,1)),a2=roadPos(r,b.s,walkOff(r,-1));
+  const side=(a1.x-n.x)**2+(a1.z-n.z)**2<=(a2.x-n.x)**2+(a2.z-n.z)**2?1:-1;if(typeof freeSpot==='function')freeSpot(n);STREET.pool.splice(k,1);
+  Object.assign(n,{static:null,spot:null,group:null,ri:b.ri,s:b.s,side,dir:Math.random()<0.5?1:-1,cross:null,lat:0,vx:0,vz:0,sp:0,wPool:true});if(h.setCarry)h.setCarry(null);if(h.lookAt)h.lookAt(null);h.talking=false;return true}catch(e){console.warn('wToWalker',e);return false}}
+function wPoolTick(){if(typeof STREET==='undefined'||!STREET.pool)return;for(const n of NPCS){if(!n.wPool||n.state==='down'||n.state==='getup')continue;const d=Math.hypot(n.x-player.x,n.z-player.z);
+    if(d>125||(!n.h.root.visible&&d>60)){n.wPool=false;Object.assign(n,{static:'idle',state:'still',spot:null,panic:0,cross:null});n.h.root.visible=false;STREET.pool.push(n)}}}
 function wKnock(n,px,pz){if(wProtected(n))return;const cd=Math.hypot(px-camera.position.x,pz-camera.position.z);wSnd('thud',cd);WPN.hits++;wHitMarker();
+  if(n.static&&n.state!=='down')wToWalker(n);
   if(!n.static&&n.state!=='down'){n.state='down';n.timer=3.2+Math.random()*1.8;n.panic=9;if(n.h.play)n.h.play('lie');n.wDown=WPN.simT}
   else if(typeof npcReact==='function')npcReact(n,'hit',player.x,player.z);else n.panic=Math.max(n.panic||0,6);
   if(!wInZone(px,pz))wHeat(40);if(typeof STATS!=='undefined')STATS.knocked=(STATS.knocked||0)+1;if(typeof gameEvent==='function')gameEvent('shotHit',{npc:n})}
@@ -429,9 +443,13 @@ function wGuardPay(){const g=WPN.guard;if(!g||g.state==='leave')return;if(typeof
 function wGuardEnd(lost){const g=WPN.guard;if(!g)return;try{g.h.dispose()}catch(e){if(g.h.root.parent)g.h.root.parent.remove(g.h.root)}WPN.guard=null;if(lost){WPN.mis=40;wToast('You lost the police — for now.','info')}}
 
 /* ============================== PLAYER: equip, pose, aim, fire ============================== */
-function wSelect(id,quiet){if(!WDEF[id]||!WPN.owned[id])return false;if(WPN.loan)return false;if(WPN.cur===id)return true;WPN.cur=id;WPN.reload=0;WPN.cool=0.25;if(!quiet&&id!=='fists')wSnd('rack');wSave();wHud(true);return true}
+function wSelect(id,quiet){if(!WDEF[id]||!WPN.owned[id])return false;if(WPN.loan)return false;if(WPN.cur===id)return true;WPN.cur=id;if(id!=='fists'){WPN.last=id;if(WPN.drawn++===0)setTimeout(wTutShow,350)}WPN.reload=0;WPN.cool=0.25;if(!quiet&&id!=='fists')wSnd('rack');wSave();wHud(true);return true}
+/* the GUN button / G key: draw the last gun (the pistol at first) or put it away */
+function wDraw(){if(WPN.loan)return;if(wArmed()){wSelect('fists',true);wSnd('holster');wHud(true);return}const b=weaponBlock();
+  if(b){const m=W_BLOCKMSG[b]||(b==='car'?'Not while driving.':'Not right now.');wToast(m,'info');return}
+  const id=WPN.owned[WPN.last]&&WPN.last!=='fists'?WPN.last:WORDER.find(k=>k!=='fists'&&WPN.owned[k]);if(!id){wToast('No weapons yet — Fun Ocean Outdoors (Kifisias Ave 228) sells them.','info');return}wSelect(id)}
 function wCycle(dir){const own=WORDER.filter(k=>WPN.owned[k]);if(own.length<2){if(own.length<=1)wOnce('nogun',4,()=>wToast('No weapons yet — Fun Ocean Outdoors on Kifisias Ave (no. 228) sells them.','info'));return}let i=own.indexOf(WPN.cur);i=(i+(dir||1)+own.length)%own.length;wSelect(own[i])}
-function wReload(){const D=wDef(),A=wAmmo();if(D.id==='fists'||!A||WPN.reload>0)return;if(A.mag>=D.mag)return;if(A.res===0){wOnce('noammo',3,()=>wToast('Out of ammunition — Fun Ocean Outdoors (Kifisias 228) sells boxes.','info'));return}WPN.reload=D.reload;wSnd(D.speed?'reload':'mag')}
+function wReload(){const D=wDef(),A=wAmmo();if(D.id==='fists'||!A||WPN.reload>0)return;if(A.mag>=D.mag)return;if(A.res===0){wOnce('noammo',3,()=>wToast('Out of ammunition — Fun Ocean Outdoors (Kifisias 228) sells boxes.','info'));return}WPN.reload=D.reload;if(ph&&typeof ph.reload==='function'&&_WCarry){const d=ph.reload();if(d>0)WPN.reload=Math.max(D.reload,d*0.85)}wSnd(D.speed?'reload':'mag')}
 /* where the muzzle is: the marker in the right hand (chars' handWorld), or a plain shoulder / hip position on older character builds */
 const _Whp=new THREE.Vector3(),_Whq=new THREE.Quaternion(),_Wfb=new THREE.Quaternion(),_Wbasis=new THREE.Matrix4().makeBasis(new THREE.Vector3(0,0,1),new THREE.Vector3(1,0,0),new THREE.Vector3(0,1,0));
 function wPlaceGun(gun,aim,dt){if(!ph||!ph.root)return false;let ok=false;if(typeof ph.handWorld==='function'&&ph.handWorld('R',_Whp,_Whq)){gun.position.copy(_Whp);gun.quaternion.copy(_Whq);ok=true}
@@ -441,7 +459,7 @@ function wPlaceGun(gun,aim,dt){if(!ph||!ph.root)return false;let ok=false;if(typ
 function wMuzzle(out){const D=wDef();const g=WPN.gun[D.id];if(g&&g.visible){out.copy(g.userData.muz).applyMatrix4(g.matrixWorld);return out}const r=ph.root;return out.set(r.position.x+Math.sin(player.yaw)*0.5-Math.cos(player.yaw)*0.17,r.position.y+1.38,r.position.z+Math.cos(player.yaw)*0.5+Math.sin(player.yaw)*0.17)}
 let _WCarry=null;
 function wPose(armed,aim){if(!ph)return;const D=wDef();let want=null;if(armed&&typeof ACTIONS!=='undefined'){const k=(aim?'aim_':'hold_')+(D.pose||'pistol');if(ACTIONS[k])want=k}
-  if(want!==_WCarry){_WCarry=want;if(typeof ph.setCarry==='function'){ph.setCarry(want);if(want&&typeof ph.setProp==='function')ph.setProp(null)}}
+  if(want!==_WCarry){_WCarry=want;if(typeof ph.setCarry==='function'){ph.setCarry(want,{noProp:true});if(want&&typeof ph.setProp==='function')ph.setProp(null)}}
   if('aimPitch' in ph||armed)ph.aimPitch=aim?WPN.pitch:0}
 /* what is under the reticle: the best valid target for aim-assist, and whether a protected person is in the line of fire */
 function wScanTarget(){const ray=aimRay();const o=ray.o,d=ray.d;const D=wDef();let best=null,bs=1e9,prot=null,pt=1e9;const touch=typeof inputMode!=='undefined'&&inputMode==='touch';const cone=touch?0.075:0.03;
@@ -471,8 +489,8 @@ function wFire(){const D=wDef(),A=wAmmo();if(WPN.reload>0||!A)return;if(WPN.prot
   const moving=Math.min(1,player.spd/2.6),sp=D.spread*(1+moving*1.4+WPN.bloom)*(WPN.still>0.6?0.6:1);const a=Math.random()*TAU,r=sp*Math.sqrt(-2*Math.log(Math.max(1e-6,Math.random())))*0.7;
   _Wv.set(dx,dy,dz).normalize();_Wu.set(-_Wv.z,0,_Wv.x).normalize();_Wb.crossVectors(_Wu,_Wv);_Wv.addScaledVector(_Wu,Math.cos(a)*r).addScaledVector(_Wb,Math.sin(a)*r).normalize();
   WPN.bloom=Math.min(1.5,WPN.bloom+(D.auto?0.1:0.22));const kick=D.recoil*(0.75+Math.random()*0.5);camPitch-=kick;WPN.kickBack=(WPN.kickBack||0)+kick*0.65;camYaw+=(Math.random()-0.5)*D.recoil*0.5;camShake=Math.max(camShake,D.kick*0.3);
-  WPN.shots++;if(typeof STATS!=='undefined')STATS.shots=(STATS.shots||0)+1;
-  if(D.speed){const col=WPN.loan&&WPN.loan.col!=null?WPN.loan.col:W_PAINT[WPN.col%W_PAINT.length];wSpawnBall(M.x,M.y,M.z,_Wv.x*D.speed,_Wv.y*D.speed,_Wv.z*D.speed,{col,drag:D.drag,team:'p',size:D.splat});wSnd('rifle',0);wStartle(M.x+_Wv.x*6,M.z+_Wv.z*6,6,null)}
+  WPN.shots++;if(typeof STATS!=='undefined')STATS.shots=(STATS.shots||0)+1;if(ph&&typeof ph.fire==='function'&&_WCarry)ph.fire();
+  if(D.speed){const col=WPN.loan&&WPN.loan.col!=null?WPN.loan.col:W_PAINT[WPN.col%W_PAINT.length];wSpawnBall(M.x,M.y,M.z,_Wv.x*D.speed,_Wv.y*D.speed,_Wv.z*D.speed,{col,drag:D.drag,team:'p',size:D.splat});wSnd('pop',0);wStartle(M.x+_Wv.x*6,M.z+_Wv.z*6,6,null)}
   else{const dir=_Wv.clone();wShot(D,M,dir);wSnd(D.snd,0);
     /* muzzle flash: two crossed billboards for one frame or two */const f=WPN.flash,f2=WPN.flash2;f.position.set(M.x+dir.x*0.05,M.y+dir.y*0.05,M.z+dir.z*0.05);f.scale.setScalar(D.flash*(0.8+Math.random()*0.45));f.material.rotation=Math.random()*TAU;f.visible=true;
     f2.position.set(M.x+dir.x*(0.08+D.flash*0.25),M.y+dir.y*(0.08+D.flash*0.25),M.z+dir.z*(0.08+D.flash*0.25));f2.scale.setScalar(D.flash*0.55);f2.material.rotation=Math.random()*TAU;f2.visible=true;WPN.flashT=0.045;
@@ -490,6 +508,21 @@ const W_SVG={fists:'<path d="M14 30c-3-1-5-4-5-8v-6c0-2 1.5-3 3-3s3 1 3 3v-3c0-2
 function wIcon(id,w){return `<svg viewBox="0 0 48 36" width="${w||40}" height="${Math.round((w||40)*0.75)}" aria-hidden="true">${W_SVG[id]}</svg>`}
 function wBuildUI(){if($('wPad'))return;const css=document.createElement('style');css.id='wCss';css.textContent=`
 #wPad{position:absolute;inset:0;pointer-events:none}
+#wDraw{position:absolute;z-index:2;width:66px;height:66px;border-radius:50%;border:2px solid var(--gold);background:rgba(11,14,18,.62);color:#f3f1ea;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0;
+ font:700 11px/1 var(--f-cond);letter-spacing:.12em;text-transform:uppercase;text-shadow:0 1px 2px #000;box-shadow:0 3px 12px rgba(0,0,0,.45);transition:background .08s,transform .08s}
+#wDraw svg{width:36px;height:27px;display:block}#wDraw kbd{display:none;font:800 10px var(--f-ui);background:#111;color:var(--gold);border-radius:4px;padding:1px 5px;margin-top:1px}
+body.touch #wDraw{right:calc(var(--sar) + 164px);bottom:calc(var(--sab) + 8px)}body.touch.lefty #wDraw{right:auto;left:calc(var(--sal) + 164px)}
+body.kb #wDraw{right:calc(var(--sar) + 12px);bottom:calc(var(--sab) + 104px);width:60px;height:60px}body.kb #wDraw kbd{display:inline-block}body.kb #wDraw span{display:none}
+#wDraw.armed{background:rgba(255,200,50,.94);color:#111;text-shadow:none;border-color:#fff}#wDraw:active{transform:scale(.93)}
+#wDraw.blk{opacity:.5;border-color:rgba(255,255,255,.35)}#wDraw.blk:after{content:'';position:absolute;inset:6px;border-radius:50%;border:2px solid rgba(255,96,72,.95);background:linear-gradient(45deg,transparent 47%,rgba(255,96,72,.95) 47%,rgba(255,96,72,.95) 53%,transparent 53%)}
+#wDraw.pulse{animation:wready 1.5s ease-in-out infinite}@keyframes wready{0%,100%{box-shadow:0 0 0 0 rgba(255,200,50,.75)}50%{box-shadow:0 0 0 12px rgba(255,200,50,0)}}
+body.driving #wDraw,body.cine #wDraw,body.talking #wDraw,body.dlgOpen #wDraw{display:none}
+#wTut{position:fixed;z-index:7;left:50%;bottom:calc(var(--sab) + 150px);transform:translate(-50%,10px);width:max-content;max-width:min(64vw,520px);padding:10px 16px 11px;border-radius:14px;background:rgba(11,14,18,.9);border:1px solid rgba(255,200,50,.6);
+ font:600 13px/1.45 var(--f-ui);color:#eef0f2;box-shadow:0 6px 24px rgba(0,0,0,.5);opacity:0;transition:opacity .35s,transform .35s;pointer-events:auto}
+#wTut.on{opacity:1;transform:translate(-50%,0)}#wTut h4{margin:0 0 4px;font:400 20px/1 var(--f-big);letter-spacing:.08em;color:var(--gold)}#wTut b{color:var(--gold)}#wTut kbd{font:800 10.5px var(--f-ui);background:#222a33;border:1px solid #4a5563;border-radius:4px;padding:0 5px;color:#fff}
+#wTut .r{display:flex;gap:8px;align-items:baseline}#wTut .r i{flex:0 0 auto;min-width:62px;font:700 11px var(--f-cond);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);font-style:normal}#wTut small{display:block;margin-top:5px;color:var(--dim);font-size:11.5px}
+@media (orientation:portrait){#wTut{bottom:calc(var(--sab) + 250px);max-width:90vw}}
+
 #wFire{right:-4px;bottom:84px;width:68px;height:68px;font-size:13px;border-color:rgba(255,200,50,.85);background:rgba(11,14,18,.55)}
 #wFire svg{width:34px;height:26px}#wAimB{right:134px;bottom:118px;width:52px;height:52px;font-size:11px}#wRel{right:140px;bottom:66px;width:44px;height:44px;font-size:13px}
 #wAimB.on{background:rgba(255,200,50,.92);color:#111}
@@ -524,6 +557,12 @@ body.cine #wRet,body.cine #wMis,body.dlgOpen #wPad{display:none!important}
 @media (orientation:portrait){#wMis{top:calc(var(--sat) + 104px)}}`;document.head.appendChild(css);
   const pad=$('btnsFoot');const wp=document.createElement('div');wp.id='wPad';wp.innerHTML=`<button class="btn" id="wFire" type="button">${wIcon('pistol',34)}</button><button class="btn" id="wAimB" type="button">Aim</button><button class="btn" id="wRel" type="button">R</button>`;
   if(pad)pad.appendChild(wp);
+  const dr=document.createElement('button');dr.id='wDraw';dr.type='button';dr.setAttribute('aria-label','Draw or holster your gun (hold: weapon wheel)');dr.innerHTML=wIcon('pistol',36)+'<span>Gun</span><kbd>G</kbd>';($('hud')||document.body).appendChild(dr);
+  {let t0=0,held=false,tm=null;const down=e=>{e.preventDefault();e.stopPropagation();if(typeof audioOn==='function')audioOn();t0=performance.now();held=false;clearTimeout(tm);tm=setTimeout(()=>{held=true;wWheel(true)},380)};
+   const up=e=>{e.preventDefault();e.stopPropagation();clearTimeout(tm);if(!t0)return;t0=0;if(!held)wDraw()};
+   dr.addEventListener('touchstart',e=>{if(typeof setInputMode==='function')setInputMode('touch');down(e)},{passive:false});dr.addEventListener('touchend',up,{passive:false});dr.addEventListener('touchcancel',()=>{clearTimeout(tm);t0=0});
+   dr.addEventListener('mousedown',e=>{if(e.button===0)down(e)});dr.addEventListener('mouseup',e=>{if(e.button===0)up(e)});dr.addEventListener('contextmenu',e=>e.preventDefault())}
+  const tut=document.createElement('div');tut.id='wTut';tut.hidden=true;document.body.appendChild(tut);tut.addEventListener('click',()=>wTutHide());tut.addEventListener('touchstart',e=>{e.preventDefault();wTutHide()},{passive:false});
   const ret=document.createElement('div');ret.id='wRet';ret.innerHTML='<i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i><i class="e"></i><i class="x"></i><i class="hm"></i><b id="wRetL"></b>';document.body.appendChild(ret);
   const mis=document.createElement('div');mis.id='wMis';mis.hidden=true;mis.innerHTML='<span id="wMisL">WANTED</span><i><b id="wMisF"></b></i>';($('hud')||document.body).appendChild(mis);
   const bub=document.createElement('div');bub.id='wBub';document.body.appendChild(bub);
@@ -541,14 +580,21 @@ body.cine #wRet,body.cine #wMis,body.dlgOpen #wPad{display:none!important}
   const slot=$('wslot');if(slot){slot.setAttribute('role','button');slot.setAttribute('aria-label','Choose a weapon');tap(slot,()=>wWheel(!WPN.wheel))}
   /* keyboard + mouse: 1–4 pick, Q next, R reload, right mouse / K aim, left click (armed) or J fires — captured before the game's own keys */
   addEventListener('keydown',e=>{if(!running||e.repeat||(e.target&&e.target.tagName==='INPUT'))return;const c=e.code;if(typeof MENU!=='undefined'&&MENU.open)return;if(typeof DLG!=='undefined'&&DLG.open)return;if($('sheet')&&!$('sheet').hidden)return;
-    if(WPN.wheel&&(c==='Escape'||c==='Tab')){wWheel(false);e.stopImmediatePropagation();e.preventDefault();return}
+    if(WPN.wheel&&(c==='Escape'||c==='Tab'||c==='KeyX')){wWheel(false);e.stopImmediatePropagation();e.preventDefault();return}
     const k=WORDER.findIndex(id=>WDEF[id].key===c);if(k>=0){if(WPN.owned[WORDER[k]])wSelect(WORDER[k]);else wToast(WDEF[WORDER[k]].name+' — not in your bag yet.','info');return}
-    if(c==='KeyQ'){wCycle(e.shiftKey?-1:1);return}if(c==='KeyR'){wReload();return}if(c==='KeyK'){WPN.aimLatch=!WPN.aimLatch;return}
+    if(c==='KeyG'){wDraw();e.stopImmediatePropagation();return}if(c==='KeyX'){wWheel(!WPN.wheel);return}if(c==='KeyQ'){wCycle(e.shiftKey?-1:1);return}if(c==='KeyR'){wReload();return}if(c==='KeyK'){WPN.aimLatch=!WPN.aimLatch;return}
     if(c==='KeyJ'&&wArmed()&&!player.car){WPN.fireDown=true;WPN.fireEdge=true;e.stopImmediatePropagation()}},true);
   addEventListener('keyup',e=>{if(e.code==='KeyJ')WPN.fireDown=false});
   const touchEl=$('touch');if(touchEl){touchEl.addEventListener('mousedown',e=>{if(!running)return;if(e.button===2){WPN.aimDown=true}else if(e.button===0&&wArmed()&&!player.car&&!WPN.holster){WPN.fireDown=true;WPN.fireEdge=true}});
     addEventListener('mouseup',e=>{if(e.button===2)WPN.aimDown=false;else if(e.button===0)WPN.fireDown=false})}
   addEventListener('blur',()=>{WPN.fireDown=WPN.aimDown=false})}
+function wTutShow(){const el=$('wTut');if(!el||(typeof SAVE!=='undefined'&&SAVE.flags&&SAVE.flags.wpnTut))return;const D=WDEF[WPN.cur]||WDEF.pistol,touch=typeof inputMode!=='undefined'&&inputMode==='touch';
+  el.innerHTML=`<h4>${D.name} drawn</h4>`+(touch?
+    `<div class="r"><i>Shoot</i><span>Hold the <b>trigger</b> button — it aims, and the aim locks onto the nearest target. Drag your thumb on it to adjust.</span></div><div class="r"><i>Aim</i><span><b>AIM</b> keeps the over-the-shoulder view on.</span></div><div class="r"><i>Reload</i><span><b>R</b> (it also reloads by itself).</span></div><div class="r"><i>Weapons</i><span>Tap <b>GUN</b> to holster · hold it for the weapon wheel.</span></div>`:
+    `<div class="r"><i>Shoot</i><span><kbd>Left click</kbd> or <kbd>J</kbd> — the aim snaps on while held.</span></div><div class="r"><i>Aim</i><span><kbd>Right click</kbd> (hold) or <kbd>K</kbd> (toggle).</span></div><div class="r"><i>Reload</i><span><kbd>R</kbd></span></div><div class="r"><i>Weapons</i><span><kbd>G</kbd> holster · <kbd>1</kbd>–<kbd>4</kbd> or <kbd>X</kbd> wheel · <kbd>Q</kbd> next.</span></div>`)+
+    `<small>People who are hit fall, get up and run. Guns stay holstered inside shops and anywhere near the school. Children and friends are never targets.</small>`;
+  el.hidden=false;void el.offsetWidth;el.classList.add('on');WPN.tutT=12}
+function wTutHide(){const el=$('wTut');if(!el||el.hidden)return;el.classList.remove('on');WPN.tutT=0;try{SAVE.flags.wpnTut=1}catch(e){}setTimeout(()=>{if(!el.classList.contains('on'))el.hidden=true},400)}
 function wWheel(on){WPN.wheel=!!on;const wh=$('wWheel');if(!wh)return;if(on){const pos=['n','e','s','w'];
     wh.innerHTML=`<div class="ring">${WORDER.map((id,i)=>{const A=WPN.ammo[id],D=WDEF[id];const am=!WPN.owned[id]?(D.price?money2(D.price):''):id!=='fists'?(A.res<0?'∞':A.mag+' / '+A.res):'';return`<button type="button" class="${pos[i]}${WPN.cur===id?' cur':''}${WPN.owned[id]?'':' lock'}" data-w="${id}">${wIcon(id,44)}<span>${D.name}</span><small>${am}</small></button>`}).join('')}
       <div class="mid">WEAPONS<small>Never near the school, never indoors.</small></div></div>`}wh.hidden=!on}
@@ -558,12 +604,19 @@ function wHud(force){const D=wDef(),A=wAmmo();const any=Object.keys(WPN.owned).l
   const am=D.id==='fists'?'':WPN.reload>0?'RELOAD':A.res<0?Math.round(A.mag/D.mag*100)+'%':A.mag+' / '+A.res;const k=D.id+am+(WPN.holster||'');if(k===_WHudK&&!force)return;_WHudK=k;
   if(typeof hudWeapon==='function'){hudWeapon(D.name,am);const s=$('wslot');if(s){s.classList.toggle('hol',!!WPN.holster&&D.id!=='fists');s.classList.toggle('rel',WPN.reload>0);let ic=s.querySelector('svg');const html=wIcon(D.id,30);if(!ic||s.dataset.ic!==D.id){if(ic)ic.remove();s.insertAdjacentHTML('afterbegin',html);s.dataset.ic=D.id}}}
   const f=$('wFire');if(f&&f.dataset.ic!==D.id){f.dataset.ic=D.id;f.innerHTML=wIcon(D.id==='fists'?'pistol':D.id,34)}}
+function wDrawTick(dt){const el=$('wDraw');if(!el)return;const armed=wArmed()&&!WPN.loan,blk=!!WPN.holster&&WPN.holster!=='car',show=!player.car&&!WPN.loan;
+  const k=(show?1:0)+(armed?'a':'')+(blk?'b':'')+(WPN.drawn>0?'':'p');if(el._k!==k){el._k=k;el.hidden=!show;el.classList.toggle('armed',armed);el.classList.toggle('blk',blk&&!armed);el.classList.toggle('pulse',WPN.drawn===0&&!blk);
+    el.innerHTML=(armed?wIcon('fists',32)+'<span>Holster</span>':wIcon(WPN.last&&WPN.owned[WPN.last]&&WPN.last!=='fists'?WPN.last:'pistol',36)+'<span>Gun</span>')+'<kbd>G</kbd>'}
+  if(WPN.tutT>0){WPN.tutT-=dt;if(WPN.tutT<=0||WPN.shots>=WPN.tutShots0+4||!wArmed())wTutHide()}else WPN.tutShots0=WPN.shots}
 function wRetTick(){const el=$('wRet');if(!el)return;const no=!!WPN.prot,tg=!no&&!!WPN.target;if(el._no!==no){el._no=no;el.classList.toggle('no',no);$('wRetL').textContent=no?'Not a target':''}if(el._tg!==tg){el._tg=tg;el.classList.toggle('tgt',tg)}
   const s=Math.round(7+WPN.bloom*10+Math.min(1,player.spd/2.6)*8);if(el._s!==s){el._s=s;el.style.setProperty('--s',s+'px')}}
 function wHitMarker(){const el=$('wRet');if(!el)return;el.classList.remove('hit');void el.offsetWidth;el.classList.add('hit')}
 
 /* ============================== MAIN TICK ============================== */
-function wInit(){if(WPN.ready)return;if(typeof scene==='undefined'||!scene||!ph||typeof MAP==='undefined'||!MAP)return;WPN.ready=true;wLoad();wInitMeshes();wBuildUI();wShopsInit();wRangeInit();wHud(true)}
+function wInit(){if(WPN.ready)return;if(typeof scene==='undefined'||!scene||!ph||typeof MAP==='undefined'||!MAP)return;WPN.ready=true;wLoad();wStarter();wInitMeshes();wBuildUI();wShopsInit();wRangeInit();wHud(true);
+  /* the game's onboarding hints (85_hud.js ONB): teach the GUN button right after walking + looking */
+  if(typeof ONB!=='undefined'&&Array.isArray(ONB)&&!ONB.some(o=>o.id==='gun'))ONB.splice(Math.min(2,ONB.length),0,{id:'gun',foot:1,t:'You carry a pistol. Tap <b>GUN</b> to draw it — hold it for every weapon.',k:'You carry a pistol. Press <b>G</b> to draw it · <b>X</b> weapon wheel',done:()=>WPN.drawn>0});
+  const keys=$('keys');if(keys&&!keys.querySelector('.wk'))keys.insertAdjacentHTML('beforeend','<span class="wk"><br><kbd>G</kbd>gun<kbd>X</kbd>wheel<kbd>RMB</kbd>aim<kbd>LMB</kbd>shoot<kbd>R</kbd>reload</span>')}
 function wTick(dt){wInit();if(!WPN.ready)return;WPN.simT+=dt;const D=wDef();
   /* 1. the rules */
   const blk=weaponBlock();if(blk!==WPN.holster){const was=WPN.holster;WPN.holster=blk;if(blk&&wArmed()&&!was){const m=W_BLOCKMSG[blk];if(m)wOnce('blk'+blk,20,()=>wToast(m,'info'))}if(blk){WPN.fireDown=false;WPN.aimLatch=false}wHud(true)}
@@ -585,8 +638,8 @@ function wTick(dt){wInit();if(!WPN.ready)return;WPN.simT+=dt;const D=wDef();
   if(!armed&&WPN.fireEdge){WPN.fireEdge=false}
   /* 5. world */
   if(WPN.kickBack>0){const r=WPN.kickBack*(1-Math.exp(-9*dt));camPitch+=r;WPN.kickBack-=r;if(WPN.kickBack<1e-4)WPN.kickBack=0}
-  wFxTick(dt);wBallsTick(dt);wBallsDraw();wDecalsTick(dt);wBodyTick(dt);wBubTick(dt);wMisTick(dt);wGuardTick(dt);wRangeTick(dt);if(WPN.match)wMatchTick(dt);if(WPN.outT>0)wOutTick(dt);
-  wHud();if(aim)wRetTick();if(WPN.wheel&&(player.car||!running))wWheel(false)}
+  if((WPN.poolT=(WPN.poolT||0)-dt)<=0){WPN.poolT=1;wPoolTick()}wFxTick(dt);wBallsTick(dt);wBallsDraw();wDecalsTick(dt);wBodyTick(dt);wBubTick(dt);wMisTick(dt);wGuardTick(dt);wRangeTick(dt);if(WPN.match)wMatchTick(dt);if(WPN.outT>0)wOutTick(dt);
+  wHud();wDrawTick(dt);if(aim)wRetTick();if(WPN.wheel&&(player.car||!running))wWheel(false)}
 FRAME_HOOKS.push(dt=>{try{wTick(dt)}catch(e){if((WPN.err=(WPN.err||0)+1)<6)console.error('weapons',e&&e.stack||e)}});
 
 /* ============================== SHOPS ============================== */
@@ -743,7 +796,7 @@ function wMatchTick(dt){const o=WPN.match;if(!o||!o.live)return;const A=wZoneAxe
     else if(b.state==='peek'){const gy=groundY(b.x,b.z);let best=null,bd=1e9;for(const e of enemies){const d=Math.hypot(e.x-b.x,e.z-b.z);if(d>30)continue;if(!wLOS(b.x,gy+1.45,b.z,e.x,e.y+(e.crouch?0.7:1.2),e.z))continue;if(d<bd){bd=d;best=e}}
       if(best){b.yaw=b.yaw+wrapA(Math.atan2(best.x-b.x,best.z-b.z)-b.yaw)*(1-Math.exp(-9*dt));b.aimErr=Math.max(0.03,b.aimErr-dt*0.05);b.shootT-=dt;
         if(b.shootT<=0&&b.t>0.45){b.shootT=0.16+Math.random()*0.22;const sx=b.x+Math.sin(b.yaw)*0.5,sz=b.z+Math.cos(b.yaw)*0.5,sy=gy+1.38,ty=best.y+(best.crouch?0.75:1.15);const sp=82;let dx,dy,dz;{const hx=best.x-sx,hz=best.z-sz,hd=Math.hypot(hx,hz)||1e-3;const th=wLob(hd,ty-sy,sp,0.011);dx=hx/hd*Math.cos(th);dz=hz/hd*Math.cos(th);dy=Math.sin(th)}const e=b.aimErr,a1=(Math.random()-0.5)*2*e,a2=(Math.random()-0.5)*1.4*e;_Wv.set(dx,dy,dz);_Wu.set(-dz,0,dx).normalize();_Wv.addScaledVector(_Wu,a1);_Wv.y+=a2;_Wv.normalize();
-          wSpawnBall(sx,sy,sz,_Wv.x*sp,_Wv.y*sp,_Wv.z*sp,{col:b.wTeam==='blue'?0x2aa9ff:0xff7b1c,team:b.wTeam,drag:0.011,size:0.2});wSnd('rifle',Math.hypot(sx-camera.position.x,sz-camera.position.z))}}
+          wSpawnBall(sx,sy,sz,_Wv.x*sp,_Wv.y*sp,_Wv.z*sp,{col:b.wTeam==='blue'?0x2aa9ff:0xff7b1c,team:b.wTeam,drag:0.011,size:0.2});wSnd('pop',Math.hypot(sx-camera.position.x,sz-camera.position.z))}}
       if(b.t>b.peekT){if(Math.random()<0.4){b.state='adv';b.cover=null;b.t=0;if(b.h.setCarry&&typeof ACTIONS!=='undefined'&&ACTIONS.hold_rifle){b.h.setCarry('hold_rifle')}}else{b.state='cover';b.t=0;b.wait=0.8+Math.random()*1.8;b.crouch=true;if(b.h.play&&typeof ACTIONS!=='undefined'&&ACTIONS.crouch)b.h.play('crouch')}}}
     if(b.state!=='out'){const p={x:b.x,z:b.z};wBunkerPush(p,0.3);b.x=p.x;b.z=p.z}
     h.aimPitch=0;h.root.position.set(b.x,groundY(b.x,b.z),b.z);h.root.rotation.y=b.yaw;h.update(dt,spd,false)}
@@ -776,4 +829,4 @@ addEventListener('load',()=>{try{wRegisterMission()}catch(e){console.error('weap
 
 /* ============================== DEBUG / TEST HOOK ============================== */
 window.__wpn={WPN,WDEF,WRANGE,WB,WTR,WCS,heat:wHeat,stars:wStars,shot:wShot,give:wGive,select:wSelect,fire:wFire,reload:wReload,block:weaponBlock,nearSchool,isProtectedTarget:wProtected,mischief:wMischief,
-  rangeStart:wRangeStart,rangeEnd:wRangeEnd,zone:WZONE,zp:wZP,scan:wScanTarget,spawnBall:wSpawnBall,people:wPeople,tick:wTick,shops:W_SHOPS};
+  draw:wDraw,wheel:wWheel,tutShow:wTutShow,rangeStart:wRangeStart,rangeEnd:wRangeEnd,zone:WZONE,zp:wZP,scan:wScanTarget,spawnBall:wSpawnBall,people:wPeople,tick:wTick,shops:W_SHOPS};

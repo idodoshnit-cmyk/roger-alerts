@@ -297,3 +297,13 @@
 - game: main has no xactBuild (registerAction buttons are never built) — 81_weapons.js builds its own FIRE/AIM/R buttons, weapon wheel and reticle.
 - Evidence: node load check work/weapons/tests/nodeload.js (top level, 3 gun meshes ~1–2k tris each, decal meshes OK); close-up renders work/weapons/shots/gv2*.png.
   In-game scripted test work/weapons/tests/t2.js queued (browser queue ~10 deep) — results will be appended here.
+
+## lm-kfc — round 2026-11-21 (data run, MUST DO: draw every MAP.pois shop bay on my building b305) — integrated 2026-11-24 14:15
+- Order: draw every MAP.pois bay whose b is b305 at its exact position and width, real name.
+- Change (js/89d_lm_kfc.js v4): the 4 shop bays on b305 are built from MAP.pois, not invented: Simply Burgers, Φώτο, Κέντρο Μελά on edge 13 (avenue arcade)
+  at the surveyed centre + width (fascia over the glazing + frieze board over the bay), Hachiko on the wing's EAST face (its OSM survey node
+  n10095479947 is at the NE corner; the map had snapped it 43 m away to edge 3 — documented in docs/research/lm/kfc.md), KFC (special) at its real
+  place on the gallery level at the avenue end. The 8 directory/plate entries (Gordo, Slut Boardshop, Fairynails, OLD BOY, Move Your Hair, Mailo's,
+  Rakkan, La Puerkita) have name boards on units of the complex + the tenant directory board at the avenue entrance. Every drawn bay is pushed to
+  BLD.shops (lm:'kfc') and its runtime POI door is moved onto the glazing actually built. Invented tenants of v1-v3 removed.
+- Evidence: work/lm-kfc/shots/v4_ref.png, v4_c3.png, v4_arcade.png; run5.log (LM built incl. kfc, no page errors). A fresh compare is logged below (2026-12-04 round).

@@ -43,3 +43,8 @@
 - section 11 buildPlatanos() re-inserted (work/lm-park/plat_sec2.js = current text): lawn body clipped north of the zebra cut (OSM footway 1410928863 crosses the S tip), tip paved,
   railing round the body, shrubs, flower bed round the 50_props fountain, synthetic garden trees kept only well inside the lawn. LM id 'platanos' registered at file end.
 - p1 run (tools/lm/park/p1.json -> work/lm-park/p1.log, shots/p1_*.png) running.
+## 2026-12-04 22:30 step 9 (resumed; new owner directive items 18/19, MASTER_CHECKLIST B1 = match_<n>.jpg per ref in docs/research/img/lm/park/)
+- new lm bots: lm-platanos (89i, buildings round the square, LM id platanos_ring) and lm-kefalari (89r, buildings/hotels, kefalari_town): square/grove/trees/paving stay MINE.
+- synced copy. tank rewritten after r07 (dark riveted plates, canvas inscription band ΚΗΦΙΣΙΑ/ΑΛΣΟΣ + Σ·Α, thick columns, ladder, ivy, no ring fence).
+- placeEl wrapped: 50_props no longer draws a 2nd tank/dovecote/statue/busts/basin inside my parks (it did: v4_tank showed two tanks).
+- v5 run (tools/lm/park/v5.json -> work/lm-park/run5.log, shots v5_*) running; then INTEGRATE (Platanos sec 11 + topiary + trunk bases + tank + placeEl), then match images.

@@ -38,7 +38,9 @@ Files: `js/80_player.js` (save, player controller, camera, action/aim hooks), `j
 - Feedback: `subtitle(text, secs, speaker)`, `banner(title, sub, isFail, rewardText)`, `objective(html)`, `toast(text, icon)`, `hudTimer(secs|null, warnAt)`,
   `hudGauge(label|null, 0..1, colour)`, `hudDetect(0..1|null)`, `cinema(on, title, sub)`, `addMoney(delta, label)` (animated, counts into STATS), `spend(amount, label)` → bool.
 - Camera: `camCut(secs, (t,dt,elapsed)=>{…set camera…}, {title, sub, noSkip, noBars, keepBars})` → Promise(skipped). `camShake` (add to it), `camBoomMax`.
-- Map/GPS: `route(ax,az,bx,bz,'walk'|'drive')` → `{pts, len}` along the real road graph; `setWaypoint(x,z,label,quiet)`, `clearWaypoint(quiet)`, `streetName()`, `districtName()`.
+- Map/GPS: `route(ax,az,bx,bz,'walk'|'drive')` → `{pts, rs, len}` along the real road graph (`rs[k]` = ROADS index of segment k; drive respects one-way);
+  `navManeuvers(pts, rs)` → `[{cum, x, z, type:'turn'|'slight'|'straight'|'uturn', dir:-1|0|1, name}]`, `navText(m)` → "Turn left onto Levidou", `gpsNext()` → the HUD's
+  next instruction; `setWaypoint(x,z,label,quiet)`, `clearWaypoint(quiet)`, `streetName()`, `districtName()`. GPS state: `GPS.{wp, dest, pts, man, len, prog, remain, drive}`.
 - Shops: `openShop(keyOrDescriptor)` works for the five specials, any `INTERIORS[key].menu`, and any descriptor `{name, category, items:[[name, price, tag?]]}`; buying emits `buy`.
 - Dialogue: `say(who, text, [{t, f}], {npc})`, `dlgPick(i)`, `dlgClose()`, `talkTo(npc)`.
 - Menu: `openMenu('map'|'brief'|'stats'|'settings'|'credits')`, `closeMenu()`, `menuTab(name)`, `startGame({fresh})`, `openingCinematic()`.
@@ -68,6 +70,20 @@ if no cast character with an "ISA IB Student" label/tag exists.
   on hide and after every payout. Position is only saved on foot, outdoors, outside missions.
 - `settings` = `{q:'auto'|<any QP preset>, sens, invY, lefty, vol, fps, haptics, subs}`; 'auto' resolves through `autoQuality()` when the materials module provides it. Auto-throttle is stored by 72_driving (`gk_autogas`).
 - New game (title or SETTINGS tab) asks for an in-page confirmation, then wipes the save, respawns at the junction and plays the opening cinematic.
+
+## Map and navigation (MASTER_CHECKLIST G3)
+- Open: tap the radar (it carries a gold "MAP" tag) or press M → the QUICK MAP: a floating map panel over the dimmed, paused game (`openMenu('map',{quick:true})`,
+  `#menu.qm`). Close it with the big gold ✕ (top right), a tap outside the panel (`#menuBack`), the phone's/browser's Back (one `history.pushState` entry while any
+  in-game menu is open; `popstate` closes it), Esc, M or Backspace. "MENU" next to the ✕ turns it into the full pause menu with tabs (`menuFull()`); the pause
+  button opens the full menu directly (its RESUME button carries a ✕ too).
+- Find: the search box (every named shop/amenity + landmark; accents folded; Greek input transliterated) → tap a result → GPS route, the map frames the whole route
+  (`bigMapFit()`). Or tap any street/shop/mission on the map. Pan with one finger (with fling inertia), pinch/wheel zoom, +/−, YOU, KEY (legend), STREET/NIGHT style.
+- Route card (bottom left): destination, distance, walking/driving time, "via <first street>", CLEAR and GO (closes the map). White rings mark the turns on the map.
+- While moving: the route line on the radar (rotating with the camera), the 3D pointer with distance, and the turn-by-turn banner at the top
+  (`#nav`: arrow icon, metres to the next turn, "Turn right onto Kifisias", destination + total distance + minutes). Missions use the same GPS for their objective
+  (gold banner instead of blue). Arriving within 9 m of a waypoint clears it ("You have arrived").
+- Bug fixed 2026-12-04: route()'s Dijkstra stored distances in a Float32Array, so most routes failed and the GPS drew a straight line through buildings. Offline check
+  without a browser: `node work/game/tests/node/nav.js` (prints routes and the turn list between named places).
 
 ## Title, menu, opening
 - Title: photo slideshow, PLAY/CONTINUE (+ save summary), NEW GAME (with confirmation), SETTINGS, CREDITS. `#play` always starts the game (the harness clicks it).

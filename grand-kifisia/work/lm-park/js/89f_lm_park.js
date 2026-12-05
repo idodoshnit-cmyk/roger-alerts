@@ -28,10 +28,19 @@ const PARKLM={stats:{},poly:null,inPark(x,z,m){const P=this.poly;if(!P||!pip(P,x
   wrap('buildProps',()=>{const u=[filt(MAP.props,'bench',b=>deep(b[0]/10,b[1]/10,3)),filt(MAP.props,'basket',b=>deep(b[0]/10,b[1]/10,3)),filt(MAP,'lamps',l=>deep(l[0]/10,l[1]/10,4)),filt(MAP,'bollards',b=>deep(b[0]/10,b[1]/10,4))];return()=>u.forEach(f=>f())});
   wrap('buildFurniture',()=>filt(MAP.props,'fountain',f=>Math.hypot(f[0]/10-L.feat.fountain.x,f[1]/10-L.feat.fountain.z)<4||PARKLM.inKef(f[0]/10,f[1]/10,0)));
   if(Array.isArray(MAP&&MAP.seats))void 0;// seats are loaded with the map; filtered in build()
+  // the OSM fence ring mapped inside the Platanos island (MAP.walls 'park', ~3 m inside the kerb) drew a 1.5 m teal mesh fence through the lawn;
+  // the real island has only the low black railing just inside the yellow kerb (Commons Platanos.jpg), which section 11 builds
+  wrap('buildWalls',()=>filt(MAP,'walls',w=>{if(!w||w[0]!=='park'||!PARKLM.plat)return false;let ps;try{ps=unp(w[1])}catch(e){return false}if(!ps.length)return false;let n=0;
+    for(const p of ps)if(pip(PARKLM.plat,p[0],p[1])||PARKLM.edgeDist(p[0],p[1],PARKLM.plat)<1.5)n++;const hit=n>=ps.length*0.6;if(hit)PARKLM.stats.platWallsHidden=(PARKLM.stats.platWallsHidden||0)+1;return hit}));
+  // 50_props buildPlaceElements() would draw a second water tank / dovecote / statue / busts / basin from places.json on top of the ones modelled here
+  if(typeof placeEl==='function'){const _pe=placeEl,OWN=/water tank|dovecote|statue|bust|ornamental basin/i;
+    try{placeEl=function(re,key){return _pe(re,key).filter(e=>!(OWN.test(e.what||'')&&deep(e.x,e.z,0)))};PARKLM.placeElWrapped=1}catch(e){console.warn('lm-park: cannot wrap placeEl',e)}}
 
   /* ---------- helpers ---------- */
   const H=c=>typeof hexc==='function'?hexc(c):[parseInt(c.slice(1,3),16)/255,parseInt(c.slice(3,5),16)/255,parseInt(c.slice(5,7),16)/255];
   const sh=(c,k)=>[Math.min(1,c[0]*k),Math.min(1,c[1]*k),Math.min(1,c[2]*k)];
+  // the world shader takes vertex colours as linear values: a colour sampled from a photo (sRGB) is converted so dark paint stays dark (the tank read pale grey before)
+  const HL=c=>H(c).map(v=>Math.pow(v,2.2));
   const TMx=n=>(typeof TM!=='undefined'&&TM[n]!==undefined)?TM[n]:T[n];
   const RC=n=>RECT[TMx(n)];const RT=n=>RECT[T[n]!==undefined?T[n]:T.white];
   let seed=1;const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646};
@@ -77,7 +86,7 @@ const PARKLM={stats:{},poly:null,inPark(x,z,m){const P=this.poly;if(!P||!pip(P,x
       ch.hq([a[0],y(a)+0.17,a[1]],[b[0],y(b)+0.17,b[1]],[c[0],y(c)+0.17,c[1]],[d[0],y(d)+0.17,d[1]],[0,0],[L,0],[L,0.16],[0,0.16],sh(col,1.05),RC('marble'),0)}}
   /* clipped box / topiary ball: subdivided icosphere with a slightly lumpy surface (clipped-leaf irregularity) and the hedge tile projected
      per face at real scale (~0.9 m per tile) instead of stretched once round the sphere (which showed as dark bands) */
-  function topiary(g,cx,cy,cz,r,col,rc,sy,det){const ico=new THREE.IcosahedronGeometry(1,det||2),p=ico.attributes.position;sy=sy||1;const ph=hf(cx*13.1+cz*7.7)*50;
+  function topiary(g,cx,cy,cz,r,col,rc,sy,det){const ico=new THREE.IcosahedronGeometry(1,det==null?2:det),p=ico.attributes.position;sy=sy||1;const ph=hf(cx*13.1+cz*7.7)*50;
     const nz=(x,y,z)=>1+0.045*Math.sin(x*7.1+ph)*Math.sin(y*6.3+ph*0.7)+0.035*Math.sin(z*9.7+x*3.1+ph*1.3);
     for(let i=0;i<p.count;i+=3){const o=g.vc;let fx=0,fy=0,fz=0;for(let k=0;k<3;k++){fx+=p.getX(i+k);fy+=p.getY(i+k);fz+=p.getZ(i+k)}
       const ax=Math.abs(fx),ay=Math.abs(fy),az=Math.abs(fz),S=r/0.9;
@@ -170,6 +179,31 @@ const PARKLM={stats:{},poly:null,inPark(x,z,m){const P=this.poly;if(!P||!pip(P,x
      each traced tree keeps its real position and crown diameter. Species without a match there (the small fan palms) use the own geometry below. */
   const NOM={plane:12,pine:11,olive:5.5,cypress:2.3,cedar:7.2};
   const MAPSP={aleppo:['pine',0],stonepine:['pine',0],plane:['plane',0],melia:['plane',1],cedar:['cedar',0],cypress:['cypress',0],holmoak:['olive',0],carob:['olive',0],pittosporum:['olive',0]};
+  /* Atlas / Himalayan cedar (r04: the tall layered trees of the Kefalari grove; 14 more in the Alsos): the shared 45_trees cedar (4 stacked cones
+     + flat cards) read as floating dark slabs at eye level. Own model: tapering trunk, 9 tiers of near-horizontal limbs, each carrying flattened,
+     slightly drooping foliage pads (clipped-leaf tile) with tilted needle cards round their rims; gaps between tiers let the sky through.
+     Same 3-tier LOD format as treeGeo() so it goes through lodPool() (wind, culling, LOD) like every other tree. Nominal crown Ø 7.2 m, height 14 m. */
+  let CEDAR=null;
+  function cedarGeo(){if(CEDAR)return CEDAR;const out=[];
+    const pad=(g,c,d,rl,rw,rh,col,rc,det)=>{const ico=new THREE.IcosahedronGeometry(1,det),p=ico.attributes.position;const px=-d[1],pz=d[0];
+      for(let i=0;i<p.count;i+=3){const o=g.vc;for(let k=0;k<3;k++){const x=p.getX(i+k),y=p.getY(i+k),z=p.getZ(i+k);const j=0.86+0.28*hf(Math.floor((x*7+y*13+z*17)*997)&0xffff);
+          const X=c[0]+(d[0]*x*rl+px*z*rw)*j,Z=c[2]+(d[1]*x*rl+pz*z*rw)*j,Yy=c[1]+y*rh*j-0.18*x*x*rl;let nx=(d[0]*x/rl+px*z/rw),ny=y/rh+0.35,nz=(d[1]*x/rl+pz*z/rw);const nl=Math.hypot(nx,ny,nz)||1;
+          g.v(X,Yy,Z,nx/nl,ny/nl,nz/nl,X*0.9+Z*0.4,Yy*0.9,sh(col,0.78+0.32*Math.max(0,y)),rc,0)}g.i.push(o,o+1,o+2)}ico.dispose()};
+    for(let lod=0;lod<3;lod++){const R2=trng(9173),w=new GB(),l=new GB(),bark=RECT[T.barkDark!==undefined?T.barkDark:T.bark],lt=RECT[T.leafPine!==undefined?T.leafPine:T.leaves],hd=RC('hedge');
+      const BC=H('#6c5c4e'),PC=H('#45634f'),LC=H('#5f8063'),sides=lod===0?8:lod===1?5:4;
+      tube(w,[[0,-0.3,0],[0.06,3.2,0.03],[0.12,7.5,-0.02],[0.06,11.5,0.05],[0,14.2,0]],[0.44,0.34,0.24,0.13,0.05],sides,BC,bark,[1,1.3]);
+      const NT=9;for(let k=0;k<NT;k++){const y=3.4+k*1.18,f=(y-3.0)/11.4,rmax=0.5+3.4*Math.pow(1-f,0.9),nb=k<6?5:k<8?4:3;
+        for(let b=0;b<nb;b++){const ph=k*0.93+b/nb*TAU+(R2()-0.5)*0.7,dx=Math.cos(ph),dz=Math.sin(ph),L=rmax*(0.72+0.4*R2());if(lod===2&&(b+k)%2)continue;
+          const tip=[dx*L,y+0.12+0.05*L,dz*L],mid=[dx*L*0.55,y+0.32,dz*L*0.55];
+          if(lod<2)tube(w,[[0,y-0.2,0],mid,tip],[0.1*Math.min(1,L/2.5)+0.03,0.05,0.02],lod?3:4,BC,bark,[0.6,1]);
+          const pads=L>1.6?[[0.5,0.62],[0.88,0.8]]:[[0.8,0.75]];
+          for(const [t,sz] of pads){const c=[dx*L*t,y+0.22+0.04*L*t-0.1*t*t,dz*L*t];const rl=Math.max(0.45,L*0.42*sz),rw=Math.max(0.5,0.55+L*0.22*sz),rh=0.26+0.08*sz;
+            pad(lod===0?l:l,c,[dx,dz],rl,rw,rh,sh(PC,0.9+0.2*R2()+0.08*k/NT),hd,lod===0?1:0);
+            const nc=lod===0?5:lod===1?3:0;for(let m=0;m<nc;m++){const a=ph+(R2()-0.5)*2.2,rr=0.55+0.5*R2();const cp=[c[0]+Math.cos(a)*rl*rr,c[1]+(R2()-0.6)*0.35,c[2]+Math.sin(a)*rw*rr];
+              leafCard(l,cp,(lod===0?1.15:1.6)*(0.8+0.4*R2()),R2,[0,8,0,6],LC,lt,2,false)}}}}
+      pad(l,[0,14.1,0],[1,0],0.45,0.45,0.9,sh(PC,1.05),hd,lod===0?1:0);
+      out.push(lod===0?{solid:w.build(),leaf:l.build()}:{leaf:mergeGB(w,l)})}
+    return CEDAR=out}
   function buildTreesShared(list){if(typeof treeGeo!=='function'||typeof lodPool!=='function'||typeof TSPEC==='undefined')return false;list=list||L.trees;
     const per={},own=[];
     for(const t of list){const [x,z,kind,dia]=t;const m=MAPSP[kind];if(!m){own.push(t);continue}const sp=m[0],v=m[1];
@@ -178,7 +212,7 @@ const PARKLM={stats:{},poly:null,inPark(x,z,m){const P=this.poly;if(!P||!pip(P,x
       const key=sp+'|'+v;(per[key]=per[key]||{sp,v,list:[]}).list.push([x,terr(x,z),z,hf(Math.floor(x*13+z*7))*TAU,s,ax,0.86+hf(Math.floor(x*3+z*11))*0.26]);
       if(typeof addBoxC==='function')addBoxC(x,z,sp==='cypress'?0.25:0.32*Math.min(1.5,s),'t');place('tree',x,z,kind,t[4]||'lm-park')}
     const D={plane:[60,130],pine:[60,140],olive:[45,100],cypress:[50,120],cedar:[50,120]};let np=0;
-    for(const k in per){const e=per[k];const G=treeGeo(e.sp,e.v),d=D[e.sp];if(!G||!G[0])continue;
+    for(const k in per){const e=per[k];let G=null;if(e.sp==='cedar'&&typeof tube==='function'&&typeof leafCard==='function'&&typeof mergeGB==='function'&&typeof trng==='function'){try{G=cedarGeo();ST.ownCedar=(ST.ownCedar||0)+e.list.length}catch(err){console.warn('lm-park cedar',err);G=null}}G=G||treeGeo(e.sp,e.v);const d=D[e.sp];if(!G||!G[0])continue;
       lodPool(e.list,[{geos:[[G[0].solid,MAT.atlas],[G[0].leaf,MAT.leaf]],d:d[0],cast:true},{geos:[[G[1].leaf,MAT.leaf]],d:d[1],cast:true},{geos:[[G[2].leaf,MAT.leaf]],d:0,cast:false}]);np++}
     if(typeof updateTreeLOD==='function')updateTreeLOD(MAP.key&&MAP.key.spawn?MAP.key.spawn[0]:0,MAP.key&&MAP.key.spawn?MAP.key.spawn[1]:0,true);
     ST.treePools=(ST.treePools||0)+np;ST.treesShared=(ST.treesShared||0)+list.length-own.length;if(own.length)buildTrees(own);return true}
@@ -290,28 +324,50 @@ const PARKLM={stats:{},poly:null,inPark(x,z,m){const P=this.poly;if(!P||!pip(P,x
 
   /* ---------- 7. the old riveted iron water tank (Dexameni) at the Platanos tip, photo r07 ---------- */
   let slotK=null,slotA=null,slotC=null;
-  function buildTank(){const f=L.feat.tank;if(!f)return;const [x,z]=f.c,ch=C(x,z),o=ch.o,y=Y(x,z)+0.03;const G=H('#55654f'),GI=H('#2f3c31');const TK=RT('metal');// riveted iron plates: metal texture (the plaster one washed the dark green out)
-    const RT0=2.15,col0=2.75;// tank radius, column height
-    // eight cast-iron columns with base and capital, and the ring beam
-    for(let k=0;k<8;k++){const a=k/8*TAU+0.2;const cx=x+Math.cos(a)*1.85,cz=z+Math.sin(a)*1.85;o.cyl(cx,y,cz,0.16,0.16,0.3,8,GI,RT('metal'),true);o.cyl(cx,y+0.3,cz,0.1,0.09,col0-0.5,8,GI,RT('metal'),false);o.cyl(cx,y+col0-0.2,cz,0.1,0.17,0.2,8,GI,RT('metal'),true);addBoxC(cx,cz,0.12,'p')}
-    o.cyl(x,y+col0-0.02,z,2.0,2.0,0.18,24,GI,RT('metal'),false);
-    // inscription band: flared skirt
-    const yb=y+col0;o.cyl(x,yb,z,RT0+0.22,RT0+0.05,0.78,32,G,TK,false);o.cyl(x,yb-0.02,z,0.01,RT0+0.22,0.02,32,GI,RT('metal'),false);
-    // tank body: riveted plates in three courses, with seam bands and vertical joints
-    const yt=yb+0.78,ht=3.3;o.cyl(x,yt,z,RT0,RT0,ht,32,G,TK,false);o.cyl(x,yt+ht-0.05,z,RT0-0.05,0.0,0.02,24,sh(G,0.8),TK,true);
-    for(let k=0;k<4;k++){o.cyl(x,yt+k*ht/3-0.03,z,RT0+0.025,RT0+0.025,0.06,32,sh(G,0.85),RT('metal'),false)}
-    for(let k=0;k<12;k++){const a=k/12*TAU+(k%2)*0.0;for(let j=0;j<3;j++){const aa=a+(j%2)*TAU/24;o.box(x+Math.cos(aa)*(RT0+0.02),yt+j*ht/3+ht/6,z+Math.sin(aa)*(RT0+0.02),0.05,ht/3,0.06,-aa+Math.PI/2,sh(G,0.85),RT('metal'))}}
-    // pipe and valve wheel on the west side (photo)
-    if(typeof rod==='function'){const a=Math.PI*0.95;const px0=x+Math.cos(a)*(RT0+0.25),pz0=z+Math.sin(a)*(RT0+0.25);rod(o,[px0,y,pz0],[px0,yt+1.6,pz0],0.07,GI,RT('metal'));rod(o,[px0,yt+1.6,pz0],[x+Math.cos(a+0.5)*(RT0+0.1),yt+3.0,z+Math.sin(a+0.5)*(RT0+0.1)],0.04,GI,RT('metal'));
-      rod(o,[px0,yt+0.6,pz0],[x+Math.cos(a-0.6)*(RT0+0.1),yt+1.7,z+Math.sin(a-0.6)*(RT0+0.1)],0.035,GI,RT('metal'));
-      const vw=new THREE.Mesh(new THREE.TorusGeometry(0.22,0.025,6,16),new THREE.MeshLambertMaterial({color:0x2c3a2e}));vw.position.set(px0+Math.cos(a)*0.12,yt+0.9,pz0+Math.sin(a)*0.12);vw.rotation.y=-a+Math.PI/2;scene.add(vw)}
-    // lettering round the band (the real band repeats "ΚΗΦΙΣΙΑ · ΑΛΣΟΣ")
-    if(typeof newSlot==='function'&&typeof signAt==='function'){slotK=slotK||newSlot('ΚΗΦΙΣΙΑ','#55644f','#1a2119','plain');slotA=slotA||newSlot('ΑΛΣΟΣ','#55644f','#1a2119','plain');
-      for(let k=0;k<12;k++){const a=k/12*TAU;const nx=Math.cos(a),nz=Math.sin(a);const r=RT0+0.16;const rc=k%2?slotA:slotK;if(rc)signAt(ch,x+nx*r,yb+0.42,z+nz*r,nx,nz,1.1,0.42,null,0,rc)}}
-    // low iron railing round the base
-    const FR=3.0;for(let k=0;k<48;k++){const a=k/48*TAU;o.box(x+Math.cos(a)*FR,y+0.5,z+Math.sin(a)*FR,0.03,1.0,0.03,0,IRON,RT('metal'))}
-    for(const hh of[0.12,0.95])o.cyl(x,y+hh,z,FR,FR,0.04,40,IRON,RT('metal'),false);
-    for(let k=0;k<16;k++){const a=k/16*TAU;addSeg(x+Math.cos(a)*FR,z+Math.sin(a)*FR,x+Math.cos(a+TAU/16)*FR,z+Math.sin(a+TAU/16)*FR,'f')}
+  function buildTank(){const f=L.feat.tank;if(!f)return;const [x,z]=f.c,ch=C(x,z),o=ch.o,y=Y(x,z)+0.03;
+    // colours sampled from r07 in sun: plates #4b5747..#56624f, seams/columns darker #2c372d, rust streaks #6b5a44, pale weathered top rim
+    const G=HL('#56644f'),GI=HL('#2c372d'),MT=RT('metal'),PL=RT('plaster');
+    const RT0=2.3,col0=2.95;// tank radius (Ø 4.6 m), column height to the band
+    // eight cast-iron columns: square plinth, shaft with a mid ring, bell capital; ring beam on top
+    for(let k=0;k<8;k++){const a=k/8*TAU+0.2;const cx=x+Math.cos(a)*1.95,cz=z+Math.sin(a)*1.95;o.cyl(cx,y,cz,0.2,0.2,0.22,8,GI,MT,true);o.cyl(cx,y+0.22,cz,0.16,0.12,0.18,10,GI,MT,false);
+      o.cyl(cx,y+0.4,cz,0.11,0.1,col0-0.7,10,GI,MT,false);o.cyl(cx,y+1.55,cz,0.135,0.135,0.08,10,GI,MT,true);o.cyl(cx,y+col0-0.3,cz,0.1,0.19,0.3,10,GI,MT,true);addBoxC(cx,cz,0.14,'p')}
+    o.cyl(x,y+col0-0.04,z,2.12,2.12,0.2,32,GI,MT,true);
+    // flared band (skirt) under the tank, lettering on a canvas ring (below)
+    const yb=y+col0+0.12;o.cyl(x,yb,z,RT0+0.2,RT0+0.06,0.8,40,G,MT,false);o.cyl(x,yb-0.03,z,RT0+0.24,RT0+0.24,0.06,40,GI,MT,false);o.cyl(x,yb-0.02,z,0.01,RT0+0.22,0.02,40,GI,MT,false);
+    // tank body: riveted plates in three courses (staggered vertical joints, each plate its own weathered tone), seam bands with rivets, rolled top rim
+    const yt=yb+0.8,ht=3.4,NP=14,SEG=3;
+    for(let j=0;j<3;j++){const y0=yt+j*ht/3,y1=yt+(j+1)*ht/3,off=(j%2)*0.5;
+      for(let k=0;k<NP;k++){const tone=0.86+0.26*rnd(),rust=rnd()<0.25;const c=rust?[G[0]*tone*1.18,G[1]*tone*1.02,G[2]*tone*0.86]:sh(G,tone);
+        for(let s2=0;s2<SEG;s2++){const a0=(k+off+s2/SEG)/NP*TAU,a1=(k+off+(s2+1)/SEG)/NP*TAU;const p0=[x+Math.cos(a0)*RT0,z+Math.sin(a0)*RT0],p1=[x+Math.cos(a1)*RT0,z+Math.sin(a1)*RT0];
+          const cb=j===2?sh(c,1.08):c;o.quad([p1[0],y0,p1[1]],[p0[0],y0,p0[1]],[p0[0],y1,p0[1]],[p1[0],y1,p1[1]],[0,0],[0.5,0],[0.5,1],[0,1],cb,MT,0)}
+        const aj=(k+off)/NP*TAU;o.box(x+Math.cos(aj)*(RT0+0.012),(y0+y1)/2,z+Math.sin(aj)*(RT0+0.012),0.055,y1-y0,0.03,-aj+Math.PI/2,sh(G,0.78),MT)}}
+    for(let k=0;k<4;k++)o.cyl(x,yt+k*ht/3-0.035,z,RT0+0.022,RT0+0.022,0.07,40,sh(G,k===3?1.15:0.8),MT,false);
+    o.cyl(x,yt+ht+0.03,z,RT0+0.05,RT0+0.05,0.07,40,HL('#9a9c88'),PL,false);// pale, flaking top rim
+    o.cyl(x,yt+ht+0.06,z,RT0-0.02,0.15,0.18,24,sh(G,0.7),MT,true);
+    // pipes: a vertical riser from the ground on the front, a diagonal stay up to the top, a valve wheel, a horizontal stay; ladder rail on the east side
+    if(typeof rod==='function'){const a=Math.PI*0.95;const px0=x+Math.cos(a)*(RT0+0.28),pz0=z+Math.sin(a)*(RT0+0.28);
+      rod(o,[px0,y,pz0],[px0,yt+0.9,pz0],0.075,GI,MT);rod(o,[px0,yt+0.9,pz0],[x+Math.cos(a+0.42)*(RT0+0.08),yt+ht-0.3,z+Math.sin(a+0.42)*(RT0+0.08)],0.045,GI,MT);
+      rod(o,[px0,yt+0.75,pz0],[x+Math.cos(a+0.2)*(RT0+0.05),yt+0.7,z+Math.sin(a+0.2)*(RT0+0.05)],0.05,GI,MT);
+      rod(o,[px0,yt+0.55,pz0],[x+Math.cos(a-0.75)*(RT0+0.1),yt+1.25,z+Math.sin(a-0.75)*(RT0+0.1)],0.035,HL('#6b4a33'),MT);
+      const vw=new THREE.Mesh(new THREE.TorusGeometry(0.22,0.025,6,16),new THREE.MeshLambertMaterial({color:0x26302a}));vw.position.set(px0+Math.cos(a)*0.14,yt+0.95,pz0+Math.sin(a)*0.14);vw.rotation.y=-a+Math.PI/2;scene.add(vw);
+      const al=-0.35,lx=x+Math.cos(al)*(RT0+0.3),lz=z+Math.sin(al)*(RT0+0.3),tx=-Math.sin(al)*0.22,tz=Math.cos(al)*0.22;
+      for(const sgn of[-1,1])rod(o,[lx+tx*sgn,yb,lz+tz*sgn],[lx+tx*sgn,yt+ht+0.5,lz+tz*sgn],0.025,GI,MT);for(let r=yb+0.3;r<yt+ht+0.4;r+=0.3)rod(o,[lx-tx,r,lz-tz],[lx+tx,r,lz+tz],0.015,GI,MT)}
+    // ivy climbing the front column (r07)
+    {const a=0.2+TAU*3/8,cx=x+Math.cos(a)*1.95,cz=z+Math.sin(a)*1.95;for(let k=0;k<26;k++){const hh=rnd()*(col0+0.6),aa=rnd()*TAU,rr=0.12+0.28*rnd()*(1-hh/(col0+1)),px=cx+Math.cos(aa)*rr,pz=cz+Math.sin(aa)*rr,s=0.35+0.3*rnd(),b2=rnd()*TAU,ux=Math.cos(b2)*s/2,uz=Math.sin(b2)*s/2;
+      ch.cut.quad([px-ux,y+hh-s*0.45,pz-uz],[px+ux,y+hh-s*0.45,pz+uz],[px+ux,y+hh+s*0.45,pz+uz],[px-ux,y+hh+s*0.45,pz-uz],[0,0],[1,0],[1,1],[0,1],H(rnd()<0.5?'#3f6a2a':'#2f5422'),RT('leaves'),0)}}
+    // inscription band: "ΚΗΦΙΣΙΑ  ΑΛΣΟΣ" repeated round the ring in dark raised capitals with the Σ·Α monogram between, on a canvas texture wrapped on the flared band
+    try{const cv=document.createElement('canvas');cv.width=2048;cv.height=128;const g2=cv.getContext('2d');g2.fillStyle='#4d5a49';g2.fillRect(0,0,2048,128);
+      for(let i=0;i<1400;i++){const lt=rnd()<0.55;g2.fillStyle=lt?`rgba(150,152,130,${0.05+rnd()*0.12})`:`rgba(28,34,28,${0.06+rnd()*0.14})`;g2.fillRect(rnd()*2048,rnd()*128,2+rnd()*14,1+rnd()*6)}
+      for(let i=0;i<40;i++){g2.fillStyle=`rgba(110,80,50,${0.15+rnd()*0.2})`;const xx=rnd()*2048;g2.fillRect(xx,0,1+rnd()*3,40+rnd()*88)}
+      g2.fillStyle='rgba(22,28,22,0.85)';for(let xx=5;xx<2048;xx+=16){g2.beginPath();g2.arc(xx,8,2.6,0,TAU);g2.fill();g2.beginPath();g2.arc(xx,120,2.6,0,TAU);g2.fill()}
+      g2.textAlign='center';g2.textBaseline='middle';const W8=2048/8;
+      for(let k=0;k<8;k++){const t=k%2?'ΑΛΣΟΣ':'ΚΗΦΙΣΙΑ';g2.font='bold 64px "Times New Roman", serif';const mw=g2.measureText(t).width,sc=Math.min(1,(k%2?170:212)/mw);
+        g2.save();g2.translate(k*W8+W8/2,58);g2.scale(sc,1);g2.fillStyle='rgba(230,228,210,0.35)';g2.fillText(t,1.5,1.5);g2.fillStyle='#161b16';g2.fillText(t,0,0);g2.restore();
+        g2.font='bold 26px serif';g2.fillStyle='#161b16';g2.fillText('Σ',k*W8,46);g2.fillText('Α',k*W8,84)}
+      const tex=new THREE.CanvasTexture(cv);tex.encoding=THREE.sRGBEncoding;tex.wrapS=THREE.RepeatWrapping;tex.anisotropy=4;
+      const bm=new THREE.Mesh(new THREE.CylinderGeometry(RT0+0.075,RT0+0.215,0.78,64,1,true),new THREE.MeshPhongMaterial({map:tex,shininess:12,specular:0x222222}));
+      bm.position.set(x,yb+0.4,z);bm.castShadow=true;bm.receiveShadow=true;scene.add(bm)}catch(e){console.warn('lm-park tank band',e)}
+    addBoxC(x,z,0.6,'b');
     place('landmark',x,z,'old iron water tank of the Alsos (Dexameni)','photo r07 (position estimated)')}
 
   /* ---------- 8. ALSOS CAFE BAR (OSM amenity=cafe) ---------- */
@@ -360,7 +416,10 @@ const PARKLM={stats:{},poly:null,inPark(x,z,m){const P=this.poly;if(!P||!pip(P,x
         shrub(c2.o,c2.cut,x,z,s,s*1.35,sh(H(red?'#6b3a34':(rnd()<0.5?'#4a6630':'#5d7a38')),0.85+rnd()*0.3));if(i%4===0&&--i<-1)break;i+=3}}
     KS.beds=K.beds.length;KS.agaves=nag;
     // irregular stones lining the walks
-    for(const s of K.stones){const [x,z,len,ang]=s;const o=C(x,z).o;const hgt=0.12+hf(x*17+z)*0.12;o.box(x,Y(x,z)+hgt*0.35,z,len,hgt,0.22+hf(z*13)*0.12,-ang+(hf(x*7)-0.5)*0.3,sh(H('#b3ab9a'),0.85+hf(x+z*3)*0.3),RC('rubble'))}
+    // r04: small irregular, rounded stones half sunk in the earth, uneven sizes and gaps (not a row of bricks)
+    for(const s of K.stones){const [x,z,len,ang]=s;const o=C(x,z).o;const ca=Math.cos(ang),sa=Math.sin(ang);const n=len>0.7?2:1;
+      for(let q=0;q<n;q++){const t=n>1?(q-0.5)*len*0.5:0,px=x+ca*t+(hf(x*5+q)-0.5)*0.12,pz=z-sa*t+(hf(z*5+q)-0.5)*0.12,r=0.16+hf(px*17+pz*3)*0.16;if(hf(px*31+pz*7)<0.12)continue;
+        topiary(o,px,Y(px,pz)+r*0.12,pz,r,sh(H('#b9b1a0'),0.78+hf(px+pz*3)*0.36),RC('rubble'),0.55+hf(pz*11)*0.25,0)}}
     KS.stones=K.stones.length;
     // trees (shared species geometry: cedars, Aleppo pines, planes, holm oaks)
     buildTreesShared(K.trees.map(t=>[t[0],t[1],t[2],t[3],'kefalari: '+t[4]]));KS.trees=K.trees.length;
@@ -480,7 +539,7 @@ const PARKLM={stats:{},poly:null,inPark(x,z,m){const P=this.poly;if(!P||!pip(P,x
     groundPoly([rail,lawn.slice().reverse()],top+0.01,TMx('soil'),1,[0.78,0.7,0.6],3,0);
     groundVar([lawn],top+0.03,TMx('grass'),[0.84,1.0,0.76],2.2,0.18,1);
     // 2. low black iron railing (0.75 m): posts with ball finials every ~1.9 m, top + bottom rail, bar panels (cut-out 'rail' tile)
-    const K=H('#1b211e'),MR=RT('metal'),RH=0.75;let np=0;
+    const K=HL('#1e2420'),MR=RT('metal'),RH=0.75;let np=0;
     const n=rail.length;for(let i=0;i<n;i++){const a=rail[i],b=rail[(i+1)%n];const L=Math.hypot(b[0]-a[0],b[1]-a[1]);if(L<0.05)continue;const k=Math.max(1,Math.round(L/1.9));
       for(let s=0;s<k;s++){const p=[a[0]+(b[0]-a[0])*s/k,a[1]+(b[1]-a[1])*s/k],q=[a[0]+(b[0]-a[0])*(s+1)/k,a[1]+(b[1]-a[1])*(s+1)/k];const yp=Y(p[0],p[1])+top,yq=Y(q[0],q[1])+top;const o=C(p[0],p[1]);
         o.o.box(p[0],yp+RH/2+0.02,p[1],0.05,RH+0.04,0.05,Math.atan2(b[0]-a[0],b[1]-a[1]),K,MR);o.o.cyl(p[0],yp+RH+0.04,p[1],0.035,0.035,0.06,6,K,MR,true);np++;

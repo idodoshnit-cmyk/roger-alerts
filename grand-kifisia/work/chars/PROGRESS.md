@@ -85,3 +85,7 @@ NEXT (in order): docs/CHARACTERS.md + CREDITS.md → fix chef head texture (f110
 - Plan: syncwork → game test (dogs, driver, junction crowd density) → integrate → QA crowd/close-ups → fix worst → integrate each.
 - 13:20 copy: crowd density manager (roadBusy/placeNear: walkers >115 m away move back to 40-105 m, out of camera view, shopping streets weighted) + walking pairs (pairUp/pairOK/pairStep, 4 pairs, chat/look/laugh). CHARACTERS.md updated (driver, dogs, density, pairs). t12 test (dogs/driver/density) running → tmp/t12.log, shots/s8/.
 - 13:40 copy: shop doors (walkers enter real shops: state enter/inside (parked at 1e5 while inside), come back out; recycled walkers 30 % exit a shop door 22-70 m away). tests/snap.sh <name> makes a snapshot dir for queued runs (GK_DIR=work/chars/snap_<name>). t12 never got a browser slot (timeout) → replaced by t13 (density, pairs, dog, shop enter/exit, driver) → tmp/t13.log. Browser queue is long (3 slots, load 18).
+
+## Session 9 (restart Dec 4 22:00) — OWNER items 18/19, MASTER_CHECKLIST lines D1 (animations 100 %), A6 (homeless), G5 (IB students), G6 (variety)
+- State on entry: copy has UNINTEGRATED session 7/8 work (dogs, driver seat, density manager, walking pairs, shop doors, m09). syncwork done (21 files from main incl. 81_weapons.js which uses setCarry/setProp/handWorld/aimPitch/npcReact/isProtected — all exist).
+- 22:05 t13 (dogs/driver/density/pairs/shops) running on snapshot snap_t13 → tmp/t13.log, shots/s9/.

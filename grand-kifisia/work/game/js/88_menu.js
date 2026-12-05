@@ -41,6 +41,9 @@ Thanks to everyone who maps Kifisia on OpenStreetMap.`;
 function openMenu(tab,opt){opt=opt||{};const title=!!opt.title;if(!title&&!$('start').hidden)return;if(!title&&(HUDS.cine||player.frozen&&typeof CUT!=='undefined'&&CUT))return;
   if(typeof DLG!=='undefined'&&DLG.open&&!title)dlgClose();
   if(!$('sheet').hidden&&!title){if(typeof sheetModal!=='undefined'&&sheetModal)return;$('sheet').hidden=true;sheetModal=false}
+  MENU.quick=!title&&!!opt.quick&&tab==='map';$('menu').classList.toggle('qm',MENU.quick);$('menuBack').hidden=!MENU.quick;
+  /* the phone's / browser's Back closes the menu: one history entry while it is open (popstate handler in 90_main) */
+  if(!title&&!MENU.hist){try{history.pushState({gkMenu:1},'');MENU.hist=true}catch(e){}}
   MENU.open=true;MENU.title=title;MENU.drawn=0;MENU.confirm=false;if(!title){running=false;for(const k in keys)keys[k]=false;input.gas=input.rev=input.brake=false;if(typeof joyEnd==='function'&&JOY.id!==null)joyEnd()}
   const m=$('menu');m.hidden=false;m.style.zIndex=title?31:'';$('menuClose').textContent=title?'Back':'Resume';
   const tabs=title?MENU_TABS.filter(t=>t[0]==='settings'||t[0]==='credits'):MENU_TABS;
@@ -48,7 +51,10 @@ function openMenu(tab,opt){opt=opt||{};const title=!!opt.title;if(!title&&!$('st
   $('tabs').querySelectorAll('.tab').forEach(b=>b.onclick=()=>{menuTab(b.dataset.t);if(typeof uiSound==='function')uiSound('tab')});
   if(typeof uiSound==='function')uiSound('open');
   menuTab(tab&&tabs.some(t=>t[0]===tab)?tab:(title?'settings':(MENU.tab==='credits'||MENU.tab==='settings'?'map':MENU.tab)))}
-function closeMenu(){if(!MENU.open)return;MENU.open=false;$('menu').hidden=true;$('tabBody').innerHTML='';BM.c=null;BM.g=null;BM.ptr.clear();
+/* quick map -> the full pause menu (tabs) without closing */
+function menuFull(){if(!MENU.open||!MENU.quick)return;MENU.quick=false;$('menu').classList.remove('qm');$('menuBack').hidden=true;menuTab(MENU.tab)}
+function closeMenu(){if(!MENU.open)return;MENU.open=false;$('menu').hidden=true;$('menu').classList.remove('qm');$('menuBack').hidden=true;MENU.quick=false;$('tabBody').innerHTML='';BM.c=null;BM.g=null;BM.ptr.clear();
+  if(MENU.hist){MENU.hist=false;MENU.skipPop=true;try{history.back()}catch(e){MENU.skipPop=false}}
   if(typeof uiSound==='function')uiSound('close');
   if(!MENU.title){saveGame();if($('sheet').hidden&&$('start').hidden){running=true;last=performance.now()}}MENU.title=false}
 function menuTab(name){MENU.tab=name;MENU.confirm=false;$('tabs').querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.t===name));
@@ -68,17 +74,19 @@ function tabMap(body){HUDS.mapOpened++;
    <div id="mapFind" class="mapUi"><input id="mfq" type="search" placeholder="Find a shop, café or place…" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><div id="mfr"></div></div>
    <div id="legend" class="mapUi" hidden><span><i style="background:#ffc832"></i>Mission</span><span><i style="background:#39b6ff"></i>GPS route</span>${cats}</div>
    <div id="mapInfo" class="mapUi"></div>
+   <button id="mapX" class="mapUi" type="button" aria-label="Close the map">✕</button><button id="mapMenu" class="mapUi mb txt" type="button" aria-label="Pause menu">MENU</button>
    <div id="mapBtns" class="mapUi"><button class="mb" id="mZin" type="button" aria-label="Zoom in">+</button><button class="mb" id="mZout" type="button" aria-label="Zoom out">−</button>
-    <button class="mb txt" id="mMe" type="button">YOU</button><button class="mb txt" id="mLeg" type="button">KEY</button><button class="mb txt" id="mSty" type="button" aria-label="Map style">${mapStyleName()==='night'?'STREET':'NIGHT'}</button><button class="mb txt" id="mClr" type="button" hidden>CLEAR</button></div>`;
+    <button class="mb txt" id="mMe" type="button">YOU</button></div>
+   <div id="mapBtns2" class="mapUi"><button class="mb txt" id="mLeg" type="button">KEY</button><button class="mb txt" id="mSty" type="button" aria-label="Map style">${mapStyleName()==='night'?'STREET':'NIGHT'}</button></div>`;
+  $('mapX').onclick=()=>closeMenu();$('mapMenu').onclick=()=>{menuFull();if(typeof uiSound==='function')uiSound('tab')};
   const c=$('bmc');requestAnimationFrame(()=>{if(MENU.tab!=='map'||!c.isConnected)return;bigMapOpen(c);menuMapInfo()});
   $('mZin').onclick=()=>{bigMapZoom(1.4);bigMapQueue()};$('mZout').onclick=()=>{bigMapZoom(1/1.4);bigMapQueue()};$('mMe').onclick=()=>bigMapCentre();
   $('mSty').onclick=()=>{setMapStyle(mapStyleName()==='night'?'street':'night');$('mSty').textContent=mapStyleName()==='night'?'STREET':'NIGHT';$('tabBody').classList.toggle('mapLight',mapStyleName()!=='night')};
   $('tabBody').classList.toggle('mapLight',mapStyleName()!=='night');
   $('mLeg').onclick=()=>{const l=$('legend');l.hidden=!l.hidden;$('mLeg').classList.toggle('on',!l.hidden)};
-  $('mClr').onclick=()=>{clearWaypoint();bigMapAfterWp()};
   const q=$('mfq'),r=$('mfr');let hits=[];
   const show=()=>{hits=mapFind(q.value);const p=player.car||player;r.innerHTML=hits.map((h,i)=>`<button type="button" data-i="${i}"><i style="background:${h.col}"></i><b>${esc(h.name)}</b><span>${esc(h.sub)} · ${fmtDist(Math.hypot(h.x-p.x,h.z-p.z))}</span></button>`).join('')||(q.value.trim().length>1?'<p>Nothing with that name in Grand Kifisia.</p>':'');
-    r.querySelectorAll('button').forEach(b=>b.onclick=()=>{const h=hits[+b.dataset.i];setWaypoint(h.x,h.z,h.name);BM.cx=h.x;BM.cz=h.z;BM.s=Math.max(BM.s,3.6);BM.hl={x:h.x,z:h.z,t:performance.now()};q.value='';r.innerHTML='';q.blur();bigMapAfterWp()})};
+    r.querySelectorAll('button').forEach(b=>b.onclick=()=>{const h=hits[+b.dataset.i];setWaypoint(h.x,h.z,h.name);BM.cx=h.x;BM.cz=h.z;BM.s=Math.max(BM.s,3.6);BM.hl={x:h.x,z:h.z,t:performance.now()};q.value='';r.innerHTML='';q.blur();bigMapAfterWp(true)})};
   q.oninput=show;q.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter'&&hits[0])r.querySelector('button').click();else if(e.key==='Escape'){q.value='';r.innerHTML='';q.blur()}};
 }
 /* map search over every named shop / amenity (POIS) and landmark (PLACES); accents and Greek letters are folded, Greek input is transliterated */
@@ -90,11 +98,15 @@ function mapFind(raw){const q=foldTxt(isGreek(raw)?greeklish(raw):raw);if(q.leng
     out.push({sc,name:P.name,sub:(P.kind?String(P.kind).replace(/_/g,' '):st[2])+(st2?' · '+latin(st2):''),x:P.x,z:P.z,col:st[0]})}
   const p=player.car||player;out.sort((a,b)=>a.sc-b.sc||Math.hypot(a.x-p.x,a.z-p.z)-Math.hypot(b.x-p.x,b.z-p.z));
   const seen=new Set();return out.filter(h=>{const k=h.name+'|'+Math.round(h.x/20)+'|'+Math.round(h.z/20);if(seen.has(k))return false;seen.add(k);return true}).slice(0,6)}
-function menuMapInfo(){const e=$('mapInfo');if(!e)return;const p=player.car||player;let h='';
-  if(GPS.wp){const d=Math.hypot(GPS.wp.x-p.x,GPS.wp.z-p.z);h=`<span class="wp">GPS</span> · <b>${esc(GPS.wp.label)}</b> · ${fmtDist(GPS.len||d)}<br>Tap the pin again to clear it.`}
-  else if(mission&&mission.step){const t=typeof mission.step.text==='function'?mission.step.text(mission):mission.step.text;h=`<b>${esc(mission.M.title)}</b> · ${String(t||'').replace(/<(?!\/?b>)[^>]*>/g,'')}`}
-  else{const next=missionsByDistance().find(m=>!SAVE.done[m.id]&&!(m.hidden&&m.hidden()));h=`You are on <b>${esc(streetName())}</b>.<br>Tap anywhere — a street, a shop, a mission — to set a GPS route.`+(next?`<br>Nearest new mission: <b>${esc(next.title)}</b>`:'')}
-  e.innerHTML=h;const cl=$('mClr');if(cl)cl.hidden=!GPS.wp}
+/* route card (bottom left of the map): destination, distance, time, the street it goes along, CLEAR and GO */
+function menuMapInfo(){const e=$('mapInfo');if(!e)return;const p=player.car||player;let h='';e.classList.remove('route');
+  const via=()=>{const m=(GPS.man||[]).find(q=>q.name);return m?' · via '+esc(m.name):''};
+  if(GPS.wp){const d=GPS.len||Math.hypot(GPS.wp.x-p.x,GPS.wp.z-p.z);const drive=!!player.car;e.classList.add('route');
+    h=`<div class="rcT"><span class="wp">GPS</span> <b>${esc(GPS.wp.label)}</b></div><div class="rcS">${fmtDist(d)} · ${fmtEta(d,drive)} ${drive?'drive':'walk'}${via()}</div>
+     <div class="rcB"><button type="button" class="rcClr" id="rcClr">Clear</button><button type="button" class="rcGo" id="rcGo">Go ›</button></div>`}
+  else if(mission&&mission.step){const t=typeof mission.step.text==='function'?mission.step.text(mission):mission.step.text;h=`<b>${esc(mission.M.title)}</b> · ${String(t||'').replace(/<(?!\/?b>)[^>]*>/g,'')}`+(GPS.pts&&GPS.remain>12?`<div class="rcS">${fmtDist(GPS.remain)} · ${fmtEta(GPS.remain,!!player.car)}${via()}</div>`:'')}
+  else{const next=missionsByDistance().find(m=>!SAVE.done[m.id]&&!(m.hidden&&m.hidden()));h=`You are on <b>${esc(streetName())}</b>.<br>Tap a place or search to get a route along the real streets.`+(next?`<br>Nearest new mission: <b>${esc(next.title)}</b>`:'')}
+  e.innerHTML=h;const c=$('rcClr');if(c)c.onclick=()=>{clearWaypoint();bigMapAfterWp()};const go=$('rcGo');if(go)go.onclick=()=>closeMenu()}
 function fmtDist(m){return m>=1000?(m/1000).toFixed(1)+' km':Math.round(m/10)*10+' m'}
 
 /* ---------- BRIEF ---------- */

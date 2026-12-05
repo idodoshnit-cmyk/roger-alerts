@@ -122,8 +122,8 @@ function hipRoof(F,s0,s1,t0,t1,yE,pitch,ov,o){o=o||{};if(t1-t0>s1-s0)return hipR
   quadN(B,P3(fC[0],fC[1],yE),P3(fD[0],fD[1],yE),P3(R1[0],R1[1],yR),P3(R2[0],R2[1],yR),[-fC[0],0],[-fD[0],0],[-R1[0],(W/2)*sec],[-R2[0],(W/2)*sec],tileCol,tile,true);
   triN(B,P3(fB[0],fB[1],yE),P3(fC[0],fC[1],yE),P3(R2[0],R2[1],yR),[fB[1],0],[fC[1],0],[R2[1],(W/2)*sec],tileCol,tile,true);
   triN(B,P3(fD[0],fD[1],yE),P3(fA[0],fA[1],yE),P3(R1[0],R1[1],yR),[-fD[1],0],[-fA[1],0],[-R1[1],(W/2)*sec],tileCol,tile,true);
-  // ridge + hip caps (rounded ridge tiles read as a darker line)
-  const cap=shade(tileCol,0.8);const capT=(p,q)=>{const a=P3(p[0],p[1],0),b=P3(q[0],q[1],0);const ya=p===R1||p===R2?yR:yE,yb=q===R1||q===R2?yR:yE;const dx=b[0]-a[0],dz=b[2]-a[2],l=Math.hypot(dx,dz)||1,px=-dz/l*0.13,pz=dx/l*0.13;
+  // ridge + hip caps: rounded cap tiles bedded in white lime mortar (photo: every hip and ridge reads as a white line)
+  const cap=o.capCol||[0.9,0.87,0.82];const capT=(p,q)=>{const a=P3(p[0],p[1],0),b=P3(q[0],q[1],0);const ya=p===R1||p===R2?yR:yE,yb=q===R1||q===R2?yR:yE;const dx=b[0]-a[0],dz=b[2]-a[2],l=Math.hypot(dx,dz)||1,px=-dz/l*0.13,pz=dx/l*0.13;
     B.quad([a[0]-px,ya+0.03,a[2]-pz],[b[0]-px,yb+0.03,b[2]-pz],[b[0],yb+0.12,b[2]],[a[0],ya+0.12,a[2]],[0,0],[l,0],[l,0.2],[0,0.2],cap,RECT[tile],0);
     B.quad([a[0],ya+0.12,a[2]],[b[0],yb+0.12,b[2]],[b[0]+px,yb+0.03,b[2]+pz],[a[0]+px,ya+0.03,a[2]+pz],[0,0],[l,0],[l,0.2],[0,0.2],cap,RECT[tile],0)};
   if(r>0.01)capT(R1,R2);capT(fA,R1);capT(fD,R1);capT(fB,R2);capT(fC,R2);
@@ -131,6 +131,7 @@ function hipRoof(F,s0,s1,t0,t1,yE,pitch,ov,o){o=o||{};if(t1-t0>s1-s0)return hipR
   const fc=o.fascia||[0.93,0.91,0.86];const corners=[fA,fB,fC,fD];const ctr=[sm,tm];
   for(let i=0;i<4;i++){const p=corners[i],q=corners[(i+1)%4];const a=F.P(p[0],p[1]),b=F.P(q[0],q[1]);const mm=F.P((p[0]+q[0])/2,(p[1]+q[1])/2),cc=F.P(ctr[0],ctr[1]);const n=nrm2(sub2(mm,cc));
     wallW(a,b,yE-0.28,yE+0.02,n,fc,TM.plaster,0);
+    {const g0=add2(a,n,0.05),g1=add2(b,n,0.05);wallW(g0,g1,yE-0.02,yE+0.1,n,o.gutter||[0.62,0.62,0.6],TM.metalL,0);quadN(B,[a[0],yE+0.1,a[1]],[b[0],yE+0.1,b[1]],[g1[0],yE+0.1,g1[1]],[g0[0],yE+0.1,g0[1]],[0,0],[1,0],[1,0.05],[0,0.05],o.gutter||[0.62,0.62,0.6],TM.metalL,true)}// gutter lip
     const ia=F.P(p[0]+(p[0]<ctr[0]?ov:-ov),p[1]+(p[1]<ctr[1]?ov:-ov)),ib=F.P(q[0]+(q[0]<ctr[0]?ov:-ov),q[1]+(q[1]<ctr[1]?ov:-ov));
     quadN(B,[a[0],yE-0.28,a[1]],[b[0],yE-0.28,b[1]],[ib[0],yE-0.28,ib[1]],[ia[0],yE-0.28,ia[1]],[0,0],[1,0],[1,1],[0,1],shade(fc,0.8),TM.plaster,false)}}
 function colm(F,s,t,y0,y1,w,col){// square column with base and capital (local frame)
@@ -315,6 +316,10 @@ function build(ctx){
   for(let i=0;i<5;i++){const p=Wf.P(14+i*3.2,Dw-1.6);Oc(p[0],p[1]).box(p[0],yE+1.75,p[1],1.0,0.75,0.6,Math.atan2(u[0],u[1]),[0.82,0.82,0.8],RECT[TM.metalL])}
   // gallery furniture: restaurant tables (dark chairs)
   for(let k=1;k<NB;k++){const p1=Wf.P(k*bw+bw*0.3,1.9),p2=Wf.P(k*bw+bw*0.72,1.9);table(p1[0],p1[1],yG,0.36,[0.96,0.95,0.93],[0.52,0.36,0.22],2,Math.atan2(u[0],u[1]),k%2?[0.82,0.36,0.42]:[0.9,0.88,0.82]);table(p2[0],p2[1],yG,0.36,[0.96,0.95,0.93],[0.52,0.36,0.22],2,Math.atan2(u[0],u[1]),k%2?[0.82,0.36,0.42]:[0.9,0.88,0.82])}
+  // pendant lights hanging from the loggia ceiling, one or two per bay over the tables (photo: silver dome pendants on long cables)
+  for(let k=1;k<NB;k++)for(const f of[0.3,0.72]){const p=Wf.P(k*bw+bw*f,1.9),B=Oc(p[0],p[1]);const yb=yCl-1.05;B.cyl(p[0],yb+0.2,p[1],0.006,0.006,yCl-yb-0.2,3,[0.2,0.2,0.2],RECT[TM.metalL],false);
+    B.cyl(p[0],yb,p[1],0.19,0.05,0.2,10,[0.82,0.82,0.84],RECT[TM.metalL],true);B.cyl(p[0],yb-0.015,p[1],0.12,0.12,0.015,8,[1,0.95,0.82],RECT[T.white],true,1)}
+  if(typeof addLight==='function')for(let k=1;k<NB;k+=2){const p=Wf.P(k*bw+bw/2,1.6);addLight(p[0],p[1],6,0,0.55)}
   // white flat-roofed structure on the garden terrace east of the south block (lift/stair head in the photo)
   {const s=Math.min(Lw-4,sP0+8.5);lbox(Wf,s,s+3.4,-4.6,-2.2,yG,yG+2.3,WHITE,TM.plaster,{});lbox(Wf,s-0.1,s+3.5,-4.7,-2.1,yG+2.3,yG+2.45,[0.9,0.9,0.88],TM.plaster,{bottom:true})}
 
@@ -361,6 +366,12 @@ function build(ctx){
   flat([Wf.P(-0.8,LT0),Wf.P(-0.8,LT1),Wf.P(-UF,LT1),Wf.P(-UF,LT0)],yP+0.0,[0.7,0.68,0.64],TM.slabs);
   lbox(Wf,-0.8,LF1,LT0,LT0+0.15,yC-0.3,yP+0.9,RUBBLE,TM.rubble,{});// south parapet (stone)
   {const B=Oc(...Wf.P(1,LT1)),a=Wf.P(-0.8,LT1-0.12),b=Wf.P(LF1,LT1-0.12);B.quad([b[0],yC+0.95,b[1]],[a[0],yP+0.95,a[1]],[a[0],yP+1.0,a[1]],[b[0],yC+1.0,b[1]],[0,0],[4,0],[4,0.05],[0,0.05],[0.6,0.61,0.63],RECT[TM.metalL],0)}
+  // black lantern lamp post at the top of the lower flight, by the end of the retaining wall (photo c4: black post, square glazed lantern)
+  {const p=Wf.P(-1.35,LT0+0.35),B=Oc(p[0],p[1]),y=yP,IR=[0.07,0.07,0.075],MT=RECT[TM.metalL];B.cyl(p[0],y,p[1],0.15,0.11,0.42,8,IR,MT,true);B.cyl(p[0],y+0.42,p[1],0.065,0.05,2.85,8,IR,MT,false);
+    B.cyl(p[0],y+3.25,p[1],0.12,0.09,0.1,8,IR,MT,true);B.cyl(p[0],y+3.35,p[1],0.17,0.24,0.5,4,[1,0.96,0.86],RECT[T.white],false,1);
+    for(let i=0;i<4;i++){const a=i*Math.PI/2+Math.PI/4;B.box(p[0]+Math.sin(a)*0.21,y+3.6,p[1]+Math.cos(a)*0.21,0.03,0.52,0.03,a,IR,MT)}
+    B.cyl(p[0],y+3.85,p[1],0.3,0.03,0.24,4,IR,MT,true);B.cyl(p[0],y+4.09,p[1],0.03,0.01,0.14,4,IR,MT,true);
+    addBoxC(p[0],p[1],0.18,'p');if(typeof addLight==='function')addLight(p[0],p[1],7,0,0.85);placed('lamp',p[0],p[1],'lantern post at the Mela arcade steps','lm-kfc (photo 4102)')}
   // retaining wall along the open side of the court (p4 -> p13), rough stone, parapet 0.9 m above the pavement; opening at the lower flight
   const ring=courtRing(ps);
   {const a=P(4),b=P(13);const d=nrm2(sub2(b,a));let n=[d[1],-d[0]];const tp=add2([(a[0]+b[0])/2,(a[1]+b[1])/2],n,0.5);if(pip(ring,tp[0],tp[1]))n=[-n[0],-n[1]];// n = towards the avenue
@@ -501,6 +512,13 @@ function build(ctx){
   const nearSW=(x,z)=>{let b=1e9;for(let i=0;i+1<STRIP_SW.length;i++){const a=STRIP_SW[i],c=STRIP_SW[i+1],dx=c[0]-a[0],dz=c[1]-a[1],L=dx*dx+dz*dz;const t=clamp(((x-a[0])*dx+(z-a[1])*dz)/L,0,1);b=Math.min(b,Math.hypot(x-a[0]-dx*t,z-a[1]-dz*t))}return b};
   // no garden trees in the paved forecourt / on the strip (the photo shows none); street trees on the sidewalk are kept
   try{const strip=[P(14),...STRIP_SW,P(3),P(4),P(13)];const G=MAP.garden_trees;if(G)for(let i=G.length-1;i>=0;i--){const x=G[i][0]/10,z=G[i][1]/10;if(pip(ring,x,z)||pip(strip,x,z)||pip(ps,x,z)||nearSW(x,z)<2.6)G.splice(i,1)}}catch(e){}
+
+  // no synthetic garden wall + railing along the strip (build_map2 generates 'center' walls on every free property line; the photo shows the open
+  // pavement running straight to the retaining wall and the stairs, no fence): drop MAP.walls lying along the strip / in the court (built later by 40_walls)
+  try{const strip=[P(14),...STRIP_SW,P(3),P(4),P(13)];const Wl=MAP.walls;let nW0=0;if(Wl)for(let i=Wl.length-1;i>=0;i--){const c=Wl[i][1];if(!c||c.length<4)continue;let inside=0,n=0;
+      for(let k=0;k<c.length;k+=2){const x=c[k]/10,z=c[k+1]/10;n++;if(pip(strip,x,z)||pip(ring,x,z)||(nearSW(x,z)<3.5&&z>-49&&z<2))inside++}
+      if(inside>=n*0.8){Wl.splice(i,1);nW0++}}
+    if(nW0)console.log('[lm-kfc] removed '+nW0+' synthetic garden walls along the avenue strip')}catch(e){}
 
   /* ======== the KFC door for the interiors / map / missions (on the terrace, gallery level) ======== */
   {const fac=Wf.P(KD,kDoorT),n=nW;const Sp=MAP.special&&MAP.special.kfc;const door=[+(fac[0]+n[0]*1.6).toFixed(2),+(fac[1]+n[1]*1.6).toFixed(2)];

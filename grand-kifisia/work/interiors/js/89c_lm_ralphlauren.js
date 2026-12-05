@@ -99,15 +99,20 @@ const F0={a:[0,0],d:[1,0],L:1};
 const FP=(F,s,y,t)=>[F.a[0]+F.d[0]*s-F.d[1]*t,y,F.a[1]+F.d[1]*s+F.d[0]*t];
 /* local quad (points [u,y,w]); uv optional; planar metric uv by the dominant axis otherwise */
 function luv(n,p,sc){const ax=Math.abs(n[0]),ay=Math.abs(n[1]),az=Math.abs(n[2]);if(ay>=ax&&ay>=az)return[p[0]/sc,-p[2]*(n[1]>=0?1:-1)/sc];if(az>=ax)return[p[0]*(n[2]>=0?1:-1)/sc,p[1]/sc];return[-p[2]*(n[0]>=0?1:-1)/sc,p[1]/sc]}
-function lq(g,a,b,c,d,col,tile,sc,gl,uv){const n=crs(sub(b,a),sub(c,a));uv=uv||[luv(n,a,sc),luv(n,b,sc),luv(n,c,sc),luv(n,d,sc)];
+/* GB.quad takes its (shared) normal from a,b,c: when that corner is degenerate (a sloped wall cell that ends in a point, e.g. the descending side of a gable)
+   the normal was (0,0,0) and the cell rendered black. Rotate the quad so the normal comes from its best-conditioned corner. */
+const qn=(a,b,c,d)=>{const n1=crs(sub(b,a),sub(c,a)),n2=crs(sub(c,a),sub(d,a));return dot(n1,n1)>=dot(n2,n2)?n1:n2};
+function lq(g,a,b,c,d,col,tile,sc,gl,uv){const n=qn(a,b,c,d);uv=uv||[luv(n,a,sc),luv(n,b,sc),luv(n,c,sc),luv(n,d,sc)];
+  const n1=crs(sub(b,a),sub(c,a));if(dot(n1,n1)<1e-10){const n3=crs(sub(d,c),sub(a,c));if(dot(n3,n3)>1e-10){
+    g.quad(P(c[0],c[1],c[2]),P(d[0],d[1],d[2]),P(a[0],a[1],a[2]),P(b[0],b[1],b[2]),uv[2],uv[3],uv[0],uv[1],col,RECT[tile],gl||0);return}}
   g.quad(P(a[0],a[1],a[2]),P(b[0],b[1],b[2]),P(c[0],c[1],c[2]),P(d[0],d[1],d[2]),uv[0],uv[1],uv[2],uv[3],col,RECT[tile],gl||0)}
 function lt(g,a,b,c,col,tile,sc,gl,uv){const n=crs(sub(b,a),sub(c,a));uv=uv||[luv(n,a,sc),luv(n,b,sc),luv(n,c,sc)];g.tri(P(a[0],a[1],a[2]),P(b[0],b[1],b[2]),P(c[0],c[1],c[2]),uv[0],uv[1],uv[2],col,RECT[tile],gl||0)}
 /* oriented: flip winding so the face normal points along `out` */
-function oq(g,a,b,c,d,out,col,tile,sc,gl,uv){const n=crs(sub(b,a),sub(c,a));if(dot(n,out)<0){lq(g,d,c,b,a,col,tile,sc,gl,uv?[uv[3],uv[2],uv[1],uv[0]]:null)}else lq(g,a,b,c,d,col,tile,sc,gl,uv)}
+function oq(g,a,b,c,d,out,col,tile,sc,gl,uv){const n=qn(a,b,c,d);if(dot(n,out)<0){lq(g,d,c,b,a,col,tile,sc,gl,uv?[uv[3],uv[2],uv[1],uv[0]]:null)}else lq(g,a,b,c,d,col,tile,sc,gl,uv)}
 function ot(g,a,b,c,out,col,tile,sc,gl,uv){const n=crs(sub(b,a),sub(c,a));if(dot(n,out)<0)lt(g,c,b,a,col,tile,sc,gl,uv?[uv[2],uv[1],uv[0]]:null);else lt(g,a,b,c,col,tile,sc,gl,uv)}
 /* frame quad / box (frame coords [s,y,t]) */
 function fq(F,g,p0,p1,p2,p3,col,tile,sc,gl,uv){const a=FP(F,p0[0],p0[1],p0[2]),b=FP(F,p1[0],p1[1],p1[2]),c=FP(F,p2[0],p2[1],p2[2]),d=FP(F,p3[0],p3[1],p3[2]);
-  if(!uv){const n=crs(sub(p1,p0),sub(p2,p0));const m=p=>{const ax=Math.abs(n[0]),ay=Math.abs(n[1]),az=Math.abs(n[2]);if(ay>=ax&&ay>=az)return[p[0]/sc,-p[2]*(n[1]>=0?1:-1)/sc];if(az>=ax)return[p[0]*(n[2]>=0?1:-1)/sc+F.o0,p[1]/sc];return[-p[2]*(n[0]>=0?1:-1)/sc,p[1]/sc]};
+  if(!uv){const n=qn(p0,p1,p2,p3);const m=p=>{const ax=Math.abs(n[0]),ay=Math.abs(n[1]),az=Math.abs(n[2]);if(ay>=ax&&ay>=az)return[p[0]/sc,-p[2]*(n[1]>=0?1:-1)/sc];if(az>=ax)return[p[0]*(n[2]>=0?1:-1)/sc+F.o0,p[1]/sc];return[-p[2]*(n[0]>=0?1:-1)/sc,p[1]/sc]};
     F.o0=F.o0||0;uv=[m(p0),m(p1),m(p2),m(p3)]}
   lq(g,a,b,c,d,col,tile,sc,gl,uv)}
 function fbox(F,g,s0,s1,y0,y1,t0,t1,col,tile,sc,gl,skip){const f=c=>!skip||skip.indexOf(c)<0;

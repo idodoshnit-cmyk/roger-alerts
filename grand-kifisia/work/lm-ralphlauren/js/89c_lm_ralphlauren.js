@@ -11,15 +11,38 @@ const lin=h=>{const c=new THREE.Color(h);return[Math.pow(c.r,2.2),Math.pow(c.g,2
 const W1=[1,1,1];
 
 /* ============================== material tiles (registered at script load) ============================== */
-/* rough honey limestone: the PH stone_wall photo re-graded to the villa's stone (#c4a68a lit), stones drawn 1.5x larger (one tile = 3 m) */
-defTile('rlStone',(g,S)=>{const src=typeof texSrc==='function'?texSrc('rubble'):null;if(!src){g.fillStyle='#c4a68a';g.fillRect(0,0,S,S);return}
-  g.drawImage(src,0,0,S,S);const cv=g.canvas,N=cv.width,id=g.getImageData(0,0,N,N),d=id.data;
-  const st=[[0,64,54,46],[.35,112,94,78],[.5,150,128,110],[.67,196,170,146],[.8,224,204,182],[.95,242,230,214],[1,248,240,228]];
-  for(let y=0;y<N;y++)for(let x=0;x<N;x++){const p=(y*N+x)*4,r=d[p],gg=d[p+1],b=d[p+2],L=(0.3*r+0.59*gg+0.11*b)/255;let k=1;while(k<st.length-1&&st[k][0]<L)k++;
-    const a=st[k-1],c=st[k],t=clamp((L-a[0])/((c[0]-a[0])||1),0,1),xx=x/N,yy=y/N;
-    const n=(Math.sin(xx*12.566+1.3)*Math.sin(yy*18.85+0.4)+Math.sin(xx*31.4+yy*12.566))*0.5;
-    d[p]=clamp(a[1]+(c[1]-a[1])*t+(r-L*255)*0.45+n*14,0,255);d[p+1]=clamp(a[2]+(c[2]-a[2])*t+(gg-L*255)*0.45+n*4,0,255);d[p+2]=clamp(a[3]+(c[3]-a[3])*t+(b-L*255)*0.45-n*10,0,255)}
-  g.putImageData(id,0,0)},{needs:['rubble'],nrm:'rubble',nrmK:1.15,spec:.03,shin:10,macro:.22});
+/* polygonal ("random rubble") honey limestone as in the photos (Commons 0934 / 01 close-ups): irregular many-sided stones 0.2-0.5 m, flat faces,
+   colours from cream to honey, ochre, pinkish and greyish (sampled from photo 01 in sun), thin light lime-mortar joints, slightly recessed.
+   Periodic jittered Voronoi (one tile = 3 m, seamless), additive weights for irregular sizes, baked edge bevel (light from above-left) + mortar AO,
+   value-noise mottling and grain. Micro relief: the 'rubble' normal map at low strength. */
+function rlNoise(n,seed){let s=seed;const R=()=>{s=(s*16807)%2147483647;return s/2147483647};const L=new Float32Array(n*n);for(let i=0;i<n*n;i++)L[i]=R();
+  return(u,v)=>{const x=u*n,y=v*n,i0=Math.floor(x),j0=Math.floor(y),fx=x-i0,fy=y-j0,i=((i0%n)+n)%n,j=((j0%n)+n)%n,i1=(i+1)%n,j1=(j+1)%n;
+    const sx=fx*fx*(3-2*fx),sy=fy*fy*(3-2*fy);const a=L[j*n+i],b=L[j*n+i1],c=L[j1*n+i],d=L[j1*n+i1];return a+(b-a)*sx+(c-a)*sy+(a-b-c+d)*sx*sy}}
+defTile('rlStone',(g,S)=>{const cv=g.canvas,N=cv.width,id=g.getImageData(0,0,N,N),d=id.data;let s=9;const R=()=>{s=(s*16807)%2147483647;return s/2147483647};
+  const n=9,AN=1.18,pal=[[228,206,176],[216,190,154],[208,174,134],[222,190,162],[200,182,160],[234,218,192],[212,170,124],[198,168,134],[224,198,168],[214,188,156],[218,180,142]];
+  const sx=[],sy=[],wt=[],cr=[],cg=[],cb=[];
+  for(let j=0;j<n;j++)for(let i=0;i<n;i++){sx.push((i+0.04+0.92*R())/n);sy.push((j+0.04+0.92*R())/n);wt.push((R()-0.5)*0.06/n);
+    const p=pal[Math.floor(R()*pal.length)],k=0.94+R()*0.1,w=(R()-0.5)*8;cr.push(p[0]*k+w);cg.push(p[1]*k+w*0.6);cb.push(p[2]*k-w*0.3)}
+  const n1=rlNoise(12,5),n2=rlNoise(37,11),n3=rlNoise(23,17),n4=rlNoise(41,29),mw=0.0033,bev=0.011,lx=-0.55,ly=-0.83;// light from above-left (canvas y down)
+  for(let y=0;y<N;y++){const v=(y+0.5)/N;for(let x=0;x<N;x++){const u=(x+0.5)/N;const ci=Math.floor(u*n),cj=Math.floor(v*n);let d1=9,d2=9,k1=0,ex=0,ey=0;
+    for(let dj=-2;dj<=2;dj++)for(let di=-2;di<=2;di++){const ii=((ci+di)%n+n)%n,jj=((cj+dj)%n+n)%n,k=jj*n+ii;const dx=sx[k]+((ci+di)<0?-1:(ci+di)>=n?1:0)-u,dy=sy[k]+((cj+dj)<0?-1:(cj+dj)>=n?1:0)-v;const dd=Math.sqrt(dx*dx+dy*dy*AN*AN)-wt[k];
+      if(dd<d1){d2=d1;d1=dd;k1=k;ex=-dx;ey=-dy}else if(dd<d2)d2=dd}
+    const e=(d2-d1)*0.5,p=(y*N+x)*4,mt=n1(u,v),gr=n2(u*7,v*7),hs=(((x*73856093)^(y*19349663))>>>0)%1000/1000-0.5;let r,gg,b;
+    if(e<mw){const f=e/mw,ao=0.78+0.22*f;r=(228+mt*12+hs*10)*ao;gg=(220+mt*10+hs*9)*ao;b=(204+mt*8+hs*8)*ao}
+    else{const L=Math.hypot(ex,ey)||1,dot=(ex*lx+ey*ly)/L,bw=Math.max(0,1-(e-mw)/bev),sh=1+dot*0.2*bw-0.07*bw*bw;const m2=0.92+mt*0.12+(gr-0.5)*0.16+hs*0.05;
+      const ru=clamp((n3(u+k1*0.37,v+k1*0.11)-0.55)*2.2,0,0.42),li=clamp((n4(u*1.3+k1*0.19,v*1.3)-0.55)*2.2,0,0.5);// rust-orange stains and pale cream patches inside each stone
+      r=(cr[k1]+(206-cr[k1])*ru+(240-cr[k1])*li)*m2*sh;gg=(cg[k1]+(146-cg[k1])*ru+(228-cg[k1])*li)*m2*sh;b=(cb[k1]+(98-cb[k1])*ru+(206-cb[k1])*li)*m2*sh}
+    d[p]=clamp(r,0,255);d[p+1]=clamp(gg,0,255);d[p+2]=clamp(b,0,255);d[p+3]=255}}
+  g.putImageData(id,0,0)},{nrm:'rubble',nrmK:0.55,spec:.03,shin:10,macro:.18});
+/* dressed rock-faced block (quoins, voussoirs, the bay's banded rustication): one tile = one block face, a smooth drafted margin round a pitched centre */
+defTile('rlQuoin',(g,S)=>{const cv=g.canvas,N=cv.width,id=g.getImageData(0,0,N,N),d=id.data;const h1=rlNoise(7,21),h2=rlNoise(19,33),h3=rlNoise(53,47);
+  const H=(u,v)=>h1(u,v)*0.6+h2(u,v)*0.3+h3(u,v)*0.1;const mg=0.085,eps=1/N;
+  for(let y=0;y<N;y++){const v=(y+0.5)/N;for(let x=0;x<N;x++){const u=(x+0.5)/N,p=(y*N+x)*4;const de=Math.min(u,1-u,v,1-v);let k;
+    const hs=(((x*73856093)^(y*19349663))>>>0)%1000/1000-0.5;
+    if(de<0.012)k=0.72;else if(de<mg)k=1.04+hs*0.03-(de<0.02?0.08:0);
+    else{const gx=(H(u+eps*2,v)-H(u-eps*2,v))*N*0.5,gy=(H(u,v+eps*2)-H(u,v-eps*2))*N*0.5;const t=clamp((de-mg)/0.05,0,1);k=(1+clamp((-gx*0.55-gy*0.83)*0.018,-0.16,0.14)*t)*(0.95+H(u,v)*0.1)+hs*0.035}
+    const m=h1(u*0.5+0.3,v*0.5);d[p]=clamp(226*k+m*10,0,255);d[p+1]=clamp(202*k+m*6,0,255);d[p+2]=clamp(164*k,0,255);d[p+3]=255}}
+  g.putImageData(id,0,0)},{nrm:'ashlar',nrmK:0.5,spec:.03,shin:10,macro:.1});
 /* small-paned white casement glazing: periodic grid, 4 panes across x 4 panes up per tile (u 0..1 = full window width) */
 defTile('rlCase',(g,S,m)=>{const fc='#f4f2ec';
   for(let r=0;r<4;r++)for(let c=0;c<4;c++){const x=c*60,y=r*60;const gr=g.createLinearGradient(0,y,0,y+60);gr.addColorStop(0,'#9aa3a8');gr.addColorStop(1,'#5d625f');g.fillStyle=gr;g.fillRect(x,y,60,60);
@@ -37,7 +60,7 @@ defTile('rlShop',(g,S,m)=>{pGrad(g,0,0,S,S,'#f3ead8','#d9cbb2');
   m.fillStyle='#fff';m.fillRect(0,0,S,S);
   // gold "RALPH LAUREN" lettering on the glass just above the sill (Commons 0934: small serif capitals across the lower pane)
   g.save();g.translate(S/2,203);g.scale(0.62,1);g.fillStyle='#d4ad5c';g.font='bold 17px Georgia,"Times New Roman",serif';g.textAlign='center';g.textBaseline='middle';g.fillText('R A L P H   L A U R E N',0,0,S*1.5);g.restore();
-  g.fillStyle='#f4f2ec';m.fillStyle='#000';g.fillRect(0,40,S,9);m.fillRect(0,40,S,9);for(let i=1;i<7;i++){g.fillRect(i*S/7-3,0,6,44);m.fillRect(i*S/7-3,0,6,44)}},
+  g.fillStyle='#f4f2ec';m.fillStyle='#000';g.fillRect(0,40,S,9);m.fillRect(0,40,S,9);for(let i=1;i<6;i++){g.fillRect(i*S/6-3,0,6,44);m.fillRect(i*S/6-3,0,6,44)}},
   {spec:.08,shin:100,glass:.9,glassDark:.2,glowK:2.4});
 /* entrance door: dark blue-grey frame, two glazed leaves into the shop, fanlight with gold "RALPH LAUREN" on navy (plain text) */
 defTile('rlDoor',(g,S,m)=>{const fr='#2f3a40';pRect(g,0,0,S,S,fr);
@@ -121,6 +144,11 @@ function fbox(F,g,s0,s1,y0,y1,t0,t1,col,tile,sc,gl,skip){const f=c=>!skip||skip.
   if(f('f'))fq(F,g,[s0,y0,t1],[s1,y0,t1],[s1,y1,t1],[s0,y1,t1],col,tile,sc,gl);if(f('b'))fq(F,g,[s1,y0,t0],[s0,y0,t0],[s0,y1,t0],[s1,y1,t0],col,tile,sc,gl);
   if(f('r'))fq(F,g,[s1,y0,t1],[s1,y0,t0],[s1,y1,t0],[s1,y1,t1],col,tile,sc,gl);if(f('l'))fq(F,g,[s0,y0,t0],[s0,y0,t1],[s0,y1,t1],[s0,y1,t0],col,tile,sc,gl);
   if(f('t'))fq(F,g,[s0,y1,t1],[s1,y1,t1],[s1,y1,t0],[s0,y1,t0],col,tile,sc,gl);if(f('d'))fq(F,g,[s0,y0,t0],[s1,y0,t0],[s1,y0,t1],[s0,y0,t1],col,tile,sc,gl)}
+/* dressed block in frame F whose front face carries one whole rlQuoin tile (drafted margin follows the block edges); thin sides sample the margin */
+let _qk=0;function qbox(F,g,s0,s1,y0,y1,t0,t1,col){const c=shade(col,0.93+hf(++_qk*7.3)*0.12),tl=T.rlQuoin,E=[[0,0],[0.04,0],[0.04,1],[0,1]];
+  fq(F,g,[s0,y0,t1],[s1,y0,t1],[s1,y1,t1],[s0,y1,t1],c,tl,1,0,[[0,0],[1,0],[1,1],[0,1]]);
+  fq(F,g,[s1,y0,t1],[s1,y0,t0],[s1,y1,t0],[s1,y1,t1],c,tl,1,0,E);fq(F,g,[s0,y0,t0],[s0,y0,t1],[s0,y1,t1],[s0,y1,t0],c,tl,1,0,E);
+  fq(F,g,[s0,y1,t1],[s1,y1,t1],[s1,y1,t0],[s0,y1,t0],c,tl,1,0,[[0,0.96],[1,0.96],[1,1],[0,1]]);fq(F,g,[s0,y0,t0],[s1,y0,t0],[s1,y0,t1],[s0,y0,t1],c,tl,1,0,[[0,0],[1,0],[1,0.04],[0,0.04]])}
 /* beam between two local points with a w x h section */
 function beam(g,p,q,w,h,col,tile,sc,ends){const e=nrmz(sub(q,p));const up=Math.abs(e[1])<0.95?[0,1,0]:[1,0,0];const sd=nrmz(crs(e,up)),u2=crs(sd,e);
   const C=(o,a,b)=>[o[0]+sd[0]*a+u2[0]*b,o[1]+sd[1]*a+u2[1]*b,o[2]+sd[2]*a+u2[2]*b];const hw=w/2,hh=h/2;
@@ -132,6 +160,14 @@ function blob(g,cu,cy,cw,ru,ry,rw,col,tile,sc,seg,seed){seg=seg||7;const ring=Ma
   return[cu+Math.sin(th)*Math.cos(ph)*ru*jit,cy+Math.cos(th)*ry*jit,cw+Math.sin(th)*Math.sin(ph)*rw*jit]};
   for(let i=0;i<ring;i++)for(let j=0;j<seg;j++){const a=pt(i,j),b=pt(i,j+1),c=pt(i+1,j+1),d=pt(i+1,j);const m=[(a[0]+c[0])/2-cu,(a[1]+c[1])/2-cy,(a[2]+c[2])/2-cw];
     oq(g,a,b,c,d,m,col,tile,sc||1.5)}}
+/* clipped evergreen shrub: dark leafy core + alpha-cut leaf cards round its surface, facing outwards (as the lm-starbucks courtyard shrubs) */
+function rlShrub(u,y,w,r,h,c,sd){const HG=TM.hedge!==undefined?TM.hedge:T.hedge;blob(G,u,y+h*0.47,w,r*0.86,h*0.45,r*0.8,shade(c,0.6),HG,1.5,8,sd);const nc=Math.round(12+r*r*44);
+  for(let q=0;q<nc;q++){const th=hf(sd*97+q*13)*TAU,ph=0.2+hf(sd*31+q*7)*1.25,rr=0.86+hf(q*5+sd)*0.22;const n=[Math.cos(th)*Math.sin(ph),Math.cos(ph),Math.sin(th)*Math.sin(ph)];
+    const cu=u+n[0]*r*rr,cy=y+h*0.47+n[1]*h*0.5*rr,cw=w+n[2]*r*0.9*rr,sz=(0.24+0.16*hf(q+sd*3))/2,a=hf(q*7+sd)*TAU;
+    const t1=nrmz(crs([0,1,0],n)),t2=crs(n,t1),ca=Math.cos(a)*sz,sa=Math.sin(a)*sz;const A=[t1[0]*ca+t2[0]*sa,t1[1]*ca+t2[1]*sa,t1[2]*ca+t2[2]*sa],B=[-t1[0]*sa+t2[0]*ca,-t1[1]*sa+t2[1]*ca,-t1[2]*sa+t2[2]*ca];
+    const cc=shade(c,0.75+0.45*hf(q*11+sd)),N1=P(n[0],n[1]+0.4,n[2]),O=P(0,0,0),nw=nrmz([N1[0]-O[0],N1[1]-O[1],N1[2]-O[2]]);
+    const V=(su,sv)=>{const p=P(cu+A[0]*su+B[0]*sv,cy+A[1]*su+B[1]*sv,cw+A[2]*su+B[2]*sv);return GC.v(p[0],p[1],p[2],nw[0],nw[1],nw[2],(su+1)/2,(sv+1)/2,cc,RECT[T.leaves],0)};
+    const o=V(-1,-1);V(1,-1);V(1,1);V(-1,1);GC.i.push(o,o+1,o+2,o,o+2,o+3)}}
 /* convex polygon clip in plan (u,w): keep a*u+b*w <= c */
 function clip(poly,a,b,c){const o=[];for(let i=0;i<poly.length;i++){const p=poly[i],q=poly[(i+1)%poly.length];const fp=a*p[0]+b*p[1]-c,fq2=a*q[0]+b*q[1]-c;
   if(fp<=0)o.push(p);if((fp<0&&fq2>0)||(fp>0&&fq2<0)){const t=fp/(fp-fq2);o.push([p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t])}}return o}
@@ -173,9 +209,9 @@ function opening(F,q,o){if(q.kind==='hole')return;const g=o.g||G,tile=o.tile===u
       if(q.frame)fq(F,g,[a,ya-0.07,-dep+0.03],[b,yb-0.07,-dep+0.03],[b,yb,-dep+0.03],[a,ya,-dep+0.03],lin(q.frame),T.white,1,0,[[0,0],[1,0],[1,1],[0,1]]);
     }
     if(q.vous){const nv=q.vous,dv=0.34;
-      const th0=Math.asin(Math.min(1,c/R));const vc=lin('#ead9bd');for(let i=0;i<nv;i++){if(i%2)continue;const t0=-th0+2*th0*i/nv,t1=-th0+2*th0*(i+1)/nv;const pa=[sm+Math.sin(t0)*R,yc+Math.cos(t0)*R],pb=[sm+Math.sin(t1)*R,yc+Math.cos(t1)*R];
+      const th0=Math.asin(Math.min(1,c/R));const vc=W1;for(let i=0;i<nv;i++){if(i%2)continue;const t0=-th0+2*th0*i/nv,t1=-th0+2*th0*(i+1)/nv;const pa=[sm+Math.sin(t0)*R,yc+Math.cos(t0)*R],pb=[sm+Math.sin(t1)*R,yc+Math.cos(t1)*R];
         const qa=[sm+Math.sin(t0)*(R+dv*(i===nv>>1?1.25:1)),yc+Math.cos(t0)*(R+dv*(i===nv>>1?1.25:1))],qb=[sm+Math.sin(t1)*(R+dv*(i===nv>>1?1.25:1)),yc+Math.cos(t1)*(R+dv*(i===nv>>1?1.25:1))];
-        fq(F,g,[pa[0],pa[1],0.03],[pb[0],pb[1],0.03],[qb[0],qb[1],0.03],[qa[0],qa[1],0.03],vc,TM.ashlar,1.2,0)}}}
+        fq(F,g,[pa[0],pa[1],0.03],[pb[0],pb[1],0.03],[qb[0],qb[1],0.03],[qa[0],qa[1],0.03],shade(vc,0.93+hf(i*3.1+s0)*0.12),T.rlQuoin,1,0,[[0.06,0.06],[0.94,0.06],[0.94,0.94],[0.06,0.94]])}}}
   // white frame at the glass
   if(q.frame){const fc=lin(q.frame),ft=0.07,t=-dep+0.002;fbox(F,g,s0,s0+ft,q.y0,ys,t,t+0.06,fc,T.white,1,0,'bd');fbox(F,g,s1-ft,s1,q.y0,ys,t,t+0.06,fc,T.white,1,0,'bd');
     fbox(F,g,s0,s1,q.y0,q.y0+ft,t,t+0.06,fc,T.white,1,0,'bd');if(!rise)fbox(F,g,s0,s1,ys-ft,ys,t,t+0.06,fc,T.white,1,0,'bd');
@@ -183,11 +219,11 @@ function opening(F,q,o){if(q.kind==='hole')return;const g=o.g||G,tile=o.tile===u
   // projecting sill
   if(q.sill)fbox(F,g,s0-0.1,s1+0.1,q.y0-0.09,q.y0+0.01,-0.02,0.08,lin('#ece7dd'),TM.marble,1,0,'b');
   // block surround (alternating dressed blocks on both jambs)
-  if(q.sur){const bc=lin('#f0dcbc');let y=q.y0,k=0;while(y<ys-0.05){const h=Math.min(0.34,ys-y),L=k%2?0.26:0.42;fbox(F,g,s0-L,s0,y+0.015,y+h-0.015,0,0.035,bc,TM.ashlar,1.2,0,'b');fbox(F,g,s1,s1+L,y+0.015,y+h-0.015,0,0.035,bc,TM.ashlar,1.2,0,'b');y+=h;k++}}}
+  if(q.sur){const bc=W1;let y=q.y0,k=0;while(y<ys-0.05){const h=Math.min(0.34,ys-y),L=k%2?0.26:0.42;qbox(F,g,s0-L,s0,y+0.015,y+h-0.015,0,0.035,bc);qbox(F,g,s1,s1+L,y+0.015,y+h-0.015,0,0.035,bc);y+=h;k++}}}
 /* long-and-short quoins at a corner between frame F (at s=sEnd, running back along -s) and the next wall (Fn, at s=0, along +s) */
-function quoins(F,sEnd,Fn,y0,y1,skipY,o){o=o||{};const bc=o.col||lin('#e9d2ae'),hgt=0.33,pr=0.035;let y=y0,k=0;
+function quoins(F,sEnd,Fn,y0,y1,skipY,o){o=o||{};const bc=o.col||W1,hgt=0.33,pr=0.035;let y=y0,k=0;
   while(y<y1-0.08){const h=Math.min(hgt,y1-y);if(!(skipY&&y+h>skipY[0]&&y<skipY[1])){const La=k%2?0.32:0.58,Lb=k%2?0.58:0.32;
-    if(F)fbox(F,G,sEnd-La,sEnd+pr,y+0.012,y+h-0.012,0,pr,bc,TM.ashlar,1.2,0,'b');if(Fn)fbox(Fn,G,-pr,Lb,y+0.012,y+h-0.012,0,pr,bc,TM.ashlar,1.2,0,'b')}y+=h;k++}}
+    if(F)qbox(F,G,sEnd-La,sEnd+pr,y+0.012,y+h-0.012,0,pr,bc);if(Fn)qbox(Fn,G,-pr,Lb,y+0.012,y+h-0.012,0,pr,bc)}y+=h;k++}}
 /* projecting moulded band along a wall: stacked boxes [y0,y1,proj,tile,col] */
 function band(F,s0,s1,layers,ext){for(const [y0,y1,pr,tile,col,sc,fit] of layers){const e=ext===undefined?pr:ext;fbox(F,G,s0-e,s1+e,y0,y1,0,pr,col,tile,sc||1,0,fit?'bf':'b');
   if(fit)fq(F,G,[s0-e,y0,pr],[s1+e,y0,pr],[s1+e,y1,pr],[s0-e,y1,pr],col,tile,1,0,[[(s0-e)/sc,0],[(s1+e)/sc,0],[(s1+e)/sc,1],[(s0-e)/sc,1]])}}
@@ -241,8 +277,8 @@ function buildVilla(ctx){
   wall(Bf,0,Bf.L,YB,5.3,[bwin]);
   for(const Fs of[Bl,Br]){const m=Fs.L/2;wall(Fs,0,Fs.L,YB,5.3,[{s0:m-0.25,s1:m+0.25,y0:1.85,y1:4.85,rise:0.25,dep:0.3,tile:T.rlShop,gl:1,n:8,frame:'#f4f2ec',uv:(s,y)=>[(s-m+0.25)/0.5*0.3+0.35,(y-1.85)/3.0]}]);
     // banded rusticated piers either side of the side light
-    for(const [a,b] of[[0.04,m-0.25],[m+0.25,Fs.L-0.04]]){let y=1.78;while(y<5.25){fbox(Fs,G,a,b,y+0.025,Math.min(5.3,y+0.3)-0.025,0,0.07,lin('#e3cba6'),TM.ashlar,1.1,0,'b');y+=0.3}}}
-  for(const [a,b] of[[0.04,0.7],[2.6,Bf.L-0.04]]){let y=1.78;while(y<5.25){fbox(Bf,G,a,b,y+0.025,Math.min(5.3,y+0.3)-0.025,0,0.07,lin('#e3cba6'),TM.ashlar,1.1,0,'b');y+=0.3}}
+    for(const [a,b] of[[0.04,m-0.25],[m+0.25,Fs.L-0.04]]){let y=1.78;while(y<5.25){qbox(Fs,G,a,b,y+0.025,Math.min(5.3,y+0.3)-0.025,0,0.07,lin('#efe2cc'));y+=0.3}}}
+  for(const [a,b] of[[0.04,0.7],[2.6,Bf.L-0.04]]){let y=1.78;while(y<5.25){qbox(Bf,G,a,b,y+0.025,Math.min(5.3,y+0.3)-0.025,0,0.07,lin('#efe2cc'));y+=0.3}}
   // bay plinth sill band, vent, cornice, balcony floor and pierced balustrade
   for(const Fs of[Bl,Bf,Br]){band(Fs,0,Fs.L,[[1.6,1.78,0.08,TM.marble,lin('#f2efe9'),1]],0.0);band(Fs,0,Fs.L,CORN,0.0)}
   fbox(Bf,G,1.35,1.95,0.45,0.85,0,0.02,lin('#e9e6e0'),T.white,1,0,'b');fbox(Bf,G,1.42,1.88,0.5,0.8,0.02,0.025,lin('#2a2b2c'),TM.metal,1,0,'b');
@@ -271,6 +307,9 @@ function buildVilla(ctx){
   band(Fw,0,Fw.L,CORN,0.06);band(Fwm,Fwm.L-0.45,Fwm.L,PLB,0.06);
   for(const [F,ext] of[[Fg,0.0],[Fe,0.26],[Fea,0.26],[Fb,0.26],[Fwa,0.26],[Fwm,0.26],[Fwn,0.26]]){band(F,0,F.L,CORN,ext);band(F,0,F.L,PLB,0.06)}
   band(Fst,0,Fst.L,CORN,0);band(Fnn,0,Fnn.L,CORN,0);
+  // east side: the plinth below the sill band is clad with white marble slabs (photo 01: the east walkway runs along it), small black wall lanterns on it
+  for(const F of[Fe,Fst,Fea]){fbox(F,G,0,F.L,YB,1.52,0,0.03,lin('#ece9e3'),TM.marbleW,1,0,'b');for(let s2=0.95;s2<F.L-0.2;s2+=0.95)fbox(F,G,s2-0.006,s2+0.006,YB,1.52,0.03,0.034,lin('#b4afa6'),T.white,1,0,'b')}
+  for(const s2 of[2.7,6.2]){fbox(Fe,G,s2-0.03,s2+0.03,1.05,1.12,0.03,0.2,IRON,TM.metal,1,0,'');fbox(Fe,G,s2-0.08,s2+0.08,0.78,1.08,0.12,0.28,lin('#fff0cc'),T.white,1,1,'');fbox(Fe,G,s2-0.1,s2+0.1,1.08,1.13,0.1,0.3,IRON,TM.metal,1,0,'')}
   const SK=[5.25,6.1];
   quoins(Fwm,Fwm.L,Fw,1.68,EW-0.1,SK);quoins(Fg,Fg.L,Fe,1.68,EM-0.1,SK);
   quoins(null,0,Fg,1.68,EM-0.1,SK,{});// pier of the gable section next to the wing (front only)
@@ -346,7 +385,7 @@ function buildVilla(ctx){
     oq(G,[u0,vb,dpt],[u1,vb,dpt],[u1,yb,dpt],[u0,yb,dpt],[0,0,1],W1,T.rlAwn,1,0,[[0,tv[0]],[1,tv[0]],[1,tv[1]],[0,tv[1]]]);
     oq(G,[u0,yb-0.02,0],[u1,yb-0.02,0],[u1,yb-0.02,dpt],[u0,yb-0.02,dpt],[0,-1,0],lin('#5d6680'),T.rlAwn,1,0,[[0,0.55],[1,0.55],[1,0.85],[0,0.85]]);
     for(const [u,sx] of[[u0,-1],[u1,1]]){ot(G,[u,yt,0],[u,yb,dpt],[u,yb,0],[sx,0,0],W1,T.rlAwn,1,0,[[0,1],[0.3,0.5],[0,0.5]]);oq(G,[u,vb,dpt],[u,yb,dpt],[u,yb,dpt-0.08],[u,vb,dpt-0.08],[sx,0,0],W1,T.rlAwn,1,0,[[0,0.52],[0,0.9],[0.05,0.9],[0.05,0.52]])}};
-  awn(7.33,9.63,8.98,0.72,0.3,true);awn(2.05,3.85,9.38,0.62,0.26,false);
+  awn(6.93,10.03,8.98,0.78,0.3,true);awn(1.6,4.3,9.38,0.7,0.26,false);// widths from photos 02/0934 (much wider than the windows)
   // ---------- gable attic balcony: slab, white timber railing, carved brackets ----------
   {const a0=7.0,a1=9.96,dp=0.85,yf=9.6;fbox(F0,G,a0,a1,yf-0.14,yf,-0.02,dp,WOOD,TM.wood,1,0,'b');
     for(const [p,q,len] of[[[a0+0.04,dp-0.04],[a1-0.04,dp-0.04],a1-a0],[[a0+0.04,0],[a0+0.04,dp-0.04],dp],[[a1-0.04,dp-0.04],[a1-0.04,0],dp]]){
@@ -398,7 +437,7 @@ function buildVilla(ctx){
     {const c=P(4.42,0,0.5);G.cyl(c[0],Y0+FL,c[2],0.17,0.22,0.36,10,lin('#b5643f'),RECT[TM.plasterC],true,0,1);for(let k=0;k<3;k++)G.cyl(c[0],Y0+FL+0.36+k*0.22,c[2],0.24-k*0.06,0.03,0.5-k*0.1,8,lin(k%2?'#4f6b3a':'#5a7742'),RECT[TM.hedge!==undefined?TM.hedge:T.hedge],false,0,1.5)}// potted conifer on the landing (0934)
     // raised brick planter along the east walkway with clipped shrubs
     const Fpl={a:[Ue+0.35,-0.6],d:[0,-1],L:9};fbox(Fpl,G,0,8.6,YB,0.55,0,1.2,lin('#e0b08a'),TM.brickw,1,0,'d');fbox(Fpl,G,-0.04,8.64,0.55,0.6,-0.04,1.24,lin('#d9a37c'),TM.brickw,1,0,'d');
-    for(let k=0;k<5;k++){const w=-1.3-k*1.7;blob(G,Ue+0.95,0.95+hf(k*7)*0.25,w,0.6,0.5+hf(k*3)*0.2,0.75,lin('#9fb08a'),TM.hedge||T.hedge,1.5,7,k+3)}
+    for(let k=0;k<5;k++){const w=-1.3-k*1.7;rlShrub(Ue+0.95,0.5,w,0.62,0.9+hf(k*3)*0.35,lin('#7d9550'),k+3)}
     {const a=P(Ue+0.35,0,-0.6),b=P(Ue+0.35,0,-9.2),c=P(Ue+1.55,0,-9.2),d=P(Ue+1.55,0,-0.6);addSeg(a[0],a[2],b[0],b[2],'p');addSeg(b[0],b[2],c[0],c[2],'p');addSeg(c[0],c[2],d[0],d[2],'p');addSeg(d[0],d[2],a[0],a[2],'p')}
 }
   // ---------- courtyard planting by the villa (Commons 0934 + photos 1/2): brick beds with stone/timber caps, a bench bed, lantern posts, hoop rails ----------
@@ -409,12 +448,13 @@ function buildVilla(ctx){
       for(const F of Fs){fbox(F,G,0,F.L,yb,yt,-th,0,BR,TM.brickw,1,0,'');fbox(F,G,-0.02,F.L+0.02,yt,yt+0.06,-th-0.03,0.03,capT?TIM:CAP,capT?TM.wood:TM.marble,1,0,'d')}
       oq(G,[u0,yt-0.07,w0],[u1,yt-0.07,w0],[u1,yt-0.07,w1],[u0,yt-0.07,w1],[0,1,0],lin('#5e4a38'),TM.soil!==undefined?TM.soil:TM.plasterC,1.5);
       for(const [p,q] of[[[u0,w0],[u1,w0]],[[u1,w0],[u1,w1]],[[u1,w1],[u0,w1]],[[u0,w1],[u0,w0]]]){const A=P(p[0],0,p[1]),B=P(q[0],0,q[1]);addSeg(A[0],A[2],B[0],B[2],'p')}return yt-0.07};
-    const shrub=(u,y,w,r,h,c,sd)=>blob(G,u,y+h*0.5,w,r,h*0.5,r*0.9,c,HG,1.5,8,sd);
+    const shrub=rlShrub;
+    const roses=(u,y,w,sd)=>{for(let k=0;k<9;k++){const a=hf(sd*5+k)*TAU,rr=0.12+hf(sd+k*3)*0.22;blob(G,u+Math.cos(a)*rr,y+hf(k+sd*7)*0.2,w+Math.sin(a)*rr*0.8,0.045,0.04,0.045,lin(k%3?'#b8243a':'#d63c55'),T.white,1,6,k+sd)}};
     const juniper=(u,w,y,r,h,sd)=>{const c=P(u,0,w);for(let k=0;k<3;k++){const rr=r*(1-k*0.18),hh=h*(0.62-k*0.08),yy=Y0+y+h*0.17*k;G.cyl(c[0]+(hf(sd+k)-0.5)*0.1,yy,c[2]+(hf(sd*3+k)-0.5)*0.1,rr,0.02,hh,9,shade(lin(k%2?'#5f7a45':'#56703f'),0.95+hf(sd+k*5)*0.1),RECT[HG],false,0,1.5)}
       blob(G,u,y+0.35,w,r*0.95,0.45,r*0.95,lin('#5a7442'),HG,1.5,8,sd)};
     // (1) low bed right of the bay, along the east part of the front (0934 / photo 2: clipped shrubs ~1 m, roses)
     {const y=bed(11.0,14.6,0.25,3.3,0.42,false);shrub(11.7,y,1.1,0.55,0.95,lin('#6f8a4a'),21);shrub(12.7,y,0.9,0.6,1.05,lin('#7d9550'),23);shrub(13.8,y,1.3,0.55,0.9,lin('#748c4c'),25);shrub(12.3,y,2.5,0.5,0.8,lin('#86a05a'),27);shrub(13.7,y,2.6,0.5,1.1,lin('#6a8546'),29);
-      for(const [u,w] of[[11.6,2.6],[13.1,1.9]])for(let k=0;k<6;k++){const a=k*1.1+u;blob(G,u+Math.cos(a)*0.28,y+0.85+hf(k+u*7)*0.25,w+Math.sin(a)*0.25,0.07,0.06,0.07,lin(k%2?'#c4313b':'#d9475a'),T.white,1,5,k)}}
+      roses(11.6,y+0.88,2.6,3);roses(13.1,y+0.92,1.9,7)}
     // (2) timber-capped brick bed with two tall junipers further south-east (photo 1 foreground)
     {const y=bed(13.3,16.3,5.0,8.6,0.5,true);juniper(14.4,6.0,y,0.95,4.2,3);juniper(15.4,7.7,y,0.75,3.1,8);shrub(13.9,y,7.8,0.45,0.7,lin('#7d9550'),31)}
     // (3) bench bed left-front of the steps (0934): brick box of clipped box shrubs, a slatted timber bench along its south face on a low brick base

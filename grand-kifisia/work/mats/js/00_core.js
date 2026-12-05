@@ -30,7 +30,7 @@ const QP={low:{pr:0.7,sh:0,sh2:0,shN:40,shF:0,dist:170,trees:0.45,real:4,tex:256
 /* ao: height-field ambient occlusion (0 off, 1 = 512² over 160 m, 2 = 1024² over 256 m, two radii), bloom: soft glow of bright light (82_sky.js).
    prMin/fpsLo: the auto-resolution loop in 90_main.js lowers the pixel ratio down to prMin while the frame rate is below fpsLo. */
 /* phones render at CSS resolution (pr 1.0), where 384² layers are indistinguishable from 512² beyond ~2 m but take 44 % less GPU memory */
-const MOBILE=typeof matchMedia==='function'&&matchMedia('(pointer:coarse)').matches;if(MOBILE){QP.medium.tex=384;QP.medium.texMB=125}
+const MOBILE=(typeof matchMedia==='function'&&matchMedia('(pointer:coarse)').matches)||SETTINGS.phone===true;/* SETTINGS.phone (localStorage gk2_settings {"phone":true}): test the phone preset on a desktop */if(MOBILE){QP.medium.tex=384;QP.medium.texMB=125;QP.medium.shEvery=2}
 /* "auto" quality: High on desktops/laptops, Medium on phones and tablets (82_sky.js steps an auto preset down at run time if the frame rate stays low) */
 function autoQ(){return MOBILE?'medium':'high'}
 let Q=QP[SETTINGS.q==='auto'?autoQ():SETTINGS.q]||QP.medium;

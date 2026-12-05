@@ -125,21 +125,39 @@ function navNearest(x,z,drive,maxD){let best=null,bd=maxD||400;const ok=drive?na
 function route(ax,az,bx,bz,mode){if(!NAV.ok)return null;const drive=mode==='drive';const A=navNearest(ax,az,drive),B=navNearest(bx,bz,drive);if(!A||!B)return null;
   const ok=drive?navDriveOK:navWalkOK;const rA=ROADS[A.ri],rB=ROADS[B.ri];const segL=(r,i)=>Math.hypot(r.ps[i+1][0]-r.ps[i][0],r.ps[i+1][1]-r.ps[i][1]);
   const dirOK=(r,fw)=>!drive||!r.ow||(r.ow===1?fw>0:fw<0);
-  if(A.ri===B.ri&&A.i===B.i&&dirOK(rA,B.u>=A.u?1:-1)){return{pts:[[A.x,A.z],[B.x,B.z]],len:Math.hypot(B.x-A.x,B.z-A.z)}}
-  const n=NAV.x.length,dist=new Float32Array(n).fill(1e12),prev=new Int32Array(n).fill(-1),heap=[];
+  if(A.ri===B.ri&&A.i===B.i&&dirOK(rA,B.u>=A.u?1:-1)){return{pts:[[A.x,A.z],[B.x,B.z]],rs:[A.ri],len:Math.hypot(B.x-A.x,B.z-A.z)}}
+  const n=NAV.x.length,dist=new Float64Array(n).fill(1e12),prev=new Int32Array(n).fill(-1),prevR=new Int32Array(n).fill(-1),heap=[];
   const push=(v,d)=>{heap.push([d,v]);let i=heap.length-1;while(i>0){const p=(i-1)>>1;if(heap[p][0]<=heap[i][0])break;const t=heap[p];heap[p]=heap[i];heap[i]=t;i=p}};
   const pop=()=>{const top=heap[0],last=heap.pop();if(heap.length){heap[0]=last;let i=0;for(;;){const l=i*2+1,r=l+1;let m=i;if(l<heap.length&&heap[l][0]<heap[m][0])m=l;if(r<heap.length&&heap[r][0]<heap[m][0])m=r;if(m===i)break;const t=heap[m];heap[m]=heap[i];heap[i]=t;i=m}}return top};
   {const l=segL(rA,A.i);if(dirOK(rA,-1)){const v=rA._n[A.i],d=navCost(rA,l*A.u,drive);if(d<dist[v]){dist[v]=d;push(v,d)}}if(dirOK(rA,1)){const v=rA._n[A.i+1],d=navCost(rA,l*(1-A.u),drive);if(d<dist[v]){dist[v]=d;push(v,d)}}}
   const lB=segL(rB,B.i),b0=rB._n[B.i],b1=rB._n[B.i+1];let bestEnd=-1,bestD=1e12;
   while(heap.length){const [d,v]=pop();if(d>dist[v])continue;if(d>=bestD)break;
     if(v===b0&&dirOK(rB,1)){const t=d+navCost(rB,lB*B.u,drive);if(t<bestD){bestD=t;bestEnd=v}}if(v===b1&&dirOK(rB,-1)){const t=d+navCost(rB,lB*(1-B.u),drive);if(t<bestD){bestD=t;bestEnd=v}}
-    const ad=NAV.adj[v];for(let k=0;k<ad.length;k++){const e=ad[k],r=ROADS[e.ri];if(!ok(r)||!dirOK(r,e.fw))continue;const nd=d+navCost(r,e.l,drive);if(nd<dist[e.to]){dist[e.to]=nd;prev[e.to]=v;push(e.to,nd)}}}
+    const ad=NAV.adj[v];for(let k=0;k<ad.length;k++){const e=ad[k],r=ROADS[e.ri];if(!ok(r)||!dirOK(r,e.fw))continue;const nd=d+navCost(r,e.l,drive);if(nd<dist[e.to]){dist[e.to]=nd;prev[e.to]=v;prevR[e.to]=e.ri;push(e.to,nd)}}}
   if(bestEnd<0)return drive?route(ax,az,bx,bz,'walk'):null;
-  const pts=[[B.x,B.z]];for(let v=bestEnd;v>=0;v=prev[v])pts.push([NAV.x[v],NAV.z[v]]);pts.push([A.x,A.z]);pts.reverse();let len=0;for(let i=1;i<pts.length;i++)len+=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);return{pts,len}}
+  /* rs[k] = road index of segment pts[k]->pts[k+1] (for street names and turn-by-turn directions) */
+  const pts=[[B.x,B.z]],rs=[B.ri];for(let v=bestEnd;v>=0;v=prev[v]){pts.push([NAV.x[v],NAV.z[v]]);rs.push(prevR[v]>=0?prevR[v]:A.ri)}pts.push([A.x,A.z]);pts.reverse();rs.reverse();
+  let len=0;for(let i=1;i<pts.length;i++)len+=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);return{pts,rs,len}}
+
+/* ---------- turn-by-turn directions ----------
+   navManeuvers(pts, rs): legs of the route grouped by street name; a manoeuvre where the street changes (short unnamed links such as crossings
+   are folded into the turn). Each: {cum (metres from the route start), x, z, type:'turn'|'slight'|'straight'|'uturn', dir:-1 left / 1 right / 0, name} */
+function navManeuvers(pts,rs){const out=[];if(!pts||!rs||pts.length<3)return out;const cum=cumlen(pts);
+  const nm=k=>{const r=ROADS[rs[k]];return r&&r.name&&r.ty<=7?latin(r.name):''};
+  const legs=[];for(let k=0;k<pts.length-1;k++){const n=nm(k),L=cum[k+1]-cum[k];const g=legs[legs.length-1];if(g&&g.name===n){g.k1=k;g.L+=L}else legs.push({name:n,k0:k,k1:k,L})}
+  /* fold short unnamed links into the leg after them (or before, at the end) */
+  for(let j=legs.length-1;j>=0;j--){const g=legs[j];if(g.name||g.L>=22||legs.length<2)continue;if(j<legs.length-1){const h=legs[j+1];h.k0=g.k0;h.L+=g.L}else{const h=legs[j-1];h.k1=g.k1;h.L+=g.L}legs.splice(j,1)}
+  for(let j=legs.length-1;j>0;j--){if(legs[j].name===legs[j-1].name){legs[j-1].k1=legs[j].k1;legs[j-1].L+=legs[j].L;legs.splice(j,1)}}
+  const dirAt=(c,back)=>{/* unit direction over ~9 m before (back) or after point at distance c */const a=back?atLen(pts,cum,Math.max(0,c-9)):atLen(pts,cum,c),b=back?atLen(pts,cum,c):atLen(pts,cum,Math.min(cum[cum.length-1],c+9));const dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz)||1;return[dx/l,dz/l]};
+  for(let j=1;j<legs.length;j++){const c=cum[legs[j].k0];if(c<4)continue;/* the snap from the player onto the street is not a turn */const d1=dirAt(c,true),d2=dirAt(c,false);const dot=d1[0]*d2[0]+d1[1]*d2[1],cr=d1[0]*d2[1]-d1[1]*d2[0];const ang=Math.atan2(cr,dot)*180/Math.PI;const a=Math.abs(ang);
+    const type=a<22?'straight':a<55?'slight':a<145?'turn':'uturn';const p=pts[legs[j].k0];out.push({cum:c,x:p[0],z:p[1],type,dir:type==='straight'?0:(ang>0?1:-1),name:legs[j].name})}
+  return out}
+function navText(m){if(!m)return'';const s=m.dir>0?'right':'left',on=m.name?' onto '+m.name:'';
+  return m.type==='straight'?(m.name?'Continue onto '+m.name:'Continue straight'):m.type==='slight'?'Bear '+s+on:m.type==='uturn'?'Turn around'+on:'Turn '+s+on}
 
 /* ============================== GPS ==============================
    The GPS guides to the active mission objective (mission.target()), or else to the waypoint the player set on the map. */
-const GPS={wp:null,pts:null,len:0,remain:0,i:0,px:0,pz:0,key:'',t:0,dest:null,kind:''};
+const GPS={wp:null,pts:null,len:0,remain:0,prog:0,i:0,px:0,pz:0,key:'',t:0,dest:null,kind:'',man:[],drive:false};
 function setWaypoint(x,z,label,quiet){GPS.wp={x,z,label:label||'Waypoint'};GPS.key='';if(!quiet){toast('GPS set: '+(label||'Waypoint'),'pin');if(typeof uiSound==='function')uiSound('wp')}}
 function clearWaypoint(quiet){if(GPS.wp&&!quiet)toast('Waypoint removed','pin');GPS.wp=null;GPS.key=''}
 function gpsDest(){if(typeof mission!=='undefined'&&mission){if(mission.gps===false)return null;const t=mission.target&&mission.target();if(t)return{x:t.x,z:t.z,kind:'obj',path:mission.path||null,drive:t.drive}}
@@ -150,9 +168,17 @@ function gpsUpdate(dt){const p=player.car||player,d=gpsDest();GPS.dest=d;if(!d){
   let off=0;if(GPS.pts){const q=gpsProject(p.x,p.z);off=q.d}
   if(key!==GPS.key||(GPS.t<=0&&off>16)||!GPS.pts){GPS.key=key;GPS.t=1.5;let r=null;
     if(d.path){r={pts:d.path,len:0}}else r=route(p.x,p.z,d.x,d.z,drive?'drive':'walk');
-    if(r){const pts=r.pts.slice();const l=pts[pts.length-1];if(Math.hypot(l[0]-d.x,l[1]-d.z)>1.5&&!d.path)pts.push([d.x,d.z]);GPS.pts=pts;GPS.cum=cumlen(pts);GPS.len=GPS.cum[GPS.cum.length-1]}else{GPS.pts=[[p.x,p.z],[d.x,d.z]];GPS.cum=cumlen(GPS.pts);GPS.len=GPS.cum[1]}
-    gpsProject(p.x,p.z)}
-  GPS.kind=d.kind;GPS.remain=Math.max(0,GPS.len-(GPS.cum[GPS.i]+Math.hypot(GPS.px-GPS.pts[GPS.i][0],GPS.pz-GPS.pts[GPS.i][1])))+(d.path?0:0)}
+    if(r){const pts=r.pts.slice(),rs=r.rs?r.rs.slice():null;const l=pts[pts.length-1];if(Math.hypot(l[0]-d.x,l[1]-d.z)>1.5&&!d.path){pts.push([d.x,d.z]);if(rs)rs.push(-1)}GPS.pts=pts;GPS.cum=cumlen(pts);GPS.len=GPS.cum[GPS.cum.length-1];
+      try{GPS.man=rs?navManeuvers(pts,rs):[]}catch(e){GPS.man=[]}}else{GPS.pts=[[p.x,p.z],[d.x,d.z]];GPS.cum=cumlen(GPS.pts);GPS.len=GPS.cum[1];GPS.man=[]}
+    GPS.drive=drive;gpsProject(p.x,p.z)}
+  GPS.kind=d.kind;GPS.prog=GPS.cum[GPS.i]+Math.hypot(GPS.px-GPS.pts[GPS.i][0],GPS.pz-GPS.pts[GPS.i][1]);GPS.remain=Math.max(0,GPS.len-GPS.prog)}
+/* the next instruction for the HUD: {text, dist (m to the manoeuvre or to the destination), type, dir, final} or null */
+function gpsNext(){if(!GPS.pts||!GPS.dest)return null;const pr=GPS.prog||0;const ms=GPS.man||[];
+  for(const m of ms){if(m.cum>pr+2)return{text:navText(m),dist:m.cum-pr,type:m.type,dir:m.dir,final:false}}
+  /* last leg: which side the destination is on */
+  const ps=GPS.pts,n=ps.length;let side=0;if(n>=3){const D=GPS.dest,isD=Math.hypot(ps[n-1][0]-D.x,ps[n-1][1]-D.z)<1.6,a=ps[isD?n-3:n-2],b=ps[isD?n-2:n-1],dx=b[0]-a[0],dz=b[1]-a[1];const cr=dx*(D.z-a[1])-dz*(D.x-a[0]);const l=Math.hypot(dx,dz)||1;if(Math.abs(cr)/l>2.5)side=cr>0?1:-1}
+  const nm=GPS.kind==='wp'&&GPS.wp?GPS.wp.label:(typeof mission!=='undefined'&&mission&&mission.M?'Objective':'Destination');
+  return{text:nm+(side?(side>0?' on the right':' on the left'):''),dist:GPS.remain,type:'dest',dir:side,final:true}}
 /* nearest point of the current route to (x,z): sets GPS.i (segment), GPS.px/pz; returns {d} */
 const _gp={d:0};
 function gpsProject(x,z){const ps=GPS.pts;let bd=1e9,bi=0,bx=ps[0][0],bz=ps[0][1];for(let i=0;i<ps.length-1;i++){const a=ps[i],b=ps[i+1],dx=b[0]-a[0],dz=b[1]-a[1],L2=dx*dx+dz*dz||1e-9,u=clamp(((x-a[0])*dx+(z-a[1])*dz)/L2,0,1),qx=a[0]+dx*u,qz=a[1]+dz*u,d=(x-qx)*(x-qx)+(z-qz)*(z-qz);if(d<bd){bd=d;bi=i;bx=qx;bz=qz}}
@@ -175,12 +201,15 @@ const BM={c:null,g:null,cx:0,cz:0,s:1,w:0,h:0,dpr:1,ptr:new Map(),moved:0,t0:0,p
 function bigMapOpen(canvas){BM.c=canvas;BM.g=canvas.getContext('2d');const p=player.car||player;BM.cx=p.x;BM.cz=p.z;bigMapResize();BM.s=clamp(Math.min(BM.w,BM.h)/380,BM.minS,BM.maxS);bigMapDraw();
   if(canvas._gkBound)return;canvas._gkBound=true;
   const pos=e=>{const r=canvas.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
-  canvas.addEventListener('pointerdown',e=>{canvas.setPointerCapture&&canvas.setPointerCapture(e.pointerId);const q=pos(e);BM.ptr.set(e.pointerId,q);if(BM.ptr.size===1){BM.moved=0;BM.t0=performance.now()}else BM.moved=99;BM.pd=0;e.preventDefault()});
+  canvas.addEventListener('pointerdown',e=>{canvas.setPointerCapture&&canvas.setPointerCapture(e.pointerId);const q=pos(e);BM.ptr.set(e.pointerId,q);BM.fling=0;BM.fvx=BM.fvz=0;BM.lt=performance.now();if(BM.ptr.size===1){BM.moved=0;BM.t0=performance.now()}else BM.moved=99;BM.pd=0;e.preventDefault()});
   canvas.addEventListener('pointermove',e=>{const o=BM.ptr.get(e.pointerId);if(!o)return;const q=pos(e);
-    if(BM.ptr.size===1){BM.cx-=(q[0]-o[0])/BM.s;BM.cz-=(q[1]-o[1])/BM.s;BM.moved+=Math.abs(q[0]-o[0])+Math.abs(q[1]-o[1])}
+    if(BM.ptr.size===1){const dx=(q[0]-o[0])/BM.s,dz=(q[1]-o[1])/BM.s;BM.cx-=dx;BM.cz-=dz;BM.moved+=Math.abs(q[0]-o[0])+Math.abs(q[1]-o[1]);
+      /* pan velocity (world m per ms), smoothed, for the fling when the finger lifts */const now=performance.now(),dtm=Math.max(4,now-(BM.lt||now));BM.lt=now;BM.fvx=BM.fvx*0.6+dx/dtm*0.4;BM.fvz=BM.fvz*0.6+dz/dtm*0.4}
     else if(BM.ptr.size===2){const other=[...BM.ptr.entries()].find(v=>v[0]!==e.pointerId)[1];const d0=Math.hypot(o[0]-other[0],o[1]-other[1]),d1=Math.hypot(q[0]-other[0],q[1]-other[1]);const mx=(q[0]+other[0])/2,mz=(q[1]+other[1])/2;if(d0>8)bigMapZoom(d1/d0,mx,mz);BM.cx-=(q[0]-o[0])/2/BM.s;BM.cz-=(q[1]-o[1])/2/BM.s}
     BM.ptr.set(e.pointerId,q);bigMapClamp();bigMapQueue();e.preventDefault()});
-  const up=e=>{const o=BM.ptr.get(e.pointerId);if(!o)return;BM.ptr.delete(e.pointerId);if(BM.ptr.size===0&&BM.moved<9&&performance.now()-BM.t0<450)bigMapTap(o[0],o[1])};
+  const up=e=>{const o=BM.ptr.get(e.pointerId);if(!o)return;BM.ptr.delete(e.pointerId);if(BM.ptr.size===0&&BM.moved<9&&performance.now()-BM.t0<450)bigMapTap(o[0],o[1]);
+    else if(BM.ptr.size===0&&BM.moved>=9&&performance.now()-BM.lt<80&&Math.hypot(BM.fvx,BM.fvz)*BM.s>0.25){/* fling: keep gliding and slow down */const id=BM.fling=performance.now();let t=id;
+      const fl=now=>{if(BM.fling!==id||!BM.c)return;const dtm=Math.min(40,now-t);t=now;BM.cx-=BM.fvx*dtm;BM.cz-=BM.fvz*dtm;const k=Math.exp(-dtm/260);BM.fvx*=k;BM.fvz*=k;bigMapClamp();bigMapDraw();if(Math.hypot(BM.fvx,BM.fvz)*BM.s>0.02)requestAnimationFrame(fl)};requestAnimationFrame(fl)}};
   canvas.addEventListener('pointerup',up);canvas.addEventListener('pointercancel',e=>BM.ptr.delete(e.pointerId));
   canvas.addEventListener('wheel',e=>{const q=pos(e);bigMapZoom(Math.exp(-e.deltaY*0.0016),q[0],q[1]);bigMapQueue();e.preventDefault()},{passive:false})}
 function bigMapResize(){const c=BM.c;if(!c)return;const r=c.getBoundingClientRect();BM.dpr=Math.min(2,window.devicePixelRatio||1);BM.w=Math.max(50,r.width);BM.h=Math.max(50,r.height);c.width=Math.round(BM.w*BM.dpr);c.height=Math.round(BM.h*BM.dpr);
@@ -198,13 +227,19 @@ function bigMapTap(sx,sy){const wx=BM.cx+(sx-BM.w/2)/BM.s,wz=BM.cz+(sy-BM.h/2)/B
   if(!inPlay(tx,tz)){toast('That is outside Grand Kifisia','pin');return}
   if(!label){const n=navNearestNamed(tx,tz,40);label=n?latin(n):'Waypoint'}
   setWaypoint(tx,tz,label);bigMapAfterWp()}
-function bigMapAfterWp(){GPS.t=0;try{gpsUpdate(0)}catch(e){}bigMapDraw();if(typeof menuMapInfo==='function')menuMapInfo()}
+/* frame the whole route (player -> destination) on the big map, leaving room for the search box and the route card */
+function bigMapFit(){const ps=GPS.pts;if(!BM.c||!ps||ps.length<2)return;let x0=1e9,z0=1e9,x1=-1e9,z1=-1e9;for(const q of ps){x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);z0=Math.min(z0,q[1]);z1=Math.max(z1,q[1])}
+  const padX=70,padT=70,padB=120;const s=Math.min((BM.w-padX*2)/Math.max(30,x1-x0),(BM.h-padT-padB)/Math.max(30,z1-z0));BM.s=clamp(s,BM.minS,4);
+  BM.cx=(x0+x1)/2;BM.cz=(z0+z1)/2+(padB-padT)/2/BM.s;bigMapClamp()}
+function bigMapAfterWp(fit){GPS.t=0;try{gpsUpdate(0)}catch(e){}if(fit&&GPS.wp)bigMapFit();bigMapDraw();if(typeof menuMapInfo==='function')menuMapInfo()}
 function bigMapDraw(){if(!BM.g||!MAPV.ready)return;MT=MAPTHEMES[mapStyleName()];try{bigMapDraw0()}finally{MT=MAPTHEMES.night}}
 function bigMapDraw0(){const g=BM.g;const W=BM.w,H=BM.h,s=BM.s,d=BM.dpr;g.setTransform(d,0,0,d,0,0);g.fillStyle=MT.bg;g.fillRect(0,0,W,H);
   const vx0=BM.cx-W/2/s,vx1=BM.cx+W/2/s,vz0=BM.cz-H/2/s,vz1=BM.cz+H/2/s;const SX=x=>(x-BM.cx)*s+W/2,SY=z=>(z-BM.cz)*s+H/2;
   g.setTransform(d*s,0,0,d*s,d*(W/2-BM.cx*s),d*(H/2-BM.cz*s));drawMapBase(g,s,false,vx0,vz0,vx1,vz1);
   if(GPS.pts&&GPS.dest)gpsStroke(g,s,gpsColor(),4.5);
   g.setTransform(d,0,0,d,0,0);const vis=(x,z,m)=>x>vx0-m&&x<vx1+m&&z>vz0-m&&z<vz1+m;
+  /* turn points of the route: small white rings, like a navigation app */
+  if(GPS.pts&&GPS.dest&&GPS.man&&s>0.7)for(const m of GPS.man){if(m.cum<(GPS.prog||0)+2||!vis(m.x,m.z,10))continue;const X=SX(m.x),Y=SY(m.z);g.fillStyle='#fff';g.strokeStyle=gpsColor();g.lineWidth=2.5;g.beginPath();g.arc(X,Y,4.2,0,TAU);g.fill();g.stroke()}
   /* street names */
   const placed=[];const fs=s>2.4?13:s>1.1?12:11;g.font=`600 ${fs}px Inter,Arial,sans-serif`;
   for(const L of MAPV.labels){if(!vis(L.x,L.z,0))continue;if(L.ty>2&&s<0.75)continue;if(L.ty>3&&s<1.3)continue;const tw=g.measureText(L.t).width;if(L.L*s<tw+16)continue;const X=SX(L.x),Y=SY(L.z);let ok=true;for(const q of placed){const dd=Math.hypot(q[0]-X,q[1]-Y);if(dd<(q[2]+tw)/2+6||(q[3]===L.t&&dd<240)){ok=false;break}}if(!ok)continue;placed.push([X,Y,tw,L.t]);

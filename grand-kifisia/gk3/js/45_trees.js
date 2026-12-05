@@ -25,7 +25,7 @@ function tube(g,pts,rads,sides,col,rc,rep){const n=pts.length;if(n<2)return;let 
     for(let j=0;j<=sides;j++){const an=j/sides*TAU,c=Math.cos(an),s=Math.sin(an);const nx=u[0]*c+v[0]*s,ny=u[1]*c+v[1]*s,nz=u[2]*c+v[2]*s;g.v(pts[i][0]+nx*r,pts[i][1]+ny*r,pts[i][2]+nz*r,nx,ny,nz,j/sides*circ/rep[0],vacc/rep[1],col,rc,0)}rings.push(o)}
   for(let i=0;i<n-1;i++){const A=rings[i],B=rings[i+1];for(let j=0;j<sides;j++){const a=A+j,b=A+j+1,c=B+j+1,d=B+j;g.i.push(a,c,b,a,d,c)}}}
 /* one alpha-cut leaf card: centre p, size s, random orientation; normal blends "out of the crown" with up, so light wraps round the crown */
-function leafCard(g,p,s,R,crown,col,rc,uvK,flat){const a=R()*TAU,tl=(R()-0.5)*(flat?0.5:1.6);const ax=[Math.cos(a),0,Math.sin(a)];const up=tilt([0,1,0],flat?1.35+(R()-0.5)*0.3:Math.abs(tl),a+Math.PI/2);
+function leafCard(g,p,s,R,crown,col,rc,uvK,flat){const a=R()*TAU,tl=(R()-0.5)*(flat?0.5:1.6);const ax=[Math.cos(a),0,Math.sin(a)];const up=tilt([0,1,0],flat?(R()<0.6?1.2+(R()-0.5)*0.5:0.45+R()*0.55):Math.abs(tl),a+Math.PI/2);
   const bx=v3n(v3x(up,ax));const ay=v3x(ax,bx);let N=v3n([p[0]-crown[0],(p[1]-crown[1])*1.2+crown[3]*0.45,p[2]-crown[2]]);
   const P=(u,w)=>[p[0]+ax[0]*u*s+ay[0]*w*s,p[1]+ax[1]*u*s+ay[1]*w*s,p[2]+ax[2]*u*s+ay[2]*w*s];const q=[P(-0.5,-0.5),P(0.5,-0.5),P(0.5,0.5),P(-0.5,0.5)];const u0=R(),v0=R(),k=s/uvK;
   const c=shade(col,0.8+0.35*R()+0.18*clamp((p[1]-crown[1])/crown[3],-1,1));const o=g.vc;g.v(q[0][0],q[0][1],q[0][2],N[0],N[1],N[2],u0,v0,c,rc,0);g.v(q[1][0],q[1][1],q[1][2],N[0],N[1],N[2],u0+k,v0,c,rc,0);
@@ -50,7 +50,7 @@ function emitSkeleton(S,P,lod,wood,leaf){const R=trng(77+lod*13),bark=RECT[T[P.b
   for(const b of S.B)for(const t of b.tips){if((k++)%step)continue;const n=lod===2?Math.max(3,cn-1):cn;for(let i=0;i<n;i++){const o=[t[0]+(R()-0.5)*2*cr*grow*0.8,t[1]+(R()-0.3)*cr*grow*0.9,t[2]+(R()-0.5)*2*cr*grow*0.8];leafCard(leaf,o,cs*grow*(0.75+0.5*R()),R,S.crown,lc,lt,P.uvK||2,P.flat)}}}
 const TSPEC={
   plane:{trunkH:3.6,trunkR:0.36,lean:0.08,trunkSegs:3,limbs:[4,30,6.2],limbSegs:4,levels:[[3,36,0.58,0.62],[2,40,0.55,0.6]],wob:0.32,photo:0.22,droop:0.12,cl:[11,1.4,2.2],bark:'bark',barkC:'#a39a86',barkC2:'#d3ccb8',leaf:'leaves',leafC:'#7ea456',barkRep:[1.1,1.3]},
-  pine:{trunkH:8.2,trunkR:0.3,lean:0.2,trunkSegs:5,limbs:[5,62,4.0],limbSegs:3,levels:[[3,42,0.6,0.6]],wob:0.35,photo:0.16,droop:0.0,cl:[15,1.5,3.0],bark:'barkPine',barkC:'#7d6d60',leaf:'leafPine',leafC:'#6f9150',flat:true,barkRep:[1.0,1.0]},
+  pine:{trunkH:8.2,trunkR:0.3,lean:0.2,trunkSegs:5,limbs:[5,62,4.0],limbSegs:3,levels:[[3,42,0.6,0.6]],wob:0.35,photo:0.16,droop:0.0,cl:[26,1.15,1.9],bark:'barkPine',barkC:'#7d6d60',leaf:'leafPine',leafC:'#6f9150',flat:true,barkRep:[1.0,1.0]},
   olive:{trunkH:1.5,trunkR:0.24,lean:0.3,trunkSegs:3,limbs:[4,40,2.3],limbSegs:3,levels:[[3,42,0.6,0.6]],wob:0.55,photo:0.12,droop:0.1,cl:[7,0.75,1.3],bark:'barkDark',barkC:'#8d877a',leaf:'leafOlive',leafC:'#a3b088',uvK:1.5}};
 function branchingTree(kind,variant){const P=TSPEC[kind],S=growSkeleton(P,kind.length*1009+variant*7919+17),out=[];
   for(let lod=0;lod<3;lod++){const w=new GB(),l=new GB();emitSkeleton(S,P,lod,w,l);out.push(lod===0?{solid:w.build(),leaf:l.build()}:{leaf:mergeGB(w,l)})}return out}
@@ -82,7 +82,7 @@ function treeGeo(kind,variant){const key=kind+(variant||0);if(!TREE[key])TREE[ke
 const LODP=[];
 function lodPool(list,tiers){if(!list.length)return null;const n=list.length,mat=new Float32Array(n*16),xz=new Float32Array(n*2),col=new Float32Array(n*3),m=new THREE.Matrix4(),q=new THREE.Quaternion(),pv=new THREE.Vector3(),sv=new THREE.Vector3(),Y=new THREE.Vector3(0,1,0);
   list.forEach((p,i)=>{q.setFromAxisAngle(Y,p[3]||0);pv.set(p[0],p[1],p[2]);const s=p[4]||1,a=p[5]||1;sv.set(s*a,s,s*a);m.compose(pv,q,sv);m.toArray(mat,i*16);xz[i*2]=p[0];xz[i*2+1]=p[2];const v=p[6]||1;col[i*3]=v;col[i*3+1]=v*1.02;col[i*3+2]=v*0.95});
-  const P={mat,xz,col,n,tiers:tiers.map(t=>{const ms=[];for(const [geo,mt] of t.geos){if(!geo)continue;const im=new THREE.InstancedMesh(geo,mt,n);im.count=0;im.frustumCulled=false;im.receiveShadow=false;im.castShadow=!!t.cast;
+  const P={mat,xz,col,n,tiers:tiers.map(t=>{const ms=[];for(const [geo,mt] of t.geos){if(!geo)continue;const im=new THREE.InstancedMesh(geo,mt,n);im.count=0;im.frustumCulled=false;im.receiveShadow=false;im.castShadow=!!t.cast;if(mt===MAT.leaf&&MAT.depthCut)im.customDepthMaterial=MAT.depthCut;
     im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);im.setColorAt(0,new THREE.Color(1,1,1));scene.add(im);ms.push(im)}return{d:t.d,cast:!!t.cast,ms}})};LODP.push(P);return P}
 let _tlodX=1e9,_tlodZ=1e9;
 function updateTreeLOD(cx,cz,force){if(!force&&Math.abs(cx-_tlodX)<3&&Math.abs(cz-_tlodZ)<3)return;_tlodX=cx;_tlodZ=cz;const far=(typeof Q!=='undefined'?Q.dist:240)+50,lowK=typeof Q!=='undefined'&&Q.dist<200?0.75:1;

@@ -4,7 +4,7 @@
    sunset ≈ 20:14. Everything else (sky colours, light colours, fog, exposure, lamps) is keyed on the sun's elevation. See docs/MATERIALS.md. */
 let tod=16.5,todRate=1/60;// game hours per real second (1 game minute per second)
 const sunV=new THREE.Vector3(0.3,0.8,0.5),moonV=new THREE.Vector3(0.40,0.62,0.68).normalize(),lightV=new THREE.Vector3();
-const SKY={lat:38.074*Math.PI/180,decl:14*Math.PI/180,noon:13.48,elev:45,night:0,lamps:false,envElev:-99,envNight:-9,envT:0,indoorExposure:0.8,farN:0,farX:1e9,farZ:1e9,farL:new THREE.Vector3()};
+const SKY={nearN:0,lat:38.074*Math.PI/180,decl:14*Math.PI/180,noon:13.48,elev:45,night:0,lamps:false,envElev:-99,envNight:-9,envT:0,indoorExposure:0.8,farN:0,farX:1e9,farZ:1e9,farL:new THREE.Vector3()};
 function sunDir(h,out){const H=(h-SKY.noon)*Math.PI/12,sl=Math.sin(SKY.lat),cl=Math.cos(SKY.lat);const sinE=clamp(sl*Math.sin(SKY.decl)+cl*Math.cos(SKY.decl)*Math.cos(H),-1,1),cE=Math.sqrt(1-sinE*sinE);
   const As=Math.atan2(Math.sin(H),Math.cos(H)*sl-Math.tan(SKY.decl)*cl);out.set(-Math.sin(As)*cE,sinE,Math.cos(As)*cE);return Math.asin(sinE)*180/Math.PI}
 /* keyframes over the sun's elevation in degrees */
@@ -120,7 +120,9 @@ function updateSky(dt){tod=(tod+dt*todRate+24)%24;const e=SKY.elev=sunDir(tod,su
   const gd=0.012+0.11*clamp((e+4)/14,0,1);U.skyG.value.setRGB(gd,gd*0.96,gd*0.9);
   // shadow boxes: a tight one around what the camera looks at (every frame) and a wide one (every few frames), both snapped to their shadow-map texels so shadows do not crawl
   if(Q.sh){const p=player.car||player,gy=(TER?terr(p.x,p.z):0)+3;camera.getWorldDirection(_cf);const fl=Math.hypot(_cf.x,_cf.z)||1,fx=_cf.x/fl,fz=_cf.z/fl,cx=camera.position.x,cz=camera.position.z;
-    const n=Q.shN||55;placeShadow(sun,n,Q.sh,cx+fx*n*0.62,gy,cz+fz*n*0.62);
+    /* near cascade: re-placed and re-rendered every Q.shEvery frames (phones: every 2nd frame halves the shadow pass; the box is centred ahead of
+       the camera, so a box one frame old still covers the view — placement and rendering always happen together) */
+    const n=Q.shN||55,ev=Q.shEvery||1;sun.shadow.autoUpdate=false;if(--SKY.nearN<=0||ev<=1){placeShadow(sun,n,Q.sh,cx+fx*n*0.62,gy,cz+fz*n*0.62);sun.shadow.needsUpdate=true;SKY.nearN=ev}
     if(Q.sh2&&sun2.visible){const f=Q.shF||125,tx=cx+fx*f*0.5,tz=cz+fz*f*0.5;if(--SKY.farN<=0||Math.hypot(tx-SKY.farX,tz-SKY.farZ)>f*0.14||SKY.farL.dot(lightV)<0.99985){placeShadow(sun2,f,Q.sh2,tx,gy,tz);sun2.shadow.needsUpdate=true;SKY.farN=8;SKY.farX=tx;SKY.farZ=tz;SKY.farL.copy(lightV)}}}
   else{const p=player.car||player;sun.position.set(p.x+lightV.x*200,lightV.y*200,p.z+lightV.z*200);sun.target.position.set(p.x,0,p.z);sun.target.updateMatrixWorld()}
   // refresh the reflection environment when the light has changed enough
@@ -179,7 +181,7 @@ function fxQuality(){if(!MAT.atlas)return;for(const k of['atlas','cut','leaf']){
    postFX() runs right after the scene is drawn to the canvas (90_main.js frame()). The finished frame is copied to a texture, its bright parts are
    extracted at 1/4 resolution, blurred at 1/4 and 1/8, and added back on top together with a soft vignette in one blended full-screen pass.
    Thresholds follow the light: by day only the sun's glare, glints and the brightest sky bloom; at night lamps, lit windows and signs glow. Q.bloom = 0 turns it off. */
-const BL={fb:null,a:null,b:null,c:null,d:null,w:0,h:0,scene:null,cam:null,quad:null,m:{},v0:new THREE.Vector2(),thr:0.9,k:0.3,vig:0.22,ok:true,info:{}};
+const BL={grade:[1,0,1],fx:[0,0],fb:null,a:null,b:null,c:null,d:null,w:0,h:0,scene:null,cam:null,quad:null,m:{},v0:new THREE.Vector2(),thr:0.9,k:0.3,vig:0.22,ok:true,info:{}};
 const BL_VS=`varying vec2 vUv;void main(){vUv=position.xy*0.5+0.5;gl_Position=vec4(position.xy,0.0,1.0);}`;
 function blMat(fs,u,blend){const m=new THREE.ShaderMaterial({uniforms:u,vertexShader:BL_VS,fragmentShader:'precision highp float;varying vec2 vUv;'+fs,depthTest:false,depthWrite:false,fog:false,toneMapped:false});
   if(blend){m.blending=THREE.CustomBlending;m.blendEquation=THREE.AddEquation;m.blendSrc=THREE.OneFactor;m.blendDst=THREE.SrcAlphaFactor;m.transparent=true}else m.blending=THREE.NoBlending;return m}
@@ -196,9 +198,14 @@ function blSetup(){const s=renderer.getDrawingBufferSize(BL.v0),w=Math.max(4,s.x
     BL.m.blur=blMat(`uniform sampler2D tSrc;uniform vec2 uDir;void main(){
       vec3 c=texture2D(tSrc,vUv).rgb*0.2270;c+=(texture2D(tSrc,vUv+uDir*1.3846).rgb+texture2D(tSrc,vUv-uDir*1.3846).rgb)*0.3162;c+=(texture2D(tSrc,vUv+uDir*3.2308).rgb+texture2D(tSrc,vUv-uDir*3.2308).rgb)*0.0703;
       gl_FragColor=vec4(c,1.0);}`,{tSrc:{value:null},uDir:{value:new THREE.Vector2()}});
-    BL.m.comp=blMat(`uniform sampler2D tA,tC;uniform float uK,uVig;uniform vec2 uAsp;void main(){
+    /* composite: frame (already tone-mapped, display colour) through a small colour grade (BL.grade: saturation, contrast S-curve, gain; identity by default),
+       plus bloom, times vignette — one full-screen pass, no blending */
+    BL.m.comp=blMat(`uniform sampler2D tA,tC,tF;uniform float uK,uVig;uniform vec2 uAsp;uniform vec3 uGr;uniform vec4 uFx;uniform float uSeed;void main(){
+      vec3 c=texture2D(tF,vUv).rgb;
+      if(uFx.x>0.0){vec3 n=texture2D(tF,vUv+vec2(uFx.z,0.0)).rgb+texture2D(tF,vUv-vec2(uFx.z,0.0)).rgb+texture2D(tF,vUv+vec2(0.0,uFx.w)).rgb+texture2D(tF,vUv-vec2(0.0,uFx.w)).rgb;c=clamp(c+(c-n*0.25)*uFx.x,0.0,1.0);}float l=dot(c,vec3(0.2126,0.7152,0.0722));c=clamp(mix(vec3(l),c,uGr.x),0.0,1.0);c=mix(c,c*c*(3.0-2.0*c),uGr.y)*uGr.z;
       vec3 b=texture2D(tA,vUv).rgb*0.55+texture2D(tC,vUv).rgb*0.85;vec2 p=(vUv-0.5)*uAsp;float v=1.0-uVig*smoothstep(0.25,0.95,dot(p,p)*1.6);
-      gl_FragColor=vec4(b*uK*v,v);}`,{tA:{value:null},tC:{value:null},uK:{value:0.3},uVig:{value:0.2},uAsp:{value:new THREE.Vector2(1,1)}},true)}}
+      c=(c+b*uK)*v;if(uFx.y>0.0){vec2 q=fract(gl_FragCoord.xy*vec2(0.1031,0.1030)+uSeed);q+=dot(q,q.yx+33.33);c+=(fract((q.x+q.y)*q.x)-0.5)*uFx.y;}
+      gl_FragColor=vec4(c,1.0);}`,{uFx:{value:new THREE.Vector4()},uSeed:{value:0},tA:{value:null},tC:{value:null},tF:{value:null},uK:{value:0.3},uVig:{value:0.2},uAsp:{value:new THREE.Vector2(1,1)},uGr:{value:new THREE.Vector3(1,0,1)}})}}
 function blPass(m,target){BL.quad.material=m;renderer.setRenderTarget(target);renderer.render(BL.scene,BL.cam)}
 function postFX(){if(!Q.bloom||!BL.ok)return;const r=renderer;
   try{blSetup();const info=r.info.render,I=BL.info;I.c=info.calls;I.t=info.triangles;I.p=info.points;I.l=info.lines;const ac=r.autoClear;r.autoClear=false;
@@ -209,7 +216,7 @@ function postFX(){if(!Q.bloom||!BL.ok)return;const r=renderer;
     u.tSrc.value=BL.a.texture;u.uDir.value.set(1/aw,0);blPass(BL.m.blur,BL.b);u.tSrc.value=BL.b.texture;u.uDir.value.set(0,1/ah);blPass(BL.m.blur,BL.a);
     u.tSrc.value=BL.a.texture;u.uDir.value.set(1.5/cw,0);blPass(BL.m.blur,BL.d);u.tSrc.value=BL.d.texture;u.uDir.value.set(0,1.5/ch);blPass(BL.m.blur,BL.c);
     u.tSrc.value=BL.c.texture;u.uDir.value.set(2.5/cw,0);blPass(BL.m.blur,BL.d);u.tSrc.value=BL.d.texture;u.uDir.value.set(0,2.5/ch);blPass(BL.m.blur,BL.c);
-    const mc=BL.m.comp.uniforms;mc.tA.value=BL.a.texture;mc.tC.value=BL.c.texture;mc.uK.value=k;mc.uVig.value=BL.vig;mc.uAsp.value.set(Math.min(1,BL.w/BL.h),Math.min(1,BL.h/BL.w));blPass(BL.m.comp,null);
+    const mc=BL.m.comp.uniforms;mc.tF.value=BL.fb;mc.uGr.value.fromArray(BL.grade);mc.uFx.value.set(BL.fx[0],BL.fx[1],1/BL.w,1/BL.h);mc.uSeed.value=(mc.uSeed.value+0.6180339)%1;mc.tA.value=BL.a.texture;mc.tC.value=BL.c.texture;mc.uK.value=k;mc.uVig.value=BL.vig;mc.uAsp.value.set(Math.min(1,BL.w/BL.h),Math.min(1,BL.h/BL.w));blPass(BL.m.comp,null);
     r.autoClear=ac;info.calls=I.c;info.triangles=I.t;info.points=I.p;info.lines=I.l}
   catch(e){BL.ok=false;console.warn('bloom disabled',e)}}
 
@@ -290,3 +297,30 @@ function updateGrass(){const on=!GRASS.off&&Q.ao>0&&HF.ok===1&&HF.rt&&U.hfK.valu
   camera.getWorldDirection(_grD);const fl=Math.hypot(_grD.x,_grD.z)||1,p=camera.position,half=GRASS.n*GRASS.step*0.5,
     cx=p.x+_grD.x/fl*half*0.5,cz=p.z+_grD.z/fl*half*0.5;
   GRASS.u.uGO.value.set(cx-half,cz-half,GRASS.step,GRASS.n);GRASS.u.uGC.value.set(p.x,p.z,half*0.98,0);GRASS.u.uHFS.value=HF.size}
+
+/* ============================== BENCHMARK ==============================
+   Open the game as index.html#bench (or call gkBench() in the console) and press Play: after 4 s the camera visits the seven checklist
+   viewpoints of MASTER_CHECKLIST C1 (spawn chase view + junction, Kassaveti, Starbucks courtyard, Platanos, station, Alsos), 2 s warm-up + 6 s of
+   measurement each, with the player standing just behind the camera (so people and traffic spawn as in play). A panel then shows, per view,
+   the average and the 5th-percentile frame rate, the pixel ratio the auto-resolution loop settled on, draw calls and triangles; the same table is
+   in window.__bench and in the console. The preset is whatever the player chose ("auto" = High on desktops, Medium on phones). */
+const BENCH_VIEWS=[// [name, cam x, height above ground, z, look-at x, height, z]  (same numbers as work/mats/tmp/viewsV1.json)
+  ['spawn'],['junction',113,1.7,38,94,4,61],['kassaveti',90,1.7,57.5,20,3,51.5],['starbucks',171.5,1.7,69.4,158.25,3,66.55],
+  ['platanos',-52.0,1.7,51.2,-70.2,2,38.8],['station',-355.2,1.7,-87.25,-375,2,-100.8],['alsos',-266.2,1.7,-53.9,-282.7,2,-65.2]];
+const BENCH={on:false,i:-1,t:0,dts:[],res:[],p0:null,auto:typeof location!=='undefined'&&/bench/.test(location.hash),wait:4};
+function gkBench(){if(BENCH.on)return;BENCH.on=true;BENCH.i=-1;BENCH.res=[];BENCH.p0={x:player.x,y:player.y,z:player.z};benchNext();
+  const f=()=>{if(!BENCH.on)return;const now=performance.now();if(BENCH.last){const dt=(now-BENCH.last)/1000;BENCH.t+=dt;if(BENCH.t>2)BENCH.dts.push(dt)}BENCH.last=now;
+    if(BENCH.t>=8){const d=BENCH.dts.slice().sort((a,b)=>a-b),n=d.length,sum=d.reduce((a,b)=>a+b,0),ri=renderer.info.render;
+      BENCH.res.push({view:BENCH_VIEWS[BENCH.i][0],fps:+(n/sum).toFixed(1),p5:+(1/d[Math.min(n-1,Math.floor(n*0.95))]).toFixed(1),pr:+pixelRatio.toFixed(2),draws:ri.calls,ktris:Math.round(ri.triangles/1000)});benchNext()}
+    requestAnimationFrame(f)};requestAnimationFrame(f)}
+function benchNext(){BENCH.i++;BENCH.t=0;BENCH.dts=[];BENCH.last=0;const v=BENCH_VIEWS[BENCH.i];
+  if(!v){BENCH.on=false;freeCam=null;Object.assign(player,BENCH.p0);CAMS.ok=false;benchShow();return}
+  if(v.length<2){freeCam=null;Object.assign(player,BENCH.p0);CAMS.ok=false;return}
+  const [,x,h,z,tx,th,tz]=v,dx=tx-x,dz=tz-z,l=Math.hypot(dx,dz)||1;player.x=x-dx/l*3;player.z=z-dz/l*3;player.y=groundY(player.x,player.z);
+  freeCam=()=>{camera.position.set(x,terr(x,z)+h,z);camera.lookAt(tx,terr(tx,tz)+th,tz)}}
+function benchShow(){const r=BENCH.res,q=SETTINGS.q==='auto'?'auto ('+autoQ()+')':SETTINGS.q;window.__bench={preset:q,screen:innerWidth+'x'+innerHeight+' @'+(window.devicePixelRatio||1),views:r};
+  console.log('[bench]',JSON.stringify(window.__bench));const d=document.createElement('div');
+  d.style.cssText='position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:99999;background:rgba(10,12,16,.92);color:#fff;font:13px/1.5 system-ui,sans-serif;padding:14px 18px;border-radius:12px;max-width:94vw';
+  d.innerHTML='<b>Benchmark</b> · preset '+q+' · '+window.__bench.screen+'<table style="border-spacing:10px 0">'+'<tr><th align=left>view<th>fps<th>5% low<th>res<th>draws<th>k tris'+r.map(o=>`<tr><td>${o.view}<td align=right>${o.fps}<td align=right>${o.p5}<td align=right>${o.pr}x<td align=right>${o.draws}<td align=right>${o.ktris}`).join('')+'</table><div style="opacity:.7">tap to close</div>';
+  d.onclick=()=>d.remove();document.body.appendChild(d)}
+(function benchAuto(){if(!BENCH.auto)return;const iv=setInterval(()=>{if(typeof running!=='undefined'&&running&&worldBuilt()){BENCH.wait-=0.5;if(BENCH.wait<=0){clearInterval(iv);gkBench()}}},500)})();

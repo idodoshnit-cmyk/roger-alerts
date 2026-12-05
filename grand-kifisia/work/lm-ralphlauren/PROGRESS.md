@@ -29,3 +29,9 @@
   Fix: lq/oq/fq pick the quad normal from the best-conditioned corner (qn) and rotate degenerate quads. 0 zero-normal tris now. INTEGRATED (fix only).
   Views note: cameras ref3 (162.97,77.96) and door (162.29,69.87) sit inside lm-starbucks umbrellas -> use other camera spots.
 - [step 10] 14:40 v4 in copy (NOT integrated): gold RALPH LAUREN lettering on the bay display glass, lighter mortar in rlStone. m5 run (copy, portrait 600x900, tmp/v5.json, EVAL doors/BLD.shops) started -> tmp/m5.log. ORDERS_DONE entry written.
+- [step 11] 2026-12-04 22:40 RESUMED (machine rebooted; m5 run had failed with load timeout). New ORDERS 12-04: MASTER_CHECKLIST B1 (copy-paste level,
+  docs/research/img/lm/ralphlauren/match_<n>.jpg ref|game for EVERY ref photo: 01, 02, 03, 0934), A3 (bays drawn), C1. Synced main -> copy.
+  Analysis: photos are perspective-corrected; 03 (far, frontal) is consistent with the model; awnings in 02/0934 are ~2.6 m (wing) / ~3.1 m (RL) wide, much wider than modelled.
+  Tools: tools/lm/ralphlauren/grid.py (pixel grid crops), calib.py (level shift-camera fit; ill-conditioned -> use as rough guide only).
+  NEXT: v5 = procedural polygonal stone (Voronoi, light mortar, baked bevel), rlQuoin rock-faced block tile + qbox, wider awnings, 6-pane bay fanlight,
+  leaf-card shrubs; shot.js 'pc' photo-camera views + HUD hidden -> match images.

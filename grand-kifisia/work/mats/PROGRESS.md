@@ -112,3 +112,19 @@
   BUG: 3-D (dry) grass blades grew on asphalt (road 1-2 cm above lawn/scrub polygons, threshold 7 cm). FIX in copy: non-lawn surfaces enter HF.R +2 cm, threshold 1.2 cm.
   Use timeout 7100 and <= 8 views per run. MATERIALS.md overhaul section drafted in tmp/doc_overhaul.md (insert as §1a with before/after images).
 - 14:55 run c2 (tmp/viewsC2.json: lawn alsos spawn facade kefalari gold night spawnB[A/B hemi*0.72 expo*1.12]) started, log tmp/c2.log.
+
+## Resume log (11th process, Dec 4 22:00)
+- New ORDERS (Dec 4 22:00): MASTER_CHECKLIST line C1 is mine ("look like a video" at 6 viewpoints junction/Kassaveti/Starbucks courtyard/Platanos/station/Alsos, phone >=30 fps, desktop >=60).
+- c2 of Nov 24 never ran (no shots). Synced others' work into copy (owned 10_atlas 82_sky tex 00_core). Main still has my v7 (Nov 21).
+- 22:03 run v1 (tmp/viewsV1.json = the 6 C1 viewpoints + spawn + gold, shots v1_*, log tmp/v1.log) on snapshot of copy (texMB budget, weathering, 3-D grass w/ asphalt fix).
+- 22:05 WRITTEN in copy (after v1 snapshot, untested): alpha-to-coverage for cut-outs (GK_A2C when the canvas is multisampled; #undef OPAQUE; a2cOK()),
+  fake street reflection in glass (virtual facade row 9 m away, height from gkCany; window grid) in GK_FEXTRA. Test both in the next run (v2).
+- 22:08 killed v1 (still queued); re-snapshot with A2C + glass street reflection -> run v2 (same views, tmp/viewsV1.json, log tmp/v2.log)
+- 22:14 WRITTEN + put into the waiting v2 snapshot (v2 browser not started yet): coverage-preserving, alpha-weighted, linear-light mip chain for every cut-out layer
+  (mipChain() in 10_atlas.js; replaces the shader's alpha*(1+0.25*lod) hack that turned far leaf cards into solid squares), uploadLayer() uses it too (late defTile, cut flag);
+  in-game benchmark gkBench() / index.html#bench in 82_sky.js (7 views, avg + 5% low fps, pr, draws, tris; window.__bench + panel).
+- 22:16 run v2 restarted with tmp/viewsV2.json (C1 views + grade A/B kassavetiG + gold + bench) via tools/tex/mrun.sh (retries slot waits); snapshot = copy incl. mips/bench/grade.
+- 22:17 also in copy+snapshot: post composite now reads the frame (no blending) with optional grade BL.grade=[sat,Scurve,gain] (identity default) + BL.fx=[sharpen,grain];
+  T.white macro .12 (lm-junction/lm-kassaveti use T.white a lot = flat colour); near shadow cascade every Q.shEvery frames (MOBILE medium = 2), sun.shadow.autoUpdate=false.
+  tools/tex/imgstats.py: photos ref/r*.jpg p95 0.75-0.90, sat ~0.25; game shots p95 0.60-0.72 (highlights dim), sat 0.33-0.42 (too saturated) -> kassavetiG A/B in v2.
+  v2 (tmp/viewsV2.json) waiting for a slot via tools/tex/mrun.sh. NEXT: look at v2 shots -> pick grade, bake into tone-map chunk or keep in post -> integrate.

@@ -26,3 +26,10 @@
   run5 (v4.json, 10 views) started 22:58.
 - 2026-11-24 13:15 RESUMED (machine reboot; run5 never ran). main unchanged since 11-21 22:49. Re-running v4 shots (run5.log).
 - 14:15 v4 INTEGRATED into main (tenant bays from MAP.pois, shopReg, Hachiko east face). Evidence: run5 shots v4_ref/v4_c3 OK, LM built incl kfc, run6 no page errors through load (load timeout under load avg 23). Backup work/lm-kfc/v4_integrated.js. shots.js waitReady now 40 min.
+- 2026-12-04 RESUMED (round: OWNER DIRECTIVE 12-04 22:00, MASTER_CHECKLIST B1/A3). main 89d == v4_integrated; work copy = v4 + nearSW tree removal (v5, not integrated).
+  Plan: syncwork -> shots of v5 from ref viewpoints -> match_1.jpg -> compare_runtime 0 missing -> iterate to copy-paste level.
+- 22:12 got Commons 4102 at 3840 px (dl/kfc/t3840.jpg; 2x the old ref). Solved the drone camera by PnP on the wing roof corners
+  (tools/lm/kfc/pnp.py, F=2414 px): cam (-56.46,78.82,17.62) target (-14.99,38.64,-64.02) vfov 61.6. Crop views m_* in work/lm-kfc/m1.json
+  (+crop boxes) and tools/lm/kfc/match2.py makes ref|game rows. shots.js now takes abs/fov/w/h per view.
+  v6 edits (work copy): white mortar hips/ridges + grey gutter lip (hipRoof), silver pendant lights in the loggia (+addLight), black lantern
+  post at the lower-flight top (photo c4). run9 (v6.json = m1 + street views) queued.

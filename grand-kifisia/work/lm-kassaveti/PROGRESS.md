@@ -28,3 +28,11 @@ south b14 (K4 MrPhone/Zenith/sweet spot), b289 (Bibi/Chantrokosmos/Triumph/L'Occ
 - NEXT: look at k2 shots -> integrate work copy (SyWear, hipSheet, Leonidas fix, regShop) -> main check run -> improvements.
 - 13:52 INTEGRATED work copy into main (SyWear, b288 hipSheet, Leonidas on Drosini face, regShop). syncwork pulled 32_facades.js etc.
 - k2 died: no browser slot in 40 min (3 slots held 40+ min by mats/streets/ralphlauren). rr.sh = retrying wrapper. k3 (MAIN, views2) launched 14:04 -> run_k3.log, shots/k3_*.png
+## 2026-12-04 session 5 (machine reboot; new ORDERS: MASTER_CHECKLIST B1/A3/C1)
+- main == copy for 89g (md5 4bec97...). k3 never ran (reboot). k4 (MAIN, views2) launched 22:05 -> run_k4.log.
+- No ownership overlap with new lm bots (OWNERSHIP.md lists my 9 ways).
+- TODO this session: match_<n>.jpg side-by-sides in docs/research/img/lm/kassaveti/ (B1), compare_runtime 0 missing (A3), PBR/normal detail (C1).
+- 22:30 FINDING (r11 crop + Ktimatologio ortho): b291 pediment is on e5 (SSW face to the junction, 15 m, full width), ridge parallel to e4 (Kifisias), hip at back;
+  core = rect ps4,ps5,ps6,Q; rest of b291 (Kassaveti part) + NW sliver have FLAT roofs. Upper floor cream, GF pale yellow, grey stone pilasters, blue-grey frieze,
+  salmon aprons under windows, iron balconies (e4: one balcony over windows 1-2; e5: windows 2,4). Photo cam pose fit (pose.py): [-68,1.6,40 -> -40.5,6.3,28.9] hfov 58.
+- Backup of v2 file: work/lm-kassaveti/89g_v2_backup.js. Editing b291 (v3) now.

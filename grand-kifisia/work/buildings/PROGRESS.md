@@ -50,3 +50,5 @@ See docs/OWNER_BRIEF.md item 9. A new research bot (research-census) is building
 - [14:15] ORDERS_DONE entry written. v9 killed (queue). M3 in COPY (untested): PHOTO_FX nbgFx (NBG b3: white piers + glazed bays, fins, PV rows, glass pyramid, GR/EU flags),
   ogeeGableFx (Goulandris b8: ogee gable + attic window + finial, red brackets/bargeboards, pilaster strips), cornerGlassPre (Kol 11 b482 glazed round corner fl 1-2),
   muralPre/muralFx (b303 side-wall mural). bayLayout: P.vglaze / P.blankSide. scripts/run.sh <name> <views> = snapshot+run+retry on no-slot. v10 started (views10.json).
+## [resume 7 2026-12-04 22:00] machine rebooted; OWNER items 18/19 + MASTER_CHECKLIST (my lines: B2, A3 "every MAP.pois bay drawn / every business has a sign"). 11 new lm bots (station, platanos, church, drosinis, agora, kolokotroni, levidou, kyriazi, cinemas, goulandris, kefalari) will take central buildings via LM.register.
+- main 30/31 == copy; 32 differs only by M3 (nbgFx, ogeeGableFx, cornerGlass, mural). Synced copy (18 files). v11 run (views11.json) started on snap/v11 -> if OK integrate 32.

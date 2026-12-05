@@ -114,6 +114,11 @@ function roadTopology(){const VH=new Map(),key=p=>Math.round(p[0]*10)+','+Math.r
     if(deg>=3)r.jn.push({s:r.cum[vi],hw:ohw||r.w/2})})}}
 
 /* block-paved carriageways seen in the research photos (streets.json styles.paving): Kolokotroni red-brown concrete blocks (r17/r18), Levidou pale grey blocks flush with the walkways (r19) */
+/* shared-surface blocks: carriageway raised flush with the walkways (a long raised table, ramps at both ends), no kerb — research streets.json Λεβίδου
+   sidewalk.curb "none (flush) on the first block", crossSection "3.8 m lane of pale grey concrete blocks, no kerb" (photo r19). s0/s1 = metres kept kerbed at each end. */
+const SHARED_ST=[{name:'Λεβίδου',a:[94,61],b:[144,-29],s0:11,s1:9,hw:14}];
+function sharedLift(x,z){for(const S of SHARED_ST){const dx=S.b[0]-S.a[0],dz=S.b[1]-S.a[1],L=Math.hypot(dx,dz),ux=dx/L,uz=dz/L;const s=(x-S.a[0])*ux+(z-S.a[1])*uz,d=Math.abs((z-S.a[1])*ux-(x-S.a[0])*uz);
+  if(d>S.hw)continue;const e=Math.min(s-S.s0,L-S.s1-s);if(e<=0)continue;return Math.min(1,e/3)}return 0}
 const CARRIAGEWAY={'Κολοκοτρώνη':{col:'#b07a68'},'Λεβίδου':{col:'#e2ddd6'}};
 function buildRoads(){if(STREETS_JSON&&!STREETS_JSON._applied){loadStreetSpecs(STREETS_JSON);STREETS_JSON._applied=1}roadTopology();RIDX=new Map();
   const SURF_T=[TM.asph,TM.pavers,TM.brick,TM.slabs,TM.gravel];
@@ -124,7 +129,7 @@ function buildRoads(){if(STREETS_JSON&&!STREETS_JSON._applied){loadStreetSpecs(S
     const yo=ROAD_OFF[r.ty]+(r.surf===1?0.004:0),col=r.cwCol||C1,n=ps.length,cs=cumlen(ps),N=[];
     for(let i=0;i<n;i++){const a=ps[Math.max(0,i-1)],b=ps[Math.min(n-1,i+1)];let dx=b[0]-a[0],dz=b[1]-a[1];const l=Math.hypot(dx,dz)||1;N.push([-dz/l,dx/l])}
     const ns=r.ty<=6?Math.max(1,Math.ceil(w/3.6)):1,lat=[];for(let j=0;j<=ns;j++)lat.push(-hw+w*j/ns);const H=new Float32Array(n*(ns+1)),X=new Float32Array(n*(ns+1)),Z=new Float32Array(n*(ns+1));
-    for(let i=0;i<n;i++)for(let j=0;j<=ns;j++){const k=i*(ns+1)+j,x=ps[i][0]+N[i][0]*lat[j],z=ps[i][1]+N[i][1]*lat[j];X[k]=x;Z[k]=z;H[k]=terr(x,z)+yo}
+    for(let i=0;i<n;i++)for(let j=0;j<=ns;j++){const k=i*(ns+1)+j,x=ps[i][0]+N[i][0]*lat[j],z=ps[i][1]+N[i][1]*lat[j];X[k]=x;Z[k]=z;H[k]=terr(x,z)+yo+(r.ty<=5?sharedLift(x,z)*Math.max(0,0.165-yo):0)}
     r.fr={ps,cs,N,lat,ns,H,yo,L:cs[n-1]};const rc=RECT[tile];
     for(let i=0;i<n-1;i++){const ch=chunkAt(ps[i][0],ps[i][1]).o;if(r.ty<=6){const a=RIDX.get(Math.floor((ps[i][0]+ps[i+1][0])/2/RCELL)*4096+Math.floor((ps[i][1]+ps[i+1][1])/2/RCELL)),e=a||[];if(!a)RIDX.set(Math.floor((ps[i][0]+ps[i+1][0])/2/RCELL)*4096+Math.floor((ps[i][1]+ps[i+1][1])/2/RCELL),e);e.push(r,i)}
       for(let j=0;j<ns;j++){const a=i*(ns+1)+j,b=a+ns+1,c=b+1,d=a+1;const A=[X[a],H[a],Z[a]],B=[X[b],H[b],Z[b]],C=[X[c],H[c],Z[c]],D=[X[d],H[d],Z[d]];
@@ -141,9 +146,18 @@ function buildRoads(){if(STREETS_JSON&&!STREETS_JSON._applied){loadStreetSpecs(S
   // kerbs painted yellow round Platanos square (research places.json platanos_square: "kerb painted yellow")
   let yk=null;{const i=(MAP.area_tags||[]).findIndex(t=>t&&/Πλατεία Πλατάνου/.test(t.name||''));if(i>=0){const r=unp(MAP.areas[i][1][0]);yk=[1e9,1e9,-1e9,-1e9];for(const p of r){yk[0]=Math.min(yk[0],p[0]-12);yk[1]=Math.min(yk[1],p[1]-12);yk[2]=Math.max(yk[2],p[0]+12);yk[3]=Math.max(yk[3],p[1]+12)}}}
   const KY=hexc('#e2bf3c');
-  for(const cl of MAP.curbs){const ps=resample(unp(cl),3);for(let i=0;i<ps.length-1;i++){const a=ps[i],b=ps[i+1];const dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz);if(l<0.05)continue;const nx=-dz/l,nz=dx/l;const ch=chunkAt(a[0],a[1]).o;const ya=terr(a[0],a[1]),yb=terr(b[0],b[1]);
+  for(const cl of MAP.curbs){const ps=resample(unp(cl),3);for(let i=0;i<ps.length-1;i++){const a=ps[i],b=ps[i+1];const dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz);if(l<0.05)continue;const nx=-dz/l,nz=dx/l;if(sharedLift((a[0]+b[0])/2,(a[1]+b[1])/2)>0.2)continue;const ch=chunkAt(a[0],a[1]).o;const ya=terr(a[0],a[1]),yb=terr(b[0],b[1]);
     const kc=yk&&a[0]>yk[0]&&a[0]<yk[2]&&a[1]>yk[1]&&a[1]<yk[3]?KY:C1;ch.wall(a[0],a[1],b[0],b[1],ya+0.02,yb+0.02,ya+0.165,yb+0.165,nx,nz,0,l/1.5,0,0.12,kc,RECT[T.curb],0);
     const ax=a[0]-nx*0.16,az=a[1]-nz*0.16,bx=b[0]-nx*0.16,bz=b[1]-nz*0.16;ch.hq([a[0],ya+0.167,a[1]],[b[0],yb+0.167,b[1]],[bx,yb+0.167,bz],[ax,ya+0.167,az],[0,0],[l/1.5,0],[l/1.5,0.12],[0,0.12],kc,RECT[T.curb],0)}}
+  // yellow ribbed tactile guidance strip along red-tile sidewalks (research GAPS_STREETS §1.3, photo r11: red_tile 0.3 m squares + yellow ribbed tactile strip), 0.3 m wide, 1.1 m in from the kerb
+  {const trees=[];for(const t of MAP.street_trees)trees.push([t[0]/10,t[1]/10]);const near=(x,z)=>trees.some(t=>Math.abs(t[0]-x)<1.3&&Math.abs(t[1]-z)<1.3);
+   for(const cl of MAP.curbs){const ps=resample(unp(cl),3);for(let i=0;i<ps.length-1;i++){const a=ps[i],b=ps[i+1],dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz);if(l<0.8)continue;const nx=-dz/l,nz=dx/l;
+     const mx=(a[0]+b[0])/2-nx*1.25,mz=(a[1]+b[1])/2-nz*1.25,lv=lvl(mx,mz),lv2=lvl(mx-nx*0.9,mz-nz*0.9);if(lv<0.1||lv>0.3||lv2<0.1||lv2>0.3||near(mx,mz))continue;
+     if(sharedLift(mx,mz)>0||sidewalkMat(mx,mz)!=='redtile')continue;gdecal(mx,mz,Math.atan2(dx,dz),l+0.02,0.3,TM.tactile,hexc('#e3bd3e'),0.008,[0,0,0.3/1.5,l/1.5])}}}
+  // shared surface: lift the walk level of the carriageway pixels too (player/cars stand on LVL)
+  if(typeof LVL!=='undefined'&&LVL)for(const S of SHARED_ST){const x0=Math.floor(Math.min(S.a[0],S.b[0])-S.hw),x1=Math.ceil(Math.max(S.a[0],S.b[0])+S.hw),z0=Math.floor(Math.min(S.a[1],S.b[1])-S.hw),z1=Math.ceil(Math.max(S.a[1],S.b[1])+S.hw);
+    for(let py=Math.floor(z0-BOUNDS[1]);py<=Math.ceil(z1-BOUNDS[1]);py++)for(let px=Math.floor(x0-BOUNDS[0]);px<=Math.ceil(x1-BOUNDS[0]);px++){if(px<0||py<0||px>=lvW||py>=lvH)continue;const cx=BOUNDS[0]+px+0.5,cz=BOUNDS[1]+py+0.5,f=sharedLift(cx,cz);if(f<=0)continue;
+      const q=roadProj(cx,cz,8,r=>r.ty<=5);if(!q||Math.abs(q.t)>q.r.w/2+0.4)continue;const i=py*lvW+px;LVL[i]=Math.max(LVL[i],f*0.165)}}
   curbDrains();treePits()}
 /* sidewalk material of the street nearest to a point (see STREETS / loadStreetSpecs) */
 /* researched sidewalk colour (streets.json sidewalk.colour, e.g. Kyriazi charcoal slabs #4a4a4c) as a vertex tint relative to the mean colour of the photo material */

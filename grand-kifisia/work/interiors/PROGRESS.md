@@ -69,3 +69,12 @@ Old first draft (not used any more, kept for reference): work/interiors/old/35_i
 - [14:15] m13 killed by its own 50-min timeout (load ~18, 15 agents queue for 3 browser slots; load took 361 s). New tools/qrun.sh <prefix> <plan> (retries "no free slot", 90-min timeout per try).
   Also in src: Starbucks lighter (cream plaster + dark half-timbering, colourful cups), Mythos garden canvas now ABOVE the beams (beams were hidden -> posts looked like trees), IN.doorsMs.
   m14 (snap/m14, plan14 = plan13 without gyro + 'gbeams' view) queued via qrun.
+- [04/12 22:00 resume] OWNER items 18/19 + ORDERS 22:00: F1 FIRST = Starbucks rebuilt completely (current one is dark/ugly, see shots/t3_starbucks_*), then F2 Mythos, F3 every shop.
+  Synced copy from main (20 files). m15 (snap/m15 = Mythos v3 + 24/11 fixes): mythos 8 views + order, starbucks/paul/kfc/super/sephora enter+order+exit all OK (machine was idle: load 50 s).
+  Plan F1: new src/86_starbucks.js — room built from the REAL b426 footprint (MAP.special.starbucks.interior.poly in local coords: 13.8 x 6.45 m, entered through
+  the south bay of the 3 projecting French-door bays on the courtyard side), bar along the back (west) wall facing the entrance, herringbone oak, lime plaster,
+  exposed oak joists/beams/posts, limestone piers, French doors with small panes + painted courtyard view (villa, umbrellas, pine), stair to the gallery,
+  communal table, window bar, armchair lounge in bay 3, banquette, pendants 2700 K, baristas, IB student with laptop + label + IB talk.
+- [22:20] INTEGRATED into main: snap/m15 build (Mythos v3 + 24/11 fixes: OPAP/bank menus, minimarket till spacing) + interiors/c1,n1. main js/35_interiors.js md5 7f8f27b2.
+  New Starbucks written: src/86_starbucks.js (TPL.sbux2, overrides SPECIALS.starbucks), core: X.extra hook (objects added after the env capture, disposer on exit).
+  Test m16 (snap/m16, plan16 = 8 Starbucks views + order) queued. NOT integrated yet.

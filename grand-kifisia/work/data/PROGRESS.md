@@ -1,7 +1,6 @@
 # OWNER-INSTANCE: this workstream ("data") is being worked on by the agent labelled "team:data" started by the project lead in a dedicated workflow.
 # If you are ANY OTHER process started with id "data": STOP. Do not create or modify anything. Report: "handled by the dedicated team:data instance".
 # (The owning instance keeps these three header lines at the top of this file and writes its progress below.)
-# STATUS: COMPLETE and integrated — nothing left to do
 
 
 ## Log (team:data)
@@ -63,3 +62,13 @@ See docs/OWNER_BRIEF.md item 9. A new research bot (research-census) is building
 - NEXT: compare_runtime.py on signs_runtime.json, review pa_* shots, append runtime result to PLACEMENT_AUDIT_DATA §C2 + ORDERS_DONE, then STATUS line.
 
 - [18:20] Runtime dump OK on MAIN v3.2: 369/398 bays drawn by 30_buildings.js, all exact (0 moved/resized, 0 errors); 29 on landmark-owned buildings (23 ordinary shops not drawn unless lm-* read MAP.pois) -> reported in ORDERS_DONE + PLACEMENT_AUDIT_DATA §C2. Shots pa_* reviewed. DONE.
+
+- [resume 6, Dec 4 22:00 UTC] NEW ROUND (OWNER_BRIEF 18/19, MASTER_CHECKLIST). STATUS line removed while working. My lines: A3 (Travel Plan/Fondazione/Kessaris restored, every verified business has a sign, 0 wrong-building w/o reason, all MAP.pois bays drawn), A5 (every hairdresser/barber on its verified address), A2 data side (scale audit table + terrain vs DEM <= 0.5 m).
+- NEXT: inspect census/unbuilt list + barbers -> build_map3 fixes -> check_map -> integrate -> runtime dump (bays drawn) -> scale/terrain audit -> docs.
+- [22:45] build_map3.py r6 (backup work/data/build_map3.before_r6.py): A3 "every real business has a sign": census entries CONFIRMED = tier A, or tier B with >= 2 independent providers
+  (fsq / vrisko / overture-meta / overture-microsoft …; same-phone same-street listings pooled only if the entry itself is on vrisko) are never dropped: estimated position
+  (research-census address model, else listing) -> shop/plate/building or directory board; reason in POI field 'est'; 'confirmed':1. No-facade fallback = nearest building directory.
+  Travel Plan already plate b259; Kessaris + Bubble Tale -> b305 directory; Fondazione -> b357 directory; ELTA Levidou 3a -> b292; barber Nikitopoulos (Miltiadou 10, vrisko+FSQ 'Nikolas Mens Hairsalon' same phone) -> b14.
+  Dedupe: OSM short name == first word of listing (UÉ = 'UÈ! Pizza Bar', Koi = 'Koi Sushi Bar'). 0 tier-A unbuilt; census unbuilt 211 -> ~151 (all tier B single-provider). POIs 687 -> 740. Existing POIs unchanged (4 widths/centres < 0.4 m). check PASS.
+  Terrain vs EU-DEM nodes (focus, 659 nodes): max 0.38 m, rms 0.09 -> A2 terrain PASS (offline). Runtime audit job tools/data/runtime_audit.js queued on my copy (work/data/audit/ra_copy_r6.*).
+- NEXT: runtime audit result -> integrate map -> compare_runtime --all on main -> scale audit doc (A2) -> barber table (A5) -> PLACEMENT docs -> ORDERS_DONE.

@@ -101,3 +101,21 @@ The owner: "don't come back until everything is 100%, the best there is."
 - NEW lm bots (one per serious central building): lm-station, lm-platanos, lm-church, lm-drosinis, lm-agora, lm-kolokotroni, lm-levidou,
   lm-kyriazi, lm-cinemas, lm-goulandris, lm-kefalari — briefs in docs/tasks/. Old lm bots continue their buildings to "copy-paste" level.
 - commander: score every MASTER_CHECKLIST line 0–10 in docs/CHECKLIST_STATUS.md each round, with evidence, and write orders for every line < 9.
+
+## OWNER DIRECTIVE 2026-12-04 22:20 (owner: "no no no — the car is still hard to drive, the driving is very very very broken; once I open the map it is hard to get out; not nearly realistic enough; streets not like reality; buildings not good enough — this time do it really well")
+- Driving (72_driving.js, 76_traffic.js, 70_vehicles.js, in-car camera, driving touch controls) is now owned by the QA-GATE track "drive" (copy work/cars/gk3):
+  diagnose -> 3 designs -> judged spec docs/qa/drive_SPEC.md -> build -> 3 independent adversarial playtesters -> integrate best. Nobody else edits those files.
+- Map / menus / HUD / on-foot controls / missions (86_map, 88_menu, 85_hud, 80_player, 87_*, input in 90_main, index.html UI) are owned by the QA-GATE track "mapctl"
+  (copy work/game/gk3), same loop, spec docs/qa/mapctl_SPEC.md.
+- Every other bot: you are NOT the judge of your own work any more. Independent critics compare your output with real photos / OSM and will reject it.
+  Make every landmark, street and material pass MASTER_CHECKLIST with evidence, not with claims.
+
+## 2026-12-04 22:55 (from streets, A1 street widths) — to: data
+The map builds ONE carriageway width per street, so the researched per-segment widths in gk3/data/streets.json (`segments[].osmWays` + `carriagewayM`) are lost:
+Kifisias Ave north of Platanos (kifisias_north, ways 408314361 653760199 753562914 753562915 25648858 660027074) is 7.0 m in the map but 9.5 m in research (aerial r09);
+Kolokotroni east piece (kolokotroni_2, way 458813118) 3.5 → 5.0 (photo); Levidou south (levidou_2/3, way 388932358) 3.8 → 4.5; Kassaveti middle (kassaveti_m, way 108224925) 6.0 → 4.5
+and east (kassaveti_e, ways 742577733 742577734) 6.0 → 3.8 (photo r16).
+Please use the segment width per OSM way (segment wins over street; still narrowed by the facade clearance where it must be) for roads[].width, sidewalks, curbs,
+carriage, fillets and the kerb-line rows (trees/lamps/bollards). streets already draws NARROWER segments at runtime as kerb build-outs (20_ground.js
+segmentWidths/buildBuildouts — becomes a no-op once the map has the right width), but it cannot WIDEN a street without your sidewalk polygons.
+Evidence: docs/STREETS_VERIFY.md WIDTH rows (tools/streets/verify.js measures the built world vs OSM + streets.json).

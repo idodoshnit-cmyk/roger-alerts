@@ -110,6 +110,7 @@ const SH={
   fixers:{n:'TheFixers',cat:'services',bg:'#1f2a24',fg:'#d8c28a',st:'caps',frame:'#e8e6e0',door:'l'},
   swiss:{n:'Swiss Corner',cat:'jewelry',bg:'#141414',fg:'#c9a961',st:'serif',frame:'#2b2622',door:'c'},
   wagamama:{n:'Wagamama',sign:'wagamama',cat:'restaurant',bg:'#1b1b1b',fg:'#ffffff',st:'sans',frame:'#1a1a1c',door:'l',awn:{c:'#2a2f3a',t:'straight'},terr:{t:6,ch:'#2b2b2b',umb:'#e2d2b0',bench:1}},
+  sywear:{n:'SyWear',cat:'clothes',bg:'#f6f4f1',fg:'#1a1a1a',st:'caps',frame:'#1d1d1d',door:'r'},
   magnifique:{n:'Magnifique',cat:'cafe',bg:'#14110e',fg:'#d6b46a',st:'didot',frame:'#14110e',door:'c',awn:{c:'#e9e1d0',t:'straight'},terr:{t:5,ch:'#b8a07a',umb:'#efe7d6',planter:1}},
   varsos:{n:'Βάρσος',sign:'ΒΑΡΣΟΣ',sub:'ΖΑΧΑΡΟΠΛΑΣΤΕΙΟ · 1892',cat:'confectionery',bg:'#fbf8f1',fg:'#7a1f2b',st:'serif',frame:'#2b2622',door:'c',terr:{t:4,ch:'#3a2a20',umb:null}},
   hb:{n:'Holland & Barrett',cat:'health_shop',bg:'#004c3f',fg:'#ffffff',st:'sans',frame:'#004c3f',door:'c'},
@@ -132,6 +133,9 @@ const SH={
   pischos:{n:'Πίσχος',sign:'ΠΙΣΧΟΣ',sub:'ΟΠΤΙΚΑ',cat:'optician',bg:'#16243d',fg:'#ffffff',st:'caps',frame:'#16243d'},
   vodafone:{n:'Vodafone',sign:'vodafone',cat:'telecom',bg:'#e60000',fg:'#ffffff',st:'sans',frame:'#e8e6e0'},
   pharm6b:{n:'Pharmacy (Kassaveti 6, east)',sign:'ΦΑΡΜΑΚΕΙΟ',cat:'pharmacy',bg:'#ffffff',fg:'#13824a',st:'sans',rule:'#13824a',frame:'#13824a',cross:1,poi:'pharmacy'},
+  xana:{n:'Xana',cat:'clothes',bg:'#1d1d1f',fg:'#f5f2ea',st:'caps',frame:'#1d1d1f',door:'l'},
+  lavie:{n:'La Vie En Rose',cat:'cosmetics',bg:'#101010',fg:'#ffffff',st:'serif',frame:'#101010'},
+  sfantos:{n:'Σφαντος',sign:'ΣΦΑΝΤΟΣ',sub:'ΚΑΘΑΡΙΣΤΗΡΙΟ',cat:'dry_cleaning',bg:'#e8f3fb',fg:'#16507a',st:'sans',frame:'#9fb4c4',door:'r'},
   leonidas:{n:'Leonidas',sub:'CHOCOLATIER',cat:'confectionery',bg:'#f6f0e2',fg:'#a8863e',st:'serif',frame:'#a8863e'},
   lobby:{n:'',noSign:1},closed:{n:'',noSign:1},wall:{n:'',noSign:1}};
 const CAT_INT={restaurant:'F',cafe:'F',fast_food:'F',bakery:'F',confectionery:'F',ice_cream:'F',clothes:'C',bags:'C',shoes:'C',crafts:'C',jewelry:'T',optician:'T',telecom:'T',services:'T',bank:'T',tobacco:'T',
@@ -151,7 +155,7 @@ const BLD={
       8:[[0.3,4.1,'lila'],[4.3,8.1,'choriatiko'],[8.3,14.9,'deli']],10:[[0.2,3.4,'bottega'],[3.6,5.0,'lobby',{no:'1',plates:['Akouson','OJO Sunglasses','glamur']}],[5.2,8.6,'fixers'],[8.8,13.4,'swiss']]}},
   // Kassaveti 3 — 4-storey 1960-80 polykatoikia, continuous marble-edged balconies, top floor set back; Wagamama + Magnifique terraces
   w1075949840:{style:'poly',lv:4,gfH:4.3,fh:3.0,wall:'#f2ede1',gfMat:'marble',front:[21,16],rail:'alu',dep:1.3,setTop:1.6,shut:'#d6cfbf',frame:'#d8d8d2',awn:['#3d5f6a','#d8ccb2','#7a7f78',null],solar:3,
-    units:{21:[[0.3,12.0,'wagamama'],[12.4,21.4,'magnifique'],[21.7,24.2,'lobby',{no:'3',plates:[]}]]}},
+    units:{21:[[0.3,10.6,'wagamama'],[10.9,17.6,'magnifique'],[17.9,21.4,'sywear'],[21.7,24.2,'lobby',{no:'3',plates:[]}]]}},
   // Kassaveti 5 — Varsos (historic patisserie, 1892): 2-storey neoclassical, rusticated base, quoins, central balcony on consoles, green shutters, cornice + balustrade
   w1075949838:{style:'neo',lv:2,gfH:4.6,fh:4.2,wall:'#e8cdb5',trim:'#f5efe4',pil:'#cdbfa8',roof:'flat',balus:1,cornice:0.5,front:[0],shutters:'#4f6b55',quoins:1,centreBalc:1,winW:1.1,raised:0.3,
     units:{0:[[0.25,8.05,'varsos']]}},
@@ -166,14 +170,16 @@ const BLD={
   w1075948791:{style:'poly',lv:4,gfH:4.2,fh:3.05,wall:'#e7cfae',gfMat:'stone',front:[16,11],rail:'masonry',dep:1.3,setTop:1.7,shut:'#7a5a3a',frame:'#4a3a2c',awn:['#d8ccb2','#7a4a3a',null],solar:3,planters:true,
     units:{16:[[0.2,3.2,'bibi'],[3.4,6.4,'chantro'],[6.6,9.6,'triumph'],[9.8,12.85,'loccitane']]}},
   // Kassaveti 6 — 4-storey polykatoikia, top floor set back
-  w1075948790:{style:'poly',lv:4,gfH:4.2,fh:3.0,wall:'#f2ede1',gfMat:'marble',front:[3],rail:'alu',dep:1.3,setTop:1.6,shut:'#d6cfbf',frame:'#d8d8d2',awn:['#3d6a4c','#d8ccb2',null,'#8a8f86'],solar:3,
+  w1075948790:{style:'poly',lv:4,gfH:4.2,fh:3.0,wall:'#f2ede1',gfMat:'marble',front:[3],rail:'alu',dep:1.3,roof:'hipSheet',roofCol:'#6f7b72',roofIns:4.2,roofRise:2.2,shut:'#d6cfbf',frame:'#d8d8d2',awn:['#3d6a4c','#d8ccb2',null,'#8a8f86'],solar:0,
     units:{3:[[0.3,2.4,'lobby',{no:'6',plates:['TISSA']}],[2.6,4.4,'tissa'],[4.6,8.0,'pharm6'],[8.2,11.0,'pischosv'],[11.2,16.2,'dust']]}},
   // b286 — 4-storey polykatoikia (Kassaveti / Miltiadou, Hotel des Roses at the back)
   w1075948788:{style:'poly',lv:4,gfH:4.2,fh:3.0,wall:'#ece4cf',gfMat:'marble',front:[2,9],rail:'alu',dep:1.3,shut:'#d6cfbf',frame:'#e6e4de',awn:['#d8ccb2','#3d5f8a',null],solar:4,
     units:{2:[[0.3,4.5,'pischos'],[4.7,10.0,'vodafone'],[10.2,14.25,'pharm6b']]}},
   // Drosini 11 — modern 3-storey, stone/HPL cladding, glass rails; Leonidas on the north point (OSM node 10098070077)
   w1075656859:{style:'poly',lv:3,gfH:4.5,fh:3.1,wall:'#f3f1ec',gfMat:'stone',front:[1,3,2],rail:'glass',dep:1.0,shut:null,frame:'#2f3032',awn:[null],solar:0,
-    units:{3:[[0.3,5.4,'leonidas']]}}};
+    // Drosini face (edge 1, south -> north). Leonidas = OSM survey node n10098070077 (-32.3, 82.8) projected onto this face at s = 5.0
+    // (3.8 m away; the other faces are 4.9-13 m away); Xana / La Vie En Rose / Sfantos = their OSM nodes (MAP.pois t, w).
+    units:{1:[[1.5,6.7,'leonidas'],[6.99,10.25,'xana'],[10.55,13.66,'lavie'],[13.96,18.65,'sfantos']]}}};
 const AT=[[-24.0,36.0],[17.0,30.0],[31.5,35.0],[46.0,36.0],[-5.0,70.0],[12.0,72.0],[27.0,74.0],[43.0,75.0],[-31.0,78.0]];
 
 /* ============================== MAP HELPERS ============================== */
@@ -283,7 +289,7 @@ function patchPoi(s,idx,ei,f,s0,s1){if(!Array.isArray(MAP.pois)||!s.n)return;con
   for(const p of cands){const dpos=s.door||'c';const dw=Math.min(1.25,Math.max(0.9,(s1-s0)*0.32));const dc=dpos==='l'?s0+0.2+dw/2:dpos==='r'?s1-0.2-dw/2:c;
     const old=[p.fx,p.fz];p.b=idx;p.e=ei;p.t=+(c/f.L).toFixed(4);p.w=+(s1-s0).toFixed(2);p.fx=+cp[0].toFixed(2);p.fz=+cp[1].toFixed(2);p.nx=+f.nx.toFixed(3);p.nz=+f.nz.toFixed(3);
     const dp=P(f,dc,0);p.door=[+dp[0].toFixed(2),+dp[1].toFixed(2)];if(p.bay!=='shop')p.bay='shop';p.lm='lm-kassaveti';KV.patched.push([p.name,old,[p.fx,p.fz]])}
-  return cands.length}
+  return cands.length?cands:0}
 
 /* ============================== FACADE BUILDERS ============================== */
 function polyBays(f,y0,y1,k,cfg,seed,bal,wallC){const L=f.L;if(L<1.3){fq(O,f,0,L,y0,y1,0,wallC,TMt('plaster'));return}
@@ -315,7 +321,7 @@ function roofStuff(R,top,cfg,seed){let minx=1e9,maxx=-1e9,minz=1e9,maxz=-1e9;for
     O.box(x,top+1.25,z,2.4,2.5,2.4,0,H(cfg.wall),RECT[TMt('plaster')]);O.box(x,top+2.55,z,2.6,0.12,2.6,0,MARBLE,RECT[TMt('marble')]);O.cyl(x+0.9,top+2.6,z+0.9,0.025,0.025,2.4,4,GREY,RECT[T.white],false);
     for(let j=0;j<3;j++)O.box(x+0.9,top+4.2+j*0.3,z+0.9,1.2-j*0.25,0.03,0.03,0.4,GREY,RECT[T.white]);break}}
 /* tiled hip "skirt" roof for any outline: slopes up from the eaves to an inner ring (inset by `ins`), flat tiled top inside */
-function skirtRoof(ps,sg,y,ins,rise,col){const inner=outline(ps,sg,()=>-ins);const n=ps.length;const tl=TT('tiles',T.white),c=H(col);const eave=outline(ps,sg,()=>0.35);
+function skirtRoof(ps,sg,y,ins,rise,col,tex){const inner=outline(ps,sg,()=>-ins);const n=ps.length;const tl=tex!==undefined?tex:TT('tiles',T.white),c=H(col);const eave=outline(ps,sg,()=>0.35);
   for(let i=0;i<n;i++){const j=(i+1)%n;const a=eave[i],b=eave[j],ia=inner[i],ib=inner[j];const L=Math.hypot(b[0]-a[0],b[1]-a[1]);if(L<0.05)continue;
     q3(O,[a[0],y-0.12,a[1]],[b[0],y-0.12,b[1]],[ib[0],y+rise,ib[1]],[ia[0],y+rise,ia[1]],[0,0],[L,0],[L,ins*1.1],[0,ins*1.1],c,tl,0,[0,1,0]);
     {const fe=FR(a,b,sg);fq(O,fe,0,fe.L,y-0.3,y-0.12,0,MARBLE,TMt('marble'))}
@@ -358,6 +364,11 @@ function neoEdge(f,i,gy,cfg,ctx){const L=f.L,wallC=H(cfg.wall),trim=H(cfg.trim),
   return top}
 
 /* ============================== UNITS ============================== */
+// registry for team tools (tools/data/compare_runtime.py reads the engine's BLD.shops; this file's own `BLD` is the building config, so reach the
+// engine's global through a global-scope Function)
+let _GB;function gBLD(){if(_GB===undefined){try{_GB=Function('return typeof BLD!=="undefined"?BLD:null')()}catch(e){_GB=null}}return _GB}
+function regShop(f,a,b,s,list,idx){const G=gBLD();if(!G||!Array.isArray(G.shops))return;const c=P(f,(a+b)/2,0),r=v=>Math.round(v*100)/100;
+  const L=list&&list.length?list:[null];for(const q of L)G.shops.push({name:q&&q.name||s.n,x:r(c[0]),z:r(c[1]),nx:f.nx,nz:f.nz,door:q&&q.door||P(f,(a+b)/2,1.2),w:r(b-a),cat:s.cat,b:idx,src:'lm-kassaveti',id:q&&q.id||'',kind:'shop',lm:'lm-kassaveti'})}
 function unitAt(f,ei,u,ctx,gTop,neo){const [s0,s1,key,opt]=u;if(s1>f.L+0.05||s0<-0.05){KV.warn.push('unit off edge '+key+' e'+ei+' L='+f.L.toFixed(1))}
   const a=Math.max(0,s0),b=Math.min(f.L,s1);if(b-a<0.4)return null;const s=SH[key]||{n:key};
   // floor level of this unit: highest pavement point in front of it (+ step), so shops step down the 7 % slope of Kassaveti
@@ -366,14 +377,14 @@ function unitAt(f,ei,u,ctx,gTop,neo){const [s0,s1,key,opt]=u;if(s1>f.L+0.05||s0<
   let lo=1e9;for(const t of[a,b]){const p=P(f,t,0.2);lo=Math.min(lo,terr(p[0],p[1]))}fq(O,f,a,b,lo-0.4,gy,0.0,H('#cfcac0'),TMt('marbleW','marble'));
   if(ctx.cfg.raised){for(let k=0;k<2;k++)bx(O,f,(a+b)/2,0.25+k*0.3,gy-ctx.cfg.raised+k*ctx.cfg.raised/2-0.05,b-a-0.4,0.6-k*0.3,ctx.cfg.raised/2+0.05,MARBLE,TMt('marble'))}
   let r;if(key==='lobby')r=lobbyUnit(f,a,b,gy,opt);else if(key==='closed')r=closedUnit(f,a,b,gy,ctx.cfg);else if(key==='wall')return null;
-  else{r=shopUnit(f,a,b,gy,gTop,key,s,opt,ctx.cfg,neo);const n=ctx.pp[ei+':'+s0]||0;const p=P(f,(a+b)/2,0);placed('lm_shop',p[0],p[1],s.n,'lm-kassaveti');
-    SHOPFRONTS.push({a:P(f,a,0),c:P(f,b,0),nx:f.nx,nz:f.nz,L:b-a});KV.units.push({b:ctx.idx,e:ei,s0:+a.toFixed(2),s1:+b.toFixed(2),name:s.n,x:+p[0].toFixed(1),z:+p[1].toFixed(1),poi:n,weak:!!s.weak})}
+  else{r=shopUnit(f,a,b,gy,gTop,key,s,opt,ctx.cfg,neo);const n=ctx.pp[ei+':'+s0]||(opt&&opt.poi?[opt.poi]:0);const p=P(f,(a+b)/2,0);placed('lm_shop',p[0],p[1],s.n,'lm-kassaveti');regShop(f,a,b,s,n,ctx.idx);
+    SHOPFRONTS.push({a:P(f,a,0),c:P(f,b,0),nx:f.nx,nz:f.nz,L:b-a});KV.units.push({b:ctx.idx,e:ei,s0:+a.toFixed(2),s1:+b.toFixed(2),name:s.n,x:+p[0].toFixed(1),z:+p[1].toFixed(1),poi:n?n.length:0,weak:!!s.weak})}
   return r}
 /* shops of non-curated edges (back streets) from MAP.pois */
 function poiUnits(f,ei,ctx){const ps=poisOf(ctx.idx).filter(p=>p.e===ei&&p.bay==='shop'&&!p.lm);const L=f.L;const U=ps.map(p=>{const w=clamp(p.w||4,2.4,Math.min(10,L-0.4));const c=clamp(p.t*L,0.2+w/2,L-0.2-w/2);return{c,w,p}}).sort((a,b)=>a.c-b.c);
   for(let i=0;i<U.length-1;i++){const a=U[i],b=U[i+1];if(a.c+a.w/2>b.c-b.w/2-0.3){const m=(a.c+a.w/2+b.c-b.w/2)/2;a.w=Math.max(2,2*(m-0.15-a.c+a.w/2)-a.w);}}
   return U.filter(u=>u.p.name||/pharm/.test(u.p.cat||'')).map(u=>{const s0=Math.max(0.2,u.c-u.w/2),s1=Math.min(L-0.2,u.c+u.w/2);const nm=u.p.name||'ΦΑΡΜΑΚΕΙΟ';const key='p:'+nm;const s={n:nm,cat:CAT_INT[u.p.cat]?u.p.cat:(/pharm/.test(u.p.cat)?'pharmacy':'services'),bg:u.p.bg||'#1d1d1f',fg:u.p.fg||'#f6efe2',cross:/pharm/.test(u.p.cat||'')};
-    return[s0,s1,key,{poiShop:s}]}).filter(u=>u[1]-u[0]>1.6)}
+    return[s0,s1,key,{poiShop:s,poi:u.p}]}).filter(u=>u[1]-u[0]>1.6)}
 
 /* ============================== BUILD ONE BUILDING ============================== */
 function buildOne(fp){const b=fp.b,id=b[11]&&b[11].id,cfg=BLD[id];if(!cfg)return false;const ps=fp.ps.slice(),n=ps.length;const sg=polyArea(ps)>0?1:-1;
@@ -414,7 +425,7 @@ function buildOne(fp){const b=fp.b,id=b[11]&&b[11].id,cfg=BLD[id];if(!cfg)return
       if(!isF){if(party[i])fq(O,f,0,f.L,gy,yAt(1),0,shade(wallC,0.9),TMt('plaster'));else sideWindows(f,gy,yAt(1),0,cfg,seed+i,shade(wallC,0.93));continue}
       const holes=[];let U=(cfg.units&&cfg.units[i])||null;
       if(U){for(const u of U){const r=unitAt(f,i,u,ctx,yAt(1),false);if(r)holes.push(r)}}
-      else{for(const u of poiUnits(f,i,ctx)){const s=u[3].poiShop;SH[u[2]]=s;const r=unitAt(f,i,[u[0],u[1],u[2],null],ctx,yAt(1),false);if(r)holes.push(r)}
+      else{for(const u of poiUnits(f,i,ctx)){const s=u[3].poiShop;SH[u[2]]=s;const r=unitAt(f,i,[u[0],u[1],u[2],{poi:u[3].poi}],ctx,yAt(1),false);if(r)holes.push(r)}
         if(!holes.length&&f.L>=2.6){const r=lobbyUnit(f,f.L/2-0.9,f.L/2+0.9,gy,null);holes.push(r)}}
       // marble-clad piers between shops; fascia band continuity
       wallHoles(O,f,0,f.L,loE[i],yAt(1),0.0,holes,gfC,gfT);
@@ -433,10 +444,12 @@ function buildOne(fp){const b=fp.b,id=b[11]&&b[11].id,cfg=BLD[id];if(!cfg)return
           fq(O,g,0,g.L,ys-0.2,ys+0.04,0,MARBLE,TMt('marble'),null,0,1);fq(O,g,0,g.L,ys-0.2,ys+0.04,0,MARBLE,TMt('marble'),null,0,-1);railing(g,0,g.L,ys+0.04,o[2],cfg,0)}}
       // roof of the floor below where this floor steps back (set-back top floor): covered by the balcony slab ring
       prevOut=W}
-    const Rf=prevOut;polyRoof(O,Rf,top,H('#d6d2ca'),TMt('flatroof','plaster'));
+    const Rf=prevOut;
+    // low hip roof of grey-green metal sheet (b288: Ktimatologio orthophoto via buildings_spec roofDetail)
+    if(cfg.roof==='hipSheet'){skirtRoof(Rf,sg,top+0.3,cfg.roofIns||4,cfg.roofRise||2,cfg.roofCol||'#707874',TMt('metalL','metal'))}else{polyRoof(O,Rf,top,H('#d6d2ca'),TMt('flatroof','plaster'));
     for(let i=0;i<n;i++){const f=FR(Rf[i],Rf[(i+1)%n],sg);if(f.L<0.05)continue;fq(O,f,0,f.L,top,top+0.85,0,front.has(i)?wallC:shade(wallC,0.93),TMt('plaster'));fq(O,f,0,f.L,top,top+0.85,-0.2,shade(wallC,0.85),TMt('plaster'),null,0,-1);
       hq(O,f,0,f.L,-0.2,0.04,top+0.85,false,MARBLE,TMt('marble'));fq(O,f,0,f.L,top+0.79,top+0.85,0.04,MARBLE,TMt('marble'))}
-    roofStuff(Rf,top,cfg,seed)}
+    roofStuff(Rf,top,cfg,seed)}}
   const v1=O.size()+CUT.size();KV.tris+=Math.round((v1-v0)/2);KV.built.push('b'+idx+' '+id);return true}
 
 /* ============================== REGISTER ============================== */

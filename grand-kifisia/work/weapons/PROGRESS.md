@@ -36,3 +36,10 @@
 - 14:20 browser queue ~10 deep (t2 timed out after 40 min; now looping via tests/retry.sh). Node load check (tests/nodeload.js): top-level + gun meshes + wInitMeshes OK.
   INTEGRATED v1 into MAIN: integrate.sh weapons js/81_weapons.js + script tag after 80_player.js in MAIN index.html (main+weapons concat node --check OK). Synced copy (32_facades etc).
 - Next: t2 results -> fixes -> reintegrate; harness run on main; ORDERS_DONE entry.
+
+## Session 5 (resumed 2026-12-04 22:00) — ORDER 12-04: G4 "guns accessible" (MASTER_CHECKLIST G4)
+- main == my copy (v1 integrated 11-24, never seen in a browser). Synced copy (13 files).
+- Implemented G4 in copy: starter pistol for everybody (wStarter; old saves too), GUN button #wDraw in #hud (touch: left of the Sprint button; kb: above key list; tap = draw/holster, hold = wheel),
+  pulse until first draw, keys G (draw/holster) + X (wheel), ONB onboarding step 'gun' spliced into 85_hud ONB after move/look, tutorial card #wTut on first draw (touch/kb texts, SAVE.flags.wpnTut),
+  fixed bug: 'rifle' sound went to the paintball 'pop' branch; new 'holster' sound. Patches: work/weapons/patches/{g4,snd,ui}.py. Backup of integrated v1: work/weapons/81_v1_integrated.js
+- tests/wlib.js (game's own step() + virtual timers), tests/t3.js (G4 acceptance, 844x390 touch + 390x844 portrait). Running t3 -> work/weapons/t3.log, shots work/weapons/shots/t3_*.png
