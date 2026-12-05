@@ -9,7 +9,7 @@ date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
 2026-12-01,B52 R2G+CHEAP,own,own,0,2,1,50.0,1.815,3.63,6,0,GEMI PLUG
 2026-12-01,B53 R2G+RVOL05,own,own,0,2,1,50.0,1.585,3.17,5,0,LICN TWG
 2026-12-01,B54 R2G+BVOL2,own,own,0,1,0,0.0,-1.78,-1.78,1,0,FWDI
-2026-12-01,B55 R2G+RSCORE,own,own,0,0,0,,,0.0,0,0,
+2026-12-01,B55 R2G+RSCORE,own,own,0,1,1,100.0,7.51,7.51,1,0,CUE
 2026-12-01,B56 R2G R10,own,own,0,2,1,50.0,-0.185,-0.37,19,0,BRUN GEMI
 2026-12-01,B57 GAPGO+PRICE5,own,own,0,0,0,,,0.0,0,0,
 2026-12-01,B58 GAPGO+2ND,own,own,0,0,0,,,0.0,0,0,
@@ -26,7 +26,7 @@ date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
 2026-12-01,B69 ORB15+BVOL2,own,own,0,2,0,0.0,-2.855,-5.71,2,0,QNC FWDI
 2026-12-01,B70 FLAG+BVOL2,own,own,0,0,0,,,0.0,0,0,
 2026-12-01,B71 ELEPHANT+RVOL1,own,own,0,2,0,0.0,-3.0,-6.0,7,0,XCUR BKKT
-2026-12-01,B72 ROGER+2ND,own,own,0,2,1,50.0,2.26,4.52,5,0,IPSC NEO
+2026-12-01,B72 ROGER+2ND,own,own,0,2,1,50.0,1.885,3.77,4,0,NEO WYFI
 2026-12-01,B73 ROGER+R2G,own,own,0,1,1,100.0,4.4,4.4,1,0,WYFI
 2026-12-01,B74 ROGER+BVOL2,own,own,0,1,0,0.0,-2.32,-2.32,1,0,DFDV
 2026-12-01,B75 ROGER+RVOL05,own,own,0,0,0,,,0.0,0,0,
@@ -42,7 +42,7 @@ date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
 2026-12-01,B85 POWER_HOUR,own,own,0,2,1,50.0,-1.22,-2.44,2,0,EROC NEO
 2026-12-01,B86 DAY2,own,own,0,0,0,,,0.0,0,0,
 2026-12-01,B87 ATR_ORB,own,own,0,2,0,0.0,-2.8,-5.6,29,0,ASST BKKT
-2026-12-01,B88 NOCHASE_ROGER,own,own,0,2,1,50.0,2.26,4.52,5,0,IPSC NEO
+2026-12-01,B88 NOCHASE_ROGER,own,own,0,2,1,50.0,1.885,3.77,4,0,NEO WYFI
 2026-12-01,B89 REGIME,own,own,0,2,1,50.0,2.23,4.46,10,0,AMTX BRAI
 2026-12-01,B90 HOT_HAND,own,own,0,1,1,100.0,1.67,1.67,1,0,BKKT
 2026-12-01,B91 CHEAP_DEMAND,own,own,0,2,2,100.0,7.625,15.25,3,0,GLAS TWG

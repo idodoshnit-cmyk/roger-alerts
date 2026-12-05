@@ -26,8 +26,8 @@ date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
 2026-12-04,B69 ORB15+BVOL2,own,own,0,0,0,,,0.0,0,0,
 2026-12-04,B70 FLAG+BVOL2,own,own,0,0,0,,,0.0,0,0,
 2026-12-04,B71 ELEPHANT+RVOL1,own,own,0,2,0,0.0,-6.81,-13.62,6,0,ELPW SXTC
-2026-12-04,B72 ROGER+2ND,own,own,0,1,0,0.0,-10.2,-10.2,1,0,BFRG
-2026-12-04,B73 ROGER+R2G,own,own,0,1,0,0.0,-10.2,-10.2,1,0,BFRG
+2026-12-04,B72 ROGER+2ND,own,own,0,0,0,,,0.0,0,0,
+2026-12-04,B73 ROGER+R2G,own,own,0,0,0,,,0.0,0,0,
 2026-12-04,B74 ROGER+BVOL2,own,own,0,0,0,,,0.0,0,0,
 2026-12-04,B75 ROGER+RVOL05,own,own,0,0,0,,,0.0,0,0,
 2026-12-04,B76 NOTEXT3+RVOL05,own,own,0,0,0,,,0.0,0,0,
@@ -42,7 +42,7 @@ date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
 2026-12-04,B85 POWER_HOUR,own,own,0,1,0,0.0,-0.15,-0.15,1,0,FPI
 2026-12-04,B86 DAY2,own,own,0,0,0,,,0.0,0,0,
 2026-12-04,B87 ATR_ORB,own,own,0,2,2,100.0,4.18,8.36,2,0,BFRG FPI
-2026-12-04,B88 NOCHASE_ROGER,own,own,0,1,0,0.0,-10.2,-10.2,1,0,BFRG
+2026-12-04,B88 NOCHASE_ROGER,own,own,0,0,0,,,0.0,0,0,
 2026-12-04,B89 REGIME,own,own,0,2,0,0.0,-3.125,-6.25,5,0,ALVO BYAH
 2026-12-04,B90 HOT_HAND,own,own,0,2,1,50.0,3.785,7.57,6,0,BFRG ALVO
 2026-12-04,B91 CHEAP_DEMAND,own,own,0,0,0,,,0.0,0,0,
