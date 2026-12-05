@@ -6,75 +6,98 @@
    Every touch is tracked by its identifier, so move + look + a button work at the same time. Buttons stop their own touches. */
 const DEBUG=location.hash==='#debug';
 const joyEl=$('joy'),knob=$('knob'),touchEl=$('touch');
-const JOY={id:null,cx:0,cy:0,R:52,idle:0},LOOK={id:null,x:0,y:0,t:0,vx:0,vy:0},MOUSE={down:false,x:0,y:0,t:0};
-const moveSide=(x,y)=>(SETTINGS.lefty?x>innerWidth*0.5:x<innerWidth*0.5)&&y>innerHeight*0.28;
+const JOY={id:null,cx:0,cy:0,R:60,idle:0,m:0,a:0,run:false,moved:0},LOOK={id:null,x:0,y:0,t:0,vx:0,vy:0},MOUSE={down:false,x:0,y:0,t:0};
+const STICK_R={S:52,M:60,L:68};
+/* the stick zone (docs/qa/mapctl_SPEC.md §2.3): the movement half of the screen, starting 24 px below the radar (and below 40 % of the height in portrait) */
+function stickTop(){const r=$('radar').getBoundingClientRect();return Math.max((r.bottom>0?r.bottom:128)+24,innerHeight>innerWidth?innerHeight*0.40:0)}
+const moveSide=(x,y)=>(SETTINGS.lefty?x>innerWidth*0.5:x<innerWidth*0.5)&&y>=stickTop();
 function audioOn(){audio();if(typeof ambStart==='function')ambStart()}
-function lookBy(dx,dy,ms){const k=0.0052*(SETTINGS.sens||1)*clamp(900/Math.max(innerWidth,innerHeight),0.75,1.5),ay=-dx*k,ap=dy*k*0.6*(SETTINGS.invY?-1:1);
-  camYaw+=ay;camPitch=clamp(camPitch+ap,PITCH_MIN,PITCH_MAX);lastDrag=performance.now();HUDS.look+=Math.abs(ay)+Math.abs(ap);
-  if(ms>0){const s=1000/Math.max(8,ms);LOOK.vx+=(ay*s-LOOK.vx)*0.5;LOOK.vy+=(ap*s-LOOK.vy)*0.5}}
+/* camera look: 31.8° per 100 px at 844 px wide; no fling after the finger lifts. A drag also turns the stick's locked reference (CTL.B), so the path follows the camera */
+function lookBy(dx,dy){const k=0.0052*(SETTINGS.sens||1)*clamp(900/Math.max(innerWidth,innerHeight),0.75,1.5),ay=-dx*k,ap=dy*k*0.6*(SETTINGS.invY?-1:1);
+  camYaw+=ay;if(typeof CTL!=='undefined'&&CTL.latched)CTL.B+=ay;camPitch=clamp(camPitch+ap,PITCH_MIN,PITCH_MAX);lastDrag=performance.now();HUDS.look+=Math.abs(ay)+Math.abs(ap)}
+/* stick: c = d/R, dead zone 0.12, m = (c-0.12)/0.88 (linear: the walk/run choice is made from m in updatePlayer with hysteresis) */
 function joySet(t){let dx=t.clientX-JOY.cx,dy=t.clientY-JOY.cy,d=Math.hypot(dx,dy);const R=JOY.R,lim=R*1.35;
   if(d>lim){const k=(d-lim)/d;JOY.cx+=dx*k;JOY.cy+=dy*k;joyEl.style.left=JOY.cx+'px';joyEl.style.top=JOY.cy+'px';dx=t.clientX-JOY.cx;dy=t.clientY-JOY.cy;d=lim}/* the base follows a thumb that drifts away */
   if(player.car){/* driving: one finger steers — only the sideways distance counts (wide, forgiving), the knob slides on a rail */
     const c=clamp(dx/(R*1.15),-1,1);input.jx=c;input.jy=0;/* dead zone + response curve live in driveCar (72_driving) */
     if(Math.abs(dy)>R*1.6){JOY.cy+=dy-Math.sign(dy)*R*1.6;joyEl.style.top=JOY.cy+'px'}
     knob.style.transform=`translate(${(c*R).toFixed(1)}px,0)`;return}
-  const c=Math.min(1,d/R),dz=0.14;let m=c<=dz?0:Math.pow((c-dz)/(1-dz),1.2);
-  if(d>1e-3){input.jx=dx/d*m;input.jy=dy/d*m}else input.jx=input.jy=0;
+  const c=Math.min(1,d/R),dz=0.12;const m=c<=dz?0:(c-dz)/(1-dz);JOY.m=m;
+  if(d>1e-3&&m>0){input.jx=dx/d*m;input.jy=dy/d*m}else input.jx=input.jy=0;
   const kd=Math.min(d,R);knob.style.transform=d>1e-3?`translate(${(dx/d*kd).toFixed(1)}px,${(dy/d*kd).toFixed(1)}px)`:''}
-function joyEnd(){JOY.id=null;input.jx=input.jy=0;joyEl.hidden=true}
+function joyEnd(){JOY.id=null;JOY.m=0;input.jx=input.jy=0;joyEl.hidden=true;joyEl.classList.remove('run')}
+function joyStart(t){JOY.R=STICK_R[SETTINGS.stick||'M']||60;const sz=Math.round(JOY.R*2.2);joyEl.style.width=joyEl.style.height=sz+'px';joyEl.style.margin=(-sz/2)+'px 0 0 '+(-sz/2)+'px';
+  JOY.id=t.identifier;JOY.cx=t.clientX;JOY.cy=t.clientY;/* the drawn base is clamped on screen; deflection is measured from the landing point */
+  const h=sz/2;joyEl.style.left=clamp(JOY.cx,h,innerWidth-h)+'px';joyEl.style.top=clamp(JOY.cy,h,innerHeight-h)+'px';joyEl.hidden=false;knob.style.transform='';input.jx=input.jy=0;JOY.m=0;
+  if(typeof CTL!=='undefined')CTL.waitLift=false}
 touchEl.addEventListener('touchstart',e=>{e.preventDefault();setInputMode('touch');audioOn();if(cutSkip&&HUDS.cine)return;
-  for(const t of e.changedTouches){if(JOY.id===null&&moveSide(t.clientX,t.clientY)&&running&&!DLG.open){JOY.id=t.identifier;JOY.cx=t.clientX;JOY.cy=t.clientY;joyEl.style.left=JOY.cx+'px';joyEl.style.top=JOY.cy+'px';joyEl.hidden=false;knob.style.transform='';input.jx=input.jy=0}
-    else if(LOOK.id===null){LOOK.id=t.identifier;LOOK.x=t.clientX;LOOK.y=t.clientY;LOOK.t=e.timeStamp;LOOK.vx=LOOK.vy=0;input.looking=true;CAMS.lvx=CAMS.lvy=0}}},{passive:false});
-touchEl.addEventListener('touchmove',e=>{e.preventDefault();for(const t of e.changedTouches){if(t.identifier===JOY.id)joySet(t);else if(t.identifier===LOOK.id){lookBy(t.clientX-LOOK.x,t.clientY-LOOK.y,e.timeStamp-LOOK.t);LOOK.x=t.clientX;LOOK.y=t.clientY;LOOK.t=e.timeStamp}}},{passive:false});
-const touchEnd=e=>{for(const t of e.changedTouches){if(t.identifier===JOY.id)joyEnd();else if(t.identifier===LOOK.id){LOOK.id=null;input.looking=MOUSE.down;if(e.timeStamp-LOOK.t<80){CAMS.lvx=clamp(LOOK.vx,-9,9);CAMS.lvy=clamp(LOOK.vy,-4,4)}}}};
+  for(const t of e.changedTouches){if(JOY.id===null&&moveSide(t.clientX,t.clientY)&&running&&!DLG.open)joyStart(t);
+    else if(LOOK.id===null){LOOK.id=t.identifier;LOOK.x=t.clientX;LOOK.y=t.clientY;LOOK.t=e.timeStamp;input.looking=true}}},{passive:false});
+touchEl.addEventListener('touchmove',e=>{e.preventDefault();for(const t of e.changedTouches){if(t.identifier===JOY.id){joySet(t);joyEl.style.left=clamp(JOY.cx,joyEl.offsetWidth/2,innerWidth-joyEl.offsetWidth/2)+'px';joyEl.style.top=clamp(JOY.cy,joyEl.offsetHeight/2,innerHeight-joyEl.offsetHeight/2)+'px'}
+  else if(t.identifier===LOOK.id){lookBy(t.clientX-LOOK.x,t.clientY-LOOK.y);LOOK.x=t.clientX;LOOK.y=t.clientY;LOOK.t=e.timeStamp}}},{passive:false});
+const touchEnd=e=>{for(const t of e.changedTouches){if(t.identifier===JOY.id)joyEnd();else if(t.identifier===LOOK.id){LOOK.id=null;input.looking=MOUSE.down}}};
 touchEl.addEventListener('touchend',touchEnd);touchEl.addEventListener('touchcancel',touchEnd);
 /* mouse: hold a button and drag to look, wheel to zoom */
-touchEl.addEventListener('mousedown',e=>{MOUSE.down=true;MOUSE.x=e.clientX;MOUSE.y=e.clientY;MOUSE.t=e.timeStamp;input.looking=true;CAMS.lvx=CAMS.lvy=0;audioOn();e.preventDefault()});
+touchEl.addEventListener('mousedown',e=>{MOUSE.down=true;MOUSE.x=e.clientX;MOUSE.y=e.clientY;MOUSE.t=e.timeStamp;input.looking=true;audioOn();e.preventDefault()});
 addEventListener('mouseup',()=>{if(MOUSE.down){MOUSE.down=false;input.looking=LOOK.id!==null}});
-addEventListener('mousemove',e=>{if(!MOUSE.down)return;lookBy(e.clientX-MOUSE.x,e.clientY-MOUSE.y,0);MOUSE.x=e.clientX;MOUSE.y=e.clientY});
-addEventListener('wheel',e=>{if(!running||MENU.open)return;camDist=clamp(camDist*Math.exp(e.deltaY*0.0012),2.4,8.5);e.preventDefault()},{passive:false});
+addEventListener('mousemove',e=>{if(!MOUSE.down)return;lookBy(e.clientX-MOUSE.x,e.clientY-MOUSE.y);MOUSE.x=e.clientX;MOUSE.y=e.clientY});
+addEventListener('wheel',e=>{if(!running||MENU.open||uiTop())return;camDist=clamp(camDist*Math.exp(e.deltaY*0.0012),2.4,8.5);e.preventDefault()},{passive:false});
 addEventListener('contextmenu',e=>e.preventDefault());addEventListener('gesturestart',e=>e.preventDefault());addEventListener('dblclick',e=>e.preventDefault());
 addEventListener('blur',()=>{for(const k in keys)keys[k]=false;input.gas=input.rev=input.brake=false;if(JOY.id!==null)joyEnd()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(running)saveGame()}else last=performance.now()});
 addEventListener('pagehide',()=>{if(!booting)saveGame()});
-/* keyboard */
+/* keyboard. While an overlay is open: Esc / Backspace close it, and so does the key that opened it (M map, P/Tab pause) */
 addEventListener('keydown',e=>{const c=e.code;if(e.target&&e.target.tagName==='INPUT')return;keys[c]=true;if(!e.repeat&&inputMode!=='kb'&&c!=='Escape')setInputMode('kb');
-  if(c==='Space'||c==='Tab'||c.startsWith('Arrow'))e.preventDefault();if(e.repeat)return;
+  if(c==='Space'||c==='Tab'||c==='Backspace'||c.startsWith('Arrow'))e.preventDefault();if(e.repeat)return;
   if(cutSkip&&HUDS.cine&&(c==='Escape'||c==='Enter'||c==='Space')){cutSkip();return}
-  if(MENU.open){if(c==='Escape'||c==='KeyM'||c==='KeyP'||c==='Tab'||c==='Backspace')closeMenu();else menuKey(c);return}
-  if(!$('sheet').hidden){if(c==='Escape'&&!sheetModal)closeSheet();else if(c==='Enter'){const b=$('card').querySelector('.cta');if(b)b.click()}return}
+  const top=uiTop();
+  if(top&&top!=='wheel'){
+    if(top==='dialogue'){if(c==='Digit1'||c==='Digit2'||c==='Digit3')dlgPick(+c.slice(5)-1);else if(c==='Enter'||c==='Space'||c==='KeyE')dlgPick(0);else if(c==='Escape'||c==='Backspace')uiClose('esc');return}
+    if(c==='Escape'||c==='Backspace'){uiClose('esc');return}
+    if(top==='map'&&(c==='KeyM'||c==='Tab')){uiClose('key');return}
+    if((top==='pause'||top==='titleSettings'||top==='titleCredits')&&(c==='KeyP'||c==='Tab')){uiClose('key');return}
+    if(top==='shop'&&c==='KeyE'){uiClose('key');return}
+    if(MENU.open){menuKey(c);return}
+    if(c==='Enter'){const b=$('card').querySelector('.cta:not(.alt)')||$('card').querySelector('.cta');if(b)b.click()}return}
   if(!running)return;
-  if(DLG.open){if(c==='Digit1'||c==='Digit2'||c==='Digit3')dlgPick(+c.slice(5)-1);else if(c==='Enter'||c==='Space'||c==='KeyE')dlgPick(0);else if(c==='Escape')dlgClose();return}
   if(typeof xactKey==='function'&&xactKey(c,true))return;
-  if(c==='KeyF')carBtn();else if(c==='KeyE'||c==='Enter')use();else if(c==='KeyJ'||c==='KeyH')act();else if(c==='Space'){if(!player.car)jump()}else if(c==='KeyM')openMenu('map',{quick:true});else if(c==='Escape'||c==='KeyP'||c==='Tab')openMenu();
-  else if(c==='KeyC'){camYaw=player.car?player.car.yaw:player.yaw;lastDrag=0}});
+  if(c==='KeyF')carBtn();else if(c==='KeyE'||c==='Enter')use();else if(c==='KeyJ'||c==='KeyH')act();else if(c==='Space'){if(!player.car)jump()}else if(c==='KeyM')openMenu('map');else if(c==='Escape'||c==='KeyP'||c==='Tab')openMenu('home');
+  else if(c==='KeyC'){camYaw=player.car?player.car.yaw:player.yaw;lastDrag=0;if(typeof CTL!=='undefined')CTL.latched=false}});
 addEventListener('keyup',e=>{keys[e.code]=false;if(running&&typeof xactKey==='function')xactKey(e.code,false)});
-/* on-screen buttons: down() on press, up() on release of the same touch */
+/* on-screen press buttons (JUMP, PUNCH, SPRINT, GAS, BRAKE, H-BRAKE, HORN): down() on press, up() on release of the same touch.
+   For 250 ms after an overlay closes they ignore presses (the closing touch never reaches the game). */
 function bind(id,down,up){const el=$(id);let tid=null;
-  el.addEventListener('touchstart',e=>{e.preventDefault();e.stopPropagation();if(tid!==null)return;tid=e.changedTouches[0].identifier;if(up!==false)el.classList.add('on');setInputMode('touch');audioOn();down()},{passive:false});
+  el.addEventListener('touchstart',e=>{e.preventDefault();e.stopPropagation();if(tid!==null)return;if(performance.now()-UI.closedAt<250||uiTop())return;tid=e.changedTouches[0].identifier;if(up!==false)el.classList.add('on');setInputMode('touch');audioOn();down()},{passive:false});
   const end=e=>{for(const t of e.changedTouches)if(t.identifier===tid){tid=null;if(up!==false)el.classList.remove('on');if(up)up()}};
   el.addEventListener('touchend',e=>{e.preventDefault();end(e)},{passive:false});el.addEventListener('touchcancel',end);
-  el.addEventListener('mousedown',e=>{e.preventDefault();e.stopPropagation();audioOn();down();if(up){const u=()=>{up();removeEventListener('mouseup',u)};addEventListener('mouseup',u)}})}
-bind('bCar',()=>carBtn());bind('bExit',()=>carBtn());bind('bJump',()=>jump());bind('bSprint',()=>{input.sprint=!input.sprint;JOY.idle=0},false);bind('bAct',()=>act());bind('bHorn',()=>act());
+  el.addEventListener('mousedown',e=>{e.preventDefault();e.stopPropagation();if(uiTop())return;audioOn();down();if(up){const u=()=>{up();removeEventListener('mouseup',u)};addEventListener('mouseup',u)}})}
+bind('bJump',()=>jump());bind('bSprint',()=>{input.sprint=!input.sprint;JOY.idle=0},false);bind('bAct',()=>act());bind('bHorn',()=>act());
 bind('bGas',()=>input.gas=true,()=>input.gas=false);bind('bBrake',()=>input.rev=true,()=>input.rev=false);bind('bHand',()=>input.brake=true,()=>input.brake=false);
-bind('bUse',()=>use());bind('radar',()=>openMenu('map',{quick:true}));
-/* closing the map/menu: tap outside the floating map, or the phone's Back (one history entry is pushed while a menu is open) */
-$('menuBack').addEventListener('click',e=>{e.preventDefault();closeMenu()});
-addEventListener('popstate',()=>{if(MENU.skipPop){MENU.skipPop=false;return}MENU.hist=false;if(MENU.open&&!MENU.title){closeMenu()}});bind('pauseBtn',()=>openMenu());bind('skip',()=>{if(cutSkip)cutSkip()});
+/* tap controls (act on release; a drag that starts on them turns the camera): CAR / EXIT, USE, the radar (opens the map; closes any overlay), ☰ */
+const hudTapOK=()=>performance.now()-UI.closedAt>=300;
+tapBind('bCar',()=>{if(hudTapOK())carBtn()},{look:true});tapBind('bExit',()=>{if(hudTapOK())carBtn()},{look:true});
+tapBind('bUse',()=>{if(hudTapOK())use()},{look:true});
+tapBind('radar',()=>{if(uiTop()){uiClose('radar');return}if(hudTapOK())openMenu('map')},{look:true});
+tapBind('pauseBtn',()=>{if(uiTop()){uiClose('x');return}if(hudTapOK())openMenu('home')},{look:true});
+tapBind('skip',()=>{if(cutSkip)cutSkip()},{ms:900});
 /* one tap: get into the nearest car / get out. A short dip of the screen (TF) hides the moment the character disappears into the car or
    reappears beside it; when the car is still moving, 72_driving brakes to a stop first and the dip follows the last metres of braking. */
 const TF={v:0,t:0,el:null,next:null,hold:0};
 function tfTick(dt){if(TF.next&&TF.v>=TF.t-0.02){const f=TF.next;TF.next=null;try{f()}catch(e){console.warn(e)}TF.hold=0.06}
   if(TF.hold>0)TF.hold-=dt;else if(!TF.next)TF.t=0;
   if(typeof DRV!=='undefined'&&DRV.exitReq&&player.car){const v=Math.abs(player.car.vf||0);TF.t=Math.max(TF.t,clamp((3.2-v)/2,0,1)*0.6);TF.hold=0.1}
-  const k=TF.v<TF.t?1-Math.exp(-dt*22):1-Math.exp(-dt*7);TF.v+=(TF.t-TF.v)*k;if(TF.v<0.004&&TF.t===0)TF.v=0;
+  const k=TF.v<TF.t?1-Math.exp(-dt*22):1-Math.exp(-dt*(TF.deep?10:7));TF.v+=(TF.t-TF.v)*k;if(TF.v<0.004&&TF.t===0)TF.v=0;
   if(!TF.el&&TF.v>0){TF.el=document.createElement('div');TF.el.style.cssText='position:fixed;inset:0;z-index:18;background:#05070a;pointer-events:none;opacity:0';document.body.appendChild(TF.el)}
   if(TF.el){const o=TF.v.toFixed(3);if(TF.el._o!==o){TF.el._o=o;TF.el.style.opacity=o}}}
-function tfDip(fn,depth){if(TF.next)return;TF.t=depth||0.62;TF.next=fn}
-function carBtn(){if(!running||player.frozen||DLG.open||player.busy>0||TF.next)return;
+function tfDip(fn,depth){if(TF.next)return;TF.t=depth||0.62;TF.deep=TF.t>=0.99;TF.next=fn}
+function carBtn(){if(!running||DLG.open||TF.next)return;
+  /* indoors the CAR button is EXIT: one tap leaves the shop */
+  if(player.interior){if(typeof exitInterior==='function'){const X=typeof INTERIORS!=='undefined'&&INTERIORS._;if(!X||!X.IN.busy)exitInterior()}return}
+  if(player.frozen||player.busy>0)return;
   if(player.car){const c=player.car;if(Math.abs(c.vf||0)>4||typeof DRV==='undefined'){exitCar();if(!player.car)gameEvent('exitCar',{car:c});return}
     tfDip(()=>{if(player.car!==c)return;exitCar();if(!player.car)gameEvent('exitCar',{car:c})})}
-  else if(!player.interior&&nearestCar())tfDip(()=>{if(player.car||player.interior)return;enterCar();if(player.car){STATS.cars++;input.sprint=false;gameEvent('enterCar',{car:player.car})}})}
+  /* getting in: a full black dip (1.0); the swap happens in the dark, the camera keeps its yaw (no snap) and then eases behind the car */
+  else if(!player.interior&&nearestCar()){player.frozen=true;input.jx=input.jy=0;tfDip(()=>{player.frozen=false;if(player.car||player.interior)return;const cy=camYaw,cpt=camPitch;enterCar();if(player.car){camYaw=cy;camPitch=cpt;camSnap();lastDrag=0;STATS.cars++;input.sprint=false;gameEvent('enterCar',{car:player.car})}},1.0)}}
 function jump(){if(!running||DLG.open)return;if(playerJump()&&typeof ambJump==='function')ambJump()}
 function act(){if(!running||player.frozen||DLG.open)return;
   if(player.car){sfx('horn');for(const p of NPCS)if(!p.static&&Math.hypot(p.x-player.x,p.z-player.z)<15)p.panic=3;gameEvent('horn',{});return}
@@ -84,6 +107,9 @@ function act(){if(!running||player.frozen||DLG.open)return;
   for(const p of NPCS){if(p.static||p.state==='down')continue;const dx=p.x-player.x,dz=p.z-player.z,d=Math.hypot(dx,dz);if(d<1.5&&(dx*fx+dz*fz)>0){setTimeout(()=>{p.state='down';p.timer=4;p.panic=6;p.h.play('lie');sfx('thud');gameEvent('punch',{npc:p})},180);break}}}
 /* per-frame input upkeep: the sprint toggle lets go when the stick has been released for a moment */
 function inputTick(dt){tfTick(dt);
+  /* the run ring turns gold while running; the ghost stick shows until the player has walked 10 m with the stick (once per save) */
+  const rn=JOY.id!==null&&!player.car&&CTL.run;if(JOY.run!==rn){JOY.run=rn;joyEl.classList.toggle('run',rn)}
+  if(!SAVE.flags.stick){if(JOY.id!==null&&!player.car){JOY.moved+=player.mv*dt;if(JOY.moved>10){SAVE.flags.stick=1}}const g=!SAVE.flags.stick&&inputMode==='touch'&&!player.car&&JOY.id===null;if(JOY.gh!==g){JOY.gh=g;$('joyG').hidden=!g}}else if(JOY.gh){JOY.gh=false;$('joyG').hidden=true}
   if(input.sprint){if(Math.hypot(input.jx,input.jy)<0.3&&!keys.KeyW&&!keys.ArrowUp){JOY.idle+=dt;if(JOY.idle>0.7)input.sprint=false}else JOY.idle=0}}
 
 /* ============================== MAIN LOOP ==============================
@@ -100,6 +126,7 @@ function step(dt,now){
 function frame(now){requestAnimationFrame(frame);const dt=Math.min(0.05,Math.max(0,(now-last)/1000));last=now;
   if(!DBG.manual){try{step(dt,now)}catch(e){if(errN++<8)console.error(e&&e.stack||e)}}
   if(!titleShown&&!$('play').hidden){titleShown=true;titleReady()}
+  uiSync();
   if(MENU.open&&!MENU.title&&MENU.drawn++>2)return;/* the pause menu covers the screen: stop drawing the world (saves the battery) */
   renderer.render(scene,camera);if(typeof postFX==='function')postFX();// mats: bloom + vignette (82_sky.js)
   frames++;fpsT+=dt;if(fpsT>=1){fpsV=frames/fpsT;frames=0;fpsT=0;if(SETTINGS.fps)$('fps').textContent=Math.round(fpsV)+' fps · '+pixelRatio.toFixed(2)+'x · '+renderer.info.render.calls+' draws · '+Math.round(renderer.info.render.triangles/1000)+'k tris';
@@ -150,5 +177,8 @@ async function boot(){try{
 /* debug hook for the test harness (page opened with #debug) */
 if(DEBUG)window.__gk={REAL,RealHuman,POSES,player,camera,scene,renderer,get mission(){return mission},startMission,SPECIAL:()=>SPECIAL,STATION,MAP:()=>MAP,setTod:v=>tod=v,setFree:f=>freeCam=f,terr,groundY,TRAIN,ISA,NPCS,CARS,use:()=>use(),useTarget:()=>useTarget,
   input,keys,SAVE,STATS,GPS,HUDS,DLG,MENU,CAMS,MISSIONS,DBG,INTER,step:(dt,n)=>{for(let i=0;i<(n||1);i++)step(dt,performance.now())},get running(){return running},set running(v){running=v},get tod(){return tod},get camYaw(){return camYaw},set camYaw(v){camYaw=v},
-  route,setWaypoint,clearWaypoint,say,dlgPick,openMenu,closeMenu,menuTab,openShop,placePlayer,startGame,opening:()=>openingCinematic(),act:()=>act(),jump:()=>jump(),carBtn:()=>carBtn(),failMission,retryMission,quitMission,missionNext,gameEvent,castNpc:typeof castNpc==='function'?castNpc:null};
+  route,setWaypoint,clearWaypoint,say,dlgPick,openMenu,closeMenu,menuTab,openShop,placePlayer,startGame,JOY,LOOK,UI,TF,BM,
+  ui:{top:()=>uiTop(),closers:()=>UI.closers.slice()},get ctl(){return typeof CTL!=='undefined'?{latched:CTL.latched,B:CTL.B,aRef:CTL.aRef,running:CTL.run,target:CTL.target,relT:CTL.relT}:null},
+  get nav(){return typeof navState==='function'?navState():null},hudRects:()=>hudRects(),mapSearch:(q,c)=>mapSearch(q,c),exitSpot:d=>exitSpot(d),
+  stickTop:()=>stickTop(),interiors:()=>typeof INTERIORS!=='undefined'&&INTERIORS._?INTERIORS._:null,mAt:M=>mAt(M),opening:()=>openingCinematic(),act:()=>act(),jump:()=>jump(),carBtn:()=>carBtn(),failMission,retryMission,quitMission,missionNext,gameEvent,castNpc:typeof castNpc==='function'?castNpc:null};
 resize();requestAnimationFrame(frame);boot();

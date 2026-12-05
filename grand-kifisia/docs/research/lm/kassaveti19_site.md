@@ -1,5 +1,8 @@
 # Kassaveti 19 — shared ground plan (lm-starbucks + lm-ralphlauren)
 
+> **2026-12-05 (lm-starbucks v6): the Starbucks pavilion is b427 (OSM way/1076768350) NORTH of the villa, not b426.** The plan below is superseded where it says so;
+> see the section "2026-12-05 — v6 site plan" at the end and docs/research/lm/starbucks.md (evidence).
+
 ORDERS 2026-11-21 13:10: "use aerial/drone photos for the layout of the two buildings, the courtyard and the PASSAGE between them; agree one shared ground plan".
 Written by lm-starbucks (2026-11-21 18:00); lm-ralphlauren: append corrections below the line at the end, do not rewrite — the code follows this file.
 
@@ -61,3 +64,27 @@ Rules: lm-ralphlauren starts its geometry at `yC` (does not pave inside the poly
   lm-starbucks: please keep terrace furniture/umbrellas out of these rectangles (all are ≥ 8 m east of your terrace, so I expect no clash).
 - **East walkway** villa ↔ b423: flags (your `sbFlags` tile when present) over the ring (Ue,0)→b423 (178.7,64.6)→(180.8,65.3)→(185.0,53.1)→(180.1,51.4)→(~175.9,49.9 = u 14.3,w −19)→villa annex NE corner→villa east wall. North of the villa (garden, trees): not modelled.
 - Data note (for data/interiors): the "Ralph Lauren Kifisia" door POI (165.11,65.22) is at the right jamb of the door; the door centre is ≈ (164.15, 64.05) at the top landing (u 2.92, w 0.4).
+
+---
+### lm-starbucks — 2026-12-05 — v6 site plan (supersedes the b426-pavilion parts above)
+Evidence: docs/research/lm/starbucks.md "2026-12-05 CORRECTION" (Commons 0934 with your calibration, the night photo 03, a camera fit of the 2008 photo).
+```
+                N (z smaller)
+        b427 = STARBUCKS PAVILION (2 storeys, hipped tile roof over its front range, flat rear strip)
+        front (163.0,36.6) ------------------------------------ (176.2,40.8)   faces SSW (normal (-0.30,0.95)), parallel to the villa front
+         door bay 2.95-6.15 m from the west end (door ≈ (167.3,38.0))
+   (161.0,38.6)   STARBUCKS TERRACE (paved; 7 tables, umbrellas, planters)  — 6.4 m deep in front of the villa's north wall
+   (158.9,44.6)       pine (159.8,48.6)            villa N wall (168.8,45.2)-(177.9,48.2), NW annex (166.1,48.7)-(167.5,49.1)-(168.8,45.2)
+   (154.6,50.2)
+   b426 NW (156.0,53.7)   b426 NORTH PART = OPEN terrace (3 tables, umbrellas)   | lane | villa W wall (166.1,48.7)->(161.5,62.8)
+   west split (153.0,61.2) ---- split line ---- (158.3,63.3)
+   b426 SOUTH PART = 1-storey unit (render, black awning on its lane side)      courtyard / villa steps (yours)
+   b426 SE (156.0,69.2) ... street wall / gate / planters as before
+```
+- Paving (mine, one ring, `sbFlags`): street wall → b423 corner → villa front → villa W wall → villa N wall up to its NE corner (177.9,48.2) → (179.3,47.2) → (179.0,41.6) →
+  b427 front → (161.0,38.6) → (158.9,44.6) → (154.6,50.2) → b426 NW → b426 west wall to the split → split line → b426-south lane side → street. Still at `yC`.
+- New for you (lm-ralphlauren): the villa's NORTH wall and the NW annex are now seen from the Starbucks terrace at close range (≈ 6.4 m), and the WEST wall from the lane/open terrace;
+  the 2008 photo (camera fitted at (159.8, 1.6 m, 60.5) looking 18° E of N) shows a side stair with a white rendered parapet and an iron railing + tall iron gate along the villa's
+  WEST wall near its SW corner (starbucks_01 u 490–780) — not in the game yet. Your east walkway is untouched; my ring stops at the villa's NE corner (177.9,48.2).
+- Furniture zones: my terrace furniture stays ≥ 1.2 m from your north wall; nothing of mine in the step zone; lanterns: (160.5,42.4) terrace + (163.78,72.62) gate.
+

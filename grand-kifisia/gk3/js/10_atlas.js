@@ -30,10 +30,13 @@ const TEX={ready:false,size:0,nsize:0,layers:0,nlayers:0,bytes:0,spare:4,free:[]
      opts.glass (reflectivity of the masked area) opts.glassDark (how much the masked area is darkened by day) opts.glowK (night emission)
      opts.macro (large-scale tint variation 0..1) opts.transl (leaf back-lighting) opts.flow (uv drift, water)
      opts.vc (0..1, default 1: how much of the vertex colour's HUE is applied; its brightness always is. Foliage and grass use 0.3 so the photo keeps its natural green) */
-function defTile(name,painter,o){o=o||{};let id=T[name];if(id===undefined){id=T[name]=_nextTile++;if(id>255)throw new Error('too many material tiles')}
+/* photographic substitutes for painted tiles registered by other modules: the tile keeps its name, UVs and callers, only the picture becomes a photo
+   (opt out with {keepPaint:true}; reverted automatically if the photo is missing from tex/manifest.json). rep = 1 m caller unit / metres of the photo. */
+const PHOTO_SUB={redtile:{photo:'redSlab',nrm:'redSlab',rep:1/2.7,nrmRep:1,nrmK:1,macro:.4,spec:.03,shin:14}};
+function defTile(name,painter,o){o=o||{};if(painter&&PHOTO_SUB[name]&&!o.keepPaint){const orig={painter,o};o=Object.assign({},o,PHOTO_SUB[name]);painter=null;o._orig=orig}let id=T[name];if(id===undefined){id=T[name]=_nextTile++;if(id>255)throw new Error('too many material tiles')}
   const rep=o.rep===undefined?[1,1]:(typeof o.rep==='number'?[o.rep,o.rep]:o.rep);
   const d={id,name,painter:painter||null,photo:o.photo||null,alias:o.alias||null,src:o.src||null,cut:!!o.cut,rep,nrm:o.nrm===undefined?null:o.nrm,nrmRep:o.nrmRep||1,nrmK:o.nrmK===undefined?1:o.nrmK,
-    spec:o.spec===undefined?0.03:o.spec,shin:o.shin||12,refl:o.refl||0,glass:o.glass||0,glassDark:o.glassDark||0,glowK:o.glowK===undefined?1.7:o.glowK,macro:o.macro||0,transl:o.transl||0,flow:o.flow||0,vc:o.vc===undefined?1:o.vc,metric:!!o.metric,layer:-1,nlayer:-1};
+    orig:o._orig||null,spec:o.spec===undefined?0.03:o.spec,shin:o.shin||12,refl:o.refl||0,glass:o.glass||0,glassDark:o.glassDark||0,glowK:o.glowK===undefined?1.7:o.glowK,macro:o.macro||0,transl:o.transl||0,flow:o.flow||0,vc:o.vc===undefined?1:o.vc,metric:!!o.metric,layer:-1,nlayer:-1};
   if(o.needs)for(const n of o.needs)TEX.keep.add(n);
   const old=TILE[id];TILE[id]=d;
   if(TEX.ready){// registered (or replaced) after the array was built: reuse the tile's own layer, or take one of the spare layers
@@ -96,6 +99,7 @@ const facadeBg=(g,S)=>{pBg(g,'plaster',S,null,0.8);pWeather(g,S)};
   P('pavers',1.15,{spec:.03,shin:14,macro:.4});P('brick',1,{spec:.03,shin:14,macro:.4});P('marble',1.25,{spec:.05,shin:46,refl:.05,macro:.3});
   P('slabs',1.6,{spec:.03,shin:14,macro:.4});P('platf',1.1,{spec:.03,shin:16,macro:.35});P('gravel',1.1,{spec:.02,shin:8,macro:.4});P('parkG',1.2,{spec:.02,shin:8,macro:.45});
   P('soil',1.19,{spec:.02,shin:6,macro:.5});P('grass',2,{spec:.02,shin:6,macro:.7,vc:.3});P('dryG',3,{spec:.02,shin:6,macro:.6,vc:.3});P('ballast',2.16,{spec:.03,shin:10,macro:.35});
+  P('redSlab',1/2.7,{spec:.03,shin:14,macro:.4});P('redPav',1/1.9,{spec:.03,shin:14,macro:.4});/* 1 m caller unit (TM.* metric twins work too) */
   P('curb',[1.5,2],{spec:.04,shin:24});P('tactile',[1.5,1.5],{spec:.03,shin:12});
   P('pool',2,{spec:.08,shin:160,refl:.45,flow:1,nrmK:.7});P('water',2,{spec:.08,shin:200,refl:.85,flow:.6,nrmK:.8});
   /* --- photographic walls and roofs --- */
@@ -104,7 +108,7 @@ const facadeBg=(g,S)=>{pBg(g,'plaster',S,null,0.8);pWeather(g,S)};
   P('marbleW',1.5,{spec:.05,shin:50,refl:.04,macro:.2});P('karystos',1,{spec:.04,shin:24,macro:.3});P('timber',1,{spec:.04,shin:20,macro:.15});P('tiles',.8,{spec:.035,shin:16,macro:.4});P('flatroof',1.67,{spec:.02,shin:8,macro:.5});
   /* --- wood, metal (light tint carriers: callers multiply their own colour), bark, foliage --- */
   P('wood',.67,{spec:.03,shin:14});P('metal',1,{spec:.12,shin:36,refl:.03,nrmK:.5});P('metalL',1,{spec:.2,shin:42,refl:.06,nrmK:.5});P('canopy',[2,1],{spec:.08,shin:30});P('shutterM',1,{spec:.1,shin:30});
-  P('bark',[1.6667,1.5],{spec:.015,shin:6});P('barkPine',[.8333,.8],{spec:.015,shin:6});P('barkDark',[1.6667,1.5],{spec:.015,shin:6});P('barkPalm',[.8333,1],{spec:.015,shin:6});
+  P('bark',[.92,.81],{spec:.015,shin:6});/* plane bark: photo covers ~1.2 m round x 1.6 m along the trunk (patches 10-25 cm as on the Kifisia planes) */P('barkPine',[.8333,.8],{spec:.015,shin:6});P('barkDark',[1.6667,1.5],{spec:.015,shin:6});P('barkPalm',[.8333,1],{spec:.015,shin:6});
   P('hedge',1,{spec:.02,shin:10,macro:.35,nrmK:.8,vc:.3});P('orangeF',1,{spec:.02,shin:10,macro:.3,nrmK:.8,vc:.3});
   for(const n of['leaves','leafPine','leafCypress','leafOlive','leafOrange','leafPalm'])defTile(n,null,{photo:n,cut:true,spec:.02,shin:14,transl:.55,vc:.3});
   defTile('noise',null,{photo:'noise'});
@@ -242,6 +246,7 @@ async function loadTextures(cb){if(_texBusy)return _texBusy;_texBusy=(async()=>{
   const r=await fetch(TEXDIR+'manifest.json');if(!r.ok)throw new Error('materials manifest '+r.status);const man=await r.json(),CS=man.S;
   // layer numbering: photographic layers that some tile uses, then image layers, then procedural ones
   const where={};for(const kind of['colour','alpha','normal'])man[kind].forEach((sh,si)=>sh.l.forEach((n,i)=>{(where[n]=where[n]||{})[kind]=[si,i]}));
+  for(const d of TILE.slice())if(d&&d.orig&&d.photo&&!(where[d.photo]&&where[d.photo].colour))defTile(d.name,d.orig.painter,Object.assign({},d.orig.o,{keepPaint:true}));
   let nl=0;const photoL={},jobs=[];for(const d of TILE){if(!d||d.alias)continue;if(d.photo){if(!where[d.photo]||!where[d.photo].colour)throw new Error('material "'+d.photo+'" missing from manifest');if(photoL[d.photo]===undefined)photoL[d.photo]=nl++;d.layer=photoL[d.photo]}}
   for(const d of TILE){if(!d||d.alias||d.photo)continue;d.layer=nl++;d.own=true;jobs.push(d)}
   const used=nl,spare=TEX.spare|0;nl+=spare;
@@ -381,7 +386,14 @@ vec4 texel=texture(uArr,vec3(vTuv.xy,floor(vTuv.w+0.5)));
  float gkLod=max(0.0,0.5*log2(max(dot(gkDx,gkDx),dot(gkDy,gkDy))+1e-8));
  float gm=0.0;
  float gkCa=1.0,gkFw=fwidth(texel.a);// derivative taken in uniform control flow
- if(vP3.w>1.5){float gkA=texel.a;
+ #ifdef GK_LEAF
+ /* leaf cards seen edge-on thin out instead of showing as flat streaks / straight polygon edges (face normal from screen derivatives) */
+ vec3 gkFn=cross(dFdx(vViewPosition),dFdy(vViewPosition));float gkNv=abs(dot(gkFn,vViewPosition))*inversesqrt(max(dot(gkFn,gkFn)*dot(vViewPosition,vViewPosition),1e-20));
+ float gkEdge=mix(0.42,1.0,smoothstep(0.06,0.42,gkNv));gkFw*=gkEdge;
+ #else
+ float gkEdge=1.0;
+ #endif
+ if(vP3.w>1.5){float gkA=texel.a*gkEdge;
  #ifdef GK_A2C
   /* alpha to coverage (MSAA on): the cut edge becomes a sharpened coverage ramp one pixel wide -> smooth leaves, railings and fences without blending */
   gkCa=clamp((gkA-0.5)/max(gkFw,1e-4)+0.5,0.0,1.0);if(gkCa<0.004)discard;

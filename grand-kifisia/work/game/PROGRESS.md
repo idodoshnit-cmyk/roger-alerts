@@ -83,3 +83,9 @@ Private copy: work/game/gk3. Shots: work/game/shots. Test scripts: work/game/tes
 - 22:10 (real clock; earlier entries this session have wrong times) FOUND+FIXED a real bug: route() Dijkstra used Float32Array distances -> popped double d > float32 dist[v]
   -> nodes skipped -> most routes returned null -> GPS fell back to a straight line through buildings. HOTFIXED IN MAIN (86_map.js one line, Float64Array; base.md5 updated).
   Offline route/turn test: tests/node/nav.js (no browser). Also in copy: bigMapFit (search frames whole route), turn rings on big map, fling inertia. snap2 refreshed.
+
+## QA-GATE round 1 (MAP + PLAYER CONTROLS, implementer)
+- 07:24 UTC Dec 5: analysis done (spec docs/qa/mapctl_SPEC.md read, diag read). Synced 21 non-owned files from main. Starting implementation in copy:
+  order = index.html overlay/scrim/X/cluster CSS -> 88_menu overlay manager (uiTop/uiClose/back guard) -> 90_main input (tap rule, stick zone, stick map) ->
+  80_player (direction lock, auto-follow, cam substeps) -> 87_missions (leave-first, beams via USE, close-as) -> 86_map/85_hud nav+search -> tests qa/impl.
+- 08:40 UTC QA-GATE r1: 86_map.js navigation rewritten (snap with LOS + 3x3 edge retry, no straight-line fallback, junction/name-change turns, banner text, arrival at <=3 m / USE label, reroute 1 s, indoor banner, confirmed-last wins, search index with aliases, tap = select + dashed preview + GO, UI-aware fit, label collision with UI/player). 85_hud.js: banner from navBanner (0.5 s text hold), pointer at route lookahead, radar zoom exp smoothing, CAR->Exit indoors, hudRects(). probe.js: boots, no console errors (only GL ReadPixels perf warnings). Running A.js (landscape) + missions wrapper.

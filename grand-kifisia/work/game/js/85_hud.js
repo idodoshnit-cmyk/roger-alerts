@@ -40,8 +40,8 @@ function hudWeapon(name,ammo){const e=$('wslot');if(!name){e.hidden=true;return}
 /* ---------- radar ---------- */
 const RAD={c:$('mmc'),g:null,px:0,d:1};
 function radarResize(){const css=$('radar').clientWidth||118;RAD.d=Math.min(2,window.devicePixelRatio||1);const px=Math.round(css*RAD.d);if(px!==RAD.px){RAD.px=px;RAD.c.width=RAD.c.height=px}RAD.g=RAD.c.getContext('2d')}
-function drawMinimap(){if(!RAD.g||!MAPV.ready)return;const g=RAD.g,W=RAD.px,p=player.car||player,d=RAD.d;
-  const want=player.interior?26:player.car?lerp(72,120,clamp(Math.abs(player.car.vf||0)/26,0,1)):58;HUDS.view+=(want-HUDS.view)*0.04;const R=HUDS.view,pxm=W/2/R,cx=W/2,cy=W*0.57,phi=camYaw+Math.PI,co=Math.cos(phi),si=Math.sin(phi);
+function drawMinimap(dt){if(!RAD.g||!MAPV.ready)return;const g=RAD.g,W=RAD.px,p=player.car||player,d=RAD.d;dt=dt||0;
+  const want=player.interior?26:player.car?lerp(72,120,clamp(Math.abs(player.car.vf||0)/26,0,1)):58;HUDS.view+=(want-HUDS.view)*(1-Math.exp(-2.4*dt));/* frame-rate independent (§4.4) */const R=HUDS.view,pxm=W/2/R,cx=W/2,cy=W*0.57,phi=camYaw+Math.PI,co=Math.cos(phi),si=Math.sin(phi);
   g.setTransform(1,0,0,1,0,0);g.fillStyle='#161b22';g.fillRect(0,0,W,W);
   const tile=radarTile(p.x,p.z);g.translate(cx,cy);g.rotate(phi);g.scale(pxm,pxm);g.translate(-p.x,-p.z);
   if(!player.interior){g.imageSmoothingQuality='high';g.drawImage(tile,MAPV.tcx-TILE_SPAN/2,MAPV.tcz-TILE_SPAN/2,TILE_SPAN,TILE_SPAN)}
@@ -69,14 +69,17 @@ function drawMinimap(){if(!RAD.g||!MAPV.ready)return;const g=RAD.g,W=RAD.px,p=pl
   if(HUDS.hurt>0.01){g.fillStyle=`rgba(255,60,40,${HUDS.hurt*0.35})`;g.fillRect(0,0,W,W)}}
 const _bl=[0,0,false];
 
-/* ---------- pointer to the objective / waypoint in the 3D view ---------- */
-function hudPointer(){const el=$('wpt'),D=GPS.dest;const p=player.car||player;if(!D||HUDS.cine||player.interior||!running){if(HUDS.wptOn){HUDS.wptOn=false;el.hidden=true}return}
-  const dist=Math.hypot(D.x-p.x,D.z-p.z);if(dist<5){if(HUDS.wptOn){HUDS.wptOn=false;el.hidden=true}return}
-  _hv.set(D.x,groundY(D.x,D.z)+2.6,D.z).project(camera);const W=innerWidth,H=innerHeight;let x=(_hv.x*0.5+0.5)*W,y=(-_hv.y*0.5+0.5)*H;const behind=_hv.z>1;
-  const mx=26,mt=58,mb=H>W?230:74;let off=behind||x<mx||x>W-mx||y<mt||y>H-mb,ang=0;
+/* ---------- pointer in the 3D view (§5.3): the route point 15-45 m ahead (GPS.arrow, 86_map), labelled with the remaining route distance;
+   at the end of the route it switches to the destination, with its name under 60 m ---------- */
+function hudPointer(){const el=$('wpt'),D=GPS.dest,A=GPS.arrow;if(!D||!A||HUDS.cine||player.interior||!running||GPS.arrived){if(HUDS.wptOn){HUDS.wptOn=false;el.hidden=true}return}
+  const p=player.car||player;const dist=Math.hypot(D.x-p.x,D.z-p.z);if(dist<2.5){if(HUDS.wptOn){HUDS.wptOn=false;el.hidden=true}return}
+  _hv.set(A.x,groundY(A.x,A.z)+(A.end?2.6:2.0),A.z).project(camera);const W=innerWidth,H=innerHeight;let x=(_hv.x*0.5+0.5)*W,y=(-_hv.y*0.5+0.5)*H;const behind=_hv.z>1;
+  const mx=46,mt=58,mb=H>W?300:96;let off=behind||x<mx||x>W-mx||y<mt||y>H-mb,ang=0;
   if(off){let dx=x-W/2,dy=y-H/2;if(behind){dx=-dx;dy=Math.abs(dy)+H}const k=Math.min((W/2-mx)/Math.max(1,Math.abs(dx)),(dy<0?(H/2-mt):(H/2-mb))/Math.max(1,Math.abs(dy)));x=W/2+dx*k;y=H/2+dy*k;ang=Math.atan2(dy,dx)}
-  if(!HUDS.wptOn){HUDS.wptOn=true;el.hidden=false}el.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;el.classList.toggle('off',off);el.classList.toggle('wp',D.kind==='wp');$('wptIc').style.transform=off?`rotate(${(ang+Math.PI/2).toFixed(2)}rad)`:'';
-  const t=dist>=1000?(dist/1000).toFixed(1)+' km':Math.round(dist/5)*5+' m';if(HUDS.last.wptD!==t){HUDS.last.wptD=t;$('wptD').textContent=t}}
+  x=clamp(x,mx,W-mx);
+  if(!HUDS.wptOn){HUDS.wptOn=true;el.hidden=false}el.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;el.classList.toggle('off',off);el.classList.toggle('wp',D.kind==='wp');el.classList.toggle('end',!!A.end);$('wptIc').style.transform=off?`rotate(${(ang+Math.PI/2).toFixed(2)}rad)`:'';
+  const m=GPS.pts&&!GPS.fallback?GPS.remain:dist;let t=m>=1000?(m/1000).toFixed(1)+' km':m<100?Math.max(5,Math.round(m/5)*5)+' m':Math.round(m/10)*10+' m';if(A.end&&m<60&&D.label)t=D.label+' · '+t;
+  if(HUDS.last.wptD!==t){HUDS.last.wptD=t;$('wptD').textContent=t}}
 
 /* ---------- turn-by-turn banner (top centre): next manoeuvre of the GPS route (86_map gpsNext), distance to it, destination + ETA ---------- */
 const NAVIC={straight:'<path d="M12 21V4M5.5 10.5 12 4l6.5 6.5"/>',turn:'<path d="M6 21v-7.5a4.5 4.5 0 0 1 4.5-4.5H19M14 4l5 5-5 5"/>',slight:'<path d="M7 21v-6.5l9.5-9.5M10 5h6.5v6.5"/>',
@@ -85,13 +88,17 @@ function navIcon(type,dir){const k=type==='dest'?'dest':NAVIC[type]?type:'straig
   return`<svg viewBox="0 0 24 24"${flip?' style="transform:scaleX(-1)"':''}>${NAVIC[k]}</svg>`}
 const fmtNavD=m=>m>=1000?(m/1000).toFixed(1)+' km':m>=100?Math.round(m/10)*10+' m':Math.max(5,Math.round(m/5)*5)+' m';
 function fmtEta(m,drive){const s=m/(drive?7.5:1.35);if(s<50)return'<1 min';return Math.round(s/60)+' min'}
-function hudNav(){const el=$('nav');const n=(running&&!HUDS.cine&&!player.interior&&GPS.dest&&GPS.pts&&GPS.remain>12&&!(typeof DLG!=='undefined'&&DLG.open))?gpsNext():null;
-  if(!n){if(HUDS.navOn){HUDS.navOn=false;el.hidden=true;document.body.classList.remove('navOn')}return}
+/* the banner (§5.2): navBanner() (86_map) text, changed at most every 0.5 s; indoors "Leave <shop> to continue"; with no street route "follow the arrow".
+   During a mission it is a compact line under the objective (class obj) */
+function hudNav(dt){const el=$('nav');const b=(running&&!HUDS.cine&&GPS.dest&&!(typeof DLG!=='undefined'&&DLG.open))?navBanner():null;
+  if(!b){if(HUDS.navOn){HUDS.navOn=false;el.hidden=true;document.body.classList.remove('navOn')}HUDS.navShown=null;return}
+  HUDS.navT=(HUDS.navT||0)+(dt||0);const sh=HUDS.navShown;
+  if(!sh||(b.t!==sh.t&&HUDS.navT>=0.5)||(b.t===sh.t)){if(!sh||b.t!==sh.t)HUDS.navT=0;HUDS.navShown=b}
+  const n=HUDS.navShown;
   if(!HUDS.navOn){HUDS.navOn=true;el.hidden=false;document.body.classList.add('navOn')}
   const ik=n.type+'|'+n.dir+'|'+(GPS.kind==='obj');if(HUDS.last.navIk!==ik){HUDS.last.navIk=ik;$('navIc').innerHTML=navIcon(n.type,n.dir);el.classList.toggle('obj',GPS.kind==='obj')}
-  setTxt('navD',fmtNavD(n.dist));setTxt('navT',n.text);
-  const dn=GPS.kind==='wp'&&GPS.wp?GPS.wp.label:(typeof mission!=='undefined'&&mission&&mission.M?mission.M.title:'');
-  setTxt('navS',(n.final?'':dn?dn+' · ':'')+fmtNavD(GPS.remain)+' · '+fmtEta(GPS.remain,GPS.drive)+(GPS.drive?' drive':' walk'))}
+  el.classList.toggle('mis',typeof mission!=='undefined'&&!!mission&&GPS.kind==='obj');
+  setTxt('navD',n.d||'');setTxt('navT',n.t);setTxt('navS',n.s||'')}
 
 /* ---------- onboarding: one small hint at a time, gone for good once done ---------- */
 const ONB=[
@@ -101,7 +108,7 @@ const ONB=[
  {id:'use',foot:1,t:'Walk up to a person or a door — a <b>gold button</b> appears. Tap it.',k:'Walk up to a person or a door and press <b>E</b>',done:()=>HUDS.uses>0},
  {id:'car',t:'Stand next to any car and tap <b>CAR</b> to drive it.',k:'Stand next to any car and press <b>F</b> to drive it',done:()=>STATS.cars>0||!!player.car},
  {id:'map',t:'Tap the <b>radar</b> for the map, missions and settings.',k:'Press <b>M</b> for the map, missions and settings',done:()=>HUDS.mapOpened>0}];
-function onboardTick(dt){const f=SAVE.flags.onb||(SAVE.flags.onb={});const el=$('hint');
+function onboardTick(dt){const f=SAVE.flags.onb||(SAVE.flags.onb={});const el=$('hint');el.classList.toggle('held',$('sub').classList.contains('on'));
   if(HUDS.cine||(typeof DLG!=='undefined'&&DLG.open)||(typeof mission!=='undefined'&&mission&&mission.quiet)||(player.car&&HUDS.onb&&HUDS.onb.o.foot)){el.classList.remove('on');HUDS.onbKey='';return}/* walking hints wait while driving */
   if(!HUDS.onb){const next=ONB.find(o=>!f[o.id]&&!(o.foot&&player.car));if(!next){el.classList.remove('on');return}HUDS.onbT+=dt;if(HUDS.onbT<1.2)return;HUDS.onb={o:next,w:STATS.walked,t:0};HUDS.onbKey=''}
   const cur=HUDS.onb;cur.t+=dt;const key=cur.o.id+inputMode;if(HUDS.onbKey!==key){HUDS.onbKey=key;el.innerHTML=inputMode==='touch'?cur.o.t:cur.o.k;el.classList.add('on')}
@@ -128,7 +135,7 @@ function hudUpdate(dt){
   if(HUDS.cash){const c=HUDS.cash;c.t+=dt;const u=Math.min(1,c.t/c.dur),e=1-Math.pow(1-u,3);HUDS.shown=u>=1?c.to:c.from+(c.to-c.from)*e;setTxt('money',money2(HUDS.shown));c.tick-=dt;if(c.tick<=0&&u<1){c.tick=0.07;if(typeof uiSound==='function')uiSound('coin')}
     if(u>=1){HUDS.cash=null;HUDS.shown=player.money;$('money').classList.remove('up','down')}}
   if(HUDS.hurt>0){HUDS.hurt=Math.max(0,HUDS.hurt-dt*1.6);$('vign').style.boxShadow=HUDS.hurt>0.01?`inset 0 0 ${Math.round(60+HUDS.hurt*90)}px rgba(255,40,20,${(HUDS.hurt*0.55).toFixed(2)})`:''}
-  drawMinimap();hudPointer();gpsUpdate(dt);hudNav();onboardTick(dt);hudTags(dt);
+  gpsUpdate(dt);drawMinimap(dt);hudPointer();hudNav(dt);onboardTick(dt);hudTags(dt);
   HUDS.tick-=dt;if(HUDS.tick>0)return;HUDS.tick=0.2;
   HUDS.nearT-=0.2;if(HUDS.nearT<=0&&typeof MISSIONS!=='undefined'){HUDS.nearT=1;HUDS.near=missionsByDistance()}
   for(let i=0;i<XACT.length;i++){const a=XACT[i];if(!a.el)continue;const v=!player.car&&(!a.visible||!!a.visible());if(a._v!==v){a._v=v;a.el.hidden=!v}if(v){const l=typeof a.label==='function'?a.label():a.label;if(a._l!==l){a._l=l;a.el.textContent=l}const on=!!a.active;if(a._on!==on){a._on=on;a.el.classList.toggle('on',on)}}}
@@ -136,7 +143,8 @@ function hudUpdate(dt){
   setTxt('street',player.interior?districtName():streetName());setTxt('district',player.interior?'Indoors':districtName());
   const hp=Math.round(clamp(player.health,0,100));if(HUDS.last.hp!==hp){HUDS.last.hp=hp;$('hpFill').style.width=hp+'%';$('hp').classList.toggle('low',hp<35)}
   const inCar=!!player.car;if(HUDS.last.inCar!==inCar){HUDS.last.inCar=inCar;$('btnsFoot').hidden=inCar;$('btnsCar').hidden=!inCar;document.body.classList.toggle('driving',inCar)}
-  if(!inCar){const near=!!nearestCar()&&!player.interior;if(HUDS.last.nearCar!==near){HUDS.last.nearCar=near;$('bCar').classList.toggle('dim',!near);$('bCar').classList.toggle('ready',near)}const sp=!!input.sprint;if(HUDS.last.sp!==sp){HUDS.last.sp=sp;$('bSprint').classList.toggle('on',sp)}
+  if(!inCar){const ind=!!player.interior;if(HUDS.last.ind!==ind){HUDS.last.ind=ind;document.body.classList.toggle('indoor',ind);$('bCar').textContent=ind?'Exit':'Car';HUDS.last.nearCar=null}
+    const near=ind||(!!nearestCar());if(HUDS.last.nearCar!==near){HUDS.last.nearCar=near;$('bCar').classList.toggle('dim',!near);$('bCar').classList.toggle('ready',near)}const sp=!!input.sprint;if(HUDS.last.sp!==sp){HUDS.last.sp=sp;$('bSprint').classList.toggle('on',sp)}
     const act=player.ball?'SHOOT':'PUNCH';setTxt('bActL',act)}
   else{const v=Math.round(Math.abs(player.car.vf||0)*3.6);setTxt('speedo',v+'');}
   if(HUDS.last.spd!==inCar){HUDS.last.spd=inCar;$('speedBox').hidden=!inCar}}
@@ -152,3 +160,13 @@ function hudTags(dt){TAGS.t-=dt;if(TAGS.t<=0){TAGS.t=1;TAGS.list=NPCS.filter(n=>
     const txt=n.tag;if(el._t!==txt){el._t=txt;el.textContent=txt}const k=clamp((34-d)/12,0,1),sc=clamp(9/Math.max(d,4),0.62,1.15);
     el.style.display='';el.style.opacity=k.toFixed(2);el.style.transform=`translate(${((v.x+1)/2*W).toFixed(1)}px,${((1-v.y)/2*H).toFixed(1)}px) translate(-50%,-100%) scale(${sc.toFixed(3)})`}
   for(let i=used;i<TAGS.pool.length;i++)if(TAGS.pool[i].style.display!=='none')TAGS.pool[i].style.display='none'}
+
+/* layout audit for QA (§11 C1/B9): every visible HUD control and text lane, the stick zone and the overlay frame, in CSS pixels */
+function hudRects(){const out={},W=innerWidth,H=innerHeight;
+  const ids=['radar','pauseBtn','topr','objBox','nav','hint','sub','offer','wpt','bJump','bSprint','bAct','bCar','bUse','bExit','bGas','bBrake','bHand','bHorn','wFire','wAimB','wRel','wslot','xact','speedBox','toasts','skip','uiX'];
+  for(const id of ids){const e=$(id);if(!e)continue;const cs=getComputedStyle(e);if(e.hidden||cs.display==='none'||cs.visibility==='hidden'||+cs.opacity===0)continue;const r=e.getBoundingClientRect();if(r.width<1||r.height<1)continue;
+    let p=e.parentElement,vis=true;while(p&&p!==document.body){const c=getComputedStyle(p);if(p.hidden||c.display==='none'||c.visibility==='hidden'){vis=false;break}p=p.parentElement}if(!vis)continue;
+    out[id]={x:+r.left.toFixed(1),y:+r.top.toFixed(1),w:+r.width.toFixed(1),h:+r.height.toFixed(1)}}
+  const st=typeof stickTop==='function'?stickTop():H*0.4;out.stick={x:0,y:+st.toFixed(1),w:W/2,h:+(H-st).toFixed(1)};
+  const f=$('menu')&&!$('menu').hidden?$('menu'):($('sheet')&&!$('sheet').hidden?$('sheet'):null);if(f){const r=f.getBoundingClientRect();out.frame={x:r.left,y:r.top,w:r.width,h:r.height}}
+  return out}

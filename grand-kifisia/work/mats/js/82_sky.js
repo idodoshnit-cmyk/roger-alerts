@@ -10,7 +10,7 @@ function sunDir(h,out){const H=(h-SKY.noon)*Math.PI/12,sl=Math.sin(SKY.lat),cl=M
 /* keyframes over the sun's elevation in degrees */
 const KE=[-18,-8,-3,0,4,10,25,60];
 const KEY={
-  zen:[[.014,.018,.040],[.030,.050,.125],[.075,.14,.32],[.13,.24,.50],[.17,.32,.62],[.19,.37,.70],[.16,.38,.77],[.12,.35,.79]],          // display colours of the dome
+  zen:[[.014,.018,.040],[.030,.050,.125],[.075,.14,.32],[.13,.24,.50],[.19,.34,.62],[.25,.41,.70],[.25,.43,.76],[.22,.42,.78]],          // display colours of the dome
   hor:[[.082,.068,.074],[.115,.12,.19],[.30,.34,.48],[.56,.58,.66],[.72,.74,.78],[.78,.80,.83],[.74,.83,.92],[.71,.82,.94]],
   horSun:[[.082,.068,.074],[.40,.22,.15],[.98,.50,.22],[1.0,.64,.30],[1.0,.80,.52],[1.0,.90,.72],[.90,.92,.94],[.84,.89,.96]],
   glow:[0,.8,1,1,.9,.6,.25,.1],
@@ -25,10 +25,11 @@ function kf3(e,a,out){let i=1;if(e<=KE[0]){out[0]=a[0][0];out[1]=a[0][1];out[2]=
 
 /* ---------- sky dome: writes display colour directly; its horizon is exactly the fog colour so that distance fades into the sky ---------- */
 const SKYU={uZen:{value:new THREE.Vector3()},uHor:{value:new THREE.Vector3()},uHorSun:{value:new THREE.Vector3()},uSunDir:{value:new THREE.Vector3(0,1,0)},uSunCol:{value:new THREE.Vector3(1,.9,.7)},uMoonDir:{value:moonV.clone()},uCloud:{value:new THREE.Vector3(1,1,1)},
-  uGlow:{value:0},uStars:{value:0},uTime:{value:0},uSunVis:{value:1},uLin:{value:0},uMoon:{value:0},uCloudAmt:{value:0}};
+  uGlow:{value:0},uStars:{value:0},uTime:{value:0},uSunVis:{value:1},uLin:{value:0},uMoon:{value:0},uCloudAmt:{value:0},
+  uCloudTex:{value:null},uCT:{value:0},uCloudRot:{value:0},uCov:{value:0.72}};
 const SKY_VS=`varying vec3 vDir;void main(){vDir=position;vec4 p=projectionMatrix*vec4(mat3(viewMatrix)*position,1.0);gl_Position=p.xyww;}`;
 const SKY_FS=`precision highp float;
-uniform vec3 uZen,uHor,uHorSun,uSunDir,uSunCol,uMoonDir,uCloud;uniform float uGlow,uStars,uTime,uSunVis,uLin,uMoon,uCloudAmt;varying vec3 vDir;
+uniform vec3 uZen,uHor,uHorSun,uSunDir,uSunCol,uMoonDir,uCloud;uniform float uGlow,uStars,uTime,uSunVis,uLin,uMoon,uCloudAmt,uCT,uCloudRot,uCov;uniform sampler2D uCloudTex;varying vec3 vDir;
 float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(h21(i),h21(i+vec2(1.0,0.0)),f.x),mix(h21(i+vec2(0.0,1.0)),h21(i+vec2(1.0,1.0)),f.x),f.y);}
 float fbm(vec2 p){float a=0.5,s=0.0;for(int i=0;i<4;i++){s+=a*vn(p);p=p*2.03+vec2(17.1,9.2);a*=0.5;}return s;}
@@ -42,15 +43,33 @@ void main(){
  float sd=max(dot(d,uSunDir),0.0);
  col+=uSunCol*(pow(sd,6.0)*0.10+pow(sd,48.0)*0.20+pow(sd,700.0)*0.55)*uSunVis;
  if(h>0.0){
-  vec2 cp=d.xz/(h+0.16);
-  float c=fbm(cp*1.25+uTime*vec2(0.004,0.0015));float c2=fbm(cp*3.3-uTime*vec2(0.003,0.002)+c*1.7);
-  float dens=smoothstep(0.50,0.80,c*0.62+c2*0.38+uCloudAmt)*smoothstep(0.015,0.20,h);
-  vec3 cc=mix(uCloud,hor,0.22)+uSunCol*pow(sd,10.0)*0.22*uSunVis;
+  float dens;vec3 cc;
+  if(uCT>0.5){
+   /* photographic clouds (tex/sky0.jpg, fisheye: R density, G shade 0 base..1 sun-lit top), turned with the game sun's azimuth (SKY.cloudOff) */
+   float el=asin(clamp(h,0.0,1.0)),r=1.0-el*0.63661977,a=atan(d.x,-d.z)-uCloudRot;
+   vec3 t=texture2D(uCloudTex,vec2(0.5+0.5*r*sin(a),0.5+0.5*r*cos(a))).rgb;
+   /* coverage: a low-frequency mask over the dome removes whole groups of clouds (uCov 1 = the photo as it is) */
+   float gm=vn(vec2(sin(a)*2.2+3.0,cos(a)*2.2+el*2.5))*0.7+vn(vec2(sin(a)*5.3,cos(a)*5.3+el*6.0)+7.0)*0.3;
+   float dm=t.r*smoothstep(0.92-uCov-0.10,0.92-uCov+0.10,gm);
+   /* no cloud on the sun disc (there are no cloud shadows on the ground, so a covered sun over a sunlit street would look wrong): ragged clear zone of ~4-9 deg */
+   float sa=acos(clamp(sd,-1.0,1.0))*57.2958,sr=3.0+3.0*vn(vec2(sin(a),cos(a))*6.0+vec2(el*9.0,11.0));dm*=mix(1.0,smoothstep(sr*0.3,sr*1.3,sa),uSunVis);
+   dens=dm*smoothstep(0.004,0.06,h)*0.96;
+   vec3 base=uCloud*mix(vec3(0.60),hor*0.74,0.35);
+   cc=mix(base,uCloud,clamp(t.g*1.08,0.0,1.0));
+   cc+=uSunCol*uSunVis*(pow(sd,7.0)*(1.0-dm)*0.55+pow(sd,22.0)*0.25);/* silver lining: thin cloud edges round the sun */
+   cc+=vec3(0.050,0.034,0.020)*uMoon*(1.0-0.5*hc);/* city glow on the cloud bases at night */
+   cc=mix(cc,hor,smoothstep(0.30,0.0,h)*0.55);/* far clouds fade into the haze */
+  }else{
+   vec2 cp=d.xz/(h+0.16);
+   float c=fbm(cp*1.25+uTime*vec2(0.004,0.0015));float c2=fbm(cp*3.3-uTime*vec2(0.003,0.002)+c*1.7);
+   dens=smoothstep(0.50,0.80,c*0.62+c2*0.38+uCloudAmt)*smoothstep(0.015,0.20,h)*0.78;
+   cc=mix(uCloud,hor,0.22)+uSunCol*pow(sd,10.0)*0.22*uSunVis;
+  }
   if(uStars>0.01){vec2 sp=vec2(atan(d.z,d.x)*40.0,asin(clamp(h,-1.0,1.0))*64.0);vec2 ip=floor(sp),fp=fract(sp)-0.5;float r=h21(ip);
    float st=step(0.962,r)*smoothstep(0.15,0.0,length(fp+(vec2(h21(ip+3.1),h21(ip+7.7))-0.5)*0.6))*(0.35+0.65*h21(ip+1.7));
    col+=vec3(0.85,0.92,1.0)*st*uStars*smoothstep(0.03,0.30,h);}
   float md=max(dot(d,uMoonDir),0.0);col+=vec3(0.96,0.95,0.86)*(smoothstep(0.99962,0.99978,md)+pow(md,260.0)*0.10)*uMoon;
-  col=mix(col,cc,dens*0.78);
+  col=mix(col,cc,dens);
  }
  col=mix(col,vec3(1.0,0.97,0.86),smoothstep(0.99972,0.99990,sd)*uSunVis);
  // far ridges of Mt Penteli (east) and Mt Parnitha (north-west) in the haze
@@ -64,6 +83,15 @@ void main(){
 }`;
 const skyMat=new THREE.ShaderMaterial({uniforms:SKYU,vertexShader:SKY_VS,fragmentShader:SKY_FS,side:THREE.BackSide,depthWrite:false,fog:false,toneMapped:false});
 const skyDome=new THREE.Mesh(new THREE.BoxGeometry(2,2,2),skyMat);skyDome.frustumCulled=false;skyDome.renderOrder=900;skyDome.matrixAutoUpdate=false;scene.add(skyDome);
+/* photographic cloud layer: tex/sky0.jpg = tools/tex/skyclouds.py run on Poly Haven kloofendal_48d_partly_cloudy_puresky (CC0); the procedural clouds stay as the fallback.
+   Coverage 0..1: SETTINGS.clouds, else URL ?clouds=, else SKY.cov (0.55 = scattered fair-weather cumulus). */
+/* the cloud map turns with the sun's azimuth; cloudOff puts the sun on the clearest meridian of the photo (51 deg from the photo's own sun: mean cloud
+   density along it 0.12 vs 0.43 on the photo-sun meridian), so the sun is seldom behind a cloud; a small ragged clear zone handles the rest */
+SKY.cloudOff=0.89;
+SKY.cov=(()=>{const m=/[?&]clouds=([\d.]+)/.exec(typeof location!=='undefined'?location.search:'');return m?+m[1]:0.55})();
+/* GPU memory: two channels (RG8: density, shade) = 11 MB with mips at 2048² (desktop), 2.8 MB at 1024² (phones and the low preset: tex/sky0m.jpg) */
+try{const big=!(typeof MOBILE!=='undefined'&&MOBILE)&&Q!==QP.low;new THREE.TextureLoader().load(big?'tex/sky0.jpg':'tex/sky0m.jpg',t=>{if(THREE.RGFormat!==undefined&&renderer.capabilities.isWebGL2)t.format=THREE.RGFormat;t.wrapS=t.wrapT=THREE.ClampToEdgeWrapping;t.minFilter=THREE.LinearMipmapLinearFilter;t.anisotropy=4;t.needsUpdate=true;
+  SKYU.uCloudTex.value=t;SKYU.uCT.value=1;if(ENV.tex)skyEnv(true)},undefined,()=>{SKYU.uCT.value=0})}catch(e){}
 
 /* ---------- environment map for reflective materials (cars): the same dome rendered into a PMREM, refreshed as the light changes ---------- */
 const ENV={tex:null,rt:null,pm:null,scene:null,mats:[],u:null,ground:null};
@@ -107,6 +135,7 @@ function updateSky(dt){tod=(tod+dt*todRate+24)%24;const e=SKY.elev=sunDir(tod,su
   {const f=0.5*gl*clamp(1-e/16,0,1)*clamp((e+9)/7,0,1);U.glowC.value.setRGB(Math.pow(hs[0],2.2)*f,Math.pow(hs[1],2.2)*f,Math.pow(hs[2],2.2)*f);// warm light from the bright horizon around a low sun
    const wt=U.time.value;U.wind.value.z=0.05+0.035*Math.sin(wt*0.07)+0.02*Math.sin(wt*0.23+1.3)}SKYU.uSunDir.value.copy(sunV);
   const sc=kf3(e,KEY.sunC,_k3);SKYU.uSunCol.value.set(sc[0],sc[1]*0.95+0.05,sc[2]*0.9+0.1);SKYU.uSunVis.value=kf(e,KEY.disc);
+  SKYU.uCloudRot.value=Math.atan2(sunV.x,-sunV.z)+SKY.cloudOff+0.12*Math.sin(SKYU.uTime.value*0.005);SKYU.uCov.value=SETTINGS.clouds!=null?+SETTINGS.clouds:SKY.cov;
   const night=SKY.night=clamp((2-e)/7,0,1);const deep=clamp((-4-e)/8,0,1);SKYU.uStars.value=deep*0.6;SKYU.uMoon.value=deep;SKYU.uCloud.value.fromArray(kf3(e,KEY.cloud,_k3));
   // lights: the one directional light is the sun by day and the moon at night
   const sI=kf(e,KEY.sunI),mI=0.085*deep;/* moonlight (the photographic tone curve keeps dark values ~3x brighter than the old ACES fit, so night ambient and moon are lower) */
@@ -230,7 +259,7 @@ function fxQuality(){if(!MAT.atlas)return;for(const k of['atlas','cut','leaf']){
    postFX() runs right after the scene is drawn to the canvas (90_main.js frame()). The finished frame is copied to a texture, its bright parts are
    extracted at 1/4 resolution, blurred at 1/4 and 1/8, and added back on top together with a soft vignette in one blended full-screen pass.
    Thresholds follow the light: by day only the sun's glare, glints and the brightest sky bloom; at night lamps, lit windows and signs glow. Q.bloom = 0 turns it off. */
-const BL={grade:[1,0,1],fx:[0,0],fb:null,a:null,b:null,c:null,d:null,w:0,h:0,scene:null,cam:null,quad:null,m:{},v0:new THREE.Vector2(),thr:0.9,k:0.3,vig:0.22,ok:true,info:{}};
+const BL={grade:[0.93,0.35,1.03],/* measured 2026-12-05 (work/mats/shots/g1_*V0/V1): photos of Kifisia have p5 0.06-0.09 and RMS contrast 0.19-0.26, the game had p5 0.14-0.22, RMS 0.13-0.17 = flat; this S-curve + 3 % gain gives +15 % contrast; saturation .93 keeps colours where they were */fx:[0,0],fb:null,a:null,b:null,c:null,d:null,w:0,h:0,scene:null,cam:null,quad:null,m:{},v0:new THREE.Vector2(),thr:0.9,k:0.3,vig:0.22,ok:true,info:{}};
 const BL_VS=`varying vec2 vUv;void main(){vUv=position.xy*0.5+0.5;gl_Position=vec4(position.xy,0.0,1.0);}`;
 function blMat(fs,u,blend){const m=new THREE.ShaderMaterial({uniforms:u,vertexShader:BL_VS,fragmentShader:'precision highp float;varying vec2 vUv;'+fs,depthTest:false,depthWrite:false,fog:false,toneMapped:false});
   if(blend){m.blending=THREE.CustomBlending;m.blendEquation=THREE.AddEquation;m.blendSrc=THREE.OneFactor;m.blendDst=THREE.SrcAlphaFactor;m.transparent=true}else m.blending=THREE.NoBlending;return m}
@@ -247,7 +276,7 @@ function blSetup(){const s=renderer.getDrawingBufferSize(BL.v0),w=Math.max(4,s.x
     BL.m.blur=blMat(`uniform sampler2D tSrc;uniform vec2 uDir;void main(){
       vec3 c=texture2D(tSrc,vUv).rgb*0.2270;c+=(texture2D(tSrc,vUv+uDir*1.3846).rgb+texture2D(tSrc,vUv-uDir*1.3846).rgb)*0.3162;c+=(texture2D(tSrc,vUv+uDir*3.2308).rgb+texture2D(tSrc,vUv-uDir*3.2308).rgb)*0.0703;
       gl_FragColor=vec4(c,1.0);}`,{tSrc:{value:null},uDir:{value:new THREE.Vector2()}});
-    /* composite: frame (already tone-mapped, display colour) through a small colour grade (BL.grade: saturation, contrast S-curve, gain; identity by default),
+    /* composite: frame (already tone-mapped, display colour) through a small colour grade (BL.grade: saturation, contrast S-curve, gain; S eased at night),
        plus bloom, times vignette — one full-screen pass, no blending */
     BL.m.comp=blMat(`uniform sampler2D tA,tC,tF;uniform float uK,uVig;uniform vec2 uAsp;uniform vec3 uGr;uniform vec4 uFx;uniform float uSeed;void main(){
       vec3 c=texture2D(tF,vUv).rgb;
@@ -265,7 +294,7 @@ function postFX(){if(!Q.bloom||!BL.ok)return;const r=renderer;
     u.tSrc.value=BL.a.texture;u.uDir.value.set(1/aw,0);blPass(BL.m.blur,BL.b);u.tSrc.value=BL.b.texture;u.uDir.value.set(0,1/ah);blPass(BL.m.blur,BL.a);
     u.tSrc.value=BL.a.texture;u.uDir.value.set(1.5/cw,0);blPass(BL.m.blur,BL.d);u.tSrc.value=BL.d.texture;u.uDir.value.set(0,1.5/ch);blPass(BL.m.blur,BL.c);
     u.tSrc.value=BL.c.texture;u.uDir.value.set(2.5/cw,0);blPass(BL.m.blur,BL.d);u.tSrc.value=BL.d.texture;u.uDir.value.set(0,2.5/ch);blPass(BL.m.blur,BL.c);
-    const mc=BL.m.comp.uniforms;mc.tF.value=BL.fb;mc.uGr.value.fromArray(BL.grade);mc.uFx.value.set(BL.fx[0],BL.fx[1],1/BL.w,1/BL.h);mc.uSeed.value=(mc.uSeed.value+0.6180339)%1;mc.tA.value=BL.a.texture;mc.tC.value=BL.c.texture;mc.uK.value=k;mc.uVig.value=BL.vig;mc.uAsp.value.set(Math.min(1,BL.w/BL.h),Math.min(1,BL.h/BL.w));blPass(BL.m.comp,null);
+    const mc=BL.m.comp.uniforms;mc.tF.value=BL.fb;{const g=BL.grade,n=player.interior?0.4:SKY.night;mc.uGr.value.set(g[0],g[1]*(1-0.6*n),g[2])}/* the S-curve eases off at night so dark streets stay readable */mc.uFx.value.set(BL.fx[0],BL.fx[1],1/BL.w,1/BL.h);mc.uSeed.value=(mc.uSeed.value+0.6180339)%1;mc.tA.value=BL.a.texture;mc.tC.value=BL.c.texture;mc.uK.value=k;mc.uVig.value=BL.vig;mc.uAsp.value.set(Math.min(1,BL.w/BL.h),Math.min(1,BL.h/BL.w));blPass(BL.m.comp,null);
     r.autoClear=ac;info.calls=I.c;info.triangles=I.t;info.points=I.p;info.lines=I.l}
   catch(e){BL.ok=false;console.warn('bloom disabled',e)}}
 

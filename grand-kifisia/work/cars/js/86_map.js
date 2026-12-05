@@ -107,7 +107,7 @@ function route(ax,az,bx,bz,mode){if(!NAV.ok)return null;const drive=mode==='driv
   const ok=drive?navDriveOK:navWalkOK;const rA=ROADS[A.ri],rB=ROADS[B.ri];const segL=(r,i)=>Math.hypot(r.ps[i+1][0]-r.ps[i][0],r.ps[i+1][1]-r.ps[i][1]);
   const dirOK=(r,fw)=>!drive||!r.ow||(r.ow===1?fw>0:fw<0);
   if(A.ri===B.ri&&A.i===B.i&&dirOK(rA,B.u>=A.u?1:-1)){return{pts:[[A.x,A.z],[B.x,B.z]],len:Math.hypot(B.x-A.x,B.z-A.z)}}
-  const n=NAV.x.length,dist=new Float32Array(n).fill(1e12),prev=new Int32Array(n).fill(-1),heap=[];
+  const n=NAV.x.length,dist=new Float64Array(n).fill(1e12),prev=new Int32Array(n).fill(-1),heap=[];
   const push=(v,d)=>{heap.push([d,v]);let i=heap.length-1;while(i>0){const p=(i-1)>>1;if(heap[p][0]<=heap[i][0])break;const t=heap[p];heap[p]=heap[i];heap[i]=t;i=p}};
   const pop=()=>{const top=heap[0],last=heap.pop();if(heap.length){heap[0]=last;let i=0;for(;;){const l=i*2+1,r=l+1;let m=i;if(l<heap.length&&heap[l][0]<heap[m][0])m=l;if(r<heap.length&&heap[r][0]<heap[m][0])m=r;if(m===i)break;const t=heap[m];heap[m]=heap[i];heap[i]=t;i=m}}return top};
   {const l=segL(rA,A.i);if(dirOK(rA,-1)){const v=rA._n[A.i],d=navCost(rA,l*A.u,drive);if(d<dist[v]){dist[v]=d;push(v,d)}}if(dirOK(rA,1)){const v=rA._n[A.i+1],d=navCost(rA,l*(1-A.u),drive);if(d<dist[v]){dist[v]=d;push(v,d)}}}

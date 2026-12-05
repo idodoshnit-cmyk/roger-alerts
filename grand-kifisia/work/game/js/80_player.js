@@ -17,7 +17,7 @@ function saveGame(){try{SAVE.money=player.money;if(typeof tod==='number')SAVE.to
 function wipeSave(){try{for(const k of['save','money','done'])localStorage.removeItem('gk2_'+k)}catch(e){}
   const n=newSave();for(const k in SAVE)delete SAVE[k];Object.assign(SAVE,n);for(const k in STATS)delete STATS[k];Object.assign(STATS,n.stats);SAVE.stats=STATS}
 /* default settings (00_core.js creates SETTINGS from storage; fill in what this module adds) */
-(function(){const d={sens:1,invY:false,lefty:false,vol:0.8,fps:false,haptics:true,subs:true};for(const k in d)if(SETTINGS[k]===undefined)SETTINGS[k]=d[k]})();
+(function(){const d={sens:1,invY:false,lefty:false,vol:0.8,fps:false,haptics:true,subs:true,stick:'M',follow:true};for(const k in d)if(SETTINGS[k]===undefined)SETTINGS[k]=d[k]})();
 function saveSettings(){store.set('settings',SETTINGS)}
 
 /* ============================== PLAYER ============================== */
@@ -59,19 +59,33 @@ function footSolve(p,ox,oz){let hit=false;const skip=player.y-groundY(player.x,p
     if(performance.now()>edgeMsgT){edgeMsgT=performance.now()+6000;subtitle('That is the edge of Grand Kifisia — head back towards the centre.',2.5)}}
   return hit}
 let edgeMsgT=0;
+/* direction lock (docs/qa/mapctl_SPEC.md §6.3): while the thumb holds a direction, the stick's reference yaw B is fixed; it is re-taken from the
+   camera only when the stick swings more than 25° or after 120 ms in the dead zone. Camera drags add to B, so the auto-follow camera can swing
+   behind without bending the path (the cause of "running in circles"). Gait (§6.2): walk 0.9–1.6 m/s, a flat 4.4 m/s run with hysteresis. */
+const CTL={latched:false,B:0,aRef:0,relT:1,run:false,target:0,ignore:0,waitLift:false};
+const LATCH_A=25*Math.PI/180;
 function updatePlayer(dt){const car=player.car;const st=readStick(!!car);let jx=st.x,jy=st.z;
+  {const X=typeof INTERIORS!=='undefined'&&INTERIORS&&INTERIORS._;if(X&&X.IN&&X.IN.busy&&!car)jx=jy=0;/* input frozen during the shop fades */}
+  if(CTL.ignore>0){CTL.ignore-=dt;if(CTL.waitLift)jx=jy=0}/* after entering a shop: the stick waits for the thumb to lift (or 0.3 s) */
   STATS.played+=dt;
   if(car){driveCar(dt,jx,jy);const v=Math.abs(car.vf||0);STATS.driven+=v*dt;if(v>STATS.topSpeed)STATS.topSpeed=v;player.vx=Math.sin(car.yaw)*car.vf;player.vz=Math.cos(car.yaw)*car.vf;player.mv=v;player.spd=0;player.step=0;return}
   if(player.busy>0){player.busy-=dt;player.spd=player.mv=player.vx=player.vz=0;ph.root.position.set(player.x,player.y,player.z);ph.root.rotation.y=player.yaw;ph.update(dt,0,false);return}
   if(player.knock>0){player.knock-=dt;if(player.knock<=0)ph.stop();player.spd=player.mv=player.vx=player.vz=0;ph.update(dt,0,false);player.y=groundY(player.x,player.z);ph.root.position.set(player.x,player.y,player.z);return}
   if(player.frozen)jx=jy=0;
-  const sy=Math.sin(camYaw),cy=Math.cos(camYaw);const mx=-sy*jy-cy*jx,mz=-cy*jy+sy*jx;const mag=Math.min(1,Math.hypot(jx,jy));
-  const sprint=(input.sprint||keys.ShiftLeft||keys.ShiftRight)&&mag>0.5;
-  let target=mag<0.02?0:sprint?PMOVE.SPRINT:mag<0.6?lerp(0.8,PMOVE.WALK,mag/0.6):lerp(PMOVE.WALK,PMOVE.RUN,(mag-0.6)/0.4);
-  if(keys.ControlLeft||keys.AltLeft)target=Math.min(target,PMOVE.WALK);
-  if(player.interior)target=Math.min(target,2.6);
+  const mag=Math.min(1,Math.hypot(jx,jy));const aim=CAMS.aim;
+  let base=camYaw;
+  if(aim){CTL.latched=false;CTL.relT=1}
+  else if(mag>1e-4){const a=Math.atan2(jx,-jy);CTL.relT=0;/* a: stick angle on screen, 0 = up, + = right */
+    if(!CTL.latched){CTL.B=camYaw;CTL.aRef=a;CTL.latched=true}else if(Math.abs(wrapA(a-CTL.aRef))>LATCH_A){CTL.B=camYaw;CTL.aRef=a}base=CTL.B}
+  else{CTL.relT+=dt;if(CTL.relT>0.12)CTL.latched=false}
+  const sy=Math.sin(base),cy=Math.cos(base);const mx=-sy*jy-cy*jx,mz=-cy*jy+sy*jx;
+  CTL.run=CTL.run?mag>0.48:mag>=0.62;if(mag<=1e-4)CTL.run=false;
+  const sprint=(input.sprint||keys.ShiftLeft||keys.ShiftRight)&&mag>0.48;
+  let target=mag<=1e-4?0:sprint?PMOVE.SPRINT:CTL.run?PMOVE.RUN:0.9+0.7*Math.min(1,mag/0.48);
+  if(keys.KeyX)target=Math.min(target,PMOVE.WALK);/* hold X to walk (Ctrl is not used: Ctrl+W closes the tab) */
+  if(player.interior)target=Math.min(target,2.6);CTL.target=target;
   /* heading follows the stick: exponential ease with a speed-dependent rate cap, so it never snaps and never wobbles */
-  const aim=CAMS.aim;if(aim){target=Math.min(target,2.6);player.yaw=wrapA(player.yaw+wrapA(camYaw-player.yaw)*(1-Math.exp(-18*dt)));if(mag>0.02)player.hdg=Math.atan2(mx,mz)}
+  if(aim){target=Math.min(target,2.6);player.yaw=wrapA(player.yaw+wrapA(camYaw-player.yaw)*(1-Math.exp(-18*dt)));if(mag>0.02)player.hdg=Math.atan2(mx,mz)}
   else if(mag>0.02){const d=wrapA(Math.atan2(mx,mz)-player.yaw),ad=Math.abs(d),s01=clamp(player.spd/PMOVE.SPRINT,0,1);
     /* turn in place: from a standstill (or a slow walk) a big change of direction is a pivot on the spot at a steady ~10 rad/s
        (the legs step round, 60_people), and only then does the character set off; while running, the turn rate drops with speed */
@@ -124,51 +138,65 @@ let _sdV=0;
 /* critically damped spring (Game Programming Gems 4 "SmoothDamp"); returns the new value, new velocity in _sdV */
 function sdamp(cur,tgt,vel,st,dt){const om=2/Math.max(1e-4,st),x=om*dt,e=1/(1+x+0.48*x*x+0.235*x*x*x),ch=cur-tgt,tmp=(vel+om*ch)*dt;_sdV=(vel-om*tmp)*e;return tgt+(ch+tmp)*e}
 /* fraction (0..1) of the way from a to b at which a camera-blocking segment is hit */
-function camRay(ax,az,bx,bz,indoor){stamp++;let best=1;const dx=bx-ax,dz=bz-az;const gx0=Math.floor(Math.min(ax,bx)/CELL),gx1=Math.floor(Math.max(ax,bx)/CELL),gz0=Math.floor(Math.min(az,bz)/CELL),gz1=Math.floor(Math.max(az,bz)/CELL);
+function camRay(ax,az,bx,bz,indoor,trees){stamp++;let best=1;const dx=bx-ax,dz=bz-az;const gx0=Math.floor(Math.min(ax,bx)/CELL),gx1=Math.floor(Math.max(ax,bx)/CELL),gz0=Math.floor(Math.min(az,bz)/CELL),gz1=Math.floor(Math.max(az,bz)/CELL);
   for(let gx=gx0;gx<=gx1;gx++)for(let gz=gz0;gz<=gz1;gz++){const a=grid.get(gx*65536+gz);if(!a)continue;
-    for(let i=0;i<a.length;i++){const s=a[i];if(s.s===stamp)continue;s.s=stamp;const k=s.kind;if(indoor?(k==='p'||k==='t'):(k!=='b'))continue;
+    for(let i=0;i<a.length;i++){const s=a[i];if(s.s===stamp)continue;s.s=stamp;const k=s.kind;if(indoor?(k==='p'||k==='t'):!(k==='b'||(trees===2&&(k==='w'||k==='f'||k==='t'))||(trees===1&&(k==='w'||k==='f'))))continue;
       const ex=s.bx-s.ax,ez=s.bz-s.az,den=dx*ez-dz*ex;if(Math.abs(den)<1e-9)continue;const t=((s.ax-ax)*ez-(s.az-az)*ex)/den,u=((s.ax-ax)*dz-(s.az-az)*dx)/den;if(t>0&&t<best&&u>=-0.02&&u<=1.02)best=t}}
   return best}
-function camSnap(){const c=player.car;CAMS.x=c?c.x:player.x;CAMS.z=c?c.z:player.z;CAMS.y=(c?(c.y||terr(c.x,c.z))+1.15:player.y+1.5);CAMS.vx=CAMS.vy=CAMS.vz=CAMS.ax=CAMS.az=CAMS.avx=CAMS.avz=CAMS.dv=CAMS.yv=CAMS.pv=CAMS.lvx=CAMS.lvy=0;CAMS.d=Math.min(CAMS.d,c?7:camDist);CAMS.ok=true}
+function camSnap(){const c=player.car;CAMS.x=c?c.x:player.x;CAMS.z=c?c.z:player.z;CAMS.y=(c?(c.y||terr(c.x,c.z))+1.15:player.y+1.5);CAMS.ptx=CAMS.x;CAMS.ptz=CAMS.z;CAMS.pty=CAMS.y;CAMS.afv=0;CAMS.vx=CAMS.vy=CAMS.vz=CAMS.ax=CAMS.az=CAMS.avx=CAMS.avz=CAMS.dv=CAMS.yv=CAMS.pv=CAMS.lvx=CAMS.lvy=0;CAMS.d=Math.min(CAMS.d,c?7:camDist);CAMS.ok=true}
 function updateCamera(dt){if(CUT&&freeCam!==CUT.f)CUT.end(true,true);if(freeCam){freeCam(dt);CAMS.ok=false;return}
-  const c=player.car,indoor=!!player.interior,idle=(performance.now()-lastDrag)/1000;
+  const c=player.car,indoor=!!player.interior,idle=(performance.now()-lastDrag)/1000,portrait=camera.aspect<1;
   const tx=c?c.x:player.x,tz=c?c.z:player.z,ty=c?(c.y||terr(c.x,c.z))+1.15:player.y+1.5;
   if(!CAMS.ok||Math.abs(CAMS.x-tx)+Math.abs(CAMS.z-tz)>14)camSnap();
-  /* drag-look inertia */
-  if(!input.looking&&(CAMS.lvx||CAMS.lvy)){camYaw+=CAMS.lvx*dt;camPitch=clamp(camPitch+CAMS.lvy*dt,PITCH_MIN,PITCH_MAX);const k=Math.exp(-dt*8);CAMS.lvx*=k;CAMS.lvy*=k;if(Math.abs(CAMS.lvx)<0.02)CAMS.lvx=0;if(Math.abs(CAMS.lvy)<0.02)CAMS.lvy=0}
-  let want,fovT,lax=0,laz=0,pivUp=0.25,stXZ=0.07,stY=0.16,rollT=0;
-  if(c){const sp=Math.abs(c.vf||0);if((c.vf||0)<-1.5)CAMS.rev+=dt;else CAMS.rev=0;const heading=c.yaw+(CAMS.rev>0.6?Math.PI:0);
-    if(idle>1.5&&!input.looking){camYaw=heading+sdamp(wrapA(camYaw-heading),0,CAMS.yv,lerp(0.6,0.24,clamp(sp/12,0,1)),dt);CAMS.yv=_sdV;camPitch=sdamp(camPitch,0.17+Math.min(0.05,sp*0.002),CAMS.pv,0.7,dt);CAMS.pv=_sdV}else{CAMS.yv=0;CAMS.pv=0}
-    const pa=camera.aspect<1?clamp((1-camera.aspect)/0.55,0,1):0;/* cars: portrait phones get a longer boom and wider lens so the road ahead stays in view */want=(5.4+Math.min(4.2,sp*0.11))*(1+0.28*pa);fovT=58+16*pa+Math.min(22,sp*0.72);const la=clamp((c.vf||0)*0.16,-1.5,4.5);lax=Math.sin(c.yaw)*la;laz=Math.cos(c.yaw)*la;stXZ=0.05;stY=0.22;pivUp=0.35;
-    rollT=clamp(-(c.steer||0)*sp*0.004,-0.04,0.04)}
-  else{const mv=player.mv;
-    if(idle>1.6&&!input.looking&&mv>0.9&&!player.frozen&&!CAMS.aim){const d=wrapA(player.yaw-camYaw),ad=Math.abs(d);/* ease behind the direction of travel — but not while the player runs towards the camera */
-      const w=(1-sstep((ad-2.0)/0.8))*clamp(mv/PMOVE.RUN,0,1.3);camYaw+=d*(1-Math.exp(-dt*1.15*w));
-      camPitch+=(0.2-camPitch)*(1-Math.exp(-dt*0.5*w))}
-    want=Math.min(indoor?Math.min(camDist,2.9):camDist,camBoomMax);fovT=indoor?64:(player.spd>PMOVE.RUN+0.6?66:60);if(CAMS.aim){want=Math.min(want,2.1);fovT=47;pivUp=0.2}const la=indoor?0.08:0.2;lax=player.vx*la;laz=player.vz*la;if(player.air)stY=0.3}
-  CAMS.x=sdamp(CAMS.x,tx,CAMS.vx,stXZ,dt);CAMS.vx=_sdV;CAMS.z=sdamp(CAMS.z,tz,CAMS.vz,stXZ,dt);CAMS.vz=_sdV;CAMS.y=sdamp(CAMS.y,ty,CAMS.vy,stY,dt);CAMS.vy=_sdV;
-  CAMS.ax=sdamp(CAMS.ax,lax,CAMS.avx,0.4,dt);CAMS.avx=_sdV;CAMS.az=sdamp(CAMS.az,laz,CAMS.avz,0.4,dt);CAMS.avz=_sdV;
-  const cp=Math.cos(camPitch),sp_=Math.sin(camPitch),sy=Math.sin(camYaw),cy=Math.cos(camYaw),rx=-cy,rz=sy;
-  /* keep the look-ahead pivot out of walls (a car heading into a shopfront must not drag the pivot through it) */
+  if(CAMS.ptx===undefined){CAMS.ptx=tx;CAMS.ptz=tz;CAMS.pty=ty}
+  /* targets for this frame */
+  let want,fovT,lax=0,laz=0,pivUp=0.25,stXZ=0.07,stY=0.16,rollT=0,lookDn=0;
+  let carYaw=null,carSt=0.6,carPitchT=0.17,follow=false,fw=0;
+  if(c){const sp=Math.abs(c.vf||0);if((c.vf||0)<-1.5)CAMS.rev+=dt;else CAMS.rev=0;carYaw=c.yaw+(CAMS.rev>0.6?Math.PI:0);carSt=lerp(0.6,0.24,clamp(sp/12,0,1));carPitchT=0.17+Math.min(0.05,sp*0.002);
+    const pa=portrait?clamp((1-camera.aspect)/0.55,0,1):0;/* cars: portrait phones get a longer boom and wider lens so the road ahead stays in view */want=(5.4+Math.min(4.2,sp*0.11))*(1+0.28*pa);fovT=58+16*pa+Math.min(22,sp*0.72);const la=clamp((c.vf||0)*0.16,-1.5,4.5);lax=Math.sin(c.yaw)*la;laz=Math.cos(c.yaw)*la;stXZ=0.05;stY=0.22;pivUp=0.35;
+    rollT=clamp(-(c.steer||0)*sp*0.004,-0.04,0.04);if(!(idle>1.5&&!input.looking))carYaw=null}
+  else{/* auto-follow (§6.4): touch only, ≥ 1 s after a drag, above 1 m/s; full up to 100° off, zero at 135° (never whips round when running at the camera) */
+    if(inputMode==='touch'&&SETTINGS.follow!==false&&idle>=1.0&&!input.looking&&player.mv>1.0&&!player.frozen&&!CAMS.aim){const d=Math.abs(wrapA(player.hdg-camYaw))*180/Math.PI;fw=1-sstep(clamp((d-100)/35,0,1));follow=fw>0}
+    const sprinting=player.spd>PMOVE.RUN+0.6;
+    if(portrait){want=Math.min(indoor?Math.min(camDist*1.11,2.9):camDist*1.11,camBoomMax);fovT=indoor?74:(sprinting?78:72);lookDn=0.35}/* portrait framing (§6.6): boom 4.9, FOV 72/78/74, hips at 52–60 % */
+    else{want=Math.min(indoor?Math.min(camDist,2.9):camDist,camBoomMax);fovT=indoor?64:(sprinting?66:60)}
+    if(CAMS.aim){want=Math.min(want,2.1);fovT=47;pivUp=0.2;lookDn=0}const la=indoor?0.08:0.2;lax=player.vx*la;laz=player.vz*la;if(player.air)stY=0.3}
+  if(!follow)CAMS.afv=0;
+  /* obstacle avoidance once per frame: centre ray + two whiskers (buildings, garden walls, fences; trunks only while the player stands still) */
+  if(!c&&player.mv<1.0)CAMS.slowT=(CAMS.slowT||0)+dt;else CAMS.slowT=0;const kinds=c?0:(CAMS.slowT>=0.3?2:1);
+  const cp0=Math.cos(camPitch),sy0=Math.sin(camYaw),cy0=Math.cos(camYaw),rx0=-cy0,rz0=sy0;
   let laf=1;if(Math.abs(CAMS.ax)+Math.abs(CAMS.az)>0.05){const tl=camRay(CAMS.x,CAMS.z,CAMS.x+CAMS.ax*1.15,CAMS.z+CAMS.az*1.15,indoor);if(tl<1)laf=Math.max(0,tl*0.85)}
-  const px=CAMS.x+CAMS.ax*laf,pz=CAMS.z+CAMS.az*laf,hd=Math.max(0.6,want*cp);
-  /* obstacle avoidance: centre ray + two whiskers; pull in fast, ease back out slowly */
-  let t=camRay(px,pz,px-sy*hd,pz-cy*hd,indoor);const wsk=indoor?0.22:0.4;
-  t=Math.min(t,camRay(px,pz,px-sy*hd+rx*wsk,pz-cy*hd+rz*wsk,indoor),camRay(px,pz,px-sy*hd-rx*wsk,pz-cy*hd-rz*wsk,indoor));
-  const dT=t<1?Math.max(0.45,(hd*t-0.28)/Math.max(0.2,cp)):want;
-  CAMS.d=sdamp(CAMS.d,dT,CAMS.dv,dT<CAMS.d?0.05:0.5,dt);CAMS.dv=_sdV;if(t<1&&CAMS.d>dT+0.2){CAMS.d=dT+0.2;if(CAMS.dv>0)CAMS.dv=0}
-  const squeeze=1-clamp(CAMS.d/Math.max(1.2,want*0.6),0,1);/* 0 = full boom, 1 = pressed against the player */
-  CAMS.rise=sdamp(CAMS.rise,squeeze*0.55,CAMS.risev,0.18,dt);CAMS.risev=_sdV;
-  const shT=c?0:CAMS.aim?0.62:indoor?0:0.3*clamp((CAMS.d-1.2)/2,0,1);CAMS.sh=sdamp(CAMS.sh,shT,CAMS.shv,CAMS.aim?0.14:0.3,dt);CAMS.shv=_sdV;
+  {const px=CAMS.x+CAMS.ax*laf,pz=CAMS.z+CAMS.az*laf,hd=Math.max(0.6,want*cp0);
+    let t=camRay(px,pz,px-sy0*hd,pz-cy0*hd,indoor,kinds);const wsk=indoor?0.22:0.4;
+    t=Math.min(t,camRay(px,pz,px-sy0*hd+rx0*wsk,pz-cy0*hd+rz0*wsk,indoor,kinds),camRay(px,pz,px-sy0*hd-rx0*wsk,pz-cy0*hd-rz0*wsk,indoor,kinds));
+    CAMS.dT=t<1?Math.max(0.45,(hd*t-0.28)/Math.max(0.2,cp0)):want;CAMS.dHit=t<1}
+  const dT=CAMS.dT;
+  /* every spring runs in equal sub-steps of at most 1/120 s, with the pivot target interpolated from last frame's position (no judder at a varying frame rate) */
+  const n=Math.max(1,Math.ceil(dt*120-1e-6)),h=dt/n,ax0=CAMS.ptx,az0=CAMS.ptz,ay0=CAMS.pty;
+  for(let i=1;i<=n;i++){const f=i/n,ix=ax0+(tx-ax0)*f,iz=az0+(tz-az0)*f,iy=ay0+(ty-ay0)*f;
+    if(carYaw!=null){camYaw=carYaw+sdamp(wrapA(camYaw-carYaw),0,CAMS.yv,carSt,h);CAMS.yv=_sdV;camPitch=sdamp(camPitch,carPitchT,CAMS.pv,0.7,h);CAMS.pv=_sdV}else if(c){CAMS.yv=0;CAMS.pv=0}
+    if(follow){const d=wrapA(player.hdg-camYaw);const nd=sdamp(d,0,CAMS.afv||0,0.8,h);CAMS.afv=_sdV;const cap=1.2217*h;camYaw+=clamp((d-nd)*fw,-cap,cap);camPitch+=(0.2-camPitch)*(1-Math.exp(-h*0.5*fw))}
+    CAMS.x=sdamp(CAMS.x,ix,CAMS.vx,stXZ,h);CAMS.vx=_sdV;CAMS.z=sdamp(CAMS.z,iz,CAMS.vz,stXZ,h);CAMS.vz=_sdV;CAMS.y=sdamp(CAMS.y,iy,CAMS.vy,stY,h);CAMS.vy=_sdV;
+    CAMS.ax=sdamp(CAMS.ax,lax,CAMS.avx,0.4,h);CAMS.avx=_sdV;CAMS.az=sdamp(CAMS.az,laz,CAMS.avz,0.4,h);CAMS.avz=_sdV;
+    CAMS.d=sdamp(CAMS.d,dT,CAMS.dv,dT<CAMS.d?0.05:0.5,h);CAMS.dv=_sdV;if(CAMS.dHit&&CAMS.d>dT+0.2){CAMS.d=dT+0.2;if(CAMS.dv>0)CAMS.dv=0}
+    const squeeze=1-clamp(CAMS.d/Math.max(1.4,want*0.6),0,1);/* 0 = full boom, 1 = pressed against the player */
+    CAMS.rise=sdamp(CAMS.rise,squeeze*0.6,CAMS.risev,0.18,h);CAMS.risev=_sdV;
+    const shT=c?0:CAMS.aim?0.62:indoor?0:0.3*clamp((CAMS.d-1.2)/2,0,1);CAMS.sh=sdamp(CAMS.sh,shT,CAMS.shv,CAMS.aim?0.14:0.3,h);CAMS.shv=_sdV;
+    CAMS.roll=sdamp(CAMS.roll,rollT,CAMS.rv,0.35,h);CAMS.rv=_sdV;CAMS.fov=sdamp(CAMS.fov,fovT,CAMS.fv,0.45,h);CAMS.fv=_sdV;
+    CAMS.ld=sdamp(CAMS.ld||0,lookDn,CAMS.ldv||0,0.4,h);CAMS.ldv=_sdV}
+  CAMS.ptx=tx;CAMS.ptz=tz;CAMS.pty=ty;
+  /* place the camera rigidly from the smooth values */
+  const cp=Math.cos(camPitch),sp_=Math.sin(camPitch),sy=Math.sin(camYaw),cy=Math.cos(camYaw),rx=-cy,rz=sy;
+  const px=CAMS.x+CAMS.ax*laf,pz=CAMS.z+CAMS.az*laf;
   const d=CAMS.d,piv=CAMS.y+pivUp+CAMS.rise;let cx=px-sy*d*cp+rx*CAMS.sh,cz=pz-cy*d*cp+rz*CAMS.sh,cyy=piv+d*sp_+(c?0.55:0.1);
   const floor=groundY(cx,cz)+0.35;if(cyy<floor)cyy=floor;
-  camP.set(cx,cyy,cz);camT.set(px+rx*CAMS.sh,piv+(c?0.1:0.12),pz+rz*CAMS.sh);
+  camP.set(cx,cyy,cz);camT.set(px+rx*CAMS.sh,piv+(c?0.1:0.12)-(CAMS.ld||0),pz+rz*CAMS.sh);
   camera.position.copy(camP);
   if(camShake>0.001){CAMS.t+=dt;const a=Math.min(1,camShake),tt=CAMS.t;camera.position.x+=(Math.sin(tt*41)+Math.sin(tt*67+1.3))*0.07*a;camera.position.y+=(Math.sin(tt*53+0.7)+Math.sin(tt*79))*0.05*a;camShake=Math.max(0,camShake-dt*1.9)}else camShake=0;
-  camera.lookAt(camT);CAMS.roll=sdamp(CAMS.roll,rollT,CAMS.rv,0.35,dt);CAMS.rv=_sdV;if(Math.abs(CAMS.roll)>1e-4)camera.rotateZ(CAMS.roll);
-  CAMS.fov=sdamp(CAMS.fov,fovT,CAMS.fv,0.45,dt);CAMS.fv=_sdV;if(Math.abs(camera.fov-CAMS.fov)>0.02){camera.fov=CAMS.fov;camera.updateProjectionMatrix()}
-  /* do not look through the character's head when the camera is squeezed right up to it */
-  if(!c&&ph&&player.busy<=0){const hide=d<0.8;if(hide||CAMS.hide)ph.root.visible=!hide;CAMS.hide=hide}}
+  camera.lookAt(camT);if(Math.abs(CAMS.roll)>1e-4)camera.rotateZ(CAMS.roll);
+  if(Math.abs(camera.fov-CAMS.fov)>0.02){camera.fov=CAMS.fov;camera.updateProjectionMatrix()}
+  /* do not look through the character's head when the camera is squeezed right up to it (only below a 0.6 m boom) */
+  if(!c&&ph&&player.busy<=0){const hide=d<0.6;if(hide||CAMS.hide)ph.root.visible=!hide;CAMS.hide=hide}}
 /* cut-scene helper: run fn(t,dt) as the camera for `secs` seconds (t = 0..1), then return to the chase camera; resolves when done or skipped */
 let cutSkip=null,CUT=null;
 function camCut(secs,fn,opt){if(CUT)CUT.end(true);return new Promise(res=>{let t=0,over=false;const o=opt||{};

@@ -422,3 +422,82 @@
 - (mats, 04:00) to: streets — material seen in your match view work/streets/verify/run7/match_r16_game.png: the east (right) sidewalk of Kassaveti in ref/r16.jpg is
   small brick-red/brown clay pavers in a stretcher pattern with a grey kerb; the game has grey concrete pavers there. `T.brick` (herringbone, red-brown) or `T.pavers`
   with a warm vertex tint are the closest existing layers; ask me if a dedicated "clay pavers, stretcher bond" layer is wanted and I will add it.
+- (mats, 07:00, C1) **photographic sky**: the procedural sky clouds are replaced by a real cloud layer (Poly Haven kloofendal_48d pure-sky HDRI -> tools/tex/skyclouds.py ->
+  gk3/tex/sky0.jpg, 2048² fisheye, 0.54 MB), lit per time of day (white / pink-orange sunset / dark + city glow at night), sun disc kept clear, coverage SETTINGS.clouds or
+  ?clouds=0..1 (default 0.55). Zenith blue desaturated. INTEGRATED 06:55 (82_sky.js, tex/). Evidence: work/mats/shots/k2_skyUp.png, k2_sunset.png, k2_skyN.png (run k2, 0 errors).
+- (mats, 07:00) to: streets — the Platanos/Kolokotroni/Kassaveti/Kifisias red sidewalks were flat salmon (painted `redtile`). 10_atlas.js `PHOTO_SUB` now shows your
+  `redtile` with the photo layer `redSlab` (weathered terracotta cement tiles, 30 cm, 2.7 m per repeat in your 1 m UVs) — your name, ids, UVs and tactile logic unchanged;
+  keep the painting with `{keepPaint:true}` in your defTile opts if you prefer. NEW layer `T.redPav` / `TM.redPav` (1 m UVs): terracotta clay pavers in stretcher bond
+  (~27 × 13 cm) = what ref/r18 (Kolokotroni) and the east sidewalk of ref/r16 (Kassaveti) show; add e.g. `clay_pavers:'redPav'` to SWMAT and use it in streets.json where
+  the research says pavers. INTEGRATED 06:55. Evidence: k2_platanos.png, k2_gold.png.
+- (mats, 07:25) to: streets (45_trees.js) + lm-park — C1 Alsos viewpoint: the cedars/firs read as pale flat triangles and faceted cones (work/mats/tmp/alsoscrop.png from
+  shots/k3_alsos.png): the tiered `w.cyl(...RECT[T.hedge]...)` cones of `cedar` show straight polygon edges, and the `flat` leafPine cards seen from below look like large pale
+  planes. Suggestions (your call): more, smaller, randomly tilted leafPine cards per tier hanging DOWN from the tier rim (not fanned flat), the solid cone only as a dark core
+  (`shade(...,0.55)`) well inside the cards; cypress the same (cards fully covering the hedge column). The world material already thins leaf cards seen edge-on (10_atlas.js
+  GK_LEAF `gkEdge`), but it cannot hide an opaque cone surface.
+- (mats, 07:40, C1) INTEGRATED 07:35 (v14): sun kept in clear sky (cloud map turned so the sun runs along the photo's clearest meridian + small ragged clear zone; the
+  photo-sun inpaint ring removed), plane-tree bark with visible camouflage patches (T.bark contrast 1.45, ~1.2 × 1.6 m per repeat), leaf cards thin out when seen
+  edge-on. Evidence: work/mats/shots/k5_sunDisc.png (vs k4_sunDisc.png ring), k5_trunk.png, docs/img/mats/c1_k5.jpg; run k5 0 errors.
+
+## interiors — 2026-12-05 07:45 — orders F1 / F2 / F3 (OWNER DIRECTIVE 2026-12-04 22:00) + 2026-11-21 12:50 (every shop door enterable, >= 10 shops tested)
+- F1 Starbucks: rebuilt interior (src 86_starbucks.js, integrated 05/12 03:58 and refined 07:20): REAL b426 footprint 13.8 x 6.45 m, three French-door bays to the courtyard,
+  herringbone oak (now a less orange #97734f), lime plaster, oak joists/summer beam/posts with knee braces, bar along the back wall with pastry case, 2 espresso machines,
+  3 plain-text menu boards, black enamel dome pendants (2700 K pools), communal oak table, window bar, armchair lounge, green banquette, stair, plants (new leaf/ficus/fern models),
+  2 baristas + customer + "ISA IB Student" with laptop and IB talk. Side-by-sides vs open Commons photos of Starbucks interiors (no open photo of the Kifisia interior exists):
+  docs/research/img/lm/starbucks_interior/sbs_*.jpg (refs + licences in CREDITS.md). 20.7k tris, 3 draw calls + 6 people.
+- F2 Mythos: refreshed side-by-sides from a MAIN run: docs/research/img/lm/mythos_interior/<photo>__<view>.jpg (03 in1, 05 neon, 07 gwide, 08 geast, 09 gban, 15 gbeams, 18 counter).
+  Changes this round: bamboo modelled as culms + twigs + drooping leaf fans (was green discs), garden roof canvas salmon as in photos 07/08 (was cream), honey floor, paler pine posts,
+  glass reads as a dark mirror at night. 56.0k tris (budget 60k), 5 calls.
+- F3 every shop: audit on main data: 435 drawn bays (BLD.shops) -> 432 enterable doors; the 4 bays without a door are 3 churches + the police station (not shops).
+  23 shops of 21 categories entered through the REAL door prompt "Enter <name>" and ordered at the counter with their own menu (m18 + m19 + m20 logs, 0 errors).
+  New: category menus beat shops.json `confidence:'inferred'` placeholder items (a bag shop sold T-shirts, a florist candles, an e-cigarette shop lipstick) — 24 category lists;
+  cinemas/theatres get a lobby (film posters with invented titles, popcorn machine), the florist gets flower buckets + plants.
+- G1 note (to: mapctl / game): on MAIN (m20, 07:30) the Gyro Run works through the interior: mission step 1 -> "Enter Mythos Plus" at the door -> "Order at the counter" ->
+  item "Pork gyro pita [Mission]" -> step 2 "Bring the gyros to Nikos". The door prompt point is 1.48 m from SPECIAL.mythos.door (reach 2.0 m). The "useTarget() = null at (76.7, 51.8)"
+  in docs/qa/mapctl_ANALYSIS.md is therefore not an interiors fault — check that the script's sim is running (an open sheet/fail card sets running=false and interactions() returns null).
+- to mats (03:59 note on "shop interiors seen from the street"): the bright backdrops in the street-level shop windows are drawn by 31_shopfronts.js / the lm modules (e.g. 89g everest),
+  not by 35_interiors (walk-in cells exist only while the player is inside, at x,z 3400). Interior lighting re-checked after the new tone curve: m20 shots (day + night).
+- Evidence: work/interiors/tmp/m18.log, m19.log, m20.log (MAIN), shots work/interiors/shots/m18_* m19_* m20_*, contact sheets work/interiors/tmp/m18gen.jpg, m19sb.jpg, m19b.jpg, m19c.jpg.
+- (interiors, 07:55) follow-up INTEGRATED (main 35_interiors.js md5 8b2e2dce, verified first in snapshot run m21, 0 errors): Mythos garden — dense painted bamboo screen behind the glazing
+  in addition to the 3-D bamboo (photos 07/08); cinema/theatre lobby (film posters, popcorn machine); florist flower buckets; Starbucks courtyard view less hazy; interior glass veil 0.2 -> 0.14.
+  Evidence: work/interiors/tmp/m21.jpg (contact sheet), work/interiors/shots/m21_*.png.
+- 2026-12-05 07:25 mats (C1): v16 integrated — the photographic cloud map is a 2-channel RG8 texture (GPU 11 MB at 2048², was 22 MB RGBA) and phones / the Low preset load
+  `tex/sky0m.jpg` (1024², 0.2 MB download, 2.8 MB GPU). Checked: copy p3 (phone) + h1 (High, 10 views), MAIN m4 (phone): clouds render, 0 errors.
+  Sheets docs/img/mats/c1_h1.jpg (High), docs/img/mats/c1_p3.jpg (phone).
+
+## lm-starbucks — 2026-12-05 08:10 — round 2026-12-04 (MASTER_CHECKLIST B1 / A3 / C1 + ORDERS 2026-11-21 "Starbucks is b426")
+- **CORRECTION with evidence: the Starbucks pavilion is map b427 (OSM way/1076768350), NORTH of the Ralph Lauren villa — not b426.** Its lettered front is parallel to the villa
+  front (faces SSW) at (163.0,36.6)–(176.2,40.8). Evidence (docs/research/lm/starbucks.md "2026-12-05 CORRECTION"): Commons 0934 projected with lm-ralphlauren's calibrated camera
+  (docs/research/img/lm/starbucks/evidence_0934_overlay_b426_b427_CCBYSA.jpg: an 8 m b426 would cover open sky/pine; the lettering is ~49 m away, on b427's height), the night
+  photo 03 (lettering just left of the villa's west wall, b426 out of frame), and a camera fit of the 2008 photo (rms 8.7 px; the photographer stood in the open north part of b426,
+  the right-hand wall is the villa's WEST wall). b426 (way/1076768349) = a one-storey unit (black awning) in its south part + an OPEN terrace in its north part.
+- **INTEGRATED 08:05 (js/89b_lm_starbucks.js v6)**: `LM.register` at-points (156.5,61.5) + (170.5,33.5) → owns b426 + b427. b427 = two-storey pavilion (4 French bays + stone piers,
+  door bay 2.95–6.15 m from the west end, balcony with glass screen, upper glazing, "STARBUCKS COFFEE" band + 2023 dark awning, hipped tile roof + chimney over the front range, flat
+  rear strip); b426 south = rendered unit, glazed lane-side fronts, black awning; b426 north = open terrace with 3 umbrella tables; one paving ring courtyard → lane → open terrace →
+  Starbucks terrace north of the villa; 7 Starbucks terrace tables; 34 NPC seats (22 "Starbucks", 12 "Kassaveti 19 courtyard"); BLD.shops entry special:starbucks with b 427.
+  Verified on the copy (0 console errors, LM.built incl. starbucks) and on main after the fix below (run work/lm-starbucks/run_main7.log: 0 errors, starbucks built, 34 seats). Match images (B1): docs/research/img/lm/starbucks/match_1_2008_REFONLY.jpg, match_2_0934.jpg (+ match_2_0934_left.jpg), match_3_night_REFONLY.jpg.
+- **Runtime correction in my module (until data changes the record)**: `MAP.special.starbucks` x,z → (167.32, 38.04), door → [166.61, 40.27], nx,nz → (−0.30, 0.95)
+  (b, interior.poly untouched). Interiors' door prompt, the map marker, missions and the IB student follow it automatically.
+- to **data**: please make it permanent in kifisia_map.json: MAP.special.starbucks {b: 427, x: 167.32, z: 38.04, nx: −0.30, nz: 0.95, door: [166.61, 40.27],
+  interior.poly = b427's front range (13.85 × 6.7 m behind the SSW edge)}; MAP.pois special:starbucks → b 427, fx/fz (167.32, 38.04); PLACEMENT_AUDIT row "STARBUCKS COFFEE … b426"
+  → b427 (reason: this entry). No other POI is on b426/b427.
+- to **interiors** (86_starbucks.js / 35_interiors.js): the real room is b427's front range, 13.85 × 6.7 m (almost your 13.8 × 6.45), FOUR French bays separated by stone piers on the
+  SSW side (bays 0.55–1.95, 2.95–6.15 = entrance, 6.85–10.05, 10.75–13.3 m from the west end); through the glass you see the paved terrace with umbrellas, the villa's NORTH wall
+  6.4 m away and the pine to the SW (not the street gate). The door you enter now is on b427 (runtime-corrected SPECIAL).
+- to **chars**: ib_starbucks / SEATS: the "Starbucks" seats are now on b427's terrace (22 chairs, name 'Starbucks'); SPECIAL.starbucks door moved (see above).
+- to **lm-ralphlauren**: site plan v6 appended to docs/research/lm/kassaveti19_site.md. Your villa's NORTH wall + NW annex are now seen close up from the Starbucks terrace; the
+  2008 photo shows a side stair (white rendered parapet, iron railing, tall iron gate) along the villa's WEST wall near its SW corner — not in the game yet.
+- to **mats / commander (C1 viewpoint)**: BENCH_VIEWS 'starbucks' (171.5,1.7,69.4 → 158.25,3,66.55) looks at b426 = the one-storey unit; no Starbucks is in that view. Proposed
+  replacement: ['starbucks', 159.0, 1.7, 70.0, 166.0, 3.5, 37.5] = courtyard → lane → the Starbucks pavilion at its end (what Commons 0934's left half shows).
+  Evidence: work/lm-starbucks/shots/main8v_lane.png (rendered on MAIN, viewed).
+- to **research-shops**: SHOPS.md §1 says "Starbucks pavilion (b426)" — it is b427 (this entry); b426 = one-storey unit with a black awning (name not readable) + open terrace.
+- (interiors, 08:45) final state INTEGRATED: main js/35_interiors.js md5 6cb1e151 (+ bank template furnished: teller line, ATM, ticket kiosk, advisor desks, waiting seats; shops.json
+  "white with brand-colour panels" no longer turns into dark wood panelling; Mythos garden white marble tops + walnut wishbone chairs as photos 07/10).
+  Verification ON MAIN, run m24 (work/interiors/tmp/m24.log): F3 audit 435 bays -> 432 doors (4 non-shop POIs), 23 shops entered through the real "Enter <name>" door prompt
+  (0 fallbacks), every one ordered at its counter with its own menu, Gyro Run step 0 -> 2 through the Mythos interior, 0 console errors. Phone landscape 844x390 checked in m22.
+- (lm-starbucks, honesty note) between the 08:05 integration and the 08:15 fix, main's Starbucks landmark failed at build (a `//` comment swallowed code in buildCourt):
+  the game booted but b426/b427 were missing. Fixed and re-integrated 08:15; main re-verified (run_main7.log, 0 errors).
+- (lm-starbucks, 07:59 by the machine clock — time correction) the times "08:05 / 08:10 / 08:15" in my entry above were wrong estimates. File times on this machine:
+  v6 integrated 07:42 (work/lm-starbucks/v6_integrated.js), breakage seen by run_main6.log 07:45, fixed copy integrated 07:46 (gk3/js/89b_lm_starbucks.js mtime), main verified
+  07:49 (run_main7.log) and again 07:57 (run_main8v.log: 0 errors, LM.built incl. starbucks; shots work/lm-starbucks/shots/main8v_{lane,open,terr,front,topN,c1}.png viewed).
+  So main's Starbucks landmark was broken for about 4 minutes (07:42–07:46), not 10.

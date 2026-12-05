@@ -4,7 +4,7 @@ Owner: agent `mats`. Files: `gk3/js/10_atlas.js` (materials), `gk3/js/82_sky.js`
 `gk3/tex/**` (texture sheets), `tools/tex/**` (pipeline + test runner). Status line at the end ("Verified / known gaps") is kept honest.
 
 ## 0. MASTER_CHECKLIST C1 — "it must look like a video" (status, how to check it yourself)
-**Current state (2026-12-05):** all of the below is in MAIN. Screens of the six viewpoints: `work/mats/shots/s2_*.png` (High preset, desktop default) and
+**Current state (2026-12-05 07:25):** all of the below is in MAIN. Latest sheets: `docs/img/mats/c1_h1.jpg` (High, the six viewpoints + sky up, golden hour, dusk, night), `docs/img/mats/c1_p3.jpg` (phone preset, 390×844), `docs/img/mats/c1_g2.jpg` (contrast grade). Older screens of the six viewpoints: `work/mats/shots/s2_*.png` (High preset, desktop default) and
 `t2_*.png` (Medium); A/B evidence of the tone curve `t1_kassaveti{A,,T}.png`, `t1_junction{A,}.png`; SSAO on/off/debug `s1_junction{,N,D}.png`, `s2_kassavetiD.png`; ground wear `w3_kasDown.png`; wet ground `w3_*Wet*.png` (incl. golden hour and night).
 **The six checklist viewpoints** (camera height 1.7 m above the ground; numbers are world metres; the same list is in `BENCH_VIEWS` in `82_sky.js`
 and in `work/mats/tmp/viewsV2.json` for `tools/tex/mshot.js`):
@@ -41,6 +41,11 @@ This team has no phone or GPU desktop (the harness renders on the CPU at ~0.2 fp
 | **wet ground after rain** (2026-12-05) | `SETTINGS.wet = 0…1` (or the URL `?wet=1`, kept in `SKY.wet`; always 0 indoors): porous ground darkens, a water film makes it glossy (sharp sun glint, blurred reflection of the street: soft roof line of the virtual facades, sky above, the dark canopy under tree crowns), water stands in hollows and along kerbs and wall bases (flat mirror normal, sharper reflection); ground under roofs, balconies and canopies stays dry (height field); at night lamps and shop windows make glossy pools. Dry is the default (Athens is dry most days); the menu owner can offer it as a weather option | `10_atlas.js` (`U.wet`), `82_sky.js` |
 | **olive foliage, dark crown interiors** (2026-12-05) | measured on the reference photos (ref/r08, r12, r13, r16, r19): foliage saturation 0.20–0.31, crown interiors sRGB 15–25; the game had 0.44–0.53 (grass-green). Every leaf card (`MAT.leaf`) is now desaturated in the shader (mix 0.66 toward its luminance; 0.26–0.32 measured after, runs f1/f2), the height-field crown-interior occlusion is stronger (0.8 at 2.8 m under the crown top) and the light bounced from the sunlit ground is occluded inside crowns | `10_atlas.js` `GK_LEAF` |
 | no repeating crack (2026-12-05) | `T.asphP` (older side-street asphalt, patch decals) had a wide black crack that repeated every 3 m; `tools/tex/build_layers.py` now has a `FIX` table: a band of a photo is replaced by clean ground from the same photo (colour and normal, still tileable). Shots `a1_spawn.png` vs `w1_spawn.png` | `tools/tex/build_layers.py`, `tex/` |
+| **photographic sky** (2026-12-05) | the procedural fbm clouds were the most "CG" thing in every view: the dome now composites a **real cloud layer** — fair-weather cumulus extracted from a Poly Haven pure-sky HDRI (`tools/tex/skyclouds.py`: local clear-sky reference → density R, cloud shade G, stored as a 2048² fisheye `tex/sky0.jpg`, 0.54 MB) — over the time-of-day sky. Lit by the same keyframes (white by day, pink/orange at sunset, dark with a faint city glow at night), silver lining round the sun, far clouds fade into the haze, the photo's sun side always faces the game sun, a ragged clear zone keeps the sun disc uncovered (there are no cloud shadows on the ground), slow drift. Coverage `SETTINGS.clouds` / URL `?clouds=0..1` (default `SKY.cov` 0.55; 0 = clear sky). Zenith blue desaturated (was sRGB ≈ 36,92,199). Falls back to the old procedural clouds if the image is missing. Shots `k2_skyUp`, `k2_sunset`, `k2_skyN` | `82_sky.js`, `tex/sky0.jpg` |
+| **red sidewalks photographic** (2026-12-05) | streets' painted `redtile` (Kassaveti, Kifisias, Kolokotroni, Platanos square: flat salmon) now shows the photo layer **`redSlab`** (weathered terracotta cement tiles, ~30 cm, Poly Haven terracotta_floor_tiles) through `PHOTO_SUB` (§4); new layer **`redPav`** (terracotta clay pavers in stretcher bond, ~27 × 13 cm, Poly Haven brick_pavement_04 — Kolokotroni r18, Kassaveti r16) is available for streets to use where the paving is pavers, not tiles. Shots `k2_platanos`, `k2_gold` | `10_atlas.js`, `tools/tex/build_layers.py`, `tex/` |
+| **plane-tree bark** (2026-12-05) | `T.bark` (all plane trees) showed the sycamore photo squeezed into ~0.6 m and low contrast, so trunks read as smooth beige tubes; now contrast 1.45 and the photo covers ~1.2 m round × 1.6 m along the trunk: the cream / olive / grey camouflage patches of the real Kifisia planes are visible. Shot `k5_trunk` | `10_atlas.js` (`P('bark',[.92,.81])`), `tools/tex/build_layers.py` |
+| leaf cards edge-on (2026-12-05) | `MAT.leaf`: cards seen nearly edge-on (face normal from screen derivatives) lose up to 58 % of their alpha, so crowns break up into leaves instead of flat streaks / straight polygon edges (subtle; conifer cones built from opaque geometry are not affected — note to streets/lm-park in ORDERS_DONE) | `10_atlas.js` GK_LEAF `gkEdge` |
+| **contrast like a photo** (2026-12-05) | measured on the lower half of the frames (ground + facades, sky excluded): photos of Kifisia p5 0.06–0.09, RMS contrast 0.19–0.26; the game p5 0.14–0.22, RMS 0.13–0.17 = flat, lifted blacks. The post composite now applies `BL.grade = [0.93, 0.35, 1.03]` (saturation, S-curve, gain) by default; the S-curve eases off by 60 % at night (40 % indoors) so dark streets stay readable. A/B `g1_*V0` vs `g1_*V1` (V2 = less ambient + more exposure was worse); result `docs/img/mats/c1_g2.jpg` (RMS 0.17–0.23). Medium and High (the post pass is off on Low). `BL.grade=[1,0,1]` in the console restores the old look | `82_sky.js` |
 
 **Not proven here:** frame rates on a real phone/desktop GPU (the harness renders on the CPU). Use `#bench` on a device; the auto preset steps effects down if a phone stays below 30 fps.
 
@@ -111,6 +116,9 @@ Rows named `*_m` are the `TM.*` twins (listed for completeness; use them as `TM.
 | 11 | tactile | photo | generated: yellow blister paving on PH concrete_pavement | 0.8 | 1.2 | tactile | 0.03/12 |  |
 | 12 | platf | photo | PH concrete_tiles_02 | 1.825 | 2.01 | platf | 0.03/16 | macro 0.35 |
 | 13 | ballast | photo | PH river_small_rocks | 1.5 | 3.24 | ballast | 0.03/10 | macro 0.35 |
+| new | redSlab | photo | PH terracotta_floor_tiles (salmon terracotta tiles ~30 cm) | 2.7 | 1 | redSlab | 0.03/14 | macro 0.4; also the picture of streets' `redtile` (PHOTO_SUB) |
+| — | bark | photo | PH japanese_sycamore (con 1.45) | 1.1 (squeezed 1.1 × 2.2) | rep [.92,.81]: ~1.2 m round × 1.6 m along with the trees' barkRep | — | 0.015/6 | changed 2026-12-05 (see §0) |
+| new | redPav | photo | PH brick_pavement_04 (terracotta clay pavers, stretcher bond) | 1.9 | 1 | redPav | 0.03/14 | macro 0.4 |
 | 14 | water | photo | generated | 3 | 6 | water | 0.08/200 | reflective 0.85 |
 | 15 | pool | photo | generated | 1.5 | 3 | pool | 0.08/160 | reflective 0.45 |
 | 16 | plaster | photo | PH white_stucco | 2 | 3 | plaster | 0.02/8 | macro 0.3 |
@@ -251,6 +259,9 @@ Options: `rep` (number or `[u,v]`: texture repeats per caller UV unit, default 1
 `refl` (mirror-like sky reflection 0..1: polished stone .05, water .5–.85) · `glass` (reflectivity of the masked area, 1 = window glass) · `glassDark` (how much the masked area
 is darkened by day, 0..1) · `glowK` (night emission of the masked area × the vertex `glow`, default 1.7) · `macro` (large-scale tint variation 0..1 that hides tiling) ·
 `transl` (leaf back-lighting) · `flow` (uv drift for water) · `vc` (0..1, default 1: how much of the vertex colour's HUE is applied — its brightness always is; foliage, hedges and grass use .3 so the photo keeps its natural green while callers can still darken/lighten per vertex) · `alias`, `src`, `photo`, `needs` as above.
+- **Photo substitutes** (`PHOTO_SUB` in `10_atlas.js`): a painted tile registered by another module can be shown with a photographic layer instead, keeping its name, ids, UVs and
+  callers. Now: `redtile` (20_ground.js) → `redSlab` at 2.7 m per repeat (= 9 tiles of 30 cm, the painter's tile size). The owner can keep the painting with
+  `defTile(name, painter, {…, keepPaint:true})`; if the photo is missing from `tex/manifest.json` the painting is used automatically.
 - `paint(tileId, painter, cut)` (legacy) replaces the painter of an existing tile. `texSrc(name)` returns the canvas of a photo layer (only for names listed in some tile's `needs`).
 - **After boot**: `defTile()` on an existing painted tile repaints and re-uploads just that layer (cheap, with its own mip chain) — use this for content that changes
   (a menu board per shop). A brand-new painted/image tile registered after boot takes one of `TEX.spare` (= 4) spare layers; when they are used up it falls back to plain
@@ -291,7 +302,7 @@ with a Fresnel term) → street-lamp/shop light from the light map at night → 
   `sunV` = direction to the sun, `lightV` = direction to the current key light (sun or moon), `SKY.elev` (deg), `SKY.night` (0 day … 1 night; lamps and windows come on
   as it rises — the same value is `U.night.value`).
 - Everything is keyed on the sun's elevation (table `KEY` in `82_sky.js`: sky zenith/horizon colours, sun colour/intensity, hemisphere light, exposure). Tone mapping is the photographic curve of §0 (CustomToneMapping), not ACES.
-- The sky is a dome shader (gradient, sun disc and glow, drifting clouds, stars and moon at night, the hazy ridges of Penteli and Parnitha on the horizon). Its horizon colour
+- The sky is a dome shader (gradient, sun disc and glow, **photographic clouds** from `tex/sky0.jpg` — see §0; coverage `SETTINGS.clouds` / `?clouds=` / `SKY.cov` —, stars and moon at night, the hazy ridges of Penteli and Parnitha on the horizon). Its horizon colour
   is exactly the fog colour, so distance fades into the sky. Fog: `scene.fog` near = 0.6 × `Q.dist`, far = `Q.dist` − 8; towards the sun the haze takes the warm horizon colour.
 - **Night light map** — a top-down texture of lamp light sampled by the world material, so lamps really light the pavement, walls and trees around them with no
   real-time lights. Register lights while building: `addLight(x, z, radiusM, kind, strength)` — kind 0 = warm street lamp, 1 = white light (shop windows, floodlights, kiosks).
@@ -311,7 +322,9 @@ with a Fresnel term) → street-lamp/shop light from the light map at night → 
 | high (desktop default) | 1.5 | 512² (budget 320 MB) | 512² | 2 × 2048² | 320 m | on | 245 MB measured |
 (2026-12-05: 163 colour layers — every module registers its own painted layers — and 41 normal layers; the layer size steps 512→448→384→320→256 until the preset's
 `texMB` budget fits. High adds SSAO and the 1024² height field.) Changing the preset in the pause menu rebuilds the arrays in the background (`texQuality()`, called by `applyQuality()`).
-`SETTINGS.aa=false` (localStorage `gk2_settings`) turns multisampling off. Download size of `gk3/tex/`: 8.2 MB (3 colour sheets .webp, 1 alpha sheet, 3 normal sheets .jpg, manifest).
+`SETTINGS.aa=false` (localStorage `gk2_settings`) turns multisampling off. Download size of `gk3/tex/`: 8.4 MB of material sheets (4 colour sheets .webp, 1 alpha sheet, 3 normal sheets .jpg, manifest)
++ the sky cloud map: `sky0.jpg` 2048² (0.53 MB, desktop medium/high) or `sky0m.jpg` 1024² (0.2 MB, phones and Low) — only one is downloaded; on the GPU it is a 2-channel
+RG8 texture with mips: 11 MB (2048²) / 2.8 MB (1024²).
 Texture loading at boot: decode 7 images, upload 80 layers, yielding to the page between layers; progress is reported through `setLoad()`.
 
 ## 9. Pipeline (`tools/tex/`)

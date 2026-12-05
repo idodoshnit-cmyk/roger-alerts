@@ -171,3 +171,25 @@
 - 03:57 **INTEGRATED tex/** (asphP crack removed; a1 shots OK, 0 errors). MATERIALS.md rows + ORDERS_DONE note.
 - 04:00 notes to interiors (shop interiors too bright from the street, no reflective glass) and streets (Kassaveti east clay pavers) in ORDERS_DONE; MATERIALS.md §11 updated.
   State: main == copy for js/10_atlas.js, js/82_sky.js, js/00_core.js, tex/. NEXT ideas: leaf edge-on haze (fade by |N.V|), softer High shadow filter, clay-paver layer if asked.
+
+## Resume log (13th process, Dec 5 06:40)
+- State: main == copy (10_atlas, 82_sky, 00_core, tex). No new orders for mats since Dec 4 22:00 (C1). No critic report on C1 yet.
+- Looked at c1_m3 sheet (docs/img/mats/c1_m3.jpg) vs refs: biggest CG cue in my area = procedural fbm sky clouds + saturated sky. Plan:
+  (1) photographic cloud layer from a Poly Haven *_puresky HDRI (tools/tex/skyclouds.py -> gk3/tex/sky0.jpg, fisheye R=density G=shade), lit per time of day in SKY_FS; fallback fbm.
+  (2) flat-colour surfaces at the 6 viewpoints (Platanos red paving, tactile) -> find tiles, add detail. (3) docs + integrate after each.
+- 06:55 WRITTEN (copy): photo cloud layer (SKYU.uCloudTex/uCT/uCloudRot/uCov, SKY.cov 0.55, SETTINGS.clouds / ?clouds=), tex/sky0.jpg from tools/tex/skyclouds.py (kloofendal_48d). Run k1 (tmp/viewsK1.json, shots k1_*) started.
+- 07:00 k1 OK (no errors): photo clouds look real but soft at 1024 -> sky0.jpg now 2048 (from 4k HDR, 541 KB); zenith desaturated (KEY.zen e>=4). NEW layers redSlab (terracotta_floor_tiles) + redPav (brick_pavement_04) in build_layers.py; PHOTO_SUB in 10_atlas.js turns streets' painted 'redtile' into redSlab (opt-out keepPaint, auto-revert if photo missing). tex rebuilt (tmp/texout4, 50 colour/43 normal layers, 8.4 MB + sky 0.54 MB). Run k2 (tmp/viewsK2.json).
+- 06:55 k2 OK (no errors; shots k2_*: sunset clouds pink-lit, skyUp sharp, Platanos red tiles photographic). **INTEGRATED v13** (from snap/gk3): photo cloud layer + tex/sky0.jpg (2048), zenith desaturated, redSlab/redPav layers + PHOTO_SUB redtile->redSlab, tex/ rebuilt. CREDITS appended (sky HDRI, terracotta_floor_tiles, brick_pavement_04).
+  Copy has UNTESTED: leaf edge-on fade (GK_LEAF gkEdge in GK_FMAP), clear zone round the sun disc in the cloud layer. Next run k3.
+- 06:59 k3 OK (0 errors): leaf edge fade subtle, harmless; sun clear-zone looked like a round lens hole in a big cloud -> SKY.cloudOff=0.89 puts the sun on the clearest meridian of the photo (density .12 vs .43), smaller softer hole, drift = small oscillation. Run k4 (tmp/viewsK4.json).
+- 07:02 k4 OK (0 errors): sun now in clear sky; but the photo-sun inpaint left an elliptical ring -> skyclouds.py fill rewritten (fine-to-coarse normalized conv., ragged clear fill). Plane bark: build_layers bark con 1.45 sat .95, P('bark') rep [.92,.81] (photo covers ~1.2x1.6 m of trunk: visible camouflage patches). tex rebuilt (tmp/texout5). Run k5.
+- 07:05 k5 OK (0 errors): sun area clean, plane trunks show camouflage bark. **INTEGRATED v14**: leaf edge-on fade, SKY.cloudOff + soft sun clear zone, new sky0.jpg (clean inpaint), bark regrade+rescale, tex rebuilt.
+- 07:11 g1 A/B (contrast): game p5 .14-.22 / rms .13-.17 vs photos p5 .06-.09 / rms .19-.26 -> post grade S .35 gain 1.03 sat .93 (BL.grade default; S eased at night). Lower hemi+higher expo (V2) made it worse. Run g2 (C1 views + gold/dusk/night).
+- 07:15 g2 OK (0 errors; C1 sheet docs/img/mats/c1_g2.jpg, rms contrast .17-.23 now). **INTEGRATED v15** (82_sky.js: default post grade [.93,.35,1.03], S eased at night). Copy has UNTESTED: RG8 cloud texture + tex/sky0m.jpg (1024) for phones/low.
+- 07:20 p3 (copy, phone flag, 390x844): RG8 cloud map from tex/sky0m.jpg (1024) renders (skyUp, Platanos, sunset clouds), 0 errors; 320² layers, 174 layers, 97.8 MB.
+- 07:23 h1 (copy, High 900x420, C1 views + skyUp/gold/dusk/night): RG8 2048 path renders, 0 errors; 512² layers 260.7 MB, 134-305 calls, 0.85-1.25 M tris. Sheets docs/img/mats/c1_h1.jpg, c1_p3.jpg.
+- 07:24 **INTEGRATED v16** (82_sky.js + tex/sky0m.jpg): cloud map is RG8 (11 MB -> was RGBA 22 MB at 2048²), phones/Low load the 1024² map (2.8 MB GPU, 0.2 MB download). MAIN phone check m4 running.
+- 07:27 MAIN m4 (phone, 390x844): clouds from sky0m.jpg render, 0 errors. Seen in m4/p2 (also before v14, so not the edge fade): pale see-through SQUARE leaf cards + straight
+  card borders on crowns (cards are windows into a tileable foliage photo; deep mips = dithered uniform square). WRITTEN (copy, untested): GB.build() tags leaf-card corners
+  (attribute aCard, only on geometries with leaf tiles, GB.card[] set by 10_atlas for leaves/leafPine/leafCypress/leafOlive/leafOrange, not palm), GK_LEAF clump mask
+  (rounded-square + noise outline) multiplies the cut alpha. Runs p4 (phone A/B vs m4) + l1 (High, crownUp/trunk/kassaveti/platanos/alsos).

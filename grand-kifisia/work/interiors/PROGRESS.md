@@ -80,3 +80,27 @@ Old first draft (not used any more, kept for reference): work/interiors/old/35_i
   Test m16 (snap/m16, plan16 = 8 Starbucks views + order) queued. NOT integrated yet.
 - [05/12 03:58 resume] m16 looked OK (new Starbucks: herringbone oak, cream plaster, oak joists, bar+pastry case+3 menu boards, French doors, stair, green banquette, IB student w/ laptop, order OK, 0 errors).
   INTEGRATED m16 build into main (35_interiors.js md5 8c7fd1e0). NEXT: main smoke test (main changed a lot: 00_core, 10_atlas, 82_sky...), then F1 polish vs references, F2 Mythos side-by-side, F3.
+- [05/12 06:40 resume] m17 (03:58, copy with new plant()/leaf()/bamboo() = NOT in main yet) was cut off after 8 shops. Its generic-shop failures ("door lbl null", stale Sephora menu)
+  were a TEST artifact: Sephora order failed (money 14 < 24) -> sheet stayed logically open (running=false) and the test only hid #sheet. walk.js now calls closeSheet() and tops money up to 300.
+  Synced copy from main (13 files), Starbucks floor/communal table less orange (#97734f/#94704a). m18 (snap/m18: gyro mission + Starbucks 5 views + Mythos 8 views + 23 shops via the real door + F3 audit) running.
+  NEXT: look at m18 -> integrate (plants/bamboo/floor) -> F1/F2 side-by-sides -> F3 audit doc.
+- [07:05] m18 (snap m18, 04:00 plants/bamboo): gyro mission OK through the interior (Enter Mythos Plus at the door -> Order at the counter -> 'Pork gyro pita' Mission -> step 2);
+  F3 audit: 435 bays, 432 doors, only 4 'building' POIs without a door (3 churches + police station, not shops); 23 shops entered via the REAL door prompt "Enter <name>" + ordered with their own menu, 0 errors.
+  (Starbucks shots in m18 spoilt by the gyro 'mission failed' card: gyro must run LAST in a plan.) New since m18: bar pendants = black domes, bamboo leaves droop, shelves fuller,
+  category menus beat shops.json 'inferred' placeholder lists (bag/florist/e-cig/sports/...), florist = flower buckets + plants, cinema/theatre -> gallery (lobby) template.
+  Commons references for F1 saved: docs/research/img/lm/starbucks_interior/ref_*.jpg (CC BY-SA / CC BY). m19 running (snap m19).
+- [07:20] m19 (snap m19) OK, 0 errors: door prompts for all, Aladin now sells bags, Florist flowers menu + buckets, Cinemax -> lobby template + cinema menu, AB shelves fuller, bamboo droops (reads as bamboo),
+  Starbucks bar domes; gyro mission OK (step 0 -> 2). After m19: Mythos tris 62.8k -> bamboo node rings cut (2 per culm), garden floor/roof/posts tuned to photos 07/08 (honey floor, salmon canvas),
+  interior glass darkens at night. INTEGRATED into main 07:20 (35_interiors.js md5 4ff35f75). m20 = verification ON MAIN (Mythos 8 views day/night, Starbucks 6 views, PAUL/KFC/Sephora, 4 shops, gyro last) running.
+  NEXT: side-by-sides F1 (docs/research/img/lm/starbucks_interior/sbs_*.jpg) + F2 refresh (mythos_interior/*), ORDERS_DONE entry, INTERIORS.md update.
+- [07:45] m20 ON MAIN (4ff35f75): Mythos/Starbucks/PAUL/KFC/Sephora + florist/cinema/pharmacy/jewellery via the door + order OK, gyro mission OK, 0 errors.
+  Side-by-sides regenerated: docs/research/img/lm/mythos_interior/* (F2), NEW docs/research/img/lm/starbucks_interior/sbs_*.jpg (F1). INTERIORS.md, ORDERS_DONE, CREDITS updated.
+  In copy, NOT integrated yet: cinema lobby (film posters + popcorn), florist buckets denser, painted bamboo screen behind Mythos glazing, courtyard veil lighter, glass opacity 0.14. m21 (snap m21) running.
+- [07:55] m21 (snap m21) 0 errors: painted bamboo screen behind the Mythos glazing (garden now reads like photos 07/08), cinema lobby posters + popcorn, florist, Starbucks courtyard clearer,
+  exits put the player on the street with the world visible (m21_mythos_out / m21_starbucks_out). INTEGRATED into main 07:55 (35_interiors.js md5 8b2e2dce).
+  NEXT (if budget): Starbucks first-floor gallery; generic templates polish (bank/jewellery dark wood walls look heavy); F2 side-by-sides refresh from the new build.
+- [08:05] copy: bank walls white (shops.json 'white with brand-colour panels' was mapped to wood panelling), Mythos garden marble tops + walnut wishbone chairs. m22 (snap m22, PHONE 844x390) running.
+- [08:15] bank template furnished (brand band, ATM, ticket kiosk, advisor desks, waiting row). m23 (snap m23) running; m22 (phone 844x390) OK 0 errors.
+- [08:25] INTEGRATED main 6cb1e151 (bank furnished + band, Mythos marble/walnut, bank wall mapping). m24 = final verification ON MAIN (F3 audit + 6 specials + 17 shops + gyro) running.
+- [08:45] m24 ON MAIN (6cb1e151): F3 audit 432/435 (4 non-shops), 23 shops via the real door (0 fallbacks) + order OK, gyro OK, 0 errors. ORDERS_DONE + INTERIORS.md updated.
+  Known small gap: bank brand band takes the shops.json palette's mid colour (grey) instead of the brand blue. NEXT: Starbucks gallery floor; more generic-template polish.

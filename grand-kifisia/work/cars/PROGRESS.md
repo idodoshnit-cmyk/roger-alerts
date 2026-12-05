@@ -56,3 +56,9 @@
   unstick/despawn after 5 s, never spawn in view/<40 m/in junctions, 5-min soak log) + E3 (>=4 exotics). Main unchanged for my files since 21 Nov.
   Copy: 70_vehicles s6 work unintegrated; exp/js/70_vehicles.js (lean ends) never viewed. PLAN: sync copy -> E2 traffic rewrite + soak tool -> E1 driving assists
   (road-follow assist, auto-brake before walls, analog pedals) + drive-loop test -> integrate each -> then vehicle models (exp) after a viewer check.
+
+## QA-GATE round 1 (implementer, 2026-12-05)
+- [start] Read SPEC docs/qa/drive_SPEC.md + QA problem list. Synced copy from main (syncwork, owned 70/72/76). Copy base: 70_vehicles.js = MAIN
+  (s6/s7 visual work kept aside in work/cars/bak_r1/70_vehicles.copy_s7.js, not adopted this round: needs a viewer check), 72_driving.js = MAIN (to be rewritten),
+  76_traffic.js = v2 (work/cars/bak_r1/76_traffic.v2.js) + deadlock fixes to come. Plan: all in-car input/pad/camera/HUD from 72_driving.js
+  (capture-phase listeners, injected CSS, updateCamera wrap) so 90_main.js / index.html / 80_player.js need NO edit.

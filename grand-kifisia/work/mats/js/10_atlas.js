@@ -30,10 +30,13 @@ const TEX={ready:false,size:0,nsize:0,layers:0,nlayers:0,bytes:0,spare:4,free:[]
      opts.glass (reflectivity of the masked area) opts.glassDark (how much the masked area is darkened by day) opts.glowK (night emission)
      opts.macro (large-scale tint variation 0..1) opts.transl (leaf back-lighting) opts.flow (uv drift, water)
      opts.vc (0..1, default 1: how much of the vertex colour's HUE is applied; its brightness always is. Foliage and grass use 0.3 so the photo keeps its natural green) */
-function defTile(name,painter,o){o=o||{};let id=T[name];if(id===undefined){id=T[name]=_nextTile++;if(id>255)throw new Error('too many material tiles')}
+/* photographic substitutes for painted tiles registered by other modules: the tile keeps its name, UVs and callers, only the picture becomes a photo
+   (opt out with {keepPaint:true}; reverted automatically if the photo is missing from tex/manifest.json). rep = 1 m caller unit / metres of the photo. */
+const PHOTO_SUB={redtile:{photo:'redSlab',nrm:'redSlab',rep:1/2.7,nrmRep:1,nrmK:1,macro:.4,spec:.03,shin:14}};
+function defTile(name,painter,o){o=o||{};if(painter&&PHOTO_SUB[name]&&!o.keepPaint){const orig={painter,o};o=Object.assign({},o,PHOTO_SUB[name]);painter=null;o._orig=orig}let id=T[name];if(id===undefined){id=T[name]=_nextTile++;if(id>255)throw new Error('too many material tiles')}
   const rep=o.rep===undefined?[1,1]:(typeof o.rep==='number'?[o.rep,o.rep]:o.rep);
   const d={id,name,painter:painter||null,photo:o.photo||null,alias:o.alias||null,src:o.src||null,cut:!!o.cut,rep,nrm:o.nrm===undefined?null:o.nrm,nrmRep:o.nrmRep||1,nrmK:o.nrmK===undefined?1:o.nrmK,
-    spec:o.spec===undefined?0.03:o.spec,shin:o.shin||12,refl:o.refl||0,glass:o.glass||0,glassDark:o.glassDark||0,glowK:o.glowK===undefined?1.7:o.glowK,macro:o.macro||0,transl:o.transl||0,flow:o.flow||0,vc:o.vc===undefined?1:o.vc,metric:!!o.metric,layer:-1,nlayer:-1};
+    orig:o._orig||null,spec:o.spec===undefined?0.03:o.spec,shin:o.shin||12,refl:o.refl||0,glass:o.glass||0,glassDark:o.glassDark||0,glowK:o.glowK===undefined?1.7:o.glowK,macro:o.macro||0,transl:o.transl||0,flow:o.flow||0,vc:o.vc===undefined?1:o.vc,metric:!!o.metric,layer:-1,nlayer:-1};
   if(o.needs)for(const n of o.needs)TEX.keep.add(n);
   const old=TILE[id];TILE[id]=d;
   if(TEX.ready){// registered (or replaced) after the array was built: reuse the tile's own layer, or take one of the spare layers
@@ -96,6 +99,7 @@ const facadeBg=(g,S)=>{pBg(g,'plaster',S,null,0.8);pWeather(g,S)};
   P('pavers',1.15,{spec:.03,shin:14,macro:.4});P('brick',1,{spec:.03,shin:14,macro:.4});P('marble',1.25,{spec:.05,shin:46,refl:.05,macro:.3});
   P('slabs',1.6,{spec:.03,shin:14,macro:.4});P('platf',1.1,{spec:.03,shin:16,macro:.35});P('gravel',1.1,{spec:.02,shin:8,macro:.4});P('parkG',1.2,{spec:.02,shin:8,macro:.45});
   P('soil',1.19,{spec:.02,shin:6,macro:.5});P('grass',2,{spec:.02,shin:6,macro:.7,vc:.3});P('dryG',3,{spec:.02,shin:6,macro:.6,vc:.3});P('ballast',2.16,{spec:.03,shin:10,macro:.35});
+  P('redSlab',1/2.7,{spec:.03,shin:14,macro:.4});P('redPav',1/1.9,{spec:.03,shin:14,macro:.4});/* 1 m caller unit (TM.* metric twins work too) */
   P('curb',[1.5,2],{spec:.04,shin:24});P('tactile',[1.5,1.5],{spec:.03,shin:12});
   P('pool',2,{spec:.08,shin:160,refl:.45,flow:1,nrmK:.7});P('water',2,{spec:.08,shin:200,refl:.85,flow:.6,nrmK:.8});
   /* --- photographic walls and roofs --- */
@@ -104,9 +108,11 @@ const facadeBg=(g,S)=>{pBg(g,'plaster',S,null,0.8);pWeather(g,S)};
   P('marbleW',1.5,{spec:.05,shin:50,refl:.04,macro:.2});P('karystos',1,{spec:.04,shin:24,macro:.3});P('timber',1,{spec:.04,shin:20,macro:.15});P('tiles',.8,{spec:.035,shin:16,macro:.4});P('flatroof',1.67,{spec:.02,shin:8,macro:.5});
   /* --- wood, metal (light tint carriers: callers multiply their own colour), bark, foliage --- */
   P('wood',.67,{spec:.03,shin:14});P('metal',1,{spec:.12,shin:36,refl:.03,nrmK:.5});P('metalL',1,{spec:.2,shin:42,refl:.06,nrmK:.5});P('canopy',[2,1],{spec:.08,shin:30});P('shutterM',1,{spec:.1,shin:30});
-  P('bark',[1.6667,1.5],{spec:.015,shin:6});P('barkPine',[.8333,.8],{spec:.015,shin:6});P('barkDark',[1.6667,1.5],{spec:.015,shin:6});P('barkPalm',[.8333,1],{spec:.015,shin:6});
+  P('bark',[.92,.81],{spec:.015,shin:6});/* plane bark: photo covers ~1.2 m round x 1.6 m along the trunk (patches 10-25 cm as on the Kifisia planes) */P('barkPine',[.8333,.8],{spec:.015,shin:6});P('barkDark',[1.6667,1.5],{spec:.015,shin:6});P('barkPalm',[.8333,1],{spec:.015,shin:6});
   P('hedge',1,{spec:.02,shin:10,macro:.35,nrmK:.8,vc:.3});P('orangeF',1,{spec:.02,shin:10,macro:.3,nrmK:.8,vc:.3});
   for(const n of['leaves','leafPine','leafCypress','leafOlive','leafOrange','leafPalm'])defTile(n,null,{photo:n,cut:true,spec:.02,shin:14,transl:.55,vc:.3});
+  /* foliage cards get a ragged clump outline in GK_LEAF (GB.build() tags their corners); palm fronds are shaped by their geometry and keep the full card */
+  if(GB.card)for(const n of['leaves','leafPine','leafCypress','leafOlive','leafOrange'])GB.card[T[n]]=1;
   defTile('noise',null,{photo:'noise'});
   for(const d of TILE.slice())if(d&&d.photo&&d.name!=='noise')TM[d.name]=defTile(d.name+'_m',null,Object.assign({},d,{photo:null,alias:d.name,metric:true}));
   /* --- aliases --- */
@@ -242,6 +248,7 @@ async function loadTextures(cb){if(_texBusy)return _texBusy;_texBusy=(async()=>{
   const r=await fetch(TEXDIR+'manifest.json');if(!r.ok)throw new Error('materials manifest '+r.status);const man=await r.json(),CS=man.S;
   // layer numbering: photographic layers that some tile uses, then image layers, then procedural ones
   const where={};for(const kind of['colour','alpha','normal'])man[kind].forEach((sh,si)=>sh.l.forEach((n,i)=>{(where[n]=where[n]||{})[kind]=[si,i]}));
+  for(const d of TILE.slice())if(d&&d.orig&&d.photo&&!(where[d.photo]&&where[d.photo].colour))defTile(d.name,d.orig.painter,Object.assign({},d.orig.o,{keepPaint:true}));
   let nl=0;const photoL={},jobs=[];for(const d of TILE){if(!d||d.alias)continue;if(d.photo){if(!where[d.photo]||!where[d.photo].colour)throw new Error('material "'+d.photo+'" missing from manifest');if(photoL[d.photo]===undefined)photoL[d.photo]=nl++;d.layer=photoL[d.photo]}}
   for(const d of TILE){if(!d||d.alias||d.photo)continue;d.layer=nl++;d.own=true;jobs.push(d)}
   const used=nl,spare=TEX.spare|0;nl+=spare;
@@ -297,7 +304,10 @@ function paintAtlas(){/* kept for old callers: the atlas is now built by initMat
 /* ============================== WORLD MATERIAL ============================== */
 const GK_VPARS=`
 attribute vec4 aRect;attribute float aGlow;uniform highp sampler2D uLut;uniform float uTime;uniform vec3 uWind;
-varying vec4 vTuv;varying vec4 vP1;varying vec4 vP2;varying vec4 vP3;varying vec3 vWp;`;
+varying vec4 vTuv;varying vec4 vP1;varying vec4 vP2;varying vec4 vP3;varying vec3 vWp;
+#ifdef GK_LEAF
+attribute vec2 aCard;varying vec3 vCard;
+#endif`;
 const GK_VMAIN=`
 {int gkId=int(aRect.x*255.0+0.5);
  vec4 gk0=texelFetch(uLut,ivec2(0,gkId),0),gk1=texelFetch(uLut,ivec2(1,gkId),0),gk2=texelFetch(uLut,ivec2(2,gkId),0),gk3=texelFetch(uLut,ivec2(3,gkId),0);
@@ -307,7 +317,10 @@ const GK_VMAIN=`
  #ifdef USE_INSTANCING
  gkW=instanceMatrix*gkW;
  #endif
- vWp=(modelMatrix*gkW).xyz;}`;
+ vWp=(modelMatrix*gkW).xyz;}
+#ifdef GK_LEAF
+{vec2 gkC=abs(aCard*255.0-128.0);vCard=vec3(step(0.0,aCard*255.0-128.0),(gkC.x>63.5&&gkC.x<64.5&&gkC.y>63.5&&gkC.y<64.5)?1.0:0.0);}/* card corner (0/1, 0/1) and "is a tagged card" */
+#endif`;
 const GK_VWIND=`
 #ifdef USE_INSTANCING
 {// wind: the crown leans with slow gusts (more the higher above the trunk base) and every leaf card flutters a little; phase from the tree's position
@@ -328,6 +341,9 @@ uniform mediump sampler2DArray uNrm;
 uniform sampler2D uLamp;uniform vec4 uLampR;uniform vec2 uLampH;uniform vec3 uLampC;uniform vec3 uShopC;
 uniform float uNight;uniform float uNoiseL;uniform float uHaze;uniform vec3 uGlowC;uniform vec3 uSkyZ;uniform vec3 uSkyH;uniform vec3 uSkyG;uniform vec4 uFogSun;uniform vec2 uSunXZ;
 varying vec4 vTuv;varying vec4 vP1;varying vec4 vP2;varying vec4 vP3;varying vec3 vWp;
+#ifdef GK_LEAF
+varying vec3 vCard;
+#endif
 float gkSunVis=1.0;float gkAo=1.0;float gkFoot=0.0;
 uniform float uWet;float gkWr=0.0,gkPd=0.0;/* wet ground (U.wet 0..1): reflectance and puddle mask for the light terms */
 #ifdef GK_SSAO
@@ -380,8 +396,24 @@ vec4 texel=texture(uArr,vec3(vTuv.xy,floor(vTuv.w+0.5)));
  vec2 gkS=vec2(textureSize(uArr,0).xy);vec2 gkDx=dFdx(vTuv.xy)*gkS,gkDy=dFdy(vTuv.xy)*gkS;
  float gkLod=max(0.0,0.5*log2(max(dot(gkDx,gkDx),dot(gkDy,gkDy))+1e-8));
  float gm=0.0;
- float gkCa=1.0,gkFw=fwidth(texel.a);// derivative taken in uniform control flow
- if(vP3.w>1.5){float gkA=texel.a;
+ #ifdef GK_LEAF
+ /* a leaf card is a window into a tileable foliage photo: on its own it shows straight card borders and, once the mips have averaged the leaves away,
+    a flat see-through square. Tagged cards (vCard.z) get a ragged rounded clump outline: rounded-square distance from the card centre, edge broken up by noise */
+ vec2 gkCq=abs(vCard.xy*2.0-1.0);float gkCr=pow(pow(gkCq.x,3.0)+pow(gkCq.y,3.0),0.33333);
+ float gkCn=texture(uArr,vec3((vTuv.xy+vCard.xy*1.7)*0.31,uNoiseL)).g;
+ float gkM=mix(1.0,clamp((0.93+(gkCn-0.5)*0.6-gkCr)*6.0+0.5,0.0,1.0),vCard.z);
+ #else
+ float gkM=1.0;
+ #endif
+ float gkCa=1.0,gkFw=fwidth(texel.a*gkM);// derivative taken in uniform control flow
+ #ifdef GK_LEAF
+ /* leaf cards seen edge-on thin out instead of showing as flat streaks / straight polygon edges (face normal from screen derivatives) */
+ vec3 gkFn=cross(dFdx(vViewPosition),dFdy(vViewPosition));float gkNv=abs(dot(gkFn,vViewPosition))*inversesqrt(max(dot(gkFn,gkFn)*dot(vViewPosition,vViewPosition),1e-20));
+ float gkEdge=mix(0.42,1.0,smoothstep(0.06,0.42,gkNv));gkFw*=gkEdge;
+ #else
+ float gkEdge=1.0;
+ #endif
+ if(vP3.w>1.5){float gkA=texel.a*gkEdge*gkM;
  #ifdef GK_A2C
   /* alpha to coverage (MSAA on): the cut edge becomes a sharpened coverage ramp one pixel wide -> smooth leaves, railings and fences without blending */
   gkCa=clamp((gkA-0.5)/max(gkFw,1e-4)+0.5,0.0,1.0);if(gkCa<0.004)discard;
@@ -389,6 +421,9 @@ vec4 texel=texture(uArr,vec3(vTuv.xy,floor(vTuv.w+0.5)));
   if(gkA<0.5)discard;
  #endif
  }else gm=clamp((1.0-texel.a)*2.0,0.0,1.0);   // only tiles registered with cut:true are cut out; others keep their glass mask
+#ifdef GK_DBGL
+ vec3 gkDbg=vec3(gkCa,min(gkFw,1.0),texel.a);/* debug (MAT.leaf.defines.GK_DBGL): R coverage, G alpha derivative, B raw alpha */
+#endif
 #else
  float gm=clamp((1.0-texel.a)*2.0,0.0,1.0);
 #endif
@@ -407,6 +442,10 @@ const GK_FCOLOR=`
 const GK_FNORMAL=`
 #ifdef GK_LEAF
  normal=normal*faceDirection;
+ /* leaf normals point out of the crown (and up) so the light wraps round it; seen from the far side (looking up into a canopy from the street) that made the
+    underside shine like the sun- and sky-lit top: pale grey cards. Mirror the normal's view component when it faces away: the underside then gets the
+    ground-side sky light and the translucent sun glow (GK_FPHONG), the sideways part of the crown shading is kept; soft over N.V 0..-0.35 (no popping) */
+ {vec3 gkV=normalize(vViewPosition);float gkNv0=dot(normal,gkV);normal=normalize(normal-2.0*smoothstep(0.0,-0.35,gkNv0)*gkNv0*gkV);}
 #endif
 #ifdef GK_NRM
 {vec2 gkUv=vTuv.xy*vP1.y;vec2 gkXY=texture(uNrm,vec3(gkUv,floor(max(vP1.x,0.0)+0.5))).rg*2.0-1.0;vec3 gkQ0=dFdx(-vViewPosition),gkQ1=dFdy(-vViewPosition);vec2 gkS0=dFdx(gkUv),gkS1=dFdy(gkUv);
@@ -466,6 +505,11 @@ material.diffuseColor=diffuseColor.rgb*(1.0-gm*vP3.x);
 material.specularColor=vec3(mix(vP2.x,0.08,gkGl));
 material.specularShininess=mix(vP2.y,320.0,gkGl);
 material.specularStrength=1.0;
+#ifdef GK_LEAF
+/* a foliage card is a clump of leaves at random angles under one fake out-of-crown normal: no coherent mirror direction, so the Blinn-Phong lobe (its Schlick
+   Fresnel goes to 1 at grazing angles) painted sunlit crowns as a pale grey veil (measured: saturation .14 vs .38, gone with the sun off). Keep a faint sheen only */
+material.specularStrength=0.2;
+#endif
 if(gkWr>0.0){material.specularColor=mix(material.specularColor,vec3(0.05),saturate(gkWr*3.0));material.specularShininess=mix(material.specularShininess,mix(90.0,1200.0,gkPd),saturate(gkWr*3.0));}`;
 const GK_FEXTRA=`
 #if defined(GK_SSAO)&&!defined(GK_CUT)
@@ -508,6 +552,21 @@ reflectedLight.indirectDiffuse*=gkAo;reflectedLight.indirectSpecular*=gkAo;
   #endif
  #endif
 }`;
+/* debug views of the foliage (MAT.leaf.defines.GK_DBGL = 1 coverage/alpha, 2 albedo, 3 view normal, 4 vertex colour, 5 texture colour) */
+const GK_FDBG=`
+#ifdef GK_DBGL
+ #if GK_DBGL==2
+ gl_FragColor=vec4(diffuseColor.rgb,1.0);
+ #elif GK_DBGL==3
+ gl_FragColor=vec4(normal*0.5+0.5,1.0);
+ #elif GK_DBGL==4
+ gl_FragColor=vec4(vColor.rgb,1.0);
+ #elif GK_DBGL==5
+ gl_FragColor=vec4(texel.rgb,1.0);
+ #else
+ gl_FragColor=vec4(gkDbg,1.0);
+ #endif
+#endif`;
 const GK_FFOG=`
 #ifdef USE_FOG
  float fogFactor=1.0-(1.0-smoothstep(fogNear,fogFar,vFogDepth))*exp(-vFogDepth*uHaze);
@@ -529,7 +588,7 @@ function worldMat(o){o=o||{};const m=new THREE.MeshPhongMaterial({vertexColors:t
   m.onBeforeCompile=sh=>{gkUniforms(sh);
     sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>'+GK_VPARS).replace('#include <project_vertex>','#include <project_vertex>'+GK_VMAIN+(o.leaf?GK_VWIND:''));
     sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>'+GK_FPARS).replace('#include <map_fragment>',GK_FMAP).replace('#include <color_fragment>',GK_FCOLOR).replace('#include <specularmap_fragment>','float specularStrength=1.0;')
-      .replace('#include <normal_fragment_maps>',GK_FNORMAL).replace('#include <lights_phong_fragment>',GK_FPHONG).replace('#include <lights_fragment_end>','#include <lights_fragment_end>'+GK_FEXTRA).replace('#include <fog_fragment>',GK_FFOG)};
+      .replace('#include <normal_fragment_maps>',GK_FNORMAL).replace('#include <lights_phong_fragment>',GK_FPHONG).replace('#include <lights_fragment_end>','#include <lights_fragment_end>'+GK_FEXTRA).replace('#include <fog_fragment>',GK_FFOG+GK_FDBG)};
   m.customProgramCacheKey=()=>'gkWorld'+(o.cut?'C':'')+('GK_A2C' in m.defines?'2':'')+(o.leaf?'L':'')+('GK_AO2' in m.defines?'A2':'GK_AO' in m.defines?'A':'')+('GK_NRM' in m.defines?'N':'')+('GK_SSAO' in m.defines?'S':'');
   if(o.leaf)m.onBeforeRender=(r,s,c,g,obj)=>{if(obj.castShadow&&!obj.customDepthMaterial)obj.customDepthMaterial=MAT.depthCut};
   return m}

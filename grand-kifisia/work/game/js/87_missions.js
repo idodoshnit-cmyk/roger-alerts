@@ -10,10 +10,13 @@ function onGame(name,fn){(GEV[name]=GEV[name]||[]).push(fn)}
 function gameEvent(name,data){data=data||{};if(mission&&mission.step){const s=mission.step;if(s.on&&s.on[name])s.on[name](mission,data);if(mission&&mission.M.on&&mission.M.on[name])mission.M.on[name](mission,data)}const l=GEV[name];if(l)for(const f of l)f(data);return data}
 
 /* ============================== SHEETS (cards over the paused game) ============================== */
-let sheetModal=false;
-function sheet(html,modal){$('card').innerHTML=html;$('sheet').hidden=false;sheetModal=!!modal;running=false;if(typeof uiSound==='function')uiSound('open')}
-function closeSheet(){$('sheet').hidden=true;sheetModal=false;if($('start').hidden&&(typeof MENU==='undefined'||!MENU.open)){running=true;last=performance.now()}}
-$('sheet').addEventListener('click',e=>{if(e.target.id==='sheet'&&!sheetModal)closeSheet()});
+/* A sheet is one of the overlays (88_menu uiClose): it sits centred in the frame over the dimmed, paused game; the gold ✕, a tap outside,
+   the radar, Back and Esc all close it "as" its kind says: opt.onClose(how) runs instead of a plain close (e.g. the mission-failed card = Quit). */
+let sheetModal=false;const SHEET={kind:null,onClose:null};
+function sheet(html,modal,opt){opt=opt||{};$('card').innerHTML=html;$('sheet').hidden=false;sheetModal=!!modal;SHEET.kind=opt.kind||'sheet';SHEET.onClose=opt.onClose||null;running=false;
+  for(const k in keys)keys[k]=false;input.jx=input.jy=0;if(typeof joyEnd==='function'&&typeof JOY!=='undefined'&&JOY.id!==null)joyEnd();if(typeof uiSound==='function')uiSound('open');if(typeof uiSync==='function')uiSync()}
+function closeSheet(){$('sheet').hidden=true;sheetModal=false;SHEET.kind=null;SHEET.onClose=null;if($('start').hidden&&(typeof MENU==='undefined'||!MENU.open)){running=true;last=performance.now()}if(typeof uiSync==='function')uiSync()}
+function closeSheetAs(how){const f=SHEET.onClose;closeSheet();if(f)try{f(how)}catch(e){console.error(e)}}
 
 /* ============================== SHOPS ============================== */
 const SHOPS={mythos:{t:'Mythos Plus',s:'Gyro & souvlaki · Kassaveti',items:[['Pita gyro, pork',3.8,'gyro'],['Pita gyro, chicken',3.8,'gyro'],['Souvlaki skewer',2.2,'food'],['Gyro plate with fries',11.5,'gyro'],['Coca-Cola can',1.8,'drink']]},
@@ -41,13 +44,13 @@ function shopDesc(k,name){if(k&&typeof k==='object'){const d=k,c=d.category||d.k
   return S?{key:k,t:name||S.t||'Shop',s:S.s,items:S.items}:null}
 function openShop(k,name){const S=shopDesc(k,name);if(!S||!S.items.length){subtitle('Nothing for sale here right now.',2);return}const title=S.t;const need=mission&&mission.step&&mission.step.needs&&mission.step.needs.shop===S.key?mission.step.needs:null;
   const mine=need?S.items.filter(it=>it[2]===need.tag):[];const cheapest=mine.length?Math.min(...mine.map(it=>it[1])):0;const free=need&&mine.length&&player.money<cheapest;
-  sheet(`<div class="eyebrow">${esc(S.s||'')}</div><h2>${esc(title)}</h2><p>You have <b class="cash">${money2(player.money)}</b>${free?' — not enough, but the man at the till waves it off: <b>“This one is on the house.”</b>':''}</p><div class="list">${S.items.map((it,i)=>{const hot=need&&it[2]===need.tag,f=free&&hot;return`<button type="button" class="item${hot?' hot':''}" data-i="${i}"><span class="nm">${esc(it[0])}</span>${hot?'<span class="tag live">Mission</span>':''}<span class="pr">${f?'FREE':money2(it[1])}</span></button>`}).join('')}</div><div class="row"><button class="cta alt" id="sX" type="button">Leave</button></div>`);
+  sheet(`<div class="eyebrow">${esc(S.s||'')}</div><h2>${esc(title)}</h2><p>You have <b class="cash">${money2(player.money)}</b>${free?' — not enough, but the man at the till waves it off: <b>“This one is on the house.”</b>':''}</p><div class="list">${S.items.map((it,i)=>{const hot=need&&it[2]===need.tag,f=free&&hot;return`<button type="button" class="item${hot?' hot':''}" data-i="${i}"><span class="nm">${esc(it[0])}</span>${hot?'<span class="tag live">Mission</span>':''}<span class="pr">${f?'FREE':money2(it[1])}</span></button>`}).join('')}</div><div class="row"><button class="cta alt" id="sX" type="button">Close</button>${player.interior?'<button class="cta alt" id="sLeave" type="button">Leave shop</button>':''}</div>`,false,{kind:'shop'});
   $('card').querySelectorAll('.item').forEach(b=>b.onclick=()=>{const it=S.items[+b.dataset.i];const f=free&&it[2]===need.tag;if(!f&&!spend(it[1],it[0])){b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),400);return}if(f)sfx('buy');closeSheet();
     const ev=gameEvent('buy',{shop:S.key,item:it[0],tag:it[2],price:f?0:it[1],eat:it[2]!=='goods'});STATS.bought=(STATS.bought||0)+1;
     if(it[2]==='gyro')STATS.gyros++;if(it[2]==='coffee')STATS.coffees++;
     if(ev.eat){player.health=Math.min(100,player.health+(it[2]==='drink'||it[2]==='coffee'?10:25));if(it[2]==='gyro'||it[2]==='food'){player.busy=2.4;ph.play('eat');SIMT.push({t:2.4,f:()=>{if(ph.override==='eat')ph.stop()}})}subtitle(EATLINES[it[2]]||('Bought: '+it[0]),3)}
     else if(it[2]==='goods')subtitle('Bought: '+it[0]+'.',2.5)});
-  $('sX').onclick=closeSheet}
+  $('sX').onclick=()=>{closeSheet();if(typeof uiAfterClose==='function')uiAfterClose('x')};if($('sLeave'))$('sLeave').onclick=()=>{closeSheet();if(typeof uiAfterClose==='function')uiAfterClose('x');if(player.interior&&typeof exitInterior==='function')exitInterior()}}
 /* timers that follow the simulation clock (so scripted tests and pauses behave): after(seconds, fn) */
 const SIMT=[];function after(t,f){SIMT.push({t,f})}
 function simTimers(dt){for(let i=SIMT.length-1;i>=0;i--){const o=SIMT[i];o.t-=dt;if(o.t<=0){SIMT.splice(i,1);try{o.f()}catch(e){console.error(e)}}}}
@@ -68,7 +71,14 @@ function say(who,text,choices,opt){opt=opt||{};const first=!DLG.open;DLG.open=tr
   if(first){const n=DLG.npc;if(n){const a=Math.atan2(n.x-player.x,n.z-player.z);player.yaw=a;DLG.yaw=a+0.55*(wrapA(camYaw-a)>=0?1:-1);if(!n.static){n.prevState=n.state==='talk'?n.prevState:n.state;n.state='talk';n.h.play('talk')}n.timer=99}else DLG.yaw=null;camBoomMax=3.3;if(typeof uiSound==='function')uiSound('open')}
   if(typeof uiSound==='function')uiSound('talk')}
 function dlgPick(i){if(!DLG.open)return;if(DLG.type&&DLG.type.i<DLG.type.s.length){DLG.type.i=DLG.type.s.length;DLG.type.el.textContent=DLG.type.s;return}const c=DLG.choices[i];if(!c)return;const seq=DLG.seq;if(typeof uiSound==='function')uiSound('click');if(c.f)c.f();if(DLG.seq===seq)dlgClose()}
-function dlgClose(){if(!DLG.open)return;DLG.open=false;document.body.classList.remove('dlgOpen');$('dlg').hidden=true;document.body.classList.remove('talking');player.frozen=false;camBoomMax=1e9;const n=DLG.npc;if(n){n.timer=n.static?0:2.5}DLG.npc=null;DLG.type=null}
+/* close the dialogue from ✕ / outside / radar / Back / Esc (docs/qa/mapctl_SPEC.md §3.2): if text is still typing, an outside tap first completes it;
+   then pick the only choice, else the last choice whose f is null, else just close. Keeps Gyro Run's "Kali orexi!" (sets m.data.eat). */
+function dlgCloseAs(how){if(!DLG.open)return;const ty=DLG.type;if(how!=='x'&&how!=='back'&&ty&&ty.i<ty.s.length){ty.i=ty.s.length;ty.el.textContent=ty.s;return}
+  if(ty){ty.i=ty.s.length;ty.el.textContent=ty.s}const ch=DLG.choices||[];let i=-1;if(ch.length===1)i=0;else for(let k=ch.length-1;k>=0;k--)if(!ch[k].f){i=k;break}
+  if(i>=0){const seq=DLG.seq;dlgPick(i);/* a choice that opens another line of dialogue: close that too, the same way (bounded) */
+    for(let n=0;n<4&&DLG.open&&DLG.seq!==seq;n++){const s2=DLG.seq,c2=DLG.choices||[];let j=-1;if(c2.length===1)j=0;else for(let k=c2.length-1;k>=0;k--)if(!c2[k].f){j=k;break}if(DLG.type){DLG.type.i=DLG.type.s.length}if(j<0)break;dlgPick(j);if(DLG.seq===s2)break}}
+  if(DLG.open)dlgClose()}
+function dlgClose(){if(!DLG.open)return;DLG.open=false;document.body.classList.remove('dlgOpen');$('dlg').hidden=true;document.body.classList.remove('talking');player.frozen=false;camBoomMax=1e9;const n=DLG.npc;if(n){n.timer=n.static?0:2.5}DLG.npc=null;DLG.type=null;if(typeof uiSync==='function')uiSync()}
 function dlgTick(dt){if(!DLG.open)return;const ty=DLG.type;if(ty&&ty.i<ty.s.length){ty.t+=dt*55;const n=Math.min(ty.s.length,Math.floor(ty.t));if(n!==ty.i){ty.i=n;ty.el.textContent=ty.s.slice(0,n)}}
   if(DLG.yaw!=null&&performance.now()-lastDrag>900)camYaw+=wrapA(DLG.yaw-camYaw)*(1-Math.exp(-dt*2.2));
   const n=DLG.npc;if(n&&Math.hypot(n.x-player.x,n.z-player.z)>7)dlgClose()}
@@ -105,6 +115,33 @@ function nearestPerson(r){let best=null,bd=r;for(const p of NPCS){if(p.state==='
 
 /* ============================== CONTEXTUAL INTERACTIONS ============================== */
 let useTarget=null;const _opts=[];
+/* interiors: the Leave spot owns the doormat (1.2 m), walking out of the doorway leaves, the exit spot is validated, and the same door is not
+   offered again until the player has moved 1.5 m or 2.5 s have passed (docs/qa/mapctl_SPEC.md §7.4) */
+const SHOPX={name:'',x:0,z:0,t:-1e9,wo:0};
+function inIN(){return typeof INTERIORS!=='undefined'&&INTERIORS&&INTERIORS._?INTERIORS._:null}
+function leaveItem(){const X=inIN();if(!X||!X.IN.alive||!player.interior)return null;const L=X.IN.alive.inter;if(!L)return null;for(const it of L)if(typeof it.label==='string'&&it.label.startsWith('Leave '))return it;return null}
+function walkOutTick(dt){const X=inIN();if(!X||!player.interior||!X.IN.alive||X.IN.busy||player.busy>0||player.frozen){SHOPX.wo=0;return}const def=X.IN.alive.def,loc=def.local;if(!loc||!loc.door)return;
+  const l=X.W2L(player.x,player.z),ox=Math.sin(X.IN.ry),oz=Math.cos(X.IN.ry);const vOut=player.vx*ox+player.vz*oz,face=Math.abs(wrapA(player.hdg-Math.atan2(ox,oz)));
+  const half=Math.max(0.9,(def.doorW||1.6)/2+0.2);
+  if(l.z>-1.2&&Math.abs(l.x-loc.door[0])<half&&vOut>=0.6&&face<Math.PI/4){SHOPX.wo+=dt;if(SHOPX.wo>=0.25){SHOPX.wo=0;exitInterior()}}else SHOPX.wo=0}
+/* a free exit spot connected to the street: candidates outward 1.2–2.2 m x lateral 0/±0.5/±1.0, collision-free and BFS-connected to a road node */
+const _ex={x:0,z:0};
+function exFree(x,z,r){_ex.x=x;_ex.z=z;const h=collide(_ex,r||0.45,null);return!h&&inPlay(x,z)}
+let NAVH=null;
+function navNodeNear(x,z,r){if(!NAVH){NAVH=new Map();if(typeof NAV==='undefined'||!NAV.ok)return false;for(let i=0;i<NAV.x.length;i++){const k=Math.floor(NAV.x[i]/8)*65536+Math.floor(NAV.z[i]/8);let a=NAVH.get(k);if(!a)NAVH.set(k,a=[]);a.push(i)}}
+  const gx=Math.floor(x/8),gz=Math.floor(z/8);for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const a=NAVH.get((gx+i)*65536+gz+j);if(!a)continue;for(const n of a)if(Math.hypot(NAV.x[n]-x,NAV.z[n]-z)<r)return true}return false}
+function exConnected(x,z){const S=0.5,R=30,N=Math.ceil(R/S);const seen=new Set(),q=[[0,0]];seen.add('0,0');let h=0;
+  while(h<q.length&&h<9000){const [i,j]=q[h++];const px=x+i*S,pz=z+j*S;if(navNodeNear(px,pz,1.6))return true;
+    for(const [a,b] of[[1,0],[-1,0],[0,1],[0,-1]]){const ni=i+a,nj=j+b;if(ni*ni+nj*nj>N*N)continue;const k=ni+','+nj;if(seen.has(k))continue;seen.add(k);if(exFree(x+ni*S,z+nj*S,0.3))q.push([ni,nj])}}
+  return false}
+function exitSpot(def){const d=def.door;if(!d)return null;const nx=d.nx,nz=d.nz,lx=-nz,lz=nx;const yaw=Math.atan2(nx,nz);
+  for(const o of[1.2,1.5,1.8,2.2])for(const l of[0,0.5,-0.5,1.0,-1.0]){const x=d.x+nx*o+lx*l,z=d.z+nz*o+lz*l;if(exFree(x,z)&&exConnected(x,z))return{x,z,yaw,ok:true}}
+  /* otherwise the nearest free, connected point within 4 m along the frontage */
+  for(let a=0.5;a<=4;a+=0.5)for(const sg of[1,-1])for(const o of[1.2,1.8,2.5]){const x=d.x+nx*o+lx*a*sg,z=d.z+nz*o+lz*a*sg;if(exFree(x,z)&&exConnected(x,z))return{x,z,yaw,ok:true}}
+  return{x:d.x+nx*1.1,z:d.z+nz*1.1,yaw,ok:false}}
+onGame('interior',e=>{const X=inIN();if(!X)return;
+  if(e.enter){const def=INTERIORS[e.key];if(def){try{const r=exitSpot(def);if(r)X.IN.ret={x:r.x,z:r.z,yaw:r.yaw}}catch(err){console.warn(err)}}if(typeof CTL!=='undefined'){CTL.ignore=0.3;CTL.waitLift=true}}
+  else{const def=INTERIORS[e.key];SHOPX.name=def?def.name:'';SHOPX.x=player.x;SHOPX.z=player.z;SHOPX.t=performance.now();if(typeof camYaw!=='undefined'){camYaw=player.yaw;lastDrag=0}}});
 const hasInterior=k=>typeof INTERIORS!=='undefined'&&INTERIORS&&!!INTERIORS[k];
 function interactions(){useTarget=null;if(!running)return;const p=player;if(player.car||DLG.open||player.busy>0||player.frozen||HUDS.cine){showUse(null);return}const near=(x,z,r)=>Math.hypot(x-p.x,z-p.z)<r;
   if(!shopsReady)initShops();const opts=_opts;opts.length=0;
@@ -117,7 +154,10 @@ function interactions(){useTarget=null;if(!running)return;const p=player;if(play
   else for(const k of['mythos','starbucks','kfc','super','paul']){const s=SPECIAL[k];if(!s||hasInterior(k))continue;if(near(s.door[0],s.door[1],3.2))opts.push({label:{mythos:'Order at Mythos Plus',starbucks:'Order at Starbucks',kfc:'Order at KFC',super:'Shop at AB',paul:'Order at PAUL'}[k],fn:()=>openShop(k)})}
   /* generic registry: any module may INTER.push({x,z,r?,label,fn,when?}) — entries without fn are street kiosks */
   for(let i=0;i<INTER.length;i++){const it=INTER[i];if(!near(it.x,it.z,it.r||2.2))continue;if(it.when&&!it.when())continue;if(it.fn)opts.push({label:typeof it.label==='function'?it.label():it.label,fn:it.fn,d:Math.hypot(it.x-p.x,it.z-p.z)});else opts.push({label:'Buy at the periptero',fn:()=>openShop('kiosk')})}
-  if(!mission&&TRAIN.state==='dwell'&&!opts.length&&lvl(p.x,p.z)>0.4){for(const c of TRAIN.cars){if(Math.hypot(c.position.x-p.x,c.position.z-p.z)<9.5){opts.push({label:'Ride Line 1',fn:()=>{const M=MISSIONS.find(m=>m.id==='train');if(M)missionOffer(M)}});break}}}
+  if(!mission&&TRAIN.state==='dwell'&&!opts.length&&lvl(p.x,p.z)>0.4){for(const c of TRAIN.cars){if(Math.hypot(c.position.x-p.x,c.position.z-p.z)<9.5){opts.push({label:'Ride Line 1',fn:()=>{const M=MISSIONS.find(m=>m.id==='train');if(M)startMission(M.id)}});break}}}
+  if(player.interior){const lv=leaveItem();if(lv&&near(lv.x,lv.z,1.2))opts.push({label:lv.label,fn:lv.fn,d:-2})}
+  else if(SHOPX.name&&performance.now()-SHOPX.t<2500&&Math.hypot(p.x-SHOPX.x,p.z-SHOPX.z)<1.5){const bad='Enter '+SHOPX.name;for(let i=opts.length-1;i>=0;i--)if(opts[i].label===bad)opts.splice(i,1)}
+  if(!mission&&!player.interior){const M=beamNear(1.7);if(M)opts.push({label:'▶ START '+M.title.toUpperCase(),fn:()=>{offerHide();startMission(M.id)},d:-1})}
   if(!player.ball){const np=nearestPerson(2.3);if(np&&!np.noTalk)opts.push({label:np.useLabel||('Talk'+(np.name?' to '+np.name:'')),fn:()=>talkTo(np),low:true})}
   if(GEV.interactions)gameEvent('interactions',{opts,near});/* other modules add contextual actions here: onGame('interactions',d=>d.opts.push({label,fn,low?})) */
   /* the mission step wins; otherwise the nearest thing (a door right beside a counter offers Leave, not Order); talk is the fallback */
@@ -131,7 +171,12 @@ function use(){if(DLG.open){dlgPick(0);return}if(useTarget){HUDS.uses++;const t=
 let mission=null,lastMarker=0;const MISSIONS=[];const done=SAVE.done;
 const missionById=id=>MISSIONS.find(m=>m.id===id);
 /* start position of a mission (memoised: at() may search the map) */
-function mAt(M){if(M.dynamicAt)return M.at();if(!M._at){const a=M.at();M._at={x:a.x,z:a.z}}return M._at}
+function mAt(M){if(M.dynamicAt)return M.at();if(!M._at||!M._atC){const X=inIN();const a=M.at();M._at=beamClear(a.x,a.z);M._atC=!!(X&&X.DOORS&&X.DOORS.length)}return M._at}
+/* keep a beam at least 3 m from every door's USE point, so "Enter …" and "▶ START …" never fight for the USE button */
+function beamClear(x,z){const X=inIN();const D=X&&X.DOORS;if(!D||!D.length)return{x,z};let px=x,pz=z;
+  for(let it=0;it<12;it++){let worst=null,wd=3;for(const d of D){const dd=Math.hypot(d.px-px,d.pz-pz);if(dd<wd){wd=dd;worst=d}}if(!worst)break;
+    let ux=px-worst.px,uz=pz-worst.pz,l=Math.hypot(ux,uz);if(l<1e-3){ux=worst.def.door.nx;uz=worst.def.door.nz;l=1}const k=(3.05-wd)/l;const nx=px+ux*k,nz=pz+uz*k;_ex.x=nx;_ex.z=nz;collide(_ex,0.4,null);px=_ex.x;pz=_ex.z}
+  return{x:px,z:pz}}
 function missionsByDistance(){const p=player.car||player;return MISSIONS.map(m=>{const a=mAt(m);return[Math.hypot(a.x-p.x,a.z-p.z),m]}).sort((a,b)=>a[0]-b[0]).map(a=>a[1])}
 function rewardFor(M){return SAVE.done[M.id]?Math.round(M.reward*0.5):M.reward}
 /* briefing card */
@@ -140,6 +185,12 @@ function missionOffer(M){const first=!SAVE.done[M.id];sheet(`<div class="eyebrow
   <div class="row"><button class="cta" id="bGo" type="button">Start mission</button><button class="cta alt" id="bNo" type="button">Not now</button></div>`);
   $('bGo').onclick=()=>{closeSheet();startMission(M.id)};$('bNo').onclick=()=>{closeSheet();lastMarker=performance.now()+7000}}
 function briefing(M){missionOffer(M)}
+/* mission beams (§7.5): within 1.7 m a small card at the top (nothing pauses) and USE reads "▶ START <TITLE>"; the card hides beyond 2.5 m */
+const OFFER={M:null};
+function beamNear(r){if(player.car||player.interior)return null;let best=null,bd=r;for(const M of MISSIONS){if(M.hidden&&M.hidden())continue;const a=mAt(M);const d=Math.hypot(a.x-player.x,a.z-player.z);if(d<bd){bd=d;best=M}}return best}
+function offerShow(M){OFFER.M=M;const e=$('offer');e.innerHTML=`<b>${esc(M.title)}</b><span>${esc(M.sub||'')}</span><span><em>${money2(rewardFor(M))}</em>${SAVE.done[M.id]?' · Replay · half pay':''} · tap <b style="display:inline;font:inherit;color:var(--gold)">START</b></span>`;e.hidden=false}
+function offerHide(){OFFER.M=null;const e=$('offer');if(e)e.hidden=true}
+function offerTick(){if(player.car||player.interior||!running){if(OFFER.M)offerHide();return}if(OFFER.M){const a=mAt(OFFER.M);if(Math.hypot(a.x-player.x,a.z-player.z)>2.5)offerHide();return}const M=beamNear(1.7);if(M)offerShow(M)}
 /* pick the street-side angle for an establishing shot: the direction around (x,z) with the longest clear view */
 function treesNear(x,z,R){let n=0;for(const L of[MAP.street_trees,MAP.garden_trees]){if(!L)continue;for(let i=0;i<L.length;i++){const t=L[i],dx=t[0]/10-x,dz=t[1]/10-z;if(dx*dx+dz*dz<R*R)n++}}return n}
 function clearAngle(x,z,r){let best=0,bs=-1e9;for(let k=0;k<24;k++){const a=k/24*TAU;let s=1;for(const da of[0,0.25,0.5])s=Math.min(s,camRay(x,z,x+Math.cos(a+da)*r,z+Math.sin(a+da)*r,false));
@@ -166,7 +217,8 @@ function missionGoto(i,retry){const m=mission;if(!m)return;const prev=m.step;if(
   if(s.say&&!retry){const l=typeof s.say==='function'?s.say(m):s.say;if(l)subtitle(l[1],l[2]||4.5,l[0])}}
 function missionNext(){if(mission)missionGoto(mission.i+1)}
 function missionTick(dt){simTimers(dt);dlgTick(dt);markers();if(ISA.poly)ISA.inside=pip(ISA.poly,player.x,player.z);const m=mission;
-  if(!m){if(performance.now()>lastMarker&&!player.car&&!DLG.open&&running)for(const M of MISSIONS){if(M.hidden&&M.hidden())continue;const a=mAt(M);if(Math.hypot(a.x-player.x,a.z-player.z)<1.7){lastMarker=performance.now()+6000;missionOffer(M);break}}return}
+  walkOutTick(dt);
+  if(!m){offerTick();return}else if(OFFER.M)offerHide()
   if(m.over||m.quiet||!m.step)return;m.t+=dt;m.st+=dt;const s=m.step;
   if(m.timer!=null&&!s.pauseTimer){m.timer-=dt;hudTimer(m.timer,s.warnAt);if(m.timer<=0){failMission(typeof m.M.timeFail==='function'?m.M.timeFail(m):(m.M.timeFail||'Out of time.'));return}}
   if(m.M.tick)m.M.tick(m,dt);if(mission!==m||m.over)return;
@@ -182,13 +234,13 @@ function missionPass(){const m=mission;if(!m||m.over)return;m.over=true;const M=
   banner('MISSION COMPLETE',M.title,false,'+'+money2(pay)+(extra?'  ·  '+extra:''));setTimeout(()=>addMoney(pay,M.title),900);if(M.after)setTimeout(()=>subtitle(M.after[1],5,M.after[0]),4300);saveGame();
   const left=MISSIONS.filter(x=>!SAVE.done[x.id]).length;setTimeout(()=>toast(left?`${left} mission${left>1?'s':''} still to do — check the map`:'Every mission done. Kifisia is yours.','star'),5200)}
 function failMission(reason){const m=mission;if(!m||m.over)return;m.over=true;STATS.failed++;dlgClose();$('meter').hidden=true;banner('MISSION FAILED',reason||'',true);
-  setTimeout(()=>{if(mission!==m)return;sheet(`<div class="eyebrow bad">Mission failed</div><h2>${esc(m.M.title)}</h2><p>${esc(reason||'')}</p><div class="row"><button class="cta" id="fR" type="button">Try again${m.cp&&m.cp.i>0?' from checkpoint':''}</button><button class="cta alt" id="fQ" type="button">Quit mission</button></div>`,true);
-    $('fR').onclick=()=>{closeSheet();retryMission()};$('fQ').onclick=()=>{closeSheet();quitMission()}},1700)}
+  setTimeout(()=>{if(mission!==m)return;sheet(`<div class="eyebrow bad">Mission failed</div><h2>${esc(m.M.title)}</h2><p>${esc(reason||'')}</p><div class="row"><button class="cta" id="fR" type="button">Try again${m.cp&&m.cp.i>0?' from checkpoint':''}</button><button class="cta alt" id="fQ" type="button">Quit mission</button></div>`,true,{kind:'failed',onClose:()=>{const t=m.M.title;quitMission(true);toast(t+' ended: start again at the gold beam','info')}});
+    $('fR').onclick=()=>{closeSheet();if(typeof uiAfterClose==='function')uiAfterClose('x');retryMission()};$('fQ').onclick=()=>{closeSheet();if(typeof uiAfterClose==='function')uiAfterClose('x');quitMission()}},1700)}
 function retryMission(){const m=mission;if(!m)return;const M=m.M,cp=m.cp||{i:0,x:player.x,z:player.z,yaw:player.yaw,timer:null,tod:tod,data:{}};
   fadeCut(()=>{if(mission!==m)return;if(m.step&&m.step.exit){try{m.step.exit(m)}catch(e){}}if(player.car&&!cp.car)exitCar(true);if(player.interior){if(typeof exitInterior==='function'){try{exitInterior(true)}catch(e){}}player.interior=null}m.data=JSON.parse(JSON.stringify(cp.data));m.over=false;m.timer=cp.timer;if(M.time!=null)tod=cp.tod;
     hudGauge(null);hudDetect(null);$('meter').hidden=true;player.ball=false;player.busy=0;player.knock=0;player.frozen=false;ph.root.visible=true;ph.stop();
     if(!cp.car||!player.car)placePlayer(cp.x,cp.z,cp.yaw);if(M.retry)M.retry(m,cp);missionGoto(cp.i,true);hudTimer(m.timer)})}
-function quitMission(){if(!mission)return;const t=mission.M.title;missionCleanup();toast('Mission abandoned: '+t,'info');saveGame()}
+function quitMission(quiet){if(!mission)return;const t=mission.M.title;missionCleanup();if(!quiet)toast('Mission abandoned: '+t,'info');saveGame()}
 /* compatibility with older callers */
 function endMission(ok,silent){if(!mission)return;if(ok)missionPass();else if(silent)missionCleanup();else failMission(mission.fail||'')}
 

@@ -107,6 +107,8 @@ PHOTO = {
     'grass':    ('forrest_ground_01',    2.0,  (.37, .45, .22),   1.0,  1.15, 0.55, 0.8),
     'dryG':     ('withered_grass',       2.0,  (.56, .52, .34),   1.1,  1.00, 0.7, 0.8),
     'ballast':  ('river_small_rocks',    1.5,  (.47, .44, .40),   0.55, 1.25, 0.6, 1.3),
+    'redSlab':  ('terracotta_floor_tiles', 2.7, (.66, .45, .39),  0.65, 1.15, 0.35, 1.0),  # salmon terracotta cement tiles ~30 cm, straight grid (Platanos r11): replaces the painted 'redtile'
+    'redPav':   ('brick_pavement_04',    1.9,  (.62, .41, .35),   0.75, 1.10, 0.4, 1.0),   # weathered terracotta clay pavers ~27x13 cm, stretcher bond (Kolokotroni r18, Kassaveti r16)
     # walls
     'plaster':  ('white_stucco',         2.0,  (.875, .865, .835),1.0,  2.6,  0.3, 1.6),
     'plasterW': ('painted_plaster_wall', 2.0,  (.87, .86, .82),   0.8,  1.25, 0.3, 1.0),
@@ -128,7 +130,7 @@ PHOTO = {
     'canopy':   ('factory_wall',         3.0,  (.26, .47, .36),   0.9,  1.00, 0.4, 1.0),
     'shutterM': ('painted_metal_shutter', 2.0, (.62, .64, .66),   0.3,  1.0,  0.4, 1.0),
     # bark
-    'bark':     ('japanese_sycamore',    1.1,  (.66, .63, .55),   0.8,  1.00, 0.3, 1.0),
+    'bark':     ('japanese_sycamore',    1.1,  (.64, .62, .54),   0.95, 1.45, 0.3, 1.0),
     'barkPine': ('pine_bark',            2.0,  (.48, .35, .27),   0.9,  1.00, 0.4, 1.0),
     'barkDark': ('bark_brown_02',        1.0,  (.40, .34, .27),   0.8,  1.00, 0.4, 1.0),
     'barkPalm': ('palm_bark',            1.86, (.52, .47, .40),   0.8,  1.00, 0.4, 1.0),

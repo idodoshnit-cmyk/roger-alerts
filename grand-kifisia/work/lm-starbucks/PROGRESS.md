@@ -17,3 +17,28 @@
 - 22:12 v3 shots on synced copy: boots clean (no errors, LM.built incl starbucks, 13 seats, court 292 tris). INTEGRATED v3 into main. Next: verify main boot, then v4 (match images, detail).
 - 22:40 v4 written in copy (open terrace + glass screen + terrace umbrellas/tables, stone upper wall w/ 3 recessed openings, dark fascia band, eave dM+0.45, chimney s=-4.3, 2023 aggregate paving 3 m panels, new interior/French tiles, frieze). Running v4 (views4.json). Backup v3: work/lm-starbucks/v3_backup.js
 - 2026-12-05 03:57 resumed. v4 shots exist (run_v4.log: boots clean, no errors, LM.built incl starbucks). Reviewing v4 shots; then integrate v4.
+- 06:45 resumed. v4 shots reviewed (good, boots clean). INTEGRATED v4 into main (cmp verified). Copy now holds v5 WIP (= work/lm-starbucks/v5_wip.js: 2023 dark awning under lettering, no balcony umbrellas, wider fascia, lower glass screen). Next: sync copy, verify main boots, test v5, build match_<n>.jpg (B1).
+- 07:40 KEY FINDING (analysis, not yet acted on): the photographed Starbucks pavilion (2008 photo, Commons 0934, night photo) has its lettered facade PARALLEL to the villa front (faces SSW),
+  is ~2x farther than the villa front in 0934 and its right part is hidden BEHIND the villa's west side -> it stands NORTH of the villa = OSM b427 (way 1076768350, 14.4x11.5, orange hip roof in the
+  Ktimatologio ortho), NOT b426. b426 (way 1076768349) = a 1-storey unit with a dark awning ("..ΤΕΡΙΑ"/Osteria?) in front-left in 0934 (low enough to see the Starbucks lettering over it).
+  Evidence scripts: work/lm-starbucks/fit/ (g08*.png grids, ortho_raw.png, c08.json). RL calib (tools/lm/ralphlauren/calib.json 0934) projects b426's east-facade lettering to u -90..75 v 472-596 (photo: u 40-173 v 755).
+  NEXT: overlay b426/b427/villa boxes on full0934 with RL calib -> decisive evidence image; then decide relocation (needs data: MAP.special.starbucks b/door/interior; interiors; chars IB student).
+- 2026-12-05 07:20 resumed after context reset. DECISIVE evidence done: work/lm-starbucks/fit/ov0934.jpg (tools/lm/starbucks/overlay0934.py: b426 8 m red, b427 6.2 m green, villa blue projected
+  into Commons 0934 with lm-ralphlauren's calibration): villa boxes sit on the villa; an 8 m b426 would cover the pine/sky at the left edge (it is not there) and the photographed
+  lettering under a tiled eave lands on b427's west end -> the 2-storey Starbucks pavilion = b427 (way 1076768350); b426 = 1-storey unit with a dark awning.
+  v6 written in copy (backup of v5+pts: work/lm-starbucks/v5b_backup.js; build section source: work/lm-starbucks/v6_build.js): LM at-points b426+b427; pavilion on b427 (front = SSW edge
+  facing the villa, 4 French bays / stone piers, balcony, upper limestone wall + dark lettering band, 2023 awning, hipped front block + flat rear strip), b426 = 1-storey rendered unit
+  with glazed lane-side fronts + dark awning, paving ring courtyard -> lane -> terrace north of the villa, terrace furniture in front of b427, runtime correction of MAP.special.starbucks
+  door to b427. Running v6 shots (views6.json, eval6.js, run_v6.log).
+- 08:05 v6 INTEGRATED into main (cmp verified; copy = work/lm-starbucks/v6_integrated.js). Tested on copy before: boots, 0 errors, LM.built incl starbucks, owned b426+b427, 34 seats,
+  court 643 tris, MAP.special.starbucks moved to (167.32,38.04) door (166.61,40.27). Extra change after v6 analysis: b426 split — south part = 1-storey unit with black awning,
+  north part = OPEN terrace (0934 looks through it to the Starbucks; the 2008 photo camera stood inside it). Match renders via RL's photo-camera shot.js (views_pc2.json).
+  NEXT: run views_pc3 on MAIN (verification + final match images), write match_1..3.jpg, ORDERS_DONE, CREDITS.
+- 08:15 BUG found by the main verification run (main6): my last untested edit put a `//` comment mid-line in buildCourt -> "s is not defined" -> landmark starbucks failed on
+  main from ~08:05 to 08:15 (game booted, but b426/b427 were missing). Fixed (/* */), re-integrated 08:15, re-verifying on main (run_main7.log). Lesson: test every edit before integrate.
+- 07:59 (machine clock; the "08:05"/"08:15" above were wrong time estimates: real times = v6 integrated 07:42, bug seen 07:45, fix integrated 07:46, main verified 07:49).
+  FINAL VERIFICATION ON MAIN (run_main8v.log, 07:57): 0 errors, LM.built incl. starbucks, 34 seats, court 643 tris, SPECIAL door (167.34,37.98). Shots viewed:
+  work/lm-starbucks/shots/main8v_{lane,open,terr,front,topN,c1}.png — pavilion b427 with lettering/balcony/awning/umbrellas, b426 south unit with black awning, open
+  north terrace with 3 umbrella tables, paving continuous courtyard -> lane -> terrace. Main == copy (cmp). B1 match images done (match_1_2008_REFONLY, match_2_0934(+_left),
+  match_3_night_REFONLY). ORDERS_DONE entry + time correction written; C1 evidence path -> main8v_lane.png. ORDERS.md re-read 07:58: no new orders for lm-starbucks.
+  STATE: DONE for this round. Open items are listed as gaps (data record, interiors poly, C1 bench view in mats' file, calibration residual).
