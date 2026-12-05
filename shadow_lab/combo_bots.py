@@ -1,0 +1,289 @@
+"""COMBINATION BOTS 45-80 + TEAM BOTS 81-92 (spec shadow/specs/combos_45plus.md, pre-registered 12-04 / 12-05).
+SHADOW ONLY: sends nothing. Runs right after strat_bots.py on the same day dir and reads its outputs:
+  W/bars/*.csv (5m), W/strat_meta.csv (prev_close, avg_vol20), W/strat_trades.csv (ALL first signals of 33-44),
+  D/candidates.csv (Roger rows: p, score, live_take), D/board_trades.csv (bot 6 chase check, EOD only).
+Readings confirmed by Hans 12-04: RVOL = REGULAR-session volume up to and incl. the signal bar / avg_vol20;
+NE = vwap_hold (share of the 6 closed bars before the signal bar closing above VWAP) <= 4/6 and first 5m bar not green;
+RSCORE/ROGER = latest candidates.csv row at or before the signal, no row = false (lab days only);
+2ND/AGREE = another method's ENTRY bar strictly earlier. Signal bar = the closed bar before the entry bar.
+Same rules as 33-44: universe, no entry on 15:55 bar, stop < entry, risk <= 10%, first 2 per bot per day, fee 0.2%.
+Usage: combo_bots.py DAY_DIR [--live]  ->  combo_trades.csv / combo_board.csv (in W, copied up to D when --live)."""
+import glob, json, os, shutil, sys
+from concurrent.futures import ThreadPoolExecutor
+import numpy as np, pandas as pd, requests
+D = sys.argv[1].rstrip("/"); LIVE = "--live" in sys.argv
+day = os.path.basename(D); FEE = 0.002
+W = os.path.join(D, "strat_live") if LIVE else D
+UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120 Safari/537.36"}
+NUM = {"DIPCH+2ND": 45, "DIPCH+RVOL1": 46, "DIPCH+NE": 47, "DIPCH+RSCORE": 48, "DIPCH R10": 49, "DIPCH+GAP10": 50,
+       "DIPCH+UNDER1": 51, "R2G+CHEAP": 52, "R2G+RVOL05": 53, "R2G+BVOL2": 54, "R2G+RSCORE": 55, "R2G R10": 56,
+       "GAPGO+PRICE5": 57, "GAPGO+2ND": 58, "GAPGO+BVOL2": 59, "GAPGO+RSCORE": 60, "SHANNON+EARLY": 61,
+       "SHANNON+RVOL05": 62, "SHANNON+RSCORE": 63, "SHANNON R10": 64, "VWAPPB+2ND2": 65, "FIRSTPB+2ND2": 66,
+       "MICRO+2ND2": 67, "ORB5+BVOL2": 68, "ORB15+BVOL2": 69, "FLAG+BVOL2": 70, "ELEPHANT+RVOL1": 71, "ROGER+2ND": 72,
+       "ROGER+R2G": 73, "ROGER+BVOL2": 74, "ROGER+RVOL05": 75, "NOTEXT3+RVOL05": 76, "AGREE2": 77, "AGREE3": 78,
+       "BEST4": 79, "BEST4 R10": 80, "SHAKEOUT": 81, "VWAP_RECLAIM": 82, "PM_DIP": 83, "GAPFILL_HOLD": 84,
+       "POWER_HOUR": 85, "DAY2": 86, "ATR_ORB": 87, "NOCHASE_ROGER": 88, "REGIME": 89, "HOT_HAND": 90,
+       "CHEAP_DEMAND": 91, "LATE_R2G": 92}
+METHODS = ["ORB5", "ORB15", "ORB30", "GAPGO", "MICRO", "VWAPPB", "SHANNON", "FLAG", "R2G", "FIRSTPB", "ELEPHANT", "DIPCH"]
+
+def yget(t, **p):
+    try:
+        j = requests.get(f"https://query2.finance.yahoo.com/v8/finance/chart/{t}", timeout=20, headers=UA, params=p).json()
+        res = j["chart"]["result"][0]; q = res["indicators"]["quote"][0]
+        idx = pd.to_datetime(res["timestamp"], unit="s", utc=True).tz_convert("America/New_York")
+        return pd.DataFrame({"Open": q["open"], "High": q["high"], "Low": q["low"], "Close": q["close"], "Volume": q["volume"]}, index=idx)
+    except Exception:
+        return None
+def load(f):
+    b = pd.read_csv(f, index_col=0); b = b[pd.to_numeric(b.Close, errors="coerce").notna()].astype(float)
+    b.index = pd.to_datetime(b.index, utc=True).tz_convert("America/New_York"); return b[b.index.strftime("%Y-%m-%d") == day]
+now = pd.Timestamp.now(tz="America/New_York") if LIVE else pd.Timestamp(f"{day} 23:59", tz="America/New_York")
+meta = pd.read_csv(os.path.join(W, "strat_meta.csv")).set_index("ticker")
+ST = pd.read_csv(os.path.join(W, "strat_trades.csv")) if os.path.exists(os.path.join(W, "strat_trades.csv")) else pd.DataFrame(columns=["bot", "ticker", "entry_time"])
+ST["m"] = ST.bot.str.split(" ").str[1]
+CP = os.path.join(D, "candidates.csv")
+CA = pd.read_csv(CP) if os.path.exists(CP) else pd.DataFrame(columns=["ticker", "bar_close", "p", "live_take", "entry", "first_bar_ret"])
+CA = CA[pd.to_numeric(CA.p, errors="coerce").notna()].copy(); CA["p"] = CA.p.astype(float)
+BT = os.path.join(D, "board_trades.csv")
+B6 = None
+if os.path.exists(BT):
+    b = pd.read_csv(BT); b = b[b.brain.str.startswith("B6 ")]; B6 = set(b.ticker)
+
+# daily context for DAY2: yesterday gap, yesterday volume, avg of up to 20 days before yesterday (cached)
+DP = os.path.join(D, "combo_daily.csv")
+dold = pd.read_csv(DP) if os.path.exists(DP) else pd.DataFrame(columns=["ticker", "y_gap", "y_vol", "y_avl"])
+bars = {os.path.basename(f)[:-4]: f for f in glob.glob(os.path.join(W, "bars", "*.csv"))}
+def d1(t):
+    d = yget(t, interval="1d", range="3mo")
+    if d is None: return None
+    d = d.dropna(subset=["Close"]); d = d[d.index.strftime("%Y-%m-%d") < day]
+    if len(d) < 3: return {"ticker": t, "y_gap": np.nan, "y_vol": np.nan, "y_avl": np.nan}
+    return {"ticker": t, "y_gap": float(d.Open.iloc[-1] / d.Close.iloc[-2] - 1), "y_vol": float(d.Volume.iloc[-1]),
+            "y_avl": float(d.Volume.iloc[:-1].tail(20).mean())}
+need = [t for t in bars if t not in set(dold.ticker)]
+with ThreadPoolExecutor(8) as ex: new = [x for x in ex.map(d1, need) if x]
+DD = pd.concat([dold, pd.DataFrame(new)], ignore_index=True).drop_duplicates("ticker"); DD.to_csv(DP, index=False)
+DD = DD.set_index("ticker")
+# IWM first 30 minutes for REGIME
+iwm = yget("IWM", interval="5m", range="5d") if LIVE else None
+if iwm is None and os.path.exists(os.path.join(W, "IWM_5m.csv")): iwm = load(os.path.join(W, "IWM_5m.csv"))
+regime = None
+if iwm is not None:
+    iwm = iwm.dropna(subset=["Close"]); iwm = iwm[iwm.index.strftime("%Y-%m-%d") == day]
+    iwm.to_csv(os.path.join(W, "IWM_5m.csv"))
+    a = iwm[[t.hour * 60 + t.minute == 570 for t in iwm.index]]; z = iwm[[t.hour * 60 + t.minute == 595 for t in iwm.index]]
+    if len(a) and len(z) and z.index[0] + pd.Timedelta(minutes=5) <= now:
+        regime = "red" if z.Close.iloc[0] < a.Open.iloc[0] else "green"
+# HOT_HAND: previous 10 trading days of the 12 methods (lab strat_board files + history file if present)
+HH = None
+S = os.path.dirname(D)
+prev = sorted(x for x in glob.glob(os.path.join(S, "20??-??-??", "strat_board.csv")) if os.path.basename(os.path.dirname(x)) < day)
+hist = os.path.join(S, "strat_history_board.csv")
+frames = [pd.read_csv(x) for x in prev] + ([pd.read_csv(hist)] if os.path.exists(hist) else [])
+if frames:
+    P = pd.concat(frames); P = P[P.date < day].drop_duplicates(["date", "brain"], keep="first")
+    days10 = sorted(P.date.unique())[-10:]
+    if len(days10) >= 10:
+        P = P[P.date.isin(days10)]; P["m"] = P.brain.str.split(" ").str[1]
+        g = P.groupby("m").agg(n=("n", "sum"), s=("sum_pct", "sum")); g = g[g.n >= 3]
+        g["avg"] = g.s / g.n; HH = list(g.sort_values("avg", ascending=False).index[:2])
+
+def sim(r, i, e, st, tg, vwap_exit=False):
+    r = r[r.index.hour * 60 + r.index.minute <= 950]
+    o, h, l, c = [r[k].values for k in ["Open", "High", "Low", "Close"]]
+    v = r.Volume.values; vw = np.cumsum((h + l + c) / 3 * v) / np.maximum(np.cumsum(v), 1)
+    tg = tg if tg is not None and tg == tg else None
+    if i >= len(c) or st >= e: return None, "bad"
+    if l[i] <= st: return st / e - 1 - FEE, "stop"
+    if tg is not None and h[i] >= tg and c[i] >= tg: return tg / e - 1 - FEE, "target"
+    for j in range(i + 1, len(c)):
+        if o[j] <= st: return o[j] / e - 1 - FEE, "stop"
+        if l[j] <= st: return st / e - 1 - FEE, "stop"
+        if tg is not None and o[j] >= tg: return o[j] / e - 1 - FEE, "target"
+        if tg is not None and h[j] >= tg: return tg / e - 1 - FEE, "target"
+        if vwap_exit and c[j] < vw[j]: return c[j] / e - 1 - FEE, "vwap"
+    done = r.index[-1].hour * 60 + r.index[-1].minute >= 950
+    return c[-1] / e - 1 - FEE, ("close" if done else "open")
+
+rows = []
+for tk, f in sorted(bars.items()):
+    if '-' in tk or '.' in tk or (len(tk) == 5 and tk[-1] in 'WUR'): continue
+    try: b = load(f)
+    except Exception: continue
+    r = b[(b.index.hour * 60 + b.index.minute >= 570) & (b.index.hour < 16)]
+    r = r[r.index + pd.Timedelta(minutes=5) <= now]
+    if len(r) < 2: continue
+    o, h, l, c, v = [r[k].values for k in ['Open', 'High', 'Low', 'Close', 'Volume']]
+    tm = np.array([t.hour * 60 + t.minute for t in r.index]); T = [t.strftime('%H:%M') for t in r.index]; ix = {t: k for k, t in enumerate(T)}
+    pc = meta.prev_close.get(tk, np.nan); av = meta.avg_vol20.get(tk, np.nan)
+    gap = o[0] / pc - 1 if pc == pc else np.nan; price = o[0]
+    if not (pc == pc and gap >= 0.05 and 1 <= price <= 20 and av == av and av >= 100000): continue
+    vw = np.cumsum((h + l + c) / 3 * v) / np.maximum(np.cumsum(v), 1)
+    rvol = lambda s: v[:s + 1].sum() / av
+    bvol = lambda s: v[s] / v[max(0, s - 6):s].mean() if s >= 1 and v[max(0, s - 6):s].mean() > 0 else 0
+    vhold = lambda s: float((c[max(0, s - 6):s] > vw[max(0, s - 6):s]).mean()) if s >= 1 else 0.0
+    ne = lambda s: vhold(s) <= 4 / 6 + 1e-9 and c[0] <= o[0]
+    cat = CA[CA.ticker == tk]
+    def rscore(s):  # latest candidates row for this stock at or before the signal bar close; top 20% of today's rows so far
+        tclose = (r.index[s] + pd.Timedelta(minutes=5)).strftime('%H:%M')
+        mine = cat[cat.bar_close <= tclose]; allr = CA[CA.bar_close <= tclose]
+        if mine.empty or len(allr) < 5: return False
+        return mine.p.iloc[-1] >= allr.p.quantile(0.80)
+    S = {}
+    def put(bot, i, e, st, tg, vwap_exit=False, base=""):
+        if bot in S or i >= len(c) or i < 1 or tm[i] >= 955 or not (st < e) or (e - st) / e > 0.1001: return
+        S[bot] = (i, e, st, tg, vwap_exit, base)
+    # base method first signals (from strat_bots, same rules) on this stock
+    M = {}
+    for x in ST[ST.ticker == tk].itertuples():
+        if x.entry_time in ix: M[x.m] = (ix[x.entry_time], float(x.entry), float(x.stop), float(x.target) if str(x.target) not in ("", "nan") else np.nan)
+    earlier = lambda m, i: [k for k, (j, *_ ) in M.items() if k != m and j < i]
+    def own(m, cond, name, r10=False):
+        if m not in M: return
+        i, e, st, tg = M[m]
+        if not cond(i): return
+        if r10: put(name, i, e, e * 0.90, e * 1.20, base=m)
+        else: put(name, i, e, st, tg, vwap_exit=(m == "SHANNON"), base=m)
+    own("DIPCH", lambda i: any(tm[M[k][0]] < 630 for k in earlier("DIPCH", i)), "DIPCH+2ND")
+    own("DIPCH", lambda i: rvol(i - 1) >= 1.0, "DIPCH+RVOL1")
+    own("DIPCH", lambda i: ne(i - 1), "DIPCH+NE")
+    own("DIPCH", lambda i: rscore(i - 1), "DIPCH+RSCORE")
+    own("DIPCH", lambda i: True, "DIPCH R10", r10=True)
+    own("DIPCH", lambda i: gap >= 0.10, "DIPCH+GAP10")
+    own("DIPCH", lambda i: M["DIPCH"][1] < 1.0, "DIPCH+UNDER1")  # entry price < $1 (open must be >= $1 by the universe rule)
+    own("R2G", lambda i: M["R2G"][1] < 2.0, "R2G+CHEAP")
+    own("R2G", lambda i: rvol(i - 1) >= 0.5, "R2G+RVOL05")
+    own("R2G", lambda i: bvol(i - 1) >= 2, "R2G+BVOL2")
+    own("R2G", lambda i: rscore(i - 1), "R2G+RSCORE")
+    own("R2G", lambda i: True, "R2G R10", r10=True)
+    own("GAPGO", lambda i: M["GAPGO"][1] >= 5, "GAPGO+PRICE5")
+    own("GAPGO", lambda i: len(earlier("GAPGO", i)) >= 1, "GAPGO+2ND")
+    own("GAPGO", lambda i: bvol(i - 1) >= 2, "GAPGO+BVOL2")
+    own("GAPGO", lambda i: rscore(i - 1), "GAPGO+RSCORE")
+    own("SHANNON", lambda i: tm[i] <= 630, "SHANNON+EARLY")
+    own("SHANNON", lambda i: rvol(i - 1) >= 0.5, "SHANNON+RVOL05")
+    own("SHANNON", lambda i: rscore(i - 1), "SHANNON+RSCORE")
+    if "SHANNON" in M:
+        i, e, st, tg = M["SHANNON"]; put("SHANNON R10", i, e, e * 0.90, e * 1.20, base="SHANNON")
+    for m in ("VWAPPB", "FIRSTPB", "MICRO"): own(m, lambda i, m=m: len(earlier(m, i)) >= 2, f"{m}+2ND2")
+    for m in ("ORB5", "ORB15", "FLAG"): own(m, lambda i: bvol(i - 1) >= 2, f"{m}+BVOL2")
+    own("ELEPHANT", lambda i: rvol(i - 1) >= 1.0, "ELEPHANT+RVOL1")
+    # ROGER: first live_take row of the day for this stock (score 8+ and live filters); entry = candle close, stop10/tp20
+    rg = cat[pd.to_numeric(cat.live_take, errors="coerce").fillna(0).astype(int) == 1]
+    if len(rg):
+        x = rg.iloc[0]; i = ix.get(x.bar_close)  # bar starting at the candle close time = entry bar
+        if i is not None and i >= 1:
+            e = float(x.entry); s = i - 1; R = lambda n: put(n, i, e, e * 0.90, e * 1.20, base="ROGER")
+            if earlier("ROGER", i): R("ROGER+2ND")
+            if any(k in ("R2G", "SHANNON") for k in earlier("ROGER", i)): R("ROGER+R2G")
+            if bvol(s) >= 2: R("ROGER+BVOL2")
+            if rvol(s) >= 0.5: R("ROGER+RVOL05")
+            if e <= vw[s] * 1.04 and e <= o[0] * 1.15: R("NOCHASE_ROGER")
+            if regime == "green" and tm[i] >= 600: R("REGIME")
+    # NOTEXT3 (bot 6 rule without chase; with bot 6's chase check when board_trades exists) + RVOL >= 0.5
+    for x in cat.itertuples():
+        if not int(float(x.live_take or 0)): continue
+        i = ix.get(x.bar_close)
+        if i is None or i < 1: break
+        vh = getattr(x, "vwap_hold", ""); fb = getattr(x, "first_bar_ret", "")
+        ok = str(vh) not in ("", "nan") and float(vh) <= 4 / 6 + 1e-9 and str(fb) not in ("", "nan") and float(fb) <= 0
+        if ok and (B6 is None or tk in B6) and rvol(i - 1) >= 0.5:
+            e = float(x.entry); put("NOTEXT3+RVOL05", i, e, e * 0.90, e * 1.20, base="ROGER")
+        break
+    # AGREE2/3: first method signal with 1 / 2 other methods' entry bars strictly earlier; stop10/tp20
+    for m, (i, e, st, tg) in sorted(M.items(), key=lambda kv: kv[1][0]):
+        k = len(earlier(m, i))
+        if k >= 1: put("AGREE2", i, e, e * 0.90, e * 1.20, base=m)
+        if k >= 2: put("AGREE3", i, e, e * 0.90, e * 1.20, base=m)
+    b4 = sorted([(M[m][0], m) for m in ("DIPCH", "R2G", "GAPGO", "SHANNON") if m in M])
+    if b4:
+        i, m = b4[0]; _, e, st, tg = M[m]
+        put("BEST4", i, e, st, tg, vwap_exit=(m == "SHANNON"), base=m); put("BEST4 R10", i, e, e * 0.90, e * 1.20, base=m)
+    # ---- team bots 81-92 ----
+    if len(c) > 3:  # 81 SHAKEOUT: range = 09:30-09:40 (2 bars); from 09:45 a flush below, close back above within 3 bars
+        rlo = l[:2].min()
+        for i in range(3, len(c)):
+            if l[i] < rlo:
+                for j in range(i, min(i + 4, len(c) - 1)):
+                    if c[j] > rlo: e = c[j]; st = l[i:j + 1].min(); put("SHAKEOUT", j + 1, e, st, e + 2 * (e - st)); break
+                break
+    for k in range(len(c) - 1):  # 82 VWAP_RECLAIM: 10:00-13:00, close >= 4% below VWAP, then first close back above VWAP
+        if tm[k] < 600: continue
+        if tm[k] > 780: break
+        if c[k] <= vw[k] * 0.96:
+            for j in range(k + 1, len(c) - 1):
+                if tm[j] > 780: break
+                if c[j] > vw[j]: e = c[j]; put("VWAP_RECLAIM", j + 1, e, e * 0.90, e * 1.20); break
+            break
+    if price < 3:  # 83 PM_DIP: 13:25 close in bottom 30% of the 11:00-13:30 range, buy 13:30 open
+        k = np.where(tm == 805)[0]; m_ = np.where(tm == 810)[0]; w = (tm >= 660) & (tm <= 805)
+        if len(k) and len(m_) and w.any():
+            fh, fl = h[w].max(), l[w].min()
+            if fh > fl and (c[k[0]] - fl) / (fh - fl) <= 0.30: e = o[m_[0]]; put("PM_DIP", m_[0], e, e * 0.90, e * 1.15)
+    G = o[0] - pc  # 84 GAPFILL_HOLD: low retraces 40-60% of the gap, a later green bar holds above that low, buy its high break
+    if G > 0:
+        lo40, lo60 = o[0] - 0.4 * G, o[0] - 0.6 * G
+        for k in range(1, len(c) - 1):
+            dl = l[:k].min(); jl = int(np.argmin(l[:k]))
+            if dl < lo60: break
+            if dl <= lo40 and k > jl and c[k] > o[k] and l[k] > dl and h[k + 1] > h[k]:
+                e = max(h[k], o[k + 1]); tg = h[:k + 1].max()
+                if tg > e: put("GAPFILL_HOLD", k + 1, e, dl, tg)
+                break
+    k = np.where(tm == 835)[0]; m_ = np.where(tm == 840)[0]  # 85 POWER_HOUR
+    if len(k) and len(m_):
+        k = k[0]; w = (tm >= 600) & (tm <= 835)
+        if (c[w] > vw[w]).all() and c[k] >= h[:k + 1].max() * 0.97: e = o[m_[0]]; put("POWER_HOUR", m_[0], e, vw[k] * 0.97, np.nan)
+    if tk in DD.index:  # 86 DAY2
+        y = DD.loc[tk]
+        if y.y_gap == y.y_gap and y.y_avl == y.y_avl and y.y_gap >= 0.20 and y.y_vol >= 3 * y.y_avl:
+            for i in range(1, len(c) - 1):
+                if c[i] > h[0]: e = c[i]; put("DAY2", i + 1, e, e * 0.90, e * 1.20); break
+    if len(c) > 3:  # 87 ATR_ORB
+        hi = h[:3].max()
+        for i in range(3, len(c)):
+            if h[i] > hi:
+                e = max(hi, o[i]); atr = (h[:min(6, i)] - l[:min(6, i)]).mean(); st = e - 2 * atr
+                if (e - st) / e <= 0.10: put("ATR_ORB", i, e, st, e + 3 * atr)
+                break
+    if regime == "red":  # 89 REGIME red: DIPCH + VWAP_RECLAIM (green handled with Roger + R2G)
+        if "DIPCH" in M: i, e, st, tg = M["DIPCH"]; put("REGIME", i, e, st, tg, base="DIPCH")
+        if "VWAP_RECLAIM" in S: i, e, st, tg, _, _ = S["VWAP_RECLAIM"]; put("REGIME", i, e, st, tg, base="VWAP_RECLAIM")
+    if regime == "green" and "R2G" in M and tm[M["R2G"][0]] >= 600:
+        i, e, st, tg = M["R2G"]; put("REGIME", i, e, st, tg, base="R2G")
+    if HH:  # 90 HOT_HAND: the 2 best methods of the previous 10 days, own exits
+        for m in HH:
+            if m in M: i, e, st, tg = M[m]; put("HOT_HAND", i, e, st, tg, vwap_exit=(m == "SHANNON"), base=m)
+    if price < 2:  # 91 CHEAP_DEMAND
+        k = np.where(tm == 625)[0]; m_ = np.where(tm == 630)[0]
+        if len(k) and len(m_):
+            k = k[0]; fh, fl = h[:k + 1].max(), l[:k + 1].min()
+            if fh > fl and rvol(k) >= 1.0 and (c[k] - fl) / (fh - fl) >= 0.70: e = o[m_[0]]; put("CHEAP_DEMAND", m_[0], e, e * 0.90, e * 1.15)
+    for k in range(2, len(c) - 1):  # 92 LATE_R2G: 11:00-14:00, a bar CLOSES back above the open after closes below it, cross-bar volume >= 1.5x last 6
+        if tm[k] < 660: continue
+        if tm[k] > 840: break
+        if (c[1:k] < o[0]).any() and c[k] > o[0] and c[k - 1] < o[0] and v[k] >= 1.5 * v[max(0, k - 6):k].mean():
+            e = c[k]; st = max(l[:k + 1].min(), e * 0.90); put("LATE_R2G", k + 1, e, st, e + 2 * (e - st)); break
+    for name, (i, e, st, tg, vx, base) in S.items():
+        ret, ex_ = sim(r, i, e, st, tg, vwap_exit=vx)
+        if ret is None: continue
+        rows.append({"bot": f"{NUM[name]} {name}", "combo": name, "base": base, "ticker": tk, "signal_time": T[i - 1],
+                     "entry_time": T[i], "entry": round(e, 6), "stop": round(st, 6),
+                     "target": round(tg, 6) if tg is not None and tg == tg else "", "result_pct": round(ret * 100, 2), "exit": ex_})
+cols = ["bot", "combo", "base", "ticker", "signal_time", "entry_time", "entry", "stop", "target", "result_pct", "exit"]
+Tr = pd.DataFrame(rows, columns=cols).sort_values(["entry_time", "ticker"])
+Tr["taken"] = (Tr.groupby("bot").cumcount() < 2).astype(int)
+Tr.to_csv(os.path.join(W, "combo_trades.csv"), index=False)
+board = []
+for name, n0 in NUM.items():
+    g = Tr[(Tr.bot == f"{n0} {name}") & (Tr.taken == 1)]; n = len(g); w = int((g.result_pct > 0).sum())
+    board.append({"date": day, "brain": f"B{n0} {name}", "stop": "own", "tp": "own", "delay": 0, "n": n, "wins": w,
+                  "win_pct": round(100 * w / n, 1) if n else "", "avg_pct": round(g.result_pct.mean(), 3) if n else "",
+                  "sum_pct": round(g.result_pct.sum(), 2), "signals_all": int((Tr.bot == f"{n0} {name}").sum()),
+                  "open": int((g.exit == "open").sum()), "tickers": " ".join(g.ticker)})
+Bd = pd.DataFrame(board); Bd.to_csv(os.path.join(W, "combo_board.csv"), index=False)
+json.dump({"regime": regime, "hot_hand": HH}, open(os.path.join(W, "combo_context.json"), "w"))
+if LIVE:
+    for fn in ("combo_trades.csv", "combo_board.csv", "combo_context.json"): shutil.copy(os.path.join(W, fn), os.path.join(D, fn))
+print("regime", regime, "hot_hand", HH)
+print(Bd[Bd.n > 0][["brain", "n", "wins", "avg_pct", "signals_all", "tickers"]].to_string(index=False))
