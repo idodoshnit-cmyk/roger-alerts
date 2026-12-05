@@ -142,7 +142,7 @@ function drvBlockKind(b){return !b?'':typeof b==='string'?b:('car:'+b.id)}
 /* ============================== ASSISTS (30 Hz of game time) ============================== */
 /* guard speed for the free arc length fr: stop 1.2 m short; walls / posts / parked cars may be crept up to (1.2 m/s while more than
    0.72 m is free); never creep towards people or moving cars. Reaction allowance 0.1 s. */
-function drvGuardV(fr,kind,aG,av){const P=DRV.P;if(fr>=99)return 99;let gv=Math.sqrt(2*aG*Math.max(0,fr-P.guardStop-0.1*av));
+function drvGuardV(fr,kind,aG,av){const P=DRV.P;if(fr>=99)return 99;let gv=Math.sqrt(2*aG*Math.max(0,fr-P.guardStop-(0.1+aG/40)*av));
   if(kind==='static'){if(fr>0.72)gv=Math.max(gv,P.guardCreep);else gv=0}else if(fr<=P.guardStop)gv=0;return gv}
 function drvWants(I){return(I.touch||I.boost)&&!I.brk&&!I.rev}
 function drvAssist(c,S,I,adt){const st=DRV.s,P=DRV.P;const t0=performance.now();const av=Math.abs(c.vf);
@@ -219,9 +219,9 @@ function drvStep(c,S,d,h,I){const st=DRV.s,P=DRV.P;let v=c.vf;const av=Math.abs(
   let mode,tgt=0,A=0,kV=P.kV,jUp=P.jerkUp;const ex=!!S.exotic;
   if(st.reset>0)mode='hold';
   else if(DRV.exitReq)mode='exit';
-  else if(st.unpin>0){mode='unpin';tgt=-P.unpinV;A=P.unpinA}
+  else if(st.unpin>0){mode='unpin';tgt=-P.unpinV;A=P.unpinA;kV=P.kVBoost}
   else if(I.brk)mode='brake';
-  else if(I.rev){if(v>0.3)mode='brake';else{mode='rev';tgt=-P.revV;A=P.revA}}
+  else if(I.rev){if(v>0.3)mode='brake';else{mode='rev';tgt=-P.revV;A=P.revA;kV=P.kVBoost}}
   else if(I.boost&&!st.noBoost){mode='boost';tgt=st.boostCap;const f=1-Math.pow(clamp(av/d.vmax,0,1),2.2);A=0.85*d.acc*(0.45+0.55*f);kV=P.kVBoost;jUp=P.jerkUpBoost}
   else if(I.touch){mode='cruise';tgt=st.cruiseCap;A=clamp(0.5*d.acc,2.8,5.0)}
   else mode='coast';
@@ -238,14 +238,16 @@ function drvStep(c,S,d,h,I){const st=DRV.s,P=DRV.P;let v=c.vf;const av=Math.abs(
   else{if(tgt>=0)aCmd=clamp(kV*(tgt-v),-P.decMax,A);else aCmd=clamp(kV*(tgt-v),-A,P.decMax);
     /* guard binding: brake to stop short of the obstacle (feed-forward v²/2d, so the car does not lag behind the guard curve) */
     if(why==='guard'&&av>Math.abs(tgt)+0.05&&st.guard<99){const fr=st.guard-(st.odo-st.guardOdo);const stop=st.guardKind==='static'&&Math.abs(tgt)>0?0.72:P.guardStop;
-      const aff=Math.min(P.decMax,av*av/(2*Math.max(0.05,fr-stop)));const sg=v>=0?-1:1;if(sg<0)aCmd=Math.min(aCmd,-aff);else aCmd=Math.max(aCmd,aff);gBind=true}
+      const aff=Math.min(Math.max(P.decMax,ex?P.brakeEx:P.brake),av*av/(2*Math.max(0.05,fr-stop)));const sg=v>=0?-1:1;if(sg<0)aCmd=Math.min(aCmd,-aff);else aCmd=Math.max(aCmd,aff);gBind=true}
     /* no throttle while scraping a wall */
     if(st.wallT>0&&av>1&&Math.sign(aCmd)===Math.sign(v))aCmd=0}
   /* jerk limit (brake / coast / hold engage at 20 m/s³) */
   const firm=mode==='brake'||mode==='coast'||mode==='hold'||mode==='exit'||(gBind&&Math.sign(aCmd)===-Math.sign(v));let jr;
   /* lifting the throttle is instant (only the brake builds up with the jerk limit) */
   if(firm&&((v>0&&st.a>0)||(v<0&&st.a<0)))st.a=0;
-  if(firm)jr=P.jerkBrake;else jr=(Math.abs(aCmd)>Math.abs(st.a)&&(Math.sign(aCmd)===Math.sign(st.a)||st.a===0))?jUp:P.jerkDn;
+  /* still rolling the other way (end of a back-up, R pressed while rolling forward): that part is braking → firm jerk */
+  const against=(tgt>0.05&&v<-0.05)||(tgt<-0.05&&v>0.05);
+  if(firm||against)jr=P.jerkBrake;else jr=(Math.abs(aCmd)>Math.abs(st.a)&&(Math.sign(aCmd)===Math.sign(st.a)||st.a===0))?jUp:P.jerkDn;
   st.a+=clamp(aCmd-st.a,-jr*h,jr*h);if(firm&&aCmd===0)st.a=0;
   let a=st.a;if(Math.abs(v)>0.5)a+=DRV.g*Math.sin(c.pitch||0)*0.6;a-=0.00028*v*Math.abs(v);
   let nv=v+a*h;
@@ -329,7 +331,9 @@ function unstuckCar(c){const back=c.vf<0?0:Math.PI;const yaws=[0,0.5,-0.5].map(o
 function carWorldCollide(c,S,d,h){h=h||DRV.P.h;const C=DRV.circ;const n=carCircles(c,C);let sx=0,sz=0,cnt=0,hitO=0,hitL=0,maxL=0;
   for(let i=0;i<n;i++){const p=C[i];const ox=p.x,oz=p.z;for(let it=0;it<3;it++){const a=collide(p,p.r),b=kerbCollide(p,p.r);if(!a&&!b)break}
     const dx=p.x-ox,dz=p.z-oz,l=Math.hypot(dx,dz);if(l>1e-5){sx+=dx;sz+=dz;cnt++;if(l>maxL){maxL=l;hitO=p.o;hitL=p.l}}}
-  if(!cnt)return 0;sx/=cnt;sz/=cnt;c.x+=sx;c.z+=sz;const l=Math.hypot(sx,sz)||1,nx=sx/l,nz=sz/l;
+  if(!cnt)return 0;sx/=cnt;sz/=cnt;
+  /* pinched between two posts (pushes from both sides cancel): back out the way the car came instead of slipping through */
+  if(cnt>=2&&Math.hypot(sx,sz)<0.35*maxL&&Math.abs(c.vf)>0.05){const sg=c.vf>0?-1:1;sx=Math.sin(c.yaw)*sg*maxL;sz=Math.cos(c.yaw)*sg*maxL}c.x+=sx;c.z+=sz;const l=Math.hypot(sx,sz)||1,nx=sx/l,nz=sz/l;
   const fx=Math.sin(c.yaw),fz=Math.cos(c.yaw),rx=-Math.cos(c.yaw),rz=Math.sin(c.yaw);let vx=fx*c.vf+rx*(c.vr||0),vz=fz*c.vf+rz*(c.vr||0);const vn=vx*nx+vz*nz;let imp=0;
   const st=player.car===c?DRV.s:null;if(st){st.wallT=0.5;/* contact side: + = obstacle on the car's right */const sideN=-(nx*rx+nz*rz);st.lastSide=Math.abs(hitL)>0.05?Math.sign(hitL):(Math.abs(sideN)>0.3?Math.sign(sideN):0)}
   if(vn<0){imp=-vn;const e=imp>3?0.12:0;vx-=(1+e)*vn*nx;vz-=(1+e)*vn*nz;const k=Math.exp(-0.6*h);vx*=k;vz*=k;
@@ -404,7 +408,8 @@ function drvThrow(){return DUI.L&&DUI.L.port?DRV.P.throwP:DRV.P.throwL}
 function drvSteerS(f,x){const T=drvThrow();const W=innerWidth;const lefty=DUI.L&&DUI.L.lefty;
   const TL=lefty?T:clamp(f.x0-8,24,T),TR=lefty?clamp(W-f.x0-8,24,T):T;const dx=x-f.x0;const u=clamp(dx/(dx<0?TL:TR),-1,1);return{u,s:drvShape(u),T,TL,TR}}
 function drvInZone(z,x,y){return x>=z.x0&&x<=z.x1&&y>=z.y0&&y<=z.y1}
-function drvPress(name,id){const L=DUI.L;if(!L)return;DIN.owned.set(id,name);const b=DUI.b[name];if(b)b.classList.add('on');
+function drvPress(name,id){const L=DUI.L;if(!L)return;DIN.owned.set(id,name);const b=DUI.b[name];if(b)b.classList.add('on');if(DRV.dbg.tlog)DRV.dbg.tlog.push({press:name,id});
+  if(DRV.dbg.dry&&(name==='horn'||name==='exit'))return;
   if(name==='brake'||name==='boost'||name==='rev'){DIN.held[name].add(id);DIN.pulse[name]=true}
   else if(name==='horn'){if(typeof act==='function')act()}
   else if(name==='exit')drvExitPress('touch')}
@@ -417,7 +422,7 @@ function drvTargetIsGame(t){if(!t)return false;if(t.id==='touch'||t.id==='c'||t.
 function drvTouchStart(e){if(!drvActive()||!DUI.ok)return;const t0=e.target;if(!drvTargetIsGame(t0))return;
   e.preventDefault();e.stopImmediatePropagation();if(typeof setInputMode==='function')setInputMode('touch');if(typeof audioOn==='function')try{audioOn()}catch(er){}
   drvLayout();const L=DUI.L;
-  for(const t of e.changedTouches){const id=t.identifier,x=t.clientX,y=t.clientY;if(DIN.owned.has(id))continue;
+  for(const t of e.changedTouches){const id=t.identifier,x=t.clientX,y=t.clientY;if(DIN.owned.has(id))continue;if(DRV.dbg.tlog)DRV.dbg.tlog.push({x,y,id,tgt:t0.id||t0.tagName});
     const btn=t0.closest?t0.closest('.dbtn'):null;
     if(btn&&DUI.pad.contains(btn)){drvPress(btn.dataset.k,id);continue}
     if(drvInZone(L.pad,x,y)){/* pad box: snap to the nearest of BRAKE / BOOST / R within 20 px, else nothing */
@@ -562,7 +567,7 @@ function drvCamera(dt){const c=player.car,S=CARTYPES[c.type],rp=DRV.rp;const por
   if(DCAM.recentre){DCAM.recentre=false;DCAM.yaw=rp.yaw;DCAM.w=0;camYaw=DCAM.yaw}
   if(looking){DCAM.w=wrapA(camYaw-DCAM.yaw)/dt;DCAM.yaw=camYaw;DCAM.ease=0;DCAM.manual=true}
   else{DCAM.manual=false;DCAM.ease=Math.min(1,DCAM.ease+dt/0.5);const err=wrapA(DCAM.yaw-rp.yaw);const stT=lerp(0.45,0.25,clamp(Math.abs(v)/15,0,1));const om=2/stT;
-    const r=c.yr||0;let al=(-om*om*err-2*om*(DCAM.w-r))*DCAM.ease;const AM=400/57.2958,WM=120/57.2958;al=clamp(al,-AM,AM);
+    let al=(-om*om*err-2*om*DCAM.w)*DCAM.ease;const AM=400/57.2958,WM=120/57.2958;al=clamp(al,-AM,AM);
     DCAM.w=clamp(DCAM.w+al*dt,-WM,WM);DCAM.yaw=wrapA(DCAM.yaw+DCAM.w*dt);camYaw=DCAM.yaw}
   /* ---- pitch, boom, fov */
   const pitT=(Math.min(20,12+0.1*kmh)+(port?3:0)+(rev?5:0))/57.2958;

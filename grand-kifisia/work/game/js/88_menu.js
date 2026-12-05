@@ -45,6 +45,11 @@ Thanks to everyone who maps Kifisia on OpenStreetMap.`;
 const UI={closedAt:-1e9,openedAt:0,last:undefined,armQuit:false,quitT:0,msgT:0,mapOpens:0,cap:0,
   closers:['uiX','scrim','radar','menuClose']};
 try{UI.cap=+(store.get('mapCap',0))||0}catch(e){}
+/* input time: guards (reopen 300 ms, HUD presses 250 ms, tap length) compare the events' own timestamps, so a long frame that delays
+   event processing cannot turn a tap into a long press or make a later tap look like the closing one */
+const UIT={cur:0};
+function inT(e){const n=performance.now();const t=e&&e.timeStamp>0&&Math.abs(n-e.timeStamp)<5000?e.timeStamp:n;UIT.cur=t;queueMicrotask(()=>{if(UIT.cur===t)UIT.cur=0});return t}
+const uiNow=()=>UIT.cur||performance.now();
 /* the open overlay: 'map' | 'pause' | 'titleSettings' | 'titleCredits' | a sheet kind ('shop', 'failed', …) | 'dialogue' | 'wheel' | null */
 function uiTop(){if(MENU.open){if(MENU.title)return MENU.tab==='credits'?'titleCredits':'titleSettings';return MENU.tab==='map'?'map':'pause'}
   const sh=$('sheet');if(sh&&!sh.hidden)return(typeof SHEET!=='undefined'&&SHEET.kind)||'sheet';
@@ -61,7 +66,7 @@ function uiClose(how){how=how||'x';if(!uiTop())return false;
     else if(typeof closeSheetAs==='function')closeSheetAs(how);else closeSheet()}
   uiAfterClose(how);return true}
 /* clean resume (§3.4): no dt spike, no stick or look carried over, auto-follow waits its 1 s, and HUD presses are ignored for 250 ms */
-function uiAfterClose(how){const now=performance.now();UI.closedAt=now;
+function uiAfterClose(how){const now=performance.now();UI.closedAt=uiNow();
   if($('start').hidden&&!uiTop()){running=true;last=now;input.jx=input.jy=0;input.looking=false;input.gas=input.rev=input.brake=false;for(const k in keys)keys[k]=false;
     if(typeof joyEnd==='function'&&JOY.id!==null)joyEnd();if(typeof LOOK!=='undefined'){LOOK.id=null;LOOK.vx=LOOK.vy=0}if(typeof MOUSE!=='undefined')MOUSE.down=false;
     lastDrag=now;if(typeof CTL!=='undefined'){CTL.latched=false;CTL.relT=1}}
@@ -72,13 +77,13 @@ function uiSync(){const t=uiTop();if(t===UI.last)return;const was=UI.last;UI.las
   $('scrim').hidden=!t||t==='wheel';$('uiX').hidden=!t;
   const cap=t==='map'&&UI.cap<3;$('uiCap').hidden=!cap;if(cap&&was!=='map'){UI.cap++;try{store.set('mapCap',UI.cap)}catch(e){}}
   if(t&&!was)UI.openedAt=performance.now()}
-const uiCanOpen=()=>performance.now()-UI.closedAt>300;
+const uiCanOpen=()=>uiNow()-UI.closedAt>300;
 function uiMsg(text,secs){const e=$('uiMsg');e.textContent=text;e.hidden=false;clearTimeout(UI.msgT);UI.msgT=setTimeout(()=>{e.hidden=true},(secs||2.5)*1000)}
 /* ---------- phone Back (§3.5): one guard history entry; never history.back() ---------- */
 function ensureGuard(){if(!$('start').hidden&&!MENU.open&&!MENU.started)return;
   try{if(!history.state||history.state.gk!=='guard')history.pushState({gk:'guard'},'')}catch(e){}
   if(UI.armQuit){UI.armQuit=false;clearTimeout(UI.quitT)}}
-addEventListener('popstate',()=>{const t=uiTop();
+addEventListener('popstate',e=>{inT(e);const t=uiTop();
   if(t){uiClose('back');ensureGuard();return}
   if(!$('start').hidden)return;/* on the title with nothing open: Back leaves */
   /* nothing open in the game: pause + "press Back again"; quit stays armed for 2.5 s without the guard, so a second Back really leaves */
@@ -87,26 +92,26 @@ addEventListener('popstate',()=>{const t=uiTop();
 for(const ev of['touchend','mouseup','keydown'])addEventListener(ev,e=>{if(ev==='keydown'&&e.code==='Escape')return;if($('start').hidden||MENU.open)ensureGuard()},true);
 /* ---------- tap rule (§2.3): act on release within the element + 8 px, ≤ ms, moved < 10 px; a drag is handed to LOOK (turns the camera) ---------- */
 function tapBind(el,fn,o){if(typeof el==='string')el=$(el);if(!el)return;o=o||{};const ms=o.ms||350,pad=8;let T=null;
-  el.addEventListener('touchstart',e=>{e.preventDefault();e.stopPropagation();if(typeof setInputMode==='function')setInputMode('touch');if(T)return;const t=e.changedTouches[0];
-    T={id:t.identifier,x:t.clientX,y:t.clientY,lx:t.clientX,ly:t.clientY,t:performance.now(),look:false,dead:false};el.classList.add('on')},{passive:false});
+  el.addEventListener('touchstart',e=>{e.preventDefault();e.stopPropagation();const now=inT(e);if(typeof setInputMode==='function')setInputMode('touch');if(T)return;const t=e.changedTouches[0];
+    T={id:t.identifier,x:t.clientX,y:t.clientY,lx:t.clientX,ly:t.clientY,t:now,look:false,dead:false};el.classList.add('on')},{passive:false});
   el.addEventListener('touchmove',e=>{e.preventDefault();e.stopPropagation();if(!T)return;for(const t of e.changedTouches){if(t.identifier!==T.id)continue;
     if(!T.look&&!T.dead&&Math.hypot(t.clientX-T.x,t.clientY-T.y)>=10){el.classList.remove('on');if(o.look&&typeof LOOK!=='undefined'&&LOOK.id===null&&running){T.look=true;LOOK.id=t.identifier;input.looking=true}else T.dead=true}
     if(T.look){lookBy(t.clientX-T.lx,t.clientY-T.ly);}T.lx=t.clientX;T.ly=t.clientY}},{passive:false});
-  const end=(e,cancel)=>{if(!T)return;for(const t of e.changedTouches){if(t.identifier!==T.id)continue;const r=el.getBoundingClientRect();
-      const ok=!cancel&&!T.look&&!T.dead&&performance.now()-T.t<=ms&&Math.hypot(t.clientX-T.x,t.clientY-T.y)<10&&t.clientX>=r.left-pad&&t.clientX<=r.right+pad&&t.clientY>=r.top-pad&&t.clientY<=r.bottom+pad;
+  const end=(e,cancel)=>{if(!T)return;const now=inT(e);for(const t of e.changedTouches){if(t.identifier!==T.id)continue;const r=el.getBoundingClientRect();
+      const ok=!cancel&&!T.look&&!T.dead&&now-T.t<=ms&&Math.hypot(t.clientX-T.x,t.clientY-T.y)<10&&t.clientX>=r.left-pad&&t.clientX<=r.right+pad&&t.clientY>=r.top-pad&&t.clientY<=r.bottom+pad;
       if(T.look&&LOOK.id===T.id){LOOK.id=null;input.looking=typeof MOUSE!=='undefined'&&MOUSE.down}T=null;el.classList.remove('on');if(ok){ensureGuard();fn('touch')}}};
   el.addEventListener('touchend',e=>{e.preventDefault();e.stopPropagation();end(e,false)},{passive:false});
   el.addEventListener('touchcancel',e=>end(e,true));
   el.addEventListener('mousedown',e=>{e.preventDefault();e.stopPropagation()});
-  el.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();fn('click')})}
+  el.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();inT(e);fn('click')})}
 /* outside taps: the scrim closes on a release within 24 px and 600 ms of its press (a pan that slides off the map never closes it) */
 (function(){const s=$('scrim');let T=null;
-  s.addEventListener('touchstart',e=>{e.preventDefault();e.stopPropagation();const t=e.changedTouches[0];if(!T)T={id:t.identifier,x:t.clientX,y:t.clientY,t:performance.now()}},{passive:false});
+  s.addEventListener('touchstart',e=>{e.preventDefault();e.stopPropagation();const now=inT(e);const t=e.changedTouches[0];if(!T)T={id:t.identifier,x:t.clientX,y:t.clientY,t:now}},{passive:false});
   s.addEventListener('touchmove',e=>{e.preventDefault()},{passive:false});
-  s.addEventListener('touchend',e=>{e.preventDefault();e.stopPropagation();if(!T)return;for(const t of e.changedTouches){if(t.identifier!==T.id)continue;const ok=Math.hypot(t.clientX-T.x,t.clientY-T.y)<=24&&performance.now()-T.t<=600;T=null;if(ok)uiClose('outside')}},{passive:false});
+  s.addEventListener('touchend',e=>{e.preventDefault();e.stopPropagation();const now=inT(e);if(!T)return;for(const t of e.changedTouches){if(t.identifier!==T.id)continue;const ok=Math.hypot(t.clientX-T.x,t.clientY-T.y)<=24&&now-T.t<=600;T=null;if(ok)uiClose('outside')}},{passive:false});
   s.addEventListener('touchcancel',()=>{T=null});
-  s.addEventListener('mousedown',e=>{e.preventDefault();T={id:'m',x:e.clientX,y:e.clientY,t:performance.now()}});
-  s.addEventListener('mouseup',e=>{if(!T||T.id!=='m')return;const ok=Math.hypot(e.clientX-T.x,e.clientY-T.y)<=24&&performance.now()-T.t<=600;T=null;if(ok)uiClose('outside')})})();
+  s.addEventListener('mousedown',e=>{e.preventDefault();T={id:'m',x:e.clientX,y:e.clientY,t:inT(e)}});
+  s.addEventListener('mouseup',e=>{const now=inT(e);if(!T||T.id!=='m')return;const ok=Math.hypot(e.clientX-T.x,e.clientY-T.y)<=24&&now-T.t<=600;T=null;if(ok)uiClose('outside')})})();
 tapBind('uiX',()=>uiClose('x'),{ms:600});
 
 /* ---------- opening / closing the pause menu, the map and the title pages ---------- */
@@ -122,7 +127,7 @@ function openMenu(tab,opt){opt=opt||{};const title=!!opt.title;if(!title&&!$('st
 function closeMenu(){if(!MENU.open)return;MENU.open=false;const m=$('menu');m.hidden=true;m.classList.remove('map','title','fromPause');$('tabBody').innerHTML='';$('tabBody').className='';
   if(typeof BM!=='undefined'){if(BM.s)BM.lastS=BM.s;BM.c=null;BM.g=null;BM.ptr.clear();BM.sel=null}
   if(typeof uiSound==='function')uiSound('close');
-  if(!MENU.title){saveGame();if(!uiTop()&&$('start').hidden){running=true;last=performance.now()}}MENU.title=false;MENU.confirm=false;MENU.fromPause=false;UI.closedAt=performance.now();uiSync()}
+  if(!MENU.title){saveGame();if(!uiTop()&&$('start').hidden){running=true;last=performance.now()}}MENU.title=false;MENU.confirm=false;MENU.fromPause=false;UI.closedAt=uiNow();uiSync()}
 /* the list rows (wired once) */
 (function(){$('menuList').querySelectorAll('.mrow[data-t]').forEach(b=>b.addEventListener('click',()=>{const t=b.dataset.t;if(t==='map')MENU.fromPause=true;menuTab(t);if(typeof uiSound==='function')uiSound('tab')}));
   tapBind('menuClose',()=>uiClose('resume'),{ms:900})})();

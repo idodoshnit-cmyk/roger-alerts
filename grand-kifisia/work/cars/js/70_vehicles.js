@@ -478,12 +478,44 @@ function initCars(){const M=initVehicleMats();
   if(typeof initExotics==='function')initExotics()}
 
 /* exotic cars parked at believable spots: next to the spawn junction, on Kassaveti, outside the hotels and villas toward Kefalari */
-const EXOTIC_SPOTS=[{type:'ferrari',alt:'wedge',at:'junction',col:'#c8101a'},{type:'wedge',at:'kassaveti',col:'#f28a00'},{type:'coupe',at:'kefalari',col:'#b9bcc0',off:[0,0]},{type:'offroad',at:'kefalari',col:'#121314',off:[60,-40]},{type:'cabrio',at:'platanos',col:'#1d3f74',off:[30,40]}];
+const EXOTIC_SPOTS=[{type:'ferrari',alt:'wedge',at:'junction',col:'#c8101a',pos:[79.15,57.73,-1.666]},{type:'wedge',at:'kassaveti',col:'#f28a00'},{type:'coupe',at:'kefalari',col:'#b9bcc0',off:[0,0]},{type:'offroad',at:'kefalari',col:'#121314',off:[60,-40]},{type:'cabrio',at:'platanos',col:'#1d3f74',off:[30,40]}];
 function initExotics(){if(!MAP||!MAP.parked||VEH.exoticsDone)return;VEH.exoticsDone=true;const used=[];
   const anchor=s=>{if(s.at==='kassaveti'){for(const r of ROADS)if(/Κασσαβ/.test(r.name)){const m=r.ps[Math.floor(r.ps.length/2)];return m}}const k=MAP.key[s.at]||MAP.key.platanos;return[k[0]+(s.off?s.off[0]:0),k[1]+(s.off?s.off[1]:0)]};
-  for(const s of EXOTIC_SPOTS){const type=CARTYPES[s.type]?s.type:s.alt;if(!type||!CARTYPES[type])continue;const a=anchor(s);if(!a)continue;let best=null,bd=1e9;
-    MAP.parked.forEach((p,i)=>{if(used.indexOf(i)>=0)return;const x=p[0]/10,z=p[1]/10;const d=Math.hypot(x-a[0],z-a[1]);if(d<bd){bd=d;best=i}});if(best===null||bd>140)continue;used.push(best);
-    const p=MAP.parked[best],x=p[0]/10,z=p[1]/10,yaw=p[2]===undefined?0:Math.PI/2-p[2];const c=addCar(type,x,z,yaw,s.col,'show');if(!c)continue;c.mode='parked';c.exotic=true;CLAIMED.push([x,z,3.2]);VEH.exotics=(VEH.exotics||[]).concat([c])}}
+  VEH.exoLog=[];
+  for(const s of EXOTIC_SPOTS){const type=CARTYPES[s.type]?s.type:s.alt;if(!type||!CARTYPES[type])continue;let x,z,yaw;
+    if(s.pos){x=s.pos[0];z=s.pos[1];yaw=s.pos[2]}
+    else{const a=anchor(s);if(!a)continue;let best=null,bd=1e9;
+      MAP.parked.forEach((p,i)=>{if(used.indexOf(i)>=0)return;const x=p[0]/10,z=p[1]/10;const d=Math.hypot(x-a[0],z-a[1]);if(d<bd){bd=d;best=i}});if(best===null||bd>140)continue;used.push(best);
+      const p=MAP.parked[best];x=p[0]/10;z=p[1]/10;yaw=p[2]===undefined?0:Math.PI/2-p[2];
+      /* on the kerb of its street, nose along the street */
+      const k=typeof parkAtKerb==='function'?parkAtKerb(type,x,z,yaw,true):null;if(k){x=k[0];z=k[1];yaw=k[2]}}
+    const c=addCar(type,x,z,yaw,s.col,'show');if(!c)continue;c.mode='parked';c.exotic=true;c.home=[x,z,yaw];
+    /* open kerb with ≥ 20 m clear ahead (carFree every 2 m); else move along the kerb in 2 m steps (either way, up to 30 m) */
+    if(!s.pos&&typeof carFree==='function'){const ok=(px,pz,py)=>{for(let d=0;d<=20;d+=2)if(!carFree(c,px+Math.sin(py)*d,pz+Math.cos(py)*d,py))return false;return true};
+      let moved=null;if(!ok(x,z,yaw)){for(let k=1;k<=15&&!moved;k++)for(const sg of[1,-1]){const px=x+Math.sin(yaw)*2*k*sg,pz=z+Math.cos(yaw)*2*k*sg;if(ok(px,pz,yaw)){moved=[px,pz];break}}
+        VEH.exoLog.push({type,from:[+x.toFixed(1),+z.toFixed(1)],to:moved&&moved.map(v=>+v.toFixed(1))});if(moved){c.x=moved[0];c.z=moved[1];c.home=[c.x,c.z,yaw];syncCar(c)}}}
+    CLAIMED.push([c.x,c.z,4.8]);VEH.exotics=(VEH.exotics||[]).concat([c])}
+  try{console.log('[load] EXOTICS',JSON.stringify(VEH.exotics.map(c=>[c.type,+c.x.toFixed(2),+c.z.toFixed(2),+c.yaw.toFixed(3)])),JSON.stringify(VEH.exoLog))}catch(e){}}
+/* parked cars at the kerb (drive_SPEC §6.3): centre at w/2 − W/2 − 0.1 from the centre line, on the slot's side, nose along the street.
+   Carriageways under 5 m: half on the pavement (inner edge 0.2 m into the road) when the pavement is ≥ 1.6 m wide, else the slot is dropped.
+   A slot that would leave less than 2.8 m of free carriageway (with any car parked opposite) or overlap a parked car is dropped. Off-street slots stay. */
+VEH.park={slots:0,placed:0,shifted:0,halfOnPavement:0,dropped:0,offStreet:0,why:{}};VEH.parkList=[];
+function parkAtKerb(type,x,z,yaw,noLog){const S=CARTYPES[type];if(!S||typeof roadProj!=='function')return[x,z,yaw,0];const P=VEH.park;const drop=w=>{if(!noLog){P.dropped++;P.why[w]=(P.why[w]||0)+1}return null};
+  const off=()=>{if(!noLog){P.offStreet++;P.placed++}return[x,z,yaw,0]};
+  const q=roadProj(x,z,8,r=>r.ty<=5);if(!q)return off();const w=q.r.w||6;if(Math.abs(q.t)>w/2+0.6)return off();/* off-street (lot, forecourt) */
+  const side=q.t>=0?1:-1,nx=-q.tz,nz=q.tx;let t,half=false;
+  if(w>=5)t=w/2-S.W/2-0.1;
+  else{/* narrow street: half on the pavement if there is ≥ 1.6 m of raised pavement along the body */
+    let pave=true;for(const a of[-S.L/2+0.3,0,S.L/2-0.3])for(const d of[0.4,0.9,1.5]){const px=q.qx+nx*side*(w/2+d)+q.tx*a,pz=q.qz+nz*side*(w/2+d)+q.tz*a;if(lvl(px,pz)<0.06)pave=false}
+    if(!pave)return drop('narrow');t=w/2+S.W/2-0.2;half=true}
+  const cx=q.qx+nx*side*t,cz=q.qz+nz*side*t;let hy=Math.atan2(q.tx,q.tz);if(Math.cos(hy-yaw)<0)hy+=Math.PI;
+  /* nothing solid (wall, tree, post) under the body */
+  const fx=Math.sin(hy),fz=Math.cos(hy);for(const a of[-S.L/2+S.W/2,0,S.L/2-S.W/2]){const p={x:cx+fx*a,z:cz+fz*a};if(collide(p,S.W/2-0.05))return drop('solid')}
+  const inner=half?w/2-0.2:t-S.W/2;/* inner edge, metres from the centre line on the car's own side */
+  if(w/2+inner<2.8)return drop('free');
+  for(const o of VEH.parkList){if(o.r!==q.r)continue;const ds=Math.abs(o.s-q.s);if(ds>(o.L+S.L)/2+0.3)continue;if(o.side===side)return drop('overlap');if(inner+o.inner<2.8)return drop('opposite')}
+  if(!noLog){VEH.parkList.push({r:q.r,s:q.s,side,inner,L:S.L});P.placed++;if(Math.hypot(cx-x,cz-z)>0.15||Math.abs(wrapA(hy-yaw))>0.05)P.shifted++;if(half)P.halfOnPavement++}
+  return[cx,cz,hy,half?1:0]}
 
 
 /* the driver's door of the car being entered / left: a separate articulated part (the body hides its door panels meanwhile) */
@@ -504,7 +536,8 @@ function vehiclesReady(){return VEH.pending<=0}
 function carVariant(type,x,z){const h=hf(Math.round(x*7.3)*31+Math.round(z*5.1)*17);if(type==='hatch')return h<0.42?'mini':'hatch';if(type==='sedan')return h<0.28?'exec':'sedan';if(type==='suv')return h<0.36?'suvL':'suv';return type}
 const CLAIMED=[];
 function scooterRow(x,z,yaw){const n=3+Math.floor(hf(Math.round(x*3)+Math.round(z*7))*2);const fx=Math.sin(yaw),fz=Math.cos(yaw);for(let i=0;i<n;i++){const o=(i-(n-1)/2)*0.85;const t=hf(i*31+Math.round(x*5))<0.18?'scooterD':hf(i*17+Math.round(z*3))<0.15?'moto':'scooter';addCar(t,x+fx*o,z+fz*o,yaw+Math.PI/2+(hf(i*7+Math.round(x))-0.5)*0.25,null,'row')}}// parking spots taken by special vehicles (exotics, scooter rows)
-function addCar(type,x,z,yaw,color,mode){mode=mode||'parked';if(mode==='parked'){for(const c of CLAIMED)if(Math.hypot(c[0]-x,c[1]-z)<(c[2]||3))return null;if((type==='hatch'||type==='sedan')&&hf(Math.round(x*11)*7+Math.round(z*13))<0.09){scooterRow(x,z,yaw||0);return null}type=carVariant(type,x,z)}
+function addCar(type,x,z,yaw,color,mode){mode=mode||'parked';if(mode==='parked'){VEH.park.slots++;for(const c of CLAIMED)if(Math.hypot(c[0]-x,c[1]-z)<(c[2]||3)){VEH.park.dropped++;VEH.park.why.claimed=(VEH.park.why.claimed||0)+1;return null}if((type==='hatch'||type==='sedan')&&hf(Math.round(x*11)*7+Math.round(z*13))<0.09){scooterRow(x,z,yaw||0);VEH.park.rows=(VEH.park.rows||0)+1;return null}type=carVariant(type,x,z)
+    const k=parkAtKerb(CARTYPES[type]?type:'hatch',x,z,yaw||0);if(!k)return null;x=k[0];z=k[1];yaw=k[2];for(const c of CLAIMED)if(Math.hypot(c[0]-x,c[1]-z)<(c[2]||3)){VEH.park.dropped++;VEH.park.placed--;VEH.park.why.claimed2=(VEH.park.why.claimed2||0)+1;return null}}
   if(mode==='row')mode='parked';
   if(!CARTYPES[type])type='hatch';const cm=setupType(type);if(cm.n>=cm.S.cap)return null;cm.n++;const S=cm.S;
   let col=color;if(S.fixedCol)col=S.fixedCol;else if(!col||(mode==='parked'&&type!=='taxi'&&hf(VEH.ids*13+7)<0.5))col=COLS[PAL_COMMON[Math.floor(hf(VEH.ids*29+3)*PAL_COMMON.length)]];

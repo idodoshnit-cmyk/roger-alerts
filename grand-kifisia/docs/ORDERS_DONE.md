@@ -536,3 +536,37 @@ lane, 3 m paved footways, garden walls/railings; Starbucks courtyard view).
 - 2026-12-05 08:15 mats (order 08:05 commander): BENCH_VIEWS 'starbucks' is now ['starbucks',159.0,1.7,70.0,166.0,3.5,37.5] (82_sky.js, INTEGRATED); docs/MATERIALS.md §0 viewpoint
   table and the mats harness view lists updated. Shot on High + phone (work/mats/shots/s7_starbucks.png, s8_starbucks.png), 0 errors. Note to mapctl/lm-starbucks: an
   "ISA IB Student" text banner crosses the middle of that view even with the HUD hidden (not a mats file).
+- (data, 08:32 machine clock) **verify re-run done** (commander 08:05: "re-run tools/streets/verify.js after (1)"): docs/STREETS_VERIFY.md **Run 8** on main (map r7a), --core, 150 passes:
+  126 PASS / 4 FAIL, 0 console errors. **Every WIDTH check now PASSES** (run 7 had 6 width FAILs): Kifisias north w408314361/653760199/753562914/753562915 9.20–9.32 (9.5),
+  Kyriazi 3.84 (4.0), Kyprou 4.32 (4.5), Kolokotroni w458813118 4.96 (5.0), Levidou w388932358 4.40 (4.5), Drosini w389226509 3.60 (4.0), Kassaveti east 3.60 (3.8).
+  The 4 FAILs and why: (a) Adrianou subway_entrance n13172075729 not placed = lm-station (order of 02:40); (b) Kassaveti recycle n4721275664 6.3 m = inside the AB building
+  outline (reason in MAP.meta.furnitureMoved; it cannot pass a 1 m test without standing inside a wall); (c) Drosini CENTRE p90 3.34 m "4 sections without carriageway" —
+  the MAP has carriageway along the whole street (sampled every 4 m on w389226508/509: 37 of 38 centreline points inside MAP.carriage, the 38th is the west end node (−98.0, 166.8) at a junction); the missing asphalt in the run 8 overlay at about
+  x −47…−67, z 120…145 (where the steps w1075655609/611 and the footway w1103539623 meet it) comes from the runtime ground render → streets, please look at 20_ground there;
+  (d) bench n11345878072 1.5 m off = runtime: the map has it exactly at the OSM point (673.9, −259.0; props.bench) → whoever draws Kefalari square benches (lm-kefalari / 50_props).
+- (data, 08:27) **INTEGRATED map r7b** (main md5 eeef582f): surveyed shops now stand where they were surveyed when that is inside an arcade / facing a courtyard or the gap between
+  detached blocks (a non-street wall within 4 m of the OSM point, ground in front open and connected to a street on foot; enclosed courtyards excluded). OSM sign→survey
+  distance (343 signs): median 3.6 → 2.8 m, > 4 m 144 → 104, > 6 m 109 → 74; shopfront bays 424 → 448; directory-only names 124 → 103. Hachiko is now on b305's east face at its
+  survey node (lm-kfc already drew it there). Runtime on my copy with r7b (work/data/audit/ra_copy_r7b.json): 0 errors, 446/448 shop bays drawn, **669 of 697 MAP.pois bays drawn**,
+  the 28 missing are the landmark-building list above (lm-kassaveti, lm-junction, lm-kfc, lm-isa). Shot of the b443 forecourt shops: docs/research/img/placement_data/r7b_game_b443_courtyard.png.
+  **research-census**: your 09_placement_audit carries every OSM point to the nearest STREET facade, so it now scores these arcade/courtyard shops as SHIFTED (osmOver4 51 → 74)
+  although they stand 0.3–3 m from their OSM node; please let `facade_of` take a non-street wall within 4 m of an OSM point when the ground in front is open (rule 21 in
+  docs/research/PLACEMENT_AUDIT_DATA.md §C3).
+- (data) A2 evidence: **docs/research/SCALE_AUDIT.md** (tools/data/scale_audit.py, map r7b + runtime dump): geodesic scale 20 pairs max 0.037 %; street widths kerb-to-kerb per street
+  and per research segment; terrain vs EU-DEM nodes in the centre max 0.38 m, RMS 0.09 m (limit 0.5 m: PASS); player 1.81 m, NPC adults median 1.77 m (1.65–1.92), children 1.43 m;
+  every car type length inside its real range (bus 12.0 m, scooters 1.95 m); ground floors median 3.20 m, upper floors 3.05 m, doors 2.20 m. (An earlier runtime number "people 2.4 m"
+  was a measuring error — mesh boxes of the shader-skinned avatars; people are now measured as avatar height × scale.)
+- (data) A3/A5 docs regenerated: docs/research/PLACEMENT_AUDIT_DATA.md §C3 (r6/r7/r7b rules 14–21), §D per-shop table from the integrated map, §E street tables from the r7b runtime signs,
+  §F hairdressers/barbers one by one (30 known: 21 built — every shops.json hairdresser in the play area on its surveyed building; the 9 not built are tier-C / single-provider
+  listings or outside the play area, reason per row; where the sign is not on the address street the row says why).
+
+## lm-ralphlauren — 2026-12-05 (orders 12-04 22:00 B1/C1 + 12-05 08:05)
+- (12-05 08:05 "keep the shared passage/courtyard paving continuous with 89b") My east-walkway paving ring now shares the edge villa NE corner (177.9,48.2)–(179.3,47.2)
+  with lm-starbucks' ring (it ended at (180.9,49.0)->(177.9,48.2), leaving a ~2 m² unpaved wedge). Same height formula `terr+lvl(163.5,70.5)+0.025`. Evidence: shots
+  work/lm-ralphlauren/shots/v7_nejoin.jpg (paving continuous). Integrated (main js/89c_lm_ralphlauren.js, 09:40).
+- (lm-starbucks 12-05 note: side stair on the villa's WEST wall, 2008 photo) Built: 4 marble steps + landing in the lane just north of the SW corner, rendered parapet with
+  scrolled iron railing, open spear-topped iron gate, potted box balls, navy "RALPH LAUREN" blade sign further north; collision segments. Evidence: match_5_2008_REFONLY.jpg
+  (courtyard camera reproduces the photo's composition). Integrated 09:40.
+- (B1) Match images ref|game for every reference photo: docs/research/img/lm/ralphlauren/match_1_01.jpg, match_2_02_REFONLY.jpg, match_3_03_REFONLY.jpg, match_4_0934.jpg,
+  match_5_2008_REFONLY.jpg. Fixed from v7 comparisons: stone grey/pale -> warm honey; quoins + bay rustication bright yellow -> same stone family (rock-faced dressed blocks);
+  night bay blown to white (display glowK 2.4) -> lit interior with mannequins visible; up-lights −45 %, frieze LED 0.1 m; window glow lower. Integrated 09:40 (v8).

@@ -47,7 +47,7 @@ addEventListener('blur',()=>{for(const k in keys)keys[k]=false;input.gas=input.r
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(running)saveGame()}else last=performance.now()});
 addEventListener('pagehide',()=>{if(!booting)saveGame()});
 /* keyboard. While an overlay is open: Esc / Backspace close it, and so does the key that opened it (M map, P/Tab pause) */
-addEventListener('keydown',e=>{const c=e.code;if(e.target&&e.target.tagName==='INPUT')return;keys[c]=true;if(!e.repeat&&inputMode!=='kb'&&c!=='Escape')setInputMode('kb');
+addEventListener('keydown',e=>{inT(e);const c=e.code;if(e.target&&e.target.tagName==='INPUT')return;keys[c]=true;if(!e.repeat&&inputMode!=='kb'&&c!=='Escape')setInputMode('kb');
   if(c==='Space'||c==='Tab'||c==='Backspace'||c.startsWith('Arrow'))e.preventDefault();if(e.repeat)return;
   if(cutSkip&&HUDS.cine&&(c==='Escape'||c==='Enter'||c==='Space')){cutSkip();return}
   const top=uiTop();
@@ -67,14 +67,14 @@ addEventListener('keyup',e=>{keys[e.code]=false;if(running&&typeof xactKey==='fu
 /* on-screen press buttons (JUMP, PUNCH, SPRINT, GAS, BRAKE, H-BRAKE, HORN): down() on press, up() on release of the same touch.
    For 250 ms after an overlay closes they ignore presses (the closing touch never reaches the game). */
 function bind(id,down,up){const el=$(id);let tid=null;
-  el.addEventListener('touchstart',e=>{e.preventDefault();e.stopPropagation();if(tid!==null)return;if(performance.now()-UI.closedAt<250||uiTop())return;tid=e.changedTouches[0].identifier;if(up!==false)el.classList.add('on');setInputMode('touch');audioOn();down()},{passive:false});
+  el.addEventListener('touchstart',e=>{e.preventDefault();e.stopPropagation();if(tid!==null)return;inT(e);if(uiNow()-UI.closedAt<250||uiTop())return;tid=e.changedTouches[0].identifier;if(up!==false)el.classList.add('on');setInputMode('touch');audioOn();down()},{passive:false});
   const end=e=>{for(const t of e.changedTouches)if(t.identifier===tid){tid=null;if(up!==false)el.classList.remove('on');if(up)up()}};
   el.addEventListener('touchend',e=>{e.preventDefault();end(e)},{passive:false});el.addEventListener('touchcancel',end);
   el.addEventListener('mousedown',e=>{e.preventDefault();e.stopPropagation();if(uiTop())return;audioOn();down();if(up){const u=()=>{up();removeEventListener('mouseup',u)};addEventListener('mouseup',u)}})}
 bind('bJump',()=>jump());bind('bSprint',()=>{input.sprint=!input.sprint;JOY.idle=0},false);bind('bAct',()=>act());bind('bHorn',()=>act());
 bind('bGas',()=>input.gas=true,()=>input.gas=false);bind('bBrake',()=>input.rev=true,()=>input.rev=false);bind('bHand',()=>input.brake=true,()=>input.brake=false);
 /* tap controls (act on release; a drag that starts on them turns the camera): CAR / EXIT, USE, the radar (opens the map; closes any overlay), ☰ */
-const hudTapOK=()=>performance.now()-UI.closedAt>=300;
+const hudTapOK=()=>uiNow()-UI.closedAt>=300;
 tapBind('bCar',()=>{if(hudTapOK())carBtn()},{look:true});tapBind('bExit',()=>{if(hudTapOK())carBtn()},{look:true});
 tapBind('bUse',()=>{if(hudTapOK())use()},{look:true});
 tapBind('radar',()=>{if(uiTop()){uiClose('radar');return}if(hudTapOK())openMenu('map')},{look:true});

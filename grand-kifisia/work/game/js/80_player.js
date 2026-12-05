@@ -145,7 +145,9 @@ function camRay(ax,az,bx,bz,indoor,trees){stamp++;let best=1;const dx=bx-ax,dz=b
   return best}
 function camSnap(){const c=player.car;CAMS.x=c?c.x:player.x;CAMS.z=c?c.z:player.z;CAMS.y=(c?(c.y||terr(c.x,c.z))+1.15:player.y+1.5);CAMS.ptx=CAMS.x;CAMS.ptz=CAMS.z;CAMS.pty=CAMS.y;CAMS.afv=0;CAMS.vx=CAMS.vy=CAMS.vz=CAMS.ax=CAMS.az=CAMS.avx=CAMS.avz=CAMS.dv=CAMS.yv=CAMS.pv=CAMS.lvx=CAMS.lvy=0;CAMS.d=Math.min(CAMS.d,c?7:camDist);CAMS.ok=true}
 function updateCamera(dt){if(CUT&&freeCam!==CUT.f)CUT.end(true,true);if(freeCam){freeCam(dt);CAMS.ok=false;return}
-  const c=player.car,indoor=!!player.interior,idle=(performance.now()-lastDrag)/1000,portrait=camera.aspect<1;
+  /* time since the last camera drag, counted in game time (a long frame or a pause never ends the 1 s wait early); lastDrag <= 0 means "long ago" */
+  if(lastDrag!==CAMS.ld){CAMS.ld=lastDrag;CAMS.idle=lastDrag<=0?99:0}else CAMS.idle=Math.min(99,(CAMS.idle||0)+dt);
+  const c=player.car,indoor=!!player.interior,idle=CAMS.idle,portrait=camera.aspect<1;
   const tx=c?c.x:player.x,tz=c?c.z:player.z,ty=c?(c.y||terr(c.x,c.z))+1.15:player.y+1.5;
   if(!CAMS.ok||Math.abs(CAMS.x-tx)+Math.abs(CAMS.z-tz)>14)camSnap();
   if(CAMS.ptx===undefined){CAMS.ptx=tx;CAMS.ptz=tz;CAMS.pty=ty}

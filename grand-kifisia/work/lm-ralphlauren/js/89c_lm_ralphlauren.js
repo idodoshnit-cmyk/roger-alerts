@@ -19,10 +19,10 @@ function rlNoise(n,seed){let s=seed;const R=()=>{s=(s*16807)%2147483647;return s
   return(u,v)=>{const x=u*n,y=v*n,i0=Math.floor(x),j0=Math.floor(y),fx=x-i0,fy=y-j0,i=((i0%n)+n)%n,j=((j0%n)+n)%n,i1=(i+1)%n,j1=(j+1)%n;
     const sx=fx*fx*(3-2*fx),sy=fy*fy*(3-2*fy);const a=L[j*n+i],b=L[j*n+i1],c=L[j1*n+i],d=L[j1*n+i1];return a+(b-a)*sx+(c-a)*sy+(a-b-c+d)*sx*sy}}
 defTile('rlStone',(g,S)=>{const cv=g.canvas,N=cv.width,id=g.getImageData(0,0,N,N),d=id.data;let s=9;const R=()=>{s=(s*16807)%2147483647;return s/2147483647};
-  const n=9,AN=1.18,pal=[[228,206,176],[216,190,154],[208,174,134],[222,190,162],[200,182,160],[234,218,192],[212,170,124],[198,168,134],[224,198,168],[214,188,156],[218,180,142]];
+  const n=8,AN=1.18,pal=[[228,206,176],[216,190,154],[208,174,134],[222,190,162],[200,182,160],[234,218,192],[212,170,124],[198,168,134],[224,198,168],[214,188,156],[218,180,142],[186,172,154],[196,160,122]];// v9: 0.375 m stones, + grey-beige and rust-brown stones (photo 01 close-up)
   const sx=[],sy=[],wt=[],cr=[],cg=[],cb=[];
   for(let j=0;j<n;j++)for(let i=0;i<n;i++){sx.push((i+0.04+0.92*R())/n);sy.push((j+0.04+0.92*R())/n);wt.push((R()-0.5)*0.06/n);
-    const p=pal[Math.floor(R()*pal.length)],k=0.94+R()*0.1,w=(R()-0.5)*8;cr.push(p[0]*k+w);cg.push(p[1]*k+w*0.6);cb.push(p[2]*k-w*0.3)}
+    const p=pal[Math.floor(R()*pal.length)],k=0.9+R()*0.18,w=(R()-0.5)*8;cr.push(p[0]*k+w);cg.push(p[1]*k+w*0.6);cb.push(p[2]*k-w*0.3)}
   const n1=rlNoise(12,5),n2=rlNoise(37,11),n3=rlNoise(23,17),n4=rlNoise(41,29),mw=0.0033,bev=0.011,lx=-0.55,ly=-0.83;// light from above-left (canvas y down)
   for(let y=0;y<N;y++){const v=(y+0.5)/N;for(let x=0;x<N;x++){const u=(x+0.5)/N;const ci=Math.floor(u*n),cj=Math.floor(v*n);let d1=9,d2=9,k1=0,ex=0,ey=0;
     for(let dj=-2;dj<=2;dj++)for(let di=-2;di<=2;di++){const ii=((ci+di)%n+n)%n,jj=((cj+dj)%n+n)%n,k=jj*n+ii;const dx=sx[k]+((ci+di)<0?-1:(ci+di)>=n?1:0)-u,dy=sy[k]+((cj+dj)<0?-1:(cj+dj)>=n?1:0)-v;const dd=Math.sqrt(dx*dx+dy*dy*AN*AN)-wt[k];
@@ -49,7 +49,7 @@ defTile('rlCase',(g,S,m)=>{const fc='#f4f2ec';
     g.fillStyle=(c===0||c===3)?'rgba(244,238,226,.55)':'rgba(255,236,200,.18)';g.fillRect(x+(c===0?4:c===3?20:8),y,c===0||c===3?36:44,60);m.fillStyle='#fff';m.fillRect(x,y,60,60)}
   g.fillStyle=fc;m.fillStyle='#000';for(const y of[0,60,120,180,240]){g.fillRect(0,y-3.5,S,7);m.fillRect(0,y-3.5,S,7)}
   for(const x of[0,60,180,240]){g.fillRect(x-3.5,0,7,S);m.fillRect(x-3.5,0,7,S)}g.fillRect(113,0,14,S);m.fillRect(113,0,14,S);
-  g.fillStyle='rgba(0,0,0,.18)';for(const y of[3.5,63.5,123.5,183.5])g.fillRect(0,y,S,2)},{spec:.08,shin:90,glass:1,glassDark:.35,glowK:1.6});
+  g.fillStyle='rgba(0,0,0,.18)';for(const y of[3.5,63.5,123.5,183.5])g.fillRect(0,y,S,2)},{spec:.08,shin:90,glass:1,glassDark:.35,glowK:0.95});
 /* bay display window: fanlight row with vertical bars on top, then one big lit pane showing the boutique (mannequins, framed pictures) */
 defTile('rlShop',(g,S,m)=>{pGrad(g,0,0,S,S,'#f3ead8','#d9cbb2');
   g.fillStyle='#e9dfcc';g.fillRect(0,150,S,90);g.fillStyle='#b9a27e';g.fillRect(0,212,S,28);// floor
@@ -69,7 +69,7 @@ defTile('rlDoor',(g,S,m)=>{const fr='#2f3a40';pRect(g,0,0,S,S,fr);
     for(let i=0;i<7;i++){g.fillStyle=['#1d2740','#7c1c24','#e9e3d6','#3d4f3e','#c8b28a','#2a2a2c','#6d7f99'][i];g.fillRect(x0+12+i*12,124,9,52)}
     g.fillStyle='#8d6b45';g.fillRect(x0+10,196,w-20,30);g.strokeStyle='#6b5038';g.lineWidth=3;g.beginPath();g.moveTo(x0+w-18,232);g.lineTo(x0+w-46,70);g.stroke();
     m.fillStyle='#fff';m.fillRect(x0,64,w,170)}
-  g.fillStyle='#c9a24a';g.fillRect(112,140,3,30);g.fillRect(125,140,3,30)},{spec:.1,shin:80,glass:.8,glassDark:.25,glowK:2.0});
+  g.fillStyle='#c9a24a';g.fillRect(112,140,3,30);g.fillRect(125,140,3,30)},{spec:.1,shin:80,glass:.8,glassDark:.25,glowK:1.2});
 /* navy box awning: plain canvas (v 0.5..1) and a valance strip with "RALPH LAUREN" in gold serif capitals (v 0..0.4) */
 defTile('rlAwn',(g,S)=>{pRect(g,0,0,S,S,'#2b3a66');for(let x=0;x<S;x+=20){g.fillStyle='rgba(255,255,255,.035)';g.fillRect(x,0,10,S)}
   g.fillStyle='rgba(0,0,0,.18)';g.fillRect(0,118,S,8);
@@ -348,12 +348,12 @@ function buildVilla(ctx){
     const hc=(yr0+0.12-0.36-yk)/KS;beam(G,[UR-hc,yk,wt],[UR+hc,yk,wt],0.1,0.14,WOOD,TM.wood,1);
     for(const sgn of[1,-1]){beam(G,[UR,yk+0.05,wt],[UR+sgn*(hc*0.55),yk+0.05+hc*0.55*KS*0.92,wt],0.08,0.1,WOOD,TM.wood,1);beam(G,[UR,yr0-0.5,wt],[UR+sgn*0.42,yr0-0.5-0.0,wt],0.07,0.09,WOOD,TM.wood,1)}
     beam(G,[UR,yr0+0.05,wF-0.05],[UR,yr0+0.62,wF-0.05],0.11,0.11,WOOD,TM.wood,1);blob(G,UR,yr0+0.7,wF-0.05,0.07,0.1,0.07,WOOD,TM.wood,1,6,5)}
-  // ---------- west wing hipped roof (eave 10.8, pitch 30°) with the wall dormer cut out ----------
-  {const ye=EW+0.15,tn=Math.tan(30*Math.PI/180),u0=-0.8,u1=UW,w0=0.8,w1=DB-0.8,ur=(u0+u1)/2,run=(u1-u0)/2,yr=ye+run*tn;
+  // ---------- west wing hipped roof (eave 10.8, pitch 45° — v9: Commons 0934 shows a tall red-tile slope above the wing eave from the courtyard, i.e. pitch > 40°) with the wall dormer cut out ----------
+  {const ye=EW+0.15,tn=Math.tan(45*Math.PI/180),u0=-0.8,u1=UW,w0=0.8,w1=DB-0.8,ur=(u0+u1)/2,run=(u1-u0)/2,yr=ye+run*tn;
     const front=[[u0,w0],[u1,w0],[ur,w0-run]],back=[[u0,w1],[ur,w1+run],[u1,w1]],west=[[u0,w0],[ur,w0-run],[ur,w1+run],[u0,w1]],east=[[u1,w0],[u1,w1],[ur,w1+run],[ur,w0-run]];
     const yF=(u,w)=>ye+(w0-w)*tn,yBk=(u,w)=>ye+(w-w1)*tn,yWs=(u,w)=>ye+(u-u0)*tn,yEs=(u,w)=>ye+(u1-u)*tn;
     const ev=(o,d)=>({o,d,k:Math.hypot(1,tn)});
-    const dl=dorm[0],dr=dorm[1],dback=-1.05;
+    const dl=dorm[0],dr=dorm[1],dback=w0-(12.0-ye)/tn;// the dormer hole ends where the roof reaches the dormer eave (12.0), so no gap opens behind the dormer roof
     roofPoly(G,clip(front,1,0,dl),yF,TC,TM.tiles,ev([u0,w0],[1,0]));roofPoly(G,clip(front,-1,0,-dr),yF,TC,TM.tiles,ev([u0,w0],[1,0]));
     roofPoly(G,clip(clip(clip(front,-1,0,-dl),1,0,dr),0,1,dback),yF,TC,TM.tiles,ev([u0,w0],[1,0]));
     roofPoly(G,back,yBk,TC,TM.tiles,ev([u0,w1],[1,0]));roofPoly(G,west,yWs,TC,TM.tiles,ev([u0,w0],[0,-1]));roofPoly(G,east,yEs,TC,TM.tiles,ev([u1,w0],[0,-1]));
@@ -377,7 +377,7 @@ function buildVilla(ctx){
     beam(G,[dC,dyr+0.2,dwf-0.04],[dC,dyr+0.68,dwf-0.04],0.08,0.08,lin('#b4552f'),TM.metal,1);blob(G,dC,dyr+0.74,dwf-0.04,0.05,0.08,0.05,lin('#b4552f'),TM.metal,1,5,9);
     beam(G,[dC,dyr-0.25,dwf-0.03],[dC,dyr-0.75,dwf-0.03],0.09,0.09,WOOD,TM.wood,1);
     // chimney on the wing roof
-    fbox(F0,G,0.2,0.78,yWs(0.2,0)-0.3,12.95,-1.55,-0.97,lin('#ece8e0'),TM.plaster,1,0,'d');fbox(F0,G,0.13,0.85,12.95,13.07,-1.62,-0.9,lin('#f4f1eb'),TM.plaster,1,0,'');fbox(F0,G,0.3,0.68,13.07,13.25,-1.45,-1.07,lin('#b4552f'),TM.plasterC,1,0,'d');
+    const chT=Math.max(12.95,ye+run*tn-0.1);fbox(F0,G,0.2,0.78,yWs(0.2,0)-0.3,chT,-1.55,-0.97,lin('#ece8e0'),TM.plaster,1,0,'d');fbox(F0,G,0.13,0.85,chT,chT+0.12,-1.62,-0.9,lin('#f4f1eb'),TM.plaster,1,0,'');fbox(F0,G,0.3,0.68,chT+0.12,chT+0.3,-1.45,-1.07,lin('#b4552f'),TM.plasterC,1,0,'d');
   }
   // ---------- first-floor awnings (navy box awnings) ----------
   const awn=(u0,u1,yt,dpt,yv,txt)=>{const yb=yt-0.48,vb=yb-yv;const tv=txt?[0.02,0.38]:[0.52,0.9];
@@ -497,7 +497,7 @@ function buildVilla(ctx){
     {const y=bed(11.0,14.6,0.25,3.3,0.42,false);shrub(11.7,y,1.1,0.55,0.95,lin('#6f8a4a'),21);shrub(12.7,y,0.9,0.6,1.05,lin('#7d9550'),23);shrub(13.8,y,1.3,0.55,0.9,lin('#748c4c'),25);shrub(12.3,y,2.5,0.5,0.8,lin('#86a05a'),27);shrub(13.7,y,2.6,0.5,1.1,lin('#6a8546'),29);
       roses(11.6,y+0.88,2.6,3);roses(13.1,y+0.92,1.9,7)}
     // (2) timber-capped brick bed with two tall junipers further south-east (photo 1 foreground)
-    {const y=bed(13.3,16.3,5.0,8.6,0.5,true);juniper(14.4,6.0,y,0.95,4.2,3);juniper(15.4,7.7,y,0.75,3.1,8);shrub(13.9,y,7.8,0.45,0.7,lin('#7d9550'),31)}
+    {const y=bed(10.6,13.9,5.2,8.0,0.5,true);juniper(11.4,6.4,y,0.95,4.2,3);juniper(13.0,6.9,y,0.75,3.1,8);shrub(12.4,y,7.6,0.45,0.7,lin('#7d9550'),31)/* v9: moved 2.4 m west after a position-grid camera fit of photo 01 (both junipers left of the bay in the photo) */}
     // (3) bench bed left-front of the steps (0934): brick box of clipped box shrubs, a slatted timber bench along its south face on a low brick base
     {const u0=0.2,u1=3.9,w0=5.3,w1=6.75;const y=bed(u0,u1,w0,w1,0.5,false);for(let k=0;k<5;k++)shrub(u0+0.45+k*0.7,y,w0+0.7+(hf(k*13)-0.5)*0.2,0.5,0.75+hf(k*5)*0.2,lin(k%2?'#5f7d3e':'#6a8746'),40+k);
       const yb=gyL((u0+u1)/2,w1+0.3);const Fn={a:[u0+0.1,w1+0.52],d:[1,0],L:u1-u0-0.2};fbox(Fn,G,0,Fn.L,yb-0.1,yb+0.36,-0.52,0,BR,TM.brickw,1,0,'');
@@ -510,7 +510,7 @@ function buildVilla(ctx){
       blob(G,u,y+4.0,w,0.04,0.06,0.04,IRON,TM.metal,1,5,7);addBoxC(c[0],c[2],0.18,'p');if(typeof addLight==='function')addLight(c[0],c[2],7,0,0.85)}
     // (5) black steel hoop rails (0934: in front of the bay and beside the bench bed)
     const hoop=(ua,wa,ub,wb)=>{const ya=gyL(ua,wa),yb=gyL(ub,wb);beam(G,[ua,ya,wa],[ua,ya+0.95,wa],0.05,0.05,IRON,TM.metal,1);beam(G,[ub,yb,wb],[ub,yb+0.95,wb],0.05,0.05,IRON,TM.metal,1);beam(G,[ua,ya+0.95,wa],[ub,yb+0.95,wb],0.05,0.05,IRON,TM.metal,1)};
-    hoop(9.2,7.0,12.4,6.2);hoop(-0.6,7.3,-0.6,5.6);
+    hoop(8.6,7.3,10.3,7.0);hoop(-0.6,7.3,-0.6,5.6);
     // (6) courtyard A-frame boards: "Different Beast" at its OSM-surveyed point (166.45,69.46 -> u 6.7, w 4.9; the cafe itself is not visible on the villa in any photo),
     //     "Da Vinci" gelato board west of the bench bed exactly where Commons 0934 shows it
     const aframe=(cu,cw,ang,h0,h1,fcol)=>{const fu=Math.sin(ang),fw=Math.cos(ang),ru=fw,rw=-fu,y0=gyL(cu,cw);

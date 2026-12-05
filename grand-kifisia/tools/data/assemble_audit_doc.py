@@ -9,6 +9,9 @@ head = ('# Placement audit — data pipeline and measured game (team:data)\n\nCo
         'C: the placement rules now in build_map3.py; D: per-shop verification table (every business on the core streets, built or not); then street-by-street game order vs OSM order.\n')
 bc = open(R + '/work/data/audit/sectionBC.md').read() + open(R + '/work/data/audit/sectionC3.md').read(); d = open(R + '/work/data/audit/sectionD.md').read()
 f = open(R + '/work/data/audit/sectionF.md').read()
-t = open(R + '/work/data/audit/A2_map.md').read().replace('## AFTER v3.2 (map bays)', '## E. Street tables: game order next to OSM order (map v3.2)', 1)
+t = open(R + '/work/data/audit/A3_r7b.md').read().replace('## AFTER r7b (runtime signs)', '## E. Street tables: game order next to OSM order (map r7b, signs as the running game draws them)\n\n'
+    'Note: the delta in this section is measured to the STREET facade of the building that contains the OSM point. Since r7b (rule 21) surveyed shops inside arcades / facing '
+    'courtyards stand on the wall next to their survey point instead, so by this metric they count as "> 10 m" although their sign is 0.3–3 m from the OSM node '
+    '(map metric, sign facade point vs OSM point: median 2.8 m, > 4 m 104 of 343). Tables made by tools/data/placement_audit.py from the runtime dump work/data/audit/ra_copy_r7b.json.', 1)
 open(R + '/docs/research/PLACEMENT_AUDIT_DATA.md', 'w').write(head + bc + '\n' + d + '\n' + t + '\n\n' + f)
 print('written')

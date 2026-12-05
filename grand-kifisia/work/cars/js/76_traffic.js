@@ -13,13 +13,13 @@
    next (planned junction), commit (junction key reserved), why (what the car is waiting for), stuck (s), ov (overtake), busStop, dbl, moved. */
 const TRF={pool:[],bus:null,spawnT:0,frust:new THREE.Frustum(),pm:new THREE.Matrix4(),sph:new THREE.Sphere(),stopNodes:null,sigNodes:null,deg:null,init:false,dbl:[],jx:new Map(),
   recT:0,cap:0,
-  cfg:{s0:2.0,sStat:3.6,T:1.1,a:2.2,b:3.2,minD:55,latA:2.6,stuckT:5,maxLook:44},
-  st:{spawn:0,hide:0,hideStuck:0,hideVis:0,ov:0,ovAbort:0,back:0,commit:0,recycled:0},
+  cfg:{s0:2.0,sStat:3.6,T:1.1,a:2.2,b:3.2,minD:60,latA:2.6,stuckT:5,maxLook:44,hideNear:25},
+  st:{spawn:0,hide:0,hideStuck:0,hideVis:0,ov:0,ovAbort:0,back:0,commit:0,recycled:0,uturn:0,deadHide:0,playerRelease:0,playerHide:0,bumped:0,wrongWay:0,abandoned:0,exoHome:0},
   SX:new Float32Array(64),SZ:new Float32Array(64),SD:new Float32Array(64),SN:0};
 const carOK=(r,end)=>{if(!(r.ty<=3||r.ty===5&&r.w>=5))return false;if(end===undefined||!r.ow)return true;return r.ow===1?end===0:end===1};
 function laneOff(r){return r.ow?Math.min(1.2,r.w*0.12):Math.max(1.45,Math.min(2.2,r.w/4))}
 function roadCruise(r){return[14,13,11.5,9.5,7,6.5][Math.min(5,r.ty)]||9}
-const LEGIT={red:1,stop:1,yield:1,box:1,queue:1,ped:1,bus:1,gate:1};
+const LEGIT={red:1,stop:1,yield:1,box:1,queue:1,ped:1,bus:1,gate:1,bump:1};
 /* is a world point visible (inside the frustum and nearer than the fog)? cars never pop in or out in view */
 function trfVisible(x,z,r){const d=Math.hypot(x-camera.position.x,z-camera.position.z);const fog=typeof Q!=='undefined'&&Q?Q.dist*0.92:220;if(d>fog)return false;if(d<(r||4)+2)return true;
   TRF.sph.center.set(x,terr(x,z)+1,z);TRF.sph.radius=r||4;return TRF.frust.intersectsSphere(TRF.sph)}
@@ -34,6 +34,13 @@ function trfRP(r,s,off,o){o=o||_trp;const c=r.cum,ps=r.ps;s=s<0?0:s>r.L?r.L:s;le
 const _tpj={s:0,lat:0,d:0};
 function trfProj(r,x,z,o){o=o||_tpj;const ps=r.ps,c=r.cum;let bd=1e18;for(let i=1;i<ps.length;i++){const a=ps[i-1],b=ps[i],dx=b[0]-a[0],dz=b[1]-a[1],L2=dx*dx+dz*dz||1e-9;const u=clamp(((x-a[0])*dx+(z-a[1])*dz)/L2,0,1);
     const qx=a[0]+dx*u,qz=a[1]+dz*u,d=(x-qx)*(x-qx)+(z-qz)*(z-qz);if(d<bd){bd=d;const L=Math.sqrt(L2);o.s=c[i-1]+u*L;o.lat=((x-qx)*(-dz)+(z-qz)*dx)/L}}o.d=Math.sqrt(bd);return o}
+/* T2: (road, direction) pairs that lead only into dead ends (no legal onward road at the far end, transitively) */
+function trfDead(){if(TRF.dead)return TRF.dead;const D=new Set();const key=(ri,dir)=>ri*2+(dir>0?1:0);let ch=true,it=0;
+  while(ch&&it++<60){ch=false;for(let ri=0;ri<ROADS.length;ri++){const r=ROADS[ri];if(!carOK(r))continue;for(const dir of[1,-1]){if(r.ow&&(r.ow===1)!==(dir>0))continue;const k=key(ri,dir);if(D.has(k))continue;
+      const far=dir>0?r.k1:r.k0;const l=(ROADNODES.get(far)||[]).filter(e=>e.ri!==ri&&carOK(ROADS[e.ri],e.end)&&ROADS[e.ri].L>4);
+      if(!l.some(e=>!D.has(key(e.ri,e.end===0?1:-1)))){D.add(k);ch=true}}}}
+  TRF.dead=D;TRF.deadN=D.size;return D}
+function trfIsDead(ri,dir){return trfDead().has(ri*2+(dir>0?1:0))}
 function trfNodes(){if(TRF.stopNodes)return;TRF.stopNodes=new Set();TRF.sigNodes=new Map();TRF.deg=new Map();const st=(MAP.props&&MAP.props.stop)||[];
   ROADNODES.forEach((list,key)=>{const n=list.filter(e=>carOK(ROADS[e.ri])).length;TRF.deg.set(key,n);if(n<3)return;const [x,z]=key.split(',').map(v=>+v/10);
     let sig=null;for(const g of SIGNALS){if(Math.hypot(g.x-x,g.z-z)<22){sig=g;break}}if(sig)TRF.sigNodes.set(key,sig);
@@ -64,6 +71,7 @@ function trfD0(r){return Math.min(6.5,r.L*0.35)}
 function trfChooseNext(c){const r=ROADS[c.ri];const key=c.dir>0?r.k1:r.k0;let l=(ROADNODES.get(key)||[]).filter(e=>e.ri!==c.ri&&carOK(ROADS[e.ri],e.end)&&ROADS[e.ri].L>4);
   if(c.route){const same=l.filter(e=>ROADS[e.ri].name===c.route);if(same.length)l=same}
   if(!l.length)return null;const h0=trfHeadAt(c.ri,c.dir,true);let best=null,bw=-1;
+  const live=l.filter(e=>!trfIsDead(e.ri,e.end===0?1:-1));if(live.length)l=live;/* T2: never into a dead end when there is a way on */
   for(const e of l){const r2=ROADS[e.ri],d2=e.end===0?1:-1;const h1=trfHeadAt(e.ri,d2,false);const turn=wrapA(Math.atan2(h1[0],h1[1])-Math.atan2(h0[0],h0[1]));if(Math.abs(turn)>2.5)continue;
     const far=d2>0?r2.k1:r2.k0;const cont=(ROADNODES.get(far)||[]).some(f=>f.ri!==e.ri&&carOK(ROADS[f.ri],f.end));
     const w=(1.25-Math.abs(turn)/2.5)*(r2.ty<=2?1.4:1)*(cont?1:0.08)*(0.35+Math.random());if(w>bw){bw=w;best={ri:e.ri,dir:d2,turn,key,deg:TRF.deg.get(key)||2}}}
@@ -85,6 +93,7 @@ function jxRelease(c){if(!c.commit)return;const l=TRF.jx.get(c.commit);if(l){con
 function trfGate(c,S,t,gapExit){const n=c.next,key=n.key;const r=ROADS[c.ri];
   const sig=TRF.sigNodes&&TRF.sigNodes.get(key);
   if(sig){const fx=Math.sin(c.yaw),fz=Math.cos(c.yaw);const s=signalState(sig,Math.abs(Math.cos(Math.atan2(fz,fx)-sig.ang))>0.7?0:1,t);if(s==='r')return'red';if(s==='a'&&c.vf<6)return'red'}
+  if(c.release>0)return gapExit<S.L*0.5+1?'box':'';/* T4: released for the player (red lights still apply) */
   else if(TRF.stopNodes&&TRF.stopNodes.has(key)&&c.stopDone!==key)return'stop';
   const l=jxList(key);for(const o of l){if(o===c||o.hidden)continue;if(o.from===c.ri*2+(c.dir>0?1:0))continue;/* followers from the same lane: car-following handles them */
     const op=o.path||(o.next&&o.next.cv);if(!op)continue;if(trfConflict(n.cv,0,op,o.path?o.path.u:0))return'yield'}
@@ -99,13 +108,13 @@ function trfHide(c,why){jxRelease(c);c.hidden=true;c.x=0;c.z=-9999;c.path=null;c
   if(trfVisible(c.x,c.z,5))TRF.st.hideVis++;syncCar(c)}
 function placeTraffic(c,cx,cz,r0,r1,hidden){r0=Math.max(r0||0,TRF.cfg.minD);if(!TRF.lpDone&&ROADS.length&&TRF.init){}const l=nearRoads(cx,cz,r0-40,r1,r=>carOK(r)&&r.L>24);if(!l.length)return false;
   const P=player.car||player,pv=player.car?Math.abs(player.car.vf||0):0,pfx=Math.sin(P.yaw||0),pfz=Math.cos(P.yaw||0);
-  for(let tries=0;tries<14;tries++){const ri=l[Math.floor(Math.random()*l.length)],r=ROADS[ri];const dir=r.ow===1?1:r.ow===-1?-1:(Math.random()<0.5?1:-1);const s=10+Math.random()*(r.L-20);
+  for(let tries=0;tries<14;tries++){const ri=l[Math.floor(Math.random()*l.length)],r=ROADS[ri];let dir=r.ow===1?1:r.ow===-1?-1:(Math.random()<0.5?1:-1);if(trfIsDead(ri,dir)){if(r.ow||trfIsDead(ri,-dir))continue;dir=-dir}const s=10+Math.random()*(r.L-20);
     const q=trfLane(ri,dir,s,0,{x:0,z:0});const dP=Math.hypot(q.x-P.x,q.z-P.z);if(dP<r0||dP>r1)continue;if(Math.hypot(q.x-camera.position.x,q.z-camera.position.z)<r0)continue;
     if(!hidden&&trfVisible(q.x,q.z,6))continue;
     if(pv>2){const dx=q.x-P.x,dz=q.z-P.z,al=dx*pfx+dz*pfz,lat=Math.abs(-dx*pfz+dz*pfx);if(al>0&&al<170&&lat<14)continue}/* never on the road ahead of the player's car */
     let ok=true;for(const o of CARS){if(o===c||o.hidden)continue;if(o.mode==='parked'&&!o.dbl&&!o.moved)continue;if(Math.abs(o.x-q.x)<15&&Math.abs(o.z-q.z)<15){ok=false;break}}if(!ok)continue;
     jxRelease(c);c.ri=ri;c.dir=dir;c.s=s;c.path=null;c.next=null;c.ov=null;c.lo=c.loT=0;c.x=q.x;c.z=q.z;c.yaw=Math.atan2(q.dx*dir,q.dz*dir);c.hidden=false;c.wait=0;c.stuck=0;c.gw=0;c.occ=1;
-    c.stopDone=null;c.ind=0;c.brk=false;c.cruise=roadCruise(r)*(0.86+Math.random()*0.22);c.vf=c.cruise*0.75;c.why='';c.hp=100;c.dmgF=c.dmgR=0;c.busStop=null;syncCar(c);TRF.st.spawn++;return true}
+    c.stopDone=null;c.ind=0;c.brk=false;c.cruise=roadCruise(r)*(0.86+Math.random()*0.22);c.vf=c.cruise*0.75;c.why='';c.hp=100;c.dmgF=c.dmgR=0;c.busStop=null;c.bumpT=0;c.deadT=0;c.wrongT=0;c.stopT=0;c.uturn=0;syncCar(c);TRF.st.spawn++;return true}
   if(!hidden&&c.ri===undefined){c.hidden=true;c.x=0;c.z=-9999}return false}
 function initTraffic(){if(TRF.init)return;TRF.init=true;trfNodes();
   const mix=['hatch','mini','scooterD','hatch','sedan','suv','taxi','scooter','hatch','mini','sedan','taxi','suv','exec','moto','suvL','van','hatch','taxi','scooterD','mini','sedan','suv','hatch','taxi','scooter','hatch','exec','mini','sedan','van','suv','hatch','taxi','mini','hatch','sedan','suvL','taxi','hatch','mini'];
@@ -127,11 +136,22 @@ function updateTraffic(dt,px,pz,t){if(!ROADS.length)return;if(!TRF.init)initTraf
   const fogD=typeof Q!=='undefined'&&Q?Q.dist:240;const want=Math.round(TRF.pool.length*trfDensity());let active=0;for(const c of TRF.pool)if(!c.hidden&&c.mode==='traffic')active++;
   TRF.spawnT-=dt;if(TRF.spawnT<=0){TRF.spawnT=0.25;for(const c of TRF.pool){if(!c.hidden)continue;if(c===TRF.bus){if(placeBus(c,px,pz))break;continue}if(active>=want)break;if(placeTraffic(c,px,pz,TRF.cfg.minD,Math.min(250,fogD*1.05))){active++;break}}}
   /* crashed cars whose driver stayed in: once nobody sees them they rejoin the traffic pool (fresh) */
-  TRF.recT-=dt;if(TRF.recT<=0){TRF.recT=2;for(const c of CARS){if(c.mode!=='free'||!c.occ||c===player.car||c.hidden||c.dbl)continue;c.freeT=(c.freeT||0)+2;if(c.freeT<10||Math.hypot(c.x-px,c.z-pz)<80||trfVisible(c.x,c.z,5))continue;
+  TRF.recT-=dt;if(TRF.recT<=0){TRF.recT=2;
+    /* T9: cars the player left: recycled when > 150 m away and out of view; exotics go home after 60 s when > 200 m away and out of view */
+    for(const c of CARS){if(c.mode!=='free'||c.occ||c===player.car||c.hidden)continue;c.abandonT=(c.abandonT||0)+2;const d=Math.hypot(c.x-px,c.z-pz);if(trfVisible(c.x,c.z,5))continue;
+      if(c.exotic&&c.home){if(d>200&&c.abandonT>=60&&Math.hypot(c.home[0]-px,c.home[1]-pz)>60&&!trfVisible(c.home[0],c.home[1],5)){c.x=c.home[0];c.z=c.home[1];c.yaw=c.home[2];c.mode='parked';c.vf=0;c.hp=100;c.dmgF=c.dmgR=0;c.lv=null;c.fixY=false;syncCar(c);TRF.st.exoHome++}}
+      else if(d>150){c.hidden=true;c.x=0;c.z=-9999;syncCar(c);TRF.st.abandoned++}}
+    for(const c of CARS){if(c.mode!=='free'||!c.occ||c===player.car||c.hidden||c.dbl)continue;c.freeT=(c.freeT||0)+2;if(c.freeT<10||Math.hypot(c.x-px,c.z-pz)<80||trfVisible(c.x,c.z,5))continue;
       c.mode='traffic';c.occ=1;c.hp=100;c.dmgF=c.dmgR=0;c.ind=0;trfHide(c,'recycle');TRF.st.recycled++;if(TRF.pool.length<TRF.cap+4&&TRF.pool.indexOf(c)<0)TRF.pool.push(c)}}
   for(const c of TRF.pool){if(c.hidden||(c.mode!=='traffic'&&c.mode!=='bus'))continue;const d=Math.hypot(c.x-px,c.z-pz);
     if((d>fogD+35||(d>95&&(active>want+1||d>210)))&&!trfVisible(c.x,c.z,5)){trfHide(c,'far');active--;continue}
-    trfDrive(c,dt,t);if(c.stuck>TRF.cfg.stuckT&&!trfVisible(c.x,c.z,6)){trfHide(c,'stuck');active--}}
+    /* T4: the player is held by this car (guard binds on it, drive requested) */
+    if(typeof DRV!=='undefined'&&DRV.guardHoldCar===c){if(DRV.guardHoldT>=3&&c.why!=='red'&&!(c.release>0)){c.release=3;if(c.next)c.stopDone=c.next.key;TRF.st.playerRelease++}
+      if(DRV.guardHoldT>=5){TRF.st.playerHide++;DRV.guardHoldT=0;trfHide(c,'player');active--;continue}}
+    trfDrive(c,dt,t);if(c.hidden){continue}
+    if(c.stuck>TRF.cfg.stuckT&&!trfVisible(c.x,c.z,6)){trfHide(c,'stuck');active--}
+    else if(c.stuck>8&&Math.hypot(c.x-px,c.z-pz)>=TRF.cfg.hideNear){trfHide(c,'stuck8');active--}}
+  if(!TRF.parkLogged&&typeof VEH!=='undefined'&&VEH.park){TRF.parkLogged=1;try{console.log('[load] PARK',JSON.stringify(VEH.park),'deadRoadDirs',trfDead().size)}catch(e){}}
 }
 function placeBus(c,px,pz){const name=c.route;const l=[];ROADS.forEach((r,i)=>{if(r.name===name&&carOK(r)&&r.L>30){const m=r.ps[Math.floor(r.ps.length/2)];const d=Math.hypot(m[0]-px,m[1]-pz);if(d>70&&d<300)l.push(i)}});if(!l.length)return false;
   for(let k=0;k<6;k++){const ri=l[Math.floor(Math.random()*l.length)],r=ROADS[ri];const dir=r.ow===1?1:r.ow===-1?-1:(Math.random()<0.5?1:-1);const s=r.L*0.5;const q=trfLane(ri,dir,s,0,{x:0,z:0});if(trfVisible(q.x,q.z,8))continue;
@@ -205,11 +225,24 @@ function trfDrive(c,dt,t){const S=CARTYPES[c.type];const r=ROADS[c.ri];if(!r){tr
   /* ---- junction entry: lights, stop signs, reservation box */
   if(nx&&!c.path&&!c.commit&&nx.cv){const dStop=trfRemain(c)-nx.d0-0.6-S.L*0.5;/* front bumper to the stop line */
     if(nx.deg>=3){const near=dStop<Math.max(7,v*v/(2*2.6)+4);
-      if(near){if(TRF.stopNodes&&TRF.stopNodes.has(nx.key)&&!TRF.sigNodes.has(nx.key)&&c.stopDone!==nx.key){if(dStop<1.6&&v<0.4){c.stopT=(c.stopT||0)+dt;if(c.stopT>1.1){c.stopDone=nx.key;c.stopT=0}}}
+      if(near){if(TRF.stopNodes&&TRF.stopNodes.has(nx.key)&&!TRF.sigNodes.has(nx.key)&&c.stopDone!==nx.key){const first=!(gap0<99&&H.o&&gap0-S.L*0.5<dStop+0.5);/* nobody between me and the stop line */
+          if(v<0.4&&(dStop<C.s0+0.8||first)){c.stopT=(c.stopT||0)+dt;if(c.stopT>1.0){c.stopDone=nx.key;c.stopT=0}}else if(v>=0.4)c.stopT=0}
         const gapExit=gap0<99?gap0-S.L*0.5-dStop:99;const g=trfGate(c,S,t,gapExit);
         if(!g)trfCommit(c);else{acc=Math.min(acc,trfIDM(v,c.cruise||10,Math.max(0.05,dStop+0.4),v,0.4));if(v<0.5&&dStop<3){why=g;c.gw=(c.gw||0)+dt}}}}
     else if(dStop<2)trfCommit(c)}
-  if(c.deadEnd&&!c.path){const dl=trfRemain(c)-S.L*0.5-1;acc=Math.min(acc,trfIDM(v,c.cruise||10,Math.max(0.05,dl),v,0.3));if(v<0.5&&dl<2)why='deadend'}
+  if(c.deadEnd&&!c.path){const dl=trfRemain(c)-S.L*0.5-1;acc=Math.min(acc,trfIDM(v,c.cruise||10,Math.max(0.05,dl),v,0.3));
+    if(v<0.5&&dl<6){why='deadend';c.deadT=(c.deadT||0)+dt;
+      if(c.deadT>0.8&&!r.ow&&r.w>=4.8&&S.L<7){/* turn round in the street (one smooth U-turn path onto the other lane) */
+        const ha=[Math.sin(c.yaw),Math.cos(c.yaw)];jxRelease(c);c.path=trfCurve(c.x,c.z,ha,c.ri,-c.dir);c.path.u=0;c.path.vC=Math.min(c.path.vC,3.2);c.dir=-c.dir;c.s=c.path.sB;c.next=null;c.deadEnd=false;c.deadT=0;c.lo=c.loT=0;c.ov=null;TRF.st.uturn++}
+      else if(c.deadT>6&&(!trfVisible(c.x,c.z,5)||Math.hypot(c.x-player.x,c.z-player.z)>=C.hideNear)){TRF.st.deadHide++;trfHide(c,'deadend');return}}}
+  /* T6: the player driving the wrong way towards me on my road: slow to 15 km/h and keep right; no room → stop 6 m short and wait */
+  {const P=player.car;c.wrongP=false;if(P&&!P.hidden&&!c.path){const dx=P.x-c.x,dz=P.z-c.z,fx=Math.sin(c.yaw),fz=Math.cos(c.yaw);const al=dx*fx+dz*fz,latR=-dx*fz+dz*fx;
+    if(al>0&&al<30&&Math.abs(latR)<r.w/2+1.5&&Math.cos(P.yaw-c.yaw)<-0.5){const Sp=CARTYPES[P.type];c.wrongP=true;c.wrongT=(c.wrongT||0)+dt;if(c.wrongT<dt*1.5)TRF.st.wrongWay++;
+      const la=laneAt(r,c.dir,c.s)*c.dir;const f=freeAt(r,c.s+c.dir*5);const rEdge=c.dir>0?f[1]:-f[0];const sh=clamp(Math.min(r.w/2-S.W/2-0.3,rEdge-S.W/2)-la,0,2.5);
+      if(!c.ov)c.loT=Math.max(c.loT,sh);acc=Math.min(acc,trfIDM(v,4.2,99,0,C.s0));
+      const latP=la+c.lo+latR;const clear=(la+sh-S.W/2)-(latP+Sp.W/2);
+      if(clear<0.8){acc=Math.min(acc,trfIDM(v,c.cruise||10,Math.max(0.05,al-(S.L+Sp.L)/2-6),v,0.3));if(v<0.5)why='player'}}
+    else c.wrongT=0}}
   /* ---- the bus pulls in at the real bus stops */
   if(c===TRF.bus&&MAP.props&&MAP.props.bus){const fx=Math.sin(c.yaw),fz=Math.cos(c.yaw);
     if(c.busStop){c.busStop.t-=dt;acc=Math.min(acc,-4);c.ind=2;why='bus';if(c.busStop.t<=0){c.busStop=null;c.loT=0;c.ind=1}}
@@ -223,10 +256,13 @@ function trfDrive(c,dt,t){const S=CARTYPES[c.type];const r=ROADS[c.ri];if(!r){tr
   else if(blocker&&!c.path&&gap0<22&&(why==='blocked'||why==='player'||(H.kind==='static')||(H.kind==='traffic'&&blocker.why&&!LEGIT[blocker.why]&&blocker.stuck>1.5)||(H.kind==='traffic'&&blocker===TRF.bus&&blocker.busStop))&&Math.abs(H.v)<0.6){
     c.wb=(c.wb||0)+dt;if(c.wb>(H.kind==='player'?1.6:0.7))trfTryPass(c,S,blocker)}else c.wb=0;
   if(why==='pplayer'){c.pw=(c.pw||0)+dt;if(c.pw>2.5&&!c.honk){c.honk=1;if(typeof sfx==='function'&&Math.hypot(c.x-player.x,c.z-player.z)<30&&typeof AC!=='undefined'&&AC)sfx('horn')}}else{c.pw=0;c.honk=0}
+  /* T5: bumped by the player: hazards 2.5 s, then drive on in the lane */
+  if(c.bumpT>0){c.bumpT-=dt;acc=Math.min(acc,-6);why='bump';c.ind=3;if(c.bumpT<=0){c.ind=0;TRF.st.bumped++}}
+  if(c.release>0)c.release-=dt;
   /* ---- integrate speed */
   acc=clamp(acc,-9,C.a);const pv=c.vf;if(c.back>0){c.back-=dt}else{c.vf=Math.max(0,c.vf+acc*dt)}c.brk=acc<-0.8||(c.vf<0.2&&acc<0);
   /* ---- waiting / stuck bookkeeping (why the car is stationary) */
-  c.why=c.vf<0.5?(why||'slow'):'';if(c.vf<0.3){c.wait=(c.wait||0)+dt;if(!LEGIT[c.why]||c.wait>30)c.stuck=(c.stuck||0)+dt}else{c.wait=0;c.stuck=Math.max(0,(c.stuck||0)-dt*2)}
+  c.why=c.vf<0.5?(why||'slow'):'';if(c.vf<0.3){c.wait=(c.wait||0)+dt;if(!LEGIT[c.why]||c.wait>(c.why==='red'?60:10))c.stuck=(c.stuck||0)+dt}else{c.wait=0;c.stuck=Math.max(0,(c.stuck||0)-dt*2)}
   /* ---- lateral offset (overtaking, bus bay) */
   const lr=Math.min(1.5,0.4+0.22*Math.abs(c.vf));const dlo=clamp(c.loT-c.lo,-lr*dt,lr*dt);c.lo+=dlo;
   /* ---- move along the lane / the junction curve */

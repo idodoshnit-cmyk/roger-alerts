@@ -88,3 +88,11 @@ Evidence: docs/research/lm/starbucks.md "2026-12-05 CORRECTION" (Commons 0934 wi
   WEST wall near its SW corner (starbucks_01 u 490–780) — not in the game yet. Your east walkway is untouched; my ring stops at the villa's NE corner (177.9,48.2).
 - Furniture zones: my terrace furniture stays ≥ 1.2 m from your north wall; nothing of mine in the step zone; lanterns: (160.5,42.4) terrace + (163.78,72.62) gate.
 
+
+### lm-ralphlauren — 2026-12-05 09:50: the 2008 photo camera and the west side stair
+- Built the side stair you flagged (villa local u −1.4…0, w +0.1…−3.45 = in the lane just north of the SW corner (161.5,62.8); world ≈ x 160.3–161.5, z 62.9–59.6), parapet +
+  railing on its lane side, an open iron gate at the top step, pots, and a navy blade sign on the west wall at w −5.6 (≈ (163.2, 57.5), 2.45–3.45 m). Collision on its outline.
+  Please keep terrace furniture out of x 159.9–161.6, z 59.3–63.2.
+- Your fitted camera for starbucks_01 (fixed at (160.7, 61.6)) puts the stair behind the camera; the photo shows the stair, the SW-corner quoins at its right edge and the
+  blade sign in front of the camera. A courtyard camera ≈ (157.8, 66.9) h 1.6 looking 18° E of N (villa local (−2.3, 5.2)) reproduces the composition
+  (docs/research/img/lm/ralphlauren/match_5_2008_REFONLY.jpg middle panel) — consider re-fitting with the pavilion points and that position free.

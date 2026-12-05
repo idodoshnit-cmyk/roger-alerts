@@ -114,7 +114,7 @@ function mapText(g,t,x,y,px,col,align,weight){g.font=`${weight||600} ${px}px Int
    Every polyline vertex is a node (junctions share exact coordinates in the map data), every polyline segment an edge. */
 const NAV={id:new Map(),x:[],z:[],adj:[],ok:false};
 function navBuild(){const nid=(p)=>{const k=Math.round(p[0]*10)+','+Math.round(p[1]*10);let i=NAV.id.get(k);if(i===undefined){i=NAV.x.length;NAV.id.set(k,i);NAV.x.push(p[0]);NAV.z.push(p[1]);NAV.adj.push([])}return i};
-  ROADS.forEach((r,ri)=>{if(r.side<0&&r.ty===7)return;r._n=[];for(const p of r.ps)r._n.push(nid(p));for(let i=0;i<r.ps.length-1;i++){const a=r._n[i],b=r._n[i+1],l=Math.hypot(r.ps[i+1][0]-r.ps[i][0],r.ps[i+1][1]-r.ps[i][1]);if(a===b)continue;NAV.adj[a].push({to:b,l,ri,fw:1});NAV.adj[b].push({to:a,l,ri,fw:-1})}});NAV.ok=true}
+  ROADS.forEach((r,ri)=>{if(r.side<0&&r.ty===7)return;r._n=[];for(const p of r.ps)r._n.push(nid(p));for(let i=0;i<r.ps.length-1;i++){const a=r._n[i],b=r._n[i+1],l=Math.hypot(r.ps[i+1][0]-r.ps[i][0],r.ps[i+1][1]-r.ps[i][1]);if(a===b)continue;NAV.adj[a].push({to:b,l,ri,si:i,fw:1});NAV.adj[b].push({to:a,l,ri,si:i,fw:-1})}});NAV.ok=true}
 const navWalkOK=r=>!(r.side<0&&r.ty===7),navDriveOK=r=>r.ty<=5&&r.side>=0;
 const navCost=(r,l,drive)=>drive?l*(r.ty===0?0.8:r.ty<=2?0.9:r.ty===5?1.5:1):l*(r.ty===9?1.3:r.ty===6?0.9:1);
 /* nearest point on a road the mode may use: {ri,i,u,x,z,d} */
@@ -127,13 +127,18 @@ function navNearestK(x,z,drive,maxD,k){const ok=drive?navDriveOK:navWalkOK,bd=ma
   return[...best.values()].sort((p,q)=>p.d-q.d).slice(0,k||3)}
 /* start / end snap: the nearest edge within 60 m that can be reached with no building in between */
 const navSeen=(ax,az,bx,bz)=>typeof camRay!=='function'||camRay(ax,az,bx,bz,false)>=0.999;
-function navSnap(x,z,drive){const c=navNearestK(x,z,drive,60,6);for(const q of c)if(q.d<0.8||navSeen(x,z,q.x,q.z))return q;return c[0]||navNearest(x,z,drive)}
+/* a footway segment that the map data runs through a building is never walked (§11 B7: no drawn segment crosses a building).
+   Checked lazily with camRay once the collision grid exists; cached per road segment. */
+const NAVBK=new Map();
+function navSegBlocked(ri,i){if(typeof camRay!=='function'||typeof grid==='undefined'||!grid.size)return false;const k=ri*100000+i;let b=NAVBK.get(k);
+  if(b===undefined){const p=ROADS[ri].ps,a=p[i],c=p[i+1];b=camRay(a[0],a[1],c[0],c[1],false)<0.999&&camRay(c[0],c[1],a[0],a[1],false)<0.999;NAVBK.set(k,b)}return b}
+function navSnap(x,z,drive){const c=navNearestK(x,z,drive,60,6);for(const q of c)if((drive||!navSegBlocked(q.ri,q.i))&&(q.d<0.8||navSeen(x,z,q.x,q.z)))return q;return c.find(q=>drive||!navSegBlocked(q.ri,q.i))||c[0]||navNearest(x,z,drive)}
 /* shortest path between two world points. mode 'walk' (default) or 'drive' (driveable roads, one-way respected).
    Returns {pts:[[x,z],…], rs (road per segment), nv (graph node per point, -1 for snap points), len} or null. When the best snap has no route
    (an island of the graph), the 3 nearest edges at each end are tried. A drive with no route falls back to walking. */
 function route(ax,az,bx,bz,mode){if(!NAV.ok)return null;const drive=mode==='drive';const A=navSnap(ax,az,drive),B=navSnap(bx,bz,drive);if(!A||!B)return drive?route(ax,az,bx,bz,'walk'):null;
   let r=routeAB(A,B,drive);
-  if(!r){const As=navNearestK(ax,az,drive,150,3),Bs=navNearestK(bx,bz,drive,150,3);outer:for(const a of As)for(const b of Bs){if(a.ri===A.ri&&b.ri===B.ri)continue;r=routeAB(a,b,drive);if(r)break outer}}
+  if(!r){const fr=q=>drive||!navSegBlocked(q.ri,q.i);const As=navNearestK(ax,az,drive,150,5).filter(fr).slice(0,3),Bs=navNearestK(bx,bz,drive,150,5).filter(fr).slice(0,3);outer:for(const a of As)for(const b of Bs){if(a.ri===A.ri&&b.ri===B.ri)continue;r=routeAB(a,b,drive);if(r)break outer}}
   if(!r&&drive)return route(ax,az,bx,bz,'walk');return r}
 function routeAB(A,B,drive){const ok=drive?navDriveOK:navWalkOK;const rA=ROADS[A.ri],rB=ROADS[B.ri];const segL=(r,i)=>Math.hypot(r.ps[i+1][0]-r.ps[i][0],r.ps[i+1][1]-r.ps[i][1]);
   const dirOK=(r,fw)=>!drive||!r.ow||(r.ow===1?fw>0:fw<0);
@@ -145,7 +150,7 @@ function routeAB(A,B,drive){const ok=drive?navDriveOK:navWalkOK;const rA=ROADS[A
   const lB=segL(rB,B.i),b0=rB._n[B.i],b1=rB._n[B.i+1];let bestEnd=-1,bestD=1e12;
   while(heap.length){const [d,v]=pop();if(d>dist[v])continue;if(d>=bestD)break;
     if(v===b0&&dirOK(rB,1)){const t=d+navCost(rB,lB*B.u,drive);if(t<bestD){bestD=t;bestEnd=v}}if(v===b1&&dirOK(rB,-1)){const t=d+navCost(rB,lB*(1-B.u),drive);if(t<bestD){bestD=t;bestEnd=v}}
-    const ad=NAV.adj[v];for(let k=0;k<ad.length;k++){const e=ad[k],r=ROADS[e.ri];if(!ok(r)||!dirOK(r,e.fw))continue;const nd=d+navCost(r,e.l,drive);if(nd<dist[e.to]){dist[e.to]=nd;prev[e.to]=v;prevR[e.to]=e.ri;push(e.to,nd)}}}
+    const ad=NAV.adj[v];for(let k=0;k<ad.length;k++){const e=ad[k],r=ROADS[e.ri];if(!ok(r)||!dirOK(r,e.fw))continue;if(!drive&&navSegBlocked(e.ri,e.si))continue;const nd=d+navCost(r,e.l,drive);if(nd<dist[e.to]){dist[e.to]=nd;prev[e.to]=v;prevR[e.to]=e.ri;push(e.to,nd)}}}
   if(bestEnd<0)return null;
   /* rs[k] = road index of segment pts[k]->pts[k+1] (for street names and turn-by-turn directions); nv[k] = graph node of pts[k] */
   const pts=[[B.x,B.z]],rs=[B.ri],nv=[-1];for(let v=bestEnd;v>=0;v=prev[v]){pts.push([NAV.x[v],NAV.z[v]]);rs.push(prevR[v]>=0?prevR[v]:A.ri);nv.push(v)}pts.push([A.x,A.z]);nv.push(-1);pts.reverse();rs.reverse();nv.reverse();
@@ -352,8 +357,9 @@ function bigMapFitPts(P,pad,maxS){if(!BM.c||!P.length)return;let x0=1e9,z0=1e9,x
   let best=null;for(const a of xs)for(const b of xs){if(b-a<80)continue;for(const c of ys)for(const d of ys){if(d-c<80)continue;if(U.some(r=>r[0]<b&&r[2]>a&&r[1]<d&&r[3]>c))continue;
     const s=Math.min((b-a-2*pad)/w,(d-c-2*pad)/h);if(!best||s>best.s)best={s,a,b,c,d}}}
   if(!best)best={s:Math.min((W-2*pad)/w,(H-2*pad)/h),a:0,b:W,c:0,d:H};
-  BM.s=clamp(best.s,BM.minS,maxS||3);const mx=(x0+x1)/2,mz=(z0+z1)/2;BM.cx=mx-((best.a+best.b)/2-W/2)/BM.s;BM.cz=mz-((best.c+best.d)/2-H/2)/BM.s;BM.fitRect=[best.a,best.c,best.b,best.d];bigMapClamp()}
-function bigMapOpen(canvas){BM.c=canvas;BM.g=canvas.getContext('2d');const p=navFrom();BM.cx=p.x;BM.cz=p.z;bigMapResize();BM.s=clamp(BM.lastS||1.4,BM.minS,BM.maxS);
+  /* a long route may need a little more than the whole-map zoom; the fitted centre is always allowed by the pan clamp (no jump on the next pan) */
+  const lo=Math.min(BM.minS,Math.max(BM.minS*0.6,best.s));BM.s=clamp(best.s,lo,maxS||3);const mx=(x0+x1)/2,mz=(z0+z1)/2;BM.cx=mx-((best.a+best.b)/2-W/2)/BM.s;BM.cz=mz-((best.c+best.d)/2-H/2)/BM.s;BM.fitRect=[best.a,best.c,best.b,best.d];BM.fitC=[BM.cx,BM.cz];bigMapClamp()}
+function bigMapOpen(canvas){BM.c=canvas;BM.g=canvas.getContext('2d');BM.fitC=null;const p=navFrom();BM.cx=p.x;BM.cz=p.z;bigMapResize();BM.s=clamp(BM.lastS||1.4,BM.minS,BM.maxS);
   if(GPS.dest&&GPS.pts&&!player.interior){const P=[[p.x,p.z],[GPS.dest.x,GPS.dest.z]];for(let i=GPS.i;i<GPS.pts.length;i++)P.push(GPS.pts[i]);bigMapFitPts(P,48,3)}
   else if(GPS.dest){bigMapFitPts([[p.x,p.z],[GPS.dest.x,GPS.dest.z]],48,3)}
   bigMapDraw();
@@ -380,8 +386,8 @@ function bigMapOpen(canvas){BM.c=canvas;BM.g=canvas.getContext('2d');const p=nav
   canvas.addEventListener('wheel',e=>{const q=pos(e);bigMapZoom(Math.exp(-e.deltaY*0.0016),q[0],q[1]);bigMapQueue();e.preventDefault()},{passive:false})}
 function bigMapResize(){const c=BM.c;if(!c)return;const r=c.getBoundingClientRect();BM.dpr=Math.min(2,window.devicePixelRatio||1);BM.w=Math.max(50,r.width);BM.h=Math.max(50,r.height);c.width=Math.round(BM.w*BM.dpr);c.height=Math.round(BM.h*BM.dpr);
   const b=MAPV.bbox;BM.minS=Math.min(BM.w/(b[2]-b[0]+80),BM.h/(b[3]-b[1]+80))}
-function bigMapClamp(){const b=MAPV.bbox,mx=Math.max(40,BM.w*0.45/BM.s),mz=Math.max(40,BM.h*0.45/BM.s);BM.cx=clamp(BM.cx,b[0]-mx,b[2]+mx);BM.cz=clamp(BM.cz,b[1]-mz,b[3]+mz)}
-function bigMapZoom(f,sx,sy){const s0=BM.s,s1=clamp(s0*f,BM.minS,BM.maxS);if(sx==null){sx=BM.w/2;sy=BM.h/2}const wx=BM.cx+(sx-BM.w/2)/s0,wz=BM.cz+(sy-BM.h/2)/s0;BM.s=s1;BM.cx=wx-(sx-BM.w/2)/s1;BM.cz=wz-(sy-BM.h/2)/s1;bigMapClamp()}
+function bigMapClamp(){const b=MAPV.bbox,mx=Math.max(40,BM.w*0.45/BM.s),mz=Math.max(40,BM.h*0.45/BM.s),f=BM.fitC;let x0=b[0]-mx,x1=b[2]+mx,z0=b[1]-mz,z1=b[3]+mz;if(f){x0=Math.min(x0,f[0]);x1=Math.max(x1,f[0]);z0=Math.min(z0,f[1]);z1=Math.max(z1,f[1])}BM.cx=clamp(BM.cx,x0,x1);BM.cz=clamp(BM.cz,z0,z1)}
+function bigMapZoom(f,sx,sy){const s0=BM.s,s1=clamp(s0*f,Math.min(BM.minS,s0),BM.maxS);if(sx==null){sx=BM.w/2;sy=BM.h/2}const wx=BM.cx+(sx-BM.w/2)/s0,wz=BM.cz+(sy-BM.h/2)/s0;BM.s=s1;BM.cx=wx-(sx-BM.w/2)/s1;BM.cz=wz-(sy-BM.h/2)/s1;bigMapClamp()}
 function bigMapQueue(){if(BM.raf)return;BM.raf=requestAnimationFrame(()=>{BM.raf=0;bigMapDraw()})}
 function bigMapCentre(){const p=navFrom();BM.cx=p.x;BM.cz=p.z;BM.s=Math.max(BM.s,1.4);bigMapQueue()}
 /* single tap (§4.2): selects at once, never routes. Hit radius 24 px; mission > landmark > famous five > shop > street point */
@@ -434,12 +440,15 @@ function bigMapDraw0(){const g=BM.g;const W=BM.w,H=BM.h,s=BM.s,d=BM.dpr;g.setTra
   /* labels: one collision pass in priority order (§4.4). Occupied: the UI (4 px padding), the player (40 px circle), the badges */
   const U=bigMapUi(4);BM.uiRects=U.map(r=>r.slice(0,4));const pl=navFrom(),PX=SX(pl.x),PY=SY(pl.z);const boxes=[[PX-20,PY-20,PX+20,PY+20]];const labs=[];
   const free=b=>b[0]>=2&&b[2]<=W-2&&b[1]>=2&&b[3]<=H-2&&!hitB(b,boxes)&&!hitB(b,U)&&!hitB(b,obst);
-  const place=(t,X,Y,r,px,col,w)=>{g.font=`${w} ${px}px Inter,Arial,sans-serif`;const tw=g.measureText(t).width,hh=px*0.62,gap=r+4;
-    for(const o of[[X+gap,Y,'left'],[X-gap,Y,'right'],[X,Y-gap-hh,'center'],[X,Y+gap+hh,'center']]){const x0=o[2]==='left'?o[0]:o[2]==='right'?o[0]-tw:o[0]-tw/2,bx=[x0-2,o[1]-hh,x0+tw+2,o[1]+hh];if(!free(bx))continue;boxes.push(bx);labs.push({t,x:o[0],y:o[1],px,col,al:o[2],w,box:bx});return true}return false};
+  const place=(t,X,Y,r,px,col,w,more)=>{g.font=`${w} ${px}px Inter,Arial,sans-serif`;const tw=g.measureText(t).width,hh=px*0.62,gap=r+4;
+    const C=[[X+gap,Y,'left'],[X-gap,Y,'right'],[X,Y-gap-hh,'center'],[X,Y+gap+hh,'center']];
+    /* mission badges are always labelled (§11 B6): further positions around the badge before giving up */
+    if(more)C.push([X+gap,Y-hh*2.3,'left'],[X+gap,Y+hh*2.3,'left'],[X-gap,Y-hh*2.3,'right'],[X-gap,Y+hh*2.3,'right'],[X,Y-gap-hh*3.4,'center'],[X,Y+gap+hh*3.4,'center'],[X+gap,Y-hh*4.6,'left'],[X-gap,Y+hh*4.6,'right']);
+    for(const o of C){const x0=o[2]==='left'?o[0]:o[2]==='right'?o[0]-tw:o[0]-tw/2,bx=[x0-2,o[1]-hh,x0+tw+2,o[1]+hh];if(!free(bx))continue;boxes.push(bx);labs.push({t,x:o[0],y:o[1],px,col,al:o[2],w,box:bx});return true}return false};
   const Q=[];/* [priority, fn] */
   if(sel&&vis(sel.x,sel.z,0))Q.push([9,()=>place(sel.name,SX(sel.x),SY(sel.z),12,13,MT.wpTxt,800)]);
   if(GPS.wp&&!(sel&&Math.hypot(sel.x-GPS.wp.x,sel.z-GPS.wp.z)<2)&&vis(GPS.wp.x,GPS.wp.z,0))Q.push([8,()=>place(GPS.wp.label,SX(GPS.wp.x),SY(GPS.wp.z)-16,10,12.5,MT.wpTxt,700)]);
-  for(const k of marks)if(k.text){const px=k.pr>=6?12.5:k.pr>=3?12:12;Q.push([k.pr,()=>place(k.text,k.X,k.Y,k.r,px,k.tcol,k.w)])}
+  for(const k of marks)if(k.text){const px=k.pr>=6?12.5:k.pr>=3?12:12;Q.push([k.pr,()=>place(k.text,k.X,k.Y,k.r,px,k.tcol,k.w,k.pr>=6)])}
   /* streets between the famous five and shops */
   const sfs=s>2.4?13:12;const streets=[];
   for(const L of MAPV.labels){if(!vis(L.x,L.z,0))continue;if(L.ty>2&&s<0.75)continue;if(L.ty>3&&s<1.3)continue;streets.push(L)}

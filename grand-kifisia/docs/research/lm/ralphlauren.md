@@ -91,3 +91,11 @@ the courtyard, so the match cameras are moved ≈ 2–3 m forward with the focal
   from the west wall further north (faces the courtyard). Interpretation: the photo shows the SW-corner quoins at its right edge with the sill band at ≈ 1 m above the landing,
   so the stair is in the lane just north of the corner. lm-starbucks' camera fit for that photo fixed the camera position (only Starbucks points were fitted), so it does not
   pin the stair; my courtyard-camera preview (`tools/lm/ralphlauren/preview.py`, tmp/pv_m08s.jpg) reproduces the photo's composition. Dimensions are estimates (no drawing).
+- **v9** (integrated 10:35): west-wing hipped roof pitch 30° → 45° (the 0934 crop shows a tall Marseille-tile slope above the wing's boxed eave from inside the courtyard;
+  from ≈ 11 m that requires a pitch > 40°; 45° reproduces the ≈ 0.4 m apparent slope); ridge 13.9 m; dormer cut-out ends where the roof reaches the dormer eave (no gap);
+  chimney top just under the ridge. Wall stones 0.375 m (tile 3 m / 8 cells) with two more stone colours (grey-beige, rust-brown) and wider per-stone brightness.
+  Juniper bed moved 2.4 m west (u 10.6–13.9, w 5.2–8.0): a position-grid fit of photo 01 (`tools/lm/ralphlauren/fitpos.py`, camera ≈ (15.0, 1.75, 8.6), yaw −105°,
+  17 px mean error) puts both junipers left of the bay in that photo; the hoop rail in front of the bay shortened accordingly. Both are estimates (no survey).
+- Known remaining differences (from the match images): the photo cameras for 01/0934 are only approximately recovered, so foreground items (bench bed, hoop rails,
+  junipers) and the courtyard edge differ in position; the bay's rock-faced banding is flatter than the real deep-jointed rustication; the gable bargeboards are thinner
+  than the real carved boards; the stone reads finer than reality at > 15 m; seasonal garland on the bay balcony not modelled.

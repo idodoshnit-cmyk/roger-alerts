@@ -1396,6 +1396,13 @@ for q in pois:     # Sephora (not in OSM): its verified address (Levidou 8, rese
         elif parity_side(q):
             ps_ = parity_side(q); q['gside'] = (ps_[1], ps_[0]); special_evidence['sephora']['address'] = dict(method='house-number parity of Levidou (even side)', side=ps_[0])
 EXCL_CENSUS_B = {osm_bi.get('w1076768349'), osm_bi.get('w1076768350'), osm_bi.get('w1076768348')} - {None}   # single-tenant: Starbucks pavilion b427 + unit b426, Ralph Lauren villa
+# r7c: a public institution's own building (museum, library, school, church, ...) never carries a census shop sign: research-census WRONG_BUILDING review found a
+# hairdresser and a bar (both ESTIMATED positions on Κυριακού) on the Drosini Museum / municipal library b7.  Police / town-hall entries keep their own building.
+_PUB_AM = {'library', 'school', 'place_of_worship', 'kindergarten', 'college', 'university', 'courthouse', 'hospital', 'arts_centre', 'theatre'}
+_PUB_BLD = {'church', 'chapel', 'cathedral', 'school', 'kindergarten'}
+PUBLIC_B = {i_ for i_, b_ in enumerate(out_b) if (b_.get('tg') or {}).get('amenity') in _PUB_AM or (b_.get('tg') or {}).get('tourism') == 'museum' or (b_.get('tg') or {}).get('building') in _PUB_BLD}
+log('public-institution buildings closed to census shop signs: %d' % len(PUBLIC_B))
+EXCL_CENSUS_B |= PUBLIC_B
 CENSUS_SHOPS = []
 for i in order:
     q = pois[i]
@@ -1609,15 +1616,23 @@ for bi, lst in _pb.items():
         extra = g[PLATE_CAP:]
         for k0 in range(0, len(extra), PLATE_CAP):
             chunk = extra[k0:k0 + PLATE_CAP]; ei0 = key[0]; L0 = edge_geom(b, ei0)[4]; s_orig = chunk[0]['t'] * L0; best = None
-            for ei in [ei0] + sorted([e_ for e_ in range(n_e) if e_ != ei0 and b['setb'][e_] >= 0], key=lambda e_: math.dist(chunk[0]['p'], edge_geom(b, e_)[0])):
+            # r7c: an overflow board stays on a face of its ADDRESS street when the building has one (research-census WRONG_STREET b33 Kolokotroni 1 / b478 Kolokotroni 7)
+            #     rank 0 = a face of its address street, 1 = a side wall right next to such a face (passage mouth / corner return, spot must face open ground), 2 = any other street-facing face
+            _adr = [e_ for e_ in range(n_e) if street_match(chunk[0], b, e_) > 0]
+            _sm = lambda e_: 0 if e_ in _adr else (1 if any((e_ + k_) % n_e in _adr for k_ in (1, -1)) else 2)
+            for ei in [ei0] + sorted([e_ for e_ in range(n_e) if e_ != ei0 and (b['setb'][e_] >= 0 or _sm(e_) < 2)], key=lambda e_: (_sm(e_), math.dist(chunk[0]['p'], edge_geom(b, e_)[0]))):
                 L_ = edge_geom(b, ei)[4]
                 if L_ < 1.2: continue
+                a_, c_, nx_, nz_, Le_ = edge_geom(b, ei)
                 for k in range(int((L_ - 0.6) / 0.5) + 1):
                     s_ = 0.3 + k * 0.5
                     if abs(_push(ei, s_, L_) - s_) > 1e-6: continue
                     kk = (ei, round(s_ * 2))
                     if kk in used or (ei, kk[1] - 1) in used or (ei, kk[1] + 1) in used: continue
-                    dd = abs(s_ - s_orig) if ei == ei0 else 1000 + math.dist(chunk[0]['p'], edge_geom(b, ei)[0])
+                    if ei != ei0 and b['setb'][ei] < 0:      # a side wall: the board must face open ground (not a party wall)
+                        fp = Point(a_[0] + (c_[0] - a_[0]) * s_ / Le_ + nx_ * 1.0, a_[1] + (c_[1] - a_[1]) * s_ / Le_ + nz_ * 1.0)
+                        if any(bpolys[int(j)][0].contains(fp) for j in btree.query(fp)): continue
+                    dd = abs(s_ - s_orig) if ei == ei0 else 1000 + 500 * _sm(ei) + math.dist(chunk[0]['p'], edge_geom(b, ei)[0])
                     if best is None or dd < best[0]: best = (dd, ei, s_, L_)
                 if best is not None and best[1] == ei0: break
             if best is None:    # the street edge is full of shopfronts: the side walls next to its corners, if they face open ground (arcade / passage mouth)

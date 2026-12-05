@@ -100,6 +100,9 @@ both sides → the property-line walls stand 3 m behind the kerb). Ways of resea
 with `osm`, `placed`, `byM` and the reason (e.g. recycling n4721275664: 5.9 m inside the AB building outline → 6.3 m to the pavement).
 Map kerb-to-kerb now (tools/data/street_widths.py): Kifisias north 9.5, Kyriazi 4.0, Kyprou 4.5, Kolokotroni east 5.0, Levidou south 4.5, Drosini 3.8 (facades 4.6 m apart),
 Kassaveti west 6.0 / middle 4.5 / east 3.8. The older rules below still apply to ways without research.
+**r7b shop placement:** an OSM-surveyed shop whose point lies inside its building within 4 m of a NON-street wall uses that wall when the ground in front (1.5 and 3 m out) is
+open and connected to a street on foot (arcades, courtyards, gaps between detached blocks; enclosed courtyards excluded) — e.g. Hachiko on b305's east face, the b443 forecourt
+shops. Such bays are ordinary shop bays (`buildings[i][7][e]=2`, `b[11].shops`). See docs/research/PLACEMENT_AUDIT_DATA.md §C3.
 1. Width from `gk3/data/streets.json` (research: carriagewayM, sidewalk width, parking) when present, else OSM `width`/`lanes`, else class defaults.
 2. Rays every 3 m perpendicular to each car way measure the distance to the first building on each side; carriageway + 2 footways (≥ 1.2 m) must fit between the building lines
    (15th percentile), the 3rd percentile must keep 0.35 m; one width per street (25th percentile of its ways), narrowed only where a way needs it.
