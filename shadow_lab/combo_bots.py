@@ -76,7 +76,7 @@ if iwm is not None:
         regime = "red" if z.Close.iloc[0] < a.Open.iloc[0] else "green"
 # HOT_HAND: previous 10 trading days of the 12 methods (lab strat_board files + history file if present)
 HH = None
-S = os.path.dirname(D)
+S = os.path.dirname(os.path.realpath(D))  # OUT is a symlink into the shadow-data checkout on GitHub
 prev = sorted(x for x in glob.glob(os.path.join(S, "20??-??-??", "strat_board.csv")) if os.path.basename(os.path.dirname(x)) < day)
 hist = os.path.join(S, "strat_history_board.csv")
 frames = [pd.read_csv(x) for x in prev] + ([pd.read_csv(hist)] if os.path.exists(hist) else [])
