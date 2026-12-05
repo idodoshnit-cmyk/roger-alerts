@@ -44,6 +44,10 @@ ST["m"] = ST.bot.str.split(" ").str[1]
 CP = os.path.join(D, "candidates.csv")
 CA = pd.read_csv(CP) if os.path.exists(CP) else pd.DataFrame(columns=["ticker", "bar_close", "p", "live_take", "entry", "first_bar_ret"])
 CA = CA[pd.to_numeric(CA.p, errors="coerce").notna()].copy(); CA["p"] = CA.p.astype(float)
+# live-safe: a row counts only if the lab saw it within 5 min of its candle close (late backfill rows were not known live)
+if "seen_at" in CA:
+    _sa = pd.to_datetime(day + " " + CA.seen_at.astype(str).str[:8], errors="coerce"); _bc = pd.to_datetime(day + " " + CA.bar_close.astype(str), errors="coerce")
+    CA = CA[(_sa - _bc) <= pd.Timedelta(minutes=5)]
 BT = os.path.join(D, "board_trades.csv")
 B6 = None
 if os.path.exists(BT):
