@@ -23,7 +23,9 @@ NUM = {"DIPCH+2ND": 45, "DIPCH+RVOL1": 46, "DIPCH+NE": 47, "DIPCH+RSCORE": 48, "
        "ROGER+R2G": 73, "ROGER+BVOL2": 74, "ROGER+RVOL05": 75, "NOTEXT3+RVOL05": 76, "AGREE2": 77, "AGREE3": 78,
        "BEST4": 79, "BEST4 R10": 80, "SHAKEOUT": 81, "VWAP_RECLAIM": 82, "PM_DIP": 83, "GAPFILL_HOLD": 84,
        "POWER_HOUR": 85, "DAY2": 86, "ATR_ORB": 87, "NOCHASE_ROGER": 88, "REGIME": 89, "HOT_HAND": 90,
-       "CHEAP_DEMAND": 91, "LATE_R2G": 92}
+       "CHEAP_DEMAND": 91, "LATE_R2G": 92,
+       "VP_VAL_LONG": 93, "VP_VAH_SHORT": 94, "VP_REENTRY_LONG": 95, "VP_REENTRY_SHORT": 96, "VP_BREAKOUT_LONG": 97}
+SHORTS = {"VP_VAH_SHORT", "VP_REENTRY_SHORT"}  # 12-06: PAPER-ONLY shorts (side=S); never feed anything that emails
 METHODS = ["ORB5", "ORB15", "ORB30", "GAPGO", "MICRO", "VWAPPB", "SHANNON", "FLAG", "R2G", "FIRSTPB", "ELEPHANT", "DIPCH"]
 
 def yget(t, **p):
@@ -108,6 +110,34 @@ def sim(r, i, e, st, tg, vwap_exit=False):
         if vwap_exit and c[j] < vw[j]: return c[j] / e - 1 - FEE, "vwap"
     done = r.index[-1].hour * 60 + r.index[-1].minute >= 950
     return c[-1] / e - 1 - FEE, ("close" if done else "open")
+
+# ---- Volume Profile 93-97 (Hans spec shadow/specs/volume_profile_93.md; code = research/round233_volume_profile.py) ----
+NB = 40
+def vprofile(h, l, v):
+    lo, hi = l.min(), h.max()
+    if not hi > lo: return None
+    edges = np.linspace(lo, hi, NB + 1); vol = np.zeros(NB)
+    for a, b, x in zip(l, h, v):
+        i0, i1 = np.searchsorted(edges, a, 'right') - 1, np.searchsorted(edges, b, 'left') - 1
+        i0, i1 = max(0, min(i0, NB - 1)), max(0, min(i1, NB - 1)); vol[i0:i1 + 1] += x / (i1 - i0 + 1)
+    p = int(np.argmax(vol)); a = b = p; tot = vol.sum()
+    while vol[a:b + 1].sum() < 0.7 * tot:
+        up = vol[b + 1] if b + 1 < NB else -1; dn = vol[a - 1] if a > 0 else -1
+        if up >= dn: b += 1
+        else: a -= 1
+    mid = (edges[:-1] + edges[1:]) / 2
+    return mid[p], edges[b + 1], edges[a]
+def vwalk(o, h, l, c, n, i, e, st, tg, side, done):
+    s = 1 if side == 'L' else -1
+    hit_st = lambda j: (l[j] <= st) if s > 0 else (h[j] >= st)
+    hit_tg = lambda j: (h[j] >= tg) if s > 0 else (l[j] <= tg)
+    if hit_st(i): return s * (st / e - 1), 'stop'
+    for j in range(i + 1, n):
+        if (o[j] <= st) if s > 0 else (o[j] >= st): return s * (o[j] / e - 1), 'stop'
+        if hit_st(j): return s * (st / e - 1), 'stop'
+        if (o[j] >= tg) if s > 0 else (o[j] <= tg): return s * (o[j] / e - 1), 'target'
+        if hit_tg(j): return s * (tg / e - 1), 'target'
+    return s * (c[n - 1] / e - 1), ('close' if done else 'open')
 
 rows = []
 for tk, f in sorted(bars.items()):
@@ -268,20 +298,48 @@ for tk, f in sorted(bars.items()):
         if tm[k] > 840: break
         if (c[1:k] < o[0]).any() and c[k] > o[0] and c[k - 1] < o[0] and v[k] >= 1.5 * v[max(0, k - 6):k].mean():
             e = c[k]; st = max(l[:k + 1].min(), e * 0.90); put("LATE_R2G", k + 1, e, st, e + 2 * (e - st)); break
+    # 93-97 Volume Profile: FIXED profile from the 09:30-10:25 bars (needs the 10:25 bar closed), trades 10:30-15:00
+    fh = tm < 630
+    P = vprofile(h[fh], l[fh], v[fh]) if fh.sum() >= 8 and (tm >= 630).any() else None  # profile fixed once the 10:25 bar has closed
+    if P is not None:
+        poc, vah, val = P; n = int((tm <= 950).sum()); done = n and tm[n - 1] >= 950; VS = {}
+        def vput(bot, i, e, st, tg, side):
+            if bot in VS or i >= n or tm[i] > 900: return
+            risk = (e - st) / e if side == 'L' else (st - e) / e
+            rew = (tg - e) / e if side == 'L' else (e - tg) / e
+            if not (0 < risk <= 0.10) or rew < 0.01: return
+            ret, ex_ = vwalk(o, h, l, c, n, i, e, st, tg, side, done)
+            VS[bot] = (i, e, st, tg, side, ret, ex_)
+        below = above = None
+        for i in [k for k in range(len(c)) if tm[k] >= 630]:
+            if i + 1 < n and "VP_VAL_LONG" not in VS and l[i] <= val * 1.003 and c[i] > o[i] and c[i] > val and (c[i] - l[i]) >= 0.5 * (h[i] - l[i]) and h[i + 1] > h[i]:
+                e = max(h[i], o[i + 1]); vput("VP_VAL_LONG", i + 1, e, l[i], poc, 'L')
+            if i + 1 < n and h[i] >= vah * 0.997 and c[i] < o[i] and c[i] < vah and (h[i] - c[i]) >= 0.5 * (h[i] - l[i]) and l[i + 1] < l[i]:
+                e = min(l[i], o[i + 1]); vput("VP_VAH_SHORT", i + 1, e, h[i], poc, 'S')
+            if c[i] < val and below is None: below = i
+            elif below is not None and c[i] > val: vput("VP_REENTRY_LONG", i, c[i], l[below:i + 1].min(), poc, 'L'); below = -10**9
+            if c[i] > vah and above is None: above = i
+            elif above is not None and above >= 0 and c[i] < vah: vput("VP_REENTRY_SHORT", i, c[i], h[above:i + 1].max(), poc, 'S'); above = -10**9
+            if c[i] > vah and i >= 6 and v[i] >= 1.5 * v[i - 6:i].mean():
+                e = c[i]; st = max(val, e * 0.9); vput("VP_BREAKOUT_LONG", i, e, st, e + 2 * (e - st), 'L')
+        for name, (i, e, st, tg, side, ret, ex_) in VS.items():
+            rows.append({"bot": f"{NUM[name]} {name}", "combo": name, "base": "VP", "side": side, "ticker": tk, "signal_time": T[i - 1] if i else T[i],
+                         "entry_time": T[i], "entry": round(e, 6), "stop": round(st, 6), "target": round(tg, 6),
+                         "result_pct": round((ret - FEE) * 100, 2), "exit": ex_})
     for name, (i, e, st, tg, vx, base) in S.items():
         ret, ex_ = sim(r, i, e, st, tg, vwap_exit=vx)
         if ret is None: continue
-        rows.append({"bot": f"{NUM[name]} {name}", "combo": name, "base": base, "ticker": tk, "signal_time": T[i - 1],
+        rows.append({"bot": f"{NUM[name]} {name}", "combo": name, "base": base, "side": "L", "ticker": tk, "signal_time": T[i - 1],
                      "entry_time": T[i], "entry": round(e, 6), "stop": round(st, 6),
                      "target": round(tg, 6) if tg is not None and tg == tg else "", "result_pct": round(ret * 100, 2), "exit": ex_})
-cols = ["bot", "combo", "base", "ticker", "signal_time", "entry_time", "entry", "stop", "target", "result_pct", "exit"]
+cols = ["bot", "combo", "base", "side", "ticker", "signal_time", "entry_time", "entry", "stop", "target", "result_pct", "exit"]
 Tr = pd.DataFrame(rows, columns=cols).sort_values(["entry_time", "ticker"])
 Tr["taken"] = (Tr.groupby("bot").cumcount() < 2).astype(int)
 Tr.to_csv(os.path.join(W, "combo_trades.csv"), index=False)
 board = []
 for name, n0 in NUM.items():
     g = Tr[(Tr.bot == f"{n0} {name}") & (Tr.taken == 1)]; n = len(g); w = int((g.result_pct > 0).sum())
-    board.append({"date": day, "brain": f"B{n0} {name}", "stop": "own", "tp": "own", "delay": 0, "n": n, "wins": w,
+    board.append({"date": day, "brain": f"B{n0} {name}", "side": "S" if name in SHORTS else "L", "stop": "own", "tp": "own", "delay": 0, "n": n, "wins": w,
                   "win_pct": round(100 * w / n, 1) if n else "", "avg_pct": round(g.result_pct.mean(), 3) if n else "",
                   "sum_pct": round(g.result_pct.sum(), 2), "signals_all": int((Tr.bot == f"{n0} {name}").sum()),
                   "open": int((g.exit == "open").sum()), "tickers": " ".join(g.ticker)})
