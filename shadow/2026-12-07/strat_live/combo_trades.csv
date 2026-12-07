@@ -1,1 +1,8 @@
-bot,combo,base,side,ticker,signal_time,entry_time,entry,stop,target,result_pct,exit,gap,taken
+bot,combo,base,side,ticker,signal_time,entry_time,entry,stop,target,result_pct,exit,gap,taken,exit_time
+84 GAPFILL_HOLD,GAPFILL_HOLD,,L,BTQ,09:35,09:40,2.8,2.6101,2.87,-3.77,open,0.120482,1,
+52 R2G+CHEAP,R2G+CHEAP,R2G,L,WFF,09:35,09:40,1.8,1.62,2.16,-10.2,open,1.384616,1,
+53 R2G+RVOL05,R2G+RVOL05,R2G,L,WFF,09:35,09:40,1.8,1.62,2.16,-10.2,open,1.384616,1,
+56 R2G R10,R2G R10,R2G,L,WFF,09:35,09:40,1.8,1.62,2.16,-10.2,open,1.384616,1,
+79 BEST4,BEST4,R2G,L,WFF,09:35,09:40,1.8,1.62,2.16,-10.2,open,1.384616,1,
+80 BEST4 R10,BEST4 R10,R2G,L,WFF,09:35,09:40,1.8,1.62,2.16,-10.2,open,1.384616,1,
+106 J4 BEST_EXITS,J4 BEST_EXITS,R2G41,L,WFF,,09:40,1.8,1.62,2.16,-10.2,open,,1,

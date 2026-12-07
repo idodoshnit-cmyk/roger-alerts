@@ -1,1 +1,7 @@
 bot,ticker,signal_time,entry_time,entry,stop,target,result_pct,exit,taken
+33 ORB5,ICCM,09:30,09:35,1.2174,1.09566,,-2.86,open,1
+33 ORB5,LAES,09:30,09:35,3.89,3.615,,-5.62,open,1
+33 ORB5,NTHI,09:30,09:35,3.49,3.141,,-10.2,stop,0
+42 FIRSTPB,BTQ,09:35,09:40,2.8,2.6301,3.1398,-3.77,open,1
+42 FIRSTPB,UNIT,09:35,09:40,4.12,4.04,4.28,0.89,open,1
+41 R2G,WFF,09:35,09:40,1.8,1.62,2.16,-10.2,open,1
