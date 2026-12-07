@@ -24,7 +24,9 @@ NUM = {"DIPCH+2ND": 45, "DIPCH+RVOL1": 46, "DIPCH+NE": 47, "DIPCH+RSCORE": 48, "
        "BEST4": 79, "BEST4 R10": 80, "SHAKEOUT": 81, "VWAP_RECLAIM": 82, "PM_DIP": 83, "GAPFILL_HOLD": 84,
        "POWER_HOUR": 85, "DAY2": 86, "ATR_ORB": 87, "NOCHASE_ROGER": 88, "REGIME": 89, "HOT_HAND": 90,
        "CHEAP_DEMAND": 91, "LATE_R2G": 92,
-       "VP_VAL_LONG": 93, "VP_VAH_SHORT": 94, "VP_REENTRY_LONG": 95, "VP_REENTRY_SHORT": 96, "VP_BREAKOUT_LONG": 97}
+       "VP_VAL_LONG": 93, "VP_VAH_SHORT": 94, "VP_REENTRY_LONG": 95, "VP_REENTRY_SHORT": 96, "VP_BREAKOUT_LONG": 97,
+       "DIPCH_TOPGAP": 98,
+       "DIPCH_VOL": 99, "DIPCH_BUYERS": 100, "DIPCH_NEWS": 101, "DIPCH_HAMMER": 102, "DIPCH_GAP15": 103}
 SHORTS = {"VP_VAH_SHORT", "VP_REENTRY_SHORT"}  # 12-06: PAPER-ONLY shorts (side=S); never feed anything that emails
 METHODS = ["ORB5", "ORB15", "ORB30", "GAPGO", "MICRO", "VWAPPB", "SHANNON", "FLAG", "R2G", "FIRSTPB", "ELEPHANT", "DIPCH"]
 
@@ -183,6 +185,19 @@ for tk, f in sorted(bars.items()):
     own("DIPCH", lambda i: ne(i - 1), "DIPCH+NE")
     own("DIPCH", lambda i: rscore(i - 1), "DIPCH+RSCORE")
     own("DIPCH", lambda i: True, "DIPCH R10", r10=True)
+    # 99-103 DIPCH clones (Hans 12-07): bot 44 + ONE filter known at 10:30; s = the 10:25 bar
+    def _news(i):
+        tclose = T[i]  # rows the lab saw up to 10:30
+        if "news_since_prev_close" not in cat: return False
+        x = pd.to_numeric(cat[cat.bar_close <= tclose].news_since_prev_close, errors="coerce").fillna(0)
+        return bool((x > 0).any())
+    _rng = lambda k: h[k] - l[k]
+    own("DIPCH", lambda i: rvol(i - 1) >= 1.0, "DIPCH_VOL")
+    own("DIPCH", lambda i: c[i - 1] > o[i - 1] and _rng(i - 1) > 0 and (c[i - 1] - l[i - 1]) >= 0.6 * _rng(i - 1), "DIPCH_BUYERS")
+    own("DIPCH", _news, "DIPCH_NEWS")
+    own("DIPCH", lambda i: (min(o[i - 1], c[i - 1]) - l[i - 1]) >= 2 * abs(c[i - 1] - o[i - 1]) and (h[i - 1] - max(o[i - 1], c[i - 1])) <= abs(c[i - 1] - o[i - 1]) and _rng(i - 1) > 0, "DIPCH_HAMMER")
+    own("DIPCH", lambda i: gap >= 0.15, "DIPCH_GAP15")
+    own("DIPCH", lambda i: True, "DIPCH_TOPGAP")  # 98 (Hans 12-07): same DIPCH signals; the 2 per day with the LARGEST gap are taken
     own("DIPCH", lambda i: gap >= 0.10, "DIPCH+GAP10")
     own("DIPCH", lambda i: M["DIPCH"][1] < 1.0, "DIPCH+UNDER1")  # entry price < $1 (open must be >= $1 by the universe rule)
     own("R2G", lambda i: M["R2G"][1] < 2.0, "R2G+CHEAP")
@@ -331,10 +346,13 @@ for tk, f in sorted(bars.items()):
         if ret is None: continue
         rows.append({"bot": f"{NUM[name]} {name}", "combo": name, "base": base, "side": "L", "ticker": tk, "signal_time": T[i - 1],
                      "entry_time": T[i], "entry": round(e, 6), "stop": round(st, 6),
-                     "target": round(tg, 6) if tg is not None and tg == tg else "", "result_pct": round(ret * 100, 2), "exit": ex_})
-cols = ["bot", "combo", "base", "side", "ticker", "signal_time", "entry_time", "entry", "stop", "target", "result_pct", "exit"]
+                     "target": round(tg, 6) if tg is not None and tg == tg else "", "result_pct": round(ret * 100, 2), "exit": ex_, "gap": round(gap, 6)})
+cols = ["bot", "combo", "base", "side", "ticker", "signal_time", "entry_time", "entry", "stop", "target", "result_pct", "exit", "gap"]
 Tr = pd.DataFrame(rows, columns=cols).sort_values(["entry_time", "ticker"])
 Tr["taken"] = (Tr.groupby("bot").cumcount() < 2).astype(int)
+for _b in ("98 DIPCH_TOPGAP", "103 DIPCH_GAP15"):
+  _g = Tr.bot == _b  # all DIPCH signals fire at 10:30, so rank that bar's signals by gap (known at the open)
+  if _g.any(): Tr.loc[_g, "taken"] = (Tr[_g].gap.rank(method="first", ascending=False) <= 2).astype(int)
 Tr.to_csv(os.path.join(W, "combo_trades.csv"), index=False)
 board = []
 for name, n0 in NUM.items():
