@@ -73,5 +73,8 @@ if (si >= 0) {
   if (/(src|href)="\/?gallery\//.test(one)) throw new Error('a gallery reference was left in the single-file copy');
   fs.mkdirSync(path.dirname(out), { recursive: true });
   fs.writeFileSync(out, one);
+  // a copy that is kept in the repository: the public preview link loads it from GitHub
+  fs.mkdirSync(path.join(__dirname, 'share'), { recursive: true });
+  fs.writeFileSync(path.join(__dirname, 'share', 'elad-preview.html'), one);
   console.log('single file: ' + out + '  ' + (fs.statSync(out).size / 1048576).toFixed(2) + ' MB, ' + Object.keys(cache).length + ' photos inside');
 }
