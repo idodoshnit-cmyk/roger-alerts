@@ -18,3 +18,5 @@ first_seen_utc,symbol,name,market,reason,halt_date,halt_time,pause_price,resume_
 2026-12-07T13:06:06Z,SVA,"Sinovac Biotech, Ltd Ord Shrs",NASDAQ,T12,02/22/2019,16:02:01,,,,
 2026-12-07T13:16:06Z,PTIV,Pineapple Financial Inc.,AMEX,T1,12/07/2026,08:06:50.879,,,,
 2026-12-07T13:51:08Z,PTIV,Pineapple Financial Inc.,AMEX,T3,12/07/2026,08:06:50.879,,12/07/2026,08:50:00,08:50:00
+2026-12-07T14:31:13Z,JYD,Jayud Global Log Ltd CL A OS,NASDAQ,LUDP,12/07/2026,09:30:23.810,,12/07/2026,09:30:23,
+2026-12-07T14:31:13Z,COPR,Idaho Copper Corporation Common Stock,AMEX,M,12/07/2026,09:30:15.193,,,,
