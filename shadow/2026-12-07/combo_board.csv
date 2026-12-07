@@ -69,6 +69,7 @@ date,brain,side,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,ti
 2026-12-07,B142 R2G_GREENDAY,L,own,own,0,0,0,,,0.0,0,0,
 2026-12-07,B143 DIPCH_NO_OFFERING,L,own,own,0,1,0,0.0,-2.34,-2.34,1,0,VUZI
 2026-12-07,B144 ROGER_NO_OFFERING,L,own,own,0,2,1,50.0,-0.85,-1.7,2,0,AVZO EVMN
+2026-12-07,B145 PLAYBOOK_V2,L,own,own,0,1,0,0.0,-2.34,-2.34,1,0,VUZI
 2026-12-07,B112 DIPCH_X_FIT,L,own,own,0,1,0,0.0,-2.34,-2.34,1,0,VUZI
 2026-12-07,B113 GAPGO_X_FIT,L,own,own,0,0,0,,,0.0,0,0,
 2026-12-07,B114 SHANNON_X_FIT,L,own,own,0,1,0,0.0,-3.91,-3.91,1,0,LVWR
