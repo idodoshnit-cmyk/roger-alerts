@@ -26,7 +26,9 @@ NUM = {"DIPCH+2ND": 45, "DIPCH+RVOL1": 46, "DIPCH+NE": 47, "DIPCH+RSCORE": 48, "
        "CHEAP_DEMAND": 91, "LATE_R2G": 92,
        "VP_VAL_LONG": 93, "VP_VAH_SHORT": 94, "VP_REENTRY_LONG": 95, "VP_REENTRY_SHORT": 96, "VP_BREAKOUT_LONG": 97,
        "DIPCH_TOPGAP": 98,
-       "DIPCH_VOL": 99, "DIPCH_BUYERS": 100, "DIPCH_NEWS": 101, "DIPCH_HAMMER": 102, "DIPCH_GAP15": 103}
+       "DIPCH_VOL": 99, "DIPCH_BUYERS": 100, "DIPCH_NEWS": 101, "DIPCH_HAMMER": 102, "DIPCH_GAP15": 103,
+       "J1 ROGER+DIPCH": 104, "J2 ROGER_FIRST2_5USD": 105, "J4 BEST_EXITS": 106, "J5 PLAYBOOK": 107, "J5b PLAYBOOK_R10": 108}
+PORTF = {"J1 ROGER+DIPCH", "J5 PLAYBOOK", "J5b PLAYBOOK_R10"}  # 12-07 James portfolios: component trades + a daily row
 SHORTS = {"VP_VAH_SHORT", "VP_REENTRY_SHORT"}  # 12-06: PAPER-ONLY shorts (side=S); never feed anything that emails
 METHODS = ["ORB5", "ORB15", "ORB30", "GAPGO", "MICRO", "VWAPPB", "SHANNON", "FLAG", "R2G", "FIRSTPB", "ELEPHANT", "DIPCH"]
 
@@ -141,7 +143,7 @@ def vwalk(o, h, l, c, n, i, e, st, tg, side, done):
         if hit_tg(j): return s * (tg / e - 1), 'target'
     return s * (c[n - 1] / e - 1), ('close' if done else 'open')
 
-rows = []
+rows = []; PB = []; RB = {}  # PB: building blocks for James bots 104-108
 for tk, f in sorted(bars.items()):
     if '-' in tk or '.' in tk or (len(tk) == 5 and tk[-1] in 'WUR'): continue
     try: b = load(f)
@@ -229,6 +231,13 @@ for tk, f in sorted(bars.items()):
             if rvol(s) >= 0.5: R("ROGER+RVOL05")
             if e <= vw[s] * 1.04 and e <= o[0] * 1.15: R("NOCHASE_ROGER")
             if regime == "green" and tm[i] >= 600: R("REGIME")
+    # building blocks for James bots 104-108 (whole-day selection happens after the loop)
+    RB[tk] = r
+    if len(rg):
+        x = rg.iloc[0]; i = ix.get(x.bar_close)
+        if i is not None and i >= 1: e = float(x.entry); PB.append(("ROGER", tk, i, T[i], e, e * 0.90, e * 1.20))
+    if "DIPCH" in M: i, e, st, tg = M["DIPCH"]; PB.append(("DIPCH44", tk, i, T[i], e, st, tg)); PB.append(("DIPCH49", tk, i, T[i], e, e * 0.90, e * 1.20))
+    if "R2G" in M: i, e, st, tg = M["R2G"]; PB.append(("R2G41", tk, i, T[i], e, st, tg))
     # NOTEXT3 (bot 6 rule without chase; with bot 6's chase check when board_trades exists) + RVOL >= 0.5
     for x in cat.itertuples():
         if not int(float(x.live_take or 0)): continue
@@ -353,6 +362,48 @@ Tr["taken"] = (Tr.groupby("bot").cumcount() < 2).astype(int)
 for _b in ("98 DIPCH_TOPGAP", "103 DIPCH_GAP15"):
   _g = Tr.bot == _b  # all DIPCH signals fire at 10:30, so rank that bar's signals by gap (known at the open)
   if _g.any(): Tr.loc[_g, "taken"] = (Tr[_g].gap.rank(method="first", ascending=False) <= 2).astype(int)
+# ---- James bots 104-108 (spec bottom section; log only) ----
+def sim_t(r, i, e, st, tg):
+    """same walk as sim(); also returns the exit bar time (for the 2-loss day stop)"""
+    r = r[r.index.hour * 60 + r.index.minute <= 950]
+    o, h, l, c = [r[k].values for k in ["Open", "High", "Low", "Close"]]; TT = [t.strftime('%H:%M') for t in r.index]
+    tg = tg if tg is not None and tg == tg else None
+    if l[i] <= st: return st / e - 1 - FEE, "stop", TT[i]
+    if tg is not None and h[i] >= tg and c[i] >= tg: return tg / e - 1 - FEE, "target", TT[i]
+    for j in range(i + 1, len(c)):
+        if o[j] <= st: return o[j] / e - 1 - FEE, "stop", TT[j]
+        if l[j] <= st: return st / e - 1 - FEE, "stop", TT[j]
+        if tg is not None and o[j] >= tg: return o[j] / e - 1 - FEE, "target", TT[j]
+        if tg is not None and h[j] >= tg: return tg / e - 1 - FEE, "target", TT[j]
+    done = r.index[-1].hour * 60 + r.index[-1].minute >= 950
+    return c[-1] / e - 1 - FEE, ("close" if done else "open"), ("15:55" if done else "")
+PBd = pd.DataFrame(PB, columns=["kind", "ticker", "i", "t", "e", "st", "tg"]).sort_values(["t", "ticker"])
+k_ = lambda kd: PBd[PBd.kind == kd]
+rog2 = k_("ROGER").head(2); r105 = rog2[rog2.e >= 5]
+d44 = k_("DIPCH44").head(2)  # = bot 44's taken trades (first 2 by time, ticker)
+d49 = k_("DIPCH49").head(2)
+sets = {"J1 ROGER+DIPCH": pd.concat([rog2, d44]), "J2 ROGER_FIRST2_5USD": r105,
+        "J4 BEST_EXITS": pd.concat([k_("DIPCH49"), k_("R2G41")]).sort_values(["t", "ticker"]).head(2),
+        "J5 PLAYBOOK": pd.concat([r105, d44]), "J5b PLAYBOOK_R10": pd.concat([r105, d49])}
+jrows, daily = [], []
+for name, q in sets.items():
+    losses, stop_at = 0, None; q = q.sort_values(["t", "ticker"]); got = []
+    for x in q.itertuples():
+        if x.i >= len(RB[x.ticker][RB[x.ticker].index.hour * 60 + RB[x.ticker].index.minute <= 950]): continue
+        ret, ex_, xt = sim_t(RB[x.ticker], x.i, x.e, x.st, x.tg)
+        skip = name in ("J5 PLAYBOOK", "J5b PLAYBOOK_R10") and stop_at is not None and x.t >= stop_at
+        jrows.append({"bot": f"{NUM[name]} {name}", "combo": name, "base": x.kind, "side": "L", "ticker": x.ticker, "signal_time": "",
+                      "entry_time": x.t, "entry": round(x.e, 6), "stop": round(x.st, 6), "target": round(x.tg, 6) if x.tg == x.tg else "",
+                      "result_pct": round(ret * 100, 2), "exit": ex_, "gap": "", "exit_time": xt, "taken": 0 if skip else 1})
+        if not skip:
+            got.append(ret * 100)
+            if ex_ != "open" and ret < 0:
+                losses += 1
+                if losses == 2 and stop_at is None: stop_at = xt
+    if name in PORTF: daily.append({"date": day, "bot": f"{NUM[name]} {name}", "trades": len(got),
+                                    "day_ret_pct": round(float(np.mean(got)), 3) if got else 0.0, "day_stop_at": stop_at or ""})
+if jrows: Tr = pd.concat([Tr, pd.DataFrame(jrows)], ignore_index=True)
+pd.DataFrame(daily, columns=["date", "bot", "trades", "day_ret_pct", "day_stop_at"]).to_csv(os.path.join(W, "portfolio_daily.csv"), index=False)
 Tr.to_csv(os.path.join(W, "combo_trades.csv"), index=False)
 board = []
 for name, n0 in NUM.items():
@@ -364,6 +415,6 @@ for name, n0 in NUM.items():
 Bd = pd.DataFrame(board); Bd.to_csv(os.path.join(W, "combo_board.csv"), index=False)
 json.dump({"regime": regime, "hot_hand": HH}, open(os.path.join(W, "combo_context.json"), "w"))
 if LIVE:
-    for fn in ("combo_trades.csv", "combo_board.csv", "combo_context.json"): shutil.copy(os.path.join(W, fn), os.path.join(D, fn))
+    for fn in ("combo_trades.csv", "combo_board.csv", "combo_context.json", "portfolio_daily.csv"): shutil.copy(os.path.join(W, fn), os.path.join(D, fn))
 print("regime", regime, "hot_hand", HH)
 print(Bd[Bd.n > 0][["brain", "n", "wins", "avg_pct", "signals_all", "tickers"]].to_string(index=False))
