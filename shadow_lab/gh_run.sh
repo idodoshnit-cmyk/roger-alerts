@@ -41,6 +41,9 @@ strat() {   # strategy bots 33+ (user 12-03): every 10 min during the session, o
 }
 ( while true; do sleep 600; strat; save; done ) &
 SAVER=$!
+# new live data types for the 12-11 overhaul (quotes 1 min, halts 5 min, news 30 min, premarket 09:31/09:46); sends nothing
+(cd /tmp && python3 $BASE/shadow/collector.py $OUT > /tmp/collector.log 2>&1) &
+COLL=$!
 
 if [ "$HM" -lt 1330 ]; then
   STOP=$(( $(TZ=America/New_York date -d "$DAY 14:00" +%s) - $(date +%s) ))
@@ -62,6 +65,6 @@ else
   (cd /tmp && python3 $BASE/shadow/strat_bots.py $OUT --live)
   (cd /tmp && python3 $BASE/shadow/combo_bots.py $OUT --live)
 fi
-kill $SAVER 2>/dev/null
+kill $SAVER $COLL 2>/dev/null
 save
 echo "saved"
