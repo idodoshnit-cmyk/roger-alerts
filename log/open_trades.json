@@ -1,7 +1,59 @@
 {
- "date": "2026-12-04",
- "day_r": 0.0,
+ "date": "2026-12-07",
+ "day_r": -1.0,
  "stopped": false,
- "trades": [],
- "done": true
+ "trades": [
+  {
+   "ticker": "AVZO",
+   "setup": "orb15",
+   "entry": 7.39,
+   "stop": 6.651,
+   "target": 8.867999999999999,
+   "i": 3,
+   "open": true,
+   "r": null,
+   "p": 0.6058481013097986,
+   "plan": "tp20",
+   "shares": 6,
+   "k": 40,
+   "half": false,
+   "bank": 0.0,
+   "risk": 0.7389999999999999
+  },
+  {
+   "ticker": "BHFAM",
+   "setup": "orb15",
+   "entry": 10.1,
+   "stop": 9.09,
+   "target": 12.12,
+   "i": 3,
+   "open": true,
+   "r": null,
+   "p": 0.6158593867173772,
+   "plan": "tp20",
+   "shares": 4,
+   "k": 25,
+   "half": false,
+   "bank": 0.0,
+   "risk": 1.0099999999999998
+  },
+  {
+   "ticker": "EVMN",
+   "setup": "vwap_reclaim",
+   "entry": 9.0,
+   "stop": 8.1,
+   "target": 10.799999999999999,
+   "i": 34,
+   "open": true,
+   "r": null,
+   "p": 0.5640714620975225,
+   "plan": "tp20",
+   "shares": 5,
+   "k": 42,
+   "half": false,
+   "bank": 0.0,
+   "risk": 0.9000000000000004
+  }
+ ],
+ "done": false
 }
