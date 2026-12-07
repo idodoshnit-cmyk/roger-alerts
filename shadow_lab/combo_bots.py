@@ -29,7 +29,8 @@ NUM = {"DIPCH+2ND": 45, "DIPCH+RVOL1": 46, "DIPCH+NE": 47, "DIPCH+RSCORE": 48, "
        "DIPCH_VOL": 99, "DIPCH_BUYERS": 100, "DIPCH_NEWS": 101, "DIPCH_HAMMER": 102, "DIPCH_GAP15": 103,
        "J1 ROGER+DIPCH": 104, "J2 ROGER_FIRST2_5USD": 105, "J4 BEST_EXITS": 106, "J5 PLAYBOOK": 107, "J5b PLAYBOOK_R10": 108,
        "ROGER_NOHALT": 109, "DIPCH_R10_GAP10": 110, "ROGER8_NEARVWAP": 111,
-       "R2G_GREENDAY": 142, "DIPCH_NO_OFFERING": 143, "ROGER_NO_OFFERING": 144}
+       "R2G_GREENDAY": 142, "DIPCH_NO_OFFERING": 143, "ROGER_NO_OFFERING": 144,
+       "PLAYBOOK_V2": 145}
 # EXIT CLONES (user 12-07): copies of existing bots with their own stop/target; originals unchanged.
 # Spec file shadow/specs/exit_clones.csv: num,name,base,stop_pct,tp_pct   base = a method (ORB5..DIPCH), a combo name above, or ROGER;
 # stop_pct/tp_pct in % of entry (tp empty = no target, hold to the close). Same signals as the base, first 2 per day by time.
@@ -41,7 +42,7 @@ for _c in [os.path.join(os.path.dirname(os.path.abspath(__file__)), "exit_clones
         for _r in pd.read_csv(_c).itertuples():
             NUM[str(_r.name)] = int(_r.num); CLONES.append((str(_r.name), str(_r.base).split(" ")[-1], float(_r.stop_pct) / 100, float(_r.tp_pct) / 100 if _r.tp_pct == _r.tp_pct else None))
         break
-PORTF = {"J1 ROGER+DIPCH", "J5 PLAYBOOK", "J5b PLAYBOOK_R10"}  # 12-07 James portfolios: component trades + a daily row
+PORTF = {"J1 ROGER+DIPCH", "J5 PLAYBOOK", "J5b PLAYBOOK_R10", "PLAYBOOK_V2"}  # 12-07 James portfolios: component trades + a daily row
 SHORTS = {"VP_VAH_SHORT", "VP_REENTRY_SHORT"}  # 12-06: PAPER-ONLY shorts (side=S); never feed anything that emails
 METHODS = ["ORB5", "ORB15", "ORB30", "GAPGO", "MICRO", "VWAPPB", "SHANNON", "FLAG", "R2G", "FIRSTPB", "ELEPHANT", "DIPCH"]
 
@@ -147,7 +148,7 @@ def sim(r, i, e, st, tg, vwap_exit=False):
         if tg is not None and o[j] >= tg: return o[j] / e - 1 - FEE, "target"
         if tg is not None and h[j] >= tg: return tg / e - 1 - FEE, "target"
         if vwap_exit and c[j] < vw[j]: return c[j] / e - 1 - FEE, "vwap"
-    done = r.index[-1].hour * 60 + r.index[-1].minute >= 950
+    done = r.index[-1].hour * 60 + r.index[-1].minute >= 950 or now >= pd.Timestamp(f"{day} 16:00", tz="America/New_York")  # 12-07: thin stock with no 15:50 bar -> last close after the day ends
     return c[-1] / e - 1 - FEE, ("close" if done else "open")
 
 # ---- Volume Profile 93-97 (Hans spec shadow/specs/volume_profile_93.md; code = research/round233_volume_profile.py) ----
@@ -369,7 +370,7 @@ for tk, f in sorted(bars.items()):
     fh = tm < 630
     P = vprofile(h[fh], l[fh], v[fh]) if fh.sum() >= 8 and (tm >= 630).any() else None  # profile fixed once the 10:25 bar has closed
     if P is not None:
-        poc, vah, val = P; n = int((tm <= 950).sum()); done = n and tm[n - 1] >= 950; VS = {}
+        poc, vah, val = P; n = int((tm <= 950).sum()); done = n and (tm[n - 1] >= 950 or now >= pd.Timestamp(f"{day} 16:00", tz="America/New_York")); VS = {}
         def vput(bot, i, e, st, tg, side):
             if bot in VS or i >= n or tm[i] > 900: return
             risk = (e - st) / e if side == 'L' else (st - e) / e
@@ -425,7 +426,7 @@ def sim_t(r, i, e, st, tg):
         if l[j] <= st: return st / e - 1 - FEE, "stop", TT[j]
         if tg is not None and o[j] >= tg: return o[j] / e - 1 - FEE, "target", TT[j]
         if tg is not None and h[j] >= tg: return tg / e - 1 - FEE, "target", TT[j]
-    done = r.index[-1].hour * 60 + r.index[-1].minute >= 950
+    done = r.index[-1].hour * 60 + r.index[-1].minute >= 950 or now >= pd.Timestamp(f"{day} 16:00", tz="America/New_York")  # 12-07: thin stock with no 15:50 bar -> last close after the day ends
     return c[-1] / e - 1 - FEE, ("close" if done else "open"), ("15:55" if done else "")
 PBd = pd.DataFrame(PB, columns=["kind", "ticker", "i", "t", "e", "st", "tg"]).sort_values(["t", "ticker"])
 k_ = lambda kd: PBd[PBd.kind == kd]
@@ -435,13 +436,26 @@ d49 = k_("DIPCH49").head(2)
 sets = {"J1 ROGER+DIPCH": pd.concat([rog2, d44]), "J2 ROGER_FIRST2_5USD": r105,
         "J4 BEST_EXITS": pd.concat([k_("DIPCH49"), k_("R2G41")]).sort_values(["t", "ticker"]).head(2),
         "J5 PLAYBOOK": pd.concat([r105, d44]), "J5b PLAYBOOK_R10": pd.concat([r105, d49])}
+# 145 PLAYBOOK_V2 (meeting 12-07 19:07Z): bot 111's taken trades + bot 112's taken trades (DIPCH 10/30), 2-loss day stop, equal split
+def _taken(bot):
+    g = Tr[(Tr.bot == f"{NUM[bot]} {bot}") & (Tr.taken == 1)] if bot in NUM else Tr.iloc[0:0]
+    out = []
+    for x in g.itertuples():
+        rr = RB.get(x.ticker)
+        if rr is None: continue
+        T_ = [t.strftime('%H:%M') for t in rr.index]
+        if x.entry_time not in T_: continue
+        e = float(x.entry); tg = float(x.target) if str(x.target) not in ("", "nan") else np.nan
+        out.append((x.combo, x.ticker, T_.index(x.entry_time), x.entry_time, e, float(x.stop), tg))
+    return pd.DataFrame(out, columns=["kind", "ticker", "i", "t", "e", "st", "tg"])
+sets["PLAYBOOK_V2"] = pd.concat([_taken("ROGER8_NEARVWAP"), _taken("DIPCH_X_FIT")])
 jrows, daily = [], []
 for name, q in sets.items():
     losses, stop_at = 0, None; q = q.sort_values(["t", "ticker"]); got = []
     for x in q.itertuples():
         if x.i >= len(RB[x.ticker][RB[x.ticker].index.hour * 60 + RB[x.ticker].index.minute <= 950]): continue
         ret, ex_, xt = sim_t(RB[x.ticker], x.i, x.e, x.st, x.tg)
-        skip = name in ("J5 PLAYBOOK", "J5b PLAYBOOK_R10") and stop_at is not None and x.t >= stop_at
+        skip = name in ("J5 PLAYBOOK", "J5b PLAYBOOK_R10", "PLAYBOOK_V2") and stop_at is not None and x.t >= stop_at
         jrows.append({"bot": f"{NUM[name]} {name}", "combo": name, "base": x.kind, "side": "L", "ticker": x.ticker, "signal_time": "",
                       "entry_time": x.t, "entry": round(x.e, 6), "stop": round(x.st, 6), "target": round(x.tg, 6) if x.tg == x.tg else "",
                       "result_pct": round(ret * 100, 2), "exit": ex_, "gap": "", "exit_time": xt, "taken": 0 if skip else 1})

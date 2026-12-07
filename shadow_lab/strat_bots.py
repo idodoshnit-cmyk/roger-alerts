@@ -153,7 +153,7 @@ def sim(r, bot, i, e, st, tg):
         if tg is not None and o[j] >= tg: return o[j] / e - 1 - FEE, "target"
         if tg is not None and h[j] >= tg: return tg / e - 1 - FEE, "target"
         if bot == "SHANNON" and c[j] < vw[j]: return c[j] / e - 1 - FEE, "vwap"
-    done = r.index[-1].hour * 60 + r.index[-1].minute >= 950
+    done = r.index[-1].hour * 60 + r.index[-1].minute >= 950 or now >= pd.Timestamp(f"{day} 16:00", tz="America/New_York")  # 12-07: thin stock with no 15:50 bar -> last close after the day ends
     return c[-1] / e - 1 - FEE, ("close" if done else "open")
 
 rows = []
