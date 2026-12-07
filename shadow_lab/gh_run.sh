@@ -37,7 +37,7 @@ save() {
 }
 strat() {   # strategy bots 33+ (user 12-03): every 10 min during the session, own rules, sends nothing
   local hm=$(TZ=America/New_York date +%H%M)
-  if [ "$hm" -ge 0935 ] && [ "$hm" -le 1615 ]; then (cd /tmp && timeout 480 python3 $BASE/shadow/strat_bots.py $OUT --live > /dev/null 2>&1; timeout 300 python3 $BASE/shadow/combo_bots.py $OUT --live > /dev/null 2>&1; timeout 300 python3 $BASE/shadow/guide_bots.py $OUT --live > /dev/null 2>&1); fi  # combos 45-92 (12-05)
+  if [ "$hm" -ge 0935 ] && [ "$hm" -le 1615 ]; then (cd /tmp && timeout 480 python3 $BASE/shadow/strat_bots.py $OUT --live > /dev/null 2>&1; DISPATCH_TOKEN=$DISPATCH_TOKEN timeout 60 python3 $BASE/shadow/dipch_mail.py $OUT >> /tmp/dipch_mail.log 2>&1; timeout 300 python3 $BASE/shadow/combo_bots.py $OUT --live > /dev/null 2>&1; timeout 300 python3 $BASE/shadow/guide_bots.py $OUT --live > /dev/null 2>&1); fi  # combos 45-92 (12-05)
 }
 ( while true; do sleep 600; strat; save; done ) &
 SAVER=$!
