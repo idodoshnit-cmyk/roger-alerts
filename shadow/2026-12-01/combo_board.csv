@@ -1,5 +1,5 @@
 date,brain,side,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
-2026-12-01,B45 DIPCH+2ND,L,own,own,0,1,1,100.0,1.48,1.48,1,1,ZJK
+2026-12-01,B45 DIPCH+2ND,L,own,own,0,1,1,100.0,1.48,1.48,1,0,ZJK
 2026-12-01,B46 DIPCH+RVOL1,L,own,own,0,0,0,,,0.0,0,0,
 2026-12-01,B47 DIPCH+NE,L,own,own,0,2,1,50.0,2.23,4.46,3,0,AMTX BRAI
 2026-12-01,B48 DIPCH+RSCORE,L,own,own,0,0,0,,,0.0,0,0,
@@ -69,6 +69,7 @@ date,brain,side,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,ti
 2026-12-01,B142 R2G_GREENDAY,L,own,own,0,0,0,,,0.0,0,0,
 2026-12-01,B143 DIPCH_NO_OFFERING,L,own,own,0,2,1,50.0,2.23,4.46,4,0,AMTX BRAI
 2026-12-01,B144 ROGER_NO_OFFERING,L,own,own,0,2,1,50.0,1.885,3.77,4,0,NEO WYFI
+2026-12-01,B145 PLAYBOOK_V2,L,own,own,0,4,2,50.0,1.635,6.54,4,0,WYFI AMTX BRAI DFDV
 2026-12-01,B112 DIPCH_X_FIT,L,own,own,0,2,1,50.0,2.23,4.46,4,0,AMTX BRAI
 2026-12-01,B113 GAPGO_X_FIT,L,own,own,0,0,0,,,0.0,0,0,
 2026-12-01,B114 SHANNON_X_FIT,L,own,own,0,1,1,100.0,1.67,1.67,1,0,BKKT

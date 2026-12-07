@@ -1,7 +1,7 @@
 date,brain,side,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
 2026-12-04,B45 DIPCH+2ND,L,own,own,0,0,0,,,0.0,0,0,
-2026-12-04,B46 DIPCH+RVOL1,L,own,own,0,2,1,50.0,6.03,12.06,2,1,ELPW LGCL
-2026-12-04,B47 DIPCH+NE,L,own,own,0,2,1,50.0,-0.635,-1.27,2,1,KLC LGCL
+2026-12-04,B46 DIPCH+RVOL1,L,own,own,0,2,1,50.0,6.03,12.06,2,0,ELPW LGCL
+2026-12-04,B47 DIPCH+NE,L,own,own,0,2,1,50.0,-0.635,-1.27,2,0,KLC LGCL
 2026-12-04,B48 DIPCH+RSCORE,L,own,own,0,0,0,,,0.0,0,0,
 2026-12-04,B49 DIPCH R10,L,own,own,0,2,2,100.0,10.635,21.27,3,0,ELPW KLC
 2026-12-04,B50 DIPCH+GAP10,L,own,own,0,1,1,100.0,14.8,14.8,1,0,ELPW
@@ -53,7 +53,7 @@ date,brain,side,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,ti
 2026-12-04,B96 VP_REENTRY_SHORT,S,own,own,0,1,0,0.0,-1.72,-1.72,1,0,WLTH
 2026-12-04,B97 VP_BREAKOUT_LONG,L,own,own,0,2,1,50.0,-1.025,-2.05,4,0,FPI WLTH
 2026-12-04,B98 DIPCH_TOPGAP,L,own,own,0,2,2,100.0,8.135,16.27,3,0,ELPW KLC
-2026-12-04,B99 DIPCH_VOL,L,own,own,0,2,1,50.0,6.03,12.06,2,1,ELPW LGCL
+2026-12-04,B99 DIPCH_VOL,L,own,own,0,2,1,50.0,6.03,12.06,2,0,ELPW LGCL
 2026-12-04,B100 DIPCH_BUYERS,L,own,own,0,0,0,,,0.0,0,0,
 2026-12-04,B101 DIPCH_NEWS,L,own,own,0,0,0,,,0.0,0,0,
 2026-12-04,B102 DIPCH_HAMMER,L,own,own,0,0,0,,,0.0,0,0,
@@ -69,6 +69,7 @@ date,brain,side,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,ti
 2026-12-04,B142 R2G_GREENDAY,L,own,own,0,2,0,0.0,-3.125,-6.25,5,0,ALVO BYAH
 2026-12-04,B143 DIPCH_NO_OFFERING,L,own,own,0,2,2,100.0,8.135,16.27,3,0,ELPW KLC
 2026-12-04,B144 ROGER_NO_OFFERING,L,own,own,0,0,0,,,0.0,0,0,
+2026-12-04,B145 PLAYBOOK_V2,L,own,own,0,2,2,100.0,15.635,31.27,2,0,ELPW KLC
 2026-12-04,B112 DIPCH_X_FIT,L,own,own,0,2,2,100.0,15.635,31.27,3,0,ELPW KLC
 2026-12-04,B113 GAPGO_X_FIT,L,own,own,0,0,0,,,0.0,0,0,
 2026-12-04,B114 SHANNON_X_FIT,L,own,own,0,0,0,,,0.0,0,0,
@@ -96,6 +97,6 @@ date,brain,side,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,ti
 2026-12-04,B136 ROGER_X_SCALP,L,own,own,0,0,0,,,0.0,0,0,
 2026-12-04,B137 ROGER_X_HOLD,L,own,own,0,0,0,,,0.0,0,0,
 2026-12-04,B138 DIPCH_GAP15_X_FIT,L,own,own,0,1,1,100.0,29.8,29.8,1,0,ELPW
-2026-12-04,B139 DIPCH_VOL_X_FIT,L,own,own,0,2,1,50.0,13.53,27.06,2,1,ELPW LGCL
+2026-12-04,B139 DIPCH_VOL_X_FIT,L,own,own,0,2,1,50.0,13.53,27.06,2,0,ELPW LGCL
 2026-12-04,B140 PM_DIP_X_FIT,L,own,own,0,1,1,100.0,29.8,29.8,1,0,EVRL
 2026-12-04,B141 SHAKEOUT_X_WIDE,L,own,own,0,2,1,50.0,-0.96,-1.92,9,0,ALVO EZGO
