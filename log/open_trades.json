@@ -1,6 +1,6 @@
 {
  "date": "2026-12-07",
- "day_r": -1.0,
+ "day_r": -0.77,
  "stopped": false,
  "trades": [
   {
@@ -10,15 +10,18 @@
    "stop": 6.651,
    "target": 8.867999999999999,
    "i": 3,
-   "open": true,
-   "r": null,
+   "open": false,
+   "r": 0.21,
    "p": 0.6058481013097986,
    "plan": "tp20",
    "shares": 6,
-   "k": 40,
+   "k": 69,
    "half": false,
    "bank": 0.0,
-   "risk": 0.7389999999999999
+   "risk": 0.7389999999999999,
+   "warned": true,
+   "how": "close",
+   "pct": 0.020635997168266123
   },
   {
    "ticker": "BHFAM",
@@ -27,15 +30,18 @@
    "stop": 9.09,
    "target": 12.12,
    "i": 3,
-   "open": true,
-   "r": null,
+   "open": false,
+   "r": -0.06,
    "p": 0.6158593867173772,
    "plan": "tp20",
    "shares": 4,
-   "k": 25,
+   "k": 45,
    "half": false,
    "bank": 0.0,
-   "risk": 1.0099999999999998
+   "risk": 1.0099999999999998,
+   "warned": true,
+   "how": "close",
+   "pct": -0.005940597836333892
   },
   {
    "ticker": "EVMN",
@@ -44,16 +50,19 @@
    "stop": 8.1,
    "target": 10.799999999999999,
    "i": 34,
-   "open": true,
-   "r": null,
+   "open": false,
+   "r": 0.08,
    "p": 0.5640714620975225,
    "plan": "tp20",
    "shares": 5,
-   "k": 42,
+   "k": 75,
    "half": false,
    "bank": 0.0,
-   "risk": 0.9000000000000004
+   "risk": 0.9000000000000004,
+   "warned": true,
+   "how": "close",
+   "pct": 0.007777743869357639
   }
  ],
- "done": false
+ "done": true
 }
