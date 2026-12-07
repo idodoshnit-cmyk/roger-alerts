@@ -1,0 +1,5 @@
+date,ticker,email_et,email_price,issue,market_entry,market_slip_pct,market_result_pct,market_exit,market_exit_et,fill_filled,fill_fill_et,fill_result_pct,fill_exit,fill_exit_et,strict_filled,strict_fill_et,strict_result_pct,strict_exit,strict_exit_et,error
+2026-12-07,AVZO,09:50:04,7.39,386,7.32,-0.95,3.63,close,15:59,True,09:51,2.64,close,15:59,False,,,,,
+2026-12-07,EMPD,09:50:05,2.25,387,2.25,0.0,-10.2,stop,11:47,True,10:01,-10.2,stop,11:47,False,,,,,
+2026-12-07,BHFAM,09:50:06,10.1,388,10.1,0.0,-1.29,close,15:59,True,09:55,-1.29,close,15:59,True,10:05,-1.29,close,15:59,
+2026-12-07,EVMN,12:25:04,9.0,394,9.065,0.72,0.13,close,15:58,False,,,,,False,,,,,
