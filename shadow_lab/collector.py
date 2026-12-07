@@ -82,11 +82,25 @@ def pmtv(label):
         except Exception:
             continue
     append("pm_tv.csv", ["snap_utc", "label", "symbol", "ticker", "pm_volume", "pm_change_pct", "pm_high", "pm_low", "float_shares"], rows)
+def regsho():
+    """Nasdaq Reg SHO threshold list (free daily file) -> regsho.csv (today's file, else the latest of the last 5 days)"""
+    for back in range(0, 6):
+        d = (datetime.now(ET) - __import__("datetime").timedelta(days=back)).strftime("%Y%m%d")
+        try:
+            r = requests.get(f"https://www.nasdaqtrader.com/dynamic/symdir/regsho/nasdaqth{d}.txt", headers=UA, timeout=20)
+            if r.status_code == 200 and r.text.startswith("Symbol"):
+                rows = [l.split("|")[:5] for l in r.text.splitlines()[1:] if "|" in l and not l.startswith("File")]
+                with open(os.path.join(D, "regsho.csv"), "w", newline="") as f:
+                    w = csv.writer(f); w.writerow(["list_date", "symbol", "name", "market_cat", "threshold_flag", "rule3210"]); w.writerows([[d] + x for x in rows])
+                return
+        except Exception:
+            continue
 hseen, nseen, last = set(), set(), {"q": 0, "h": 0, "n": 0}
 for fn, keys, st in (("halts.csv", ["symbol", "halt_date", "halt_time", "resume_trade_time"], hseen), ("news_log.csv", ["ticker", "uuid"], nseen)):
     if os.path.exists(os.path.join(D, fn)):  # resume after the morning->afternoon handoff without duplicates
         for r in csv.DictReader(open(os.path.join(D, fn))): st.add(tuple(r[k] for k in keys))
 pm_done = os.path.exists(os.path.join(D, "pm_1m.csv")); tv2 = False
+if not os.path.exists(os.path.join(D, "regsho.csv")): regsho()
 while hm() < 1630:
     t = time.time(); h = hm()
     if 930 <= h < 1600 and t - last["q"] >= 60:
