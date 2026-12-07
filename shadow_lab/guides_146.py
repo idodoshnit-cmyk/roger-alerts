@@ -345,9 +345,9 @@ def signals_guides(tk, b, prev_close, avg_vol, now=None):
         if c[k - 1] < vw[k - 1] - 2 * vsd[k - 1] and c[k] > vw[k] - 2 * vsd[k]:
             if on_close(182, k, min(l[k - 1], l[k]), vw[k]): break
     # 183 Sykes supernova dip: gap >= 30% or up >= 50% from prev close at HOD; morning flush >= 20% from HOD before 11:00; buy-stop above the first green bar's high after the flush low; stop = LOD; target = 50% retrace
-    if hod[-1] >= pc * 1.5 or gap >= 0.30:
+    if True:  # 12-07 fix (George): no look-ahead, the supernova test uses HOD so far (hod[k])
         for k in range(4, n - 1):
-            if hod[k] >= pc * 1.3 and l[k - 1] <= hod[k - 1] * 0.80 and c[k] > o[k] and tm[k] <= hm('11:00'):
+            if (gap >= 0.30 or hod[k] >= pc * 1.5) and hod[k] >= pc * 1.3 and l[k - 1] <= hod[k - 1] * 0.80 and c[k] > o[k] and tm[k] <= hm('11:00'):
                 st = lod[k]; tg = st + 0.5 * (hod[k] - st)
                 if buystop(183, k, h[k], st, None if tg > h[k] * 1.01 else 2, tg if tg > h[k] * 1.01 else np.nan): break
     return S

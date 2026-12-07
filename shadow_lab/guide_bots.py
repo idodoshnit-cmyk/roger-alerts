@@ -1,5 +1,5 @@
 """GUIDE BOTS 146-183 (user 12-07 20:34Z; spec shadow/specs/guides_146.md, James). SHADOW ONLY, sends nothing.
-Signal + exit code = shadow_lab/guides_146.py copied VERBATIM (md5 94cdcb1f844b266f535759c0989d623e); this wrapper only feeds it
+Signal + exit code = shadow_lab/guides_146.py copied VERBATIM (md5 3485e06c6ac410e6e96bed9b94ceef28); this wrapper only feeds it
 the same bars/meta as strat_bots (strat_meta.csv prev_close/avg_vol20 = live), caps per guide (GUIDES max/day, by entry time),
 subtracts the 0.2% fee, and labels a trade 'open' while the day is still running.
 Usage: guide_bots.py DAY_DIR [--live]  ->  guide_trades.csv / guide_board.csv (in W, copied up to D when --live). Run after strat_bots."""
