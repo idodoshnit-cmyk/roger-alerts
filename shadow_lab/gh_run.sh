@@ -14,7 +14,7 @@ HM=$(TZ=America/New_York date +%H%M)
 [ "$DOW" -ge 6 ] && { echo "weekend, nothing to do"; exit 0; }
 BASE=/mnt/project-files/trading-bot
 sudo mkdir -p $BASE/shadow $BASE/research /tmp/claude-0 && sudo chown -R "$(id -u)" /mnt/project-files /tmp/claude-0
-cp shadow_lab/*.py $BASE/shadow/ && cp shadow_lab/news_feed.py $BASE/research/
+cp shadow_lab/*.py shadow_lab/exit_clones.csv $BASE/shadow/ && cp shadow_lab/news_feed.py $BASE/research/
 ln -sfn "$REPO" /tmp/claude-0/ra
 mkdir -p $BASE/research/data/news $BASE/data/news
 

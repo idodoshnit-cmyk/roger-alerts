@@ -38,7 +38,7 @@ if not os.path.exists(_cp): _cp = os.path.join(os.path.dirname(os.path.realpath(
 for _c in [os.path.join(os.path.dirname(os.path.abspath(__file__)), "exit_clones.csv"), _cp]:
     if os.path.exists(_c):
         for _r in pd.read_csv(_c).itertuples():
-            NUM[str(_r.name)] = int(_r.num); CLONES.append((str(_r.name), str(_r.base), float(_r.stop_pct) / 100, float(_r.tp_pct) / 100 if _r.tp_pct == _r.tp_pct else None))
+            NUM[str(_r.name)] = int(_r.num); CLONES.append((str(_r.name), str(_r.base).split(" ")[-1], float(_r.stop_pct) / 100, float(_r.tp_pct) / 100 if _r.tp_pct == _r.tp_pct else None))
         break
 PORTF = {"J1 ROGER+DIPCH", "J5 PLAYBOOK", "J5b PLAYBOOK_R10"}  # 12-07 James portfolios: component trades + a daily row
 SHORTS = {"VP_VAH_SHORT", "VP_REENTRY_SHORT"}  # 12-06: PAPER-ONLY shorts (side=S); never feed anything that emails
@@ -381,7 +381,7 @@ for tk, f in sorted(bars.items()):
             x = rg.iloc[0]; i_ = ix.get(x.bar_close)
             src = (i_, float(x.entry), None, None) if i_ is not None and i_ >= 1 else None
         if src is None: continue
-        i, e = src[0], src[1]; put(name, i, e, e * (1 - sl), e * (1 + tp) if tp else np.nan, base=base_, wide=True)  # the clone's own stop may be wider than 10%
+        i, e = src[0], src[1]; put(name, i, e, e * (1 - sl), e * (1 + tp) if tp else np.nan, vwap_exit=(base_ == "SHANNON"), base=base_, wide=True)  # the clone's own stop may be wider than 10%
     for name, (i, e, st, tg, vx, base) in S.items():
         ret, ex_ = sim(r, i, e, st, tg, vwap_exit=vx)
         if ret is None: continue
@@ -391,7 +391,7 @@ for tk, f in sorted(bars.items()):
 cols = ["bot", "combo", "base", "side", "ticker", "signal_time", "entry_time", "entry", "stop", "target", "result_pct", "exit", "gap"]
 Tr = pd.DataFrame(rows, columns=cols).sort_values(["entry_time", "ticker"])
 Tr["taken"] = (Tr.groupby("bot").cumcount() < 2).astype(int)
-for _b in ("98 DIPCH_TOPGAP", "103 DIPCH_GAP15"):
+for _b in ["98 DIPCH_TOPGAP", "103 DIPCH_GAP15"] + [f"{NUM[n]} {n}" for n, b_, _, _ in CLONES if b_ in ("DIPCH_TOPGAP", "DIPCH_GAP15")]:
   _g = Tr.bot == _b  # all DIPCH signals fire at 10:30, so rank that bar's signals by gap (known at the open)
   if _g.any(): Tr.loc[_g, "taken"] = (Tr[_g].gap.rank(method="first", ascending=False) <= 2).astype(int)
 # ---- James bots 104-108 (spec bottom section; log only) ----
