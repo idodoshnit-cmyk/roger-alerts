@@ -1,13 +1,13 @@
 date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
-2026-12-07,B33 ORB5,own,own,0,2,1,50.0,2.945,5.89,4,1,ICCM LAES
-2026-12-07,B34 ORB15,own,own,0,2,1,50.0,-0.85,-1.7,5,2,AVZO EMPD
-2026-12-07,B35 ORB30,own,own,0,0,0,,,0.0,0,0,
+2026-12-07,B33 ORB5,own,own,0,2,1,50.0,-1.37,-2.74,4,1,ICCM LAES
+2026-12-07,B34 ORB15,own,own,0,2,1,50.0,0.25,0.5,6,2,AVZO EMPD
+2026-12-07,B35 ORB30,own,own,0,1,1,100.0,0.44,0.44,1,1,AVZO
 2026-12-07,B36 GAPGO,own,own,0,0,0,,,0.0,0,0,
 2026-12-07,B37 MICRO,own,own,0,0,0,,,0.0,0,0,
 2026-12-07,B38 VWAPPB,own,own,0,0,0,,,0.0,0,0,
 2026-12-07,B39 SHANNON,own,own,0,0,0,,,0.0,0,0,
 2026-12-07,B40 FLAG,own,own,0,0,0,,,0.0,0,0,
-2026-12-07,B41 R2G,own,own,0,2,0,0.0,-11.36,-22.72,5,1,WFF AVZO
-2026-12-07,B42 FIRSTPB,own,own,0,2,1,50.0,-1.655,-3.31,4,1,BTQ UNIT
+2026-12-07,B41 R2G,own,own,0,2,1,50.0,-8.915,-17.83,5,1,WFF AVZO
+2026-12-07,B42 FIRSTPB,own,own,0,2,1,50.0,-1.9,-3.8,5,1,BTQ UNIT
 2026-12-07,B43 ELEPHANT,own,own,0,0,0,,,0.0,0,0,
 2026-12-07,B44 DIPCH,own,own,0,0,0,,,0.0,0,0,
