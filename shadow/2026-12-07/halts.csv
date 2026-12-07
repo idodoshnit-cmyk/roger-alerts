@@ -284,3 +284,6 @@ first_seen_utc,symbol,name,market,reason,halt_date,halt_time,pause_price,resume_
 2026-12-07T18:54:13Z,CHOW,ChowChow Cloud International Holdings Limited Ordinary Shares,AMEX,M,12/07/2026,13:48:53.516,,,,
 2026-12-07T18:54:13Z,AGXI,Ace Green Holdings Common Stk,NASDAQ,LUDP,12/07/2026,13:44:49.986,,12/07/2026,13:44:49,13:49:49
 2026-12-07T18:54:13Z,TANH,Tantech Hldgs Cmn A Shares,NASDAQ,LUDP,12/07/2026,13:42:35.686,,12/07/2026,13:42:35,13:52:36
+2026-12-07T19:01:45Z,AGXI,Ace Green Holdings Common Stk,NASDAQ,LUDP,12/07/2026,13:56:34.736,,12/07/2026,13:56:34,
+2026-12-07T19:01:45Z,AGXI,Ace Green Holdings Common Stk,NASDAQ,LUDP,12/07/2026,13:51:07.863,,12/07/2026,13:51:07,13:56:07
+2026-12-07T19:01:45Z,CHOW,ChowChow Cloud International Holdings Limited Ordinary Shares,AMEX,M,12/07/2026,13:48:53.516,,12/07/2026,13:58:53,13:58:53
