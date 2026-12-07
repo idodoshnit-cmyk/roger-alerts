@@ -28,7 +28,8 @@ NUM = {"DIPCH+2ND": 45, "DIPCH+RVOL1": 46, "DIPCH+NE": 47, "DIPCH+RSCORE": 48, "
        "DIPCH_TOPGAP": 98,
        "DIPCH_VOL": 99, "DIPCH_BUYERS": 100, "DIPCH_NEWS": 101, "DIPCH_HAMMER": 102, "DIPCH_GAP15": 103,
        "J1 ROGER+DIPCH": 104, "J2 ROGER_FIRST2_5USD": 105, "J4 BEST_EXITS": 106, "J5 PLAYBOOK": 107, "J5b PLAYBOOK_R10": 108,
-       "ROGER_NOHALT": 109, "DIPCH_R10_GAP10": 110, "ROGER8_NEARVWAP": 111}
+       "ROGER_NOHALT": 109, "DIPCH_R10_GAP10": 110, "ROGER8_NEARVWAP": 111,
+       "R2G_GREENDAY": 142, "DIPCH_NO_OFFERING": 143, "ROGER_NO_OFFERING": 144}
 # EXIT CLONES (user 12-07): copies of existing bots with their own stop/target; originals unchanged.
 # Spec file shadow/specs/exit_clones.csv: num,name,base,stop_pct,tp_pct   base = a method (ORB5..DIPCH), a combo name above, or ROGER;
 # stop_pct/tp_pct in % of entry (tp empty = no target, hold to the close). Same signals as the base, first 2 per day by time.
@@ -104,6 +105,20 @@ if os.path.exists(_hp):
     _h = pd.read_csv(_hp, dtype=str).fillna("")
     _h = _h[_h.reason.isin(["LUDP", "M"]) & (_h.halt_date == pd.Timestamp(day).strftime("%m/%d/%Y"))]
     for x in _h.itertuples(): HALTS.setdefault(x.symbol, []).append(x.halt_time[:5])
+# 143/144: offering-type news per ticker (collector.py news_log.csv; exists from 12-07). Live-safe: published AND first seen before the cutoff
+OFFER = {}
+_np = os.path.join(D, "news_log.csv")
+if os.path.exists(_np):
+    _n = pd.read_csv(_np, dtype=str).fillna("")
+    _n = _n[_n.title.str.contains(r"offering|pricing|warrant|registered direct|dilut|\bATM\b", case=False, regex=True)]
+    _prev = (pd.Timestamp(day) - pd.offsets.BDay(1)).strftime("%Y-%m-%d")
+    _start = pd.Timestamp(f"{_prev} 16:00", tz="America/New_York")
+    for x in _n.itertuples():
+        pt = pd.Timestamp(x.published_utc).tz_convert("America/New_York"); fs = pd.Timestamp(x.first_seen_utc).tz_convert("America/New_York")
+        if pt >= _start: OFFER.setdefault(x.ticker, []).append(max(pt, fs))
+def offering_before(tk, hhmm):
+    lim = pd.Timestamp(f"{day} {hhmm}", tz="America/New_York")
+    return any(t <= lim for t in OFFER.get(tk, []))
 # HOT_HAND: previous 10 trading days of the 12 methods (lab strat_board files + history file if present)
 HH = None
 S = os.path.dirname(os.path.realpath(D))  # OUT is a symlink into the shadow-data checkout on GitHub
@@ -222,6 +237,8 @@ for tk, f in sorted(bars.items()):
     own("DIPCH", lambda i: True, "DIPCH_TOPGAP")  # 98 (Hans 12-07): same DIPCH signals; the 2 per day with the LARGEST gap are taken
     own("DIPCH", lambda i: gap >= 0.10, "DIPCH+GAP10")
     own("DIPCH", lambda i: gap >= 0.10, "DIPCH_R10_GAP10", r10=True)  # 110
+    own("DIPCH", lambda i: not offering_before(tk, "10:30"), "DIPCH_NO_OFFERING")  # 143
+    own("R2G", lambda i: regime == "green" and tm[i] >= 600, "R2G_GREENDAY")  # 142
     own("DIPCH", lambda i: M["DIPCH"][1] < 1.0, "DIPCH+UNDER1")  # entry price < $1 (open must be >= $1 by the universe rule)
     own("R2G", lambda i: M["R2G"][1] < 2.0, "R2G+CHEAP")
     own("R2G", lambda i: rvol(i - 1) >= 0.5, "R2G+RVOL05")
@@ -249,7 +266,8 @@ for tk, f in sorted(bars.items()):
             if earlier("ROGER", i): R("ROGER+2ND")
             if any(k in ("R2G", "SHANNON") for k in earlier("ROGER", i)): R("ROGER+R2G")
             if bvol(s) >= 2: R("ROGER+BVOL2")
-            if not any(t_ < x.bar_close for t_ in HALTS.get(tk, [])): R("ROGER_NOHALT")  # 109: no LULD/M halt before the signal bar close
+            if not any(t_ < x.bar_close for t_ in HALTS.get(tk, [])): R("ROGER_NOHALT")
+            if not offering_before(tk, x.bar_close): R("ROGER_NO_OFFERING")  # 144  # 109: no LULD/M halt before the signal bar close
             try:
                 if int(float(x.score)) == 8 and float(x.vwap_dist) <= 0.03: R("ROGER8_NEARVWAP")  # 111
             except (TypeError, ValueError): pass
