@@ -29,6 +29,17 @@ NUM = {"DIPCH+2ND": 45, "DIPCH+RVOL1": 46, "DIPCH+NE": 47, "DIPCH+RSCORE": 48, "
        "DIPCH_VOL": 99, "DIPCH_BUYERS": 100, "DIPCH_NEWS": 101, "DIPCH_HAMMER": 102, "DIPCH_GAP15": 103,
        "J1 ROGER+DIPCH": 104, "J2 ROGER_FIRST2_5USD": 105, "J4 BEST_EXITS": 106, "J5 PLAYBOOK": 107, "J5b PLAYBOOK_R10": 108,
        "ROGER_NOHALT": 109, "DIPCH_R10_GAP10": 110, "ROGER8_NEARVWAP": 111}
+# EXIT CLONES (user 12-07): copies of existing bots with their own stop/target; originals unchanged.
+# Spec file shadow/specs/exit_clones.csv: num,name,base,stop_pct,tp_pct   base = a method (ORB5..DIPCH), a combo name above, or ROGER;
+# stop_pct/tp_pct in % of entry (tp empty = no target, hold to the close). Same signals as the base, first 2 per day by time.
+CLONES = []
+_cp = os.path.join(os.path.dirname(os.path.abspath(__file__)), "specs", "exit_clones.csv")
+if not os.path.exists(_cp): _cp = os.path.join(os.path.dirname(os.path.realpath(sys.argv[1].rstrip("/"))), "..", "shadow", "specs", "exit_clones.csv")
+for _c in [os.path.join(os.path.dirname(os.path.abspath(__file__)), "exit_clones.csv"), _cp]:
+    if os.path.exists(_c):
+        for _r in pd.read_csv(_c).itertuples():
+            NUM[str(_r.name)] = int(_r.num); CLONES.append((str(_r.name), str(_r.base), float(_r.stop_pct) / 100, float(_r.tp_pct) / 100 if _r.tp_pct == _r.tp_pct else None))
+        break
 PORTF = {"J1 ROGER+DIPCH", "J5 PLAYBOOK", "J5b PLAYBOOK_R10"}  # 12-07 James portfolios: component trades + a daily row
 SHORTS = {"VP_VAH_SHORT", "VP_REENTRY_SHORT"}  # 12-06: PAPER-ONLY shorts (side=S); never feed anything that emails
 METHODS = ["ORB5", "ORB15", "ORB30", "GAPGO", "MICRO", "VWAPPB", "SHANNON", "FLAG", "R2G", "FIRSTPB", "ELEPHANT", "DIPCH"]
@@ -177,8 +188,8 @@ for tk, f in sorted(bars.items()):
         if mine.empty or len(allr) < 5: return False
         return mine.p.iloc[-1] >= allr.p.quantile(0.80)
     S = {}
-    def put(bot, i, e, st, tg, vwap_exit=False, base=""):
-        if bot in S or i >= len(c) or i < 1 or tm[i] >= 955 or not (st < e) or (e - st) / e > 0.1001: return
+    def put(bot, i, e, st, tg, vwap_exit=False, base="", wide=False):
+        if bot in S or i >= len(c) or i < 1 or tm[i] >= 955 or not (st < e) or (not wide and (e - st) / e > 0.1001): return
         S[bot] = (i, e, st, tg, vwap_exit, base)
     # base method first signals (from strat_bots, same rules) on this stock
     M = {}
@@ -364,6 +375,13 @@ for tk, f in sorted(bars.items()):
             rows.append({"bot": f"{NUM[name]} {name}", "combo": name, "base": "VP", "side": side, "ticker": tk, "signal_time": T[i - 1] if i else T[i],
                          "entry_time": T[i], "entry": round(e, 6), "stop": round(st, 6), "target": round(tg, 6),
                          "result_pct": round((ret - FEE) * 100, 2), "exit": ex_})
+    for name, base_, sl, tp in CLONES:  # exit clones: same entry as the base bot's signal on this stock, own stop/target
+        src = M.get(base_) if base_ in M else (S.get(base_) if base_ in S else None)
+        if base_ == "ROGER" and len(rg):
+            x = rg.iloc[0]; i_ = ix.get(x.bar_close)
+            src = (i_, float(x.entry), None, None) if i_ is not None and i_ >= 1 else None
+        if src is None: continue
+        i, e = src[0], src[1]; put(name, i, e, e * (1 - sl), e * (1 + tp) if tp else np.nan, base=base_, wide=True)  # the clone's own stop may be wider than 10%
     for name, (i, e, st, tg, vx, base) in S.items():
         ret, ex_ = sim(r, i, e, st, tg, vwap_exit=vx)
         if ret is None: continue
