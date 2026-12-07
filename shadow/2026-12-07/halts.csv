@@ -17,3 +17,4 @@ first_seen_utc,symbol,name,market,reason,halt_date,halt_time,pause_price,resume_
 2026-12-07T13:06:06Z,OST,Ostin Tech Grp Co Ord Cl A Ord,NASDAQ,T12,09/12/2025,12:24:23,,,,
 2026-12-07T13:06:06Z,SVA,"Sinovac Biotech, Ltd Ord Shrs",NASDAQ,T12,02/22/2019,16:02:01,,,,
 2026-12-07T13:16:06Z,PTIV,Pineapple Financial Inc.,AMEX,T1,12/07/2026,08:06:50.879,,,,
+2026-12-07T13:51:08Z,PTIV,Pineapple Financial Inc.,AMEX,T3,12/07/2026,08:06:50.879,,12/07/2026,08:50:00,08:50:00
