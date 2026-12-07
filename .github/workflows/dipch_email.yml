@@ -1,0 +1,34 @@
+name: DIPCH practice email (bot 44)
+
+# George 2026-12-07, user request + coordinator OK: one email per buy of the lab's leading bot (44 DIPCH), practice only.
+# Separate from Roger's alerts run. Opens an issue that mentions the owner, so GitHub emails it (same path as Roger's emails).
+on:
+  workflow_dispatch:
+    inputs:
+      title:
+        required: true
+      body:
+        required: true
+
+permissions:
+  issues: write
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: open issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TITLE: ${{ inputs.title }}
+          BODY: ${{ inputs.body }}
+        run: |
+          python3 - <<'P'
+          import json, os, urllib.request
+          body = "@" + os.environ["GITHUB_REPOSITORY_OWNER"] + "\n\n" + os.environ["BODY"].replace("\\n", "\n")
+          req = urllib.request.Request(f"https://api.github.com/repos/{os.environ['GITHUB_REPOSITORY']}/issues", method="POST",
+              data=json.dumps({"title": os.environ["TITLE"], "body": body}).encode(),
+              headers={"Authorization": "Bearer " + os.environ["GH_TOKEN"], "Accept": "application/vnd.github+json"})
+          print(urllib.request.urlopen(req).status)
+          P
