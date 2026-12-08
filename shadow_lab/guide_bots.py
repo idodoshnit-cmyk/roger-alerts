@@ -80,10 +80,19 @@ if _mods:
 _tc = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tuned_clones_334.csv")
 if os.path.exists(_tc):
     TC = pd.read_csv(_tc); TT = {int(r.num): (r.name, int(r.base)) for r in TC.itertuples()}; rows = []
+    # 12-08 (Hans 344/345): bases below 146 are strat/combo bots -> base signal = their own long rows in strat/combo_trades (all, uncapped)
+    BS = {}
+    for _f in ("strat_trades.csv", "combo_trades.csv"):
+        _p = os.path.join(W, _f) if os.path.exists(os.path.join(W, _f)) else os.path.join(D, _f)
+        if not os.path.exists(_p): continue
+        for x in pd.read_csv(_p, dtype={"entry_time": str}).itertuples():
+            if str(getattr(x, "side", "L")) == "S": continue
+            BS.setdefault(int(str(x.bot).split(" ")[0]), {}).setdefault(x.ticker, (x.entry_time, x.entry))
     for r in TC.itertuples():
-        for tk, S in SIG.items():
-            if int(r.base) not in S: continue
-            b = BARS[tk]; te, e = S[int(r.base)][0], float(S[int(r.base)][1])
+        src = {tk: S[int(r.base)] for tk, S in SIG.items() if int(r.base) in S} if int(r.base) >= 146 else BS.get(int(r.base), {})
+        for tk, sg in src.items():
+            if tk not in BARS: continue
+            b = BARS[tk]; te, e = sg[0], float(sg[1])
             pc = meta.prev_close.get(tk, np.nan); op = b[b.index.strftime("%H:%M") == "09:30"].Open
             gap = float(op.iloc[0]) / pc - 1 if len(op) and pc == pc and pc > 0 else np.nan
             if not (te <= r.t_end and e < r.price_max and gap == gap and gap >= r.gap_min): continue
