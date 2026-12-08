@@ -1,1 +1,1 @@
-12:47 ET bot_check: 21/21 OK
+12:57 ET bot_check: 20/21 OK | FAIL: bars_fresh_share: 36% of 144 tickers have a bar in the last 25 min
