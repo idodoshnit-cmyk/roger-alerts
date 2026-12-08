@@ -1,0 +1,260 @@
+num,code,name_he
+0,B0 LIVE,רוג'ר הרגיל (כמו המיילים)
+1,B1 NE4,רוג'ר בלי כניסה בשיא היום (4 נרות)
+2,B2 NE3,רוג'ר בלי כניסה בשיא היום (3 נרות)
+3,B3 K1,רוג'ר רק עסקה ראשונה ביום
+4,B4 NE4K1,בוט 1 רק עסקה ראשונה
+5,B5 NOCHASE2,רוג'ר בלי לרדוף (עד 2% מעל)
+6,B6 NOTEXT3,רוג'ר לא אחרי ריצה של 3 נרות
+7,B7 SCORE9,רוג'ר רק ציון 9+
+8,B8 PMHB,רוג'ר מעל שיא הטרום-מסחר בשעה הראשונה
+9,B9 LIQ5M,רוג'ר רק מניות עם הרבה כסף מסחר
+10,B10 SCORE7,רוג'ר ציון 7+
+11,B11 NE4_NOCHASE2,בוט 1 + בלי לרדוף
+12,B12 NE3_K2,בוט 2 עד 2 עסקאות ביום
+13,B13 EARLY40,רוג'ר רק ב-40 הדקות הראשונות
+14,B14 REDOPEN,רוג'ר כשהנר הראשון אדום
+15,B15 VWAPHOLD,רוג'ר כשהמחיר לא תמיד מעל הממוצע
+16,B16 NOT_AT_HOD,רוג'ר לא צמוד לשיא היום
+17,B17 ROOM,רוג'ר כשיש מקום לזוז
+18,B18 BVOL,רוג'ר עם נפח בפריצה
+19,B19 VOLUP_TIGHT,רוג'ר נפח עולה + טווח רחב
+20,B20 RET3UP,רוג'ר אחרי עלייה ב-3 נרות
+21,B21 NEWS_ANY_NOBAD,רוג'ר רק עם חדשות טובות
+22,B22 CHEAP_LT5,רוג'ר רק מניות מתחת ל-5$
+23,B23 LOWFLOAT20M,רוג'ר רק מעט מניות בשוק (פלואט קטן)
+24,B24 SCORE8_NE3,ציון 8+ נר ראשון אדום מוקדם
+25,B25 COMBO3,שילוב: בוט 2 + לא בשיא + בלי לרדוף
+26,B26 Q_MR_VWAP,קוונט: חזרה לממוצע
+27,B27 Q_MOM_INTRADAY,קוונט: מומנטום תוך-יומי
+28,B28 Q_GAP_DIP,קוונט: קנייה בירידה אחרי פער
+29,B29 Q_SQUEEZE,קוונט: התכווצות ופריצה
+30,B30 Q_FLOW,קוונט: זרם קונים
+31,B31 Q_MOM20D,קוונט: מומנטום 20 יום
+32,B32 Q_MR_3DDROP,קוונט: קנייה אחרי נפילה של 3 ימים
+33,B33 ORB5,שיטה: פריצת הנר הראשון (5 דקות)
+34,B34 ORB15,שיטה: פריצת טווח 15 הדקות הראשונות
+35,B35 ORB30,שיטה: פריצת טווח 30 הדקות (קראבל)
+36,B36 GAPGO,שיטה: גאפ אנד גו (פריצת שיא הטרום-מסחר)
+37,B37 MICRO,שיטה: מיקרו-תיקון (קמרון)
+38,B38 VWAPPB,שיטה: תיקון לממוצע VWAP
+39,B39 SHANNON,שיטה: החזקה מעל VWAP (שאנון)
+40,B40 FLAG,שיטה: דגל שורי
+41,B41 R2G,שיטה: מאדום לירוק (חזרה מעל מחיר הפתיחה)
+42,B42 FIRSTPB,שיטה: תיקון ראשון אחרי הפתיחה
+43,B43 ELEPHANT,שיטה: נר פיל (ולז)
+44,B44 DIPCH,שיטה: קניית ירידה במניה זולה
+45,B45 DIPCH+2ND,שילוב: ירידה במניה זולה + שיטה אחרת קודם
+46,B46 DIPCH+RVOL1,שילוב: ירידה במניה זולה + נפח גבוה
+47,B47 DIPCH+NE,שילוב: ירידה במניה זולה + בלי ריצה מתוחה
+48,B48 DIPCH+RSCORE,שילוב: ירידה במניה זולה + ציון גבוה של רוג'ר
+49,B49 DIPCH R10,"שילוב: ירידה במניה זולה, יציאה 10/20"
+50,B50 DIPCH+GAP10,שילוב: ירידה במניה זולה + פער 10%+
+51,B51 DIPCH+UNDER1,שילוב: ירידה במניה זולה מתחת ל-1$
+52,B52 R2G+CHEAP,שילוב: מאדום לירוק מתחת ל-2$
+53,B53 R2G+RVOL05,שילוב: מאדום לירוק + נפח
+54,B54 R2G+BVOL2,שילוב: מאדום לירוק + נפח בנר
+55,B55 R2G+RSCORE,שילוב: מאדום לירוק + ציון רוג'ר
+56,B56 R2G R10,"שילוב: מאדום לירוק, יציאה 10/20"
+57,B57 GAPGO+PRICE5,שילוב: גאפ אנד גו מעל 5$
+58,B58 GAPGO+2ND,שילוב: גאפ אנד גו + שיטה אחרת קודם
+59,B59 GAPGO+BVOL2,שילוב: גאפ אנד גו + נפח בנר
+60,B60 GAPGO+RSCORE,שילוב: גאפ אנד גו + ציון רוג'ר
+61,B61 SHANNON+EARLY,שילוב: שאנון עד 10:30
+62,B62 SHANNON+RVOL05,שילוב: שאנון + נפח
+63,B63 SHANNON+RSCORE,שילוב: שאנון + ציון רוג'ר
+64,B64 SHANNON R10,"שילוב: שאנון, יציאה 10/20"
+65,B65 VWAPPB+2ND2,שילוב: תיקון ל-VWAP + 2 שיטות קודם
+66,B66 FIRSTPB+2ND2,שילוב: תיקון ראשון + 2 שיטות קודם
+67,B67 MICRO+2ND2,שילוב: מיקרו-תיקון + 2 שיטות קודם
+68,B68 ORB5+BVOL2,שילוב: פריצת נר ראשון + נפח בנר
+69,B69 ORB15+BVOL2,שילוב: פריצת 15 דקות + נפח בנר
+70,B70 FLAG+BVOL2,שילוב: דגל שורי + נפח בנר
+71,B71 ELEPHANT+RVOL1,שילוב: נר פיל + נפח גבוה
+72,B72 ROGER+2ND,שילוב: רוג'ר + שיטה אחרת קודם
+73,B73 ROGER+R2G,שילוב: רוג'ר + מאדום לירוק/שאנון קודם
+74,B74 ROGER+BVOL2,שילוב: רוג'ר + נפח בנר
+75,B75 ROGER+RVOL05,שילוב: רוג'ר + נפח
+76,B76 NOTEXT3+RVOL05,שילוב: בוט 6 + נפח
+77,B77 AGREE2,שילוב: 2 שיטות מסכימות
+78,B78 AGREE3,שילוב: 3 שיטות מסכימות
+79,B79 BEST4,שילוב: האות הראשון מ-4 השיטות הטובות
+80,B80 BEST4 R10,"שילוב: 4 הטובות, יציאה 10/20"
+81,B81 SHAKEOUT,צוות: מלכודת מוכרים (ירידה מתחת לטווח וחזרה)
+82,B82 VWAP_RECLAIM,צוות: חזרה מעל VWAP אחרי ירידה
+83,B83 PM_DIP,צוות: קניית ירידה אחר הצהריים
+84,B84 GAPFILL_HOLD,צוות: חצי פער נסגר והתמיכה מחזיקה
+85,B85 POWER_HOUR,"צוות: מניה חזקה כל היום, קנייה ב-14:00"
+86,B86 DAY2,צוות: יום שני של מניה רצה
+87,B87 ATR_ORB,צוות: פריצת 15 דקות עם סטופ לפי תנודתיות
+88,B88 NOCHASE_ROGER,צוות: רוג'ר בלי לרדוף
+89,B89 REGIME,צוות: לפי מצב השוק (IWM)
+90,B90 HOT_HAND,צוות: 2 השיטות החמות של 10 הימים האחרונים
+91,B91 CHEAP_DEMAND,צוות: מניה זולה עם קונים אמיתיים
+92,B92 LATE_R2G,צוות: מאדום לירוק מאוחר עם נפח
+93,B93 VP_VAL_LONG,פרופיל נפח: קנייה בתמיכה של אזור הערך (VAL)
+94,B94 VP_VAH_SHORT,"פרופיל נפח: שורט על הנייר בהתנגדות (VAH), לא למסחר"
+95,B95 VP_REENTRY_LONG,פרופיל נפח: קנייה בחזרה לאזור הערך מלמטה
+96,B96 VP_REENTRY_SHORT,"פרופיל נפח: שורט על הנייר בחזרה לאזור הערך מלמעלה, לא למסחר"
+97,B97 VP_BREAKOUT_LONG,פרופיל נפח: קנייה בפריצה מעל אזור הערך עם נפח
+98,B98 DIPCH_TOPGAP,ירידה במניה זולה: 2 הפערים הגדולים ביום
+99,B99 DIPCH_VOL,ירידה במניה זולה + נפח גבוה עד 10:25
+100,B100 DIPCH_BUYERS,ירידה במניה זולה + נר 10:25 ירוק עם קונים
+101,B101 DIPCH_NEWS,ירידה במניה זולה + יש חדשות
+102,B102 DIPCH_HAMMER,ירידה במניה זולה + נר פטיש ב-10:25
+103,B103 DIPCH_GAP15,ירידה במניה זולה + פער 15% ומעלה
+104,B104 J1 ROGER+DIPCH,תיק ג׳יימס: 2 הראשונים של רוג׳ר + ירידה במניה זולה
+105,B105 J2 ROGER_FIRST2_5USD,"ג׳יימס: 2 הראשונים של רוג׳ר, רק מעל 5$"
+106,B106 J4 BEST_EXITS,ג׳יימס: ירידה במניה זולה (10/20) + מאדום לירוק
+107,B107 J5 PLAYBOOK,"תיק ג׳יימס: 105 + ירידה במניה זולה, עצירה אחרי 2 הפסדים"
+108,B108 J5b PLAYBOOK_R10,"תיק ג׳יימס: 105 + ירידה במניה זולה (10/20), עצירה אחרי 2 הפסדים"
+109,B109 ROGER_NOHALT,ישיבה: רוג׳ר בלי מניות שנעצרו היום (LULD)
+110,B110 DIPCH_R10_GAP10,"ישיבה: ירידה במניה זולה + פער 10%, יציאה 10/20"
+111,B111 ROGER8_NEARVWAP,"ישיבה: רוג׳ר ציון 8 בדיוק, קרוב ל-VWAP"
+112,B112 DIPCH_X_FIT,שכפול DIPCH: סטופ 10% / יעד 30%
+113,B113 GAPGO_X_FIT,שכפול GAPGO: סטופ 10% / יעד 15%
+114,B114 SHANNON_X_FIT,שכפול SHANNON: סטופ 7% / יעד 20%
+115,B115 MICRO_X_FIT,שכפול MICRO: סטופ 12% / יעד 10%
+116,B116 FLAG_X_FIT,שכפול FLAG: סטופ 7% / יעד 30%
+117,B117 R2G_X_FIT,שכפול R2G: סטופ 5% / יעד 10%
+118,B118 FIRSTPB_X_FIT,שכפול FIRSTPB: סטופ 5% / יעד 10%
+119,B119 ORB30_X_FIT,שכפול ORB30: סטופ 7% / יעד 10%
+120,B120 VWAPPB_X_FIT,שכפול VWAPPB: סטופ 5% / יעד 15%
+121,B121 ELEPHANT_X_FIT,שכפול ELEPHANT: סטופ 7% / יעד 15%
+122,B122 ORB15_X_FIT,שכפול ORB15: סטופ 5% / יעד 10%
+123,B123 ORB5_X_FIT,שכפול ORB5: סטופ 7% / יעד 10%
+124,B124 DIPCH_X_HOLD,שכפול DIPCH: סטופ 12% / בלי יעד
+125,B125 GAPGO_X_WIDE,שכפול GAPGO: סטופ 12% / יעד 20%
+126,B126 SHANNON_X_WIDE,שכפול SHANNON: סטופ 12% / יעד 20%
+127,B127 MICRO_X_WIDE,שכפול MICRO: סטופ 12% / יעד 20%
+128,B128 FLAG_X_WIDE,שכפול FLAG: סטופ 12% / יעד 20%
+129,B129 R2G_X_WIDE,שכפול R2G: סטופ 12% / יעד 20%
+130,B130 FIRSTPB_X_WIDE,שכפול FIRSTPB: סטופ 12% / יעד 20%
+131,B131 ORB30_X_WIDE,שכפול ORB30: סטופ 12% / יעד 20%
+132,B132 VWAPPB_X_WIDE,שכפול VWAPPB: סטופ 12% / יעד 20%
+133,B133 ELEPHANT_X_WIDE,שכפול ELEPHANT: סטופ 12% / יעד 20%
+134,B134 ORB15_X_WIDE,שכפול ORB15: סטופ 12% / יעד 20%
+135,B135 ORB5_X_WIDE,שכפול ORB5: סטופ 12% / יעד 20%
+136,B136 ROGER_X_SCALP,שכפול ROGER: סטופ 7% / יעד 10%
+137,B137 ROGER_X_HOLD,שכפול ROGER: סטופ 15% / בלי יעד
+138,B138 DIPCH_GAP15_X_FIT,שכפול DIPCH_GAP15: סטופ 10% / יעד 30%
+139,B139 DIPCH_VOL_X_FIT,שכפול DIPCH_VOL: סטופ 10% / יעד 30%
+140,B140 PM_DIP_X_FIT,שכפול PM_DIP: סטופ 10% / יעד 30%
+141,B141 SHAKEOUT_X_WIDE,שכפול SHAKEOUT: סטופ 12% / יעד 20%
+142,B142 R2G_GREENDAY,ישיבה: מאדום לירוק רק ביום ירוק (IWM)
+143,B143 DIPCH_NO_OFFERING,ישיבה: ירידה במניה זולה בלי חדשות הנפקה
+144,B144 ROGER_NO_OFFERING,ישיבה: רוג׳ר בלי חדשות הנפקה
+145,B145 PLAYBOOK_V2,"תיק טיוטת השינוי: 111 + 112, עצירה אחרי 2 הפסדים"
+146,B146 RASCHKE_HOLYGRAIL,מדריך: Linda Raschke - Holy Grail (Street Smarts)
+147,B147 RASCHKE_ANTI,מדריך: Linda Raschke - The Anti (stochastic pullback)
+148,B148 RASCHKE_TURTLESOUP,מדריך: Linda Raschke - Turtle Soup (Street Smarts)
+149,B149 CONNORS_RSI2,מדריך: Larry Connors - RSI(2) pullback (Short Term Trading Strategies That Work)
+150,B150 NISON_ENGULF,מדריך: Steve Nison - bullish engulfing at the low (Japanese Candlestick Charting)
+151,B151 NISON_HAMMER,מדריך: Steve Nison - hammer after a decline
+152,B152 BROOKS_H2,מדריך: Al Brooks - High 2 pullback in a bull trend (Trading Price Action Trends)
+153,B153 BROOKS_BOPB,מדריך: Al Brooks - breakout pullback
+154,B154 QULLA_EP_ORB,"מדריך: Kristjan Kullamagi - episodic pivot, 5-min ORH, stop LOD"
+155,B155 QULLA_ORH60,"מדריך: Kristjan Kullamagi - 60-min opening range high, stop LOD"
+156,B156 GRITTANI_PANICDIP,מדריך: Tim Grittani - panic dip buy on a former runner
+157,B157 CAMERON_ABCD,מדריך: Ross Cameron - ABCD pattern (Warrior Trading)
+158,B158 CARTER_SQUEEZE,מדריך: John Carter - TTM Squeeze (Mastering the Trade)
+159,B159 FISHER_ACD,מדריך: Mark Fisher - ACD A-up (The Logical Trader)
+160,B160 VOLMAN_BLOCK,מדריך: Bob Volman - block break (Understanding Price Action)
+161,B161 SCHWARTZ_EMA,מדריך: Marty Schwartz - 10/20 EMA trend (Pit Bull)
+162,B162 AZIZ_BOTTOMREV,מדריך: Andrew Aziz - bottom reversal (How to Day Trade for a Living)
+163,B163 AZIZ_EMA9,מדריך: Andrew Aziz - moving average trend (9 EMA ride)
+164,B164 BREITSTEIN_CAPIT,מדריך: Lance Breitstein - capitulation reversal
+165,B165 SMB_OPENDRIVE,מדריך: SMB Capital (Bellafiore) - opening drive
+166,B166 DARVAS_BOX,מדריך: Nicolas Darvas - box breakout (adapted to 5m)
+167,B167 TURTLE_DONCHIAN,"מדריך: Richard Dennis / Turtles - 20-bar breakout, 2N stop, 10-bar exit (adapted)"
+168,B168 DEMARK_TD9,מדריך: Tom DeMark - TD Sequential buy setup 9 (perfected)
+169,B169 WILDER_SAR,מדריך: Welles Wilder - Parabolic SAR flip
+170,B170 APPEL_MACD,"מדריך: Gerald Appel - MACD(12,26,9) bullish cross"
+171,B171 BOLLINGER_REENTRY,מדריך: John Bollinger - close back inside the lower band
+172,B172 LANE_STOCH,מדריך: George Lane - stochastic %K/%D cross below 20
+173,B173 ROSS_123,מדריך: Joe Ross - 1-2-3 low breakout (Ross Hook)
+174,B174 SPERANDEO_2B,מדריך: Victor Sperandeo - 2B bottom (Trader Vic)
+175,B175 ELDER_TRIPLE,"מדריך: Alexander Elder - Triple Screen (30m trend, 5m force index)"
+176,B176 ELDER_IMPULSE,מדריך: Alexander Elder - Impulse system green
+177,B177 BWILLIAMS_FRACTAL,מדריך: Bill Williams - fractal break above the Alligator (Trading Chaos)
+178,B178 BERNSTEIN_MAC,מדריך: Jake Bernstein - moving average channel (10 high / 8 low)
+179,B179 ZANGER_VOLBO,מדריך: Dan Zanger - high-volume breakout from a tight base
+180,B180 GRIMES_PULLBACK,מדריך: Adam Grimes - pullback to the Keltner middle (The Art and Science of TA)
+181,B181 LWILLIAMS_PCTR,מדריך: Larry Williams - %R oversold hook in an uptrend
+182,B182 SMB_VWAP2SD,מדריך: SMB Capital - VWAP -2 std-dev reversion
+183,B183 SYKES_SUPERNOVA_DIP,מדריך: Tim Sykes - morning panic dip buy on a supernova
+184,B184 C_HAMMER,נר יפני: hammer
+185,B185 C_INV_HAMMER,נר יפני: inverted hammer
+186,B186 C_ENGULF,נר יפני: bullish engulfing
+187,B187 C_PIERCING,נר יפני: piercing line
+188,B188 C_MORNING_STAR,נר יפני: morning star
+189,B189 C_MORNING_DOJI,נר יפני: morning doji star
+190,B190 C_3_SOLDIERS,נר יפני: three white soldiers
+191,B191 C_HARAMI,נר יפני: bullish harami
+192,B192 C_HARAMI_CROSS,נר יפני: bullish harami cross
+193,B193 C_TWEEZER,נר יפני: tweezer bottom
+194,B194 C_DRAGONFLY,נר יפני: dragonfly doji
+195,B195 C_MARUBOZU,נר יפני: bullish marubozu
+196,B196 C_3_INSIDE_UP,נר יפני: three inside up
+197,B197 C_3_OUTSIDE_UP,נר יפני: three outside up
+198,B198 C_KICKER,נר יפני: bullish kicker
+199,B199 C_HAMMER_VWAP,"נר יפני: hammer + low within 1% of VWAP or below it, close above VWAP"
+200,B200 C_ENGULF_VOL,נר יפני: bullish engulfing + engulfing bar volume >= 2x average of previous 6 bars
+201,B201 C_HAMMER_DIPCH,נר יפני: hammer + DIPCH context: price < $2 and bar low in the bottom 30% of the day range so far
+202,B202 C_ENGULF_LOD,נר יפני: bullish engulfing + pattern low is the new low of day
+203,B203 C_MSTAR_VOL,נר יפני: morning star + third bar volume >= 1.5x average of previous 6 bars
+204,B204 C_PIERCING_VWAP,"נר יפני: piercing line + pattern low below VWAP, second bar closes above VWAP"
+205,B205 C_HAMMER_GAP15,נר יפני: hammer + gap >= 15%
+206,B206 C_ENGULF_EARLY,נר יפני: bullish engulfing + pattern completes 09:40-10:30 only
+207,B207 C_ANY_BULL_R10,"נר יפני: first of: hammer, engulfing, piercing, morning star + exit stop 10% / target 20% instead of pattern stop / 2R"
+208,B208 C_DRAGONFLY_SUPPORT,"נר יפני: dragonfly doji + low within 1% of premarket low, prior day close or VWAP (support)"
+209,B209 A_PMH_RETEST,"פגישה A: after the first close above the premarket high, the first bar whose low comes within 0.5% of PMH (or below) and closes above PMH: buy close; stop = that low; 2R"
+210,B210 A_PML_RECLAIM,"פגישה A: a bar trades below the premarket low, then the first close back above PML: buy close; stop = session low; target = PMH if > +2%, else 2R"
+211,B211 A_PM_MID_HOLD,פגישה A: open above the premarket midpoint; first bar that touches the midpoint and closes above it: buy close; stop = bar low; 2R
+212,B212 A_GAP_FULLFILL_REV,"פגישה A: price fills the whole gap (low <= prev close), then a close >= prev close x 1.01: buy close; stop = low since fill; 2R"
+213,B213 A_OPEN_FLUSH_RECOVER,"פגישה A: first 3 bars fall >= 5% from the open (low), then the first close above the 09:30 open: buy close; stop = LOD; 2R"
+214,B214 A_FIRSTBAR_INSIDE_BO,פגישה A: bar 2 is inside bar 1; buy-stop above bar 1 high (valid until 10:30); stop = bar 1 low; 2R
+215,B215 A_NR4_BO,פגישה A: from 10:00: bar with the narrowest range of the last 4; buy-stop above its high next bar; stop its low; 2R
+216,B216 A_NR7_BO,פגישה A: from 10:00: narrowest range of the last 7; buy-stop above its high next bar; stop its low; 2R
+217,B217 A_TRIPLE_INSIDE_BO,פגישה A: 3 consecutive inside bars (each inside the previous); buy-stop above the mother bar high (valid 3 bars); stop mother low; 2R
+218,B218 A_WRB_FOLLOW,"פגישה A: bar range >= 3x avg of previous 6, green, closes in its top 20%: buy-stop above its high next bar; stop its midpoint; 2R"
+219,B219 A_VOL_DRYUP_BO,פגישה A: from 10:00: 3 bars each with volume < 50% of avg6 and combined range < 3%: buy-stop above their high (valid 2 bars); stop their low; 2R
+220,B220 A_CLIMAX_REV,"פגישה A: from bar 4: highest-volume bar of the last 12 (excluding bar 1), >= 2x the previous 6 bars' avg, red, makes the LOD and has lower wick >= 40% of range: buy-stop above its high (valid 3 bars); stop its low; 2R"
+221,B221 A_SECOND_WIND,פגישה A: 11:00-14:30: a new high of day on a bar with volume >= the average 09:30-10:30 bar volume: buy close; stop = low of last 3 bars; 2R
+222,B222 A_LUNCH_RANGE_BO,פגישה A: range of the 12:00-12:55 bars; from 13:00 the first break above it: buy-stop at the range high; stop = range low; 2R
+223,B223 A_THREE_PUSH_LOW,"פגישה A: three successive swing lows each lower, with falling volume at each low; buy-stop above the third low bar's high (valid 2 bars); stop third low; 2R"
+224,B224 A_DOUBLE_TOP_BREAK,"פגישה A: two highs within 0.5% of each other (>= 4 bars apart, both = HOD at the time); buy-stop 0.1% above the higher one; stop = lowest low between; 2R"
+225,B225 A_DOUBLE_BOTTOM_W,"פגישה A: two lows within 1% (>= 4 bars apart, first = LOD); buy-stop above the highest high between them; stop = lower low; 2R"
+226,B226 A_INV_HEAD_SHOULDERS,"פגישה A: three swing lows L1 > L2 < L3 with L1, L3 within 2% and above L2; buy-stop above the neckline (highest high between L1 and L3); stop L3; 2R"
+227,B227 A_CUP_HANDLE,"פגישה A: HOD (cup left lip), dip 5-25%, recovery to within 1% of the lip, then a 1-4 bar handle holding the upper half; buy-stop above the lip; stop handle low; 2R"
+228,B228 A_ROUND_RECLAIM,פגישה A: a bar dips below a whole or half dollar (x.00 / x.50) and closes back above it: buy close; stop = bar low; 2R (price >= $2 only)
+229,B229 A_ROUND_BREAK_VOL,פגישה A: first close above the nearest whole/half dollar above the open with volume >= 1.5x avg6: buy close; stop = 3% below the level; 2R (price >= $2)
+230,B230 A_PM_DIP_ABOVE_PC,פגישה A: at 14:00 the close is in the bottom 20% of the day range but still >= prev close x 1.03: buy at 14:00; stop 7%; target = 50% of the day range
+231,B231 A_STRONG_1500,פגישה A: at 15:00 the close is within 2% of HOD and above VWAP: buy at 15:00; stop = VWAP (cap 5%); hold to the 15:55 price
+232,B232 A_THREE_GREEN_OPEN,פגישה A: the first 3 bars are all green with higher closes: buy at the 3rd close; stop = bar 1 low; 2R
+233,B233 A_THREE_RED_REV,"פגישה A: the first 3 bars are all red, the 4th closes above the 3rd bar high: buy close; stop = LOD; 2R"
+234,B234 B_MTF15_PULLBACK,"פגישה B: 15m bars (3x5m, aligned to 09:30): last 2 closed 15m bars green and above 15m EMA9; a 5m bar pulls back to the 5m EMA20 and closes above it: buy close; stop = that 5m low; 2R"
+235,B235 B_MTF30_BREAK,פגישה B: first close of a 5m bar above the high of the first 30m bar (09:30-10:00) while the 30m bar was green and the day is above VWAP: buy close; stop = 30m bar midpoint; 2R
+236,B236 B_MTF15_INSIDE,פגישה B: a closed 15m bar is inside the previous 15m bar; buy-stop above the mother 15m high (valid 3 5m bars); stop = mother low; 2R
+237,B237 B_HA_FLIP,פגישה B: Heikin-Ashi on 5m: first green HA bar with no lower wick after >= 3 red HA bars: buy close; stop = low of the last 3 bars; exit at the first red HA bar
+238,B238 B_HA_TREND_RIDE,פגישה B: from 10:00: 3 consecutive green HA bars with no lower wick and close > VWAP: buy close; stop = 3-bar low; exit at the first red HA bar
+239,B239 B_ICHI_TK_CROSS,"פגישה B: Ichimoku (9/26/52 on 5m, no displacement of the cloud used for entry): tenkan crosses above kijun with close above both: buy close; stop = kijun (cap 10%); exit close < kijun"
+240,B240 B_ICHI_KIJUN_BOUNCE,פגישה B: tenkan > kijun; a bar's low touches kijun (within 0.3%) and closes above it: buy close; stop = 1% below kijun; 2R
+241,B241 B_KELTNER_BREAK,פגישה B: close above the upper Keltner band (EMA20 + 2 x ATR14) for the first time today after 10:00: buy close; stop = EMA20; exit close < EMA20
+242,B242 B_KELTNER_LOW_REV,"פגישה B: close below the lower Keltner band (EMA20 - 2 x ATR14), then the next close back inside: buy close; stop = low of the two; target = EMA20"
+243,B243 B_DONCHIAN12_BO,פגישה B: from 10:30: 12-bar (1h) Donchian breakout (high > highest high of previous 12): buy-stop at that level; stop = lowest low of previous 12 (cap 10%); exit at a close below the 6-bar low
+244,B244 B_ATR_CHANNEL_SQUEEZE,פגישה B: ATR14 at its lowest of the day (after 10:30) and below 60% of the 09:30-10:30 average bar range; buy-stop above the 3-bar high; stop = 3-bar low; 3R
+245,B245 B_VWAP_1SD_PULL,"פגישה B: in an uptrend (close above VWAP+1sd for >= 3 of the last 6 bars), the first bar that touches VWAP+1sd from above and closes above it: buy close; stop = VWAP; 2R"
+246,B246 B_VWAP_3SD_REV,"פגישה B: a close below VWAP - 3 sd, then the first green bar: buy close; stop = its low (cap 10%); target = VWAP - 1 sd"
+247,B247 B_AVWAP_LOD_RECLAIM,פגישה B: VWAP anchored at the low-of-day bar (once the LOD is >= 6 bars old); first close above the HOD-anchored VWAP while above the LOD-anchored VWAP: buy close; stop = LOD-anchored VWAP; 2R
+248,B248 B_AVWAP_HOD_BREAK,"פגישה B: VWAP anchored at the high-of-day bar; after >= 6 bars below it, the first close above the HOD-anchored VWAP: buy close; stop = low of last 3 bars; target = HOD"
+249,B249 B_ROC_ACCEL,"פגישה B: ROC(3) > 0, ROC(3) rising for 3 bars in a row, volume rising for 3 bars, close > VWAP: buy close; stop = 3-bar low; 2R"
+250,B250 B_ZSCORE_REV,"פגישה B: z = (close - SMA20)/std20 below -2.5, then the first bar with z back above -2: buy close; stop = lowest low of last 3 (cap 10%); target = SMA20"
+251,B251 B_ZSCORE_MOM,פגישה B: from 10:30: z crosses above +2 for the first time with volume >= 1.5x avg6: buy close; stop = SMA20; exit when z < 0
+252,B252 B_DIPCH_CHANDELIER,"פגישה B: bot 44 DIPCH entry (price < $2, 10:25 close in the bottom 30% of the 09:30-10:30 range, buy at 10:30), stop 10%, no target, chandelier exit: close < highest high since entry - 3 x ATR14"
+253,B253 B_DIPCH_TIMESTOP,"פגישה B: DIPCH entry, stop 10%, target 30%, time stop: exit at the close 12 bars (1 hour) after entry if not stopped/targeted"
+254,B254 B_DIPCH_BE,"פגישה B: DIPCH entry, stop 10%, target 30%, break-even rule: after any close >= +8%, exit at the first close below entry"
+255,B255 B_DIPCH_VWAPTRAIL,"פגישה B: DIPCH entry, stop 10%, no target, exit at the first close below VWAP after a close above VWAP"
+256,B256 B_ROGERLIKE_CHANDELIER,"פגישה B: first 5m close above VWAP that is a new HOD after 09:45 with volume >= 1.5x avg6 (momentum entry), stop 10%, chandelier exit 3 x ATR14"
+257,B257 B_GAP_RATIO_STRONG,פגישה B: at 10:00: close / open >= 1 + gap/2 (stock gains at least half its gap again after the open) and close above VWAP: buy at 10:00; stop = VWAP (cap 10%); 2R
+258,B258 B_PM_RS_HOLD,פגישה B: at 10:00: the 09:30-10:00 low never went below the premarket high (pre-market breakout held) and close > PMH x 1.02: buy at 10:00; stop = PMH; 2R

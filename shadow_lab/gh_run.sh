@@ -36,8 +36,9 @@ save() {
   cd $REPO
 }
 strat() {   # strategy bots 33+ (user 12-03): every 10 min during the session, own rules, sends nothing
+  git -C $REPO fetch -q origin main 2>/dev/null && for f in $(git -C $REPO ls-tree --name-only origin/main shadow_lab/ | grep -E 'shadow_lab/(batch_[0-9]+\.py|batch_common\.py|bot_numbers\.csv|bot_check\.py)$'); do git -C $REPO show origin/main:$f > $BASE/shadow/.tmp_f && mv $BASE/shadow/.tmp_f $BASE/shadow/$(basename $f); done  # 12-08: batches added after the run started
   local hm=$(TZ=America/New_York date +%H%M)
-  if [ "$hm" -ge 0935 ] && [ "$hm" -le 1615 ]; then (cd /tmp && timeout 480 python3 $BASE/shadow/strat_bots.py $OUT --live > /dev/null 2>&1; DISPATCH_TOKEN=$DISPATCH_TOKEN timeout 60 python3 $BASE/shadow/dipch_mail.py $OUT >> /tmp/dipch_mail.log 2>&1; timeout 300 python3 $BASE/shadow/combo_bots.py $OUT --live > /dev/null 2>&1; timeout 300 python3 $BASE/shadow/guide_bots.py $OUT --live > /dev/null 2>&1); fi  # combos 45-92 (12-05)
+  if [ "$hm" -ge 0935 ] && [ "$hm" -le 1615 ]; then (cd /tmp && timeout 480 python3 $BASE/shadow/strat_bots.py $OUT --live > /dev/null 2>&1; DISPATCH_TOKEN=$DISPATCH_TOKEN timeout 60 python3 $BASE/shadow/dipch_mail.py $OUT >> /tmp/dipch_mail.log 2>&1; timeout 300 python3 $BASE/shadow/combo_bots.py $OUT --live > /dev/null 2>&1; timeout 300 python3 $BASE/shadow/guide_bots.py $OUT --live > /dev/null 2>&1; timeout 120 python3 $BASE/shadow/bot_check.py $OUT > /dev/null 2>&1); fi  # combos 45-92 (12-05)
 }
 ( while true; do sleep 600; strat; save; done ) &
 SAVER=$!
@@ -65,6 +66,7 @@ else
   (cd /tmp && python3 $BASE/shadow/strat_bots.py $OUT --live)
   (cd /tmp && python3 $BASE/shadow/combo_bots.py $OUT --live)
   (cd /tmp && python3 $BASE/shadow/guide_bots.py $OUT --live)
+  (cd /tmp && python3 $BASE/shadow/bot_check.py $OUT)
 fi
 kill $SAVER $COLL 2>/dev/null
 save
