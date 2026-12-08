@@ -44,7 +44,8 @@ for tk, g in t.groupby("ticker", sort=False):
     if late: lines.append(f"⚠️ מאוחר: האות היה ב-{et} ניו יורק. מחיר אחרון: " + (f"${cur:.4f}" if cur else "לא ידוע") + ". אם המחיר רחוק מהכניסה, עדיף לדלג.")
     for x in g.itertuples():
         tg = f"${float(x.target):.4f} ({(float(x.target) / e - 1) * 100:+.0f}%)" if str(x.target) not in ("", "nan") else "אין, למכור לפני הסגירה"
-        lines.append(f"• {x.bot}: סטופ ${float(x.stop):.4f} ({(float(x.stop) / e - 1) * 100:+.0f}%) | יעד {tg}")
+        xe = float(x.entry); e = xe  # each bot's own entry (bots can enter the same ticker at different bars/prices)
+        lines.append(f"• {x.bot}: כניסה ${xe:.4f} ({x.entry_time}) | סטופ ${float(x.stop):.4f} ({(float(x.stop) / e - 1) * 100:+.0f}%) | יעד {tg}")
     lines += ["אם לא נגע בסטופ או ביעד: למכור לפני הסגירה (22:55 ישראל).", "", "זה תרגול, לא ייעוץ השקעות"]
     if os.environ.get("TOPMAIL_DRY"): print("DRY", title, "\n" + "\n".join(lines)); continue
     payload = json.dumps({"ref": "main", "inputs": {"title": title, "body": "\n".join(lines)}})
