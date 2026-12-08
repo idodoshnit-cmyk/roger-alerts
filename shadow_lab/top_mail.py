@@ -8,16 +8,18 @@ import glob, json, os, subprocess, sys
 from datetime import datetime
 from zoneinfo import ZoneInfo
 import pandas as pd
-BOTS = ["145", "112", "140"]
+# USER 12-08 15:59Z: the 19 best bots, only profitable on LIVE closed trades since 12-01 (meeting_tally 12-08, ranked by total %)
+BOTS = ["145", "112", "138", "140", "139", "49", "108", "124", "44", "143", "107", "103", "83", "110", "87", "51", "67", "46", "99"]
 D = sys.argv[1].rstrip("/"); now = datetime.now(ZoneInfo("America/New_York"))
 hm = int(os.environ.get("TOPMAIL_TEST_HM", now.hour * 60 + now.minute))
 if not (575 <= hm < 950): sys.exit(0)  # 09:35-15:50 ET
 p = os.path.join(D, "combo_trades.csv")
 if not os.path.exists(p): sys.exit(0)
-t = pd.read_csv(p); t["num"] = t.bot.astype(str).str.extract(r"^(\d+)")[0]
+t = pd.concat([pd.read_csv(f) for f in (p, os.path.join(D, "strat_trades.csv")) if os.path.exists(f)], ignore_index=True); t["num"] = t.bot.astype(str).str.extract(r"^(\d+)")[0]
 t = t[t.num.isin(BOTS) & (t.taken == 1) & (t.get("side", "L") != "S")].copy()
 mins = lambda s: int(s[:2]) * 60 + int(s[3:5])
 t = t[t.entry_time.astype(str).map(mins) + 2 <= hm]
+t = t[t.exit.astype(str) == "open"]  # a trade that already hit its stop/target is not sent (it is over)
 def bars_fetched_min(tk):  # ET minute when this ticker's bars were last fetched: the signal bar must have been final then
     f = os.path.join(D, "strat_live", "bars", tk + ".csv")
     if not os.path.exists(f): return 10 ** 6 if os.environ.get("TOPMAIL_TEST_HM") else -1
@@ -35,9 +37,9 @@ for tk, g in t.groupby("ticker", sort=False):
     if tk in sent: continue
     g = g.sort_values("num"); e = float(g.entry.iloc[0]); et = str(g.entry_time.iloc[0])
     late = hm - mins(et) > 20; cur = last_price(tk) if late else None
-    nums = "+".join(g.num)
+    g = g.drop_duplicates("num"); ns = list(g.num); nums = "+".join(ns) if len(ns) <= 6 else "+".join(ns[:6]) + f" ועוד {len(ns) - 6}"
     title = f"🧪 בוט {nums} (לא רוג׳ר): קנה {tk} בסביבות ${e:.4f}" + (" | מאוחר" if late else "") + " (תרגול)"
-    lines = [f"בוט מעבדה {nums}, לא רוג׳ר. תרגול בלבד.", "", f"מניה: {tk}",
+    lines = [f"בוטי מעבדה {'+'.join(ns)} ({len(ns)} מתוך 19 הבוטים הרווחיים בלייב), לא רוג׳ר. תרגול בלבד.", "", f"מניה: {tk}",
              f"כניסה של הבוט: ${e:.4f} (נר {et} ניו יורק)", "סכום: 50% מה-$100 = $50"]
     if late: lines.append(f"⚠️ מאוחר: האות היה ב-{et} ניו יורק. מחיר אחרון: " + (f"${cur:.4f}" if cur else "לא ידוע") + ". אם המחיר רחוק מהכניסה, עדיף לדלג.")
     for x in g.itertuples():
