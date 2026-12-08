@@ -54,3 +54,17 @@ def run_family(sigfn, TABLE, maxday, tr_name, bd_name):
 run_family(G.signals_guides, G.GUIDES, lambda n: G.GUIDES[n][4], "guide_trades.csv", "guide_board.csv")
 # CANDLE BOTS 184-208 (user 12-08; James's candles_184.py VERBATIM, md5 6bf5b9305d5b4a88931cd589c75ad374): max 2/day, guide_walk exits
 run_family(C.signals_candles, C.CANDLES, lambda n: 2, "candle_trades.csv", "candle_board.csv")
+# PRE-OPEN BATCH BOTS 209+ (user 12-08; Hans batch_NNN.py modules VERBATIM, md5s in shadow/specs/preopen_batches_1208.md):
+# every batch_<digits>.py next to this file is loaded; same interface as candles; max 2/day; one combined batch_trades.csv / batch_board.csv
+import importlib, re as _re
+_mods = [importlib.import_module(os.path.basename(p)[:-3]) for p in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "batch_*.py")))
+         if _re.fullmatch(r"batch_\d+\.py", os.path.basename(p))]
+if _mods:
+    _BT = {k: v for m in _mods for k, v in m.BOTS.items()}
+    def _bsig(tk, b, pc, av, now):
+        out = {}
+        for m in _mods:
+            try: out.update(m.signals(tk, b, pc, av, now) or {})
+            except Exception as ex: print("skip", m.__name__, tk, ex)
+        return out
+    run_family(_bsig, _BT, lambda n: 2, "batch_trades.csv", "batch_board.csv")
