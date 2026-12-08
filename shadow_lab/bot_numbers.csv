@@ -308,3 +308,28 @@ num,code,name_he
 306,B306 D_VOLRANK_HAMMER_LOD,פגישה D: capitulation-style: highest-volume bar of the day so far is a hammer near LOD; 3R; stop=low3; exit=R3; buy at close
 307,B307 D_TIGHT_PMH_EMA_CLOSETOP,"פגישה D: 4-confirm: tight range retesting the premarket high, EMA trend, strong close; stop=low3; exit=R2; buy at close"
 308,B308 D_PMVOL_HEAVY_DIP_FIB_LT5,"פגישה D: heavy opening volume, green bar at the 61.8% retracement, price < $5; ATR stop; stop=atr2; exit=R2; buy at close"
+309,B309 E_DIPCH_LOWWICK,"פגישה E: DIPCH 10:25 setup (price < $2, close in the bottom 30% of 09:30-10:25) + the 10:25 bar has a lower wick >= 40% of its range; 10/30; stop=pct10; exit=tp30; buy at close"
+310,B310 E_DIPCH_CMF,פגישה E: DIPCH setup + positive money flow at 10:25; stop=pct10; exit=tp30; buy at close
+311,B311 E_DIPCH_BELOW1SD_GREEN,פגישה E: DIPCH setup + below VWAP-1sd + green 10:25 bar; stop=pct10; exit=tp30; buy at close
+312,B312 E_DIPCH_GAP15_UPVOL50,פגישה E: DIPCH setup + gap 15%+ + at least half of the last-6-bar volume on green bars; stop=pct10; exit=tp30; buy at close
+313,B313 E_DIPCH_4CONF,פגישה E: 4-confirm: DIPCH setup + green + strong close + rising A/D; stop=pct10; exit=tp30; buy at close
+314,B314 E_DIPCH_HL_TRAIL,פגישה E: DIPCH setup + higher low (lows firming); 5% trailing close exit; stop=pct10; exit=trail5; buy at close
+315,B315 E_DIPCH_FAILBD_CHAND,פגישה E: DIPCH setup after a bear trap; chandelier exit; stop=pct10; exit=chand; buy at close
+316,B316 E_MOMO_NOCHASE_VOL,פגישה E: Roger-like momentum: new HOD + above VWAP but <= 4% above it (no chase) + 2x volume; 10/20; stop=pct10; exit=tp20; buy at close
+317,B317 E_MOMO_NOCHASE_FLOW_EMA,"פגישה E: 4-confirm momentum: new HOD, not stretched, positive flow, EMA trend; stop=pct10; exit=tp20; buy at close"
+318,B318 E_MOMO_PC10_TIGHT_HOD,"פגישה E: holding 10%+ over prev close, tight 3 bars, then a new HOD; 2.5R; stop=low3; exit=R25; buy at close"
+319,B319 E_VOTE3,פגישה E: vote: >= 3 of 5 families agree (candle / money flow / level / momentum / volume); stop=low3; exit=R2; buy at close
+320,B320 E_VOTE4,פגישה E: vote: >= 4 of 5 families agree; stop=low3; exit=R2; buy at close
+321,B321 E_VOTE5,פגישה E: vote: all 5 families agree; 2.5R; stop=low3; exit=R25; buy at close
+322,B322 E_VOTE3_LT2,פגישה E: vote >= 3 on a stock under $2; 10/20; stop=pct10; exit=tp20; buy at close
+323,B323 E_VOTE3_AFTERNOON,פגישה E: vote >= 3 after 13:00 only; stop=low3; exit=R2; buy at close
+324,B324 E_PM_FLOW_VWAP_HL,"פגישה E: afternoon: buy-volume dominance, back at VWAP, higher low; stop VWAP; stop=vwap; exit=R2; buy at close"
+325,B325 E_PM_NEWHOD_UPVOL,פגישה E: afternoon new HOD with buy-volume dominance; exit at close < VWAP; stop=low3; exit=vwaptrail; buy at close
+326,B326 E_PM_BOTTOM_HAMMER_PC,"פגישה E: afternoon: bottom 30% of range, hammer, still 10%+ over prev close; 7/15; stop=pct7; exit=tp15; buy at close"
+327,B327 E_PMH_ENGULF_UPVOL,פגישה E: bullish engulfing retesting the premarket high with buy-volume dominance; 2.5R; stop=low3; exit=R25; buy at close
+328,B328 E_FIB618_CMFX_LT5,פגישה E: 61.8% retracement + money flow turning positive + price < $5; stop=low3; exit=R2; buy at close
+329,B329 E_ORH_UPVOL_NOTSTRETCH,"פגישה E: opening-range breakout with buy volume, not stretched over VWAP; stop OR low; +15%; stop=orl; exit=tp15; buy at close"
+330,B330 E_RSI_LOW_ENGULF_VOL_LOD,פגישה E: 4-confirm: oversold RSI + engulfing + 2x volume near LOD; stop=low3; exit=R25; buy at close
+331,B331 E_GAP15_EARLY_FLOW_PMH,"פגישה E: 4-confirm: gap 15%+, before 10:30, positive flow, above PMH; 5% trailing exit; stop=low3; exit=trail5; buy at close"
+332,B332 E_STREAK3_UPVOL_NOTSTRETCH,"פגישה E: 3 green bars + buy volume + not stretched; ATR stop, chandelier exit; stop=atr2; exit=chand; buy at close"
+333,B333 E_HL_MFI_PCSUP,פגישה E: higher low + MFI hook at prev-close support; 7/15; stop=pct7; exit=tp15; buy at close
