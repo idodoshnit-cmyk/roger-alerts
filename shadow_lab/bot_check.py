@@ -47,7 +47,9 @@ if session and "--now" not in sys.argv:
             except Exception: pass
         lt = pd.to_datetime(pd.Series(last), utc=True).dt.tz_convert(ET)
         fresh = (lt >= now - pd.Timedelta(minutes=25)).mean() if len(lt) else 0
-        add("bars_fresh_share", fresh > 0.5 or hm > "16:00", f"{fresh:.0%} of {len(lt)} tickers have a bar in the last 25 min")
+        newest = lt.max() if len(lt) else None  # feed alive = newest bar recent; thin names may not trade for 30+ min midday
+        add("bars_feed_alive", (newest is not None and newest >= now - pd.Timedelta(minutes=15) and fresh > 0.15) or hm > "16:00",
+            f"newest bar {newest:%H:%M}, {fresh:.0%} of {len(lt)} tickers have a bar in the last 25 min" if newest is not None else "no bars")
 # 3 trade sanity
 bar_cache = {}
 def bars(tk):
