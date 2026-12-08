@@ -1,5 +1,5 @@
 date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
-2026-12-08,B33 ORB5,own,own,0,2,1,50.0,-0.945,-1.89,4,1,CHGA SMX
+2026-12-08,B33 ORB5,own,own,0,2,1,50.0,-1.255,-2.51,4,1,CHGA SMX
 2026-12-08,B34 ORB15,own,own,0,2,0,0.0,-6.17,-12.34,7,0,HNRG ONCO
 2026-12-08,B35 ORB30,own,own,0,2,0,0.0,-9.475,-18.95,7,0,SMX DBI
 2026-12-08,B36 GAPGO,own,own,0,0,0,,,0.0,0,0,
