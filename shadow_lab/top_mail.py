@@ -47,7 +47,12 @@ for tk, g in t.groupby("ticker", sort=False):
         lines.append(f"• {x.bot}: סטופ ${float(x.stop):.4f} ({(float(x.stop) / e - 1) * 100:+.0f}%) | יעד {tg}")
     lines += ["אם לא נגע בסטופ או ביעד: למכור לפני הסגירה (22:55 ישראל).", "", "זה תרגול, לא ייעוץ השקעות"]
     if os.environ.get("TOPMAIL_DRY"): print("DRY", title, "\n" + "\n".join(lines)); continue
-    r = subprocess.run(["curl", "-s", "-o", "/dev/null", "-w", "%{http_code}", "-X", "POST",
+    payload = json.dumps({"ref": "main", "inputs": {"title": title, "body": "\n".join(lines)}})
+    if os.environ.get("TOPMAIL_GH"):  # manual bridge from George's session (gh CLI)
+        g2 = subprocess.run(["gh", "api", "-X", "POST", f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/workflows/dipch_email.yml/dispatches", "--input", "-"],
+                            input=payload, capture_output=True, text=True)
+        r = type("R", (), {"stdout": "204" if g2.returncode == 0 else g2.stderr[:80]})()
+    else: r = subprocess.run(["curl", "-s", "-o", "/dev/null", "-w", "%{http_code}", "-X", "POST",
                         "-H", "Authorization: Bearer " + os.environ.get("DISPATCH_TOKEN", ""), "-H", "Accept: application/vnd.github+json",
                         f"https://api.github.com/repos/{os.environ.get('GITHUB_REPOSITORY', '')}/actions/workflows/dipch_email.yml/dispatches",
                         "-d", json.dumps({"ref": "main", "inputs": {"title": title, "body": "\n".join(lines)}})], capture_output=True, text=True)
