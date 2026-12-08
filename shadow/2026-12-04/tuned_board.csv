@@ -9,3 +9,5 @@ date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
 2026-12-04,B341 T173_PERSONAL,own,own,0,0,0,,,0.0,0,0,
 2026-12-04,B342 T328_PERSONAL,own,own,0,0,0,,,0.0,0,0,
 2026-12-04,B343 T283_PERSONAL,own,own,0,0,0,,,0.0,0,0,
+2026-12-04,B344 T124_PERSONAL,own,own,0,1,1,100.0,29.8,29.8,1,0,ELPW
+2026-12-04,B345 T45_PERSONAL,own,own,0,0,0,,,0.0,0,0,
