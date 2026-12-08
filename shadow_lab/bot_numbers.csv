@@ -258,3 +258,28 @@ num,code,name_he
 256,B256 B_ROGERLIKE_CHANDELIER,"פגישה B: first 5m close above VWAP that is a new HOD after 09:45 with volume >= 1.5x avg6 (momentum entry), stop 10%, chandelier exit 3 x ATR14"
 257,B257 B_GAP_RATIO_STRONG,פגישה B: at 10:00: close / open >= 1 + gap/2 (stock gains at least half its gap again after the open) and close above VWAP: buy at 10:00; stop = VWAP (cap 10%); 2R
 258,B258 B_PM_RS_HOLD,פגישה B: at 10:00: the 09:30-10:00 low never went below the premarket high (pre-market breakout held) and close > PMH x 1.02: buy at 10:00; stop = PMH; 2R
+259,B259 C_CMF_CROSS,פגישה C: single: Chaikin money flow(20) crosses above +0.05 on a green bar; stop=low3; buy at close; 2R
+260,B260 C_MFI_HOOK,פגישה C: single: money flow index(14) was < 20 within 3 bars and hooks above 25; stop=low3; buy at close; 2R
+261,B261 C_OBV_DIV,"פגישה C: single: new 10-bar low in price while OBV is higher than 10 bars ago (bullish divergence), green bar; stop=low3; buy at close; 2R"
+262,B262 C_AD_LEADS,פגישה C: single: accumulation/distribution line at a new day high while price is still > 2% under HOD; stop=low3; buy at close; 2R
+263,B263 C_UPVOL_BURST,פגישה C: single order-flow theme: 65%+ of last-6-bar volume on green bars + 2x volume + close in top quarter; stop=low3; buy at close; 2R
+264,B264 C_SQUEEZE_EXPAND,"פגישה C: single: volatility regime: ATR contracted < 70% of the opening ATR, then a 2x range expansion bar up; stop=low3; buy at close; 2R"
+265,B265 C_GAP_BREAKAWAY,"פגישה C: single: breakaway gap (opened above the premarket high, gap >= 10%); first retest of PMH holding; stop 1% under PMH; stop=pmh; buy at close; 2R"
+266,B266 C_GAP_EXHAUST_REV,"פגישה C: single: exhaustion gap (gap >= 30%, red first bar), oversold RSI and a hammer-like bar; stop=low3; buy at close; 2R"
+267,B267 C_FIB618,פגישה C: single: green bar at the 61.8% retracement (+-5%) of the morning move (move >= 8%); stop=low3; buy at close; 2R
+268,B268 C_FAILED_BD,פגישה C: single: within 3 bars price broke the prior 12-bar low and is back above it (bear trap); stop=low3; buy at close; 2R
+269,B269 M2_VWAP_HAMMER_VOL,פגישה C: 3-confirm: hammer at VWAP with 2x volume; stop=low3; buy at close; 2R
+270,B270 M2_FIB_CMF,פגישה C: 2-confirm: green bar in the 38-62% retracement zone with positive money flow; stop=low3; buy at close; 2R
+271,B271 M3_PMH_UPVOL_EMA,פגישה C: 3-confirm: above premarket high + buy volume dominance + EMA9>EMA20 trend; stop=low3; buy at close; 2R
+272,B272 M3_DIPCH_ORDERFLOW,פגישה C: 3-confirm: DIPCH-type cheap stock in the bottom 30% of its range with money flow turning positive (any time); stop=low3; buy at close; 2R
+273,B273 M3_HL_AD_VWAP,פגישה C: 3-confirm: higher low + rising A/D line + back above VWAP; stop=low3; buy at close; 2R
+274,B274 M4_GAP15_VWAP_VOL_TOP,"פגישה C: 4-confirm: gap 15%+, above VWAP, 2x volume, close in the top quarter; stop = VWAP; stop=vwap; buy at close; 2R"
+275,B275 M4_FAILBD_ENGULF_VOL_MFI,פגישה C: 4-confirm: bear trap + bullish engulfing + 2x volume + MFI hook; stop=low3; buy at close; 2R
+276,B276 M3_SQUEEZE_PMH_EARLY,"פגישה C: 3-confirm: contracted volatility, above PMH, breaks to a new HOD; stop=low3; buy at close; 2R"
+277,B277 M2_RSI_MID_UPVOL,פגישה C: 2-confirm: RSI(14) crosses up through 50 with buy volume dominance; stop=low3; buy at close; 2R
+278,B278 M3_PULLBACK_FIB_HAMMER,"פגישה C: 3-confirm: >= 6 bars since HOD, in the 38-62% zone, hammer-like bar; stop=low3; buy at close; 2R"
+279,B279 M4_BELOW1SD_OBV_HAMMER_LT2,פגישה C: 4-confirm: cheap stock below VWAP-1sd with OBV divergence and a hammer; stop=low3; buy at close; 2R
+280,B280 M3_MIDDAY_HOD_VOL,פגישה C: 3-confirm: 11:00-14:00 new high of day on 2x volume; stop=low3; buy at close; 2R
+281,B281 M3_EARLY_PC10_CMF,"פגישה C: 3-confirm: before 10:30, holding 10%+ above the previous close, positive money flow; stop=low3; buy at close; 2R"
+282,B282 M4_PRICE5_EMA_VWAP_UPVOL,"פגישה C: 4-confirm: $5+ stock, EMA trend, pulled back near VWAP, buy volume dominance; stop=low3; buy at close; 2R"
+283,B283 M2_GAPBREAKAWAY_HL,פגישה C: 2-confirm: breakaway gap stock making a higher low; stop=low3; buy at close; 2R
