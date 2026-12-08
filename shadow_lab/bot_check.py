@@ -79,7 +79,8 @@ for fam in FAM:
     wrong = ((side == "L") & ((s >= e) | (g <= e))) | ((side == "S") & ((s <= e) | (g >= e)))
     if wrong.any(): probs.append(f"stop/target wrong side {t[wrong].bot.tolist()[:5]}")
     r = pd.to_numeric(t.result_pct)
-    badx = ((t.exit == "stop") & (r > 0)) | ((t.exit == "target") & (r <= 0))
+    # a target hit nets >= -fee (tiny 2R targets can net 0 after the 0.2% fee); trailing/break-even stops (guide/batch exit flags) may end >0
+    badx = ((t.exit == "target") & (r < -0.25)) | ((t.exit == "stop") & (r > 0.25) & (fam in ("strat", "combo", "candle")))
     if badx.any(): probs.append(f"result vs exit {t[badx].bot.tolist()[:5]}")
     if not eod and (t.exit.astype(str) == "open").sum() and hm < "09:35": probs.append("open before session")
     if eod and (t.exit.astype(str) == "open").any(): probs.append(f"still open after close {t[t.exit == 'open'].bot.tolist()[:5]}")
