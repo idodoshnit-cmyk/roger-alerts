@@ -57,8 +57,11 @@ run_family(C.signals_candles, C.CANDLES, lambda n: 2, "candle_trades.csv", "cand
 # PRE-OPEN BATCH BOTS 209+ (user 12-08; Hans batch_NNN.py modules VERBATIM, md5s in shadow/specs/preopen_batches_1208.md):
 # every batch_<digits>.py next to this file is loaded; same interface as candles; max 2/day; one combined batch_trades.csv / batch_board.csv
 import importlib, re as _re
-_mods = [importlib.import_module(os.path.basename(p)[:-3]) for p in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "batch_*.py")))
-         if _re.fullmatch(r"batch_\d+\.py", os.path.basename(p))]
+_mods = []
+for _p in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "batch_*.py"))):
+    if not _re.fullmatch(r"batch_\d+\.py", os.path.basename(_p)): continue
+    try: _mods.append(importlib.import_module(os.path.basename(_p)[:-3]))
+    except Exception as ex: print("BATCH IMPORT FAILED", os.path.basename(_p), ex)  # one broken batch never stops the others
 if _mods:
     _BT = {k: v for m in _mods for k, v in m.BOTS.items()}
     def _bsig(tk, b, pc, av, now):
