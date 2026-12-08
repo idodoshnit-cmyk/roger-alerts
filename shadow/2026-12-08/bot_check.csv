@@ -598,3 +598,24 @@ check_et,item,status,detail
 2026-12-08T14:41,trades_candle,OK,32 taken; 
 2026-12-08T14:41,trades_batch,OK,161 taken; 
 2026-12-08T14:41,dipch_emails,OK,bot44 taken ['STEM'] sent ['STEM']
+2026-12-08T14:51,board_rows_strat,OK,12/12
+2026-12-08T14:51,board_rows_combo,OK,101/101
+2026-12-08T14:51,board_rows_guide,OK,38/38
+2026-12-08T14:51,board_rows_candle,OK,25/25
+2026-12-08T14:51,board_rows_batch,OK,125/125
+2026-12-08T14:51,board_unknown_bots,OK,[]
+2026-12-08T14:51,roger_shadow_live(heartbeat),OK,1 min
+2026-12-08T14:51,collector(quotes.csv),OK,0 min
+2026-12-08T14:51,fresh_strat_trades,OK,0 min
+2026-12-08T14:51,fresh_combo_trades,OK,0 min
+2026-12-08T14:51,fresh_guide_trades,OK,0 min
+2026-12-08T14:51,fresh_candle_trades,OK,0 min
+2026-12-08T14:51,fresh_batch_trades,OK,0 min
+2026-12-08T14:51,bars_files,OK,156
+2026-12-08T14:51,bars_feed_alive,OK,"newest bar 14:51, 42% of 156 tickers have a bar in the last 25 min"
+2026-12-08T14:51,trades_strat,OK,17 taken; 
+2026-12-08T14:51,trades_combo,OK,110 taken; 
+2026-12-08T14:51,trades_guide,OK,61 taken; 
+2026-12-08T14:51,trades_candle,OK,33 taken; 
+2026-12-08T14:51,trades_batch,OK,165 taken; 
+2026-12-08T14:51,dipch_emails,OK,bot44 taken ['STEM'] sent ['STEM']
