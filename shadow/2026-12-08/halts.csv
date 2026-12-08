@@ -54,3 +54,15 @@ first_seen_utc,symbol,name,market,reason,halt_date,halt_time,pause_price,resume_
 2026-12-08T15:05:50Z,MYND,"Mynd.ai, Inc. American Depositary Shares, each representing seventy-five (75) Class A Ordinary Shares",AMEX,M,12/08/2026,10:00:50.970,,,,
 2026-12-08T15:05:50Z,FVN,Future Vision Acquisition OS,NASDAQ,LUDP,12/08/2026,09:57:51.483,,12/08/2026,09:57:51,10:02:51
 2026-12-08T15:05:50Z,COSM,Cosmos Health Inc. Cs,NASDAQ,LUDP,12/08/2026,09:54:04.690,,12/08/2026,09:54:04,10:04:05
+2026-12-08T15:10:52Z,GOVX,"GeoVax Labs, Inc. Cmn Stk",NASDAQ,LUDP,12/08/2026,10:10:26.646,,12/08/2026,10:10:26,
+2026-12-08T15:10:52Z,BLIV,BeLive Holdings Ordinary Share,NASDAQ,LUDP,12/08/2026,10:09:42.233,,12/08/2026,10:09:42,
+2026-12-08T15:10:52Z,CIGL,Concorde International Cl A OS,NASDAQ,LUDP,12/08/2026,10:09:37.480,,12/08/2026,10:09:37,
+2026-12-08T15:10:52Z,MYND,"Mynd.ai, Inc. American Depositary Shares, each representing seventy-five (75) Class A Ordinary Shares",AMEX,M,12/08/2026,10:06:59.263,,,,
+2026-12-08T15:10:52Z,MANU,Manchester United Ltd. Class A Ordinary Shares,NYSE,M,12/08/2026,10:06:43.010,,,,
+2026-12-08T15:10:52Z,FVN,Future Vision Acquisition OS,NASDAQ,LUDP,12/08/2026,10:06:18.566,,12/08/2026,10:06:18,
+2026-12-08T15:10:52Z,MYND,"Mynd.ai, Inc. American Depositary Shares, each representing seventy-five (75) Class A Ordinary Shares",AMEX,M,12/08/2026,10:00:50.970,,12/08/2026,10:05:50,10:05:50
+2026-12-08T15:15:54Z,GOVX,"GeoVax Labs, Inc. Cmn Stk",NASDAQ,LUDP,12/08/2026,10:10:26.646,,12/08/2026,10:10:26,10:15:26
+2026-12-08T15:15:54Z,CIGL,Concorde International Cl A OS,NASDAQ,LUDP,12/08/2026,10:09:37.480,,12/08/2026,10:09:37,10:14:37
+2026-12-08T15:15:54Z,MYND,"Mynd.ai, Inc. American Depositary Shares, each representing seventy-five (75) Class A Ordinary Shares",AMEX,M,12/08/2026,10:06:59.263,,12/08/2026,10:11:59,10:11:59
+2026-12-08T15:15:54Z,MANU,Manchester United Ltd. Class A Ordinary Shares,NYSE,M,12/08/2026,10:06:43.010,,12/08/2026,10:12:04,10:12:04
+2026-12-08T15:15:54Z,FVN,Future Vision Acquisition OS,NASDAQ,LUDP,12/08/2026,10:06:18.566,,12/08/2026,10:06:18,10:11:18
