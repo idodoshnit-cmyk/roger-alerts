@@ -3,3 +3,16 @@ check_et,item,status,detail
 2026-12-08T09:37,roger_shadow_live(candidates),FAIL,1000000000 min
 2026-12-08T09:37,collector(quotes.csv),OK,0 min
 2026-12-08T09:37,bars_files,OK,101
+2026-12-08T09:47,board_rows_strat,OK,12/12
+2026-12-08T09:47,board_rows_combo,OK,101/101
+2026-12-08T09:47,board_rows_guide,OK,38/38
+2026-12-08T09:47,board_rows_candle,OK,25/25
+2026-12-08T09:47,board_rows_batch,OK,125/125
+2026-12-08T09:47,board_unknown_bots,OK,[]
+2026-12-08T09:47,roger_shadow_live(heartbeat),OK,2 min
+2026-12-08T09:47,collector(quotes.csv),OK,0 min
+2026-12-08T09:47,bars_files,OK,105
+2026-12-08T09:47,bars_fresh_share,OK,100% of 105 tickers have a bar in the last 25 min
+2026-12-08T09:47,trades_strat,OK,5 taken; 
+2026-12-08T09:47,trades_combo,OK,16 taken; 
+2026-12-08T09:47,trades_batch,OK,4 taken; 
