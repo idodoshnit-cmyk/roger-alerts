@@ -1,0 +1,11 @@
+date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
+2026-12-07,B334 T314_PERSONAL,own,own,0,0,0,,,0.0,0,0,
+2026-12-07,B335 T253_PERSONAL,own,own,0,0,0,,,0.0,0,0,
+2026-12-07,B336 T230_PERSONAL,own,own,0,1,0,0.0,-7.2,-7.2,2,0,POAS
+2026-12-07,B337 T166_PERSONAL,own,own,0,0,0,,,0.0,0,0,
+2026-12-07,B338 T172_PERSONAL,own,own,0,1,0,0.0,-5.2,-5.2,3,0,BIAF
+2026-12-07,B339 T186_PERSONAL,own,own,0,0,0,,,0.0,0,0,
+2026-12-07,B340 T196_PERSONAL,own,own,0,0,0,,,0.0,0,0,
+2026-12-07,B341 T173_PERSONAL,own,own,0,1,0,0.0,-1.47,-1.47,4,0,JEM
+2026-12-07,B342 T328_PERSONAL,own,own,0,1,1,100.0,19.8,19.8,3,0,ICCM
+2026-12-07,B343 T283_PERSONAL,own,own,0,0,0,,,0.0,0,0,
