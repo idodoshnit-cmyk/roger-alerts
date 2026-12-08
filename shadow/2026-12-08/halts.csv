@@ -112,3 +112,4 @@ first_seen_utc,symbol,name,market,reason,halt_date,halt_time,pause_price,resume_
 2026-12-08T16:51:39Z,RPGL,Rep Pwr Grp Ltd Ord A,NASDAQ,LUDP,12/08/2026,11:42:16.766,,12/08/2026,11:42:16,11:47:16
 2026-12-08T16:56:41Z,RPGL,Rep Pwr Grp Ltd Ord A,NASDAQ,LUDP,12/08/2026,11:50:26.876,,12/08/2026,11:50:26,11:55:26
 2026-12-08T16:56:41Z,FRSX,Foresight Autonomous Holdings,NASDAQ,LUDP,12/08/2026,11:49:02.593,,12/08/2026,11:49:02,11:54:02
+2026-12-08T17:06:48Z,BTCK,7RCC Spot Bitcoin and Carbon Credit Futures ETF,NYSE Arca,M,12/08/2026,12:05:30.306,,,,
