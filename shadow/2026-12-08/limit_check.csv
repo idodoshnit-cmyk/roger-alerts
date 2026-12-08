@@ -1,0 +1,2 @@
+date,ticker,email_et,email_price,issue,market_entry,market_slip_pct,market_result_pct,market_exit,market_exit_et,fill_filled,fill_fill_et,fill_result_pct,fill_exit,fill_exit_et,strict_filled,strict_fill_et,strict_result_pct,strict_exit,strict_exit_et,error
+2026-12-08,DBI,10:15:05,4.97,401,4.97,-0.0,-10.2,stop,11:38,True,10:16,-10.2,stop,11:38,True,10:17,-10.2,stop,11:38,
