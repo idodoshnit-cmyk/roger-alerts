@@ -1,0 +1,1 @@
+09:37 ET bot_check: 3/4 OK | FAIL: roger_shadow_live(candidates): 1000000000 min
