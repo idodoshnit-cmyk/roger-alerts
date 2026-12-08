@@ -16,6 +16,7 @@ meta = pd.read_csv(os.path.join(W, "strat_meta.csv")).set_index("ticker")
 def load(f):
     b = pd.read_csv(f, index_col=0); b = b[pd.to_numeric(b.Close, errors="coerce").notna()].astype(float)
     b.index = pd.to_datetime(b.index, utc=True).tz_convert("America/New_York"); return b[b.index.strftime("%Y-%m-%d") == day]
+SIG, BARS = {}, {}
 def run_family(sigfn, TABLE, maxday, tr_name, bd_name):
     rows = []
     for f in sorted(glob.glob(os.path.join(W, "bars", "*.csv"))):
@@ -25,6 +26,7 @@ def run_family(sigfn, TABLE, maxday, tr_name, bd_name):
             S = sigfn(tk, b, meta.prev_close.get(tk, np.nan), meta.avg_vol20.get(tk, np.nan), now)
         except Exception as ex:
             print("skip", tk, ex); continue
+        SIG.setdefault(tk, {}).update(S or {}); BARS[tk] = b  # 12-08: kept for the tuned clones (outputs unchanged)
         if not S: continue
         r = b[(b.index.hour * 60 + b.index.minute >= 570) & (b.index.hour < 16)]; r = r[r.index + pd.Timedelta(minutes=5) <= now]
         o, h, l, c = [r[k].values.astype(float) for k in ["Open", "High", "Low", "Close"]]; T5 = [t.strftime("%H:%M") for t in r.index]
@@ -71,3 +73,40 @@ if _mods:
             except Exception as ex: print("skip", m.__name__, tk, ex)
         return out
     run_family(_bsig, _BT, lambda n: 2, "batch_trades.csv", "batch_board.csv")
+
+# TUNED PERSONAL CLONES 334+ (user 12-08 20:14Z; Hans spec shadow/specs/tuned_clones_334.md, csv md5 2fc44c01): base signal unchanged,
+# kept if entry_time <= t_end, entry < price_max, daily gap (09:30 open / prev_close - 1) >= gap_min, first `cap` per day in time order;
+# stop/target = pct from entry (empty tp = hold to the close), no own-exit flags, 0.2% fee. -> tuned_trades.csv / tuned_board.csv
+_tc = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tuned_clones_334.csv")
+if os.path.exists(_tc):
+    TC = pd.read_csv(_tc); TT = {int(r.num): (r.name, int(r.base)) for r in TC.itertuples()}; rows = []
+    for r in TC.itertuples():
+        for tk, S in SIG.items():
+            if int(r.base) not in S: continue
+            b = BARS[tk]; te, e = S[int(r.base)][0], float(S[int(r.base)][1])
+            pc = meta.prev_close.get(tk, np.nan); op = b[b.index.strftime("%H:%M") == "09:30"].Open
+            gap = float(op.iloc[0]) / pc - 1 if len(op) and pc == pc and pc > 0 else np.nan
+            if not (te <= r.t_end and e < r.price_max and gap == gap and gap >= r.gap_min): continue
+            rr = b[(b.index.hour * 60 + b.index.minute >= 570) & (b.index.hour < 16)]; rr = rr[rr.index + pd.Timedelta(minutes=5) <= now]
+            o, h, l, c = [rr[k].values.astype(float) for k in ["Open", "High", "Low", "Close"]]; T5 = [t.strftime("%H:%M") for t in rr.index]
+            if te not in T5: continue
+            st = e * (1 - r.stop_pct / 100); tg = e * (1 + r.tp_pct / 100) if r.tp_pct == r.tp_pct else np.nan
+            ret, ex_ = G.guide_walk(T5, o, h, l, c, T5.index(te), e, st, tg, None)
+            if ret is None: continue
+            done = (T5 and T5[-1] >= "15:50") or over
+            if ex_ == "close" and not done: ex_ = "open"
+            rows.append({"bot": f"{r.num} {r.name}", "num": int(r.num), "ticker": tk, "entry_time": te, "entry": round(e, 6), "stop": round(st, 6),
+                         "target": round(tg, 6) if tg == tg else "", "result_pct": round((ret - FEE) * 100, 2), "exit": ex_})
+    Tr = pd.DataFrame(rows, columns=["bot", "num", "ticker", "entry_time", "entry", "stop", "target", "result_pct", "exit"]).sort_values(["entry_time", "ticker"])
+    Tr["taken"] = (Tr.groupby("bot").cumcount() < Tr.num.map(dict(zip(TC.num, TC.cap)))).astype(int) if len(Tr) else []
+    Tr.to_csv(os.path.join(W, "tuned_trades.csv"), index=False); board = []
+    for n0, (nm, _) in TT.items():
+        g = Tr[(Tr.num == n0) & (Tr.taken == 1)]; n = len(g); w = int((g.result_pct > 0).sum())
+        board.append({"date": day, "brain": f"B{n0} {nm}", "stop": "own", "tp": "own", "delay": 0, "n": n, "wins": w,
+                      "win_pct": round(100 * w / n, 1) if n else "", "avg_pct": round(g.result_pct.mean(), 3) if n else "",
+                      "sum_pct": round(g.result_pct.sum(), 2), "signals_all": int((Tr.num == n0).sum()) if len(Tr) else 0,
+                      "open": int((g.exit == "open").sum()), "tickers": " ".join(g.ticker)})
+    pd.DataFrame(board).to_csv(os.path.join(W, "tuned_board.csv"), index=False)
+    if LIVE:
+        for fn in ("tuned_trades.csv", "tuned_board.csv"): shutil.copy(os.path.join(W, fn), os.path.join(D, fn))
+    print("tuned", len(Tr), "rows,", int(Tr.taken.sum()) if len(Tr) else 0, "taken")
