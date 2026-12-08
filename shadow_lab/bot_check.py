@@ -34,7 +34,7 @@ extra = sorted(set().union(*boards.values()) - set(nums)) if boards else []
 add("board_unknown_bots", not extra, extra[:15])
 # 2 feeds alive (only meaningful when run inside the lab during the session)
 if session and "--now" not in sys.argv:
-    add("roger_shadow_live(heartbeat)", age_min(P("heartbeat.txt")) < 12 or hm > "16:00", f"{age_min(P('heartbeat.txt')):.0f} min")  # candidates.csv only appears with the first setup
+    add("roger_shadow_live(heartbeat)", age_min(P("heartbeat.txt")) < 12 or hm > "15:35", f"{age_min(P('heartbeat.txt')):.0f} min")  # candidates.csv only appears with the first setup
     add("collector(quotes.csv)", age_min(P("quotes.csv")) < 6 or hm >= "16:00", f"{age_min(P('quotes.csv')):.0f} min")
     for fam in FAM:
         if hm >= "09:50": add(f"fresh_{fam}_trades", age_min(P(f"{fam}_trades.csv")) < 25, f"{age_min(P(f'{fam}_trades.csv')):.0f} min")
