@@ -304,3 +304,24 @@ check_et,item,status,detail
 2026-12-08T12:09,trades_candle,OK,21 taken; 
 2026-12-08T12:09,trades_batch,OK,113 taken; 
 2026-12-08T12:09,dipch_emails,OK,bot44 taken ['STEM'] sent ['STEM']
+2026-12-08T12:19,board_rows_strat,OK,12/12
+2026-12-08T12:19,board_rows_combo,OK,101/101
+2026-12-08T12:19,board_rows_guide,OK,38/38
+2026-12-08T12:19,board_rows_candle,OK,25/25
+2026-12-08T12:19,board_rows_batch,OK,125/125
+2026-12-08T12:19,board_unknown_bots,OK,[]
+2026-12-08T12:19,roger_shadow_live(heartbeat),OK,4 min
+2026-12-08T12:19,collector(quotes.csv),OK,0 min
+2026-12-08T12:19,fresh_strat_trades,OK,0 min
+2026-12-08T12:19,fresh_combo_trades,OK,0 min
+2026-12-08T12:19,fresh_guide_trades,OK,0 min
+2026-12-08T12:19,fresh_candle_trades,OK,0 min
+2026-12-08T12:19,fresh_batch_trades,OK,0 min
+2026-12-08T12:19,bars_files,OK,141
+2026-12-08T12:19,bars_fresh_share,OK,96% of 141 tickers have a bar in the last 25 min
+2026-12-08T12:19,trades_strat,OK,16 taken; 
+2026-12-08T12:19,trades_combo,OK,99 taken; 
+2026-12-08T12:19,trades_guide,FAIL,50 taken; result vs exit ['148 RASCHKE_TURTLESOUP']
+2026-12-08T12:19,trades_candle,OK,25 taken; 
+2026-12-08T12:19,trades_batch,OK,121 taken; 
+2026-12-08T12:19,dipch_emails,OK,bot44 taken ['STEM'] sent ['STEM']

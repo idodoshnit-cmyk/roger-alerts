@@ -1,1 +1,1 @@
-12:09 ET bot_check: 21/21 OK
+12:19 ET bot_check: 20/21 OK | FAIL: trades_guide: 50 taken; result vs exit ['148 RASCHKE_TURTLESOUP']
