@@ -1,10 +1,10 @@
 date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
-2026-12-08,B209 A_PMH_RETEST,own,own,0,0,0,,,0.0,0,0,
+2026-12-08,B209 A_PMH_RETEST,own,own,0,1,1,100.0,6.29,6.29,1,1,NTHI
 2026-12-08,B210 A_PML_RECLAIM,own,own,0,0,0,,,0.0,0,0,
-2026-12-08,B211 A_PM_MID_HOLD,own,own,0,1,0,0.0,-4.23,-4.23,1,0,JLHL
+2026-12-08,B211 A_PM_MID_HOLD,own,own,0,2,1,50.0,-1.955,-3.91,3,1,JLHL EPRX
 2026-12-08,B212 A_GAP_FULLFILL_REV,own,own,0,0,0,,,0.0,0,0,
-2026-12-08,B213 A_OPEN_FLUSH_RECOVER,own,own,0,0,0,,,0.0,0,0,
-2026-12-08,B214 A_FIRSTBAR_INSIDE_BO,own,own,0,1,0,0.0,-6.01,-6.01,1,1,DBI
+2026-12-08,B213 A_OPEN_FLUSH_RECOVER,own,own,0,1,0,0.0,-3.18,-3.18,1,1,CHGA
+2026-12-08,B214 A_FIRSTBAR_INSIDE_BO,own,own,0,1,0,0.0,-2.76,-2.76,1,1,DBI
 2026-12-08,B215 A_NR4_BO,own,own,0,0,0,,,0.0,0,0,
 2026-12-08,B216 A_NR7_BO,own,own,0,0,0,,,0.0,0,0,
 2026-12-08,B217 A_TRIPLE_INSIDE_BO,own,own,0,0,0,,,0.0,0,0,
@@ -18,7 +18,7 @@ date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
 2026-12-08,B225 A_DOUBLE_BOTTOM_W,own,own,0,0,0,,,0.0,0,0,
 2026-12-08,B226 A_INV_HEAD_SHOULDERS,own,own,0,0,0,,,0.0,0,0,
 2026-12-08,B227 A_CUP_HANDLE,own,own,0,0,0,,,0.0,0,0,
-2026-12-08,B228 A_ROUND_RECLAIM,own,own,0,2,0,0.0,-3.525,-7.05,3,0,BIAF JLHL
+2026-12-08,B228 A_ROUND_RECLAIM,own,own,0,2,0,0.0,-3.525,-7.05,5,0,BIAF JLHL
 2026-12-08,B229 A_ROUND_BREAK_VOL,own,own,0,0,0,,,0.0,0,0,
 2026-12-08,B230 A_PM_DIP_ABOVE_PC,own,own,0,0,0,,,0.0,0,0,
 2026-12-08,B231 A_STRONG_1500,own,own,0,0,0,,,0.0,0,0,
@@ -52,12 +52,12 @@ date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
 2026-12-08,B259 C_CMF_CROSS,own,own,0,0,0,,,0.0,0,0,
 2026-12-08,B260 C_MFI_HOOK,own,own,0,0,0,,,0.0,0,0,
 2026-12-08,B261 C_OBV_DIV,own,own,0,0,0,,,0.0,0,0,
-2026-12-08,B262 C_AD_LEADS,own,own,0,0,0,,,0.0,0,0,
+2026-12-08,B262 C_AD_LEADS,own,own,0,2,0,0.0,-3.74,-7.48,4,1,CHGA USNA
 2026-12-08,B263 C_UPVOL_BURST,own,own,0,0,0,,,0.0,0,0,
 2026-12-08,B264 C_SQUEEZE_EXPAND,own,own,0,0,0,,,0.0,0,0,
 2026-12-08,B265 C_GAP_BREAKAWAY,own,own,0,0,0,,,0.0,0,0,
 2026-12-08,B266 C_GAP_EXHAUST_REV,own,own,0,0,0,,,0.0,0,0,
-2026-12-08,B267 C_FIB618,own,own,0,0,0,,,0.0,0,0,
+2026-12-08,B267 C_FIB618,own,own,0,1,1,100.0,0.32,0.32,1,1,EPRX
 2026-12-08,B268 C_FAILED_BD,own,own,0,0,0,,,0.0,0,0,
 2026-12-08,B269 M2_VWAP_HAMMER_VOL,own,own,0,0,0,,,0.0,0,0,
 2026-12-08,B270 M2_FIB_CMF,own,own,0,0,0,,,0.0,0,0,
@@ -109,7 +109,7 @@ date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
 2026-12-08,B316 E_MOMO_NOCHASE_VOL,own,own,0,0,0,,,0.0,0,0,
 2026-12-08,B317 E_MOMO_NOCHASE_FLOW_EMA,own,own,0,0,0,,,0.0,0,0,
 2026-12-08,B318 E_MOMO_PC10_TIGHT_HOD,own,own,0,0,0,,,0.0,0,0,
-2026-12-08,B319 E_VOTE3,own,own,0,0,0,,,0.0,0,0,
+2026-12-08,B319 E_VOTE3,own,own,0,1,0,0.0,-2.88,-2.88,1,0,USNA
 2026-12-08,B320 E_VOTE4,own,own,0,0,0,,,0.0,0,0,
 2026-12-08,B321 E_VOTE5,own,own,0,0,0,,,0.0,0,0,
 2026-12-08,B322 E_VOTE3_LT2,own,own,0,0,0,,,0.0,0,0,
