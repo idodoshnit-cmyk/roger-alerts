@@ -72,3 +72,9 @@ first_seen_utc,symbol,name,market,reason,halt_date,halt_time,pause_price,resume_
 2026-12-08T15:25:59Z,AGXI,Ace Green Holdings Common Stk,NASDAQ,LUDP,12/08/2026,10:21:00.336,,12/08/2026,10:21:00,
 2026-12-08T15:25:59Z,MYND,"Mynd.ai, Inc. American Depositary Shares, each representing seventy-five (75) Class A Ordinary Shares",AMEX,M,12/08/2026,10:18:14.203,,12/08/2026,10:23:14,10:23:14
 2026-12-08T15:25:59Z,DRMA,Dermata Therapeutics Cs,NASDAQ,T3,12/08/2026,09:55:00.000,,12/08/2026,10:35:00,10:40:00
+2026-12-08T15:30:59Z,LANV,Lanvin Group Holdings Limited Ordinary Shares,NYSE,M,12/08/2026,10:29:10.623,,,,
+2026-12-08T15:30:59Z,RYDE,Ryde Group Ltd. Class A Ordinary Shares,AMEX,M,12/08/2026,10:26:24.716,,,,
+2026-12-08T15:36:01Z,FVN,Future Vision Acquisition OS,NASDAQ,LUDP,12/08/2026,10:32:16.830,,12/08/2026,10:32:16,
+2026-12-08T15:36:01Z,LANV,Lanvin Group Holdings Limited Ordinary Shares,NYSE,M,12/08/2026,10:29:10.623,,12/08/2026,10:34:17,10:34:17
+2026-12-08T15:36:01Z,RPGL,Rep Pwr Grp Ltd Ord A,NASDAQ,LUDP,12/08/2026,10:25:03.600,,12/08/2026,10:25:03,10:35:04
+2026-12-08T15:36:01Z,AGXI,Ace Green Holdings Common Stk,NASDAQ,LUDP,12/08/2026,10:21:00.336,,12/08/2026,10:21:00,10:32:51

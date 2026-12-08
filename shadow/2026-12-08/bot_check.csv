@@ -95,3 +95,23 @@ check_et,item,status,detail
 2026-12-08T10:28,trades_guide,OK,11 taken; 
 2026-12-08T10:28,trades_candle,OK,11 taken; 
 2026-12-08T10:28,trades_batch,OK,57 taken; 
+2026-12-08T10:38,board_rows_strat,OK,12/12
+2026-12-08T10:38,board_rows_combo,OK,101/101
+2026-12-08T10:38,board_rows_guide,OK,38/38
+2026-12-08T10:38,board_rows_candle,OK,25/25
+2026-12-08T10:38,board_rows_batch,OK,125/125
+2026-12-08T10:38,board_unknown_bots,OK,[]
+2026-12-08T10:38,roger_shadow_live(heartbeat),OK,3 min
+2026-12-08T10:38,collector(quotes.csv),OK,0 min
+2026-12-08T10:38,fresh_strat_trades,OK,0 min
+2026-12-08T10:38,fresh_combo_trades,OK,0 min
+2026-12-08T10:38,fresh_guide_trades,OK,0 min
+2026-12-08T10:38,fresh_candle_trades,OK,0 min
+2026-12-08T10:38,fresh_batch_trades,OK,0 min
+2026-12-08T10:38,bars_files,OK,128
+2026-12-08T10:38,bars_fresh_share,OK,98% of 128 tickers have a bar in the last 25 min
+2026-12-08T10:38,trades_strat,OK,14 taken; 
+2026-12-08T10:38,trades_combo,OK,80 taken; 
+2026-12-08T10:38,trades_guide,OK,13 taken; 
+2026-12-08T10:38,trades_candle,OK,12 taken; 
+2026-12-08T10:38,trades_batch,OK,74 taken; 
