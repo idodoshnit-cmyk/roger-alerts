@@ -48,3 +48,9 @@ first_seen_utc,symbol,name,market,reason,halt_date,halt_time,pause_price,resume_
 2026-12-08T14:55:17Z,FVN,Future Vision Acquisition OS,NASDAQ,LUDP,12/08/2026,09:47:24.650,,12/08/2026,09:47:24,09:52:24
 2026-12-08T14:55:17Z,RITR,Reitar Logtech Hldgs Ord A,NASDAQ,LUDP,12/08/2026,09:47:09.973,,12/08/2026,09:47:09,09:52:09
 2026-12-08T14:55:17Z,GSIW,Garden Stage Cl A Ord Sh,NASDAQ,LUDP,12/08/2026,09:42:08.066,,12/08/2026,09:42:08,09:52:08
+2026-12-08T15:00:47Z,FVN,Future Vision Acquisition OS,NASDAQ,LUDP,12/08/2026,09:57:51.483,,12/08/2026,09:57:51,
+2026-12-08T15:00:47Z,DRMA,Dermata Therapeutics Cs,NASDAQ,T1,12/08/2026,09:55:00.000,,,,
+2026-12-08T15:00:47Z,MYND,"Mynd.ai, Inc. American Depositary Shares, each representing seventy-five (75) Class A Ordinary Shares",AMEX,M,12/08/2026,09:50:15.733,,12/08/2026,09:55:15,09:55:15
+2026-12-08T15:05:50Z,MYND,"Mynd.ai, Inc. American Depositary Shares, each representing seventy-five (75) Class A Ordinary Shares",AMEX,M,12/08/2026,10:00:50.970,,,,
+2026-12-08T15:05:50Z,FVN,Future Vision Acquisition OS,NASDAQ,LUDP,12/08/2026,09:57:51.483,,12/08/2026,09:57:51,10:02:51
+2026-12-08T15:05:50Z,COSM,Cosmos Health Inc. Cs,NASDAQ,LUDP,12/08/2026,09:54:04.690,,12/08/2026,09:54:04,10:04:05
