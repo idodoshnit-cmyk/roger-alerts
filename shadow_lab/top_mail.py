@@ -1,0 +1,54 @@
+"""George 12-08 (user 15:49Z via coordinator, practice): live entry emails for the top-3 lab bots by LIVE closed trades since 12-01
+(meeting_tally 12-08: 145 PLAYBOOK_V2 +74%, 112 DIPCH_X_FIT +70%, 140 PM_DIP_X_FIT +63%; 138 skipped = same entries as 112 with a gap filter).
+Reads combo_trades.csv taken==1 rows (same rows as the lab board). One email per ticker (all chosen bots that took it, each with its own
+stop/target); never repeats a ticker already emailed today by bot 44 (dipch_sent.txt) or here (top_sent.txt). Waits 2 min after the
+entry bar opens so the signal bar is final (12-07 EXYN lesson). >20 min after entry = marked LATE with the current price. Sends via
+dipch_email.yml (issue that mentions the owner). Roger untouched. Usage: top_mail.py DAY_DIR (test hook: TOPMAIL_TEST_HM=minutes ET)"""
+import glob, json, os, subprocess, sys
+from datetime import datetime
+from zoneinfo import ZoneInfo
+import pandas as pd
+BOTS = ["145", "112", "140"]
+D = sys.argv[1].rstrip("/"); now = datetime.now(ZoneInfo("America/New_York"))
+hm = int(os.environ.get("TOPMAIL_TEST_HM", now.hour * 60 + now.minute))
+if not (575 <= hm < 950): sys.exit(0)  # 09:35-15:50 ET
+p = os.path.join(D, "combo_trades.csv")
+if not os.path.exists(p): sys.exit(0)
+t = pd.read_csv(p); t["num"] = t.bot.astype(str).str.extract(r"^(\d+)")[0]
+t = t[t.num.isin(BOTS) & (t.taken == 1) & (t.get("side", "L") != "S")].copy()
+mins = lambda s: int(s[:2]) * 60 + int(s[3:5])
+t = t[t.entry_time.astype(str).map(mins) + 2 <= hm]
+def bars_fetched_min(tk):  # ET minute when this ticker's bars were last fetched: the signal bar must have been final then
+    f = os.path.join(D, "strat_live", "bars", tk + ".csv")
+    if not os.path.exists(f): return 10 ** 6 if os.environ.get("TOPMAIL_TEST_HM") else -1
+    d = datetime.fromtimestamp(os.path.getmtime(f), ZoneInfo("America/New_York")); return d.hour * 60 + d.minute
+t = t[[bars_fetched_min(x.ticker) >= mins(str(x.entry_time)) + 2 for x in t.itertuples()]]
+sp = os.path.join(D, "top_sent.txt")
+sent = set(open(sp).read().split()) if os.path.exists(sp) else set()
+if os.path.exists(os.path.join(D, "dipch_sent.txt")): sent |= set(open(os.path.join(D, "dipch_sent.txt")).read().split())
+def last_price(tk):
+    for f in (os.path.join(D, "strat_live", "bars", tk + ".csv"), os.path.join(D, "bars", tk + ".csv")):
+        try: return float(pd.read_csv(f).Close.dropna().iloc[-1])
+        except Exception: pass
+    return None
+for tk, g in t.groupby("ticker", sort=False):
+    if tk in sent: continue
+    g = g.sort_values("num"); e = float(g.entry.iloc[0]); et = str(g.entry_time.iloc[0])
+    late = hm - mins(et) > 20; cur = last_price(tk) if late else None
+    nums = "+".join(g.num)
+    title = f"🧪 בוט {nums} (לא רוג׳ר): קנה {tk} בסביבות ${e:.4f}" + (" | מאוחר" if late else "") + " (תרגול)"
+    lines = [f"בוט מעבדה {nums}, לא רוג׳ר. תרגול בלבד.", "", f"מניה: {tk}",
+             f"כניסה של הבוט: ${e:.4f} (נר {et} ניו יורק)", "סכום: 50% מה-$100 = $50"]
+    if late: lines.append(f"⚠️ מאוחר: האות היה ב-{et} ניו יורק. מחיר אחרון: " + (f"${cur:.4f}" if cur else "לא ידוע") + ". אם המחיר רחוק מהכניסה, עדיף לדלג.")
+    for x in g.itertuples():
+        tg = f"${float(x.target):.4f} ({(float(x.target) / e - 1) * 100:+.0f}%)" if str(x.target) not in ("", "nan") else "אין, למכור לפני הסגירה"
+        lines.append(f"• {x.bot}: סטופ ${float(x.stop):.4f} ({(float(x.stop) / e - 1) * 100:+.0f}%) | יעד {tg}")
+    lines += ["אם לא נגע בסטופ או ביעד: למכור לפני הסגירה (22:55 ישראל).", "", "זה תרגול, לא ייעוץ השקעות"]
+    if os.environ.get("TOPMAIL_DRY"): print("DRY", title, "\n" + "\n".join(lines)); continue
+    r = subprocess.run(["curl", "-s", "-o", "/dev/null", "-w", "%{http_code}", "-X", "POST",
+                        "-H", "Authorization: Bearer " + os.environ.get("DISPATCH_TOKEN", ""), "-H", "Accept: application/vnd.github+json",
+                        f"https://api.github.com/repos/{os.environ.get('GITHUB_REPOSITORY', '')}/actions/workflows/dipch_email.yml/dispatches",
+                        "-d", json.dumps({"ref": "main", "inputs": {"title": title, "body": "\n".join(lines)}})], capture_output=True, text=True)
+    print("top mail", tk, nums, r.stdout)
+    if r.stdout.strip() == "204":
+        with open(sp, "a") as f: f.write(tk + "\n")
