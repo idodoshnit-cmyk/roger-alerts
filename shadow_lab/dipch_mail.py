@@ -7,6 +7,7 @@ from zoneinfo import ZoneInfo
 import pandas as pd
 D = sys.argv[1].rstrip("/"); now = datetime.now(ZoneInfo("America/New_York"))
 hm = int(os.environ.get("DIPCH_TEST_HM", now.hour * 60 + now.minute))  # test hook only
+sys.exit(0)  # USER 12-09 14:09Z: emails only from Roger + the top 3 lab bots (top_mail.py); bot 44 DIPCH emails paused
 if not (632 <= hm < 720): sys.exit(0)  # 10:32-12:00 ET only (DIPCH buys at 10:30)
 p = os.path.join(D, "strat_trades.csv"); sp = os.path.join(D, "dipch_sent.txt")
 if not os.path.exists(p): sys.exit(0)
