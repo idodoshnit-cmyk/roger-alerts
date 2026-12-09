@@ -26,6 +26,7 @@ def bars_fetched_min(tk):  # ET minute when this ticker's bars were last fetched
     f = os.path.join(D, "strat_live", "bars", tk + ".csv")
     if not os.path.exists(f): return 10 ** 6 if os.environ.get("TOPMAIL_TEST_HM") else -1
     d = datetime.fromtimestamp(os.path.getmtime(f), ZoneInfo("America/New_York")); return d.hour * 60 + d.minute
+if t.empty: sys.exit(0)  # 12-09: nothing to send (an empty list selector dropped all columns)
 t = t[[bars_fetched_min(x.ticker) >= mins(str(x.entry_time)) + 2 for x in t.itertuples()]]
 sp = os.path.join(D, "top_sent.txt")
 sent = set(open(sp).read().split()) if os.path.exists(sp) else set()
