@@ -26,14 +26,35 @@ if os.path.exists(P("board_trades.csv")):
         rows.append(b.reindex(columns=cols))
 if not rows: sys.exit(0)
 A = pd.concat(rows, ignore_index=True); A.insert(0, "date", day)
+# 12-09 (coordinator, after the audit): live = 1 only if the row was logged by the LIVE lab before its outcome.
+# (a) date rule: the bot was running live in the lab from that day's open (bot_live_from.csv); (b) from 12-10 a first-seen ledger
+# (first_seen.csv, written by this script every lab cycle during the session) must show the trade still 'open' when first logged.
+# Board rows B0-B32 are made at EOD from live-logged candidates -> date rule only. backfill = everything else.
+import csv as _csv, datetime as _dt
+from zoneinfo import ZoneInfo as _Z
+_lf = os.path.join(os.path.dirname(os.path.abspath(__file__)), "bot_live_from.csv")
+LF = [(int(r["num_from"]), int(r["num_to"]), r["live_from"]) for r in _csv.DictReader(open(_lf))] if os.path.exists(_lf) else []
+def _from(n): return next((d for a, b, d in LF if a <= n <= b), "9999-12-31")
+_now = _dt.datetime.now(_Z("America/New_York")); _hm = _now.strftime("%H:%M")
+A["key"] = A.family.astype(str) + "|" + A.num.astype(str) + "|" + A.ticker.astype(str) + "|" + A.entry_time.astype(str)
+FS = P("first_seen.csv"); led = pd.read_csv(FS, dtype=str) if os.path.exists(FS) else pd.DataFrame(columns=["key", "first_seen", "exit_first"])
+if day == _now.strftime("%Y-%m-%d") and "09:30" <= _hm <= "16:15":
+    new = A[~A.key.isin(set(led.key))]
+    if len(new):
+        led = pd.concat([led, pd.DataFrame({"key": new.key, "first_seen": _hm, "exit_first": new.exit.astype(str)})], ignore_index=True)
+        led.to_csv(FS, index=False)
+ok_led = set(led[led.exit_first == "open"].key)
+A["live"] = [int(day >= _from(n) and (f == "board" or day < "2026-12-10" or k in ok_led)) for n, f, k in zip(A.num, A.family, A.key)]
+A = A.drop(columns="key")
 A.to_csv(P("lab_all_trades.csv"), index=False)
 c = A[A.exit.astype(str) != "open"].copy(); c["win"] = (pd.to_numeric(c.result_pct) > 0).astype(int)
 def st(g): return pd.Series({"n": len(g), "wins": int(g.win.sum()), "avg_pct": round(pd.to_numeric(g.result_pct).mean(), 3) if len(g) else None,
                              "sum_pct": round(pd.to_numeric(g.result_pct).sum(), 2)})
 allb = c.groupby(["family", "num", "bot"]).apply(st, include_groups=False).add_suffix("_all")
 capb = c[c.cap_taken == 1].groupby(["family", "num", "bot"]).apply(st, include_groups=False).add_suffix("_cap")
-Bd = capb.join(allb, how="outer").reset_index(); Bd.insert(0, "date", day)
-for k in ("n_cap", "wins_cap", "n_all", "wins_all"): Bd[k] = Bd[k].fillna(0).astype(int)
+livb = c[(c.cap_taken == 1) & (c.live == 1)].groupby(["family", "num", "bot"]).apply(st, include_groups=False).add_suffix("_cap_live")
+Bd = capb.join(allb, how="outer").join(livb, how="left").reset_index(); Bd.insert(0, "date", day)
+for k in ("n_cap", "wins_cap", "n_all", "wins_all", "n_cap_live", "wins_cap_live"): Bd[k] = Bd[k].fillna(0).astype(int)
 Bd.sort_values("num").to_csv(P("board_all.csv"), index=False)
 print(day, "trades", len(A), "capped", int(A.cap_taken.sum()), "bots", Bd.num.nunique())
 # 12-09: committee bots 354-358 (Hans O2) read lab_all_trades.csv -> run right after it is written (every lab cycle + EOD)

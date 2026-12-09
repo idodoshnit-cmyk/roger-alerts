@@ -40,7 +40,9 @@ strat() {   # strategy bots 33+ (user 12-03): every 10 min during the session, o
   local hm=$(TZ=America/New_York date +%H%M)
   if [ "$hm" -ge 0935 ] && [ "$hm" -le 1615 ]; then (cd /tmp && timeout 480 python3 $BASE/shadow/strat_bots.py $OUT --live > /dev/null 2>&1; DISPATCH_TOKEN=$DISPATCH_TOKEN timeout 60 python3 $BASE/shadow/dipch_mail.py $OUT >> /tmp/dipch_mail.log 2>&1; timeout 300 python3 $BASE/shadow/combo_bots.py $OUT --live > /dev/null 2>&1; DISPATCH_TOKEN=$DISPATCH_TOKEN timeout 60 python3 $BASE/shadow/top_mail.py $OUT >> /tmp/top_mail.log 2>&1; timeout 300 python3 $BASE/shadow/guide_bots.py $OUT --live > /dev/null 2>&1; DISPATCH_TOKEN=$DISPATCH_TOKEN timeout 60 python3 $BASE/shadow/top_mail.py $OUT >> /tmp/top_mail.log 2>&1; timeout 120 python3 $BASE/shadow/uncapped.py $OUT > /dev/null 2>&1; timeout 120 python3 $BASE/shadow/bot_check.py $OUT > /dev/null 2>&1); fi  # combos 45-92 (12-05)
 }
-( while true; do sleep 600; strat; save; done ) &
+# 12-09 (audit: lab emails reached the user 8-13 min after the entry candle): cycles every 5 min, 2 min 15 s after each 5-min candle
+# opens (the previous candle is final on Yahoo by then; top_mail needs entry+2 min) instead of a free-running 10-min sleep
+( while true; do s=$(date +%s); m=$(( s / 60 + 1 )); while [ $(( m % 5 )) -ne 2 ]; do m=$(( m + 1 )); done; sleep $(( m * 60 + 15 - s )); strat; save; done ) &
 SAVER=$!
 # new live data types for the 12-11 overhaul (quotes 1 min, halts 5 min, news 30 min, premarket 09:31/09:46); sends nothing
 (cd /tmp && python3 $BASE/shadow/collector.py $OUT > /tmp/collector.log 2>&1) &

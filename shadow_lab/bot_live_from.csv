@@ -1,0 +1,9 @@
+num_from,num_to,live_from,note
+0,25,2026-12-01,board brains B0-B25: 10-day board live from 12-01 (EOD replay of live-logged candidates)
+26,32,2026-12-03,quant brains B26-B32 live from 12-03
+33,44,2026-12-03,strategy bots 33-44 (12-01/02 = round230 replay; 12-03 top-level = George rerun with fixes)
+45,97,2026-12-07,combos 45-92 + volume profile 93-97 live from 12-07 open
+98,183,2026-12-08,DIPCH clones 98-103 / James 104-108 / 109-111 / exit clones 112-141 / 142-145 / guides 146-183: built during or after the 12-07 session
+184,333,2026-12-08,candles 184-208 + pre-open batches A-E 209-333 live from 12-08 open
+334,353,2026-12-09,tuned 334-345 + batch F 346-353 live from 12-09 open
+354,363,2026-12-10,committee 354-358 + batch G 359-363 added during the 12-09 session

@@ -42,7 +42,7 @@ for tk, g in t.groupby("ticker", sort=False):
     late = hm - mins(et) > 20; cur = last_price(tk) if late else None
     g = g.drop_duplicates("num"); ns = list(g.num); nums = "+".join(ns) if len(ns) <= 6 else "+".join(ns[:6]) + f" ועוד {len(ns) - 6}"
     title = f"🧪 בוט {nums} (לא רוג׳ר): קנה {tk} בסביבות ${e:.4f}" + (" | מאוחר" if late else "") + " (תרגול)"
-    lines = [f"בוטי מעבדה {'+'.join(ns)} (מתוך 3 הבוטים המובילים בלייב מאז 12-01), לא רוג׳ר. תרגול בלבד.", "", f"מניה: {tk}",
+    lines = [f"בוטי מעבדה {'+'.join(ns)} (3 המובילים מאז 12-01; עד 12-07 רוב העסקאות שלהם מילוי לאחור, לא לייב), לא רוג׳ר. תרגול בלבד.", "", f"מניה: {tk}",
              f"כניסה של הבוט: ${e:.4f} (נר {et} ניו יורק)", "סכום: 50% מה-$100 = $50"]
     if late: lines.append(f"⚠️ מאוחר: האות היה ב-{et} ניו יורק. מחיר אחרון: " + (f"${cur:.4f}" if cur else "לא ידוע") + ". אם המחיר רחוק מהכניסה, עדיף לדלג.")
     for x in g.itertuples():
