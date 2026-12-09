@@ -1,6 +1,7 @@
 bot,ticker,signal_time,entry_time,entry,stop,target,result_pct,exit,taken
 33 ORB5,BNC,09:30,09:35,2.755,2.7,,-2.2,stop,1
-33 ORB5,NAKA,09:30,09:35,3.1971,2.96,,2.08,close,1
+33 ORB5,LABT,09:30,09:35,3.4,3.2501,,-4.61,stop,1
+33 ORB5,NAKA,09:30,09:35,3.1971,2.96,,2.08,close,0
 33 ORB5,NSTR,09:30,09:35,1.35,1.33,,-1.68,stop,0
 33 ORB5,NUS,09:30,09:35,5.19,5.06,,-0.97,close,0
 33 ORB5,PURR,09:30,09:35,7.89,7.59,,-0.01,close,0
@@ -19,6 +20,8 @@ bot,ticker,signal_time,entry_time,entry,stop,target,result_pct,exit,taken
 42 FIRSTPB,CHSN,09:35,09:45,4.125,3.945,4.485,-4.56,stop,0
 33 ORB5,IMSR,09:40,09:45,2.579,2.33,,3.52,close,0
 34 ORB15,IMSR,09:40,09:45,2.579,2.33,,3.52,close,1
+34 ORB15,LABT,09:40,09:45,3.4,3.2501,,-4.61,stop,0
+42 FIRSTPB,LABT,09:40,09:45,3.38,3.35,3.440001,1.58,target,0
 34 ORB15,MOBX,09:40,09:45,1.7,1.53,,-10.2,stop,0
 34 ORB15,NAKA,09:40,09:45,3.28,2.96,,-0.5,close,0
 42 FIRSTPB,NAKA,09:40,09:45,3.28,3.14,3.56,-0.5,close,0
@@ -36,10 +39,12 @@ bot,ticker,signal_time,entry_time,entry,stop,target,result_pct,exit,taken
 33 ORB5,HYPD,09:40,09:55,2.0,1.97,,6.8,close,0
 34 ORB15,HYPD,09:40,09:55,2.0,1.95,,6.8,close,0
 35 ORB30,IMSR,09:55,10:00,2.705,2.4345,,-1.31,close,1
+35 ORB30,LABT,09:55,10:00,3.44,3.2501,,-5.72,stop,1
+40 FLAG,LABT,09:55,10:00,3.44,3.4,3.52,-1.36,stop,1
 39 SHANNON,BNC,10:00,10:05,2.76,2.668519,,-0.74,vwap,1
 33 ORB5,NVA,10:00,10:05,3.11,2.9618,,-4.97,stop,0
 34 ORB15,NVA,10:00,10:05,3.11,2.9158,,-0.84,close,0
-35 ORB30,NVA,10:00,10:05,3.11,2.9158,,-0.84,close,1
+35 ORB30,NVA,10:00,10:05,3.11,2.9158,,-0.84,close,0
 35 ORB30,XXI,10:00,10:05,3.765,3.66,,1.13,close,0
 38 VWAPPB,BNC,10:10,10:15,2.755,2.723742,2.817516,-1.33,stop,1
 35 ORB30,HYPD,10:10,10:15,2.06,1.95,,3.68,close,0

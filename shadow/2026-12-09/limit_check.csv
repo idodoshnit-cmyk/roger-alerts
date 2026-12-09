@@ -1,0 +1,4 @@
+date,ticker,email_et,email_price,issue,market_entry,market_slip_pct,market_result_pct,market_exit,market_exit_et,fill_filled,fill_fill_et,fill_result_pct,fill_exit,fill_exit_et,strict_filled,strict_fill_et,strict_result_pct,strict_exit,strict_exit_et,email_stop,email_tp,market_abs_result_pct,market_abs_exit,market_abs_exit_et,error
+2026-12-09,HYPD,10:00:05,2.04,415,2.04,-0.0,3.72,close,15:59,True,10:01,3.72,close,15:59,True,10:14,3.72,close,15:59,1.84,2.45,4.7,close,15:55,
+2026-12-09,NVA,10:10:05,3.13,416,3.14,0.32,1.07,close,15:59,False,,,,,False,,,,,2.82,3.76,-1.79,close,15:55,
+2026-12-09,INNV,10:25:06,10.02,419,9.97,-0.5,-0.65,close,15:59,True,10:30,-1.15,close,15:59,False,,,,,9.02,12.02,-0.6,close,15:55,
