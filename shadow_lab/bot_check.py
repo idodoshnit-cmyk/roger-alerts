@@ -110,6 +110,7 @@ if hm >= "10:40" and os.path.exists(P("strat_trades.csv")):
         _tb = _re.search(r'^BOTS = (\[.*\])', open(os.path.join(HERE, "top_mail.py")).read(), _re.M) if os.path.exists(os.path.join(HERE, "top_mail.py")) else None
         TB = set(json.loads(_tb.group(1))) if _tb else set()
         sent |= set(open(P("top_sent.txt")).read().split()) if os.path.exists(P("top_sent.txt")) else set()
+        if os.path.exists(P("top_skipped.csv")): sent |= set(pd.read_csv(P("top_skipped.csv")).ticker.astype(str))  # SKIP_THIN = handled
         _all = pd.concat([pd.read_csv(P(f)) for f in ("strat_trades.csv", "combo_trades.csv", "batch_trades.csv") if os.path.exists(P(f))])
         _all = _all[_all.bot.astype(str).str.extract(r"^(\d+)")[0].isin(TB) & (_all.taken == 1)]
         _cut = (now - pd.Timedelta(minutes=15)).strftime("%H:%M")
