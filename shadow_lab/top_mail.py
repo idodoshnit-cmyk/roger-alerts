@@ -36,8 +36,35 @@ def last_price(tk):
         try: return float(pd.read_csv(f).Close.dropna().iloc[-1])
         except Exception: pass
     return None
+# SKIP_THIN (coordinator 12-09 16:24Z, same rule as Roger live.py thin_why): the last closed 5-min candle <= 10 min old and >= $20,000 traded
+# (volume x close) in the 30 min before now; else no email this cycle (it can still go out on a later cycle, marked late). Every skip is
+# logged once per ticker+reason in top_skipped.csv for the auditors.
+nowts = pd.Timestamp(now) if not os.environ.get("TOPMAIL_TEST_HM") else None
+def thin_why(tk):
+    if nowts is None: return ""
+    f = os.path.join(D, "strat_live", "bars", tk + ".csv")
+    try:
+        b = pd.read_csv(f, index_col=0); b = b[pd.to_numeric(b.Close, errors="coerce").notna()].astype(float)
+        b.index = pd.to_datetime(b.index, utc=True).tz_convert("America/New_York")
+    except Exception: return "no bars"
+    b = b[b.index + pd.Timedelta(minutes=5) <= nowts]; b = b[b.index.strftime("%Y-%m-%d") == nowts.strftime("%Y-%m-%d")]
+    if not len(b): return "no closed candle"
+    age = (nowts - (b.index[-1] + pd.Timedelta(minutes=5))).total_seconds() / 60
+    if age > 10: return f"last candle {age:.0f} min old (max 10)"
+    w = b[b.index + pd.Timedelta(minutes=5) > nowts - pd.Timedelta(minutes=30)]; dol = float((w.Volume * w.Close).sum())
+    return f"only ${dol:,.0f} traded in the last 30 min (min $20,000)" if dol < 20000 else ""
+SK = os.path.join(D, "top_skipped.csv")
 for tk, g in t.groupby("ticker", sort=False):
     if tk in sent: continue
+    why = thin_why(tk)
+    if why:
+        old = set(open(SK).read().splitlines()) if os.path.exists(SK) else set()
+        rs = "STALE" if why.startswith("last") else "THIN" if why.startswith("only") else "NOBARS"; key = f"{tk},{rs}"
+        if not any(l.split(",")[2:4] == key.split(",") for l in old if l.count(",") >= 3):
+            with open(SK, "a") as f:
+                if not old: f.write("date,time_et,ticker,reason,bots,detail\n")
+                f.write(f"{nowts:%Y-%m-%d},{nowts:%H:%M},{tk},{rs},{'+'.join(sorted(set(g.num)))},\"{why}\"\n")
+        print("top mail SKIP_THIN", tk, why); continue
     g = g.sort_values("num"); e = float(g.entry.iloc[0]); et = str(g.entry_time.iloc[0])
     late = hm - mins(et) > 20; cur = last_price(tk) if late else None
     g = g.drop_duplicates("num"); ns = list(g.num); nums = "+".join(ns) if len(ns) <= 6 else "+".join(ns[:6]) + f" ועוד {len(ns) - 6}"
