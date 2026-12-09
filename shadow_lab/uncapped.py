@@ -38,7 +38,7 @@ Bd.sort_values("num").to_csv(P("board_all.csv"), index=False)
 print(day, "trades", len(A), "capped", int(A.cap_taken.sum()), "bots", Bd.num.nunique())
 # 12-09: committee bots 354-358 (Hans O2) read lab_all_trades.csv -> run right after it is written (every lab cycle + EOD)
 _cm = os.path.join(os.path.dirname(os.path.abspath(__file__)), "committee.py")
-if not os.path.exists(_cm) and os.environ.get("GITHUB_WORKSPACE"):  # a lab run started before 12-09 15:15Z does not pick these up itself
+if os.environ.get("GITHUB_WORKSPACE"):  # refresh from main every cycle (a lab run started before 12-09 15:15Z does not pick these up itself)
     import subprocess
     for _f in ("committee.py", "committee_methods.csv"):
         _g = subprocess.run(["git", "-C", os.environ["GITHUB_WORKSPACE"], "show", f"origin/main:shadow_lab/{_f}"], capture_output=True)

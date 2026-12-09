@@ -72,7 +72,7 @@ if _mods:
             try: out.update(m.signals(tk, b, pc, av, now) or {})
             except Exception as ex: print("skip", m.__name__, tk, ex)
         return out
-    BATCH_CAP = {n: 1 for n in range(346, 354)}  # 12-09 Hans: DIPCH reversal bots 346-353 official board = max 1/day (others 2)
+    BATCH_CAP = {n: 1 for n in list(range(346, 354)) + list(range(359, 364))}  # 12-09 Hans: batches F 346-353 + G 359-363 official board = max 1/day (others 2)
     run_family(_bsig, _BT, lambda n: BATCH_CAP.get(int(n), 2), "batch_trades.csv", "batch_board.csv")
 
 # TUNED PERSONAL CLONES 334+ (user 12-08 20:14Z; Hans spec shadow/specs/tuned_clones_334.md, csv md5 2fc44c01): base signal unchanged,

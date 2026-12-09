@@ -358,3 +358,8 @@ num,code,name_he
 356,B356 COMM2_METHODS_C1_S7T15,"ועדת שיטות כמו 355, סטופ 7%, יעד 15%"
 357,B357 COMM2_METHODS_C2,"ועדת שיטות כמו 355, עד 2 ביום; סטופ 10%, יעד 20%"
 358,B358 COMM_ROGER_CHAIR,"רוג׳ר יו״ר: קונה כשרוג׳ר מסמן ולפחות שיטה אחרת כבר סימנה את המניה; עד 2 ביום; סטופ 10%, יעד 20%"
+359,B359 O3_DIP_BAG3,"פגישה G (ועדת DIPCH / יציאות לפי מניה, מקסימום 1 ביום): committee: >= 3 of 5 DIPCH members agree at 10:25; stop 10%; target +30%"
+360,B360 O3_DIP_BAG4,"פגישה G (ועדת DIPCH / יציאות לפי מניה, מקסימום 1 ביום): committee: >= 4 of 5 DIPCH members agree at 10:25; stop 10%; target +30%"
+361,B361 O3_DIP_ATR,"פגישה G (ועדת DIPCH / יציאות לפי מניה, מקסימום 1 ביום): DIPCH (m1) with a per-stock ATR exit; stop = entry - 3 ATR (max 12%); target = entry + 8 ATR"
+362,B362 O3_DIP_VWAPTG,"פגישה G (ועדת DIPCH / יציאות לפי מניה, מקסימום 1 ביום): DIPCH (m1) with the target = back to VWAP (min +2%); stop 10%; target = VWAP at entry"
+363,B363 O3_DIP_HALFHOD,"פגישה G (ועדת DIPCH / יציאות לפי מניה, מקסימום 1 ביום): DIPCH (m1) with the target = half way back to the day high (min +2%); stop 10%; target = entry + 0.5 x (HOD - entry)"

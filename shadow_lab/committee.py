@@ -25,6 +25,7 @@ MAP = {int(r["bot"]): str(r["method"]) for r in csv.DictReader(open(_mf[0]))} if
 src = os.path.join(D, "lab_all_trades.csv")
 L = pd.read_csv(src, dtype={"entry_time": str}) if os.path.exists(src) else pd.DataFrame(columns=["family", "num", "ticker", "entry_time", "entry", "side"])
 L = L[(L.side.fillna("L") != "S") & L.entry_time.notna()].copy()
+L = L[L.num.astype(int) < 354]  # voters FROZEN at registration (bots 0-353): later lab bots must not change the committee
 L["num"] = L.num.astype(int); L["voter_bot"] = L.family.astype(str) + ":" + L.num.astype(str)
 L["voter_m"] = L.num.map(lambda n: MAP.get(n, str(n)))
 L = L.sort_values(["entry_time", "family", "num", "ticker"], kind="stable")
