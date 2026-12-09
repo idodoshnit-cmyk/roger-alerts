@@ -67,6 +67,19 @@ for num, tk, te, e in picks:
                  "target": round(tg, 6), "result_pct": round((ret - FEE) * 100, 2) if ret is not None else np.nan, "exit": ex_ if ret is not None else "open"})
 Tr = pd.DataFrame(rows, columns=["bot", "num", "ticker", "entry_time", "entry", "stop", "target", "result_pct", "exit"]).sort_values(["entry_time", "ticker"], kind="stable")
 Tr["taken"] = (Tr.groupby("bot").cumcount() < Tr.num.map({n: v[2] for n, v in BOTS.items()})).astype(int) if len(Tr) else []
+# 12-09 (audit): live column. 354-357 = first-seen ledger (row logged by the running lab while still open), from 12-10.
+# 358 is built at EOD from B0 rows (themselves from live-logged candidates) -> date rule only (live from 12-10).
+_fs = os.path.join(D, "committee_first_seen.csv")
+_led = pd.read_csv(_fs, dtype=str) if os.path.exists(_fs) else pd.DataFrame(columns=["key", "first_seen", "exit_first"])
+Tr["key"] = Tr.num.astype(str) + "|" + Tr.ticker.astype(str) + "|" + Tr.entry_time.astype(str) if len(Tr) else []
+_hm = pd.Timestamp.now(tz="America/New_York").strftime("%H:%M")
+if TODAY and "09:30" <= _hm <= "16:15" and len(Tr):
+    _new = Tr[~Tr.key.isin(set(_led.key))]
+    if len(_new):
+        _led = pd.concat([_led, pd.DataFrame({"key": _new.key, "first_seen": _hm, "exit_first": _new.exit.astype(str)})], ignore_index=True); _led.to_csv(_fs, index=False)
+_ok = set(_led[_led.exit_first == "open"].key)
+Tr["live"] = [int(day >= "2026-12-10" and (n == 358 or k in _ok)) for n, k in zip(Tr.num, Tr.key)] if len(Tr) else []
+Tr = Tr.drop(columns=["key"])
 Tr.to_csv(os.path.join(W, "committee_trades.csv"), index=False); board = []
 for n0, v in BOTS.items():
     g = Tr[(Tr.num == n0) & (Tr.taken == 1) & (Tr.exit != "open")]; n = len(g); w = int((g.result_pct > 0).sum())
@@ -74,7 +87,8 @@ for n0, v in BOTS.items():
                   "win_pct": round(100 * w / n, 1) if n else "", "avg_pct": round(g.result_pct.mean(), 3) if n else "",
                   "sum_pct": round(g.result_pct.sum(), 2), "signals_all": int((Tr.num == n0).sum()) if len(Tr) else 0,
                   "open": int(((Tr.num == n0) & (Tr.taken == 1) & (Tr.exit == "open")).sum()) if len(Tr) else 0,
-                  "tickers": " ".join(Tr[(Tr.num == n0) & (Tr.taken == 1)].ticker)})
+                  "tickers": " ".join(Tr[(Tr.num == n0) & (Tr.taken == 1)].ticker),
+                  "n_live": int(g.live.sum()) if n else 0, "avg_pct_live": round(g[g.live == 1].result_pct.mean(), 3) if n and g.live.sum() else ""})
 pd.DataFrame(board).to_csv(os.path.join(W, "committee_board.csv"), index=False)
 if LIVE and W != D:
     for fn in ("committee_trades.csv", "committee_board.csv"): shutil.copy(os.path.join(W, fn), os.path.join(D, fn))
