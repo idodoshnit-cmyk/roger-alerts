@@ -73,8 +73,8 @@ date,family,num,bot,side,ticker,entry_time,entry,stop,target,result_pct,exit,cap
 2026-12-09,strat,41,41 R2G,L,XLAB,10:50,1.93,1.737,2.316,-3.31,close,0,1,1.885,-1.0,close,-1.0,close
 2026-12-09,strat,41,41 R2G,L,NUS,10:55,5.115,5.06,5.224999,0.48,close,0,1,5.1192,0.4,close,0.4,close
 2026-12-09,strat,43,43 ELEPHANT,L,TANH,11:00,19.274,18.512,20.798,-8.47,stop,1,1,19.75,-4.15,stop,6.13,target
-2026-12-09,strat,34,34 ORB15,L,TANH,11:10,20.0,18.031,,23.8,close,0,1,19.639999,26.07,close,26.07,close
-2026-12-09,strat,35,35 ORB30,L,TANH,11:10,20.0,18.031,,23.8,close,0,1,19.639999,26.07,close,26.07,close
+2026-12-09,strat,34,34 ORB15,L,TANH,11:10,20.0,18.031,,33.0,close,0,1,19.639999,35.44,close,35.44,close
+2026-12-09,strat,35,35 ORB30,L,TANH,11:10,20.0,18.031,,33.0,close,0,1,19.639999,35.44,close,35.44,close
 2026-12-09,strat,38,38 VWAPPB,L,YARW,11:10,15.8,15.59845,16.2031,2.39,target,0,1,15.88,2.38,target,1.88,target
 2026-12-09,strat,43,43 ELEPHANT,L,XXI,11:20,3.79,3.7775,3.815,-0.53,stop,0,1,3.775,0.46,target,,stop_already
 2026-12-09,strat,38,38 VWAPPB,L,NVA,11:25,3.135,3.066879,3.271242,-2.59,stop,0,1,3.125,-2.37,stop,-2.28,stop
@@ -699,7 +699,7 @@ date,family,num,bot,side,ticker,entry_time,entry,stop,target,result_pct,exit,cap
 2026-12-09,guide,180,180 GRIMES_PULLBACK,L,GNLX,11:35,1.92,1.89,2.0399,-2.11,stop,0,1,1.8833,-1.76,stop,,stop_already
 2026-12-09,guide,163,163 AZIZ_EMA9,L,HYPD,11:35,2.07,2.02,,-1.41,own_exit,0,1,2.0527,4.05,close,4.05,close
 2026-12-09,guide,174,174 SPERANDEO_2B,L,SCYX,11:35,2.515,2.48,2.585,2.58,target,0,1,2.66,-1.59,stop,,target_already
-2026-12-09,guide,178,178 BERNSTEIN_MAC,L,TANH,11:35,20.5,18.586175,,-1.76,own_exit,0,1,19.9,24.42,close,24.42,close
+2026-12-09,guide,178,178 BERNSTEIN_MAC,L,TANH,11:35,20.5,18.586175,,-1.76,own_exit,0,1,19.9,33.67,close,33.67,close
 2026-12-09,guide,180,180 GRIMES_PULLBACK,L,ASST,11:40,10.89,10.8401,11.3,-0.66,stop,0,1,10.915,-0.66,stop,-0.89,stop
 2026-12-09,guide,175,175 ELDER_TRIPLE,L,CAN,11:40,1.325,1.32,1.335,-0.58,stop,0,1,1.325,-0.58,stop,-0.58,stop
 2026-12-09,guide,180,180 GRIMES_PULLBACK,L,IMSR,11:40,2.705,2.7,2.785,-0.38,stop,0,1,2.7193,-0.38,stop,-0.91,stop
@@ -870,7 +870,7 @@ date,family,num,bot,side,ticker,entry_time,entry,stop,target,result_pct,exit,cap
 2026-12-09,guide,179,179 ZANGER_VOLBO,L,DERM,13:25,3.46,3.385,,-2.37,stop,0,1,3.42,-0.78,close,-1.22,stop
 2026-12-09,guide,152,152 BROOKS_H2,L,MOBX,13:25,1.59,1.5401,1.6898,6.08,target,0,1,1.6492,-3.34,stop,-6.82,stop
 2026-12-09,guide,178,178 BERNSTEIN_MAC,L,PURR,13:25,7.935,7.836875,,-1.44,stop,0,1,7.95,-1.44,stop,-1.62,stop
-2026-12-09,guide,176,176 ELDER_IMPULSE,L,TANH,13:25,20.0,18.805,,-0.65,own_exit,0,1,20.0,23.8,close,23.8,close
+2026-12-09,guide,176,176 ELDER_IMPULSE,L,TANH,13:25,20.0,18.805,,-0.65,own_exit,0,1,20.0,33.0,close,33.0,close
 2026-12-09,guide,175,175 ELDER_TRIPLE,L,ASST,13:30,10.97,10.91,11.090001,-0.75,stop,0,1,10.9393,-0.75,stop,-0.47,stop
 2026-12-09,guide,167,167 TURTLE_DONCHIAN,L,BKKT,13:30,1.9598,1.900993,,-3.2,stop,0,1,1.945,-3.28,stop,-2.46,stop
 2026-12-09,guide,167,167 TURTLE_DONCHIAN,L,HYPD,13:30,2.075,2.032291,,-1.89,own_exit,0,1,2.08,2.68,close,2.68,close
@@ -882,7 +882,7 @@ date,family,num,bot,side,ticker,entry_time,entry,stop,target,result_pct,exit,cap
 2026-12-09,guide,177,177 BWILLIAMS_FRACTAL,L,GNLX,13:35,1.94,1.8722,,-3.69,stop,0,1,2.0,-3.69,stop,-6.59,stop
 2026-12-09,guide,170,170 APPEL_MACD,L,HYPD,13:35,2.075,2.0437,,-0.92,own_exit,0,1,2.08,-1.71,stop,-1.95,stop
 2026-12-09,guide,158,158 CARTER_SQUEEZE,L,NAKA,13:35,3.33,3.28,3.43,-1.7,stop,1,1,3.35,-2.29,stop,-2.29,stop
-2026-12-09,guide,163,163 AZIZ_EMA9,L,TANH,13:35,20.25,19.75,,-1.88,own_exit,0,1,20.0,23.8,close,-1.45,stop
+2026-12-09,guide,163,163 AZIZ_EMA9,L,TANH,13:35,20.25,19.75,,-1.88,own_exit,0,1,20.0,33.0,close,-1.45,stop
 2026-12-09,guide,161,161 SCHWARTZ_EMA,L,ABTC,13:40,5.49,5.39,,-1.11,own_exit,0,1,5.495,-2.02,stop,-2.11,stop
 2026-12-09,guide,173,173 ROSS_123,L,CODX,13:40,1.3,1.23,1.44,-5.58,stop,0,1,1.29,-5.58,stop,-4.85,stop
 2026-12-09,guide,171,171 BOLLINGER_REENTRY,L,INNV,13:40,9.78,9.72,9.8685,-0.81,stop,0,1,9.76,-0.81,stop,-0.61,stop
@@ -1499,7 +1499,7 @@ date,family,num,bot,side,ticker,entry_time,entry,stop,target,result_pct,exit,cap
 2026-12-09,batch,319,319 E_VOTE3,L,SCYX,11:10,2.535,2.5,2.605,-1.58,stop,0,1,2.5,2.56,target,,stop_already
 2026-12-09,batch,219,219 A_VOL_DRYUP_BO,L,SPWR,11:10,5.3671,5.212,5.677299,-3.09,stop,0,1,5.435,-3.09,stop,-4.3,stop
 2026-12-09,batch,236,236 B_MTF15_INSIDE,L,SPWR,11:10,5.43,5.15,5.989999,-5.36,stop,0,1,5.435,-5.36,stop,-5.44,stop
-2026-12-09,batch,243,243 B_DONCHIAN12_BO,L,TANH,11:10,20.0,18.0,,0.7,own_exit,0,1,19.639999,26.07,close,26.07,close
+2026-12-09,batch,243,243 B_DONCHIAN12_BO,L,TANH,11:10,20.0,18.0,,0.7,own_exit,0,1,19.639999,35.44,close,35.44,close
 2026-12-09,batch,260,260 C_MFI_HOOK,L,BNED,11:15,15.3,15.11,15.680001,-1.54,stop,1,1,15.515,-1.59,stop,-2.91,stop
 2026-12-09,batch,221,221 A_SECOND_WIND,L,IMSR,11:15,2.76,2.74,2.8,-0.92,stop,1,1,2.7611,-0.92,stop,-0.96,stop
 2026-12-09,batch,238,238 B_HA_TREND_RIDE,L,IMSR,11:15,2.76,2.74,,-0.92,stop,0,1,2.7611,-0.92,stop,-0.96,stop
@@ -1855,7 +1855,7 @@ date,family,num,bot,side,ticker,entry_time,entry,stop,target,result_pct,exit,cap
 2026-12-09,batch,238,238 B_HA_TREND_RIDE,L,PURR,13:30,7.94,7.855,,-0.64,own_exit,0,1,7.9,-1.27,stop,-0.77,stop
 2026-12-09,batch,282,282 M4_PRICE5_EMA_VWAP_UPVOL,L,PURR,13:30,7.94,7.855,8.11,-1.27,stop,0,1,7.9,-1.27,stop,-0.77,stop
 2026-12-09,batch,226,226 A_INV_HEAD_SHOULDERS,L,SMX,13:30,3.64,3.51,3.9,-3.77,stop,0,1,3.51,5.2,close,,stop_already
-2026-12-09,batch,237,237 B_HA_FLIP,L,TANH,13:30,19.99,18.805,,-0.6,own_exit,0,1,20.0,23.8,close,23.8,close
+2026-12-09,batch,237,237 B_HA_FLIP,L,TANH,13:30,19.99,18.805,,-0.6,own_exit,0,1,20.0,33.0,close,33.0,close
 2026-12-09,batch,268,268 C_FAILED_BD,L,XLAB,13:30,1.93,1.9001,1.9898,-1.75,stop,0,1,1.9291,-1.75,stop,-1.7,stop
 2026-12-09,batch,239,239 B_ICHI_TK_CROSS,L,ASST,13:35,11.01,10.8899,,-1.29,stop,0,1,10.94,-1.29,stop,-0.66,stop
 2026-12-09,batch,219,219 A_VOL_DRYUP_BO,L,GNLX,13:35,1.94,1.8901,2.0398,-2.77,stop,0,1,2.0,-2.77,stop,-5.7,stop
@@ -1975,7 +1975,7 @@ date,family,num,bot,side,ticker,entry_time,entry,stop,target,result_pct,exit,cap
 2026-12-09,batch,333,333 E_HL_MFI_PCSUP,L,INNV,14:35,9.705,9.02565,11.16075,2.12,close,1,1,9.72,1.96,close,1.96,close
 2026-12-09,batch,242,242 B_KELTNER_LOW_REV,L,SCYX,14:35,2.52,2.5,2.564022,1.78,target,0,1,2.57,1.75,target,,target_already
 2026-12-09,batch,250,250 B_ZSCORE_REV,L,SCYX,14:35,2.52,2.5,2.57525,1.99,target,0,1,2.57,1.99,target,0.0,target
-2026-12-09,batch,256,256 B_ROGERLIKE_CHANDELIER,L,TANH,14:35,20.0,18.0,,23.8,close,0,1,20.0,23.8,close,23.8,close
+2026-12-09,batch,256,256 B_ROGERLIKE_CHANDELIER,L,TANH,14:35,20.0,18.0,,33.0,close,0,1,20.0,33.0,close,33.0,close
 2026-12-09,batch,316,316 E_MOMO_NOCHASE_VOL,L,TANH,14:35,20.0,18.0,24.0,19.8,target,0,1,20.0,19.8,target,19.8,target
 2026-12-09,batch,249,249 B_ROC_ACCEL,L,ABTC,14:40,5.46,5.34,5.7,-2.4,stop,0,1,5.39,1.28,close,-1.13,stop
 2026-12-09,batch,264,264 C_SQUEEZE_EXPAND,L,ABTC,14:40,5.46,5.34,5.7,-2.4,stop,0,1,5.39,1.28,close,-1.13,stop
