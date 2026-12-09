@@ -44,7 +44,14 @@ if day == _now.strftime("%Y-%m-%d") and "09:30" <= _hm <= "16:15":
         led = pd.concat([led, pd.DataFrame({"key": new.key, "first_seen": _hm, "exit_first": new.exit.astype(str)})], ignore_index=True)
         led.to_csv(FS, index=False)
 ok_led = set(led[led.exit_first == "open"].key)
-A["live"] = [int(day >= _from(n) and (f == "board" or day < "2026-12-10" or k in ok_led)) for n, f, k in zip(A.num, A.family, A.key)]
+# board rows (audit 12-09): live only if Roger's shadow logged that candidate live (candidates.csv backfill==0 for ticker+bar_close)
+_cl = set()
+if os.path.exists(P("candidates.csv")):
+    _c = pd.read_csv(P("candidates.csv"), dtype=str)
+    if "backfill" in _c: _cl = set(_c[_c.backfill.astype(str).isin(["0", "0.0", "False"])].ticker + "|" + _c[_c.backfill.astype(str).isin(["0", "0.0", "False"])].bar_close)
+    else: _cl = set(_c.ticker + "|" + _c.bar_close)
+A["live"] = [int(day >= _from(n) and ((f == "board" and f"{t}|{e}" in _cl) or (f != "board" and (day < "2026-12-10" or k in ok_led))))
+             for n, f, k, t, e in zip(A.num, A.family, A.key, A.ticker, A.entry_time)]
 A = A.drop(columns="key")
 A.to_csv(P("lab_all_trades.csv"), index=False)
 c = A[A.exit.astype(str) != "open"].copy(); c["win"] = (pd.to_numeric(c.result_pct) > 0).astype(int)
