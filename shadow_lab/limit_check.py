@@ -3,6 +3,9 @@ email price, valid 15 minutes, have filled? Judged on Yahoo 1m bars (Yahoo keeps
 fill = a 1m low <= limit within 15 min after the email minute; strict = a low <= limit*0.99.
 Result tp20/stop10 (0.2% fees, stop first if one bar touches both, else the last regular close) from the limit fill
 (entry = limit) and from a MARKET buy (entry = open of the next 1m bar after the email).
+George 2026-12-09 (audit): market_* columns use a stop/target 10%/20% from the MARKET entry and exit at the last 1m bar
+(15:59 close). The new market_abs_* columns use the EMAIL's absolute stop/target (from the email title) on the market fill
+and sell at 15:55 (close of the 15:54 bar), as the user's rule and the simulator do. Older columns are unchanged.
 usage: python3 limit_check.py [YYYY-MM-DD]  -> shadow/<day>/limit_check.csv"""
 import sys, os, csv, requests
 from datetime import datetime, timedelta, timezone, time
@@ -23,6 +26,17 @@ def bars1m(t):
                      index=pd.to_datetime(res["timestamp"], unit="s", utc=True).tz_convert(ET)).dropna()
     return b[(b.index.time >= time(9, 30)) & (b.index.time < end_reg)]
 
+def result_abs(b, start, entry, stop, tp, cut=time(15, 55)):
+    """email absolute stop/target from the market fill, sell at 15:55 (close of the last bar before the cut)."""
+    x = b[(b.index >= start) & (b.index.time < (cut if end_reg == time(16, 0) else time(12, 55)))]
+    if not len(x): return None, "", ""
+    if entry <= stop: return None, "stop_already", ""
+    if entry >= tp: return None, "target_already", ""
+    for ts, r in x.iterrows():
+        if r.Low <= stop: return (stop / entry - 1) * 100 - FEE, "stop", ts.strftime("%H:%M")
+        if r.High >= tp: return (tp / entry - 1) * 100 - FEE, "target", ts.strftime("%H:%M")
+    return (x.Close.iloc[-1] / entry - 1) * 100 - FEE, "close", (x.index[-1] + pd.Timedelta(minutes=1)).strftime("%H:%M")
+
 def result(b, start, entry):
     """tp20/stop10 from bars at/after start; returns (% net, exit, time)."""
     x = b[b.index >= start]
@@ -40,7 +54,11 @@ for i in sorted(its, key=lambda i: i["created_at"]):
     sent = datetime.strptime(i["created_at"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc).astimezone(ET)
     if sent.strftime("%Y-%m-%d") != day: continue
     t = i["title"].split()[2]; lim = float(i["title"].split("ב-")[1].split("$")[0])
-    row = {"date": day, "ticker": t, "email_et": sent.strftime("%H:%M:%S"), "email_price": lim, "issue": i["number"]}
+    try:
+        tp_abs = float(i["title"].split("טייק פרופיט")[1].split("$")[0]); sl_abs = float(i["title"].split("סטופ")[1].split("$")[0])
+    except Exception:
+        tp_abs, sl_abs = lim * (1 + TP), lim * (1 - SL)
+    row = {"date": day, "email_stop": sl_abs, "email_tp": tp_abs, "ticker": t, "email_et": sent.strftime("%H:%M:%S"), "email_price": lim, "issue": i["number"]}
     try:
         b = bars1m(t)
     except Exception as e:
@@ -60,10 +78,13 @@ for i in sorted(its, key=lambda i: i["created_at"]):
         e = float(mk.Open.iloc[0]); row["market_entry"] = round(e, 4); row["market_slip_pct"] = round((e / lim - 1) * 100, 2)
         r, ex, et = result(b, mk.index[0], e)
         row["market_result_pct"], row["market_exit"], row["market_exit_et"] = (round(r, 2) if r is not None else ""), ex, et
+        r, ex, et = result_abs(b, mk.index[0], e, sl_abs, tp_abs)
+        row["market_abs_result_pct"], row["market_abs_exit"], row["market_abs_exit_et"] = (round(r, 2) if r is not None else ""), ex, et
     rows.append(row)
 cols = ["date", "ticker", "email_et", "email_price", "issue", "market_entry", "market_slip_pct", "market_result_pct", "market_exit", "market_exit_et",
         "fill_filled", "fill_fill_et", "fill_result_pct", "fill_exit", "fill_exit_et",
-        "strict_filled", "strict_fill_et", "strict_result_pct", "strict_exit", "strict_exit_et", "error"]
+        "strict_filled", "strict_fill_et", "strict_result_pct", "strict_exit", "strict_exit_et",
+        "email_stop", "email_tp", "market_abs_result_pct", "market_abs_exit", "market_abs_exit_et", "error"]
 with open(os.path.join(OUT, "limit_check.csv"), "w", newline="") as fh:
     w = csv.DictWriter(fh, fieldnames=cols); w.writeheader(); w.writerows(rows)
 df = pd.DataFrame(rows)
