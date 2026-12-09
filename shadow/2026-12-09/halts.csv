@@ -19,3 +19,8 @@ first_seen_utc,symbol,name,market,reason,halt_date,halt_time,pause_price,resume_
 2026-12-09T14:32:05Z,LCU,Lion Copper Corp. Cmn Shs,NASDAQ,LUDP,12/09/2026,09:30:43.576,,12/09/2026,09:30:43,
 2026-12-09T14:32:05Z,SMJF,SMJ International Holdings Inc. Class A Ordinary Shares,AMEX,M,12/09/2026,09:30:15.126,,,,
 2026-12-09T14:32:05Z,AUST,Austin Gold Corp. Common Shares,AMEX,M,12/09/2026,09:30:15.156,,,,
+2026-12-09T14:37:09Z,BCGS,Bancreek Global Select ETF,NYSE Arca,M,12/09/2026,09:35:41.453,,,,
+2026-12-09T14:37:09Z,HUBC,Hub Cyber Security Ltd. Ord,NASDAQ,LUDP,12/09/2026,09:33:19.280,,12/09/2026,09:33:19,
+2026-12-09T14:37:09Z,CODX,"Co-Diagnostics, Inc. CM",NASDAQ,LUDP,12/09/2026,09:32:59.646,,12/09/2026,09:32:59,
+2026-12-09T14:37:09Z,LCO,LOGIQ Contrarian Opportunities ETF,NYSE Arca,M,12/09/2026,09:32:45.290,,,,
+2026-12-09T14:37:09Z,AUST,Austin Gold Corp. Common Shares,AMEX,M,12/09/2026,09:30:15.156,,12/09/2026,09:35:15,09:35:15

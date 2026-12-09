@@ -1,0 +1,12 @@
+check_et,item,status,detail
+2026-12-09T09:42,board_rows_strat,OK,12/12
+2026-12-09T09:42,board_rows_combo,OK,101/101
+2026-12-09T09:42,board_rows_guide,OK,38/38
+2026-12-09T09:42,board_rows_candle,OK,25/25
+2026-12-09T09:42,board_rows_batch,FAIL,"133/145 missing [334, 335, 336, 337, 338, 339, 340, 341, 342, 343, 344, 345]"
+2026-12-09T09:42,board_unknown_bots,OK,[]
+2026-12-09T09:42,roger_shadow_live(heartbeat),OK,2 min
+2026-12-09T09:42,collector(quotes.csv),OK,1 min
+2026-12-09T09:42,bars_files,OK,110
+2026-12-09T09:42,trades_strat,OK,2 taken; 
+2026-12-09T09:42,trades_combo,OK,4 taken; 
