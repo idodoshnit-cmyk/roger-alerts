@@ -53,7 +53,56 @@ if os.path.exists(P("candidates.csv")):
 A["live"] = [int(day >= _from(n) and ((f == "board" and f"{t}|{e}" in _cl) or (f != "board" and (day < "2026-12-10" or k in ok_led))))
              for n, f, k, t, e in zip(A.num, A.family, A.key, A.ticker, A.entry_time)]
 A = A.drop(columns="key")
+# 12-09 (Hans O3, after the entry audit): real_entry = open of the first 5m bar starting >= signal time + 10 min (what a user reading an email
+# could get); real_ret = the row's own stop/target PERCENTS re-walked from that entry on 5m bars (stop first; entry-bar target needs close >= target;
+# else the 15:50 close), 0.2% fee. Own-exit flags (trailing / break-even / own_exit) are NOT re-walked: pct stop/target + close only. Longs only.
+import numpy as _np
+_RB = {}
+def _bars(tk):
+    if tk not in _RB:
+        _RB[tk] = None
+        for d_ in ("strat_live/bars", "bars"):
+            fp = P(f"{d_}/{tk}.csv")
+            if not os.path.exists(fp): continue
+            try:
+                b = pd.read_csv(fp, index_col=0); b = b[pd.to_numeric(b.Close, errors="coerce").notna()].astype(float)
+                b.index = pd.to_datetime(b.index, utc=True).tz_convert("America/New_York"); b = b[b.index.strftime("%Y-%m-%d") == day]
+                b = b[(b.index.hour * 60 + b.index.minute >= 570) & (b.index.hour < 16)]
+                if day == _now.strftime("%Y-%m-%d"): b = b[b.index + pd.Timedelta(minutes=5) <= pd.Timestamp(_now)]
+                if len(b): _RB[tk] = (b, [t.strftime("%H:%M") for t in b.index]); break
+            except Exception: pass
+    return _RB[tk]
+def _real(r):
+    try:
+        if str(r.side) == "S" or not isinstance(r.entry_time, str) or len(r.entry_time) < 5: return (_np.nan, _np.nan, "")
+        bb = _bars(r.ticker)
+        if bb is None: return (_np.nan, _np.nan, "nobars")
+        b, T5 = bb; e0 = float(r.entry); h_, m_ = int(r.entry_time[:2]), int(r.entry_time[3:5]); tmin = h_ * 60 + m_ + 10
+        idx = [i for i, t in enumerate(T5) if int(t[:2]) * 60 + int(t[3:5]) >= tmin]
+        if not idx or T5[idx[0]] > "15:50": return (_np.nan, _np.nan, "none")
+        i = idx[0]; o, h, l, c = (b[k].values for k in ("Open", "High", "Low", "Close")); e = float(o[i])
+        sp = float(r.stop) / e0 if str(r.stop) not in ("", "nan") else _np.nan
+        tp = float(r.target) / e0 if str(r.target) not in ("", "nan") else _np.nan
+        st = e * sp if sp == sp else -1.0; tg = e * tp if tp == tp else _np.inf
+        n = len([t for t in T5 if t <= "15:50"])
+        if l[i] <= st: return (e, st / e - 1 - 0.002, "stop")
+        if h[i] >= tg and c[i] >= tg: return (e, tg / e - 1 - 0.002, "target")
+        for j in range(i + 1, n):
+            if o[j] <= st: return (e, o[j] / e - 1 - 0.002, "stop")
+            if l[j] <= st: return (e, st / e - 1 - 0.002, "stop")
+            if o[j] >= tg: return (e, o[j] / e - 1 - 0.002, "target")
+            if h[j] >= tg: return (e, tg / e - 1 - 0.002, "target")
+        if T5[n - 1] < "15:50" and day == _now.strftime("%Y-%m-%d") and _hm < "16:00": return (e, _np.nan, "open")
+        return (e, c[n - 1] / e - 1 - 0.002, "close")
+    except Exception: return (_np.nan, _np.nan, "err")
+_R = [_real(r) for r in A.itertuples()]
+A["real_entry"] = [round(x[0], 6) if x[0] == x[0] else _np.nan for x in _R]
+A["real_ret"] = [round(x[1] * 100, 2) if x[1] == x[1] else _np.nan for x in _R]
+A["real_exit"] = [x[2] for x in _R]
 A.to_csv(P("lab_all_trades.csv"), index=False)
+_k = A[(A.cap_taken == 1) & (A.exit.astype(str) != "open") & A.real_ret.notna()]
+_k.groupby(["family", "num", "bot"]).agg(n=("real_ret", "size"), avg_real=("real_ret", "mean"), avg_lab=("result_pct", "mean"),
+    n_live=("live", "sum")).round(3).reset_index().assign(date=day).to_csv(P("real_board.csv"), index=False)
 c = A[A.exit.astype(str) != "open"].copy(); c["win"] = (pd.to_numeric(c.result_pct) > 0).astype(int)
 def st(g): return pd.Series({"n": len(g), "wins": int(g.win.sum()), "avg_pct": round(pd.to_numeric(g.result_pct).mean(), 3) if len(g) else None,
                              "sum_pct": round(pd.to_numeric(g.result_pct).sum(), 2)})
