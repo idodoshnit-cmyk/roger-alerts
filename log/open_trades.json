@@ -1,7 +1,59 @@
 {
- "date": "2026-12-08",
+ "date": "2026-12-09",
  "day_r": 0.0,
  "stopped": false,
- "trades": [],
- "done": true
+ "trades": [
+  {
+   "ticker": "HYPD",
+   "setup": "orb15",
+   "entry": 2.04,
+   "stop": 1.836,
+   "target": 2.448,
+   "i": 3,
+   "open": true,
+   "r": null,
+   "p": 0.5483141415730385,
+   "plan": "tp20",
+   "shares": 24,
+   "k": 33,
+   "half": false,
+   "bank": 0.0,
+   "risk": 0.20399999999999996
+  },
+  {
+   "ticker": "NVA",
+   "setup": "orb15",
+   "entry": 3.13,
+   "stop": 2.817,
+   "target": 3.756,
+   "i": 7,
+   "open": true,
+   "r": null,
+   "p": 0.5510934057526646,
+   "plan": "tp20",
+   "shares": 15,
+   "k": 42,
+   "half": false,
+   "bank": 0.0,
+   "risk": 0.3129999999999997
+  },
+  {
+   "ticker": "INNV",
+   "setup": "vwap_reclaim",
+   "entry": 10.02,
+   "stop": 9.018,
+   "target": 12.024,
+   "i": 10,
+   "open": true,
+   "r": null,
+   "p": 0.5598596470367516,
+   "plan": "tp20",
+   "shares": 4,
+   "k": 37,
+   "half": false,
+   "bank": 0.0,
+   "risk": 1.001999999999999
+  }
+ ],
+ "done": false
 }
