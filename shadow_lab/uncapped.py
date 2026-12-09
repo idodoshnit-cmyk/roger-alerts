@@ -113,7 +113,8 @@ A["real_ret_abs"] = [round(x[3] * 100, 2) if x[3] == x[3] else _np.nan for x in 
 A["real_exit_abs"] = [x[4] for x in _R]
 A.to_csv(P("lab_all_trades.csv"), index=False)
 _k = A[(A.cap_taken == 1) & (A.exit.astype(str) != "open") & A.real_ret.notna()]
-_k.groupby(["family", "num", "bot"]).agg(n=("real_ret", "size"), avg_real=("real_ret", "mean"), avg_real_abs=("real_ret_abs", "mean"), n_abs=("real_ret_abs", "count"), avg_lab=("result_pct", "mean"),
+_k.groupby(["family", "num", "bot"]).agg(n=("real_ret", "size"), avg_real=("real_ret", "mean"), avg_real_abs=("real_ret_abs", "mean"), n_abs=("real_ret_abs", "count"), avg_lab=("result_pct", "mean"), n_stop_already=("real_exit_abs", lambda x: int((x == "stop_already").sum())),
+    n_target_already=("real_exit_abs", lambda x: int((x == "target_already").sum())),
     n_live=("live", "sum")).round(3).reset_index().assign(date=day).to_csv(P("real_board.csv"), index=False)
 c = A[A.exit.astype(str) != "open"].copy(); c["win"] = (pd.to_numeric(c.result_pct) > 0).astype(int)
 def st(g): return pd.Series({"n": len(g), "wins": int(g.win.sum()), "avg_pct": round(pd.to_numeric(g.result_pct).mean(), 3) if len(g) else None,
