@@ -16,3 +16,6 @@ first_seen_utc,symbol,name,market,reason,halt_date,halt_time,pause_price,resume_
 2026-12-09T13:00:02Z,SVA,"Sinovac Biotech, Ltd Ord Shrs",NASDAQ,T12,02/22/2019,16:02:01,,,,
 2026-12-09T13:05:07Z,TRLN,,NASDAQ,M1,12/08/2026,20:55:00.043,,12/09/2026,08:00:00,08:00:00
 2026-12-09T13:05:07Z,PRZO,ParaZero Tech Ltd Ord,NASDAQ,M1,12/08/2026,20:55:00.020,,12/09/2026,08:00:00,08:00:00
+2026-12-09T14:32:05Z,LCU,Lion Copper Corp. Cmn Shs,NASDAQ,LUDP,12/09/2026,09:30:43.576,,12/09/2026,09:30:43,
+2026-12-09T14:32:05Z,SMJF,SMJ International Holdings Inc. Class A Ordinary Shares,AMEX,M,12/09/2026,09:30:15.126,,,,
+2026-12-09T14:32:05Z,AUST,Austin Gold Corp. Common Shares,AMEX,M,12/09/2026,09:30:15.156,,,,
