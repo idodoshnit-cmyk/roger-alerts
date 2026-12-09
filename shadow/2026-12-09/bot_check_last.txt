@@ -1,1 +1,1 @@
-10:13 ET bot_check: 22/25 OK | FAIL: board_rows_committee: 0/5 missing [354, 355, 356, 357, 358] | fresh_committee_trades: 1000000000 min | trades_combo: 56 taken; entry price not in bar/prev close ['89 REGIME:HYPD']
+10:23 ET bot_check: 22/25 OK | FAIL: board_rows_committee: 0/5 missing [354, 355, 356, 357, 358] | fresh_committee_trades: 1000000000 min | trades_combo: 80 taken; entry price not in bar/prev close ['89 REGIME:HYPD', '89 REGIME:NVA']

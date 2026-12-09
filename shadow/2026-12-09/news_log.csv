@@ -1553,3 +1553,432 @@ first_seen_utc,ticker,published_utc,publisher,title,uuid
 2026-12-09T14:42:03Z,ULCC,2026-11-03T00:17:26Z,Simply Wall St.,3 Airline Stocks Retail Investors Are Watching As Lower Oil Reshapes Margins,20d5ea56-230e-3235-86b0-bb00094acffa
 2026-12-09T14:42:03Z,ULCC,2026-11-02T21:00:00Z,PR Newswire,"Frontier Airlines Announces Leadership Changes, Including Appointment of Michael Delehant to Executive Vice President, Chief Operating Officer",1d202edf-134d-31d4-af6f-1cd945e25cb5
 2026-12-09T14:42:03Z,ULCC,2026-11-02T20:24:26Z,TIKR,"JetBlue Soars 11%, Frontier Up 16% as Oil Slides on U.S.-Iran Peace Talk Hopes",7952d12d-b299-328c-b481-85ca11c38148
+2026-12-09T15:12:05Z,ASST,2026-12-09T13:17:26Z,24/7 Wall St.,"Ford and AT&T Both Yield Nearly 5%, but Their Dividends Face Different Risks",fba4a102-0a39-3a44-9bc9-72b8e5195903
+2026-12-09T15:12:05Z,ASST,2026-12-07T16:45:57Z,Unchained,Strive Climbs to No. 2 Among Public Bitcoin Treasury Companies After $30 Million Buy,f6c126ba-9473-3639-b6a6-79adf56ea8e9
+2026-12-09T15:12:05Z,ASST,2026-12-07T16:08:00Z,CryptoProwl,Strive Buys $34.6M in Bitcoin Despite AI Fears and Market Sell-Off,82c151d1-0cae-3452-90bb-ea8d983b99e6
+2026-12-09T15:12:05Z,ASST,2026-12-07T14:37:00Z,Zacks,MSTR's $227M Preferred Buyback: Is Its Capital Strategy Shifting?,7c044548-60e1-35fc-bb40-b74856a50832
+2026-12-09T15:12:05Z,ASST,2026-12-06T01:36:46Z,24/7 Wall St.,Trump Media Got a Margin Call On A $200 Million Loan As Bitcoin Cratered. Could These Bitcoin Treasury Companies Be Next?,e5251127-e63f-3193-b813-fe8de708c1c6
+2026-12-09T15:12:05Z,ASST,2026-12-05T19:08:20Z,Simply Wall St.,Strive (ASST) Stock Looks Reasonable After Its 84% Fall,4b1e7810-0b90-3a00-92d4-e6d5b29f9a92
+2026-12-09T15:12:05Z,ASST,2026-12-05T18:14:14Z,Simply Wall St.,Strive (ASST) Board Reshuffle Keeps Valuation Questions Front And Center,734e348b-85e9-3018-8760-1bf4605a333f
+2026-12-09T15:12:05Z,ASST,2026-12-05T01:34:58Z,Insider Monkey,Investors Just Can’t Stop Dumping Strive Inc. (ASST),aa276248-b5c5-3b3b-93cf-ff09b0e4d79e
+2026-12-09T15:12:05Z,ASST,2026-12-04T17:17:34Z,24/7 Wall St.,"These 3 High-Yield Blue Chips Could Save Roth IRA Investors $5,130 a Year in Taxes",a3c08561-0178-3292-a65c-5db2d8abb425
+2026-12-09T15:12:05Z,ASST,2026-12-04T02:46:52Z,Insider Monkey,Strive (ASST) Investors Are Heading for the Exit,68f6ab14-1bb3-3491-913e-85f5ffade1d4
+2026-12-09T15:12:05Z,ASST,2026-12-04T01:39:35Z,Stocktwits,"Bitcoin Selloff Sparks Quantum Fears, But MSTR, ASST, COIN Stocks Recover Overnight – Crypto Bulls Say ‘No Need To Panic’",f3eb9cd6-c699-313a-8462-c4d14e5ecc5d
+2026-12-09T15:12:05Z,ASST,2026-12-03T16:04:00Z,CryptoProwl,"Strategy, Coinbase Shares Plunge Amid Quantum Security Fears, Gold Surges",3a9a4fb1-74df-3197-9797-fefa8d638803
+2026-12-09T15:12:05Z,ASST,2026-12-02T17:55:46Z,24/7 Wall St.,Billionaire Carl Icahn’s Firm Exited All 20.7 Million of Its JetBlue Shares,ab088abc-cdf7-352d-b184-0d103f184b82
+2026-12-09T15:12:05Z,ASST,2026-12-02T15:57:47Z,24/7 Wall St.,Want Super-Safe Dividend Income? These 4 Communication Services Stocks Have Cash Flow to Spare,c185d92c-700c-32a5-8596-9b56096b4453
+2026-12-09T15:12:05Z,ASST,2026-12-01T15:02:19Z,24/7 Wall St.,"Want $9,000 in Passive Income? Invest $10,000 Into These 5 Dividend Stocks.",15693a91-ffa0-317a-b151-da87901fd197
+2026-12-09T15:12:05Z,ASST,2026-11-30T19:51:54Z,BeInCrypto,Strive CEO Would Rather Sell Bitcoin Than Issue Shares: Why Is He Still Buying?,81480316-cba9-34e0-98ea-d2c6922bd7a9
+2026-12-09T15:12:05Z,AVAV,2026-12-09T14:31:49Z,TIKR,AeroVironment Soars 20% on Raised Outlook; CEO Calls LOCUST a “Multi-Billion Dollar Global Market Opportunity”,91439156-5aa7-3e4f-84bb-b3fb09d43524
+2026-12-09T15:12:05Z,AVAV,2026-12-09T13:38:00Z,Zacks,Can AVAV's New Air Force Laser Order Broaden Its LOCUST Opportunity?,b11f8f69-865f-32e1-9e2e-fb238b18ea5c
+2026-12-09T15:12:05Z,AVAV,2026-12-09T13:34:00Z,Zacks,Should You Buy AVAV as Funded Orders Grow but Cash Demands Persist?,1a201ee7-edcb-3a6e-9cf5-e15b3121b629
+2026-12-09T15:12:05Z,BBW,2026-12-07T16:50:00Z,PR Newswire,"MAKE IT YOURS, MAKE IT MERRY: BUILD-A-BEAR'S MAKE-YOUR-OWN PLUSH GIFTS TURN THE HOLIDAYS INTO A FUN, FESTIVE FAMILY TRADITION",1e60a1fa-cb66-357d-a3b3-f77f22ecfd10
+2026-12-09T15:12:05Z,BBW,2026-12-04T08:31:24Z,Motley Fool,Build-A-Bear: 3 Key Takeaways for Long-Term Investors,3bda888f-4a63-3737-bbf6-87aaed6f344f
+2026-12-09T15:12:05Z,BBW,2026-12-03T22:00:35Z,Moby,"Build-A-Bear Workshop, Inc. Q3 2026 Earnings Call Summary",2d5d4112-66d7-3d40-b4c4-bdf06299ebe1
+2026-12-09T15:12:05Z,BBW,2026-12-03T19:13:32Z,Motley Fool,Build-A-Bear (BBW) Q3 2026 Earnings Call Transcript,37ed7b16-9fe0-3c29-a6a6-2e46f35fe3d2
+2026-12-09T15:12:05Z,BBW,2026-12-03T16:16:41Z,MarketBeat,What Build-A-Bear Workshop (BBW) Said on Its Q3 Earnings Call,8f82bb4a-5651-3cbe-8622-83c70e19bc05
+2026-12-09T15:12:05Z,BBW,2026-12-03T15:20:54Z,GuruFocus.com,"Build-A-Bear Workshop Inc (BBW) (Q3 2026) Earnings Call Highlights: Revenue Miss, Traffic ...",4682658a-fd53-3500-87c1-6603958161a3
+2026-12-09T15:12:05Z,BBW,2026-12-03T14:53:35Z,InvestorsHub,Build-A-Bear Shares Plunge 24.7% as Third-Quarter Results Miss Estimates and Full-Year Guidance Is Cut,aca54bf1-04db-3b2a-b4b4-5bcb0e257e2a
+2026-12-09T15:12:05Z,BBW,2026-12-03T13:30:03Z,Zacks,Build-A-Bear (BBW) Q3 Earnings: How Key Metrics Compare to Wall Street Estimates,9a2f6b39-e9b8-39ca-8d1c-8c108c8b23be
+2026-12-09T15:12:05Z,BBW,2026-12-03T11:56:01Z,Associated Press,Build-A-Bear: Fiscal Q3 Earnings Snapshot,f940150b-2efe-371b-b0b4-33589964d776
+2026-12-09T15:12:05Z,BBW,2026-12-03T11:55:01Z,Zacks,Build-A-Bear (BBW) Q3 Earnings and Revenues Miss Estimates,735a33a1-4382-3ce7-b639-ee64df078cd8
+2026-12-09T15:12:05Z,BBW,2026-12-03T11:45:00Z,Business Wire,Build-A-Bear Workshop Reports Fiscal Third Quarter 2026 Results,dfe45ad2-451c-3994-b905-354d92aab657
+2026-12-09T15:12:05Z,BBW,2026-12-02T12:00:03Z,Zacks,Signet (SIG) Q3 Earnings Top Estimates,9f6db64b-2ecb-39a8-bbec-7567793e3855
+2026-12-09T15:12:05Z,BBW,2026-12-01T11:51:35Z,GuruFocus.com,"Michael Burry Sends Warning Againt Apple, Costco and Coca-Cola. These 10 Stocks Are in Focus",b08aae34-79f1-34a5-8a55-23cc510a21a8
+2026-12-09T15:12:05Z,BBW,2026-11-26T14:00:06Z,Zacks,Earnings Preview: Build-A-Bear (BBW) Q3 Earnings Expected to Decline,1177eb74-885b-3a23-9f39-90d3dde78806
+2026-12-09T15:12:05Z,BBW,2026-11-25T10:10:06Z,GuruFocus.com,Build-A-Bear Workshop Inc's Dividend Analysis,f2de6de9-c01c-3927-96c0-6cdbe62c5b54
+2026-12-09T15:12:05Z,BBW,2026-11-19T21:05:00Z,Business Wire,"Build-A-Bear Workshop to Announce Third Quarter Fiscal 2026 Results and Host Investor Conference Call on December 3, 2026",131cc482-fcc6-35b3-ace1-b4d2b89485e9
+2026-12-09T15:12:05Z,BBW,2026-11-19T16:29:00Z,PR Newswire,Build-A-Bear Debuts Exclusive Holiday Plush Collection for Sanrio Fans,cb70b895-8259-357c-bd40-823e0dc1b52e
+2026-12-09T15:12:05Z,BBW,2026-11-18T19:45:11Z,Motley Fool,Why Build-A-Bear Workshop Rallied on Wednesday,53e44b48-b412-3672-99aa-9060e024cf61
+2026-12-09T15:12:05Z,BBW,2026-11-18T17:07:00Z,PR Newswire,Build-A-Bear Workshop Appoints Holly Tybor as SVP Chief Product and Innovation Officer,72e976d6-9e79-3a30-95a2-26a1a29ca2af
+2026-12-09T15:12:05Z,BBW,2026-11-11T21:05:00Z,Business Wire,"Build-A-Bear Workshop, Inc. Announces Quarterly Cash Dividend",cea4d3c0-7af0-3624-900f-195a93157d70
+2026-12-09T15:12:05Z,BNAI,2026-12-09T00:16:35Z,Simply Wall St.,Does Debt Funded AI Buildout Change The Bull Case For Oracle Stock (ORCL)?,67b3a2c7-b098-303d-9fa3-d3195236236d
+2026-12-09T15:12:05Z,BNAI,2026-12-08T01:12:23Z,MarketBeat,What Brand Engagement Network (BNAI) Said on Its Q3 Earnings Call,4e7283ed-be8f-3b1f-b8a6-269c4c50228b
+2026-12-09T15:12:05Z,BNAI,2026-12-07T23:20:15Z,GuruFocus.com,Brand Engagement Network Inc (BNAI) (Q3 2026) Earnings Call Highlights: Revenue Surges Tenfold ...,55f7b745-30ea-327a-b60e-fa41950a5d0a
+2026-12-09T15:12:05Z,BNAI,2026-12-07T13:30:00Z,Moby,"Brand Engagement Network, Inc. Q3 2026 Earnings Call Summary",4cb93ac4-2221-306a-8c06-0ea3d7fa5900
+2026-12-09T15:12:05Z,BNAI,2026-12-03T17:55:00Z,PR Newswire,"Brand Engagement Network to Host Earnings Conference Call on December 7, 2026",9ceefd30-27e6-3022-8713-0929e7d88dcd
+2026-12-09T15:12:05Z,BNAI,2026-12-02T13:02:06Z,Benzinga,Why Is Brand Engagement Stock Trading Higher On Wednesday?,6961c12e-a4a0-38d7-aa71-383dce6d2206
+2026-12-09T15:12:05Z,BNAI,2026-12-01T14:25:00Z,PR Newswire,Brand Engagement Network Increases Ownership in Accelevate Solutions to 20%,a8ad2f9a-1827-30f7-8567-880698c111a6
+2026-12-09T15:12:05Z,BNAI,2026-11-30T11:40:00Z,PR Newswire,Brand Engagement Network's Cataneo MYDAS Platform Now Available on Oracle Cloud Marketplace,3af30923-0da8-35e8-9482-9ebcf6d2b688
+2026-12-09T15:12:05Z,BNAI,2026-11-25T13:13:05Z,InvestorsHub,Brand Engagement Network Shares Surge 23.3% Following Strong Revenue Growth and Narrower Quarterly Loss,809774e3-cbc1-3d5d-853e-ccace550fa68
+2026-12-09T15:12:05Z,BNAI,2026-11-25T12:07:39Z,MT Newswires,Top Premarket Gainers,a84498dd-4d1b-3f50-980d-d9c7fe870bd4
+2026-12-09T15:12:05Z,BNAI,2026-11-23T11:35:00Z,PR Newswire,Brand Engagement Network Reports Third Quarter 2026 Results,e731c74f-bd40-3119-96fd-599cfc254d47
+2026-12-09T15:12:05Z,BNAI,2026-10-29T10:00:00Z,PR Newswire,Brand Engagement Network (NASDAQ: BNAI) Co-Founder and AI Pioneer Dr. Patrick Nunally Invited to Speak at the Vatican on AI and the Human Spirit,a3b48b6e-f04d-3577-ae27-9809ab0fb7f9
+2026-12-09T15:12:05Z,BNAI,2026-09-22T13:27:00Z,PR Newswire,Brand Engagement Network Secures $1.05 Million Private Placement at a Premium to Market,2993f51c-476e-37db-bf0c-fc9997f17ba2
+2026-12-09T15:12:05Z,BNAI,2026-09-18T14:58:00Z,PR Newswire,BEN Shareholder Skye Africa Intelligence Commissioned to Develop SafariOS Concierge in Tanzania,6011f29d-8efb-30d2-a54d-51c11e989c8c
+2026-12-09T15:12:05Z,BNAI,2026-09-17T19:45:00Z,PR Newswire,Brand Engagement Network (NASDAQ: BNAI) Reports Filing of Cataneo Financial Statements and Provides Business Update,7dd5f72e-8348-38dd-b72f-7a88c2bdda47
+2026-12-09T15:12:05Z,BNAI,2026-09-14T11:32:00Z,PR Newswire,"Conversational AI Technology Transforms Commercial Breaks Into Real-Time, One-to-One Viewer Engagement Across Broadcast and Streaming Content",bdd48cfd-fb82-3433-a892-dc9f85d434bd
+2026-12-09T15:12:05Z,BNAI,2026-09-11T10:00:00Z,PR Newswire,Accelevate Solutions and Brand Engagement Network Launch AI-Powered Passenger Engagement Platform for LAX Off-Airport Shuttle Providers,0edc49cb-a869-36cc-b2a4-939e74187430
+2026-12-09T15:12:05Z,BNC,2026-10-30T21:36:15Z,Moby,A $6.4 Billion Hack Just Turned Crypto Upside Down,040727cf-31e8-3d37-afd8-792d77d70633
+2026-12-09T15:12:05Z,BNC,2026-10-27T07:24:31Z,99bitcoins,CZ Rings Nasdaq Bell as BNB Pushes Deeper Into Wall Street,91af4068-d5aa-33e0-9cfe-984dc69fa4ec
+2026-12-09T15:12:05Z,BNC,2026-10-26T20:10:29Z,Moby,Binance’s CZ Has the Last Laugh,24514607-6616-3987-919d-ad3c8471c74e
+2026-12-09T15:12:05Z,BNC,2026-10-19T13:50:39Z,MT Newswires,BNB Standard Names Alex Odagiu as CEO,683b06ca-7013-3aa3-a363-7093758ae9ed
+2026-12-09T15:12:05Z,BNC,2026-09-29T16:50:52Z,Stocktwits,BNC Stock Snaps Two-Day Slide As CEA Industries Changes Name To BNB Standard,df8cebc2-261a-35ef-adb0-127595265c77
+2026-12-09T15:12:05Z,BNC,2026-09-18T11:16:33Z,MT Newswires,Top Premarket Gainers,74c861ad-ae86-3df4-99e8-eff14860b0ad
+2026-12-09T15:12:05Z,BNC,2026-09-14T11:23:38Z,MT Newswires,Top Premarket Gainers,e763c98a-b929-3f8c-a523-db4dd54b8916
+2026-12-09T15:12:05Z,BNED,2026-12-09T13:55:02Z,Zacks,How Much Upside is Left in Barnes & Noble Education (BNED)? Wall Street Analysts Think 44.12%,9c0b29ef-6889-3b45-a2b6-b3cc4f0e0b06
+2026-12-09T15:12:05Z,BYND,2026-12-04T13:30:02Z,Zacks,Beyond Meat (BYND) Crossed Above the 50-Day Moving Average: What That Means for Investors,a4b0edbb-b2f4-3a17-a30c-26c60cead39b
+2026-12-09T15:12:05Z,BYND,2026-12-02T11:45:00Z,Zacks,5 Broker-Favored Stocks to Bet on Amid Market Volatility,40520565-5d8d-3800-bf13-aa5db943b08f
+2026-12-09T15:12:05Z,BYND,2026-11-26T17:05:14Z,GuruFocus.com,Beyond Meat Stock Rockets 20% as Big Event Looms,6ac2c0ec-6ae7-339d-a72e-1faed1f83097
+2026-12-09T15:12:05Z,BYND,2026-11-16T15:47:00Z,Grocery Dive,Target names food industry executive as a director,6a0d34d7-ef29-3940-b21e-ef4e94620c9d
+2026-12-09T15:12:05Z,BYND,2026-11-13T21:05:00Z,GlobeNewswire,Beyond Meat® Announces Inducement Grants Under Nasdaq Listing Rule 5635(c)(4),01dac5db-191c-3221-b6d6-3121be0c9b75
+2026-12-09T15:12:05Z,BYND,2026-11-11T20:15:50Z,Zacks,"After Plunging 21.6% in 4 Weeks, Here's Why the Trend Might Reverse for Beyond Meat (BYND)",7c848400-6961-3a11-8d67-fc786b488161
+2026-12-09T15:12:05Z,BYND,2026-11-05T18:29:30Z,Motley Fool,Beyond Meat (BYND) Q3 2026 Earnings Call Transcript,bd5b53eb-5463-35a6-a180-6753874733cc
+2026-12-09T15:12:05Z,BYND,2026-11-05T05:14:15Z,GuruFocus.com,Beyond Meat Inc (BYND) Q3 2026 Earnings Call Highlights: Margin Milestone Masks Revenue Slide ...,e3b2948f-5010-34d8-816c-4f59f0518af9
+2026-12-09T15:12:05Z,BYND,2026-11-05T01:14:17Z,MarketBeat,What Beyond Meat (BYND) Said on Its Q3 Earnings Call,804c410b-0de1-349d-a6ca-9343867fb84a
+2026-12-09T15:12:05Z,BYND,2026-11-05T00:41:00Z,GlobeNewswire,Beyond Meat® Reports Third Quarter 2026 Financial Results,77744da7-67b6-37e9-acc1-d081600b3e99
+2026-12-09T15:12:05Z,BYND,2026-11-04T23:45:08Z,Zacks,"Beyond Meat (BYND) Reports Q3 Loss, Beats Revenue Estimates",87ea8f6e-72da-3031-a3f5-dd9ae1f225ad
+2026-12-09T15:12:05Z,BYND,2026-11-04T22:51:20Z,Associated Press,Beyond Meat: Q3 Earnings Snapshot,36a1b1f4-028e-3e47-bad0-90ab2cf599e4
+2026-12-09T15:12:05Z,BYND,2026-11-04T22:39:29Z,StockStory,Beyond Meat (NASDAQ:BYND) surprises with Q3 2026 sales,824f48dc-b249-340b-b403-e1db7ee5a34a
+2026-12-09T15:12:05Z,BYND,2026-10-29T21:14:19Z,MarketBeat,Pilgrim's Pride Q3 Earnings Call Highlights,1e8af1e5-83a8-3a2a-956c-dd3d0fcc42bf
+2026-12-09T15:12:05Z,BYND,2026-10-29T10:00:00Z,GlobeNewswire,Beyond Meat® Announces Beyond Steak® Filet Available at Sprouts Farmers Market Stores,7a3647ae-dd28-32ff-b1d2-0c369e73bb64
+2026-12-09T15:12:05Z,BYND,2026-10-28T22:30:10Z,Zacks,Pilgrim's Pride (PPC) Q3 Earnings and Revenues Surpass Estimates,272130b6-c2ac-3f35-8b92-13dfb95372ae
+2026-12-09T15:12:05Z,BYND,2026-10-23T10:35:03Z,Trefis,Should You Buy McCormick Stock For Its Cash?,56b28a7c-21a3-3ab9-8aa0-6b4933a75ce9
+2026-12-09T15:12:05Z,BYND,2026-10-22T20:05:00Z,GlobeNewswire,"Beyond Meat® to Report Third Quarter 2026 Financial Results on November 4, 2026",c372d491-3ccd-31f0-958b-d9c688aaa17a
+2026-12-09T15:12:05Z,BYND,2026-10-19T15:04:55Z,StockStory,3 Small-Cap Stocks with Open Questions,964c72f2-03eb-3ec2-b165-4983c011ab6c
+2026-12-09T15:12:05Z,BYND,2026-10-15T14:42:57Z,Just Drinks,Beyond Meat moves protein drinks line into energy,7864352d-aa6d-3daa-ae75-649ef096877d
+2026-12-09T15:12:05Z,CHWY,2026-12-09T14:59:06Z,Stocktwits,Why Is CHWY Stock Up Today?,62731314-f8c6-337b-8f23-561a6f12c4af
+2026-12-09T15:12:05Z,CHWY,2026-12-09T14:51:29Z,MT Newswires,"Update: Chewy Shares Rise on Fiscal Q3 Results, Share Buyback Authorization",1a416f57-462a-37e3-83ef-903ee12dc1a9
+2026-12-09T15:12:05Z,CHWY,2026-12-09T14:45:00Z,Proactive,Chewy beats third-quarter sales and margin guidance as active customers and Autoship grow,6a3a971e-eb97-37d3-8726-66c722ae4759
+2026-12-09T15:12:05Z,CHWY,2026-12-09T14:41:33Z,MT Newswires,Chewy Raises Full-Year Sales Outlook Following Fiscal Third-Quarter Beat,4c4aa8f3-32ea-3537-884c-36591a239ba0
+2026-12-09T15:12:05Z,CNF,2026-11-13T21:05:00Z,PR Newswire,CNFinance Announces Change of Auditor,81cd889b-7f3e-35cd-85d5-e5a17af83830
+2026-12-09T15:12:05Z,CRCL,2026-12-09T14:42:29Z,Yahoo Finance,"Bitcoin races back toward $50,000, with Strategy, Coinbase, and Robinhood leading the stock market",4f69fd29-79f8-43c9-a3b9-9dcfa996ed02
+2026-12-09T15:12:05Z,CRCL,2026-12-09T13:21:20Z,TIKR,Brian Armstrong’s Coinbase Stake Has Lost $4.6 Billion Since Last December. His Votes Slipped Below Half,a7ccbfb6-d92b-313d-a64a-2f9deeb24200
+2026-12-09T15:12:05Z,CRCL,2026-12-09T11:55:00Z,GlobeNewswire,YieldMax® ETFs Announces Weekly Distributions for Group 2 ETFs,ce8b45db-b321-32bd-ac05-ecc99e286332
+2026-12-09T15:12:05Z,CRCL,2026-12-09T11:24:03Z,MT Newswires,Chardan Initiates Circle Internet Group at Neutral With $53 Price Target,d274562e-c959-3f44-af5d-929e2533237a
+2026-12-09T15:12:05Z,CRCL,2026-12-09T05:33:14Z,Stocktwits,"Cathie Wood's Ark Keeps Buying Crypto Stocks — Adds Coinbase, Robinhood, Circle Again",2b838cd3-fc3d-35c4-bca6-dcccd30851fe
+2026-12-09T15:12:05Z,CRCL,2026-12-09T03:17:42Z,Simply Wall St.,Circle Internet Group (CRCL) Will See USDC Accepted As Futures Margin December 21,2744208d-eb77-3267-8949-ebe1e79407fb
+2026-12-09T15:12:05Z,CRCL,2026-12-08T20:15:05Z,BeInCrypto,Why the Bank of England Let US Dollar Stablecoin USDC Settle UK Securities Tests,d1601b4c-454f-331e-9a0a-7450799f75ed
+2026-12-09T15:12:05Z,CRCL,2026-12-08T15:12:00Z,CryptoProwl,Intercontinental Exchange To Accept USDC Stablecoin As Collateral,f899336a-0639-376c-b05f-97bc4e8e0fbd
+2026-12-09T15:12:05Z,CRCL,2026-12-08T11:45:58Z,Unchained,Crypto Futures Traders on ICE Will Be Able to Post USDC From Dec. 21,af3f8b23-1e6d-3838-ad4d-6a98eee1b7ef
+2026-12-09T15:12:05Z,CRCL,2026-12-07T22:44:16Z,TIKR,Chamath’s Top Pair Trade Is “Short Crypto.” Coinbase’s CEO Pushes Back. Who’s Right?,15c973b5-c194-3273-88f9-9b9e3cf27df2
+2026-12-09T15:12:05Z,CRCL,2026-12-07T19:06:18Z,Bankless,NYSE Owner's Futures Exchange Moves to Allow USDC as Margin,45324a93-9d3d-31de-af62-c476088890ea
+2026-12-09T15:12:05Z,CRCL,2026-12-07T16:58:54Z,Stocktwits,CRCL Stock Jumps After ICE Seeks CFTC Approval To Accept USDC For Crypto Futures Collateral,4d23af17-2529-3d1a-8105-19fc633aaf34
+2026-12-09T15:12:05Z,CRCL,2026-12-07T16:00:02Z,TIKR,"Coinbase Soars 7%, Circle Up 5% as Bitcoin Rebounds: Musk Sees “Plenty of Time for Bitcoin”",3ebce63d-154d-397c-bd94-7b77fe1a8063
+2026-12-09T15:12:05Z,CRCL,2026-12-07T13:53:36Z,24/7 Wall St.,Cathie Wood Bought $35 Million of Crypto Stocks the Day Before Bitcoin Crashed,d9334357-7358-37c1-8822-54af3a67cfd1
+2026-12-09T15:12:05Z,CRCL,2026-12-07T10:59:51Z,Reuters,Crypto rout unlikely to fuel unwind of stablecoin Treasury holdings,edb4da0a-0a3b-3e00-89e9-8263e6fb45dd
+2026-12-09T15:12:05Z,CRCL,2026-12-07T00:12:56Z,Simply Wall St.,Kaga ElectronicsLtd And 2 Owner Operator Stocks To Watch,d775ab5e-4530-31c8-9f8d-17f75181067c
+2026-12-09T15:12:05Z,CRCL,2026-12-06T16:01:02Z,Insider Monkey,Circle (CRCL) Has a $41 Billion Payments Opportunity; Can It Reduce Its Reliance on Reserve Income?,b72434dd-c612-3aff-8943-de47d50b531e
+2026-12-09T15:12:05Z,CRML,2026-12-08T17:03:32Z,24/7 Wall St.,"MP Materials Is Down 4% Today and 14% in Three Days as Rare Earth Stocks Keep Sliding. Here’s What It Means for a 65-Year-Old With $100,000 in MP Materials",8abddc51-7b65-3af9-90b8-b1d4feac47ca
+2026-12-09T15:12:05Z,CRML,2026-12-07T09:12:30Z,Mining Technology,Critical Metals completes Tanbreez pilot plant installation,672f4c1e-4e10-39c4-a8df-abd62cac4a04
+2026-12-09T15:12:05Z,CRML,2026-12-05T18:16:31Z,Insider Monkey,5 Best Rare Earth Stocks To Buy for 2027,cb62bb35-3012-3c1d-aab3-b2fad2b58b1e
+2026-12-09T15:12:05Z,CRML,2026-12-04T18:54:20Z,24/7 Wall St.,Trump Tightened Rules on Chinese Critical Minerals in July. MP Materials Just Fell 6% as the Pentagon Reportedly Plans Waivers for Defense Contractors,c2ba7dfd-cf37-3bb9-b3de-634a1c0a91af
+2026-12-09T15:12:05Z,CRML,2026-12-04T14:30:07Z,MT Newswires,Critical Metals Completes Tanbreez Pilot Plant Construction,51b85f77-debc-3c65-86c0-522806623f2b
+2026-12-09T15:12:05Z,CRML,2026-12-04T13:50:00Z,GlobeNewswire,Critical Metals Corp. (Nasdaq: CRML) Completes Mechanical Construction and Installation of Tanbreez Pilot Plant and Brings Laboratory Into Full Operation in Greenland,dc92168a-44c5-3926-9426-7769d2d6f896
+2026-12-09T15:12:05Z,CRML,2026-12-04T04:34:50Z,Simply Wall St.,3 Lithium Stocks With Market Caps Up To $520 Million,97c3b275-139e-3e72-a092-a6e3ab82937c
+2026-12-09T15:12:05Z,CRML,2026-12-04T03:14:21Z,Simply Wall St.,3 Rare Earth Stocks With Revenue Growth Up To 62%,e7055c31-29e7-3ee1-bda7-cfab5e894b52
+2026-12-09T15:12:05Z,CRML,2026-12-02T17:54:15Z,24/7 Wall St.,MP Materials Is Still Down 19% This Year. Can MP Stock Get Back to $70 in 2027?,311d57ef-9bb4-3d45-8b27-a492e99e237a
+2026-12-09T15:12:05Z,CRML,2026-12-02T15:02:23Z,24/7 Wall St.,"United States Antimony Rises 5% as Critical Minerals Extend Week’s Rebound; Critical Metals Jumps 8%, USA Rare Earth Gains 6%",4af907aa-c0b4-3071-a967-9a67ab73b473
+2026-12-09T15:12:05Z,CRML,2026-12-01T15:58:19Z,24/7 Wall St.,MP Materials and USA Rare Earth Climb 6% as Thailand’s Planned Mining Chemical Ban Keeps Non-China Supply in Focus; United States Antimony Surges 12%,4173efdd-a04b-3093-9784-04c54318b3d6
+2026-12-09T15:12:05Z,CRML,2026-11-30T07:50:32Z,Stocktwits,"MP, CRML, UUUU, USAR Stocks Rise Overnight: Retail Bets Thailand's Myanmar Chemical Ban Could Tighten Rare Earth Supply",89c82b0c-4421-315c-b2d7-8c68084e4daf
+2026-12-09T15:12:05Z,CRML,2026-11-27T15:56:04Z,24/7 Wall St.,USA Rare Earth Is Down 27% in a Month. Can USAR Stock Get Back to Canaccord’s $10 Target?,3a22fad6-3876-3a26-8ee6-d6396a25a203
+2026-12-09T15:12:05Z,CRML,2026-11-27T03:17:11Z,Simply Wall St.,Top 3 Lithium Stocks To Watch In November 2026,5bd2d010-63ab-36d2-95d6-eb703a0f7566
+2026-12-09T15:12:05Z,CRML,2026-11-27T02:14:44Z,Simply Wall St.,Top 3 Rare Earth Stocks To Watch In November 2026,8a69e31c-cdb1-3992-a31a-7b574e5dbc05
+2026-12-09T15:12:05Z,CRML,2026-11-25T17:00:22Z,GuruFocus.com,Critical Metals (CRML) Stock Is Down 16.7% Today Amid Market Selloff,222a757a-2cef-3c29-a4dd-491590376fbe
+2026-12-09T15:12:05Z,CRML,2026-11-25T14:17:21Z,24/7 Wall St.,"USA Rare Earth Drops 6% as China Extends Mineral Export Pause and New U.S. Tariffs Loom; Critical Metals Declines 5%, MP Materials Falls 3%",a835f4a8-a9d9-3887-b67a-582bfe3f48a8
+2026-12-09T15:12:05Z,CRML,2026-11-25T09:33:52Z,Stocktwits,"USAR, CRML, UAMY, MP Stocks Drop Premarket: China Extends Mineral Export Pause Amid Looming US Tariff Hikes",0becab9c-8a8d-3337-b692-18c1382c2f29
+2026-12-09T15:12:05Z,CRML,2026-11-23T18:04:05Z,24/7 Wall St.,"USA Rare Earth Jumps 13% as Critical Minerals Rebound With the Market; United States Antimony Rallies 9%, MP Materials Gains 6%",e6be9328-53c7-3f32-ac3a-2794875b130b
+2026-12-09T15:12:05Z,CRML,2026-11-20T15:27:58Z,Motley Fool,Why Critical Metals Stock Plunged This Week,7cbc82bd-8f18-306b-8dd4-644224200f31
+2026-12-09T15:12:05Z,DNTH,2026-12-09T14:33:06Z,InvestorsHub,Dianthus Therapeutics Shares Rise 21% as Phase 2 Claseprubart Trial Meets Key Endpoints,2f52a2ff-88bb-3173-8106-0692b8438559
+2026-12-09T15:12:05Z,FOIL,2026-12-05T12:36:00Z,PR Newswire,Londian Wason Reports First Half 2026 Results: Strong Revenue Growth and Ambitious Targets Under the 2026 Share Option Scheme,bac5035a-6555-3819-88ae-43c1f9f79265
+2026-12-09T15:12:05Z,FOIL,2026-10-10T02:11:26Z,Simply Wall St.,3 Battery Stocks Trading Up To 63% Below Fair Value,192498b7-e072-3e30-a7d4-b9a7b3bb0722
+2026-12-09T15:12:05Z,GLXY,2026-12-08T21:12:51Z,MT Newswires,"Galaxy Digital Insider Bought Shares Worth $4,017,013, According to a Recent SEC Filing",f340db35-d88a-3304-a9e0-7007ce6ba389
+2026-12-09T15:12:05Z,GLXY,2026-12-08T18:19:32Z,Yahoo Finance,Bitcoin's price is trailing rivals as the crypto industry races to bolster its defenses,f682e970-a4af-425c-86e6-b7101efce3b4
+2026-12-09T15:12:05Z,GLXY,2026-12-08T15:58:00Z,CryptoProwl,UBS Taps Galaxy Digital to Help Wealthy US Clients Move Bitcoin Into ETPs,378ef13b-be49-30aa-9953-74e61e315a1a
+2026-12-09T15:12:05Z,GLXY,2026-12-08T08:57:24Z,MT Newswires,"Galaxy Digital Insider Bought Shares Worth $2,003,840, According to a Recent SEC Filing",b3d61770-1e20-3103-83a7-a450d20558db
+2026-12-09T15:12:05Z,GLXY,2026-12-07T23:20:22Z,TIKR,Bloomberg Intelligence Cut Its Neocloud Forecast 40%. Applied Digital Has $11 Billion Riding on CoreWeave,7e077d59-16fa-3812-ae6a-808fae6fd8e7
+2026-12-09T15:12:05Z,GLXY,2026-12-07T19:17:32Z,24/7 Wall St.,Bitcoin Rebounded 7.8% After a Three-Day Crash. Is It a Bull Trap?,d1d463f8-9f8a-32c7-818b-0ac922a1d786
+2026-12-09T15:12:05Z,GLXY,2026-12-07T17:49:00Z,24/7 Wall St.,"Could Bitcoin Fall to the High $30,000s? ChatGPT Responds to Benjamin Cowen",cc738e63-2ce1-34bb-a05e-44bbabf937e6
+2026-12-09T15:12:05Z,GLXY,2026-12-07T13:23:00Z,Zacks,BNY Expands Digital Asset Capabilities: Can It Boost Revenues?,a15ccd1f-dfa8-3483-af4f-aee8a33a6ab0
+2026-12-09T15:12:05Z,GLXY,2026-12-06T19:37:20Z,24/7 Wall St.,Could Bitcoin Go to Zero? Gemini Neon Responds to Peter Schiff,b8e8e1a4-ee46-32b4-b62f-3aa8eef90100
+2026-12-09T15:12:05Z,GLXY,2026-12-06T17:20:46Z,TIKR,"Applied Digital Is “Existentially Tied” to CoreWeave, Warns Ed Zitron. It Needs $10 Billion for the Meta Build",be857e75-52eb-3570-ab5b-bea0a985934c
+2026-12-09T15:12:05Z,GLXY,2026-12-06T01:36:46Z,24/7 Wall St.,Trump Media Got a Margin Call On A $200 Million Loan As Bitcoin Cratered. Could These Bitcoin Treasury Companies Be Next?,e5251127-e63f-3193-b813-fe8de708c1c6
+2026-12-09T15:12:05Z,GLXY,2026-12-05T01:39:16Z,Insider Monkey,Galaxy Digital (GLXY) Suffers Another Blow as Stock Crashes to All-Time Low. Here’s Why,a42473b2-2a45-3259-8b36-b1c7ab4bef7c
+2026-12-09T15:12:05Z,GLXY,2026-12-04T16:40:19Z,TIKR,CoreWeave Sinks 11% as OpenAI Trails Internal Revenue Target,17892440-32b6-3210-a0e2-7cbd10218eea
+2026-12-09T15:12:05Z,GLXY,2026-12-04T01:22:00Z,CryptoProwl,Morgan Stanley Sees Robinhood Buying Opportunity in Crypto Selloff,99d7efb4-0bd4-32df-b2be-9d52de1c0dd4
+2026-12-09T15:12:05Z,GLXY,2026-12-03T17:12:53Z,Simply Wall St.,3 ETFs That Give You Galaxy Digital In Different Doses,0e5d1879-7672-3519-a539-d2d87b330054
+2026-12-09T15:12:05Z,GLXY,2026-12-03T14:43:39Z,The Wall Street Journal,The Crypto Stocks to Watch Today,a9ba0569-fc2b-37e5-a07d-53b18b90ea33
+2026-12-09T15:12:05Z,GLXY,2026-12-01T19:33:26Z,Bankless,Sky’s stUSDS Crunch Eases After $69M Repayment,80032ece-2416-3b73-9fa5-12e42755dce4
+2026-12-09T15:12:05Z,GLXY,2026-12-01T09:29:13Z,BeInCrypto,Ethereum's Worst November Since 2018 Has Whales Buying. But History Has a Warning,582ac0fc-0df3-32df-a536-01aa7462aba5
+2026-12-09T15:12:05Z,GLXY,2026-11-30T23:09:25Z,24/7 Wall St.,"Could Buying Bitcoin Under $60,000 Set You Up for Life in 10 Years?",29807076-d7d3-3f56-8d0b-bdeb64a3856f
+2026-12-09T15:12:05Z,GNLX,2026-11-16T21:14:00Z,GlobeNewswire,Genelux Corporation Reports Third Quarter Financial Results and Provides Business Updates,f8e578ec-9cfc-3c62-8ec5-6ade1f406356
+2026-12-09T15:12:05Z,HIVE,2026-12-08T23:25:45Z,TheStreet,Roundtable 100 analyst downgrades HIVE's safety score,ced96c61-aae6-3465-919b-6f3e8930ce68
+2026-12-09T15:12:05Z,HIVE,2026-12-03T14:39:04Z,GuruFocus.com,Strategy Leads Crypto Bloodbath -- Bitcoin Suffers Its Steepest Sell-Off in Months,0e3a368a-6d14-3a81-915c-06acb9b22511
+2026-12-09T15:12:05Z,HIVE,2026-11-16T23:51:49Z,TheStreet,Hive Digital CEO says its five-year-old Nvidia GPUs still produce cash flow,72b79792-96f1-32aa-ab38-064ffdf079b3
+2026-12-09T15:12:05Z,HIVE,2026-11-16T18:29:26Z,TheStreet,Nvidia falls 49 spots on the Roundtable 100 following CEO's exit,f8251748-09b1-3e83-bad9-4335862e7a7d
+2026-12-09T15:12:05Z,HIVE,2026-11-14T02:12:27Z,Simply Wall St.,HIVE Digital Technologies (TSX:HIVE) Stock Sees Fair Value Cut As Analysts Lower Targets,bfc9af9a-e0a4-3f54-94e0-1d7db09c3635
+2026-12-09T15:12:05Z,HIVE,2026-11-13T17:01:47Z,GuruFocus.com,HIVE Digital Technologies Ltd (HIVE) (Q2 2027) Earnings Call Highlights: HPC Revenue Hits $40 ...,70d1d7de-3013-3813-9d72-45b71f713a3b
+2026-12-09T15:12:05Z,HIVE,2026-11-12T22:48:57Z,TheStreet,Hive sets $500 million annual revenue run-rate goal for early 2027,5cbc89d3-a560-34bd-a535-2ebec6b6749d
+2026-12-09T15:12:05Z,HIVE,2026-11-11T23:59:00Z,TheStreet,How HIVE added more mining power in six months than most miners add in years,fd4557df-fdf7-3fd1-ae87-7fa55a18b06b
+2026-12-09T15:12:05Z,HIVE,2026-11-11T15:29:00Z,CryptoProwl,"CoreWeave Revenue Climbs 168% to $3.66 Billion, Raises 2026 Guidance",61276aac-5ed3-382a-aac0-655c1d3b378c
+2026-12-09T15:12:05Z,HIVE,2026-11-11T13:12:04Z,MT Newswires,"B. Riley Cuts Price Target on HIVE Digital Technologies to $5 From $8, Keeps Buy Rating",75db9c55-1304-3f3c-bc4d-4feebeab1fde
+2026-12-09T15:12:05Z,HIVE,2026-11-10T22:46:02Z,decrypt,Bitcoin Miner HIVE Eyes $45 Million in Annual Revenue From AI Deal,1a2779d9-bb65-3c1f-b150-cea1b18b206c
+2026-12-09T15:12:05Z,HIVE,2026-11-10T22:20:23Z,Motley Fool,HIVE Digital (HIVE) Q2 2027 Earnings Call Transcript,4ea815be-cc23-3551-818c-d9b07a89ef07
+2026-12-09T15:12:05Z,HIVE,2026-11-10T17:15:15Z,MarketBeat,HIVE Digital Technologies Q2 Earnings Call Highlights,073011f7-8480-3a47-9233-edf7e8f563a0
+2026-12-09T15:12:05Z,HIVE,2026-11-10T16:21:05Z,TheStreet,Hive posts $84.9 million fiscal Q2 2027 revenue with AI cloud sales up 70%,b47b2c79-42a2-383c-b9c4-3ded1483d1ea
+2026-12-09T15:12:05Z,HIVE,2026-11-10T13:37:00Z,Proactive,HIVE Digital Technologies sees contracted GPU cloud revenue reaches about $185M as quarterly sales rise,dc488beb-5fff-31c5-b9f0-3982496c2f4c
+2026-12-09T15:12:05Z,HIVE,2026-11-10T13:30:00Z,Moby,HIVE Digital Technologies Ltd. Q2 2027 Earnings Call Summary,7a7fff6d-a030-3d4e-a141-c88b655da2b2
+2026-12-09T15:12:05Z,HIVE,2026-11-10T11:43:45Z,InvestorsHub,HIVE Digital Reports $84.9 Million in Q2 Revenue as AI Computing Business Grows 70.7%,cfa854e2-59f2-3a21-984f-f40602541572
+2026-12-09T15:12:05Z,HIVE,2026-11-10T02:05:00Z,CryptoProwl,HIVE Digital Mines 49% More Bitcoin but Posts $78.7M Quarterly Loss,8e0c5892-4da4-39d7-a861-d2087269e556
+2026-12-09T15:12:05Z,HIVE,2026-11-10T01:05:02Z,Zacks,"HIVE Digital Technologies (HIVE) Reports Q2 Loss, Tops Revenue Estimates",4f6eb571-9dcb-3189-8d68-838fc9907657
+2026-12-09T15:12:05Z,HUBC,2026-12-09T14:15:00Z,GlobeNewswire,"HUB Cyber Security Announces Non-Binding Letter of Intent for Proposed $350 Million Business Combination with Brazilian Transition Metals, Owner of the Falcon Rare Earth Elements and Titanium Project in Brazil",05479e1a-0556-3997-9ba9-1ad37c3d6b52
+2026-12-09T15:12:05Z,HUBC,2026-12-08T19:23:00Z,GlobeNewswire,HUB Cyber Security Advances Corporate Transformation Strategy; Anticipates Near-Term Announcements Regarding Strategic Transactions,24936aa5-d741-3e1c-a7cb-12194946b3de
+2026-12-09T15:12:05Z,HUBC,2026-12-07T21:15:00Z,GlobeNewswire,HUB Cyber Security Announces It Will No Longer Pursue Transaction With Evofem; Retains Evofem Notes as It Evaluates Paths to Return Value to Shareholders,c3612142-3c04-385a-a2e2-fc00467506a9
+2026-12-09T15:12:05Z,HUBC,2026-11-23T13:45:00Z,GlobeNewswire,HUB Cyber Security Announces Appointment of Richard Paolone as Chief Executive Officer and Joseph Tung as Chairperson of the Board as Part of Further Changes in the Company’s Reorganization,2069e23f-6f35-3768-8f1d-07cdd85ad018
+2026-12-09T15:12:05Z,HUBC,2026-11-10T13:30:00Z,GlobeNewswire,HUB Announces Reverse Share Split,39c74ea0-42d1-3faa-bc78-b034e81359d6
+2026-12-09T15:12:05Z,HUBC,2026-11-03T15:30:18Z,Associated Press,BC-Most Active Stocks,c8c6340a-e4a3-3d5a-8b5f-67040a084a5a
+2026-12-09T15:12:05Z,HUBC,2026-10-30T14:30:26Z,Associated Press,BC-Most Active Stocks,4715ba14-c863-3a07-87c8-aca3606d277f
+2026-12-09T15:12:05Z,HUBC,2026-10-13T20:15:00Z,GlobeNewswire,HUB Cyber Security Appoints Richard Paolone and Joseph Tung to its Board of Directors,4785caa0-4315-3332-98ba-f1eb8a57025e
+2026-12-09T15:12:05Z,HUBC,2026-09-25T20:00:00Z,GlobeNewswire,HUB Cyber Security Announces Receipt of Nasdaq Notification Regarding Market Value of Listed Securities Requirement,3d1ff29f-477c-31fb-8c5b-ece67487837b
+2026-12-09T15:12:05Z,HUBC,2026-09-22T11:32:36Z,MT Newswires,Top Premarket Decliners,4d71d5ee-52e7-3d85-99fb-1380d208dd6b
+2026-12-09T15:12:05Z,IMSR,2026-12-09T11:59:00Z,InvestorsHub,Delivering affordable nuclear at scale for the AI and industrial age,2528dce1-5bd7-38c9-8845-d49e28ed47ae
+2026-12-09T15:12:05Z,IMSR,2026-12-05T22:08:54Z,Simply Wall St.,These Nuclear Stocks Are Top Of The Class For December 2026,0b2d129d-fced-37ce-b9d6-7ec554b64e33
+2026-12-09T15:12:05Z,IMSR,2026-11-13T16:00:04Z,Zacks,All You Need to Know About Terrestrial Energy Inc. (IMSR) Rating Upgrade to Buy,6f74f925-fee9-3d8a-94fd-dd903f88f1f1
+2026-12-09T15:12:05Z,IMSR,2026-11-12T23:03:05Z,GuruFocus.com,"Terrestrial Energy Inc (IMSR) (Q3 2026) Earnings Call Highlights: Strong $276M Cash Position, ...",68d34ec0-1c02-3eee-8f31-e565f74ef33a
+2026-12-09T15:12:05Z,IMSR,2026-11-11T20:35:12Z,MT Newswires,Sector Update: Energy,68617215-2856-3910-be83-58b6ac79d3c2
+2026-12-09T15:12:05Z,IMSR,2026-11-11T20:05:17Z,MT Newswires,Terrestrial Energy Shares Fall After Northland Securities Downgrade,71d7e864-d4d5-3650-bf74-77cc62b9c097
+2026-12-09T15:12:05Z,IMSR,2026-11-11T15:16:06Z,Motley Fool,Terrestrial (IMSR) Q3 2026 Earnings Call Transcript,8814124a-d37d-3860-b4c2-86d7cca985f3
+2026-12-09T15:12:05Z,IMSR,2026-11-11T13:30:00Z,Moby,Terrestrial Energy Inc. Q3 2026 Earnings Call Summary,d9bfdef7-35da-3658-9f61-8481a39b0a33
+2026-12-09T15:12:05Z,IMSR,2026-11-11T12:10:20Z,MT Newswires,"Northland Securities Downgrades Terrestrial Energy to Market Perform From Outperform, $3.25 Price Target",810546d2-bbb0-3cd4-820a-f07c29aa9148
+2026-12-09T15:12:05Z,IMSR,2026-11-11T06:16:04Z,Simply Wall St.,3 Nuclear Stocks Retail Investors Are Watching After The X Energy SMR Approval,2390cc00-2734-3a3b-9547-e2d9d2057e4b
+2026-12-09T15:12:05Z,IMSR,2026-11-10T17:15:15Z,MarketBeat,What Terrestrial Energy (IMSR) Said on Its Q3 Earnings Call,b1a6db8d-169a-378b-9078-4de75008c594
+2026-12-09T15:12:05Z,IMSR,2026-11-10T12:00:00Z,Business Wire,Terrestrial Energy Reports Third Quarter 2026 Results,021b3149-c7f6-3edb-a0e8-6627b0400d91
+2026-12-09T15:12:05Z,IMSR,2026-11-10T10:35:00Z,GlobeNewswire,"Wedbush Expands Equity Research Coverage into Advanced Nuclear Energy, Led by Director of Equity Research Seth Basham",083e89a1-6cbd-3860-9fdb-c6a7cd23720e
+2026-12-09T15:12:05Z,IMSR,2026-11-03T10:35:20Z,MT Newswires,Wedbush Initiates Terrestrial Energy at Neutral With $4 Price Target,c2b7e0e5-80b5-3f5a-a1b9-7f0c3450d60f
+2026-12-09T15:12:05Z,IMSR,2026-10-28T12:00:00Z,Business Wire,Terrestrial Energy Announces Third Quarter 2026 Earnings Release and Conference Call Date,72462dc2-7478-35c1-aaff-2754a8d994ea
+2026-12-09T15:12:05Z,IMSR,2026-10-27T13:52:32Z,MT Newswires,Terrestrial Energy Board Approves $25 Million Share Buyback Program,04256bb9-575a-3301-aa62-7256484058ac
+2026-12-09T15:12:05Z,IMSR,2026-10-27T13:45:46Z,Investing.com,Terrestrial Energy stock surges on $25M buyback program,7a559c74-3195-3501-829a-670a201426c2
+2026-12-09T15:12:05Z,IMSR,2026-10-27T12:00:00Z,Business Wire,Terrestrial Energy Announces Share Repurchase Program,afcb90d3-14be-382d-8eb9-672ae7f5bb26
+2026-12-09T15:12:05Z,IMSR,2026-10-20T12:00:00Z,Business Wire,Terrestrial Energy Appoints Nuclear Power Veteran David Williams as Chief Commercial Officer,c531fcc3-a1f9-314b-ae93-ae5113a07508
+2026-12-09T15:12:05Z,IMSR,2026-10-09T11:02:05Z,MarketBeat,Terrestrial Energy Eyes Scalable IMSR Deployment With Standard Uranium Fuel,1ab53fd7-b551-3ae5-9823-f6c4f8693ac8
+2026-12-09T15:12:05Z,KTOS,2026-12-09T15:03:52Z,24/7 Wall St.,"Cathie Wood’s ARK Held $33 Million of AeroVironment Before Earnings. The Stock Is Soaring 25% on a Record $2 Billion Backlog, Adding $8 Million to That Stake",db69d00a-3bb0-3b9e-8114-e88aa0bc7c1c
+2026-12-09T15:12:05Z,KTOS,2026-12-09T14:31:49Z,TIKR,AeroVironment Soars 20% on Raised Outlook; CEO Calls LOCUST a “Multi-Billion Dollar Global Market Opportunity”,91439156-5aa7-3e4f-84bb-b3fb09d43524
+2026-12-09T15:12:05Z,MARA,2026-12-09T12:20:51Z,TIKR,CleanSpark Sinks 12% in a Week to a New 52-Week Low. Is the Selling Overdone?,39934726-dad3-311b-b71b-c3d0a7b4342c
+2026-12-09T15:12:05Z,MARA,2026-12-09T11:49:36Z,Trefis,What Sent Applied Digital Stock Lower Since May?,612e9716-45b7-3bcc-a308-066156db0e92
+2026-12-09T15:12:05Z,MARA,2026-12-08T19:03:56Z,Yahoo Finance,Anthropic bans Claude usage for cracking 'widely used cryptography',9ae1eb46-1bef-4d4f-847f-db1a76aa02ce
+2026-12-09T15:12:05Z,MARA,2026-12-08T17:40:26Z,TIKR,Strategy Falls 4% as Bitcoin Slides Before Expected Fed Hike: Saylor Says “Buy What Fear Is Putting on Sale”,a94737b6-8b06-3a49-a42c-64583613706f
+2026-12-09T15:12:05Z,MARA,2026-12-08T15:12:08Z,Simply Wall St.,"MARA Holdings (MARA) Sold Off With Bitcoin, Is The Stock Still Undervalued?",afe7f943-8f01-3282-90b9-f4edaeada98b
+2026-12-09T15:12:05Z,MARA,2026-12-08T10:47:41Z,TIKR,Strategy Sinks 18% in a Week to a New 52-Week Low on Bitcoin’s Quantum Scare. Bernstein Still Sees $350,a70bd557-a4b0-3c85-b56d-63690ef3da1c
+2026-12-09T15:12:05Z,MARA,2026-12-07T21:02:07Z,Motley Fool,MARA Holdings: 3 Key Takeaways for Long-Term Investors,f64b4857-0b08-3519-b8a3-c700ea49bce4
+2026-12-09T15:12:05Z,MARA,2026-12-07T18:23:52Z,TIKR,TeraWulf Sinks 6% as AI Selloff Deepens and Neocloud Spending Forecast Is Cut 40%,8eb16c70-55b6-3ab7-8b05-4c7368c04b76
+2026-12-09T15:12:05Z,MARA,2026-12-07T17:02:16Z,24/7 Wall St.,"Michael Saylor Declared ‘The Evidence, Not the Calendar’ Will Decide Any Bitcoin Quantum Migration. Strategy Is Down 21% Over the Past Week. Can It Climb Back to $100?",b551a6b7-cfcb-3e61-8976-dcdeacc13ab3
+2026-12-09T15:12:05Z,MARA,2026-12-07T17:01:44Z,24/7 Wall St.,A Bitcoin Treasury Company Just Sold 805 BTC at a Loss. Who Could Be Next?,62cccd25-70bb-3c0e-9758-f973784cd07a
+2026-12-09T15:12:05Z,MARA,2026-12-07T15:17:06Z,TIKR,Musk: “Plenty of Time for Bitcoin.” His Fix Is Bigger Keys. Strategy Needs All the Help It Can Get,61613c7b-a577-330c-822f-74437d1cecd8
+2026-12-09T15:12:05Z,MARA,2026-12-07T14:37:00Z,Zacks,MSTR's $227M Preferred Buyback: Is Its Capital Strategy Shifting?,7c044548-60e1-35fc-bb40-b74856a50832
+2026-12-09T15:12:05Z,MARA,2026-12-07T14:24:38Z,24/7 Wall St.,"‘I Still Do Not Believe Bitcoin Is Worth Anywhere Near $40,000. Or Even $1,000,’ Says Michael Burry. Strategy Lost 55% in a Month. Here’s What’s Left of a 65-Year-Old’s $100,000",0fd3a018-e413-35ce-b0ea-02c9146654b7
+2026-12-09T15:12:05Z,MARA,2026-12-06T18:05:42Z,TIKR,"Forget Strategy: CleanSpark Has More to Lose From Bitcoin’s Slide Below $41,000",18dbc797-1e3e-36f3-b46e-eb3242c2bddd
+2026-12-09T15:12:05Z,MARA,2026-12-06T17:50:31Z,TIKR,"Riot’s Cost to Mine a Bitcoin Was $49,912. Bitcoin Just Fell Into the $40Ks",f6cd2475-059a-3256-b038-610ca5eafec8
+2026-12-09T15:12:05Z,MARA,2026-12-06T08:18:19Z,TIKR,Bitcoin Sinks Into the $40Ks. MARA Freed Its Pledged Coins Just in Time. The 2027 Puts Are Next,4de01f32-13cd-3cce-8c1c-ffba25c72a53
+2026-12-09T15:12:05Z,MARA,2026-12-05T18:16:00Z,CryptoProwl,"Bitcoin Briefly Falls Below $41,000, Down About 50% in a Month on AI Encryption Fears",b4b10a73-9e53-3d2a-9dfc-050b6f06a282
+2026-12-09T15:12:05Z,MARA,2026-12-05T14:32:09Z,24/7 Wall St.,AI Is Wiping Out Crypto. Here Are the Stocks to Avoid,2c240858-503f-3d0f-8a6f-c56305c5010f
+2026-12-09T15:12:05Z,MARA,2026-12-05T13:20:47Z,TIKR,Trump Media Is the Real Loser of Bitcoin’s Slide Below $50K,01fa1ee5-a675-35af-ab0c-bc56008264cf
+2026-12-09T15:12:05Z,MARA,2026-12-05T03:16:32Z,Simply Wall St.,MARA Holdings (MARA) Stock Could Be Above Fair Value Despite Quantum Security Fears,af4a22c0-e285-3e6b-8198-ade5542ec133
+2026-12-09T15:12:05Z,MBX,2026-12-09T14:36:34Z,Stocktwits,MBX Biosciences Adds More Than $850M To Market Cap — Here’s What Its Topline Phase 1 Obesity Trial Shows,7431852d-443b-38be-b63a-78343e65afa2
+2026-12-09T15:12:05Z,MBX,2026-12-09T14:36:30Z,InvestorsHub,MBX Biosciences Shares Rise 30% as Phase 1 Obesity Trial Shows Weight Loss of Up to 10.6%,32abed12-78fa-3c60-b296-61907402e133
+2026-12-09T15:12:05Z,MBX,2026-12-09T12:42:49Z,Investing.com,MBX Biosciences stock jumps 30% on positive obesity drug trial data,e46f2d14-1e03-3312-9c51-3953601a119f
+2026-12-09T15:12:05Z,MBX,2026-12-09T12:32:01Z,MT Newswires,MBX Biosciences' Obesity Drug Shows Up to 10.6% Weight Loss in Early-Stage Trial,816acab1-3893-37ba-8d3d-91a86d700829
+2026-12-09T15:12:05Z,MBX,2026-12-09T12:00:00Z,GlobeNewswire,"MBX Biosciences Reports Positive Topline 12-Week Results from Ongoing Phase 1 Trial of MBX 4291 in Adults with Obesity, Supporting Potential for Once-Monthly Dosing",ef5dc205-6f98-3279-9f0b-45564a784ee7
+2026-12-09T15:12:05Z,MBX,2026-12-08T21:01:00Z,GlobeNewswire,"MBX Biosciences to Report Topline 12-Week Results from Ongoing Phase 1 Trial of MBX 4291 in Adults with Obesity on Wednesday, December 9",ff5bed9e-f720-34b3-9cf8-11b0d77942a1
+2026-12-09T15:12:05Z,MBX,2026-12-03T20:16:18Z,Simply Wall St.,MBX Biosciences (MBX) Stock Trades Above Fair Value After 110% Rise,32b85644-e8e7-3d69-b86e-0efbbf123360
+2026-12-09T15:12:05Z,MBX,2026-12-03T13:00:00Z,GlobeNewswire,Dewpoint Therapeutics Appoints Richard B. Bartram as Chief Financial Officer,e17b9d66-f41c-3ab5-a242-f3392aef3147
+2026-12-09T15:12:05Z,MBX,2026-11-19T05:17:03Z,Simply Wall St.,MBX Biosciences (MBX) Stock Looks Above Fair Value On Phase 3 Progress,1a07229b-c744-3eac-9fc3-f234a1003872
+2026-12-09T15:12:05Z,MBX,2026-11-12T14:44:01Z,The Fly,"Nvidia downgraded, AMD upgraded: Wall Street's top analyst calls",6d5fbc59-bd52-37fa-8da9-8ff4185bae06
+2026-12-09T15:12:05Z,MBX,2026-11-12T12:14:13Z,MT Newswires,"HC Wainwright Initiates Coverage on MBX Biosciences With Buy Rating, $90 Price Target",b49425f8-350e-36aa-9e96-5f135fd0ed8f
+2026-12-09T15:12:05Z,MBX,2026-11-12T11:00:00Z,Business Wire,"Norwest Announces $4 Billion Global, Multi-Stage Fund",6e0b384f-1813-3136-bc1c-4b5774cbde34
+2026-12-09T15:12:05Z,MBX,2026-11-09T21:01:00Z,GlobeNewswire,MBX Biosciences Reports Third Quarter 2026 Financial Results and Corporate Highlights,53944df8-7f76-3df9-bdec-5d8053afedd7
+2026-12-09T15:12:05Z,MBX,2026-10-13T12:00:00Z,GlobeNewswire,MBX Biosciences to Participate in Upcoming November Investor Conferences,b5dd8559-0f08-34a6-bcf0-1c9b3b433fa3
+2026-12-09T15:12:05Z,MBX,2026-10-10T04:19:04Z,Simply Wall St.,Is MBX Biosciences (MBX) Still Undervalued After Its Pullback From A Strong 1 Year Run?,9d988d4c-6252-305b-afa0-c9219387cf33
+2026-12-09T15:12:05Z,MBX,2026-10-10T00:18:06Z,Simply Wall St.,MBX Biosciences (MBX) Stock Could Be Above Fair Value As Shares Jumped 257%,30667ab6-1d81-3efd-aeb2-9d60556467ba
+2026-12-09T15:12:05Z,MOBX,2026-12-09T14:40:00Z,Business Wire,Mobix Labs Wins Again: Significant Commercial Order Follows Yesterday's Defense Deal,cae2fc2a-6442-34a2-a1e2-8f69c284098b
+2026-12-09T15:12:05Z,MOD,2026-12-09T14:40:06Z,Trefis,What Triggered The Move In Modexus Stock?,06c5abed-e696-3b81-a68a-92ee20cb4659
+2026-12-09T15:12:05Z,MOD,2026-12-09T14:32:27Z,TIKR,Modexus Soars 24% on All-Cash $14.5 Billion Samsung Buyout: “A Significant Step”,bc3dac8f-1c5f-3568-9783-2ed4ac809215
+2026-12-09T15:12:05Z,MOLN,2026-12-04T06:00:00Z,GlobeNewswire,"Molecular Partners Presents Encouraging Initial Data from ongoing Phase 1/2a Trial of DLL3 Radio-DARPin MP0712 at NACLC 2026, Supporting Continued Dose Escalation",6e29eb6c-fba9-34d6-a3b1-bf6e90e03fa7
+2026-12-09T15:12:05Z,MOLN,2026-12-02T21:00:00Z,GlobeNewswire,Molecular Partners Announces Changes to Management Board,679df39d-4d31-32e1-9d16-d90d176bc470
+2026-12-09T15:12:05Z,MOLN,2026-11-24T13:35:02Z,Zacks,"After Plunging 29.0% in 4 Weeks, Here's Why the Trend Might Reverse for Molecular Partners AG Sponsored ADR (MOLN)",6fdf1e74-12a4-3065-bc3c-b2918d5b7198
+2026-12-09T15:12:05Z,MOLN,2026-11-13T06:00:00Z,GlobeNewswire,Molecular Partners to Present at Inaugural UBS Global Biopharma Conference,da3d4920-3f1c-36c5-90a2-ec37118776d5
+2026-12-09T15:12:05Z,MOLN,2026-11-06T06:00:00Z,GlobeNewswire,Molecular Partners Presents New Preclinical Data for Next-Generation T Cell Engager MP0632 at SITC 2026,1a3fcd1d-c7f2-31c5-bb94-1d448bdd769a
+2026-12-09T15:12:05Z,MOLN,2026-11-05T06:00:00Z,GlobeNewswire,Molecular Partners to Present on DLL3-Targeting Radio-DARPin MP0712 at 2026 SNMMI Theranostics Conference and NACLC 2026,a22ac5be-331c-3fdc-abde-1cf9343cd57a
+2026-12-09T15:12:05Z,MOLN,2026-11-04T13:35:02Z,Zacks,"After Plunging 18.3% in 4 Weeks, Here's Why the Trend Might Reverse for Molecular Partners AG Sponsored ADR (MOLN)",0b88652c-d5ef-34aa-b707-54d255ccc676
+2026-12-09T15:12:05Z,MOLN,2026-10-29T06:00:00Z,GlobeNewswire,"Molecular Partners Reports Q3 2026 Financial Results, Deepens Focus on Targeted Radiotherapy",e58e52df-034e-3e9f-b437-6f093cd25e45
+2026-12-09T15:12:05Z,MOLN,2026-10-22T05:00:00Z,GlobeNewswire,"Molecular Partners Nominates MP0730 as Next Candidate in Expanding Pipeline of Radiotherapeutics, Targeting CD70",eecd420f-a153-3d8c-acee-4eacdbc420c3
+2026-12-09T15:12:05Z,MSTR,2026-12-09T14:42:29Z,Yahoo Finance,"Bitcoin races back toward $50,000, with Strategy, Coinbase, and Robinhood leading the stock market",4f69fd29-79f8-43c9-a3b9-9dcfa996ed02
+2026-12-09T15:12:05Z,MSTR,2026-12-08T14:55:00Z,MarketBeat,Cracking the Code: Cryptography Faces a Quantum Stress Test,a6ba0398-a2cd-3794-b9a5-8fdeb6c908d9
+2026-12-09T15:12:05Z,NAKA,2026-11-24T20:36:56Z,Insider Monkey,5 Best Bitcoin and Blockchain Stocks to Buy According to Wall Street Analysts,3977ac47-350d-3983-aaa0-732654ac18a1
+2026-12-09T15:12:05Z,NAKA,2026-11-14T02:22:42Z,Unchained,Nakamoto Gets Extra Year on 60 Million USDT Kraken Loan; Derivatives Count Toward Collateral,cb474d7a-790d-3f2e-9e23-844089b5ce94
+2026-12-09T15:12:05Z,NAKA,2026-11-13T15:47:00Z,CryptoProwl,Nakamoto Reports Negative Q3 Revenue as Bitcoin Options Losses Rise,4f7248c8-7a2e-3d7d-a6ac-d297d28aaefb
+2026-12-09T15:12:05Z,NAKA,2026-11-12T22:05:04Z,Zacks,"KindlyMD, Inc. (NAKA) Reports Q3 Loss, Lags Revenue Estimates",c5865290-75f7-3eb7-bcc5-63ec2b4da3e7
+2026-12-09T15:12:05Z,NAKA,2026-11-12T13:10:03Z,Zacks,"Forum Markets, Incorporated (FRMM) Beats Q3 Earnings Estimates",dd601dbc-0a7c-3c3a-bf60-f700fad6a229
+2026-12-09T15:12:05Z,NAKA,2026-11-11T21:30:02Z,Zacks,Ezcorp (EZPW) Surpasses Q4 Earnings and Revenue Estimates,5ca12a06-e604-3135-8c73-1c413dfe87e6
+2026-12-09T15:12:05Z,NAKA,2026-11-10T22:40:03Z,Zacks,"Sky Harbour Group Corporation (SKYH) Reports Q3 Loss, Beats Revenue Estimates",fa307a60-2aef-3dd2-933d-1c1bc0f886f6
+2026-12-09T15:12:05Z,NAKA,2026-11-10T01:05:02Z,Zacks,"HIVE Digital Technologies (HIVE) Reports Q2 Loss, Tops Revenue Estimates",4f6eb571-9dcb-3189-8d68-838fc9907657
+2026-12-09T15:12:05Z,NAKA,2026-09-22T16:57:00Z,Stocktwits,"Trump-Xi Meeting, SEC Tokenization Rule Seen As Near-Term Catalysts for Crypto Stocks, B. Riley Says",237743aa-f92c-333d-b7a4-ca52368feb5d
+2026-12-09T15:12:05Z,NVA,2026-12-08T23:36:00Z,Proactive,Nova Minerals secures Russell index inclusion as US critical minerals strategy gathers pace,bc255012-20b2-38ba-9603-6726f619e297
+2026-12-09T15:12:05Z,NVA,2026-12-08T18:18:29Z,MT Newswires,Top Midday Gainers,607fae88-5fc5-357b-8069-0ba678ab6c83
+2026-12-09T15:12:05Z,NVA,2026-12-08T14:00:00Z,ACCESS Newswire,"Investor Summit Announces Participating Companies for December 9, 2026 Virtual",20cc083a-bd52-3fad-8ac8-913782ff3a31
+2026-12-09T15:12:05Z,NVA,2026-12-08T12:00:00Z,GlobeNewswire,Presenting on Emerging Growth Conference 98 Day 1 on December 9; Register to live stream,1299a656-b601-386d-8e6e-2fb626d07be6
+2026-12-09T15:12:05Z,NVA,2026-12-08T11:30:00Z,GlobeNewswire,Nova Minerals Set to Join the Russell 2000® and Russell 3000® Indexes,55bf0f47-197a-3fab-89fb-9e55f856a9f1
+2026-12-09T15:12:05Z,NVA,2026-12-02T23:44:00Z,Proactive,Nova Minerals retains ThinkEquity Buy rating with 131% upside,3c13d56c-ed30-302b-a625-7ac3b4a6c20c
+2026-12-09T15:12:05Z,NVA,2026-12-01T21:05:00Z,ACCESS Newswire,RedChip to Host Virtual Investor Conference Showcasing Companies Powering America's Defense and Industrial Renaissance on December 9-10,00a741ba-78f7-300d-8e81-0ba0c47c4aac
+2026-12-09T15:12:05Z,NVA,2026-11-24T11:30:00Z,GlobeNewswire,"Nova CEO to Present at the RedChip, Emerging Growth, and Investor Summit Group Conferences",0ed86642-b659-3857-b284-be8cd2d78703
+2026-12-09T15:12:05Z,NVA,2026-11-13T11:30:00Z,GlobeNewswire,"Nova Minerals Reports Strong Quarterly Progress, Secures Final Antimony Permits, Advancing Towards 2027 Production",688c7162-7bcc-3d81-97b2-e66109e1b647
+2026-12-09T15:12:05Z,NVA,2026-11-10T23:51:00Z,Proactive,"Nova Minerals confirms 216,000 tpa processing capacity for Alaska critical minerals hub",de073179-aa8b-3eed-b863-8b4cd03be0d8
+2026-12-09T15:12:05Z,NVA,2026-11-10T22:25:00Z,Proactive,Small Caps Watch: XSO surges more than 2% as resources and technology names advance,8cf4f68b-a8fd-37c1-ad67-6e5fa624394d
+2026-12-09T15:12:05Z,NVA,2026-11-10T11:30:00Z,GlobeNewswire,"Nova Minerals Confirms 216,000 tpa Processing Capacity, Advancing Alaska’s Critical Minerals Hub",323db5da-12b6-3cf5-8c6e-61ac915f6e59
+2026-12-09T15:12:05Z,NVA,2026-10-28T11:00:00Z,GlobeNewswire,Presenting on Emerging Growth Conference 97 Day 2 on October 29; Register to live stream,1299bbdf-c5c4-3fdd-9ce0-b6f92a7d984a
+2026-12-09T15:12:05Z,NVA,2026-10-28T08:39:24Z,Mining Technology,Nova Minerals gains final approvals for Alaska antimony development,4db83b54-d890-3dd1-bea7-0eea340c13d6
+2026-12-09T15:12:05Z,NVA,2026-10-28T03:12:00Z,Proactive,"Nova Minerals clears final permitting hurdle for Alaska antimony project, targets 2027 production",b0599675-c2f1-366c-a791-114b1c79d397
+2026-12-09T15:12:05Z,NVA,2026-10-27T23:28:00Z,Proactive,Small Cap watch: Nova Minerals clears antimony permits and gold explorers gear up,e71da971-ed87-38be-a184-1cac0a23b4aa
+2026-12-09T15:12:05Z,NVA,2026-10-27T10:30:00Z,GlobeNewswire,"Nova Minerals Secures Final Permits for Alaska Antimony Project, Clearing Path to 2027 Production",3cd033df-2013-3e4f-a32f-a60c55830665
+2026-12-09T15:12:05Z,PCT,2026-12-03T22:12:31Z,Simply Wall St.,Did Polypropylene Supply Deal Just Shift WM Waste Management Stock Investment Narrative?,325e97dd-ee7c-3159-840f-6e870709823a
+2026-12-09T15:12:05Z,PCT,2026-12-03T21:14:34Z,Simply Wall St.,What Could Waste Management (WM) Gain From Its New Recycling Supply Deal?,4530f6c0-4837-3f5b-95a6-3f127b255314
+2026-12-09T15:12:05Z,PCT,2026-11-19T14:16:30Z,MT Newswires,PureCycle Technologies Signs Multiyear Feedstock Deal With Waste Management,13aaa167-575c-3ddd-ac49-ca47282a630d
+2026-12-09T15:12:05Z,PCT,2026-11-19T13:30:00Z,GlobeNewswire,PureCycle Announces Multi-Year Feedstock Agreement with WM for Nearly 25 Million Pounds of Polypropylene Per Year,cc744d6c-bf8b-3121-9215-3af508280a45
+2026-12-09T15:12:05Z,PCT,2026-11-17T13:30:00Z,GlobeNewswire,PureCycle Participates in PepsiCo Sustainability Innovation Hub 2026,7bd09bd2-b995-3eb7-ad16-2c15bc9f3957
+2026-12-09T15:12:05Z,PCT,2026-11-15T19:51:00Z,Barrons.com,"As Plastics, Package Makers Mark America Recycles Day, Hopes Run High for Action in Congress",80bac8bf-5e20-3dbf-8011-cee779027c1e
+2026-12-09T15:12:05Z,PCT,2026-11-09T13:49:19Z,Insider Monkey,Is PureCycle (PCT) Among the Best Materials Stocks to Invest According to Wall Street?,2eb35373-9df3-35d6-982b-1891143661fb
+2026-12-09T15:12:05Z,PCT,2026-11-07T23:29:48Z,Insider Monkey,19 Elite Billionaires Are Loading Up on PureCycle (PCT) at Its 52-Week Low,f2c83056-aa73-34e8-b13d-bcac60cc8d8b
+2026-12-09T15:12:05Z,PCT,2026-11-05T16:21:30Z,Motley Fool,PureCycle (PCT) Q3 2026 Earnings Call Transcript,dfb301e3-8973-3bdf-888c-4be08b411d5c
+2026-12-09T15:12:05Z,PCT,2026-11-05T13:30:00Z,Moby,"PureCycle Technologies, Inc. Q3 2026 Earnings Call Summary",4269b28d-964d-3a19-a799-01c0f92636e4
+2026-12-09T15:12:05Z,PCT,2026-11-05T09:10:38Z,GuruFocus.com,"PureCycle Technologies Inc (PCT) (Q3 2026) Earnings Call Highlights: Reliability Gains, L'Oreal ...",0aa7c42b-644e-3a0d-b138-c66c1832ff4d
+2026-12-09T15:12:05Z,PCT,2026-11-05T05:14:48Z,MarketBeat,PureCycle Technologies Q3 Earnings Call Highlights,61757361-67d3-3fe8-aeb1-ed7a5830000f
+2026-12-09T15:12:05Z,PCT,2026-11-04T23:45:11Z,Zacks,"PureCycle Technologies, Inc. (PCT) Reports Q3 Loss, Lags Revenue Estimates",e9d876ad-2fe4-380b-a966-d3182be48ff6
+2026-12-09T15:12:05Z,PCT,2026-11-04T21:01:00Z,GlobeNewswire,PureCycle Technologies Reports Third Quarter 2026 Results,edda5992-b532-3b25-9132-dda15a305dee
+2026-12-09T15:12:05Z,PCT,2026-10-21T20:05:00Z,GlobeNewswire,"PureCycle to Report Third Quarter 2026 Financial Results on November 4, 2026",ead64831-de4b-3b73-981d-84c6fd90e176
+2026-12-09T15:12:05Z,PCT,2026-09-19T18:21:05Z,Insider Monkey,PureCycle (PCT) Expands PureFive Use as Regulatory Tailwinds Meet Execution Risk,c514fd75-dc71-386e-a6e4-decd9d680ff8
+2026-12-09T15:12:05Z,PCT,2026-09-13T13:33:24Z,Insider Monkey,PureCycle (PCT) Turns Lab Promises Into Detergent Cap Reality,ef957f93-d5d5-3217-9830-d989158d07d2
+2026-12-09T15:12:05Z,PDSB,2026-12-09T13:30:00Z,GlobeNewswire,PDS Biotech Announces Submission of Registrational Phase 3 Protocol for PDS0301 in Metastatic Colorectal Cancer with Liver Metastases to FDA,f3b3259a-00e3-3058-9c91-693f4ef3678c
+2026-12-09T15:12:05Z,PDSB,2026-11-26T13:55:02Z,Zacks,PDS Biotechnology (PDSB) Forms 'Hammer Chart Pattern': Time for Bottom Fishing?,7cbe928a-2146-37fe-95bc-84911eaf3d17
+2026-12-09T15:12:05Z,PDSB,2026-11-13T13:10:10Z,Associated Press,PDS Biotechnology: Q3 Earnings Snapshot,19679118-b500-3fbb-ae3d-e7529c463cd4
+2026-12-09T15:12:05Z,PDSB,2026-11-13T13:00:00Z,GlobeNewswire,PDS Biotech Reports Third Quarter 2026 Financial Results,f9b076f8-3eb2-346a-a0b0-e2079823f655
+2026-12-09T15:12:05Z,PDSB,2026-11-10T13:00:00Z,GlobeNewswire,PDS Biotech Announces Exercise of Warrants by NantWorks for Approximately $3.9 Million in Gross Proceeds,905210e7-b678-3580-84e1-43cdb0cc197c
+2026-12-09T15:12:05Z,PDSB,2026-11-04T13:55:02Z,Zacks,PDS Biotechnology (PDSB) Just Flashed Golden Cross Signal: Do You Buy?,d7e4f341-80b5-3f24-a5e3-8a2fb5eac403
+2026-12-09T15:12:05Z,PDSB,2026-10-20T12:00:00Z,GlobeNewswire,PDS Biotechnology Appoints Three Accomplished Pharma Industry Executives to Board of Directors,587d0a1f-72d5-394c-a33c-2cb007813ab0
+2026-12-09T15:12:05Z,PDSB,2026-10-16T01:02:19Z,MarketBeat,PDS Biotechnology Targets Phase III Trial for PDS0301 in Metastatic Colorectal Cancer,de88ebaa-edcf-34bf-a682-f0ef8861448f
+2026-12-09T15:12:05Z,PDSB,2026-10-14T15:00:02Z,Zacks,PDS Biotechnology (PDSB) Upgraded to Buy: What Does It Mean for the Stock?,692a1db4-c46d-3ea4-af28-5a1f55c8abe4
+2026-12-09T15:12:05Z,PDSB,2026-10-06T12:00:00Z,GlobeNewswire,PDS Biotech to Host Key Opinion Leader Event on PDS0301 for the Treatment of Advanced Colorectal Cancer with Liver Metastases,c31ff20c-0eb3-3cc6-b467-7daac8973c36
+2026-12-09T15:12:05Z,PDSB,2026-10-05T14:30:18Z,Associated Press,BC-Most Active Stocks,7fa75413-3656-391b-8b44-69181397f56c
+2026-12-09T15:12:05Z,PDSB,2026-09-29T02:13:00Z,Stocktwits,KOD Stock Cracks September’s Top 5 Biotech Gainers On Eye Drug Win — But ‘Pharma Bro’ Shkreli Says It ‘Still Sucks’,37513a02-a899-38ce-8e6a-dc95f15d74e0
+2026-12-09T15:12:05Z,PDSB,2026-09-22T12:00:00Z,GlobeNewswire,PDS Biotech Announces Publication of VERSATILE-002 Phase 2 Clinical Trial Results of PDS0101 with pembrolizumab in HPV16-Positive Recurrent and/or Metastatic (R/M) Head and Neck Cancer in JAMA Oncology,652de8ae-2d89-3c64-ab45-41b0a032b473
+2026-12-09T15:12:05Z,PDSB,2026-09-18T21:12:30Z,Simply Wall St.,PDS Biotechnology (PDSB) Stock Fair Value Moves Lower After Analyst Cuts And Financing Scrutiny,aedaf50a-03b6-33a8-b34e-dcc4a2881868
+2026-12-09T15:12:05Z,PDSB,2026-09-18T07:41:00Z,Zacks,ImmunityBio (IBRX) Moves 7.0% Higher: Will This Strength Last?,26dde32b-01aa-3cd4-8842-f80561481cc1
+2026-12-09T15:12:05Z,PDSB,2026-09-17T07:21:55Z,Stocktwits,"This Tiny Biotech Is Beating MRNA, IOVA And SLS — Here's How A Billionaire Fueled Its September Rally",2f4c7666-4c68-32f9-8b35-390c47bcb605
+2026-12-09T15:12:05Z,PDSB,2026-09-16T14:30:26Z,Associated Press,BC-Most Active Stocks,018718ca-1cf9-3fcf-b438-6d730834ab03
+2026-12-09T15:12:05Z,PDSB,2026-09-15T14:30:20Z,Associated Press,BC-Most Active Stocks,b4bf3a0b-46af-3d7f-854b-d819bdef6b72
+2026-12-09T15:12:05Z,PDSB,2026-09-14T23:29:47Z,Stocktwits,IBRX Stock Gains As Soon-Shiong’s Nant Capital Backs Second Cancer-Immunotherapy Bet,032a6985-1b0d-306a-9b97-0bd42262feb3
+2026-12-09T15:12:05Z,PDSB,2026-09-14T15:36:55Z,MT Newswires,PDS Biotechnology Reports Initial Closing of Private Financing,6b5ee108-9b8e-38e6-9ac6-5310f7625e50
+2026-12-09T15:12:05Z,PLAY,2026-12-09T13:15:06Z,Zacks,"Exploring Analyst Estimates for Dave & Buster's (PLAY) Q3 Earnings, Beyond Revenue and EPS",332e9e94-bbb2-35f1-956a-ac82a9401138
+2026-12-09T15:12:05Z,PLAY,2026-12-08T15:12:29Z,MT Newswires,Dave & Buster's Appoints Reid Grandle as CFO,6b8c94f9-3e82-3f87-af6b-7eab5c823013
+2026-12-09T15:12:05Z,PLAY,2026-12-08T14:20:49Z,FSR,Dave & Buster’s Names Reid Grandle CFO,7e160536-240b-3a27-aae5-df38f288b7a3
+2026-12-09T15:12:05Z,PLAY,2026-12-08T14:15:00Z,GlobeNewswire,Dave & Buster’s Appoints Reid Grandle as Chief Financial Officer,5f981c9f-081e-3b36-9f6b-3991b8a7db49
+2026-12-09T15:12:05Z,PLAY,2026-12-01T14:15:00Z,GlobeNewswire,"Dave & Buster’s Entertainment, Inc. to Report Third Quarter 2026 Financial Results on December 14, 2026",84ff05ff-7ce8-32b2-aa90-66a7be0a20d9
+2026-12-09T15:12:05Z,PLAY,2026-11-16T11:45:01Z,Zacks,Aramark (ARMK) Q4 Earnings and Revenues Beat Estimates,8cae3c72-f651-3ee4-b48c-4e71c1f18f95
+2026-12-09T15:12:05Z,PLAY,2026-11-12T13:17:52Z,24/7 Wall St.,Lucky Strike Stock Has Crashed 59%. Now Its Dividend Is Gone,aaa66184-024c-3edf-84e5-abed0baa334a
+2026-12-09T15:12:05Z,PLAY,2026-10-30T21:51:00Z,Barrons.com,"Wendy’s and IHOP Face Buyout Bids. Going Private Is Easy, Fixing a Business Is Hard.",b73acb2d-db6f-364f-b5f0-163aaabdbda1
+2026-12-09T15:12:05Z,PLAY,2026-10-28T19:43:07Z,MT Newswires,Sector Update: Consumer Stocks Decline Late Afternoon,fe885ac5-cee5-30b7-9129-9a5fdc9dca59
+2026-12-09T15:12:05Z,PLAY,2026-10-28T19:24:57Z,MT Newswires,Sector Update: Consumer,61944139-1527-36ca-bcd5-504dc3ac4d92
+2026-12-09T15:12:05Z,PLAY,2026-10-28T18:31:51Z,MT Newswires,Market Chatter: Dave & Buster's Approaches Moelis to Help Tackle $1.5 Billion Debt,c5d461c8-0c44-38d2-a743-d2a4b6c0469d
+2026-12-09T15:12:05Z,PLAY,2026-10-23T14:30:02Z,Zacks,Cracker Barrel (CBRL) Up 29.8% Since Last Earnings Report: Can It Continue?,b4c5b116-ac09-323a-81ee-d635bd979ff6
+2026-12-09T15:12:05Z,PLAY,2026-10-14T14:30:02Z,Zacks,Dave & Buster's (PLAY) Up 7.7% Since Last Earnings Report: Can It Continue?,ebda9b5b-0d02-342f-964a-97d4839bf799
+2026-12-09T15:12:05Z,PLAY,2026-10-08T13:36:09Z,StockStory,3 Stocks Under $10 with Questionable Fundamentals,4cf8844d-a7c0-3485-912b-a7a67be7d259
+2026-12-09T15:12:05Z,PLAY,2026-10-02T20:30:03Z,StockStory,Q2 Earnings Highlights: Dave & Buster's (NASDAQ:PLAY) Vs The Rest Of The Consumer Discretionary - Leisure Facilities Stocks,a045942b-e20d-353c-9534-640d9c408496
+2026-12-09T15:12:05Z,PLAY,2026-10-01T14:07:36Z,Simply Wall St.,Dave And Buster's Entertainment (PLAY) Stock Sees Fair Value Cut As Turnaround Questions Persist,43a0c16b-cded-399f-8d0c-c168c347316c
+2026-12-09T15:12:05Z,PLAY,2026-09-28T21:00:25Z,Investing.com,Moody’s cuts Dave & Buster’s outlook to negative on sales slump,4665225e-34c2-3fad-8cf3-cd5c79f4b21a
+2026-12-09T15:12:05Z,PLAY,2026-09-21T18:47:52Z,Insider Monkey,"Dave & Buster’s (PLAY): BMO Stays Bullish, UBS and Freedom Capital Aren’t Convinced Yet",f5418cf2-36e0-3625-a356-d1f7786bcdc9
+2026-12-09T15:12:05Z,PLAY,2026-09-18T22:08:40Z,StockStory,"Stocks making big moves this week: Sabre, DocuSign, Dave & Buster's, RUM Group, and Axon",2ce64a6d-ebfe-3461-97e4-8f67cd1ba44e
+2026-12-09T15:12:05Z,PLAY,2026-09-18T15:22:00Z,Zacks,Bear of the Day: Dave & Buster's (PLAY),8c8f7d35-9cc7-3e9b-8681-65a6d80d1554
+2026-12-09T15:12:05Z,SBET,2026-12-03T16:04:00Z,CryptoProwl,"Strategy, Coinbase Shares Plunge Amid Quantum Security Fears, Gold Surges",3a9a4fb1-74df-3197-9797-fefa8d638803
+2026-12-09T15:12:05Z,SBET,2026-12-02T13:11:59Z,Simply Wall St.,Sharplink (SBET) Stock Still Looks Expensive After A 98% Slide,770a2577-a216-30c2-8703-9e1bb3086e04
+2026-12-09T15:12:05Z,SBET,2026-12-02T07:05:51Z,Investing.com,Bitcoin treasury stocks: bargains and risks after MSCI removal,08b48796-65e6-3da2-a873-4e9d32f8a703
+2026-12-09T15:12:05Z,SBET,2026-11-29T11:10:56Z,Stocktwits,"SharpLink CEO Expects Ethereum, Bitcoin Rally After Anthropic IPO, Points To 40% ETH Jump That Followed SpaceX Listing",eebe6e71-9fa0-3faf-9715-cd54aef4fa95
+2026-12-09T15:12:05Z,SBET,2026-11-24T22:56:12Z,Motley Fool,"Stock Market Today, Nov. 24: Bitmine Shares Sink 8.6% as Confidence Wanes",eef37f35-ca4a-3e29-8be8-550c1ce4c504
+2026-12-09T15:12:05Z,SBET,2026-11-24T20:36:56Z,Insider Monkey,5 Best Bitcoin and Blockchain Stocks to Buy According to Wall Street Analysts,3977ac47-350d-3983-aaa0-732654ac18a1
+2026-12-09T15:12:05Z,SBET,2026-11-21T19:37:02Z,Motley Fool,MSCI Is Cutting Strategy and Metaplanet From Its Indexes. Here's What It Means for Bitcoin Treasury Company Stocks.,84b3c448-54fb-3d25-a08a-7dc1c01056e1
+2026-12-09T15:12:05Z,SBET,2026-11-20T23:10:29Z,Simply Wall St.,Sharplink (SBET) Could Be 85% Undervalued Following Third Quarter Earnings,5332e680-d163-3b55-a65c-ad5eca4fde35
+2026-12-09T15:12:05Z,SBET,2026-11-14T14:11:32Z,Simply Wall St.,SharpLink (SBET) Stock May Trade At A Premium Following Ethereum Treasury News,3757d7e7-86fa-3e25-ba5c-8d5718f73e6a
+2026-12-09T15:12:05Z,SBET,2026-11-12T15:57:22Z,24/7 Wall St.,It’s Official: Michael Saylor’s Strategy Is Out of the MSCI Indexes,838075fa-9fae-33ec-9120-7009d7e93c6a
+2026-12-09T15:12:05Z,SBET,2026-11-12T03:15:17Z,Stocktwits,Why MSCI Removed MSTR From Its Indexes – And What It Means For Bitcoin Stocks,c951d909-4739-3b48-a517-dc4c9edc526f
+2026-12-09T15:12:05Z,SBET,2026-11-11T09:03:31Z,Stocktwits,MSTR Stock In Focus: MSCI Prepares First Index Review Under New Crypto Treasury Rules,02413e4f-a8c4-314b-84c2-2f3e797372a1
+2026-12-09T15:12:05Z,SBET,2026-11-10T02:54:16Z,Moby,SharpLink Gaming Ltd. Q3 2026 Earnings Call Summary,92b2fbc8-878a-3fef-a694-f8e42bee0c38
+2026-12-09T15:12:05Z,SBET,2026-11-10T01:03:41Z,GuruFocus.com,Sharplink Inc (SBET) (Q3 2026) Earnings Call Highlights: Staking Revenue Climbs 27% as Net ...,086413fc-ed0c-3429-ab23-fd901e8dac5b
+2026-12-09T15:12:05Z,SBET,2026-11-10T00:13:51Z,Motley Fool,Sharplink (SBET) Q3 2026 Earnings Call Transcript,8c96c0fd-0867-3ee6-89f4-fb58a6c19cec
+2026-12-09T15:12:05Z,SBET,2026-11-09T17:15:01Z,MarketBeat,Sharplink Gaming Q3 Earnings Call Highlights,c80598c6-97d2-3206-a5f9-b4b39c33b816
+2026-12-09T15:12:05Z,SBET,2026-11-09T16:20:00Z,CryptoProwl,Sharplink’s Q3 Profit Jumps to $751 Million on Unrealized Ethereum Gains,3f180176-21e3-3c37-98ca-43fa23bd1056
+2026-12-09T15:12:05Z,SBET,2026-11-09T14:53:18Z,Investing.com,Sharplink falls despite Q3 beat on crypto gains,3dc219d2-816d-3a64-a60d-e271328a6588
+2026-12-09T15:12:05Z,SIDU,2026-11-30T13:30:00Z,PR Newswire,Sidus Space Receives Nasdaq Notice Regarding Late Filing of Form 10-Q,c1002761-160b-3c4c-9ef9-9ef648a0c71a
+2026-12-09T15:12:05Z,SIDU,2026-11-21T00:40:00Z,PR Newswire,"/IMAGE UPDATE - Sidus Space, Inc./",e9f53ad3-7800-3540-9fbf-22333320ad6b
+2026-12-09T15:12:05Z,SIDU,2026-11-20T14:02:15Z,Barchart,"Ahead of Sidus Space Earnings, Here's What Barchart Data Says Comes Next for SIDU Stock",d061f027-e72b-340f-af05-970a4ec0853b
+2026-12-09T15:12:05Z,SIDU,2026-11-12T13:30:00Z,PR Newswire,Sidus Space Appoints Patent Attorney Mark R. Malek to Board of Directors,8c33e292-89e9-36c5-957e-b14e06cf5c54
+2026-12-09T15:12:05Z,SIDU,2026-10-29T12:30:00Z,PR Newswire,Sidus Space Appoints Hassan R. Baqar to Board of Directors,ac93d4a4-b330-3381-a420-4c30c352bce8
+2026-12-09T15:12:05Z,SIDU,2026-10-28T12:30:00Z,GlobeNewswire,ConnectM Appoints Leo Riera as Lead Independent Director; Former Bankers Trust Country Head Brings 40 Years of Capital Markets and Board Experience,f27583cb-fad2-38be-a53f-c43a1e4d00bc
+2026-12-09T15:12:05Z,SIDU,2026-10-15T16:19:00Z,Zacks,Momentus vs. Sidus Space: Which Space Stock Is a Better Buy Now?,199a5cff-7009-3d2f-bc5b-3bdf5866e2d8
+2026-12-09T15:12:05Z,SIDU,2026-10-14T12:30:00Z,PR Newswire,Sidus Space Secures More Than $3 Million in Space and Defense Manufacturing Awards in Third Quarter,d3dd5034-f49b-324d-922b-aa467754cf1c
+2026-12-09T15:12:05Z,SIDU,2026-10-12T12:31:00Z,PR Newswire,"Sidus Space Appoints Larry G. Swets Jr., CFA, to Board of Directors and Audit Committee Chair",3613a7dd-942f-35ef-b891-a9fa2012a08e
+2026-12-09T15:12:05Z,SIDU,2026-10-09T12:31:00Z,PR Newswire,Sidus Space to Present at The ThinkEquity Conference,36bbf068-c5b4-3447-b208-f54b860e4d94
+2026-12-09T15:12:05Z,SIDU,2026-09-28T14:45:23Z,Stocktwits,"Sidus Space Moves LizzieSat-5 To SpaceX Bandwagon-6, Aims Launch By April 2027",ae09870f-0aca-3095-b4ba-506775ff231f
+2026-12-09T15:12:05Z,SIDU,2026-09-28T13:43:29Z,MT Newswires,Sidus Space Targets April Launch for LizzieSat Satellites,e8f9a371-5463-373a-af11-aa96cfb181e3
+2026-12-09T15:12:05Z,SIDU,2026-09-28T12:31:00Z,PR Newswire,Sidus Space to Launch LizzieSat-4 and LizzieSat-5 Together on SpaceX Bandwagon-6,13a3f4eb-b9b2-31da-95ba-b4568745fcca
+2026-12-09T15:12:05Z,SIDU,2026-09-17T14:39:46Z,MT Newswires,"Sidus Space, 3GM Plus Sign MoU on Partnership in Slovenia",eda0822e-6c7a-3995-bd85-d5ce00602c19
+2026-12-09T15:12:05Z,SIDU,2026-09-17T12:31:00Z,PR Newswire,Sidus Space Signs Memorandum of Understanding with 3GM Plus to Support Development of Slovenian Small Satellite Capability,f1a87175-8eb8-3ecb-abc3-1ed020406592
+2026-12-09T15:12:05Z,SNPS,2026-12-09T15:01:25Z,Motley Fool,Synopsys (SNPS) Q4 2026 Earnings Call Transcript,5050ae9b-62ce-37a6-bf6c-82308407773b
+2026-12-09T15:12:05Z,SNPS,2026-12-09T14:06:09Z,TIKR,"Nvidia Gave Beijing Assurances to Win Mellanox, per Bloomberg. A Senator Now Wants an “Immediate Pause”",6d313103-37e5-3cac-a34f-5759b9e116d5
+2026-12-09T15:12:05Z,TANH,2026-09-11T12:19:14Z,InvestorsHub,Tantech Holdings Shares Fall 3% Following September Reverse Stock Split,4dec2111-e08e-303d-af08-7a4ac8bc7a0e
+2026-12-09T15:12:05Z,USAR,2026-12-09T13:05:00Z,Zacks,MP Trades at a Premium to Industry: How to Play The Stock?,a42d0526-14b8-3b86-a1cc-6df5ba25a3ff
+2026-12-09T15:12:05Z,USAR,2026-12-08T17:03:32Z,24/7 Wall St.,"MP Materials Is Down 4% Today and 14% in Three Days as Rare Earth Stocks Keep Sliding. Here’s What It Means for a 65-Year-Old With $100,000 in MP Materials",8abddc51-7b65-3af9-90b8-b1d4feac47ca
+2026-12-09T15:12:05Z,USAR,2026-12-08T07:36:04Z,Motley Fool,China Controls About 90% of Rare-Earth Magnets. 2 American Stocks Trying to Break That Grip Have Been Cut in Half or Worse.,c8dd690c-7514-397c-8c5a-55ad03077382
+2026-12-09T15:12:05Z,USAR,2026-12-08T03:34:33Z,Insider Monkey,USA Rare Earth (USAR) Stock Hits a Rough Patch. What Happens Now?,be99e805-fc93-3ad0-84d5-a8800456a259
+2026-12-09T15:12:05Z,USAR,2026-12-07T17:26:04Z,TIKR,"USA Rare Earth Sinks 12%, MP Materials Down 5% as Rare Earth Stocks Extend Slide",f5b48a35-fad6-34a4-9b39-73721274b955
+2026-12-09T15:12:05Z,USAR,2026-12-07T11:10:04Z,Simply Wall St.,3 Clean Tech Hardware Stocks Investors Are Watching As Europe Rebuilds Magnet Supply,7c42e7d8-cb88-36c8-801d-ba446df0ffa0
+2026-12-09T15:12:05Z,USAR,2026-12-06T08:20:15Z,TIKR,Trump’s Pentagon Eases Its Ban on Chinese Critical Minerals for Defense Contractors. Bad News for MP Materials,8b25ca3b-d0e8-3d49-9dd1-f529391e0af6
+2026-12-09T15:12:05Z,USAR,2026-12-05T18:16:31Z,Insider Monkey,5 Best Rare Earth Stocks To Buy for 2027,cb62bb35-3012-3c1d-aab3-b2fad2b58b1e
+2026-12-09T15:12:05Z,USAR,2026-12-05T08:22:57Z,TIKR,USA Rare Earth Soars 12% in a Week as Congress Sends Trump a Permitting Bill. Is It Time to Buy?,9cd1775d-c14b-30bc-90f8-65057419bb81
+2026-12-09T15:12:05Z,USAR,2026-12-04T21:11:29Z,Simply Wall St.,USA Rare Earth (USAR) Faces A Fresh Valuation Test Following Pentagon Mineral Waivers,525f8e01-2e0f-349a-827f-5a473ddbbeb4
+2026-12-09T15:12:05Z,USAR,2026-12-04T20:04:39Z,Motley Fool,USA Rare Earth or MP Materials: Which Stock Has More Upside in 2027?,53fa4c32-2032-3d9f-ab56-8342a88235cd
+2026-12-09T15:12:05Z,USAR,2026-12-04T18:54:20Z,24/7 Wall St.,Trump Tightened Rules on Chinese Critical Minerals in July. MP Materials Just Fell 6% as the Pentagon Reportedly Plans Waivers for Defense Contractors,c2ba7dfd-cf37-3bb9-b3de-634a1c0a91af
+2026-12-09T15:12:05Z,USAR,2026-12-04T17:47:27Z,Stocktwits,"MP, USAR Stocks Slide: Pentagon Reportedly Allows Waivers On Chinese Critical Minerals Procurement",258694f5-9823-3bf4-b3d3-49e187bc32dc
+2026-12-09T15:12:05Z,USAR,2026-12-04T17:08:00Z,Barrons.com,Why the MP Materials Stock Selloff Looks Like an Overreaction,7255ee23-1d3f-321f-ae51-c23129f0fd07
+2026-12-09T15:12:05Z,USAR,2026-12-04T16:17:07Z,TIKR,USA Rare Earth Sinks 5% as Rare-Earth Stocks Slide in Broad Tech Sell-Off,043a6683-ac0d-39de-b4b4-26579d9176fa
+2026-12-09T15:12:05Z,USAR,2026-12-04T15:54:09Z,MT Newswires,Market Chatter: Pentagon to Waive Ban on Use of Chinese Critical Minerals for Defense Contractors,434904d3-0242-32b2-8891-e969eb62d38d
+2026-12-09T15:12:05Z,USAR,2026-12-04T10:11:54Z,Stocktwits,"Wall Street Wrap: Goldman, Scotiabank See Bargains In MU And META Stocks While TMUS Faces A Starlink Reckoning",698d3d79-dcf0-3770-919e-f5287028c5b2
+2026-12-09T15:12:05Z,USAR,2026-12-03T12:27:11Z,Trefis,Is Comfort Systems USA Stock Really Expensive?,1a927408-4e9d-3ded-acb4-c61f1c359f98
+2026-12-09T15:12:05Z,USAR,2026-12-03T08:38:47Z,Insider Monkey,Something Just Put USA Rare Earth (USAR) on Investors’ Radar,e9ce4351-36d0-30de-a7c2-4266f79ff9e5
+2026-12-09T15:12:05Z,USAR,2026-12-02T22:27:12Z,Motley Fool,Why USA Rare Earth Stock Rocketed 11.7% Higher Today,cfced93d-5afa-3b08-b949-b47a86160023
+2026-12-09T15:12:05Z,VAC,2026-12-09T14:44:03Z,Investing.com,Marriott Vacations stock gains on raised 2026 guidance and strong 2027 forecast,78b817a3-c4c6-3d7d-b83f-e04e7335cd0f
+2026-12-09T15:12:05Z,VAC,2026-12-09T14:34:14Z,InvestorsHub,Marriott Vacations Raises 2026 Financial Guidance and Targets $1.1 Billion in Adjusted EBITDA by 2029,d2be4bde-c191-36b6-8c6b-5b38030bc496
+2026-12-09T15:12:05Z,VAC,2026-12-09T13:04:15Z,MT Newswires,"Marriott Vacations Worldwide Raises 2026 Guidance, Sets 2027 Outlook",8c4a24d2-9f8c-33c1-b76f-a33c525a549d
+2026-12-09T15:12:05Z,VAC,2026-12-09T12:30:00Z,Business Wire,Marriott Vacations Worldwide Raises 2026 Guidance and Unveils Next Chapter of Growth and Long-Term Financial Outlook at Investor Day,158b5a8e-82ee-3a95-81dc-53a04813ce03
+2026-12-09T15:12:05Z,VAC,2026-12-08T13:55:00Z,CNW Group,LATAM Fintech Nu Months into U.S. Product Suite Expansion: NYSE Content Update,030032d3-bada-3e23-81a2-08a3653405d4
+2026-12-09T15:12:05Z,VAC,2026-12-08T13:55:00Z,PR Newswire,LATAM Fintech Nu Months into U.S. Product Suite Expansion: NYSE Content Update,4229e15b-d4ed-34a4-8d6b-611e5e80f148
+2026-12-09T15:12:05Z,VAC,2026-12-04T15:30:27Z,Zacks,Why Is Marriott Vacations Worldwide (VAC) Up 4.1% Since Last Earnings Report?,59c9c02b-49ad-37f2-adc6-f82366aeee01
+2026-12-09T15:12:05Z,VAC,2026-12-02T23:12:41Z,Investing.com,S&P lifts Marriott Vacations credit rating to ’BB-’ with a stable outlook,25146331-bc80-32c8-bebb-e8f3ea084f58
+2026-12-09T15:12:05Z,VAC,2026-12-01T12:53:00Z,Zacks,Marriott Vacations Surges 89% YTD: Is the Rally Still Worth Chasing?,6c0578b1-7ca3-3024-8715-e9370087f9e6
+2026-12-09T15:12:05Z,VAC,2026-12-01T12:12:18Z,MT Newswires,"Truist Lifts Price Target on Marriott Vacations Worldwide to $137 From $134, Keeps Buy Rating",f3217074-15ac-37a7-9afc-6b96003d6c20
+2026-12-09T15:12:05Z,VAC,2026-11-27T17:38:21Z,Investor's Business Daily,"This Travel Stock Outpaces S&P 500, Clears Entry Amid 19% Rally As Earnings Pop",318057ed-ed66-3487-b810-cf63bd1058ac
+2026-12-09T15:12:05Z,VAC,2026-11-23T16:00:02Z,Zacks,Marriott Vacations Worldwide (VAC) Upgraded to Buy: Here's What You Should Know,23c4c9ca-fe9b-3819-9280-78d524853906
+2026-12-09T15:12:05Z,VAC,2026-11-20T14:30:00Z,Business Wire,"Marriott Vacations Worldwide Appoints Aaron Broholm as Vice President, Investor Relations",324bc245-83de-3745-bb48-38bf4edbc217
+2026-12-09T15:12:05Z,VAC,2026-11-19T16:59:43Z,Investor's Business Daily,"Hotel Stocks Marriott, Hilton, Hyatt Holding Up In Tough Stock Market",6bf36c9f-b04c-367c-a127-978630e02d19
+2026-12-09T15:12:05Z,VAC,2026-11-17T21:17:18Z,Simply Wall St.,Marriott Vacations Worldwide (VAC) Stock Still Looks Reasonable As Shares Jumped 165%,3d9ba82b-6074-3454-8266-e771f985b4dc
+2026-12-09T15:12:05Z,VAC,2026-11-17T19:14:48Z,Simply Wall St.,"Marriott Vacations Worldwide (VAC) Returned To Profit, Is The Stock Still Trading At A Discount?",26c4db75-16b1-3b3f-9924-38cfc98e4fe1
+2026-12-09T15:12:05Z,VAC,2026-11-17T15:21:09Z,24/7 Wall St.,"Ski Passes and Timeshare Weeks: $90,000 Across These 3 Vacation Stocks Pays $3,438 a Year",e14afd80-c60d-3b87-9f91-d66ff9d658a9
+2026-12-09T15:12:05Z,VAC,2026-11-16T13:39:00Z,Zacks,Do Options Traders Know Something About VAC Stock We Don't?,c8fd5e9e-b261-364a-ae67-adb7e901b3ed
+2026-12-09T15:12:05Z,VAC,2026-11-12T13:30:00Z,Business Wire,Marriott Vacations Worldwide Corporation to Host 2026 Investor Day in New York City,00c535be-226d-345e-bdca-17c28f6002b8
+2026-12-09T15:12:05Z,VAC,2026-11-09T01:25:36Z,StockStory,5 must-read analyst questions from Marriott Vacations’s Q3 2026 earnings call,e315411e-d45c-35c6-90c3-da083e82f4b2
+2026-12-09T15:12:05Z,XXI,2026-12-07T16:45:57Z,Unchained,Strive Climbs to No. 2 Among Public Bitcoin Treasury Companies After $30 Million Buy,f6c126ba-9473-3639-b6a6-79adf56ea8e9
+2026-12-09T15:12:05Z,XXI,2026-12-07T16:08:00Z,CryptoProwl,Strive Buys $34.6M in Bitcoin Despite AI Fears and Market Sell-Off,82c151d1-0cae-3452-90bb-ea8d983b99e6
+2026-12-09T15:12:05Z,XXI,2026-12-04T21:42:21Z,MT Newswires,Twenty One Capital Boosts Holdings of Bitcoin,b8f97242-f5d9-32b6-8c40-561aa7352f00
+2026-12-09T15:12:05Z,XXI,2026-12-04T13:16:00Z,Zacks,MSTR's Bitcoin Treasury Expands: Is the Growth Potential Rising?,82dd918f-7940-3b0f-a70a-82e9587b6e0a
+2026-12-09T15:12:05Z,XXI,2026-12-03T16:04:00Z,CryptoProwl,"Strategy, Coinbase Shares Plunge Amid Quantum Security Fears, Gold Surges",3a9a4fb1-74df-3197-9797-fefa8d638803
+2026-12-09T15:12:05Z,XXI,2026-11-20T21:46:45Z,MT Newswires,Twenty One Capital Buys Additional $10 Million of Bitcoin,92399afe-0351-321b-8654-3ad148336d09
+2026-12-09T15:12:05Z,XXI,2026-11-20T19:22:16Z,TheStreet,Bitcoin crashes below key level as extreme fear grips market,aded2057-fdb1-36ff-9d84-cefee66d926e
+2026-12-09T15:12:05Z,XXI,2026-11-20T17:55:16Z,Investing.com,"Exclusive: Twenty One CEO on Bitcoin, acquisitions, and building value",25e23dd7-fb5b-30c3-b601-62b70d908180
+2026-12-09T15:12:05Z,XXI,2026-11-20T14:16:00Z,Zacks,Strategy's Growing USD Reserves: Is Financial Flexibility Improving?,f9a60b61-bb26-3f6e-8b26-bb910f78b9b6
+2026-12-09T15:12:05Z,XXI,2026-11-17T08:36:57Z,BeInCrypto,Tether’s Bitcoin Firm Bought the Dip While Its Own Stock Sank,cde722a5-be71-311f-8b3d-ca6605e608b1
+2026-12-09T15:12:05Z,XXI,2026-11-17T07:12:08Z,Stocktwits,XXI Stock Closes At Lowest Level Since Early August Even As Twenty One Adds More Bitcoin,d7e2e21a-c822-3635-af0a-7bc37ddc47ad
+2026-12-09T15:12:05Z,XXI,2026-11-16T21:47:44Z,MT Newswires,Twenty One Capital Acquires $10 Million of Bitcoin,11990c62-5c29-3a2a-99f4-7e29da5a2f84
+2026-12-09T15:12:05Z,XXI,2026-11-14T07:49:06Z,Stocktwits,Twenty One Capital CEO Says ‘A Balance Sheet Is Not A Business’ After $1 Billion Bitcoin-Driven Gain,dc7a7a80-b952-3883-9ac9-30e367330e41
+2026-12-09T15:12:05Z,XXI,2026-11-13T22:11:16Z,Moby,Twenty One Capital Inc Q3 2026 Earnings Call Summary,53d89832-7151-33fe-80fa-72681891ca56
+2026-12-09T15:12:05Z,XXI,2026-11-13T20:43:26Z,Motley Fool,Twenty One Capital (XXI) Q3 2026 Earnings Call Transcript,b244e445-2df3-3f06-b9cf-f6251babd67b
+2026-12-09T15:12:05Z,XXI,2026-11-13T19:34:41Z,BeInCrypto,Twenty One Capital Made $1 Billion in Bitcoin Profit. 60% is Already Gone,187c06df-4266-3481-938c-0153329b591a
+2026-12-09T15:12:05Z,XXI,2026-11-13T19:15:15Z,MarketBeat,Twenty One Capital Q3 Earnings Call Highlights,d561d296-a20b-3858-9f2c-d33847dfa045
+2026-12-09T15:12:05Z,XXI,2026-11-13T16:35:27Z,Unchained,"Twenty One Capital CEO Says $1.09 Billion Quarterly Profit Came From Bitcoin, Not Business",faf017bc-6f14-3b5f-b782-cde418669708
+2026-12-09T15:12:05Z,XXI,2026-11-13T14:36:00Z,Zacks,Strategy Raises $21B: Will It Fuel More BTC Purchases?,fd46ed32-31e9-3b99-b067-60e3da1de929
+2026-12-09T15:12:05Z,XXI,2026-11-13T12:57:22Z,MT Newswires,Twenty One Capital Swings to Profit in Q3,c4718d63-7a28-35b6-b66c-a1487d5e3b0f
