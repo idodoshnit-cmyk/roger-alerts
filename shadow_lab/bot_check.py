@@ -22,7 +22,7 @@ for r in csv.DictReader(open(os.path.join(HERE, "bot_numbers.csv"))): nums[int(r
 _tcf = os.path.join(HERE, "tuned_clones_334.csv")
 TCAP = {int(r["num"]): int(r["cap"]) for r in csv.DictReader(open(_tcf))} if os.path.exists(_tcf) else {n: 3 for n in range(334, 346)}
 FAM = {"strat": range(33, 45), "combo": range(45, 146), "guide": range(146, 184), "candle": range(184, 209),
-       "batch": set(range(209, 10000)) - set(TCAP), "tuned": set(TCAP)}
+       "batch": set(range(209, 10000)) - set(TCAP) - set(range(354, 359)), "tuned": set(TCAP), "committee": set(range(354, 359))}  # 12-09 committee
 boards = {}
 for fam in FAM:
     f = P(f"{fam}_board.csv")

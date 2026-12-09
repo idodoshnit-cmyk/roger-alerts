@@ -353,3 +353,8 @@ num,code,name_he
 351,B351 X_DIP_HAMMER_CONF,"פגישה F (היפוך DIPCH, מקסימום 1 ביום): hammer bar, then the NEXT bar closes above the hammer high (confirmed); stop = hammer low; target +30%"
 352,B352 X_DIP_RSI_DIV,"פגישה F (היפוך DIPCH, מקסימום 1 ביום): new day low with RSI(14) higher than at the previous low (bullish divergence), then a green close; stop = day low -0.5%; hold to close"
 353,B353 X_DIP_EMA9_RECLAIM,"פגישה F (היפוך DIPCH, מקסימום 1 ביום): close back above EMA9 with EMA9 rising, after closing below it for 6+ bars; stop = 10%; target +30%"
+354,B354 COMM2_BOTS_C1,"ועדת בוטים: מניה ש-2 בוטים שונים מסמנים, הראשונה ביום (עד 1); סטופ 10%, יעד 20%"
+355,B355 COMM2_METHODS_C1,"ועדת שיטות: מניה ש-2 שיטות שונות מסמנות, הראשונה ביום (עד 1); סטופ 10%, יעד 20%"
+356,B356 COMM2_METHODS_C1_S7T15,"ועדת שיטות כמו 355, סטופ 7%, יעד 15%"
+357,B357 COMM2_METHODS_C2,"ועדת שיטות כמו 355, עד 2 ביום; סטופ 10%, יעד 20%"
+358,B358 COMM_ROGER_CHAIR,"רוג׳ר יו״ר: קונה כשרוג׳ר מסמן ולפחות שיטה אחרת כבר סימנה את המניה; עד 2 ביום; סטופ 10%, יעד 20%"

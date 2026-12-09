@@ -36,3 +36,8 @@ Bd = capb.join(allb, how="outer").reset_index(); Bd.insert(0, "date", day)
 for k in ("n_cap", "wins_cap", "n_all", "wins_all"): Bd[k] = Bd[k].fillna(0).astype(int)
 Bd.sort_values("num").to_csv(P("board_all.csv"), index=False)
 print(day, "trades", len(A), "capped", int(A.cap_taken.sum()), "bots", Bd.num.nunique())
+# 12-09: committee bots 354-358 (Hans O2) read lab_all_trades.csv -> run right after it is written (every lab cycle + EOD)
+_cm = os.path.join(os.path.dirname(os.path.abspath(__file__)), "committee.py")
+if os.path.exists(_cm):
+    import subprocess; _r = subprocess.run([sys.executable, _cm, D], capture_output=True, text=True, timeout=300)
+    print(_r.stdout.strip()[-200:] or ("committee FAILED " + _r.stderr[-300:]))
