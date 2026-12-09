@@ -1,1 +1,1 @@
-10:43 ET bot_check: 22/26 OK | FAIL: board_rows_committee: 0/5 missing [354, 355, 356, 357, 358] | fresh_committee_trades: 1000000000 min | trades_combo: 120 taken; entry price not in bar/prev close ['89 REGIME:HYPD', '89 REGIME:NVA'] | dipch_emails: bot44 taken ['BKKT', 'INHD'] sent []
+10:54 ET bot_check: 27/27 OK
