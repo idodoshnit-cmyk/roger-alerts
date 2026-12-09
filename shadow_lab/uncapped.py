@@ -8,6 +8,12 @@ _T0 = _t0m.time()
 import pandas as pd
 D = sys.argv[1].rstrip("/"); day = os.path.basename(os.path.realpath(D))[-10:]
 P = lambda f: os.path.join(D, f); rows = []
+# 12-09: refresh helper files from main FIRST (a lab run started earlier does not pick them up itself)
+if os.environ.get("GITHUB_WORKSPACE"):  # refresh from main every cycle (a lab run started before 12-09 15:15Z does not pick these up itself)
+    import subprocess
+    for _f in ("committee.py", "committee_methods.csv", "bot_live_from.csv"):
+        _g = subprocess.run(["git", "-C", os.environ["GITHUB_WORKSPACE"], "show", f"origin/main:shadow_lab/{_f}"], capture_output=True)
+        if _g.returncode == 0: open(os.path.join(os.path.dirname(os.path.abspath(__file__)), _f), "wb").write(_g.stdout)
 cols = ["family", "num", "bot", "side", "ticker", "entry_time", "entry", "stop", "target", "result_pct", "exit", "cap_taken"]
 for fam in ("strat", "combo", "guide", "candle", "batch", "tuned"):
     f = P(f"{fam}_trades.csv")
@@ -122,6 +128,7 @@ def st(g): return pd.Series({"n": len(g), "wins": int(g.win.sum()), "avg_pct": r
 allb = c.groupby(["family", "num", "bot"]).apply(st, include_groups=False).add_suffix("_all")
 capb = c[c.cap_taken == 1].groupby(["family", "num", "bot"]).apply(st, include_groups=False).add_suffix("_cap")
 livb = c[(c.cap_taken == 1) & (c.live == 1)].groupby(["family", "num", "bot"]).apply(st, include_groups=False).add_suffix("_cap_live")
+livb = livb.reindex(columns=["n_cap_live", "wins_cap_live", "avg_pct_cap_live", "sum_pct_cap_live"])  # empty groupby -> no stat columns (12-09 runner crash)
 Bd = capb.join(allb, how="outer").join(livb, how="left").reset_index(); Bd.insert(0, "date", day)
 for k in ("n_cap", "wins_cap", "n_all", "wins_all", "n_cap_live", "wins_cap_live"): Bd[k] = Bd[k].fillna(0).astype(int)
 Bd.sort_values("num").to_csv(P("board_all.csv"), index=False)
@@ -129,11 +136,6 @@ print(day, "trades", len(A), "capped", int(A.cap_taken.sum()), "bots", Bd.num.nu
 open(P("uncapped_timing.txt"), "w").write(f"{_t0m.strftime('%H:%M:%S')} before committee: {_t0m.time() - _T0:.1f}s\n")
 # 12-09: committee bots 354-358 (Hans O2) read lab_all_trades.csv -> run right after it is written (every lab cycle + EOD)
 _cm = os.path.join(os.path.dirname(os.path.abspath(__file__)), "committee.py")
-if os.environ.get("GITHUB_WORKSPACE"):  # refresh from main every cycle (a lab run started before 12-09 15:15Z does not pick these up itself)
-    import subprocess
-    for _f in ("committee.py", "committee_methods.csv", "bot_live_from.csv"):
-        _g = subprocess.run(["git", "-C", os.environ["GITHUB_WORKSPACE"], "show", f"origin/main:shadow_lab/{_f}"], capture_output=True)
-        if _g.returncode == 0: open(os.path.join(os.path.dirname(os.path.abspath(__file__)), _f), "wb").write(_g.stdout)
 if not os.path.exists(_cm): open(P("committee_err.txt"), "w").write("committee.py missing next to uncapped.py: " + _cm)
 if os.path.exists(_cm):
     import subprocess; _r = subprocess.run([sys.executable, _cm, D], capture_output=True, text=True, timeout=300)
