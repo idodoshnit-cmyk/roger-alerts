@@ -129,3 +129,29 @@ check_et,item,status,detail
 2026-12-09T10:33,trades_candle,OK,17 taken; 
 2026-12-09T10:33,trades_batch,OK,97 taken; 
 2026-12-09T10:33,trades_tuned,OK,3 taken; 
+2026-12-09T10:43,board_rows_strat,OK,12/12
+2026-12-09T10:43,board_rows_combo,OK,101/101
+2026-12-09T10:43,board_rows_guide,OK,38/38
+2026-12-09T10:43,board_rows_candle,OK,25/25
+2026-12-09T10:43,board_rows_batch,OK,133/133
+2026-12-09T10:43,board_rows_tuned,OK,12/12
+2026-12-09T10:43,board_rows_committee,FAIL,"0/5 missing [354, 355, 356, 357, 358]"
+2026-12-09T10:43,board_unknown_bots,OK,[]
+2026-12-09T10:43,roger_shadow_live(heartbeat),OK,4 min
+2026-12-09T10:43,collector(quotes.csv),OK,0 min
+2026-12-09T10:43,fresh_strat_trades,OK,0 min
+2026-12-09T10:43,fresh_combo_trades,OK,0 min
+2026-12-09T10:43,fresh_guide_trades,OK,0 min
+2026-12-09T10:43,fresh_candle_trades,OK,0 min
+2026-12-09T10:43,fresh_batch_trades,OK,0 min
+2026-12-09T10:43,fresh_tuned_trades,OK,0 min
+2026-12-09T10:43,fresh_committee_trades,FAIL,1000000000 min
+2026-12-09T10:43,bars_files,OK,150
+2026-12-09T10:43,bars_feed_alive,OK,"newest bar 10:43, 97% of 150 tickers have a bar in the last 25 min"
+2026-12-09T10:43,trades_strat,OK,17 taken; 
+2026-12-09T10:43,trades_combo,FAIL,"120 taken; entry price not in bar/prev close ['89 REGIME:HYPD', '89 REGIME:NVA']"
+2026-12-09T10:43,trades_guide,OK,21 taken; 
+2026-12-09T10:43,trades_candle,OK,18 taken; 
+2026-12-09T10:43,trades_batch,OK,119 taken; 
+2026-12-09T10:43,trades_tuned,OK,6 taken; 
+2026-12-09T10:43,dipch_emails,FAIL,"bot44 taken ['BKKT', 'INHD'] sent []"
