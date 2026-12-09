@@ -61,7 +61,7 @@ print(day, "trades", len(A), "capped", int(A.cap_taken.sum()), "bots", Bd.num.nu
 _cm = os.path.join(os.path.dirname(os.path.abspath(__file__)), "committee.py")
 if os.environ.get("GITHUB_WORKSPACE"):  # refresh from main every cycle (a lab run started before 12-09 15:15Z does not pick these up itself)
     import subprocess
-    for _f in ("committee.py", "committee_methods.csv"):
+    for _f in ("committee.py", "committee_methods.csv", "bot_live_from.csv"):
         _g = subprocess.run(["git", "-C", os.environ["GITHUB_WORKSPACE"], "show", f"origin/main:shadow_lab/{_f}"], capture_output=True)
         if _g.returncode == 0: open(os.path.join(os.path.dirname(os.path.abspath(__file__)), _f), "wb").write(_g.stdout)
 if os.path.exists(_cm):
