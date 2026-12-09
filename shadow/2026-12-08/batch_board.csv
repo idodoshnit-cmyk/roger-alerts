@@ -132,3 +132,8 @@ date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
 2026-12-08,B351 X_DIP_HAMMER_CONF,own,own,0,0,0,,,0.0,0,0,
 2026-12-08,B352 X_DIP_RSI_DIV,own,own,0,1,0,0.0,-0.71,-0.71,1,0,STEM
 2026-12-08,B353 X_DIP_EMA9_RECLAIM,own,own,0,0,0,,,0.0,0,0,
+2026-12-08,B359 O3_DIP_BAG3,own,own,0,1,0,0.0,-10.2,-10.2,1,0,STEM
+2026-12-08,B360 O3_DIP_BAG4,own,own,0,1,0,0.0,-10.2,-10.2,1,0,STEM
+2026-12-08,B361 O3_DIP_ATR,own,own,0,1,0,0.0,-10.2,-10.2,1,0,STEM
+2026-12-08,B362 O3_DIP_VWAPTG,own,own,0,1,0,0.0,-10.2,-10.2,1,0,STEM
+2026-12-08,B363 O3_DIP_HALFHOD,own,own,0,1,0,0.0,-10.2,-10.2,1,0,STEM
