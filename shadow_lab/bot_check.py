@@ -18,7 +18,11 @@ def age_min(f):
 # 1 every bot has a board row
 nums = {}
 for r in csv.DictReader(open(os.path.join(HERE, "bot_numbers.csv"))): nums[int(r["num"])] = r["code"]
-FAM = {"strat": range(33, 45), "combo": range(45, 146), "guide": range(146, 184), "candle": range(184, 209), "batch": range(209, 10000)}
+# 12-09: tuned clones (334-345, tuned_clones_334.csv) live in tuned_board, not batch_board; batches = 209-333 and 346+
+_tcf = os.path.join(HERE, "tuned_clones_334.csv")
+TCAP = {int(r["num"]): int(r["cap"]) for r in csv.DictReader(open(_tcf))} if os.path.exists(_tcf) else {n: 3 for n in range(334, 346)}
+FAM = {"strat": range(33, 45), "combo": range(45, 146), "guide": range(146, 184), "candle": range(184, 209),
+       "batch": set(range(209, 10000)) - set(TCAP), "tuned": set(TCAP)}
 boards = {}
 for fam in FAM:
     f = P(f"{fam}_board.csv")
@@ -70,7 +74,7 @@ for fam in FAM:
     t = T[T.taken == 1].copy(); probs = []
     num = t.bot.astype(str).str.extract(r"^(\d+)")[0].astype(int)
     cap = t.groupby("bot").size()
-    over = [b for b, c in cap.items() if c > (4 if any(k in b for k in ("PLAYBOOK", "J1", "J2", "J3", "J4", "J5")) else 2)]
+    over = [b for b, c in cap.items() if c > (4 if any(k in b for k in ("PLAYBOOK", "J1", "J2", "J3", "J4", "J5")) else TCAP.get(int(str(b).split(" ")[0]), 2) if fam == "tuned" else 2)]
     if over: probs.append(f"over cap {over[:5]}")
     et = t.entry_time.astype(str)
     if ((et < "09:30") | (et > "15:50")).any(): probs.append(f"entry outside session {t[(et < '09:30') | (et > '15:50')].bot.tolist()[:5]}")
