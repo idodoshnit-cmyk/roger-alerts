@@ -65,7 +65,7 @@ def bars(tk):
             bar_cache[tk] = b.set_axis(b.index.strftime("%H:%M"))
         except Exception: bar_cache[tk] = None
     return bar_cache[tk]
-LIVEPRICE = ("ROGER", "RSCORE", "NOTEXT", "PLAYBOOK", "J1", "J2", "J3", "J4", "J5")
+LIVEPRICE = ("ROGER", "RSCORE", "NOTEXT", "PLAYBOOK", "REGIME", "J1", "J2", "J3", "J4", "J5")
 for fam in FAM:
     f = P(f"{fam}_trades.csv")
     if not os.path.exists(f): continue
@@ -104,7 +104,17 @@ for fam in FAM:
 if hm >= "10:40" and os.path.exists(P("strat_trades.csv")):
     S = pd.read_csv(P("strat_trades.csv")); s44 = S[(S.bot.astype(str).str.startswith("44")) & (S.taken == 1)]
     sent = set(open(P("dipch_sent.txt")).read().split()) if os.path.exists(P("dipch_sent.txt")) else set()
-    want = set(s44.ticker) if day >= "2026-12-08" else set(); add("dipch_emails", want <= sent or not want, f"bot44 taken {sorted(want)} sent {sorted(sent)}")
+    want = set(s44.ticker) if "2026-12-08" <= day < "2026-12-09" else set()  # bot 44 emails paused from 12-09 (user: only top 3 + Roger)
+    if day >= "2026-12-09":  # top_mail bots: every taken signal >= 15 min old must have an email (top_sent.txt / dipch_sent.txt)
+        import re as _re
+        _tb = _re.search(r'^BOTS = (\[.*\])', open(os.path.join(HERE, "top_mail.py")).read(), _re.M) if os.path.exists(os.path.join(HERE, "top_mail.py")) else None
+        TB = set(json.loads(_tb.group(1))) if _tb else set()
+        sent |= set(open(P("top_sent.txt")).read().split()) if os.path.exists(P("top_sent.txt")) else set()
+        _all = pd.concat([pd.read_csv(P(f)) for f in ("strat_trades.csv", "combo_trades.csv", "batch_trades.csv") if os.path.exists(P(f))])
+        _all = _all[_all.bot.astype(str).str.extract(r"^(\d+)")[0].isin(TB) & (_all.taken == 1)]
+        _cut = (now - pd.Timedelta(minutes=15)).strftime("%H:%M")
+        want |= set(_all[(_all.entry_time.astype(str) <= _cut) & (_all.entry_time.astype(str) <= "15:30")].ticker)
+    add("lab_emails", want <= sent or not want, f"taken {sorted(want)} sent {sorted(sent & want)} missing {sorted(want - sent)}")
 with open(P("bot_check.csv"), "a", newline="") as f:
     w = csv.writer(f)
     if f.tell() == 0: w.writerow(["check_et", "item", "status", "detail"])

@@ -38,6 +38,11 @@ Bd.sort_values("num").to_csv(P("board_all.csv"), index=False)
 print(day, "trades", len(A), "capped", int(A.cap_taken.sum()), "bots", Bd.num.nunique())
 # 12-09: committee bots 354-358 (Hans O2) read lab_all_trades.csv -> run right after it is written (every lab cycle + EOD)
 _cm = os.path.join(os.path.dirname(os.path.abspath(__file__)), "committee.py")
+if not os.path.exists(_cm) and os.environ.get("GITHUB_WORKSPACE"):  # a lab run started before 12-09 15:15Z does not pick these up itself
+    import subprocess
+    for _f in ("committee.py", "committee_methods.csv"):
+        _g = subprocess.run(["git", "-C", os.environ["GITHUB_WORKSPACE"], "show", f"origin/main:shadow_lab/{_f}"], capture_output=True)
+        if _g.returncode == 0: open(os.path.join(os.path.dirname(os.path.abspath(__file__)), _f), "wb").write(_g.stdout)
 if os.path.exists(_cm):
     import subprocess; _r = subprocess.run([sys.executable, _cm, D], capture_output=True, text=True, timeout=300)
     print(_r.stdout.strip()[-200:] or ("committee FAILED " + _r.stderr[-300:]))
