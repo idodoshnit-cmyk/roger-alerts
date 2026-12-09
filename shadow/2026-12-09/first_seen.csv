@@ -1890,3 +1890,14 @@ batch|210|BNC|14:10,14:17,open
 batch|218|DERM|14:10,14:17,open
 batch|323|INHD|14:10,14:17,stop
 batch|240|NVA|14:10,14:17,stop
+guide|170|TANH|14:05,14:22,open
+guide|147|CAN|14:15,14:22,stop
+guide|171|CAN|14:15,14:22,stop
+guide|172|NSTR|14:15,14:22,open
+candle|192|XLAB|14:15,14:22,open
+batch|242|ACTG|14:15,14:22,open
+batch|250|ACTG|14:15,14:22,open
+batch|319|GDHG|14:15,14:22,open
+batch|323|GDHG|14:15,14:22,open
+batch|278|GNLX|14:15,14:22,stop
+batch|323|NAKA|14:15,14:22,stop
