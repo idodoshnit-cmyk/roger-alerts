@@ -2103,3 +2103,8 @@ batch|249|IMSR|15:10,15:17,open
 batch|302|PURR|15:10,15:17,open
 batch|248|XXI|15:10,15:17,open
 batch|277|XXI|15:10,15:17,open
+batch|239|HYPD|15:15,15:22,stop
+batch|247|SCYX|15:15,15:22,stop
+batch|248|SCYX|15:15,15:22,open
+batch|259|SCYX|15:15,15:22,open
+batch|271|XLAB|15:15,15:22,open

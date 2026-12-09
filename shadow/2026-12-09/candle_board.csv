@@ -8,7 +8,7 @@ date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
 2026-12-09,B190 C_3_SOLDIERS,own,own,0,0,0,,,0.0,0,0,
 2026-12-09,B191 C_HARAMI,own,own,0,2,1,50.0,0.885,1.77,10,0,ABTC NAKA
 2026-12-09,B192 C_HARAMI_CROSS,own,own,0,2,0,0.0,-2.905,-5.81,4,0,GDHG SPWR
-2026-12-09,B193 C_TWEEZER,own,own,0,2,1,50.0,-0.515,-1.03,11,1,GNLX NAKA
+2026-12-09,B193 C_TWEEZER,own,own,0,2,0,0.0,-1.045,-2.09,11,1,GNLX NAKA
 2026-12-09,B194 C_DRAGONFLY,own,own,0,2,0,0.0,-3.645,-7.29,2,1,INHD GDHG
 2026-12-09,B195 C_MARUBOZU,own,own,0,2,0,0.0,-4.885,-9.77,13,0,INNV TANH
 2026-12-09,B196 C_3_INSIDE_UP,own,own,0,2,0,0.0,-2.525,-5.05,2,0,NVA ABTC
@@ -22,5 +22,5 @@ date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
 2026-12-09,B204 C_PIERCING_VWAP,own,own,0,1,0,0.0,-1.81,-1.81,1,0,NVA
 2026-12-09,B205 C_HAMMER_GAP15,own,own,0,2,0,0.0,-6.74,-13.48,4,0,GDHG MOBX
 2026-12-09,B206 C_ENGULF_EARLY,own,own,0,2,0,0.0,-5.225,-10.45,2,0,CAN NVA
-2026-12-09,B207 C_ANY_BULL_R10,own,own,0,2,1,50.0,-2.56,-5.12,22,2,CAN NVA
+2026-12-09,B207 C_ANY_BULL_R10,own,own,0,2,0,0.0,-3.25,-6.5,22,2,CAN NVA
 2026-12-09,B208 C_DRAGONFLY_SUPPORT,own,own,0,0,0,,,0.0,0,0,
