@@ -345,3 +345,11 @@ num,code,name_he
 343,B343 T283_PERSONAL,"מכוונן של בוט 283: עד 10:30, מחיר מתחת $5, פער 10%+, עד 1 ביום; סטופ 15%, יעד +20%"
 344,B344 T124_PERSONAL,"מכוונן של בוט 124: עד 10:30, מחיר מתחת $2, פער 25%+, עד 3 ביום; סטופ 12%, יעד +30%"
 345,B345 T45_PERSONAL,"מכוונן של בוט 45: עד 10:30, מחיר מתחת $2, פער 10%+, עד 1 ביום; סטופ 5%, יעד עד הסגירה"
+346,B346 X_DIP_SWEEP,פגישה F: stop = sweep low -0.5%; target +30%
+347,B347 X_DIP_SWEEP_VOL,פגישה F: stop = sweep low -0.5%; target +30%
+348,B348 X_DIP_SWEEP_GAP15,פגישה F: stop = sweep low -0.5%; target +30%
+349,B349 X_DIP_HL_BREAK,פגישה F: stop = 3-bar low; target 3R
+350,B350 X_DIP_ENGULF,פגישה F: stop = engulf low; target +30%
+351,B351 X_DIP_HAMMER_CONF,פגישה F: stop = hammer low; target +30%
+352,B352 X_DIP_RSI_DIV,פגישה F: stop = day low -0.5%; hold to close
+353,B353 X_DIP_EMA9_RECLAIM,פגישה F: stop = 10%; target +30%
