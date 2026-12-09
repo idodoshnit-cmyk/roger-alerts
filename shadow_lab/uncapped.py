@@ -3,7 +3,8 @@ Every lab family already logs every signal (one per ticker per bot per day); onl
 This writes, per day: lab_all_trades.csv = every trade of every bot 0-343 with cap_taken (1 = counts officially, same rows as the boards)
 and board_all.csv = per bot: n_cap/wins_cap/avg_cap (official) next to n_all/wins_all/avg_all (uncapped). Open trades are excluded from stats.
 B0-B32 use the live grid stop10/tp20/delay0 (board_trades.csv), every row counts (as board.csv / bot_report); meeting_tally's cap-2 view is separate. Usage: uncapped.py DAY_DIR"""
-import os, sys
+import os, sys, time as _t0m
+_T0 = _t0m.time()
 import pandas as pd
 D = sys.argv[1].rstrip("/"); day = os.path.basename(os.path.realpath(D))[-10:]
 P = lambda f: os.path.join(D, f); rows = []
@@ -113,6 +114,7 @@ Bd = capb.join(allb, how="outer").join(livb, how="left").reset_index(); Bd.inser
 for k in ("n_cap", "wins_cap", "n_all", "wins_all", "n_cap_live", "wins_cap_live"): Bd[k] = Bd[k].fillna(0).astype(int)
 Bd.sort_values("num").to_csv(P("board_all.csv"), index=False)
 print(day, "trades", len(A), "capped", int(A.cap_taken.sum()), "bots", Bd.num.nunique())
+open(P("uncapped_timing.txt"), "w").write(f"{_t0m.strftime('%H:%M:%S')} before committee: {_t0m.time() - _T0:.1f}s\n")
 # 12-09: committee bots 354-358 (Hans O2) read lab_all_trades.csv -> run right after it is written (every lab cycle + EOD)
 _cm = os.path.join(os.path.dirname(os.path.abspath(__file__)), "committee.py")
 if os.environ.get("GITHUB_WORKSPACE"):  # refresh from main every cycle (a lab run started before 12-09 15:15Z does not pick these up itself)
@@ -120,6 +122,8 @@ if os.environ.get("GITHUB_WORKSPACE"):  # refresh from main every cycle (a lab r
     for _f in ("committee.py", "committee_methods.csv", "bot_live_from.csv"):
         _g = subprocess.run(["git", "-C", os.environ["GITHUB_WORKSPACE"], "show", f"origin/main:shadow_lab/{_f}"], capture_output=True)
         if _g.returncode == 0: open(os.path.join(os.path.dirname(os.path.abspath(__file__)), _f), "wb").write(_g.stdout)
+if not os.path.exists(_cm): open(P("committee_err.txt"), "w").write("committee.py missing next to uncapped.py: " + _cm)
 if os.path.exists(_cm):
     import subprocess; _r = subprocess.run([sys.executable, _cm, D], capture_output=True, text=True, timeout=300)
     print(_r.stdout.strip()[-200:] or ("committee FAILED " + _r.stderr[-300:]))
+    if _r.returncode: open(P("committee_err.txt"), "w").write(f"rc={_r.returncode}\n{_r.stderr[-3000:]}")  # 12-09: runner diagnosis
