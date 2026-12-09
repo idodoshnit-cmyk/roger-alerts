@@ -1,13 +1,13 @@
 date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
-2026-12-09,B33 ORB5,own,own,0,2,1,50.0,0.07,0.14,8,2,BNC NUS
-2026-12-09,B34 ORB15,own,own,0,2,1,50.0,-2.585,-5.17,6,2,ASST MOBX
+2026-12-09,B33 ORB5,own,own,0,2,1,50.0,0.225,0.45,9,2,BNC NUS
+2026-12-09,B34 ORB15,own,own,0,2,0,0.0,-5.42,-10.84,7,1,ASST MOBX
 2026-12-09,B35 ORB30,own,own,0,0,0,,,0.0,0,0,
 2026-12-09,B36 GAPGO,own,own,0,0,0,,,0.0,0,0,
-2026-12-09,B37 MICRO,own,own,0,1,0,0.0,-0.39,-0.39,1,1,NUS
+2026-12-09,B37 MICRO,own,own,0,1,1,100.0,0.47,0.47,1,1,NUS
 2026-12-09,B38 VWAPPB,own,own,0,0,0,,,0.0,0,0,
 2026-12-09,B39 SHANNON,own,own,0,0,0,,,0.0,0,0,
 2026-12-09,B40 FLAG,own,own,0,0,0,,,0.0,0,0,
-2026-12-09,B41 R2G,own,own,0,0,0,,,0.0,0,0,
-2026-12-09,B42 FIRSTPB,own,own,0,2,0,0.0,-1.0,-2.0,5,2,ABTC BKKT
+2026-12-09,B41 R2G,own,own,0,1,0,0.0,-0.97,-0.97,1,1,CAN
+2026-12-09,B42 FIRSTPB,own,own,0,2,1,50.0,-0.605,-1.21,6,2,ABTC BKKT
 2026-12-09,B43 ELEPHANT,own,own,0,0,0,,,0.0,0,0,
 2026-12-09,B44 DIPCH,own,own,0,0,0,,,0.0,0,0,
