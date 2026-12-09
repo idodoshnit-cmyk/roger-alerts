@@ -722,3 +722,30 @@ check_et,item,status,detail
 2026-12-09T14:07,trades_tuned,OK,8 taken; 
 2026-12-09T14:07,trades_committee,OK,5 taken; 
 2026-12-09T14:07,lab_emails,OK,"taken ['BKKT', 'HYPD', 'INHD', 'NVA'] sent ['BKKT', 'HYPD', 'INHD', 'NVA'] missing []"
+2026-12-09T14:12,board_rows_strat,OK,12/12
+2026-12-09T14:12,board_rows_combo,OK,101/101
+2026-12-09T14:12,board_rows_guide,OK,38/38
+2026-12-09T14:12,board_rows_candle,OK,25/25
+2026-12-09T14:12,board_rows_batch,OK,138/138
+2026-12-09T14:12,board_rows_tuned,OK,12/12
+2026-12-09T14:12,board_rows_committee,OK,5/5
+2026-12-09T14:12,board_unknown_bots,OK,[]
+2026-12-09T14:12,roger_shadow_live(heartbeat),OK,2 min
+2026-12-09T14:12,collector(quotes.csv),OK,1 min
+2026-12-09T14:12,fresh_strat_trades,OK,0 min
+2026-12-09T14:12,fresh_combo_trades,OK,0 min
+2026-12-09T14:12,fresh_guide_trades,OK,0 min
+2026-12-09T14:12,fresh_candle_trades,OK,0 min
+2026-12-09T14:12,fresh_batch_trades,OK,0 min
+2026-12-09T14:12,fresh_tuned_trades,OK,0 min
+2026-12-09T14:12,fresh_committee_trades,OK,0 min
+2026-12-09T14:12,bars_files,OK,188
+2026-12-09T14:12,bars_feed_alive,OK,"newest bar 14:12, 91% of 188 tickers have a bar in the last 25 min"
+2026-12-09T14:12,trades_strat,OK,20 taken; 
+2026-12-09T14:12,trades_combo,OK,145 taken; 
+2026-12-09T14:12,trades_guide,OK,64 taken; 
+2026-12-09T14:12,trades_candle,OK,39 taken; 
+2026-12-09T14:12,trades_batch,OK,212 taken; 
+2026-12-09T14:12,trades_tuned,OK,8 taken; 
+2026-12-09T14:12,trades_committee,OK,5 taken; 
+2026-12-09T14:12,lab_emails,OK,"taken ['BKKT', 'HYPD', 'INHD', 'NVA'] sent ['BKKT', 'HYPD', 'INHD', 'NVA'] missing []"
