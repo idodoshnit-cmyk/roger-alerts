@@ -1,0 +1,32 @@
+name: Alpaca bars for the simulator (data only, sends nothing)
+# George 12-09: manual only. Needs repo secrets ALPACA_KEY_ID / ALPACA_SECRET_KEY (free paper account). Output = run artifact,
+# downloaded by George's session into project files. Never touches the alerts bot or the shadow lab.
+on:
+  workflow_dispatch:
+    inputs:
+      mode: {description: "probe | bars | events", required: true, default: "probe"}
+      start: {description: "YYYY-MM-DD", required: false, default: ""}
+      end: {description: "YYYY-MM-DD", required: false, default: ""}
+permissions:
+  contents: read
+concurrency: {group: alpaca-bars, cancel-in-progress: false}
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install requests
+      - name: fetch
+        env:
+          ALPACA_KEY_ID: ${{ secrets.ALPACA_KEY_ID }}
+          ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+          MODE: ${{ inputs.mode }}
+          START: ${{ inputs.start }}
+          END: ${{ inputs.end }}
+        run: python sim_fetch/alpaca_fetch.py "$MODE" "$START" "$END"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "alpaca-${{ inputs.mode }}-${{ inputs.start }}-${{ github.run_id }}", path: out/, retention-days: 7}
