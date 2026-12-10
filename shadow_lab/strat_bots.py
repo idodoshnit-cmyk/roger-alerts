@@ -46,12 +46,61 @@ if LIVE:
         if b is not None and len(b): b.dropna(subset=["Close"]).to_csv(os.path.join(W, "bars", f"{t}.csv"))
     with ThreadPoolExecutor(8) as ex: list(ex.map(b1, tickers))
     meta_df.to_csv(os.path.join(W, "strat_meta.csv"), index=False)
-meta = pd.read_csv(os.path.join(W, "strat_meta.csv") if LIVE else MP).set_index("ticker")   # read back from csv = same floats as the audit
 now = pd.Timestamp.now(tz="America/New_York")
 if not LIVE: now = pd.Timestamp(f"{day} 23:59", tz="America/New_York")
 def load(f):
     b = pd.read_csv(f, index_col=0); b = b[pd.to_numeric(b.Close, errors="coerce").notna()].astype(float)
-    b.index = pd.to_datetime(b.index, utc=True).tz_convert("America/New_York"); return b[b.index.strftime("%Y-%m-%d") == day]
+    b.index = pd.to_datetime(b.index, utc=True).tz_convert("America/New_York")
+    b = b[(b.index.minute % 5 == 0) & (b.index.second == 0)]  # 12-11 audit A8: drop off-grid bars (Yahoo's live-minute bar, e.g. 13:57)
+    if LIVE: b = b[b.index + pd.Timedelta(minutes=5) <= pd.Timestamp(os.path.getmtime(f), unit="s", tz="UTC")]  # 12-11 A8: a candle still open when the file was fetched is partial
+    return b[b.index.strftime("%Y-%m-%d") == day]
+
+# 12-11 SPLIT GUARD (coordinator-approved 12-10 21:22Z; as Roger's live.py split_guard): Yahoo split dates come 1-6 days late, so on a
+# split day prev_close can still be the old price (fake 100%+ gap). A first-bar gap >= 100% needs a TradingView check (live only, once
+# a day): TV's previous close within x1.5 of Yahoo's = no split -> keep (split_chk=ok); otherwise or unchecked -> prev_close = NaN
+# for the day (split_chk=split / unchecked), so every lab family (they all read strat_meta.csv) skips it. Original kept in prev_close_yahoo.
+SPLIT_SKIP_GAP = 1.00
+def tv_prev_close(t, open_):
+    r = requests.post("https://scanner.tradingview.com/america/scan", timeout=10, json={
+        "filter": [{"left": "name", "operation": "equal", "right": t}], "columns": ["name", "open", "close", "close[1]"], "range": [0, 5]}).json()
+    for row in r.get("data", []):
+        name, tv_open, close, close1 = row["d"]
+        if name != t or not close: continue
+        if tv_open and abs(tv_open / open_ - 1) < 0.10 and close1: return float(close1)
+        return float(close)
+    return None
+def split_guard(mp_out):
+    global meta_df
+    m = meta_df.set_index("ticker")
+    for c_ in ("prev_close_yahoo", "split_chk"):
+        if c_ not in m: m[c_] = np.nan if c_ == "prev_close_yahoo" else ""
+    m["split_chk"] = m.split_chk.fillna("").astype(str).replace("nan", "")
+    changed = False
+    for f in glob.glob(os.path.join(W, "bars", "*.csv")):
+        tk = os.path.basename(f)[:-4]
+        if tk not in m.index or m.at[tk, "split_chk"] != "": continue
+        pc = m.at[tk, "prev_close"]
+        if not (pc == pc and pc > 0): continue
+        try:
+            b = load(f); r = b[(b.index.hour * 60 + b.index.minute >= 570) & (b.index.hour < 16)]
+        except Exception:
+            continue
+        if not len(r) or r.index[0].hour * 60 + r.index[0].minute != 570: continue   # gap = open of the 09:30 bar, as the universe rule
+        o0 = float(r.Open.iloc[0])
+        if o0 / pc - 1 < SPLIT_SKIP_GAP: continue
+        tvp = None
+        if LIVE:
+            try: tvp = tv_prev_close(tk, o0)
+            except Exception as e_: print(tk, "split check failed", e_)
+        res = "unchecked" if not (tvp and tvp > 0) else ("ok" if 1 / 1.5 <= tvp / pc <= 1.5 else "split")
+        m.at[tk, "split_chk"] = res; m.at[tk, "prev_close_yahoo"] = pc; changed = True
+        if res != "ok": m.at[tk, "prev_close"] = np.nan
+        print(f"{tk}: gap {o0 / pc - 1:.0%} split check -> {res} (TV prev close {tvp})")
+    if changed:
+        meta_df = m.reset_index()
+        for p_ in mp_out: meta_df.to_csv(p_, index=False)
+split_guard([MP] + ([os.path.join(W, "strat_meta.csv")] if LIVE else []))
+meta = pd.read_csv(os.path.join(W, "strat_meta.csv") if LIVE else MP).set_index("ticker")   # read back from csv = same floats as the audit
 
 def signals(tk, b):
     """returns {bot: (entry_time 'HH:MM', entry, stop, target or nan)} first signal per bot"""

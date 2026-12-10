@@ -8,7 +8,10 @@ import numpy as np, pandas as pd
 DD = sys.argv[1]; TOL = 0.003
 def load(f):
     b = pd.read_csv(f, index_col=0); b = b[pd.to_numeric(b.Close, errors='coerce').notna()].astype(float)
-    b.index = pd.to_datetime(b.index, utc=True).tz_convert('America/New_York'); return b
+    b.index = pd.to_datetime(b.index, utc=True).tz_convert('America/New_York')
+    b = b[(b.index.minute % 5 == 0) & (b.index.second == 0)]  # 12-11 audit A8: same bars as strat_bots (off-grid dropped)
+    if os.path.basename(os.path.normpath(DD)) == 'strat_live': b = b[b.index + pd.Timedelta(minutes=5) <= pd.Timestamp(os.path.getmtime(f), unit='s', tz='UTC')]  # partial when fetched
+    return b
 meta = pd.read_csv(f'{DD}/strat_meta.csv').set_index('ticker') if os.path.exists(f'{DD}/strat_meta.csv') else None
 now = pd.Timestamp.now(tz='America/New_York')
 

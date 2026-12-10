@@ -56,7 +56,10 @@ def yget(t, **p):
         return None
 def load(f):
     b = pd.read_csv(f, index_col=0); b = b[pd.to_numeric(b.Close, errors="coerce").notna()].astype(float)
-    b.index = pd.to_datetime(b.index, utc=True).tz_convert("America/New_York"); return b[b.index.strftime("%Y-%m-%d") == day]
+    b.index = pd.to_datetime(b.index, utc=True).tz_convert("America/New_York")
+    b = b[(b.index.minute % 5 == 0) & (b.index.second == 0)]  # 12-11 audit A8: drop off-grid bars (Yahoo's live-minute bar, e.g. 13:57)
+    if LIVE: b = b[b.index + pd.Timedelta(minutes=5) <= pd.Timestamp(os.path.getmtime(f), unit="s", tz="UTC")]  # 12-11 A8: a candle still open when the file was fetched is partial
+    return b[b.index.strftime("%Y-%m-%d") == day]
 now = pd.Timestamp.now(tz="America/New_York") if LIVE else pd.Timestamp(f"{day} 23:59", tz="America/New_York")
 meta = pd.read_csv(os.path.join(W, "strat_meta.csv")).set_index("ticker")
 ST = pd.read_csv(os.path.join(W, "strat_trades.csv")) if os.path.exists(os.path.join(W, "strat_trades.csv")) else pd.DataFrame(columns=["bot", "ticker", "entry_time"])

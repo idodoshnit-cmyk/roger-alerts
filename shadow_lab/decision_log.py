@@ -90,7 +90,8 @@ def scan():
                 ts = r.get("Datetime") or r.get("Date") or next(iter(r.values()))
                 t = dt.datetime.fromisoformat(str(ts)).astimezone(ZoneInfo("America/New_York"))
                 if t.strftime("%Y-%m-%d") != day or not (570 <= t.hour * 60 + t.minute < 960): continue
-                if t + dt.timedelta(minutes=5) > ET: continue  # closed bars only, as the bots
+                if t.minute % 5 or t.second: continue  # 12-11 A8: off-grid bar, the bots drop it too
+                if t + dt.timedelta(minutes=5) > min(ET, dt.datetime.fromtimestamp(os.path.getmtime(f), dt.timezone.utc)): continue  # closed when fetched, as the bots (12-11)
                 if n == 0: o0 = float(r["Open"])
                 n += 1; lastb = t.strftime("%H:%M")
         except Exception:
@@ -100,7 +101,7 @@ def scan():
         av = float(m["avg_vol20"]) if m.get("avg_vol20") not in (None, "", "nan") else None
         gap = (o0 / pc - 1) if (pc and o0 != "") else None
         why = ("not_common" if ("-" in tk or "." in tk or (len(tk) == 5 and tk[-1] in "WUR")) else
-               "few_bars" if n < 2 else "no_prev_close" if pc is None else "gap_lt_5" if gap < 0.05 else
+               "few_bars" if n < 2 else ("split_guard_" + m.get("split_chk")) if (pc is None and m.get("split_chk") in ("split", "unchecked")) else "no_prev_close" if pc is None else "gap_lt_5" if gap < 0.05 else
                "price_out_1_20" if not (1 <= o0 <= 20) else "no_avg_vol" if av is None else "avg_vol_lt_100k" if av < 100000 else "")
         out.append({"logged_utc": UTC_S, "run_id": RUN, "ticker": tk, "open0": o0, "prev_close": "" if pc is None else round(pc, 4),
                     "gap": "" if gap is None else round(gap, 4), "avg_vol20": "" if av is None else int(av), "n_closed_bars": n,

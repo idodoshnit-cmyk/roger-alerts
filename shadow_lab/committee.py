@@ -38,6 +38,8 @@ def bars(tk):
             if not os.path.exists(f): continue
             b = pd.read_csv(f, index_col=0); b = b[pd.to_numeric(b.Close, errors="coerce").notna()].astype(float)
             b.index = pd.to_datetime(b.index, utc=True).tz_convert("America/New_York"); b = b[b.index.strftime("%Y-%m-%d") == day]
+            b = b[(b.index.minute % 5 == 0) & (b.index.second == 0)]  # 12-11 audit A8: drop off-grid bars
+            if TODAY: b = b[b.index + pd.Timedelta(minutes=5) <= pd.Timestamp(os.path.getmtime(f), unit="s", tz="UTC")]  # 12-11 A8: partial when fetched
             b = b[(b.index.hour * 60 + b.index.minute >= 570) & (b.index.hour < 16)]; b = b[b.index + pd.Timedelta(minutes=5) <= now]
             if len(b): BC[tk] = b; break
     return BC[tk]
