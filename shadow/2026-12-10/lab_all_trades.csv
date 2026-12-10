@@ -1,0 +1,7 @@
+date,family,num,bot,side,ticker,entry_time,entry,stop,target,result_pct,exit,cap_taken,live,real_entry,real_ret,real_exit,real_ret_abs,real_exit_abs
+2026-12-10,strat,33,33 ORB5,L,GLUE,09:35,11.385,10.2465,,-0.02,open,1,1,,,none,,none
+2026-12-10,strat,33,33 ORB5,L,LAES,09:35,3.79,3.42,,-0.33,open,1,1,,,none,,none
+2026-12-10,combo,123,123 ORB5_X_FIT,L,GLUE,09:35,11.385,10.58805,12.5235,-0.02,open,1,1,,,none,,none
+2026-12-10,combo,135,135 ORB5_X_WIDE,L,GLUE,09:35,11.385,10.0188,13.662,-0.02,open,1,1,,,none,,none
+2026-12-10,combo,123,123 ORB5_X_FIT,L,LAES,09:35,3.79,3.5247,4.169,-0.33,open,1,1,,,none,,none
+2026-12-10,combo,135,135 ORB5_X_WIDE,L,LAES,09:35,3.79,3.3352,4.548,-0.33,open,1,1,,,none,,none
