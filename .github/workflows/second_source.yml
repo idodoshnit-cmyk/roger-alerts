@@ -35,9 +35,11 @@ jobs:
           git fetch origin sim-data && git worktree add /tmp/sd origin/sim-data || (git worktree add --detach /tmp/sd && cd /tmp/sd && git checkout --orphan sim-data && git rm -rf . -q || true)
           python3 sim_second/stooq_daily.py /tmp/sd/second_source "${{ github.event.inputs.from || '2026-11-10' }}"
       - name: Push
+        if: always()
         run: |
           cd /tmp/sd
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          [ -d second_source ] || exit 0
           git add second_source
           git diff --cached --quiet || git commit -qm "stooq daily $(date -u +%F)"
           git push origin HEAD:sim-data

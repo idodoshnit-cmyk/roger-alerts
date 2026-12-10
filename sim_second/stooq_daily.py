@@ -12,7 +12,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SY = [s.strip() for s in open(os.path.join(HERE, "symbols.txt")) if s.strip()]
 STAMP = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 S = requests.Session(); S.headers.update({"User-Agent": "Mozilla/5.0"})
+T0 = time.time(); BUDGET = float(os.environ.get("BUDGET_MIN", "95")) * 60  # 12-10: stop fetching before the job timeout, keep what we have
 def one(t):
+    if time.time() - T0 > BUDGET: return t, [], "skipped_time_budget"
     sym = t.lower().replace(".", "-") + ".us"
     for k in range(3):
         try:
