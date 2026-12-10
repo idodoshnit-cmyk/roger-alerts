@@ -24,12 +24,12 @@ NOW = dt.datetime.fromisoformat(os.environ["DL_TEST_NOW"]) if os.environ.get("DL
 ET = NOW.astimezone(ZoneInfo("America/New_York"))
 UTC_S, ET_S = NOW.strftime("%Y-%m-%dT%H:%M:%SZ"), ET.strftime("%H:%M:%S")
 RUN = os.environ.get("GITHUB_RUN_ID", "local")
-# 12-10 audit control 1: code_sha = origin/main as fetched by this cycle (gh_run refreshes shadow_lab files from it every cycle);
+# 12-10 audit control 1: code_sha = TREE sha of origin/main:shadow_lab as fetched by this cycle (changes only when lab code changes, not on Roger log commits) (gh_run refreshes shadow_lab files from it every cycle);
 # run_sha = GITHUB_SHA the lab run started on.
 def _sha():
     try:
         import subprocess; ws = os.environ.get("GITHUB_WORKSPACE")
-        if ws: return subprocess.run(["git", "-C", ws, "rev-parse", "origin/main"], capture_output=True, text=True, timeout=10).stdout.strip()[:12]
+        if ws: return subprocess.run(["git", "-C", ws, "rev-parse", "origin/main:shadow_lab"], capture_output=True, text=True, timeout=10).stdout.strip()[:12]
     except Exception: pass
     return "local"
 CODE_SHA = _sha(); RUN_SHA = os.environ.get("GITHUB_SHA", "local")[:12]
