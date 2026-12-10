@@ -7,3 +7,5 @@ num_from,num_to,live_from,note
 184,333,2026-12-08,candles 184-208 + pre-open batches A-E 209-333 live from 12-08 open
 334,353,2026-12-09,tuned 334-345 + batch F 346-353 live from 12-09 open
 354,363,2026-12-10,committee 354-358 + batch G 359-363 added during the 12-09 session
+364,413,2026-12-11,batch H depth ladder 364-413 (Hans 12-10, news/float ctx) added after the 12-10 close
+414,414,2026-12-11,bot 414 ROGER_LOWBUY_UNDERVWAP (board family, Hans 12-10) added after the 12-10 close

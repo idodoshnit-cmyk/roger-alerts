@@ -131,6 +131,38 @@ A["real_ret"] = [round(x[1] * 100, 2) if x[1] == x[1] else _np.nan for x in _R]
 A["real_exit"] = [x[2] for x in _R]
 A["real_ret_abs"] = [round(x[3] * 100, 2) if x[3] == x[3] else _np.nan for x in _R]
 A["real_exit_abs"] = [x[4] for x in _R]
+# 12-10 audit: (a) FROZEN levels = entry/stop/target of the first NEW row in decision_log (revised Yahoo bars can move a bot's levels later);
+# real_ret_abs_frozen re-walks those frozen absolute levels from the same real entry. (b) halt=1 when a 5m slot is missing between the real entry bar
+# and the real entry (halt or no prints); halt=2 = the abs target was reached across such a gap (check by hand, e.g. XHG 12-10). Flags only.
+_FZ = {}
+if os.path.exists(P("decision_log.csv")):
+    try:
+        _dl = pd.read_csv(P("decision_log.csv"), dtype=str); _dl = _dl[_dl.event == "NEW"].drop_duplicates(["family", "num", "ticker", "entry_time"])
+        _FZ = {(f, n, t, e): (sf, gf) for f, n, t, e, sf, gf in zip(_dl.family, _dl.num, _dl.ticker, _dl.entry_time, _dl.stop, _dl.target)}
+    except Exception as _e: print("frozen levels failed", _e)
+def _fz(r, x):
+    try:
+        k = (str(r.family), str(r.num), str(r.ticker), str(r.entry_time))
+        if k not in _FZ or x[0] != x[0]: return (_np.nan, "", _np.nan, _np.nan, 0, x[3], x[4])
+        sf, gf = (float(v) if str(v) not in ("", "nan") else _np.nan for v in _FZ[k])
+        b, T5 = _bars(r.ticker); o, h, l, c = (b[q].values for q in ("Open", "High", "Low", "Close")); e = x[0]
+        i = [j for j, t in enumerate(T5) if abs(float(o[j]) - e) < 1e-12 and int(t[:2]) * 60 + int(t[3:5]) >= int(r.entry_time[:2]) * 60 + int(r.entry_time[3:5]) + 10][0]
+        n = len([t for t in T5 if t <= "15:50"]); mn = [int(t[:2]) * 60 + int(t[3:5]) for t in T5]
+        sa = sf if sf == sf else -1.0; ga = gf if gf == gf else _np.inf
+        if e <= sa: rf, xf = _np.nan, "stop_already"
+        elif e >= ga: rf, xf = _np.nan, "target_already"
+        else: rf, xf = _walk(o, h, l, c, T5, i, e, sa, ga, n)
+        # halt: first bar index where the abs target is touched, any missing 5m slot from the entry bar up to it
+        ra, xa = x[3], x[4]; halt = int(any(mn[j + 1] - mn[j] > 5 for j in range(max(i - 1, 0), min(n, len(mn)) - 1)))
+        if xa == "target":  # flag only (thin stocks also skip 5m slots with no prints): official real_ret_abs unchanged
+            G0 = float(r.target); hit = next((j for j in range(i, n) if h[j] >= G0), None)
+            if hit is not None and any(mn[j + 1] - mn[j] > 5 for j in range(max(i - 1, 0), hit)): halt = 2
+        return (sf, gf, rf, xf, halt, ra, xa)
+    except Exception: return (_np.nan, _np.nan, _np.nan, "err", 0, x[3], x[4])
+_F = [_fz(r, x) for r, x in zip(A.itertuples(), _R)]
+A["stop_frozen"] = [x[0] for x in _F]; A["target_frozen"] = [x[1] for x in _F]
+A["real_ret_abs_frozen"] = [round(x[2] * 100, 2) if x[2] == x[2] else _np.nan for x in _F]; A["real_exit_abs_frozen"] = [x[3] for x in _F]
+A["halt"] = [x[4] for x in _F]
 A.to_csv(P("lab_all_trades.csv"), index=False)
 _k = A[(A.cap_taken == 1) & (A.exit.astype(str) != "open") & A.real_ret.notna()]
 _k.groupby(["family", "num", "bot"]).agg(n=("real_ret", "size"), avg_real=("real_ret", "mean"), avg_real_abs=("real_ret_abs", "mean"), n_abs=("real_ret_abs", "count"), avg_lab=("result_pct", "mean"), n_stop_already=("real_exit_abs", lambda x: int((x == "stop_already").sum())),

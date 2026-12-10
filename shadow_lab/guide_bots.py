@@ -66,10 +66,29 @@ for _p in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__
     except Exception as ex: print("BATCH IMPORT FAILED", os.path.basename(_p), ex)  # one broken batch never stops the others
 if _mods:
     _BT = {k: v for m in _mods for k, v in m.BOTS.items()}
+    # 12-10 batch H 364-413 (Hans): modules whose signals() takes ctx get ctx = {'news': [(published_utc, first_seen_utc)], 'float': float_best}.
+    # news from news_log.csv of this day + the previous day dir (24h window); the module itself counts an item only once first_seen <= bar end.
+    import inspect as _insp
+    _CTXM = {m.__name__ for m in _mods if "ctx" in _insp.signature(m.signals).parameters}
+    _NEWS, _FLOAT = {}, {}
+    if _CTXM:
+        try:
+            _days = sorted(x for x in glob.glob(os.path.join(os.path.dirname(os.path.realpath(D)), "20??-??-??")) if os.path.basename(x) < day)
+            for _f in [os.path.join(_days[-1], "news_log.csv")] * bool(_days) + [os.path.join(D, "news_log.csv")]:
+                if not os.path.exists(_f): continue
+                _n = pd.read_csv(_f, usecols=["first_seen_utc", "ticker", "published_utc"]).dropna()
+                for _t, _p, _s in zip(_n.ticker, pd.to_datetime(_n.published_utc, utc=True, errors="coerce"), pd.to_datetime(_n.first_seen_utc, utc=True, errors="coerce")):
+                    if _p == _p and _s == _s: _NEWS.setdefault(_t, set()).add((_p, _s))
+        except Exception as ex: print("ctx news failed", ex)
+        try:
+            if os.path.exists(os.path.join(D, "float.csv")):
+                _fl = pd.read_csv(os.path.join(D, "float.csv"), usecols=["ticker", "float_best"]); _FLOAT = dict(zip(_fl.ticker, pd.to_numeric(_fl.float_best, errors="coerce")))
+        except Exception as ex: print("ctx float failed", ex)
     def _bsig(tk, b, pc, av, now):
         out = {}
         for m in _mods:
-            try: out.update(m.signals(tk, b, pc, av, now) or {})
+            try: out.update((m.signals(tk, b, pc, av, now, ctx={"news": sorted(_NEWS.get(tk, ())), "float": _FLOAT.get(tk, float("nan"))})
+                             if m.__name__ in _CTXM else m.signals(tk, b, pc, av, now)) or {})
             except Exception as ex: print("skip", m.__name__, tk, ex)
         return out
     BATCH_CAP = {n: 1 for n in list(range(346, 354)) + list(range(359, 364))}  # 12-09 Hans: batches F 346-353 + G 359-363 official board = max 1/day (others 2)

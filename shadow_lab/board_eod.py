@@ -63,6 +63,9 @@ BOARD = {
     "B30 Q_FLOW": (lambda r: f(r, "up_vol_share6") >= 0.75 and f(r, "vol_trend") >= 1.0 and f(r, "ret3") > 0, 2, None),
     "B31 Q_MOM20D": (lambda r: (lambda h: h is not None and h["ret20"] >= 0.20)(hist(r["ticker"])) and f(r, "change_from_open") > 0, 2, None),
     "B32 Q_MR_3DDROP": (lambda r: (lambda h: h is not None and h["ret3d"] <= -0.15)(hist(r["ticker"])), 2, None),
+    # 12-10: bot 414 (Hans, spec shadow/specs/roger_filter_414.md md5 81e9ff70, coordinator OK 21:14Z), LOG ONLY, live from 12-11:
+    # Roger's live take + buyer6 <= 0.2040 + bars_above_vwap <= 0.4444 (missing = pass), first 2/day, frozen thresholds
+    "B414 ROGER_LOWBUY_UNDERVWAP": (lambda r: live(r) and (not has(r, "buyer6") or f(r, "buyer6") <= 0.2040) and (not has(r, "bars_above_vwap") or f(r, "bars_above_vwap") <= 0.4444), 2, None),
 }
 STOPS, TPS, DELAYS = (0.08, 0.10, 0.12), (0.15, 0.20, 0.25), (0, 1, 3)
 

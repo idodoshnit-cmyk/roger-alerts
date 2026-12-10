@@ -16,13 +16,18 @@ import pandas as pd
 # 37 (+0.66 n6), 84 (+0.57 n6), 44 (+0.30 n7). None passes a luck test; after Blink fees beyond the free orders all are negative. B32 (+4.58 n5) is a
 # board brain built at EOD, so it cannot email live.
 # USER 12-10 14:10Z: only the TOP 3 with at least 6 live trades (audit live-only real_ret_abs): 95 (+1.20 n6), 71 (+1.01 n6), 37 (+0.66 n6)
-BOTS = ["95", "71", "37"]
+# USER 12-10 18:52Z (decision card): lab emails PAUSED from 12-11 until a bot passes James's profit standard (research/james_profit_standard_1210.md).
+# USER 12-10 18:53Z: if the simulator is approved overnight, 12-11 emails come from the sim's audited top 4 (SIM_TEST=True, marked as a simulator test).
+BOTS = []
+SIM_TEST = False
 D = sys.argv[1].rstrip("/"); now = datetime.now(ZoneInfo("America/New_York"))
 hm = int(os.environ.get("TOPMAIL_TEST_HM", now.hour * 60 + now.minute))
+if not BOTS: sys.exit(0)  # paused (user 12-10 18:52Z)
 if not (575 <= hm < 950): sys.exit(0)  # 09:35-15:50 ET
 p = os.path.join(D, "combo_trades.csv")
 if not os.path.exists(p): sys.exit(0)
-t = pd.concat([pd.read_csv(f) for f in (p, os.path.join(D, "strat_trades.csv"), os.path.join(D, "batch_trades.csv")) if os.path.exists(f)], ignore_index=True); t["num"] = t.bot.astype(str).str.extract(r"^(\d+)")[0]  # 12-09: + batch_trades (bot 254)
+t = pd.concat([pd.read_csv(f) for f in [p] + [os.path.join(D, f"{x}_trades.csv") for x in ("strat", "batch", "guide", "candle", "tuned", "committee")] if os.path.exists(f)], ignore_index=True)  # 12-10: every live lab family
+t["num"] = t.bot.astype(str).str.extract(r"^(\d+)")[0]
 t = t[t.num.isin(BOTS) & (t.taken == 1) & (t.get("side", "L") != "S")].copy()
 mins = lambda s: int(s[:2]) * 60 + int(s[3:5])
 t = t[t.entry_time.astype(str).map(mins) + 2 <= hm]
@@ -71,17 +76,24 @@ for tk, g in t.groupby("ticker", sort=False):
                 f.write(f"{nowts:%Y-%m-%d},{nowts:%H:%M},{tk},{rs},{'+'.join(sorted(set(g.num)))},\"{why}\"\n")
         print("top mail SKIP_THIN", tk, why); continue
     g = g.sort_values("num"); e = float(g.entry.iloc[0]); et = str(g.entry_time.iloc[0])
-    late = hm - mins(et) > 20; cur = last_price(tk) if late else None
+    late = hm - mins(et) > 20; cur = last_price(tk)  # 12-10 audit (XHG halt): always check the price at send time
+    jump = cur is not None and cur > e * 1.03
     g = g.drop_duplicates("num"); ns = list(g.num); nums = "+".join(ns) if len(ns) <= 6 else "+".join(ns[:6]) + f" ועוד {len(ns) - 6}"
-    title = f"🧪 בוט {nums} (לא רוג׳ר): קנה {tk} בסביבות ${e:.4f}" + (" | מאוחר" if late else "") + " (תרגול)"
-    lines = [f"בוטי מעבדה {'+'.join(ns)} (3 המובילים מאז 12-01; עד 12-07 רוב העסקאות שלהם מילוי לאחור, לא לייב), לא רוג׳ר. תרגול בלבד.", "", f"מניה: {tk}",
-             f"כניסה של הבוט: ${e:.4f} (נר {et} ניו יורק)", "סכום: 50% מה-$100 = $50"]
-    if late: lines.append(f"⚠️ מאוחר: האות היה ב-{et} ניו יורק. מחיר אחרון: " + (f"${cur:.4f}" if cur else "לא ידוע") + ". אם המחיר רחוק מהכניסה, עדיף לדלג.")
+    title = f"🧪 בוט {nums} (לא רוג׳ר): קנה {tk} בסביבות ${e:.4f}" + (" | מאוחר" if late else "") + (" | המחיר קפץ" if jump else "") + (" (מבחן סימולטור)" if SIM_TEST else " (תרגול)")
+    il = lambda hhmm: f"{(mins(hhmm) + 7 * 60) // 60:02d}:{(mins(hhmm) + 7 * 60) % 60:02d}"  # NY -> Israel (+7h in December)
+    head = (f"בוטי מעבדה {'+'.join(ns)}: מבחן סימולטור (4 המובילים בסימולטור), לא בוט מוכח, לא רוג׳ר." if SIM_TEST else
+            f"בוטי מעבדה {'+'.join(ns)}, לא רוג׳ר. תרגול בלבד, לא מוכח.")
+    lines = [head, "", f"מניה: {tk}", f"כניסה של הבוט: ${e:.4f} (נר {et} ניו יורק = {il(et)} ישראל)", "סכום: 50% מה-$100 = $50"]
+    if jump: lines.append(f"⚠️ המחיר כבר קפץ: עכשיו ${cur:.4f}, יותר מ-3% מעל הכניסה (אולי עצירת מסחר). עדיף לדלג.")
+    if late and not jump: lines.append(f"⚠️ מאוחר: האות היה ב-{et} ניו יורק. מחיר אחרון: " + (f"${cur:.4f}" if cur else "לא ידוע") + ". אם המחיר רחוק מהכניסה, עדיף לדלג.")
     for x in g.itertuples():
         tg = f"${float(x.target):.4f} ({(float(x.target) / e - 1) * 100:+.0f}%)" if str(x.target) not in ("", "nan") else "אין, למכור לפני הסגירה"
         xe = float(x.entry); e = xe  # each bot's own entry (bots can enter the same ticker at different bars/prices)
         lines.append(f"• {x.bot}: כניסה ${xe:.4f} ({x.entry_time}) | סטופ ${float(x.stop):.4f} ({(float(x.stop) / e - 1) * 100:+.0f}%) | יעד {tg}")
-    lines += ["אם לא נגע בסטופ או ביעד: למכור לפני הסגירה (22:55 ישראל).", "⚠️ לא מוכח: רק 6 עסקאות חיות לבוט, ואחרי עמלות Blink כולם בהפסד.", "", "זה תרגול, לא ייעוץ השקעות"]
+    small = [x.bot for x in g.itertuples() if str(x.target) not in ("", "nan") and float(x.target) / float(x.entry) - 1 < 0.04]
+    lines += ["אם לא נגע בסטופ או ביעד: למכור לפני הסגירה (15:55 ניו יורק = 22:55 ישראל)."]
+    if small: lines.append("⚠️ היעד קטן מעמלות Blink (בערך 3.5% הלוך-חזור על $50 אחרי 10 הפקודות החינמיות): גם אם היעד יגיע, העסקה תפסיד.")
+    lines += ["⚠️ לא מוכח: אחרי עמלות Blink אף בוט עוד לא רווחי.", "", "זה תרגול, לא ייעוץ השקעות"]
     if os.environ.get("TOPMAIL_DRY"): print("DRY", title, "\n" + "\n".join(lines)); continue
     payload = json.dumps({"ref": "main", "inputs": {"title": title, "body": "\n".join(lines)}})
     if os.environ.get("TOPMAIL_GH"):  # manual bridge from George's session (gh CLI)

@@ -15,6 +15,7 @@ DAY/decision_chain.csv (append-only) one row per cycle: logged_utc, rows_decisio
 Rows are written only during the live session (09:30-16:15 ET on the day itself). Errors go to DAY/decision_log_err.txt and never stop the lab.
 12-10 audit controls: decision rows carry code_sha (origin/main this cycle) + run_sha (GITHUB_SHA); scan rows carry bars_fetched_utc
 (mtime of the bars file = when the lab fetched it) + code_sha.
+DAY/seen_bars.csv.gz (gzip members, 12-10 sim thread): every bar of each ticker that got a decision event this cycle, as the lab read it.
 Usage: decision_log.py DAY_DIR"""
 import os, sys, csv, glob, hashlib, datetime as dt, traceback
 from zoneinfo import ZoneInfo
@@ -110,8 +111,28 @@ def scan():
 
 try:
     if day == ET.strftime("%Y-%m-%d") and "09:30:00" <= ET_S <= "16:15:59":
-        b1 = append(P("decision_log.csv"), DEC_COLS, decisions())
+        _DEC = decisions()
+        b1 = append(P("decision_log.csv"), DEC_COLS, _DEC)
         b2 = append(P("scan_log.csv"), SCAN_COLS, scan())
+        # 12-10 sim thread (live-match): the exact bars the lab read this cycle for every ticker with a decision event now -> seen_bars.csv.gz
+        try:
+            _tk = sorted({r["ticker"] for r in _DEC})
+            W = os.path.join(D, "strat_live", "bars") if os.path.isdir(os.path.join(D, "strat_live", "bars")) else P("bars")
+            import gzip, io as _io
+            buf = _io.StringIO(); w = csv.writer(buf, lineterminator="\n")
+            if not os.path.exists(P("seen_bars.csv.gz")): w.writerow(["logged_utc", "code_sha", "ticker", "bar_start", "Open", "High", "Low", "Close", "Volume", "bars_fetched_utc"])
+            for tk in _tk:
+                f = os.path.join(W, tk + ".csv")
+                if not os.path.exists(f): continue
+                fu = dt.datetime.fromtimestamp(os.path.getmtime(f), dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+                for r in rows_of(f):
+                    ts = next(iter(r.values()))
+                    if str(ts)[:10] != day: continue
+                    w.writerow([UTC_S, CODE_SHA, tk, ts, r.get("Open"), r.get("High"), r.get("Low"), r.get("Close"), r.get("Volume"), fu])
+            if buf.tell():
+                with gzip.open(P("seen_bars.csv.gz"), "ab") as fh: fh.write(buf.getvalue().encode())
+        except Exception:
+            with open(P("decision_log_err.txt"), "a") as fh: fh.write(UTC_S + " seen_bars\n" + traceback.format_exc()[-1500:] + "\n")
         ch = rows_of(P("decision_chain.csv")); prev = ch[-1]["sha256"] if ch else ""
         sha = hashlib.sha256(prev.encode() + b1 + b2).hexdigest()
         append(P("decision_chain.csv"), ["logged_utc", "run_id", "rows_decision", "rows_scan", "bytes_decision", "bytes_scan", "sha256"],
