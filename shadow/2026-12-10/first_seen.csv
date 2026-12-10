@@ -854,3 +854,12 @@ batch|240|NRXP|12:15,12:22,open
 batch|240|XPEV|12:15,12:22,open
 guide|180|NRXP|12:20,12:27,stop
 guide|176|XPEV|12:20,12:27,open
+combo|93|LICN|12:25,12:32,open
+guide|148|LAES|12:25,12:32,open
+guide|146|MOBX|12:25,12:32,open
+guide|178|MOBX|12:25,12:32,open
+guide|175|VNDA|12:25,12:32,stop
+batch|223|ACIU|12:25,12:32,stop
+batch|267|LAES|12:25,12:32,open
+batch|308|LAES|12:25,12:32,open
+batch|225|MOBX|12:25,12:32,open
