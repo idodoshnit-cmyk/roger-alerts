@@ -13,6 +13,8 @@ DAY/scan_log.csv      (append-only)  every ticker every bot family looked at thi
 DAY/decision_chain.csv (append-only) one row per cycle: logged_utc, rows_decision, rows_scan, sha256 = sha256(prev_sha + new bytes).
     Re-hashing the two logs in order must give the same chain; the shadow-data git commits (pushed every cycle) are outside timestamps.
 Rows are written only during the live session (09:30-16:15 ET on the day itself). Errors go to DAY/decision_log_err.txt and never stop the lab.
+12-10 audit controls: decision rows carry code_sha (origin/main this cycle) + run_sha (GITHUB_SHA); scan rows carry bars_fetched_utc
+(mtime of the bars file = when the lab fetched it) + code_sha.
 Usage: decision_log.py DAY_DIR"""
 import os, sys, csv, glob, hashlib, datetime as dt, traceback
 from zoneinfo import ZoneInfo
@@ -22,8 +24,17 @@ NOW = dt.datetime.fromisoformat(os.environ["DL_TEST_NOW"]) if os.environ.get("DL
 ET = NOW.astimezone(ZoneInfo("America/New_York"))
 UTC_S, ET_S = NOW.strftime("%Y-%m-%dT%H:%M:%SZ"), ET.strftime("%H:%M:%S")
 RUN = os.environ.get("GITHUB_RUN_ID", "local")
-DEC_COLS = ["logged_utc", "logged_et", "run_id", "family", "num", "bot", "ticker", "entry_time", "entry", "stop", "target", "status", "exit_at_log", "event"]
-SCAN_COLS = ["logged_utc", "run_id", "ticker", "open0", "prev_close", "gap", "avg_vol20", "n_closed_bars", "last_closed_bar", "in_universe", "why_out"]
+# 12-10 audit control 1: code_sha = origin/main as fetched by this cycle (gh_run refreshes shadow_lab files from it every cycle);
+# run_sha = GITHUB_SHA the lab run started on.
+def _sha():
+    try:
+        import subprocess; ws = os.environ.get("GITHUB_WORKSPACE")
+        if ws: return subprocess.run(["git", "-C", ws, "rev-parse", "origin/main"], capture_output=True, text=True, timeout=10).stdout.strip()[:12]
+    except Exception: pass
+    return "local"
+CODE_SHA = _sha(); RUN_SHA = os.environ.get("GITHUB_SHA", "local")[:12]
+DEC_COLS = ["logged_utc", "logged_et", "run_id", "family", "num", "bot", "ticker", "entry_time", "entry", "stop", "target", "status", "exit_at_log", "event", "code_sha", "run_sha"]
+SCAN_COLS = ["logged_utc", "run_id", "ticker", "open0", "prev_close", "gap", "avg_vol20", "n_closed_bars", "last_closed_bar", "in_universe", "why_out", "bars_fetched_utc", "code_sha"]
 
 
 def rows_of(f):
@@ -61,7 +72,7 @@ def decisions():
         if ev is None: continue
         out.append({"logged_utc": UTC_S, "logged_et": ET_S, "run_id": RUN, "family": k[0], "num": k[1], "bot": r.get("bot", ""), "ticker": k[2],
                     "entry_time": k[3], "entry": r.get("entry", ""), "stop": r.get("stop", ""), "target": r.get("target", ""),
-                    "status": status, "exit_at_log": ex, "event": ev})
+                    "status": status, "exit_at_log": ex, "event": ev, "code_sha": CODE_SHA, "run_sha": RUN_SHA})
     return out
 
 
@@ -72,6 +83,7 @@ def scan():
     out = []
     for f in sorted(glob.glob(os.path.join(W, "*.csv"))):
         tk = os.path.basename(f)[:-4]; o0 = ""; n = 0; lastb = ""
+        fu = dt.datetime.fromtimestamp(os.path.getmtime(f), dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")  # audit control 3: when the bars file was written
         try:
             for r in rows_of(f):
                 ts = r.get("Datetime") or r.get("Date") or next(iter(r.values()))
@@ -81,7 +93,7 @@ def scan():
                 if n == 0: o0 = float(r["Open"])
                 n += 1; lastb = t.strftime("%H:%M")
         except Exception:
-            out.append({"logged_utc": UTC_S, "run_id": RUN, "ticker": tk, "in_universe": 0, "why_out": "bars_unreadable"}); continue
+            out.append({"logged_utc": UTC_S, "run_id": RUN, "ticker": tk, "in_universe": 0, "why_out": "bars_unreadable", "bars_fetched_utc": fu, "code_sha": CODE_SHA}); continue
         m = meta.get(tk, {})
         pc = float(m["prev_close"]) if m.get("prev_close") not in (None, "", "nan") else None
         av = float(m["avg_vol20"]) if m.get("avg_vol20") not in (None, "", "nan") else None
@@ -91,7 +103,8 @@ def scan():
                "price_out_1_20" if not (1 <= o0 <= 20) else "no_avg_vol" if av is None else "avg_vol_lt_100k" if av < 100000 else "")
         out.append({"logged_utc": UTC_S, "run_id": RUN, "ticker": tk, "open0": o0, "prev_close": "" if pc is None else round(pc, 4),
                     "gap": "" if gap is None else round(gap, 4), "avg_vol20": "" if av is None else int(av), "n_closed_bars": n,
-                    "last_closed_bar": lastb, "in_universe": int(why == ""), "why_out": why})
+                    "last_closed_bar": lastb, "in_universe": int(why == ""), "why_out": why,
+                    "bars_fetched_utc": fu, "code_sha": CODE_SHA})
     return out
 
 
