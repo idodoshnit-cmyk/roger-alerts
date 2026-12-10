@@ -584,3 +584,16 @@ batch|270|GLUE|11:05,11:12,stop
 batch|236|INHD|11:05,11:12,open
 batch|243|INHD|11:05,11:12,open
 batch|261|ZH|11:05,11:12,stop
+combo|82|RENT|11:10,11:17,open
+combo|89|RENT|11:10,11:17,open
+guide|149|NRXP|11:10,11:17,open
+guide|172|XHG|11:10,11:17,stop
+batch|219|GLUE|11:10,11:17,open
+batch|268|LAES|11:10,11:17,open
+batch|351|LICN|11:10,11:17,open
+batch|353|LICN|11:10,11:17,open
+batch|243|RENT|11:10,11:17,open
+batch|247|RENT|11:10,11:17,stop
+batch|248|RENT|11:10,11:17,open
+batch|264|RENT|11:10,11:17,open
+tuned|338|XHG|11:10,11:17,stop
