@@ -1,7 +1,7 @@
 date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
-2026-12-10,B33 ORB5,own,own,0,2,1,50.0,1.515,3.03,8,2,CRE GLUE
-2026-12-10,B34 ORB15,own,own,0,2,0,0.0,-4.49,-8.98,8,1,ACIU NRXP
-2026-12-10,B35 ORB30,own,own,0,2,0,0.0,-6.96,-13.92,5,1,LAES NRXP
+2026-12-10,B33 ORB5,own,own,0,2,1,50.0,1.625,3.25,8,2,CRE GLUE
+2026-12-10,B34 ORB15,own,own,0,2,0,0.0,-4.25,-8.5,8,1,ACIU NRXP
+2026-12-10,B35 ORB30,own,own,0,2,0,0.0,-6.725,-13.45,5,1,LAES NRXP
 2026-12-10,B36 GAPGO,own,own,0,1,0,0.0,-2.66,-2.66,1,0,WQEY
 2026-12-10,B37 MICRO,own,own,0,2,0,0.0,-5.555,-11.11,2,0,WQEY LAES
 2026-12-10,B38 VWAPPB,own,own,0,2,0,0.0,-4.315,-8.63,5,0,XHG GLUE
