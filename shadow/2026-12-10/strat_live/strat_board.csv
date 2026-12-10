@@ -1,7 +1,7 @@
 date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
-2026-12-10,B33 ORB5,own,own,0,2,0,0.0,-1.675,-3.35,8,2,CRE GLUE
-2026-12-10,B34 ORB15,own,own,0,2,1,50.0,-3.165,-6.33,8,1,ACIU NRXP
-2026-12-10,B35 ORB30,own,own,0,2,0,0.0,-5.67,-11.34,5,1,LAES NRXP
+2026-12-10,B33 ORB5,own,own,0,2,0,0.0,-1.525,-3.05,8,2,CRE GLUE
+2026-12-10,B34 ORB15,own,own,0,2,1,50.0,-3.645,-7.29,8,1,ACIU NRXP
+2026-12-10,B35 ORB30,own,own,0,2,0,0.0,-6.14,-12.28,5,1,LAES NRXP
 2026-12-10,B36 GAPGO,own,own,0,1,0,0.0,-2.66,-2.66,1,0,WQEY
 2026-12-10,B37 MICRO,own,own,0,2,0,0.0,-5.555,-11.11,2,0,WQEY LAES
 2026-12-10,B38 VWAPPB,own,own,0,2,0,0.0,-4.315,-8.63,4,0,XHG GLUE
@@ -9,5 +9,5 @@ date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
 2026-12-10,B40 FLAG,own,own,0,1,0,0.0,-0.86,-0.86,1,0,CRE
 2026-12-10,B41 R2G,own,own,0,2,0,0.0,-8.725,-17.45,5,0,XHG VNDA
 2026-12-10,B42 FIRSTPB,own,own,0,2,0,0.0,-3.415,-6.83,6,0,NKLR WQEY
-2026-12-10,B43 ELEPHANT,own,own,0,2,0,0.0,-1.55,-3.1,3,1,LICN FRNM
+2026-12-10,B43 ELEPHANT,own,own,0,2,0,0.0,-1.465,-2.93,3,1,LICN FRNM
 2026-12-10,B44 DIPCH,own,own,0,2,2,100.0,8.41,16.82,2,1,LICN NKLR
