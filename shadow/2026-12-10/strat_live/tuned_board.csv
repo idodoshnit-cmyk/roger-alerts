@@ -1,6 +1,6 @@
 date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
 2026-12-10,B334 T314_PERSONAL,own,own,0,0,0,,,0.0,0,0,
-2026-12-10,B335 T253_PERSONAL,own,own,0,1,1,100.0,1.08,1.08,1,1,LICN
+2026-12-10,B335 T253_PERSONAL,own,own,0,1,1,100.0,1.17,1.17,1,1,LICN
 2026-12-10,B336 T230_PERSONAL,own,own,0,0,0,,,0.0,0,0,
 2026-12-10,B337 T166_PERSONAL,own,own,0,0,0,,,0.0,0,0,
 2026-12-10,B338 T172_PERSONAL,own,own,0,0,0,,,0.0,0,0,
@@ -9,5 +9,5 @@ date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
 2026-12-10,B341 T173_PERSONAL,own,own,0,0,0,,,0.0,0,0,
 2026-12-10,B342 T328_PERSONAL,own,own,0,0,0,,,0.0,0,0,
 2026-12-10,B343 T283_PERSONAL,own,own,0,0,0,,,0.0,0,0,
-2026-12-10,B344 T124_PERSONAL,own,own,0,1,1,100.0,0.49,0.49,1,1,LICN
+2026-12-10,B344 T124_PERSONAL,own,own,0,1,1,100.0,0.58,0.58,1,1,LICN
 2026-12-10,B345 T45_PERSONAL,own,own,0,1,0,0.0,-5.2,-5.2,1,0,LICN
