@@ -1,0 +1,6 @@
+date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers,n_live,avg_pct_live
+2026-12-10,B354 COMM2_BOTS_C1,0.1,0.2,0,0,0,,,0.0,7,1,CRE,0,
+2026-12-10,B355 COMM2_METHODS_C1,0.1,0.2,0,0,0,,,0.0,5,1,LAES,0,
+2026-12-10,B356 COMM2_METHODS_C1_S7T15,0.07,0.15,0,0,0,,,0.0,5,1,LAES,0,
+2026-12-10,B357 COMM2_METHODS_C2,0.1,0.2,0,0,0,,,0.0,5,2,LAES ACIU,0,
+2026-12-10,B358 COMM_ROGER_CHAIR,0.1,0.2,0,0,0,,,0.0,0,0,,0,
