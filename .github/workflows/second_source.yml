@@ -1,4 +1,4 @@
-name: Second price source (stooq, sends nothing)
+name: Second price source (Nasdaq public API, sends nothing)
 
 # George 2026-12-10 (simulator audit): daily close + volume from stooq.com for every simulator symbol, as a check on Yahoo.
 # NO secrets, NO issues permission: it cannot email anyone and touches nothing live. Results -> branch sim-data.
@@ -10,6 +10,9 @@ on:
       from:
         description: "first date (YYYY-MM-DD)"
         default: "2026-11-10"
+      limit:
+        description: "only the first N symbols (test); empty = all"
+        default: ""
 
 concurrency:
   group: second-source
@@ -33,7 +36,8 @@ jobs:
       - name: Fetch
         run: |
           git fetch origin sim-data && git worktree add /tmp/sd origin/sim-data || (git worktree add --detach /tmp/sd && cd /tmp/sd && git checkout --orphan sim-data && git rm -rf . -q || true)
-          python3 sim_second/stooq_daily.py /tmp/sd/second_source "${{ github.event.inputs.from || '2026-11-10' }}"
+          # 12-10: stooq gave 0/5784 from GitHub runners (timeouts + HTML block pages) -> Nasdaq public quote API instead
+          python3 sim_second/nasdaq_daily.py /tmp/sd/second_source "${{ github.event.inputs.from || '2026-11-10' }}" "${{ github.event.inputs.limit }}"
       - name: Push
         if: always()
         run: |
@@ -41,5 +45,5 @@ jobs:
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           [ -d second_source ] || exit 0
           git add second_source
-          git diff --cached --quiet || git commit -qm "stooq daily $(date -u +%F)"
+          git diff --cached --quiet || git commit -qm "nasdaq daily $(date -u +%F)"
           git push origin HEAD:sim-data
