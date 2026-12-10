@@ -1700,3 +1700,60 @@ first_seen_utc,ticker,published_utc,publisher,title,uuid
 2026-12-10T14:00:05Z,OPAL,2026-12-10T13:30:00Z,Business Wire,OPAL Fuels and Waste Pro Announce Strategic Partnership to Expand RNG and CNG Fueling Infrastructure,ddf9024e-608e-3969-9b4c-2556ba256637
 2026-12-10T14:00:05Z,VNDA,2026-12-10T13:09:10Z,Investing.com,Vanda Pharmaceuticals stock jumps 40% on Bausch Health takeover approach,201fdcd0-8467-3278-976f-dab8485aaeb7
 2026-12-10T14:00:05Z,XLAB,2026-12-10T13:50:00Z,GlobeNewswire,"Exascale Secures 1 MW of U.S. AI Data Center Capacity, Expected Online in Q1 2027",49ad7a25-b83e-34c5-b36b-95befdb71aa8
+2026-12-10T14:30:09Z,ACIU,2026-12-10T14:15:24Z,Investing.com,AC Immune stock jumps on $818M Kiniksa licensing deal,72ae35d7-1caf-3445-a29a-d27a30851fb3
+2026-12-10T14:30:09Z,ALDX,2026-12-10T13:06:00Z,Zacks,5 Small Drug Stocks to Buy as Biotech Recovery Gains Momentum,3dc2182f-387a-3b4b-9ca6-eddedb20844e
+2026-12-10T14:30:09Z,AVAV,2026-12-10T14:07:43Z,24/7 Wall St.,"AeroVironment Stock Soared 34%, Its Biggest Gain Since Its 2007 IPO",a8cbf44b-28bc-3c1c-8555-1bd89ade1f92
+2026-12-10T14:30:09Z,KTOS,2026-12-10T14:07:43Z,24/7 Wall St.,"AeroVironment Stock Soared 34%, Its Biggest Gain Since Its 2007 IPO",a8cbf44b-28bc-3c1c-8555-1bd89ade1f92
+2026-12-10T14:30:09Z,MATW,2026-12-08T14:49:00Z,Zacks,Should You Buy MATW for Its Recovery Despite an Earnings Premium?,9abdc739-273c-365d-92da-50e322b53232
+2026-12-10T14:30:09Z,MATW,2026-12-08T14:47:00Z,Zacks,MATW Drops 13.8% in 1 Week as Recovery Risks Persist: Time To Buy?,5f216f1d-ce03-3e19-9f4d-c482674cec01
+2026-12-10T14:30:09Z,MATW,2026-12-08T14:44:00Z,Zacks,MATW Raises Its Dividend Again: Can Cash Flow Sustain the Payout?,beed0b57-9229-3f9f-9543-d9b1908f9319
+2026-12-10T14:30:09Z,MATW,2026-12-08T11:48:43Z,Insider Monkey,Billionaire Mario Gabelli’s Top 5 Dividend Picks for 2027,fcecb5f7-de64-3c17-a13c-11cb0319944a
+2026-12-10T14:30:09Z,MATW,2026-11-22T00:05:44Z,Motley Fool,Matthews: 3 Key Takeaways for Long-Term Investors,928ef981-3c07-3a8e-ae1b-1bc405edda4b
+2026-12-10T14:30:09Z,MATW,2026-11-20T21:01:02Z,GuruFocus.com,Matthews International Corp (MATW) (Q4 2026) Earnings Call Highlights: Record Memorialization ...,73d2c887-c12a-3165-9701-19ef33e6b9bc
+2026-12-10T14:30:09Z,MATW,2026-11-20T20:13:43Z,Motley Fool,Matthews (MATW) Q4 2026 Earnings Call Transcript,6ce2474f-4146-3482-b93e-3294fa97cbbe
+2026-12-10T14:30:09Z,MATW,2026-11-20T16:14:07Z,MarketBeat,Matthews International Q4 Earnings Call Highlights,c06d5484-6901-3816-9935-2c45a3186a7b
+2026-12-10T14:30:09Z,MATW,2026-11-20T13:30:00Z,Moby,Matthews International Corporation Q4 2026 Earnings Call Summary,15f790b0-ef63-3f70-b09a-b0da484f957c
+2026-12-10T14:30:09Z,MATW,2026-11-19T21:50:02Z,Zacks,Matthews International (MATW) Surpasses Q4 Earnings and Revenue Estimates,bd4bf8b2-7217-3417-97e5-f6d0d02738c4
+2026-12-10T14:30:09Z,MATW,2026-11-19T21:15:00Z,Business Wire,"New CEO Michael J. Whitehead Outlines Refocus on Core Businesses as Matthews International Reports Results for Fourth Quarter and Fiscal Year Ended September 30, 2026",84ff4309-85b4-3b6b-af3d-131227ec778a
+2026-12-10T14:30:09Z,MATW,2026-11-18T21:15:00Z,Business Wire,Matthews International Increases Quarterly Dividend,a412f30a-bcad-383d-b3d6-0e3c2ee5e764
+2026-12-10T14:30:09Z,MATW,2026-11-12T22:05:03Z,Zacks,"Cibus (CBUS) Reports Q3 Loss, Lags Revenue Estimates",a0ff05c2-c731-3487-963c-6e9c70aa4186
+2026-12-10T14:30:09Z,MATW,2026-11-06T16:59:00Z,GlobeNewswire,QC Capital Group Welcomes Lee Cole as Acquisitions Lead,61c792bb-4c66-3ed8-9f86-bd7721d19155
+2026-12-10T14:30:09Z,MATW,2026-11-04T23:45:04Z,Zacks,Carriage Services (CSV) Lags Q3 Earnings and Revenue Estimates,4e19fafe-e4d7-31cb-ad6a-fc122ac287c1
+2026-12-10T14:30:09Z,MATW,2026-10-30T20:15:00Z,PR Newswire,Matthews International Announces Fourth Quarter and Fiscal Year 2026 Earnings Release and Conference Call,bcdbfbac-549b-3277-90f5-9197309bd914
+2026-12-10T14:30:09Z,MATW,2026-10-28T20:45:07Z,Zacks,Service Corp. (SCI) Q3 Earnings and Revenues Miss Estimates,51e22f44-ab91-3d0d-b765-996c7bea20a9
+2026-12-10T14:30:09Z,MATW,2026-10-15T11:28:27Z,StockStory,3 Stocks Under $50 with Warning Signs,0998ea8d-1675-31b9-ae71-62cf7b8c6729
+2026-12-10T14:30:09Z,MATW,2026-10-01T13:17:07Z,StockStory,3 Cash-Burning Stocks with Open Questions,a98038fa-cc4a-38a7-9b8e-64e9f6299d3e
+2026-12-10T14:30:09Z,MATW,2026-10-01T12:15:00Z,PR Newswire,MATTHEWS INTERNATIONAL CORPORATION ANNOUNCES BOARD RIGHT-SIZING SUPPORTED BY TWO LONG-TENURED DIRECTORS,fd1e23a3-b1d1-33fa-ae41-483baea418ff
+2026-12-10T14:30:09Z,MSTR,2026-12-10T13:00:00Z,Zacks,Crypto ETFs Rebound as Quantum Fears Ease: Can the Rally Last in 2027?,8f16b206-5dfc-3991-899f-6ec9e210c87c
+2026-12-10T14:30:09Z,PLBY,2026-12-10T14:00:00Z,GlobeNewswire,Playboy Announces Pricing of $16 Million Offering Above the Market Close with Long Term Institutional Investors,6aef5ea8-1c8b-3c55-92fb-725da790bcda
+2026-12-10T14:30:09Z,RCT,2026-12-10T14:05:00Z,GlobeNewswire,RedCloud Announces Issuance of Shares to Insiders in Private Placement at Price per Share of $3.50 for Aggregate Subscription Price of $7.7 million,8b7b72fe-c685-3447-8393-7b91a3e487be
+2026-12-10T14:30:09Z,RCT,2026-12-08T13:27:00Z,GlobeNewswire,RedCloud to Launch RAID Globally Turning $8.4 Billion of Trade Data into Sovereign AI,6f54152c-32ae-3336-a871-0b7c382a9fa4
+2026-12-10T14:30:09Z,RCT,2026-11-18T14:17:00Z,GlobeNewswire,"RedCloud to Trial Stablecoin Settlement on Its AI Trade Infrastructure with Privy, a Stripe Company",872a1a97-9779-389a-a8ac-16225a28c6f4
+2026-12-10T14:30:09Z,RCT,2026-11-13T05:05:00Z,GlobeNewswire,RedCloud Announces Effective Date of Reverse Share Split,cf9d3b78-b8c1-335b-b776-f1b6cff6f1e5
+2026-12-10T14:30:09Z,RCT,2026-11-12T15:30:19Z,Associated Press,BC-Most Active Stocks,82a54b0d-8b81-3020-a363-1955de63f90b
+2026-12-10T14:30:09Z,RCT,2026-11-11T15:30:19Z,Associated Press,BC-Most Active Stocks,767481f0-f8b4-36ff-9aa5-8c2f44a97b5c
+2026-12-10T14:30:09Z,RCT,2026-11-06T15:30:19Z,Associated Press,BC-Most Active Stocks,94962176-c000-3062-a77a-4fa83e9b6c24
+2026-12-10T14:30:09Z,RCT,2026-11-05T14:15:00Z,GlobeNewswire,RedCloud Extends RedAI to 200 Argentine Distributors Through Picking Up! Integration with New ERP Provider,a1b28e61-3310-3f00-91a8-1394a820b774
+2026-12-10T14:30:09Z,RCT,2026-11-04T14:17:00Z,GlobeNewswire,RedCloud to Participate in the 15th Annual ROTH Technology Conference,71aa5ffb-fe75-3f65-b7df-cdfeb296b7d0
+2026-12-10T14:30:09Z,RCT,2026-10-28T14:30:17Z,Associated Press,BC-Most Active Stocks,aae3d7cd-1f4e-3ffe-a250-b7aeb3b5b1af
+2026-12-10T14:30:09Z,RCT,2026-10-28T11:56:00Z,GlobeNewswire,RedCloud Announces Issuance of Shares to Insiders in Private Placement at Price per Share of $0.25 for Aggregate Subscription Price of $7.9 million,226fa2ec-8299-3dcd-82bb-fca0653cc197
+2026-12-10T14:30:09Z,RCT,2026-10-27T14:30:16Z,Associated Press,BC-Most Active Stocks,21f5ce58-f7e1-3dd2-b61a-35eac888450a
+2026-12-10T14:30:09Z,RCT,2026-10-26T14:30:17Z,Associated Press,BC-Most Active Stocks,5b64c5f6-3fe4-33c2-bea5-115fa9b2438c
+2026-12-10T14:30:09Z,RCT,2026-10-26T13:21:00Z,GlobeNewswire,RedCloud Repays All Convertible Notes In Full,33639290-c339-36b8-9e6f-8ea1c5367d13
+2026-12-10T14:30:09Z,RCT,2026-10-15T12:57:00Z,GlobeNewswire,RedCloud’s First Saudi Customer Chooses RedAI for Predictive Trade Intelligence and Provides $21 Million of Live Trade Data,7b78a48f-bbaa-304f-8d1d-4e704df5e559
+2026-12-10T14:30:09Z,RCT,2026-10-14T20:20:00Z,GlobeNewswire,RedCloud Receives Expected Nasdaq Staff Delisting Determination and Files Appeal to Preserve Listing Pending Panel Hearing,cba270ce-f255-3c93-92ee-c47c845b20d7
+2026-12-10T14:30:09Z,RCT,2026-10-06T13:21:00Z,GlobeNewswire,"RedCloud will Hold General Meeting of Shareholders on October 30, 2026",071539e2-ad84-3038-ac04-2c10433368ab
+2026-12-10T14:30:09Z,RCT,2026-10-02T13:00:00Z,PR Newswire,MobileX Names Raju Datla Chief Financial Officer,b6be07e9-cdf1-3bc6-afac-f36047c9acfe
+2026-12-10T14:30:09Z,RCT,2026-09-30T13:17:00Z,GlobeNewswire,"RedCloud Reports Financial Results for the Six Months Ended June 30, 2026 and Provides Operational Update",3b09c3f0-db02-335b-b9ae-f3f86bd31091
+2026-12-10T14:30:09Z,RCT,2026-09-22T13:26:00Z,GlobeNewswire,RedCloud Announces Issuance of Shares to CEO in Private Placement,34714e1b-5e76-3d84-b89e-2c55a0822ba5
+2026-12-10T14:30:09Z,SNPS,2026-12-10T14:00:00Z,PR Newswire,Synopsys Announces Next-Generation TCAD Platform to Advance Semiconductor R&D and Manufacturing,ca054688-5110-3a5e-b428-4d2929aed371
+2026-12-10T14:30:09Z,SNPS,2026-12-10T13:57:00Z,Barrons.com,"5 Defensive Chip Stocks to Buy, According to Citi",5522c2a9-b39b-3963-973b-c8469ebe37a1
+2026-12-10T14:30:09Z,SNPS,2026-12-10T13:17:00Z,Zacks,Can Cadence's Strong Cash Generation Sustain Shareholder Returns?,d31eed10-4c1c-3f8c-a91e-14554f477363
+2026-12-10T14:30:09Z,USAR,2026-12-10T12:52:32Z,TIKR,USA Rare Earth Sinks 13% in a Week as the Pentagon Reportedly Plans Waivers on Chinese Minerals. Time to Buy?,172492b2-9ba6-3c65-9b94-a2e0cbef0ef2
+2026-12-10T14:30:09Z,VELO,2026-12-10T14:00:00Z,PR Newswire,"Velo3D Unveils Flow 8.0, Assure 4.0 and New Print Software to Help Aerospace, Defense and Energy Teams Run Fleets of Metal Printers",934e7361-3650-364f-a55e-957b1635d59a
+2026-12-10T14:30:09Z,VNDA,2026-12-10T14:20:40Z,MT Newswires,Sector Update: Healthcare Stocks Lean Lower Pre-Bell Thursday,8fdacda7-d050-3a74-8763-5c09d879318a
+2026-12-10T14:30:09Z,VNDA,2026-12-10T14:05:18Z,MT Newswires,Sector Update: Healthcare,4a14b335-3e8d-3440-a02c-3f88ba522732
+2026-12-10T14:30:09Z,VNDA,2026-12-10T13:54:49Z,MT Newswires,Update: Bausch Health Makes Unsolicited Offer for Vanda Pharmaceuticals,9d2bf82d-50e8-3c0e-9a72-d5d386578430
+2026-12-10T14:30:09Z,VNDA,2026-12-10T13:39:00Z,The Wall Street Journal,Bausch Health Submits Bid to Buy Vanda Pharmaceuticals,8f36a70f-264d-3fc4-824a-4cd8b70092fe
+2026-12-10T14:30:09Z,VRA,2026-12-10T13:10:14Z,Zacks,"Vera Bradley (VRA) Reports Q3 Loss, Tops Revenue Estimates",37108df7-0295-33b6-b197-b3b73e35f2ce
+2026-12-10T14:30:09Z,VYGR,2026-12-10T14:18:24Z,Investing.com,Voyager Therapeutics stock falls after Alzheimer’s drug trial fails,3db61a1d-5475-38f3-80c4-d9fe9de2d505
