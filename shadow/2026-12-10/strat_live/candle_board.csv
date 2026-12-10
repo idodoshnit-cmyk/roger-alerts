@@ -13,7 +13,7 @@ date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
 2026-12-10,B195 C_MARUBOZU,own,own,0,0,0,,,0.0,0,0,
 2026-12-10,B196 C_3_INSIDE_UP,own,own,0,0,0,,,0.0,0,0,
 2026-12-10,B197 C_3_OUTSIDE_UP,own,own,0,0,0,,,0.0,0,0,
-2026-12-10,B198 C_KICKER,own,own,0,1,0,0.0,-1.29,-1.29,1,1,ZH
+2026-12-10,B198 C_KICKER,own,own,0,1,0,0.0,-2.38,-2.38,1,0,ZH
 2026-12-10,B199 C_HAMMER_VWAP,own,own,0,0,0,,,0.0,0,0,
 2026-12-10,B200 C_ENGULF_VOL,own,own,0,0,0,,,0.0,0,0,
 2026-12-10,B201 C_HAMMER_DIPCH,own,own,0,0,0,,,0.0,0,0,
