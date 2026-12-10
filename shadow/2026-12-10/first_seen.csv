@@ -1283,3 +1283,7 @@ batch|228|VNDA|15:30,15:37,target
 strat|38|ZH|15:40,15:47,open
 combo|120|ZH|15:40,15:47,open
 combo|132|ZH|15:40,15:47,open
+strat|38|NRXP|15:50,15:57,close
+combo|65|NRXP|15:50,15:57,close
+combo|120|NRXP|15:50,15:57,close
+combo|132|NRXP|15:50,15:57,close
