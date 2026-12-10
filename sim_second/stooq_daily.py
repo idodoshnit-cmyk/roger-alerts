@@ -15,6 +15,8 @@ S = requests.Session(); S.headers.update({"User-Agent": "Mozilla/5.0"})
 T0 = time.time(); BUDGET = float(os.environ.get("BUDGET_MIN", "95")) * 60  # 12-10: stop fetching before the job timeout, keep what we have
 def one(t):
     if time.time() - T0 > BUDGET: return t, [], "skipped_time_budget"
+    i = SY.index(t)
+    if i % 200 == 0: print(f"{i}/{len(SY)} {time.time() - T0:.0f}s", flush=True)
     sym = t.lower().replace(".", "-") + ".us"
     for k in range(3):
         try:
