@@ -11,9 +11,18 @@ P = lambda f: os.path.join(D, f); rows = []
 # 12-09: refresh helper files from main FIRST (a lab run started earlier does not pick them up itself)
 if os.environ.get("GITHUB_WORKSPACE"):  # refresh from main every cycle (a lab run started before 12-09 15:15Z does not pick these up itself)
     import subprocess
-    for _f in ("committee.py", "committee_methods.csv", "bot_live_from.csv"):
+    for _f in ("committee.py", "committee_methods.csv", "bot_live_from.csv", "decision_log.py"):
         _g = subprocess.run(["git", "-C", os.environ["GITHUB_WORKSPACE"], "show", f"origin/main:shadow_lab/{_f}"], capture_output=True)
         if _g.returncode == 0: open(os.path.join(os.path.dirname(os.path.abspath(__file__)), _f), "wb").write(_g.stdout)
+# 12-10 (user 12:05Z, until 12-18): live decision log (taken / signalled-not-taken / scanned universe), LOGGING ONLY. Runs at exit of every
+# cycle (also when there are no trades yet) after committee; its own errors go to DAY/decision_log_err.txt and never touch the lab.
+_DL = os.path.join(os.path.dirname(os.path.abspath(__file__)), "decision_log.py")
+def _declog(_dl=_DL):
+    if os.path.exists(_dl):
+        import subprocess
+        try: subprocess.run([sys.executable, _dl, D], capture_output=True, timeout=90)
+        except Exception as _e: open(P("decision_log_err.txt"), "a").write(f"uncapped call failed: {_e}\n")
+import atexit; atexit.register(_declog)
 cols = ["family", "num", "bot", "side", "ticker", "entry_time", "entry", "stop", "target", "result_pct", "exit", "cap_taken"]
 for fam in ("strat", "combo", "guide", "candle", "batch", "tuned"):
     f = P(f"{fam}_trades.csv")
@@ -50,7 +59,12 @@ if day == _now.strftime("%Y-%m-%d") and "09:30" <= _hm <= "16:15":
     if len(new):
         led = pd.concat([led, pd.DataFrame({"key": new.key, "first_seen": _hm, "exit_first": new.exit.astype(str)})], ignore_index=True)
         led.to_csv(FS, index=False)
-ok_led = set(led[led.exit_first == "open"].key)
+# 12-10 audit (live_check): a row first logged > 15 min after its entry bar (ticker joined the list late) is backfill, even if still open
+def _mins(x):
+    try: h, m = str(x)[:5].split(":"); return int(h) * 60 + int(m)
+    except Exception: return 10 ** 6
+_et = {k: _mins(k.split("|")[-1]) for k in led.key}
+ok_led = set(k for k, fs, ex in zip(led.key, led.first_seen, led.exit_first) if ex == "open" and _mins(fs) <= _et[k] + 15)
 # board rows (audit 12-09): live only if Roger's shadow logged that candidate live (candidates.csv backfill==0 for ticker+bar_close)
 _cl = set()
 if os.path.exists(P("candidates.csv")):
