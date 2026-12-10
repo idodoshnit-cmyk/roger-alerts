@@ -533,3 +533,16 @@ batch|289|NRXP|10:50,10:57,open
 batch|332|NRXP|10:50,10:57,open
 batch|282|VRA|10:50,10:57,open
 tuned|341|LICN|10:50,10:57,open
+guide|146|CRE|10:55,11:02,open
+guide|178|FRNM|10:55,11:02,open
+guide|173|ICCM|10:55,11:02,open
+guide|178|ICCM|10:55,11:02,open
+guide|168|LAES|10:55,11:02,stop
+batch|246|ZH|10:50,11:02,stop
+batch|268|ZH|10:50,11:02,stop
+batch|237|ELRY|10:54,11:02,open
+batch|216|CRE|10:55,11:02,open
+batch|261|GLUE|10:55,11:02,stop
+batch|268|GLUE|10:55,11:02,stop
+batch|216|INHD|10:55,11:02,target
+tuned|341|ICCM|10:55,11:02,open
