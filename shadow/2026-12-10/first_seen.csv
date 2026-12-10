@@ -863,3 +863,15 @@ batch|223|ACIU|12:25,12:32,stop
 batch|267|LAES|12:25,12:32,open
 batch|308|LAES|12:25,12:32,open
 batch|225|MOBX|12:25,12:32,open
+guide|174|ACIU|12:30,12:37,stop
+guide|148|FRNM|12:30,12:37,open
+guide|174|FRNM|12:30,12:37,open
+guide|173|MOBX|12:30,12:37,open
+batch|299|ZH|12:25,12:37,open
+batch|261|ACIU|12:30,12:37,stop
+batch|298|LICN|12:30,12:37,open
+batch|219|MOBX|12:30,12:37,target
+batch|236|MOBX|12:30,12:37,open
+batch|219|RENT|12:30,12:37,stop
+batch|236|RENT|12:30,12:37,open
+batch|268|XHG|12:30,12:37,open
