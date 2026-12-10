@@ -1639,3 +1639,64 @@ first_seen_utc,ticker,published_utc,publisher,title,uuid
 2026-12-10T13:30:01Z,VRA,2026-12-10T13:07:50Z,Associated Press,Vera Bradley: Fiscal Q3 Earnings Snapshot,95d41b2b-2026-315f-ab7b-917c81f681be
 2026-12-10T13:30:01Z,VRA,2026-12-10T13:00:00Z,GlobeNewswire,Vera Bradley Announces Third Quarter Fiscal Year 2027 Results,223d4ba9-1b32-38d9-8306-3e1692244ac2
 2026-12-10T13:30:01Z,VYGR,2026-12-10T13:01:00Z,GlobeNewswire,Voyager Reports Topline Data from VY7523 Multiple Ascending Dose Trial in Alzheimer’s Disease,5793e07c-4d2a-3aae-9203-5e7153e32e73
+2026-12-10T14:00:05Z,CAST,2026-12-10T09:00:00Z,Business Wire,"FreeCast to Host Earnings and Management Outlook Webcast Today at 10 AM ET, Highlighting Enterprise Expansion, AI Innovation and Commercial Growth Strategy",2d1d366c-fd3a-3bef-9d74-46d3ec92f3a0
+2026-12-10T14:00:05Z,CAST,2026-12-09T10:00:00Z,Business Wire,FreeCast Publishes Investment Thesis on the AI-Powered Consumer Gateway to the $304 Billion Global Streaming Economy,5adfe07c-2b70-3ba9-adb7-305f3807c819
+2026-12-10T14:00:05Z,CAST,2026-12-07T09:00:00Z,Business Wire,FreeCast Expands Nationwide Mobile Telecom Distribution with Mingle Mobile PaaS Agreement,529c1508-a99f-3af8-b28e-83cabaaa77f0
+2026-12-10T14:00:05Z,CAST,2026-12-05T16:16:00Z,ACCESS Newswire,"New to The Street Show #783 Premieres Tonight on Bloomberg Television with NeOnc Technologies, FreeCast, Sullivan & Cromwell's Frank Aquila and PureCipher",68a466f2-740c-36cf-8c54-b2c9fd7862df
+2026-12-10T14:00:05Z,CAST,2026-12-03T11:00:00Z,Business Wire,FreeCast Expands Wireless Market Reach with Unity Wireless Platform-as-a-Service Agreement,069b6d97-57a8-3e1a-8d85-89bdbde0c36a
+2026-12-10T14:00:05Z,CAST,2026-12-01T11:00:00Z,Business Wire,FreeCast Announces Earnings and Management Outlook Webcast: Building Beyond the Quarter,91c3bf64-508f-32a3-a8bd-7ab847eaf3da
+2026-12-10T14:00:05Z,CAST,2026-11-18T10:00:00Z,Business Wire,"FreeCast Hires Ericsson Veteran Eddie Bryan, Bringing More Than 25 Years of Experience in Global IT Operations and Cybersecurity",d4dbb8b2-38e7-3a4c-999d-0838231d27d4
+2026-12-10T14:00:05Z,CAST,2026-11-17T11:00:00Z,Business Wire,"FreeCast Appoints Public-Company Financial Executive Amy M. Weiss, CPA, to Board of Directors as Audit Committee Chair",9094df30-4579-3884-a7b0-399513056fea
+2026-12-10T14:00:05Z,CAST,2026-11-17T01:25:00Z,Business Wire,"FreeCast Reports Fiscal First Quarter 2027 Results: Revenue Grows 29%, Advertising Revenue Rises 42.5%, and Cash Reaches $19.1 Million",eb357e7c-b6a5-35c9-87fa-28851fbe6c38
+2026-12-10T14:00:05Z,CAST,2026-11-16T08:00:00Z,Business Wire,FreeCast Introduces True Voice AI: One Search Across the World of Entertainment,a4cb32c3-8a52-3d79-b559-5b11d0e8ce80
+2026-12-10T14:00:05Z,CAST,2026-11-14T17:18:00Z,ACCESS Newswire,"New to The Street Show #780 Premieres Tonight on Bloomberg Television with Robo.ai, American Fusion, Stewards Investment Capital and FreeCast",2dc76687-39b5-3db6-85dc-c25fc5cb72fc
+2026-12-10T14:00:05Z,CAST,2026-11-13T05:01:00Z,Business Wire,FreeCast Thanks Bill Jennings for His Board Service,c73cab02-8eca-3f46-8976-51f3ef353bcf
+2026-12-10T14:00:05Z,CAST,2026-11-12T10:00:00Z,Business Wire,FreeCast Signs Kind Wireless to Bring Branded Entertainment and Media Platform to Growing MVNO Customer Base,c24a7e3d-98af-31e7-87db-4e9d31444613
+2026-12-10T14:00:05Z,CAST,2026-11-09T08:00:00Z,Business Wire,FreeCast Announces Major Partnership with ROKiT Flix to Expand Global Streaming Entertainment Service,b74834cd-213e-3e85-84e4-d679e16965c2
+2026-12-10T14:00:05Z,CAST,2026-11-07T17:05:00Z,ACCESS Newswire,"Fusion Power, Global Capital, Branded Streaming and Neurology Breakthroughs: New to The Street Show #779 Premieres Tonight on Bloomberg Television",36023acc-c09b-374b-a80d-1cd08e589033
+2026-12-10T14:00:05Z,CAST,2026-11-05T10:00:00Z,Business Wire,FreeCast Introduces PayMeAds: Turn Ad Viewing into Credits Toward Streaming Bills,82125ca4-6614-3cec-96d6-db105b1f58df
+2026-12-10T14:00:05Z,CAST,2026-11-03T15:49:00Z,GlobeNewswire,FINTECH.TV Expands Streaming Distribution Through FreeCast,6cde7bae-55d0-3c9c-ad02-0d37b22e72e7
+2026-12-10T14:00:05Z,CAST,2026-10-31T16:00:00Z,ACCESS Newswire,From Global Private Credit to Programmable Securities: New to The Street Show #778 Premieres Tonight on Bloomberg Television,c496f2c0-8616-3732-a5b0-9ce44a8fd320
+2026-12-10T14:00:05Z,CAST,2026-10-28T09:00:00Z,Business Wire,"FreeCast Names FOX, CBS, NBC and Scripps Advertising Veteran Larry Watzman to Advance Zer0Gap Ads Streaming Monetization Platform",7e438c91-dcde-3acb-947f-bb059de8d7e2
+2026-12-10T14:00:05Z,CAST,2026-10-24T14:30:00Z,ACCESS Newswire,From Private Credit to Fusion Power: New to The Street Show #777 Premieres Tonight on Bloomberg Television,10b8c2fe-369c-3797-b986-0e871e27d79f
+2026-12-10T14:00:05Z,CRCL,2026-12-10T13:22:36Z,TIKR,A Fintech VC Says AI and Stablecoins Make “a Perfect Storm” for Incumbents. Bad Sign for JPMorgan and Visa?,8083464d-2f82-3026-82db-d7b5723278b1
+2026-12-10T14:00:05Z,CRE,2026-12-08T18:18:29Z,MT Newswires,Top Midday Gainers,607fae88-5fc5-357b-8069-0ba678ab6c83
+2026-12-10T14:00:05Z,CRE,2026-12-08T15:43:16Z,InvestorsHub,Cre8 Enterprise Reports 127.2% Increase in First-Half Net Income as IPO Financial Printing Revenue Rises,1caecba0-3f6f-3f00-9e32-541bca331cf4
+2026-12-10T14:00:05Z,CRE,2026-12-08T12:18:08Z,MT Newswires,Top Premarket Gainers,89eb9e26-6b1a-38f2-83d4-07ea024f20b1
+2026-12-10T14:00:05Z,CRE,2026-12-08T11:00:00Z,GlobeNewswire,Cre8 Enterprise Limited Announces Its First Half 2026 Unaudited Financial Results with Net Income More Than Double to HK$18.3 million,d9530925-6d8f-30a9-8a70-3c19d76e25ea
+2026-12-10T14:00:05Z,CRE,2026-11-03T13:00:00Z,GlobeNewswire,Cre8 Enterprise Limited Completes Acquisition of a Hong Kong-Based Translation Firm,98035b8f-ad96-32ca-9ad2-71dd7329535d
+2026-12-10T14:00:05Z,ICCM,2026-12-10T13:25:00Z,PR Newswire,"IceCure Reports New Clinical Data from Phase III Breast Cancer Cryoablation Trial Presented at RSNA 2026: 100% Technical Success, No Tumor Recurrences Observed",749ab530-037c-3825-9866-7fa58100bc7a
+2026-12-10T14:00:05Z,ICCM,2026-12-08T13:15:00Z,PR Newswire,IceCure's ProSense® Cited in U.S. Report on Breast Cancer Cryoablation at Mayo Clinic Jacksonville,576a7988-67e1-3251-8525-0ed45c2c57ee
+2026-12-10T14:00:05Z,ICCM,2026-12-07T13:20:00Z,PR Newswire,"IceCure Reports 131% Year-Over-Year Growth in Active U.S. Commercial Install Base, Accelerating from 70% Growth Reported Five Months Earlier",ea64d3d9-c14c-31bd-8206-ff610fdd30cd
+2026-12-10T14:00:05Z,ICCM,2026-11-30T13:50:00Z,PR Newswire,"IceCure Announces 12.54% Increase in 2027 Medicare Facility Payment for Breast Cancer Cryoablation Procedures, Benefiting Facilities Using ProSense®",33a2d339-18f4-37f1-a83f-b5e63edf4a85
+2026-12-10T14:00:05Z,ICCM,2026-11-24T16:22:57Z,GuruFocus.com,Icecure Medical Ltd (ICCM) (Q3 2026) Earnings Call Highlights: U.S. ...,f0c5fe32-23a4-3a3f-9e1d-7b119600fddb
+2026-12-10T14:00:05Z,ICCM,2026-11-19T10:35:27Z,Moby,IceCure Medical Ltd Q3 2026 Earnings Call Summary,3abbfd03-f02b-3fec-b236-040d2f6b23e8
+2026-12-10T14:00:05Z,ICCM,2026-11-18T13:35:01Z,Zacks,"IceCure Medical Ltd. (ICCM) Reports Q3 Loss, Misses Revenue Estimates",6bad5793-b50b-3bcd-ad11-dd838a0f3288
+2026-12-10T14:00:05Z,ICCM,2026-11-18T13:25:00Z,PR Newswire,"IceCure Reports Financial & Operational Results for the Nine Months Ended September 30, 2026: 83% Year-Over-Year Growth in U.S. Sales and Major Growth in U.S. Commercial Reach to 21 States",801ca50e-fbf8-3617-8672-b1f6e03d9109
+2026-12-10T14:00:05Z,ICCM,2026-11-17T12:19:45Z,GuruFocus.com,Earnings To Watch: Icecure Medical Ltd (ICCM) Q3 2026 -- GF Value Sees 2119% Upside,2f20029e-fa02-346f-a025-e79e8e12e12d
+2026-12-10T14:00:05Z,ICCM,2026-11-16T22:15:02Z,Zacks,"Kyntra Bio (KYNB) Reports Q3 Loss, Misses Revenue Estimates",0edc99ac-84a8-317a-b9fc-7684b4a9adec
+2026-12-10T14:00:05Z,ICCM,2026-11-12T21:25:02Z,Zacks,"HeartFlow (HTFL) Reports Q3 Loss, Beats Revenue Estimates",348d4e46-c43f-384e-a35a-4800679307a0
+2026-12-10T14:00:05Z,ICCM,2026-11-11T13:30:00Z,PR Newswire,"IceCure Medical to Report Third Quarter 2026 Financial and Operating Results on November 18, 2026",3559c26f-3859-300f-9ff6-baf9cdd5c024
+2026-12-10T14:00:05Z,ICCM,2026-11-09T15:41:35Z,InvestorsHub,IceCure Medical Secures New Chinese Patent for Cryogenic Technology Connector,eab86cff-8035-38fa-8a49-7e7b81d46aae
+2026-12-10T14:00:05Z,ICCM,2026-11-09T13:25:00Z,PR Newswire,"IceCure Granted New Patent in China for Its Cryogenic System Connector, Expanding Its Global IP Portfolio",bc5bfe54-0f1e-378e-9648-bc6217fb6326
+2026-12-10T14:00:05Z,ICCM,2026-11-06T00:00:18Z,Zacks,"Natera (NTRA) Reports Q3 Loss, Beats Revenue Estimates",5a5d401b-b28a-3f29-bd3d-e912c5acb31e
+2026-12-10T14:00:05Z,ICCM,2026-10-27T12:33:00Z,PR Newswire,IceCure Successfully Completes First Cryoablation Treatment in Its ChoICE Post-Marketing Study for Breast Cancer Cryoablation,f667219c-9475-373a-8e0c-aa222895054d
+2026-12-10T14:00:05Z,ICCM,2026-10-21T10:46:17Z,Medical Device Network,IceCure enrols initial patients for ProSense cryoablation trial in US,2f2fa2d8-d8ab-3bb0-a6a0-418618a0daa6
+2026-12-10T14:00:05Z,ICCM,2026-10-20T11:55:00Z,PR Newswire,IceCure Enrolls First Patients in Its FDA-Approved Study for ProSense® Breast Cancer Cryoablation at Two U.S. Sites,1016ffb0-c15b-3acb-8211-266653ceb86b
+2026-12-10T14:00:05Z,ICCM,2026-10-13T12:05:00Z,PR Newswire,IceCure Highlights Clinical Data and Strong Physician Engagement for ProSense® Breast Cancer Cryoablation at EUSOBI 2026,cd90ac72-ac8b-320d-a1a2-aa104946227c
+2026-12-10T14:00:05Z,ICCM,2026-10-06T12:25:00Z,PR Newswire,"IceCure Expands ProSense® ChoICE Study for Low-Risk Breast Cancer adding Legacy Health in Portland, OR as U.S. Clinical Site",111ea272-5da7-3d5a-8b7e-d42a073fda98
+2026-12-10T14:00:05Z,KTOS,2026-12-10T13:31:57Z,MT Newswires,Kratos Defense & Security Wins About $70 Million Air Defense Hardware Contract,53c9a960-b185-3b26-a8f5-225f5eaff895
+2026-12-10T14:00:05Z,NAVN,2026-12-10T13:13:11Z,Simply Wall St.,Navan (NAVN) On Strong Results And Raised Outlook Looks Fully Valued,d1b03398-e9e9-3df1-9721-a6967d5a741b
+2026-12-10T14:00:05Z,NXL,2026-12-10T13:25:00Z,GlobeNewswire,Nexalin Advances U.S. Regulatory Strategy with FDA-Informed Protocol for Pivotal HALO™ Clarity Insomnia Trial and Expanded Curavit Agreement,bf068b43-f046-3ca7-93ae-ccdc2d82906a
+2026-12-10T14:00:05Z,NXL,2026-12-04T21:05:00Z,GlobeNewswire,"Nexalin Technology Adjourns Special Meeting of Stockholders to December 18, 2026",b1ba45a4-adaf-3801-83e9-0866c1db764a
+2026-12-10T14:00:05Z,NXL,2026-11-05T13:35:08Z,Zacks,Verisk Analytics (VRSK) Surpasses Q3 Earnings and Revenue Estimates,585906fb-7e46-32af-8e26-bf7ff509ae5a
+2026-12-10T14:00:05Z,NXL,2026-10-27T13:00:00Z,GlobeNewswire,Nexalin Technology Announces Fourth Peer-Reviewed Publication in Alzheimer's Disease: 15 mA DIFS™ Significantly Improves Sleep Quality in Patients with Mild Alzheimer's Disease,e7952d6b-029d-30b8-a32e-57cfd10c35b9
+2026-12-10T14:00:05Z,NXL,2026-10-08T12:30:00Z,GlobeNewswire,Nexalin Technology Regains Compliance with Nasdaq Minimum Bid Price Requirement; Nasdaq Hearings Panel Grants Request for Continued Listing,42d9fbec-901e-369e-9cd9-2849f9c8746f
+2026-12-10T14:00:05Z,NXL,2026-10-01T18:33:44Z,MT Newswires,Top Midday Gainers,7d776d81-409a-31e5-8bb0-d10196231f83
+2026-12-10T14:00:05Z,NXL,2026-10-01T14:30:17Z,Associated Press,BC-Most Active Stocks,45a47385-0385-3ecf-a4e5-b439b8258ec3
+2026-12-10T14:00:05Z,NXL,2026-10-01T14:03:09Z,InvestorsHub,Nexalin Technology Signs South America Distribution Agreement for Nexalin Sync Commercialization,261b6140-ac69-3f03-961f-6a14c0c85a51
+2026-12-10T14:00:05Z,NXL,2026-10-01T12:30:00Z,GlobeNewswire,"Nexalin Technology Signs Definitive Exclusive Distribution and Local Manufacturing Agreement for Brazil and South America, Marking a Major Step in its Transition Toward Commercial Revenue Generation",c98e1ba3-b140-3f10-b056-1d63ef69f8f5
+2026-12-10T14:00:05Z,NXL,2026-09-29T13:00:00Z,GlobeNewswire,Nexalin Technology Taps Neuromodulation Commercial Executive Robert DiTota to Advise on its Global Commercialization Strategy,bbf40039-84f5-370f-a6c6-539dc76276e3
+2026-12-10T14:00:05Z,OPAL,2026-12-10T13:30:00Z,Business Wire,OPAL Fuels and Waste Pro Announce Strategic Partnership to Expand RNG and CNG Fueling Infrastructure,ddf9024e-608e-3969-9b4c-2556ba256637
+2026-12-10T14:00:05Z,VNDA,2026-12-10T13:09:10Z,Investing.com,Vanda Pharmaceuticals stock jumps 40% on Bausch Health takeover approach,201fdcd0-8467-3278-976f-dab8485aaeb7
+2026-12-10T14:00:05Z,XLAB,2026-12-10T13:50:00Z,GlobeNewswire,"Exascale Secures 1 MW of U.S. AI Data Center Capacity, Expected Online in Q1 2027",49ad7a25-b83e-34c5-b36b-95befdb71aa8
