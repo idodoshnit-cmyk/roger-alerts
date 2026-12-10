@@ -15,7 +15,8 @@ import pandas as pd
 # (email-style absolute stop/target, entry 10 min after signal), 12-01..09, n>=5, avg>0: 66 (+1.50 n5), 95 (+1.20 n6), 71 (+1.01 n6),
 # 37 (+0.66 n6), 84 (+0.57 n6), 44 (+0.30 n7). None passes a luck test; after Blink fees beyond the free orders all are negative. B32 (+4.58 n5) is a
 # board brain built at EOD, so it cannot email live.
-BOTS = ["66", "95", "71", "37", "84", "44"]  # + 84 (+0.57 n6), audit thread list 12-10 14:09Z: the 6 positive at n>=5
+# USER 12-10 14:10Z: only the TOP 3 with at least 6 live trades (audit live-only real_ret_abs): 95 (+1.20 n6), 71 (+1.01 n6), 37 (+0.66 n6)
+BOTS = ["95", "71", "37"]
 D = sys.argv[1].rstrip("/"); now = datetime.now(ZoneInfo("America/New_York"))
 hm = int(os.environ.get("TOPMAIL_TEST_HM", now.hour * 60 + now.minute))
 if not (575 <= hm < 950): sys.exit(0)  # 09:35-15:50 ET
@@ -80,7 +81,7 @@ for tk, g in t.groupby("ticker", sort=False):
         tg = f"${float(x.target):.4f} ({(float(x.target) / e - 1) * 100:+.0f}%)" if str(x.target) not in ("", "nan") else "אין, למכור לפני הסגירה"
         xe = float(x.entry); e = xe  # each bot's own entry (bots can enter the same ticker at different bars/prices)
         lines.append(f"• {x.bot}: כניסה ${xe:.4f} ({x.entry_time}) | סטופ ${float(x.stop):.4f} ({(float(x.stop) / e - 1) * 100:+.0f}%) | יעד {tg}")
-    lines += ["אם לא נגע בסטופ או ביעד: למכור לפני הסגירה (22:55 ישראל).", "⚠️ לא מוכח: רק 5-7 עסקאות חיות לבוט, ואחרי עמלות Blink כולם בהפסד.", "", "זה תרגול, לא ייעוץ השקעות"]
+    lines += ["אם לא נגע בסטופ או ביעד: למכור לפני הסגירה (22:55 ישראל).", "⚠️ לא מוכח: רק 6 עסקאות חיות לבוט, ואחרי עמלות Blink כולם בהפסד.", "", "זה תרגול, לא ייעוץ השקעות"]
     if os.environ.get("TOPMAIL_DRY"): print("DRY", title, "\n" + "\n".join(lines)); continue
     payload = json.dumps({"ref": "main", "inputs": {"title": title, "body": "\n".join(lines)}})
     if os.environ.get("TOPMAIL_GH"):  # manual bridge from George's session (gh CLI)
