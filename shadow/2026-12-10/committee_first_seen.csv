@@ -78,3 +78,11 @@ key,first_seen,exit_first
 355|ICCM|10:45,10:52,open
 356|ICCM|10:45,10:52,stop
 357|ICCM|10:45,10:52,open
+354|SOGP|09:40,16:10,stop
+355|SOGP|09:40,16:10,stop
+356|SOGP|09:40,16:10,stop
+357|SOGP|09:40,16:10,stop
+358|WQEY|09:50,16:10,close
+355|MOBX|09:55,16:10,close
+356|MOBX|09:55,16:10,stop
+357|MOBX|09:55,16:10,close

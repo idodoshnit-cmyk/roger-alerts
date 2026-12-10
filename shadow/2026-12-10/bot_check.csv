@@ -2037,3 +2037,30 @@ check_et,item,status,detail
 2026-12-10T16:07,trades_tuned,OK,7 taken; 
 2026-12-10T16:07,trades_committee,OK,5 taken; 
 2026-12-10T16:07,lab_emails,FAIL,"taken ['INHD', 'LAES', 'LICN', 'MOBX', 'WQEY', 'XHG'] sent ['INHD', 'LAES', 'LICN', 'MOBX', 'XHG'] missing ['WQEY']"
+2026-12-10T16:10,board_rows_strat,OK,12/12
+2026-12-10T16:10,board_rows_combo,OK,101/101
+2026-12-10T16:10,board_rows_guide,OK,38/38
+2026-12-10T16:10,board_rows_candle,OK,25/25
+2026-12-10T16:10,board_rows_batch,OK,138/138
+2026-12-10T16:10,board_rows_tuned,OK,12/12
+2026-12-10T16:10,board_rows_committee,OK,5/5
+2026-12-10T16:10,board_unknown_bots,OK,[]
+2026-12-10T16:10,roger_shadow_live(heartbeat),OK,41 min
+2026-12-10T16:10,collector(quotes.csv),OK,11 min
+2026-12-10T16:10,fresh_strat_trades,OK,0 min
+2026-12-10T16:10,fresh_combo_trades,OK,0 min
+2026-12-10T16:10,fresh_guide_trades,OK,0 min
+2026-12-10T16:10,fresh_candle_trades,OK,0 min
+2026-12-10T16:10,fresh_batch_trades,OK,0 min
+2026-12-10T16:10,fresh_tuned_trades,OK,0 min
+2026-12-10T16:10,fresh_committee_trades,OK,0 min
+2026-12-10T16:10,bars_files,OK,181
+2026-12-10T16:10,bars_feed_alive,OK,"newest bar 16:10, 32% of 181 tickers have a bar in the last 25 min"
+2026-12-10T16:10,trades_strat,OK,20 taken; 
+2026-12-10T16:10,trades_combo,OK,120 taken; 
+2026-12-10T16:10,trades_guide,OK,59 taken; 
+2026-12-10T16:10,trades_candle,OK,40 taken; 
+2026-12-10T16:10,trades_batch,OK,176 taken; 
+2026-12-10T16:10,trades_tuned,OK,7 taken; 
+2026-12-10T16:10,trades_committee,OK,6 taken; 
+2026-12-10T16:10,lab_emails,FAIL,"taken ['LAES', 'LICN', 'MOBX', 'WQEY', 'XHG'] sent ['LAES', 'LICN', 'MOBX', 'XHG'] missing ['WQEY']"
