@@ -1,1 +1,1 @@
-12:17 ET bot_check: 26/27 OK | FAIL: lab_emails: taken ['INHD', 'LAES', 'MOBX', 'WQEY'] sent ['INHD', 'LAES', 'MOBX'] missing ['WQEY']
+12:22 ET bot_check: 26/27 OK | FAIL: lab_emails: taken ['INHD', 'LAES', 'MOBX', 'WQEY'] sent ['INHD', 'LAES', 'MOBX'] missing ['WQEY']
