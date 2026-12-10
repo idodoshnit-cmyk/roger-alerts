@@ -562,6 +562,47 @@ def log_row(name, row):
         w.writerow(row)
 
 
+# ---------- full-pass audit log (coordinator OK 2026-12-09, LOGGING ONLY) ----------
+# Every candle pass: the whole watch list with today's gap and a hash of the bars read; every decision: hot/rank and the
+# features; run start/stop. Goes to log/passes/DAY_<kind>.csv.gz (one gzip member per write, pandas reads them as one file).
+# It can never stop or slow a decision: every write is wrapped, an error is swallowed and noted once in log/passes/errors.txt.
+PASS_LOG_ON = True
+PASS_TAG = os.environ.get("GITHUB_RUN_ID", "local")
+_pass_log_err = set()
+
+def pass_log(kind, rows):
+    if not PASS_LOG_ON or not rows:
+        return
+    try:
+        import gzip, io
+        d = os.path.join(LOG, "passes")
+        os.makedirs(d, exist_ok=True)
+        path = os.path.join(d, f"{rows[0]['date']}_{kind}_{PASS_TAG}.csv.gz")   # one file per run: no git merge of binary files
+        cols = list(rows[0])
+        buf = io.StringIO()
+        w = csv.DictWriter(buf, fieldnames=cols, extrasaction="ignore")
+        if not os.path.exists(path):
+            w.writeheader()
+        w.writerows(rows)
+        with gzip.open(path, "at", newline="") as f:
+            f.write(buf.getvalue())
+    except Exception as e:
+        try:
+            if kind not in _pass_log_err:
+                _pass_log_err.add(kind)
+                with open(os.path.join(LOG, "passes", "errors.txt"), "a") as f:
+                    f.write(f"{datetime.now(ET):%Y-%m-%d %H:%M:%S} {kind}: {e!r}\n")
+        except Exception:
+            pass
+
+
+def bars_hash(b):
+    try:
+        return "" if b is None else f"{int(pd.util.hash_pandas_object(b, index=True).sum()) & 0xFFFFFFFFFFFF:012x}"
+    except Exception:
+        return "err"
+
+
 def drop_day(name, day):
     """Remove a day's row, so the afternoon run replaces the morning's row instead of adding a second one."""
     path = os.path.join(LOG, name)
@@ -657,6 +698,16 @@ class Session:
             ans = self.frozen.answer(*args, trig.get("pm_volume", 0.0)) if self.sure else self.frozen.answer(*args)
         else:
             ans = self.roger.answer({"features": feats})
+        if not self.dry:      # full-pass audit (logging only): hot/rank exactly as the brain computes them + all features
+            try:
+                _g = float(trig["features"].get("gap_pct", 0.0)); _gs = list((self.day_gaps or {ticker: _g}).values())
+                pass_log("decisions", [{"date": now.strftime("%Y-%m-%d"), "time_et": now.strftime("%H:%M:%S"), "ticker": ticker,
+                                        "setup": trig["setup"], "bar_close": trig["bar_close"].strftime("%H:%M"), "decision": ans["decision"],
+                                        "p": round(float(ans["p"]), 6), "n_gaps": len(_gs), "hot": sum(1 for v in _gs if v >= 0.05),
+                                        "rank": 1 + sum(1 for v in _gs if v > _g), "entry": trig["entry"], "stop": trig["stop"],
+                                        "bars_hash": bars_hash(trig.get("reg")), "features": json.dumps({k: round(float(v), 6) for k, v in trig["features"].items()})}])
+            except Exception:
+                pass
         if not self.dry:      # every look Roger takes, so Hans can review his live calls
             log_row("decisions.csv", {"date": now.strftime("%Y-%m-%d"), "time_et": now.strftime("%H:%M"), "ticker": ticker,
                                       "setup": trig["setup"], "entry": round(trig["entry"], 4), "stop": round(trig["stop"], 4),
@@ -1028,6 +1079,9 @@ def run_live(late=False, carry=None):
          + ("הכי חמות לפי הנס (TradingView):\n" + "\n".join(hunter.line(hot[t]) for t in list(metas)[:8] if t in hot) + "\n\n" if hot else "")
          + f"מה קורה עכשיו בצוות: {HQ_URL}\n\n"
          "תרגול בלבד. חומר לימודי, לא ייעוץ השקעות.")
+    pass_log("runs", [{"date": today, "time_et": datetime.now(ET).strftime("%H:%M:%S"), "event": "start", "late": int(bool(late)),
+                       "n_watch": len(metas), "run_id": os.environ.get("GITHUB_RUN_ID", ""), "sha": os.environ.get("GITHUB_SHA", "")[:10],
+                       "watch": " ".join(metas)}])
     if carry:            # the morning's orders that are still open, and the stocks already alerted
         s.trades, s.day_r = carry["trades"], carry.get("day_r", 0.0)
         s.alerted |= {t["ticker"] for t in s.trades} | set(carry.get("alerted", []))
@@ -1062,8 +1116,13 @@ def run_live(late=False, carry=None):
                             metas[name] = m
                             print("Hans added", name)
             t_fetch = _time.time()
+            _read_at = {}    # audit log only: when each chart was read (the bars themselves are not touched)
+            def _tb(x):
+                b = today_bars(x)
+                _read_at[x] = _time.time()
+                return b
             with ThreadPoolExecutor(32) as ex:
-                fetched = dict(zip(metas, ex.map(today_bars, metas)))
+                fetched = dict(zip(metas, ex.map(_tb, metas)))
             print(f"{now:%H:%M:%S} candle pass: {len(metas)} stocks fetched in {_time.time() - t_fetch:.1f}s")
             for t, meta in metas.items():      # today's gaps of every watched stock: Roger's "hot market" and gap rank
                 b = fetched[t]
@@ -1072,6 +1131,22 @@ def run_live(late=False, carry=None):
                     if not split_guard(meta, float(r0["Open"].iloc[0])):
                         continue
                     s.day_gaps[t] = float(r0["Open"].iloc[0]) / meta["prev_close"] - 1
+            try:      # full-pass audit (logging only): the whole watch list as Roger saw it on this pass
+                _pt = now.strftime("%H:%M:%S")
+                _rows = []
+                for _t, _m in metas.items():
+                    _b = fetched.get(_t)
+                    _rows.append({"date": today, "pass_et": _pt, "ticker": _t, "prev_close": _m.get("prev_close"),
+                                  "avg_vol20": _m.get("avg_vol20"), "split_ok": _m.get("split_ok", ""),
+                                  "gap": round(s.day_gaps[_t], 6) if _t in s.day_gaps else "", "n_bars": 0 if _b is None else len(_b),
+                                  "last_bar": "" if _b is None or not len(_b) else _b.index[-1].strftime("%H:%M"),
+                                  "last_close": "" if _b is None or not len(_b) else float(_b["Close"].iloc[-1]), "bars_hash": bars_hash(_b),
+                                  "read_utc": f"{_read_at[_t]:.2f}" if _t in _read_at else "",
+                                  "last_bar_ohlcv": "" if _b is None or not len(_b) else " ".join(f"{float(v):.6g}" for v in _b[["Open", "High", "Low", "Close", "Volume"]].iloc[-1]),
+                                  "prev_bar_ohlcv": "" if _b is None or len(_b) < 2 else " ".join(f"{float(v):.6g}" for v in _b[["Open", "High", "Low", "Close", "Volume"]].iloc[-2])})
+                pass_log("watch", _rows)
+            except Exception:
+                pass
             # same-candle ties for the 3-a-day slots go to the biggest gap first, as the training thread scores it
             for t, meta in sorted(metas.items(), key=lambda kv: -s.day_gaps.get(kv[0], 0.0)):
                 bars = fetched[t]
@@ -1104,6 +1179,9 @@ def run_live(late=False, carry=None):
             break
         nxt = now + timedelta(minutes=1)
         sleep_until(nxt.replace(second=3, microsecond=0))
+    pass_log("runs", [{"date": today, "time_et": datetime.now(ET).strftime("%H:%M:%S"), "event": "stop", "late": int(bool(late)),
+                       "n_watch": len(metas), "run_id": os.environ.get("GITHUB_RUN_ID", ""), "sha": os.environ.get("GITHUB_SHA", "")[:10],
+                       "watch": " ".join(metas)}])
     s.summary(datetime.now(ET), len(metas), email=late or not allday or EARLY_CLOSE)
     if late:
         os.makedirs(LOG, exist_ok=True)
