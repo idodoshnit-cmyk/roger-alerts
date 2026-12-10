@@ -6,7 +6,7 @@ date,brain,side,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,ti
 2026-12-10,B49 DIPCH R10,L,own,own,0,2,2,100.0,11.135,22.27,2,0,LICN NKLR
 2026-12-10,B50 DIPCH+GAP10,L,own,own,0,1,1,100.0,14.8,14.8,1,0,LICN
 2026-12-10,B51 DIPCH+UNDER1,L,own,own,0,0,0,,,0.0,0,0,
-2026-12-10,B52 R2G+CHEAP,L,own,own,0,2,1,50.0,-4.63,-9.26,2,1,INHD ICCM
+2026-12-10,B52 R2G+CHEAP,L,own,own,0,2,1,50.0,-4.63,-9.26,2,0,INHD ICCM
 2026-12-10,B53 R2G+RVOL05,L,own,own,0,2,0,0.0,-8.725,-17.45,4,0,XHG VNDA
 2026-12-10,B54 R2G+BVOL2,L,own,own,0,0,0,,,0.0,0,0,
 2026-12-10,B55 R2G+RSCORE,L,own,own,0,0,0,,,0.0,0,0,
