@@ -101,7 +101,7 @@ def scan():
         av = float(m["avg_vol20"]) if m.get("avg_vol20") not in (None, "", "nan") else None
         gap = (o0 / pc - 1) if (pc and o0 != "") else None
         why = ("not_common" if ("-" in tk or "." in tk or (len(tk) == 5 and tk[-1] in "WUR")) else
-               "few_bars" if n < 2 else ("split_guard_" + m.get("split_chk")) if (pc is None and m.get("split_chk") in ("split", "unchecked")) else "no_prev_close" if pc is None else "gap_lt_5" if gap < 0.05 else
+               "few_bars" if n < 2 else ("split_guard_" + m.get("split_chk")) if (pc is None and m.get("split_chk") in ("split", "unchecked", "retry")) else "no_prev_close" if pc is None else "gap_lt_5" if gap < 0.05 else
                "price_out_1_20" if not (1 <= o0 <= 20) else "no_avg_vol" if av is None else "avg_vol_lt_100k" if av < 100000 else "")
         out.append({"logged_utc": UTC_S, "run_id": RUN, "ticker": tk, "open0": o0, "prev_close": "" if pc is None else round(pc, 4),
                     "gap": "" if gap is None else round(gap, 4), "avg_vol20": "" if av is None else int(av), "n_closed_bars": n,

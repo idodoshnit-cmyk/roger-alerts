@@ -78,8 +78,8 @@ def split_guard(mp_out):
     changed = False
     for f in glob.glob(os.path.join(W, "bars", "*.csv")):
         tk = os.path.basename(f)[:-4]
-        if tk not in m.index or m.at[tk, "split_chk"] != "": continue
-        pc = m.at[tk, "prev_close"]
+        if tk not in m.index or m.at[tk, "split_chk"] not in ("", "retry") or (m.at[tk, "split_chk"] == "retry" and not LIVE): continue
+        pc = m.at[tk, "prev_close_yahoo"] if m.at[tk, "split_chk"] == "retry" else m.at[tk, "prev_close"]
         if not (pc == pc and pc > 0): continue
         try:
             b = load(f); r = b[(b.index.hour * 60 + b.index.minute >= 570) & (b.index.hour < 16)]
@@ -92,9 +92,9 @@ def split_guard(mp_out):
         if LIVE:
             try: tvp = tv_prev_close(tk, o0)
             except Exception as e_: print(tk, "split check failed", e_)
-        res = "unchecked" if not (tvp and tvp > 0) else ("ok" if 1 / 1.5 <= tvp / pc <= 1.5 else "split")
-        m.at[tk, "split_chk"] = res; m.at[tk, "prev_close_yahoo"] = pc; changed = True
-        if res != "ok": m.at[tk, "prev_close"] = np.nan
+        res = ("retry" if (LIVE and now.hour * 60 + now.minute < 630) else "unchecked") if not (tvp and tvp > 0) else ("ok" if 1 / 1.5 <= tvp / pc <= 1.5 else "split")
+        m.at[tk, "split_chk"] = res; m.at[tk, "prev_close_yahoo"] = pc; changed = True   # retry (live, TV failed, before 10:30 ET): skipped this cycle, asked again next cycle
+        m.at[tk, "prev_close"] = pc if res == "ok" else np.nan
         print(f"{tk}: gap {o0 / pc - 1:.0%} split check -> {res} (TV prev close {tvp})")
     if changed:
         meta_df = m.reset_index()
