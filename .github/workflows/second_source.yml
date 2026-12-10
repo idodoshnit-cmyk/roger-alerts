@@ -1,0 +1,43 @@
+name: Second price source (stooq, sends nothing)
+
+# George 2026-12-10 (simulator audit): daily close + volume from stooq.com for every simulator symbol, as a check on Yahoo.
+# NO secrets, NO issues permission: it cannot email anyone and touches nothing live. Results -> branch sim-data.
+on:
+  schedule:
+    - cron: "40 2 * * 2-6"
+  workflow_dispatch:
+    inputs:
+      from:
+        description: "first date (YYYY-MM-DD)"
+        default: "2026-11-10"
+
+concurrency:
+  group: second-source
+  cancel-in-progress: false
+
+permissions:
+  contents: write   # only to push results to the sim-data branch
+
+jobs:
+  stooq:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Fetch
+        run: |
+          git fetch origin sim-data && git worktree add /tmp/sd origin/sim-data || (git worktree add --detach /tmp/sd && cd /tmp/sd && git checkout --orphan sim-data && git rm -rf . -q || true)
+          python3 sim_second/stooq_daily.py /tmp/sd/second_source "${{ github.event.inputs.from || '2026-11-10' }}"
+      - name: Push
+        run: |
+          cd /tmp/sd
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add second_source
+          git diff --cached --quiet || git commit -qm "stooq daily $(date -u +%F)"
+          git push origin HEAD:sim-data
