@@ -1,5 +1,5 @@
 date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
-2026-12-10,B33 ORB5,own,own,0,2,0,0.0,-1.745,-3.49,8,2,CRE GLUE
+2026-12-10,B33 ORB5,own,own,0,2,1,50.0,0.725,1.45,8,2,CRE GLUE
 2026-12-10,B34 ORB15,own,own,0,2,1,50.0,-3.89,-7.78,8,1,ACIU NRXP
 2026-12-10,B35 ORB30,own,own,0,2,0,0.0,-6.375,-12.75,5,1,LAES NRXP
 2026-12-10,B36 GAPGO,own,own,0,1,0,0.0,-2.66,-2.66,1,0,WQEY
