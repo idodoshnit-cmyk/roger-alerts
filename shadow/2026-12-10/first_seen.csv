@@ -573,3 +573,14 @@ batch|302|ICCM|11:00,11:07,open
 batch|319|ICCM|11:00,11:07,open
 batch|267|INHD|11:00,11:07,open
 batch|236|WQEY|11:00,11:07,open
+combo|95|LAES|11:05,11:12,open
+guide|174|GLUE|11:05,11:12,stop
+guide|177|RENT|11:05,11:12,open
+candle|187|GLUE|11:05,11:12,stop
+candle|191|GLUE|11:05,11:12,stop
+candle|207|GLUE|11:05,11:12,open
+batch|237|CRE|11:05,11:12,open
+batch|270|GLUE|11:05,11:12,stop
+batch|236|INHD|11:05,11:12,open
+batch|243|INHD|11:05,11:12,open
+batch|261|ZH|11:05,11:12,stop
