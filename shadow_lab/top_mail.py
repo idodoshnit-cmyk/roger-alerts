@@ -18,8 +18,9 @@ import pandas as pd
 # USER 12-10 14:10Z: only the TOP 3 with at least 6 live trades (audit live-only real_ret_abs): 95 (+1.20 n6), 71 (+1.01 n6), 37 (+0.66 n6)
 # USER 12-10 18:52Z (decision card): lab emails PAUSED from 12-11 until a bot passes James's profit standard (research/james_profit_standard_1210.md).
 # USER 12-10 18:53Z: if the simulator is approved overnight, 12-11 emails come from the sim's audited top 4 (SIM_TEST=True, marked as a simulator test).
-BOTS = []
-SIM_TEST = False
+# 12-10 22:34Z coordinator (user 18:53Z rule): sim2 approved (committee 5), audit-stamped stage-7 top 4 = 66, 173, 297, 245 -> 12-11 emails, marked simulator test.
+BOTS = ["66", "173", "297", "245"]
+SIM_TEST = True
 D = sys.argv[1].rstrip("/"); now = datetime.now(ZoneInfo("America/New_York"))
 hm = int(os.environ.get("TOPMAIL_TEST_HM", now.hour * 60 + now.minute))
 if not BOTS: sys.exit(0)  # paused (user 12-10 18:52Z)
