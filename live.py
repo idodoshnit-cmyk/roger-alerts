@@ -31,7 +31,7 @@ import smtplib
 import sys
 import time as _time
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, time, timedelta
+from datetime import datetime, time, timedelta, timezone
 from email.message import EmailMessage
 from zoneinfo import ZoneInfo
 
@@ -97,6 +97,8 @@ def watch_day(today):
     return os.path.exists(WATCH_DAY_FILE) and today in open(WATCH_DAY_FILE).read()
 MAX_CANDIDATES = 400  # user 2026-10-27: watch as many charts as the free sources give
 HANDOFF_DISPATCH = time(12, 45)   # all-day days: the morning run starts its own successor (queued), not only the cron
+JOB_T0 = _time.time()             # 12-10: GitHub kills a job at 358 min; any run that started late queues its successor before that
+JOB_HANDOFF_MIN = 340
 CATCHUP_CANDLES = 2               # the successor re-checks the candles that closed while the jobs switched
 FRESH = timedelta(minutes=10)  # only alert on a setup that triggered in the last 10 minutes
 ACCOUNT = float(os.environ.get("ACCOUNT_USD", "100"))
@@ -1070,7 +1072,11 @@ def run_live(late=False, carry=None):
         metas = {t: m for t, m in zip(tickers, ex.map(lambda x: daily_meta(x, today), tickers)) if m}
     print(f"Watching {len(metas)} stocks: {', '.join(metas)}")
     s = Session()        # before the start email: it says how many traders this Roger has
-    (print if late else send)((f"רוג׳ר ממשיך לצפות עד הסגירה: {len(metas)} מניות" if late else f"רוג׳ר התחיל: עוקב אחרי {len(metas)} מניות היום"),
+    if late and not start_sent_today(today):   # 12-10: a late run (cron mix-up) still sends the day's start email if none went out
+        late_start = True
+    else:
+        late_start = False
+    (print if (late and not late_start) else send)((f"רוג׳ר ממשיך לצפות עד הסגירה: {len(metas)} מניות" if (late and not late_start) else f"רוג׳ר התחיל: עוקב אחרי {len(metas)} מניות היום"),
          ("יום צפייה בלבד, לא קונים. " if watch else "")
          + ("רוג׳ר בטוח מאוד: נכנס רק כשהוא בטוח מאוד. יש ימים עם הוראה אחת, ויש ימים בלי אף הוראה.\n"
            + (("רוג׳ר מחליט לבד, לפי כל עובדות הגרף יחד.\n" if getattr(s.frozen, "linear", None) else (lambda k: f"רוג׳ר שומע את דעתם של {k} הסוחרים שלו (סוחר 1 עד סוחר {k}, שכפולים שלו), ומחליט לבד.\n")(len(s.frozen.m.get("members") or []) or 5)) if s.sure else "") if datetime.now(ET).strftime("%Y-%m-%d") >= SURE_FROM else "")
@@ -1099,6 +1105,10 @@ def run_live(late=False, carry=None):
         now = datetime.now(ET)
         if allday and not late and not queued and not EARLY_CLOSE and now.time() >= HANDOFF_DISPATCH:
             queued = True
+            dispatch_successor()
+        if not queued and (_time.time() - JOB_T0) / 60 >= JOB_HANDOFF_MIN and now < end - timedelta(minutes=5):
+            queued = True   # 12-10: a run that started late (e.g. 12:38Z) would hit the 358-min limit mid-session; queue the next run now
+            print("Job age", round((_time.time() - JOB_T0) / 60), "min: queueing successor")
             dispatch_successor()
         # every 5-minute candle close: Hans re-scans, Roger reads every chart (he decides on closed 5-minute candles)
         if first or now.minute % 5 == 0:
@@ -1257,6 +1267,22 @@ def alerted_today(today):
         return [m.group(1) for it in r.json() if (m := re.match(r"🟢 קנייה ([A-Z.]+) ", it.get("title", "")))]
     except Exception:
         return []
+
+
+def start_sent_today(today):
+    """12-10: True if today's 'רוג׳ר התחיל' start email exists (GitHub issues). On any doubt True, so a late run never sends a duplicate."""
+    repo = os.environ.get("GITHUB_REPOSITORY")
+    if not repo:
+        return True
+    try:
+        r = requests.get(f"https://api.github.com/repos/{repo}/issues", timeout=20,
+                         params={"state": "all", "since": f"{today}T00:00:00Z", "per_page": 100},
+                         headers={"Authorization": "Bearer " + os.environ["GITHUB_TOKEN"], "Accept": "application/vnd.github+json"})
+        if r.status_code != 200:
+            return True
+        return any(it.get("title", "").startswith("רוג׳ר התחיל") and it.get("created_at", "")[:10] == datetime.now(timezone.utc).strftime("%Y-%m-%d") for it in r.json())
+    except Exception:
+        return True
 
 
 def run_follow():
