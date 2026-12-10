@@ -589,5 +589,5 @@ bot,num,ticker,entry_time,entry,stop,target,result_pct,exit,taken
 267 C_FIB618,267,VRA,15:25,6.28,6.01,6.82,-0.84,close,0
 273 M3_HL_AD_VWAP,273,VRA,15:25,6.28,6.01,6.82,-0.84,close,0
 302 D_OR_MID_HL_UPVOL_VWAP,302,VRA,15:25,6.28,6.01,6.82,-0.84,close,0
-238 B_HA_TREND_RIDE,238,ZH,15:25,3.12,3.09,,-0.04,own_exit,0
+238 B_HA_TREND_RIDE,238,ZH,15:25,3.12,3.09,,-0.2,own_exit,0
 228 A_ROUND_RECLAIM,228,VNDA,15:30,5.54,5.4897,5.6406,1.62,target,0
