@@ -1,1 +1,4 @@
 bot,num,ticker,entry_time,entry,stop,target,result_pct,exit,taken
+186 C_ENGULF,186,JBLU,09:55,3.47,3.4101,3.5898,-0.34,open,1
+206 C_ENGULF_EARLY,206,JBLU,09:55,3.47,3.4101,3.5898,-0.34,open,1
+207 C_ANY_BULL_R10,207,JBLU,09:55,3.47,3.123,4.164,-0.34,open,1
