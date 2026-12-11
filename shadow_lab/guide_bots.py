@@ -20,6 +20,7 @@ def load(f):
     if LIVE: b = b[b.index + pd.Timedelta(minutes=5) <= pd.Timestamp(os.path.getmtime(f), unit="s", tz="UTC")]  # 12-11 A8: a candle still open when the file was fetched is partial
     return b[b.index.strftime("%Y-%m-%d") == day]
 SIG, BARS = {}, {}
+TIE = {}  # 12-11: same-bar tie scores exported by batch modules (TIE attribute), see run_family
 def run_family(sigfn, TABLE, maxday, tr_name, bd_name):
     rows = []
     for f in sorted(glob.glob(os.path.join(W, "bars", "*.csv"))):
@@ -42,7 +43,11 @@ def run_family(sigfn, TABLE, maxday, tr_name, bd_name):
             if ex_ == "close" and not done: ex_ = "open"
             rows.append({"bot": f"{bot} {TABLE[bot][0]}", "num": bot, "ticker": tk, "entry_time": te, "entry": round(e, 6), "stop": round(st, 6),
                          "target": round(tg, 6) if tg == tg else "", "result_pct": round((ret - FEE) * 100, 2), "exit": ex_})
-    Tr = pd.DataFrame(rows, columns=["bot", "num", "ticker", "entry_time", "entry", "stop", "target", "result_pct", "exit"]).sort_values(["entry_time", "ticker"])
+    Tr = pd.DataFrame(rows, columns=["bot", "num", "ticker", "entry_time", "entry", "stop", "target", "result_pct", "exit"])
+    # 12-11 (bots 415/416, Hans): a module may export TIE {(bot, ticker): score}; same-bar ties go to the higher score first, then A-Z as before
+    # (every other bot has score 0 -> order unchanged)
+    Tr["_tie"] = [-float(TIE.get((int(n), t), 0.0)) for n, t in zip(Tr.num, Tr.ticker)] if len(Tr) else []
+    Tr = Tr.sort_values(["entry_time", "_tie", "ticker"]).drop(columns="_tie")
     Tr["taken"] = (Tr.groupby("bot").cumcount() < Tr.num.map(maxday)).astype(int) if len(Tr) else []
     Tr.to_csv(os.path.join(W, tr_name), index=False)
     board = []
@@ -69,6 +74,7 @@ for _p in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__
     except Exception as ex: print("BATCH IMPORT FAILED", os.path.basename(_p), ex)  # one broken batch never stops the others
 if _mods:
     _BT = {k: v for m in _mods for k, v in m.BOTS.items()}
+    _TIEM = [m.TIE for m in _mods if isinstance(getattr(m, "TIE", None), dict)]
     # 12-10 batch H 364-413 (Hans): modules whose signals() takes ctx get ctx = {'news': [(published_utc, first_seen_utc)], 'float': float_best}.
     # news from news_log.csv of this day + the previous day dir (24h window); the module itself counts an item only once first_seen <= bar end.
     import inspect as _insp
@@ -95,6 +101,11 @@ if _mods:
             except Exception as ex: print("skip", m.__name__, tk, ex)
         return out
     BATCH_CAP = {n: 1 for n in list(range(346, 354)) + list(range(359, 364))}  # 12-09 Hans: batches F 346-353 + G 359-363 official board = max 1/day (others 2)
+    _bsig0 = _bsig
+    def _bsig(tk, b, pc, av, now):
+        out = _bsig0(tk, b, pc, av, now)
+        for _d in _TIEM: TIE.update(_d)
+        return out
     run_family(_bsig, _BT, lambda n: BATCH_CAP.get(int(n), 2), "batch_trades.csv", "batch_board.csv")
 
 # TUNED PERSONAL CLONES 334+ (user 12-08 20:14Z; Hans spec shadow/specs/tuned_clones_334.md, csv md5 2fc44c01): base signal unchanged,
