@@ -124,3 +124,5 @@ first_seen_utc,symbol,name,market,reason,halt_date,halt_time,pause_price,resume_
 2026-12-11T16:42:22Z,YSXT,"YSX Tech. Co., Ltd",NASDAQ,LUDP,12/11/2026,11:38:58.920,,12/11/2026,11:38:58,
 2026-12-11T16:42:22Z,AMTD,"AMTD IDEA Group American Depositary Shares, each representing three hundred sixty (360) Class A Ordinary Shares",NYSE,M,12/11/2026,11:37:44.370,,,,
 2026-12-11T16:42:22Z,YSXT,"YSX Tech. Co., Ltd",NASDAQ,LUDP,12/11/2026,11:27:53.176,,12/11/2026,11:27:53,11:37:53
+2026-12-11T16:47:26Z,YSXT,"YSX Tech. Co., Ltd",NASDAQ,LUDP,12/11/2026,11:38:58.920,,12/11/2026,11:38:58,11:43:58
+2026-12-11T16:47:26Z,AMTD,"AMTD IDEA Group American Depositary Shares, each representing three hundred sixty (360) Class A Ordinary Shares",NYSE,M,12/11/2026,11:37:44.370,,12/11/2026,11:42:44,11:42:44
