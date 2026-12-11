@@ -19,8 +19,18 @@ import pandas as pd
 # USER 12-10 18:52Z (decision card): lab emails PAUSED from 12-11 until a bot passes James's profit standard (research/james_profit_standard_1210.md).
 # USER 12-10 18:53Z: if the simulator is approved overnight, 12-11 emails come from the sim's audited top 4 (SIM_TEST=True, marked as a simulator test).
 # 12-10 22:34Z coordinator (user 18:53Z rule): sim2 approved (committee 5), audit-stamped stage-7 top 4 = 66, 173, 297, 245 -> 12-11 emails, marked simulator test.
-BOTS = ["66", "173", "297", "245"]
-SIM_TEST = True
+# 12-11 20:19Z USER (coordinator relay): from Mon 12-14 follow the LIVE top 5 (verified live rows 12-01..10 + 12-11 first-logged TAKEN closed,
+# real_ret_abs, >=5 trades): 45 DIPCH+2ND (+6.82 n6), 50 DIPCH+GAP10 (+5.98 n5), 143 DIPCH_NO_OFFERING (+5.64 n6), 90 HOT_HAND (same trades as 143),
+# 140 PM_DIP_X_FIT (+5.45 n5, rests on one trade). Small sample, NOT proven (James's standard: 30 trades). One email per ticker names every bot.
+BOTS = ["45", "50", "143", "90", "140"]
+SIM_TEST = False
+LIVE_TOP = True  # label: "live top 5, small sample"
+FROM_ET = ""   # "HH:MM": a mid-session bot switch emails only signals with entry_time >= this (no catch-up flood of the new bots' earlier trades)
+import math
+def tick(x): return 0.01 if x >= 1 else 0.0001  # US tick: $1+ = 1 cent, below $1 = 0.0001 (audit 12-11: Blink rejects/rounds off-grid levels)
+def stop_up(x): q = tick(x); return round(math.ceil(round(x / q, 6)) * q, 4)    # stop rounded UP (tighter, never looser than the bot)
+def tgt_down(x): q = tick(x); return round(math.floor(round(x / q, 6)) * q, 4)  # target rounded DOWN
+def px(x): q = tick(x); return f"{round(round(x / q) * q, 4):.2f}" if q == 0.01 else f"{round(round(x / q) * q, 4):.4f}"
 D = sys.argv[1].rstrip("/"); now = datetime.now(ZoneInfo("America/New_York"))
 hm = int(os.environ.get("TOPMAIL_TEST_HM", now.hour * 60 + now.minute))
 if not BOTS: sys.exit(0)  # paused (user 12-10 18:52Z)
@@ -32,6 +42,7 @@ t["num"] = t.bot.astype(str).str.extract(r"^(\d+)")[0]
 t = t[t.num.isin(BOTS) & (t.taken == 1) & (t.get("side", "L") != "S")].copy()
 mins = lambda s: int(s[:2]) * 60 + int(s[3:5])
 t = t[t.entry_time.astype(str).map(mins) + 2 <= hm]
+if FROM_ET: t = t[t.entry_time.astype(str).map(mins) >= mins(FROM_ET)]
 t = t[t.exit.astype(str) == "open"]  # a trade that already hit its stop/target is not sent (it is over)
 def bars_fetched_min(tk):  # ET minute when this ticker's bars were last fetched: the signal bar must have been final then
     f = os.path.join(D, "strat_live", "bars", tk + ".csv")
@@ -76,21 +87,26 @@ for tk, g in t.groupby("ticker", sort=False):
                 if not old: f.write("date,time_et,ticker,reason,bots,detail\n")
                 f.write(f"{nowts:%Y-%m-%d},{nowts:%H:%M},{tk},{rs},{'+'.join(sorted(set(g.num)))},\"{why}\"\n")
         print("top mail SKIP_THIN", tk, why); continue
-    g = g.sort_values("num"); e = float(g.entry.iloc[0]); et = str(g.entry_time.iloc[0])
+    g = g.sort_values("num", key=lambda s: s.astype(int)); e = float(g.entry.iloc[0]); et = str(g.entry_time.iloc[0])
     late = hm - mins(et) > 20; cur = last_price(tk)  # 12-10 audit (XHG halt): always check the price at send time
     jump = cur is not None and cur > e * 1.03
     g = g.drop_duplicates("num"); ns = list(g.num); nums = "+".join(ns) if len(ns) <= 6 else "+".join(ns[:6]) + f" ועוד {len(ns) - 6}"
-    title = f"🧪 בוט {nums} (לא רוג׳ר): קנה {tk} בסביבות ${e:.4f}" + (" | מאוחר" if late else "") + (" | המחיר קפץ" if jump else "") + (" (מבחן סימולטור)" if SIM_TEST else " (תרגול)")
+    title = f"🧪 בוט {nums} (לא רוג׳ר): קנה {tk} בסביבות ${px(e)}" + (" | מאוחר" if late else "") + (" | המחיר קפץ" if jump else "") + (" (מבחן סימולטור)" if SIM_TEST else " (5 המובילים בלייב, מדגם קטן)" if LIVE_TOP else " (תרגול)")
     il = lambda hhmm: f"{(mins(hhmm) + 7 * 60) // 60:02d}:{(mins(hhmm) + 7 * 60) % 60:02d}"  # NY -> Israel (+7h in December)
     head = (f"בוטי מעבדה {'+'.join(ns)}: מבחן סימולטור (4 המובילים בסימולטור), לא בוט מוכח, לא רוג׳ר." if SIM_TEST else
+            f"בוטי מעבדה {'+'.join(ns)}: מ-5 המובילים במסחר החי, מדגם קטן (3-9 עסקאות), לא בוט מוכח, לא רוג׳ר." if LIVE_TOP else
             f"בוטי מעבדה {'+'.join(ns)}, לא רוג׳ר. תרגול בלבד, לא מוכח.")
-    lines = [head, "", f"מניה: {tk}", f"כניסה של הבוט: ${e:.4f} (נר {et} ניו יורק = {il(et)} ישראל)", "סכום: 50% מה-$100 = $50"]
-    if jump: lines.append(f"⚠️ המחיר כבר קפץ: עכשיו ${cur:.4f}, יותר מ-3% מעל הכניסה (אולי עצירת מסחר). עדיף לדלג.")
-    if late and not jump: lines.append(f"⚠️ מאוחר: האות היה ב-{et} ניו יורק. מחיר אחרון: " + (f"${cur:.4f}" if cur else "לא ידוע") + ". אם המחיר רחוק מהכניסה, עדיף לדלג.")
+    lines = [head, "", f"מניה: {tk}", f"כניסה של הבוט: ${px(e)} (נר {et} ניו יורק = {il(et)} ישראל)", "סכום: 50% מה-$100 = $50"]
+    if jump: lines.append(f"⚠️ המחיר כבר קפץ: עכשיו ${px(cur)}, יותר מ-3% מעל הכניסה (אולי עצירת מסחר). עדיף לדלג.")
+    if late and not jump: lines.append(f"⚠️ מאוחר: האות היה ב-{et} ניו יורק. מחיר אחרון: " + (f"${px(cur)}" if cur else "לא ידוע") + ". אם המחיר רחוק מהכניסה, עדיף לדלג.")
+    lev = []
     for x in g.itertuples():
-        tg = f"${float(x.target):.4f} ({(float(x.target) / e - 1) * 100:+.0f}%)" if str(x.target) not in ("", "nan") else "אין, למכור לפני הסגירה"
         xe = float(x.entry); e = xe  # each bot's own entry (bots can enter the same ticker at different bars/prices)
-        lines.append(f"• {x.bot}: כניסה ${xe:.4f} ({x.entry_time}) | סטופ ${float(x.stop):.4f} ({(float(x.stop) / e - 1) * 100:+.0f}%) | יעד {tg}")
+        s_em = stop_up(float(x.stop)); g_em = tgt_down(float(x.target)) if str(x.target) not in ("", "nan") else None
+        tg = f"${px(g_em)} ({(g_em / e - 1) * 100:+.0f}%)" if g_em is not None else "אין, למכור לפני הסגירה"
+        lines.append(f"• {x.bot}: כניסה ${px(xe)} ({x.entry_time}) | סטופ ${px(s_em)} ({(s_em / e - 1) * 100:+.0f}%) | יעד {tg}")
+        lev.append({"date": now.strftime("%Y-%m-%d"), "sent_et": f"{hm // 60:02d}:{hm % 60:02d}", "ticker": tk, "num": x.num, "bot": x.bot, "entry_time": x.entry_time,
+                    "entry": xe, "stop": x.stop, "target": x.target, "email_entry": px(xe), "email_stop": px(s_em), "email_target": "" if g_em is None else px(g_em)})
     small = [x.bot for x in g.itertuples() if str(x.target) not in ("", "nan") and float(x.target) / float(x.entry) - 1 < 0.04]
     lines += ["אם לא נגע בסטופ או ביעד: למכור לפני הסגירה (15:55 ניו יורק = 22:55 ישראל)."]
     if small: lines.append("⚠️ היעד קטן מעמלות Blink (בערך 3.5% הלוך-חזור על $50 אחרי 10 הפקודות החינמיות): גם אם היעד יגיע, העסקה תפסיד.")
@@ -108,3 +124,5 @@ for tk, g in t.groupby("ticker", sort=False):
     print("top mail", tk, nums, r.stdout)
     if r.stdout.strip() == "204":
         with open(sp, "a") as f: f.write(tk + "\n")
+        LV = os.path.join(D, "top_sent_levels.csv")  # 12-11 audit: exact emailed levels per bot (emailed=1 rows; email_stop/target as the user saw them)
+        pd.DataFrame(lev).to_csv(LV, mode="a", header=not os.path.exists(LV), index=False)
