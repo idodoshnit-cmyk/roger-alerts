@@ -1,0 +1,5 @@
+check_et,item,status,detail
+2026-12-11T09:37,board_unknown_bots,OK,[]
+2026-12-11T09:37,roger_shadow_live(heartbeat),OK,2 min
+2026-12-11T09:37,collector(quotes.csv),OK,0 min
+2026-12-11T09:37,bars_files,OK,94
