@@ -128,3 +128,4 @@ first_seen_utc,symbol,name,market,reason,halt_date,halt_time,pause_price,resume_
 2026-12-11T16:47:26Z,AMTD,"AMTD IDEA Group American Depositary Shares, each representing three hundred sixty (360) Class A Ordinary Shares",NYSE,M,12/11/2026,11:37:44.370,,12/11/2026,11:42:44,11:42:44
 2026-12-11T16:52:30Z,YSXT,"YSX Tech. Co., Ltd",NASDAQ,LUDP,12/11/2026,11:50:54.900,,12/11/2026,11:50:54,
 2026-12-11T16:57:34Z,YSXT,"YSX Tech. Co., Ltd",NASDAQ,LUDP,12/11/2026,11:50:54.900,,12/11/2026,11:50:54,11:55:54
+2026-12-11T17:17:50Z,JG,Aurora Mobile Limited ADS,NASDAQ,LUDP,12/11/2026,12:14:58.820,,12/11/2026,12:14:58,
