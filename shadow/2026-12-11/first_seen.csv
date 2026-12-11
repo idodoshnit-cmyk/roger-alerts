@@ -747,3 +747,14 @@ candle|207|YSXT|11:00,11:07,open
 batch|247|AARD|10:40,11:07,stop
 batch|288|SFIX|11:00,11:07,open
 batch|318|SFIX|11:00,11:07,open
+combo|97|ULCC|11:05,11:12,open
+guide|146|CAL|11:05,11:12,open
+guide|175|CAL|11:05,11:12,open
+guide|175|NX|11:05,11:12,open
+guide|175|ULCC|11:05,11:12,stop
+guide|157|VLRS|11:05,11:12,open
+candle|207|ARTV|11:05,11:12,open
+batch|292|VLRS|11:00,11:12,open
+batch|296|SFIX|11:05,11:12,stop
+batch|215|YSXT|11:05,11:12,open
+batch|216|YSXT|11:05,11:12,open
