@@ -1,0 +1,6 @@
+date,family,num,bot,n_cap,wins_cap,avg_pct_cap,sum_pct_cap,n_all,wins_all,avg_pct_all,sum_pct_all,n_cap_live,wins_cap_live,avg_pct_cap_live,sum_pct_cap_live
+2026-12-11,strat,33,33 ORB5,0,0,,,2,0,-10.2,-20.4,0,0,,
+2026-12-11,combo,123,123 ORB5_X_FIT,0,0,,,2,0,-7.2,-14.4,0,0,,
+2026-12-11,combo,135,135 ORB5_X_WIDE,0,0,,,1,0,-12.2,-12.2,0,0,,
+2026-12-11,batch,209,209 A_PMH_RETEST,1,0,-1.07,-1.07,1,0,-1.07,-1.07,0,0,,
+2026-12-11,batch,228,228 A_ROUND_RECLAIM,1,0,-1.39,-1.39,1,0,-1.39,-1.39,0,0,,
