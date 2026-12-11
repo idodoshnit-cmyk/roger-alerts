@@ -1,13 +1,13 @@
 date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
-2026-12-11,B33 ORB5,own,own,0,2,1,50.0,-0.97,-1.94,9,2,AAL CABO
-2026-12-11,B34 ORB15,own,own,0,0,0,,,0.0,0,0,
+2026-12-11,B33 ORB5,own,own,0,2,0,0.0,-5.22,-10.44,11,1,AAL CABO
+2026-12-11,B34 ORB15,own,own,0,2,2,100.0,0.59,1.18,2,2,SFIX TRLV
 2026-12-11,B35 ORB30,own,own,0,0,0,,,0.0,0,0,
 2026-12-11,B36 GAPGO,own,own,0,0,0,,,0.0,0,0,
 2026-12-11,B37 MICRO,own,own,0,0,0,,,0.0,0,0,
 2026-12-11,B38 VWAPPB,own,own,0,0,0,,,0.0,0,0,
 2026-12-11,B39 SHANNON,own,own,0,0,0,,,0.0,0,0,
 2026-12-11,B40 FLAG,own,own,0,0,0,,,0.0,0,0,
-2026-12-11,B41 R2G,own,own,0,1,0,0.0,-0.31,-0.31,1,1,TRLV
-2026-12-11,B42 FIRSTPB,own,own,0,1,1,100.0,0.18,0.18,1,1,TRLV
+2026-12-11,B41 R2G,own,own,0,1,1,100.0,1.42,1.42,1,1,TRLV
+2026-12-11,B42 FIRSTPB,own,own,0,2,2,100.0,1.095,2.19,2,2,TRLV VLRS
 2026-12-11,B43 ELEPHANT,own,own,0,0,0,,,0.0,0,0,
 2026-12-11,B44 DIPCH,own,own,0,0,0,,,0.0,0,0,

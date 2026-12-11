@@ -1,1 +1,4 @@
 bot,num,ticker,entry_time,entry,stop,target,result_pct,exit,taken
+165 SMB_OPENDRIVE,165,LI,09:35,11.62,11.29,12.28,-0.89,open,1
+165 SMB_OPENDRIVE,165,VLRS,09:35,8.52,8.05,9.460001,-0.08,open,0
+154 QULLA_EP_ORB,154,CAL,09:40,9.565,9.235,,-3.65,stop,1
