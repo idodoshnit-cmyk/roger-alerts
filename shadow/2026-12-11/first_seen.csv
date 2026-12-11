@@ -1409,3 +1409,13 @@ guide|180|SFIX|13:45,13:52,stop
 candle|207|NXL|13:45,13:52,open
 batch|286|NX|13:40,13:52,open
 batch|320|NX|13:40,13:52,open
+guide|169|QNTM|13:50,13:57,open
+guide|179|QNTM|13:50,13:57,stop
+batch|236|QNTM|13:40,13:57,open
+batch|250|GNLN|13:50,13:57,open
+batch|323|MITK|13:50,13:57,open
+batch|242|QNTM|13:50,13:57,stop
+batch|263|QNTM|13:50,13:57,stop
+batch|365|QNTM|13:50,13:57,open
+batch|366|QNTM|13:50,13:57,open
+batch|372|QNTM|13:50,13:57,open
