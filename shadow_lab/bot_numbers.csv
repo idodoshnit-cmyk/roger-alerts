@@ -430,3 +430,7 @@ num,code,name_he
 432,B432 S_SB_EXHAUSTION_HAMMER,סקיל Stockbee: פטיש מיצוי (צל בלבד)
 433,B433 S_TM_EXITMGR_MODERATE,סקיל exit-manager: סטופ 3% יעד 6% (צל בלבד)
 434,B434 S_TM_EXITMGR_AGGRESSIVE,סקיל exit-manager: סטופ 5% יעד 10% (צל בלבד)
+417,B417 A_VWAP_RECLAIM,"סקיל: חזרה מעל VWAP אחרי 3 נרות מתחת, יעד 1.5R (צל בלבד)"
+418,B418 A_GAP_GO,"סקיל: גאפ 2%+ שלא נסגר, פריצת הנר הראשון, יעד 1.5R (צל בלבד)"
+419,B419 B_RED_TO_GREEN,"סקיל: מאדום לירוק מעל הסגירה של אתמול, יעד 2R (צל בלבד)"
+420,B420 B_HOD_BREAK,"סקיל: פריצת שיא יומי מבסיס צפוף, יעד 2R (צל בלבד)"

@@ -11,3 +11,4 @@ num_from,num_to,live_from,note
 414,414,2026-12-11,bot 414 ROGER_LOWBUY_UNDERVWAP (board family, Hans 12-10) added after the 12-10 close
 415,416,2026-12-14,bots 415-416 day-trader-skill ORB (Hans 12-11, spec sim2/dts/SPEC_DTS.md) added after the 12-11 close
 421,434,2026-12-14,batch S skill bots 421-434 (popular Claude trading skills, user 12-11 evening) added after the 12-11 close
+417,420,2026-12-14,bots 417-420 skills4 (Hans 12-11, spec sim2/skills4/SPEC_SKILLS4.md; user 21:36Z all lab bots live) added after the 12-11 close
