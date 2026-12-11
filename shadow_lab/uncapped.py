@@ -165,7 +165,8 @@ A["real_ret_abs_frozen"] = [round(x[2] * 100, 2) if x[2] == x[2] else _np.nan fo
 A["halt"] = [x[4] for x in _F]
 # ---- 12-11 post-close (coordinator OKs 13:49Z / 14:52Z, audit 15:25Z / 17:35Z / 18:35Z): NEW columns only, every old column unchanged ----
 # known_time = when the signal could be known: entry_time when the entry equals the entry bar's open or the previous bar's close (at-open /
-# on-close entries), else entry_time + 5 (stop-type breakout, known at the bar's end). real_entry_k = open of the first 5m bar starting
+# on-close entries), else entry_time + 5 (stop-type breakout, known at the bar's end); from 12-10 (decision_log) no earlier than the row's first
+# log minute (James 12-11: Friday ranking metric = real_ret_abs_k); levels = frozen first-NEW levels when logged (audit 12-11). real_entry_k = open of the first 5m bar starting
 # >= known_time + 10; real_ret_abs_k / real_exit_abs_k = the bot's absolute stop/target walked from there (stop_already/target_already = no trade).
 _VAN = []
 def _known(r):
@@ -177,7 +178,11 @@ def _known(r):
         i = T5.index(r.entry_time); e0 = float(r.entry); o = b.Open.values; c = b.Close.values
         tol = 6e-7 + 1e-9 * e0  # trade files keep 6 decimals
         at = abs(e0 - float(o[i])) <= tol or (i > 0 and abs(e0 - float(c[i - 1])) <= tol)
-        m = _mins(r.entry_time) + (0 if at else 5); return f"{m // 60:02d}:{m % 60:02d}"
+        m = _mins(r.entry_time) + (0 if at else 5)
+        fl = str(getattr(r, "first_logged_et", "") or "")  # James 12-11: knowable = bar end or first log, whichever is later
+        if len(fl) >= 5 and fl[:2].isdigit():
+            h_, mi_, se_ = (int(x) for x in (fl + ":00")[:8].split(":")); m = max(m, h_ * 60 + mi_ + (1 if se_ else 0))
+        return f"{m // 60:02d}:{m % 60:02d}"
     except Exception: return ""
 def _real_k(r, kt):
     try:
@@ -188,7 +193,11 @@ def _real_k(r, kt):
         idx = [i for i, t in enumerate(T5) if _mins(t) >= tmin]
         if not idx or T5[idx[0]] > "15:50": return (_np.nan, _np.nan, "none")
         i = idx[0]; o, h, l, c = (b[k].values for k in ("Open", "High", "Low", "Close")); e = float(o[i]); n = len([t for t in T5 if t <= "15:50"])
-        sa = float(r.stop) if str(r.stop) not in ("", "nan") else -1.0; ga = float(r.target) if str(r.target) not in ("", "nan") else _np.inf
+        # audit 12-11 (a): levels = the FROZEN first-NEW levels when the row was logged (what the user could act on), else the row's own
+        S0, G0 = r.stop, r.target
+        sf = getattr(r, "stop_frozen", _np.nan)
+        if str(sf) not in ("", "nan"): S0, G0 = sf, getattr(r, "target_frozen", _np.nan)
+        sa = float(S0) if str(S0) not in ("", "nan") else -1.0; ga = float(G0) if str(G0) not in ("", "nan") else _np.inf
         if e <= sa: return (e, _np.nan, "stop_already")
         if e >= ga: return (e, _np.nan, "target_already")
         ra, xa = _walk(o, h, l, c, T5, i, e, sa, ga, n); return (e, ra, xa)
@@ -198,7 +207,6 @@ def _add_k(X):
     X["known_time"] = kt; X["real_entry_k"] = [round(x[0], 6) if x[0] == x[0] else _np.nan for x in rk]
     X["real_ret_abs_k"] = [round(x[1] * 100, 2) if x[1] == x[1] else _np.nan for x in rk]; X["real_exit_abs_k"] = [x[2] for x in rk]
 try:
-    _add_k(A)
     # first_logged_et / first_status = the first NEW row of decision_log (the audit's frozen "taken"); live_univ = the ticker was in_universe in
     # scan_log no later than entry_time + 15 min; live_at_log = first logged <= entry_time + 15 and live_univ and the bot was live that day.
     # cap_taken_first = the bot's daily cap replayed in LOGGING order over live_at_log rows only (backfill / late rows never take a slot);
@@ -258,6 +266,7 @@ try:
         for src, X in (("A", A), ("V", _VAN[0] if _VAN else None)):
             if X is None: continue
             g = R0[R0.src == src]; X.loc[g.ix.values, "live_at_log"] = g.lal.values; X.loc[g.ix.values, "cap_taken_first"] = g.ctf.values
+    _add_k(A)  # after first_logged_et (knowable = max(bar end, first log)); vanished rows got theirs above
     # emailed = this bot+ticker+entry was in a sent lab email (top_sent_levels.csv, written by top_mail from 12-14); email levels as sent,
     # real_ret_abs_email = the emailed (tick-rounded) stop/target walked from real_entry. 12-10/11 emails: back-filled from the GitHub issues.
     A["emailed"] = 0; A["email_stop"] = _np.nan; A["email_target"] = _np.nan; A["real_ret_abs_email"] = _np.nan
