@@ -1,0 +1,5 @@
+date,ticker,email_et,email_price,issue,market_entry,market_slip_pct,market_result_pct,market_exit,market_exit_et,fill_filled,fill_fill_et,fill_result_pct,fill_exit,fill_exit_et,strict_filled,strict_fill_et,strict_result_pct,strict_exit,strict_exit_et,email_stop,email_tp,market_abs_result_pct,market_abs_exit,market_abs_exit_et,error
+2026-12-11,SKIL,09:50:05,1.99,440,1.985,-0.25,-10.2,stop,12:21,True,09:51,-10.2,stop,12:21,True,09:52,-10.2,stop,12:21,1.79,2.38,-10.02,stop,12:21,
+2026-12-11,VLRS,09:55:05,8.56,441,8.585,0.29,-0.32,close,15:58,True,09:59,-0.02,close,15:58,False,,,,,7.71,10.28,-0.61,close,15:55,
+2026-12-11,HOFT,14:05:06,12.23,451,12.235,0.04,1.35,close,15:59,True,14:18,1.39,close,15:59,False,,,,,11.01,14.68,1.88,close,15:55,
+2026-12-11,XTLB,14:30:05,1.73,452,1.72,-0.58,8.81,close,15:59,True,14:31,8.18,close,15:59,True,14:31,8.18,close,15:59,1.55,2.07,-1.96,close,15:55,
