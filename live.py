@@ -26,6 +26,7 @@ import argparse
 import csv
 import json
 import os
+import math
 import re
 import smtplib
 import sys
@@ -197,8 +198,8 @@ def why_he(trig, p, stop, ans=None, fixed=False):
         lines.append(f"• מתחילת היום נסחרו פי {f['vol_ratio']:.1f} מהמניות שנסחרות ביום רגיל שלה.")
     if f.get("change_from_open") is not None:
         lines.append(f"• הכניסה {f['change_from_open']:+.1%} ממחיר הפתיחה" + (f", {f['vwap_dist']:+.1%} מהממוצע של היום (VWAP)." if f.get("vwap_dist") is not None else "."))
-    lines.append(f"• הסטופ ב-{money(stop)}, {(e - stop) / e:.0%} מתחת לכניסה (סטופ קבוע של 10%, כמו בבדיקות של ג׳יימס)." if fixed
-                 else f"• הסטופ ב-{money(stop)}, {(e - stop) / e:.1%} מתחת לכניסה: שם התבנית נשברת.")
+    lines.append(f"• הסטופ ב-{money_stop(stop)}, {(e - stop) / e:.0%} מתחת לכניסה (סטופ קבוע של 10%, כמו בבדיקות של ג׳יימס)." if fixed
+                 else f"• הסטופ ב-{money_stop(stop)}, {(e - stop) / e:.1%} מתחת לכניסה: שם התבנית נשברת.")
     ex = (ans or {}).get("explain") or ""
     if " למה: " in ex:                      # what Roger saw in the last candles (buyers' share of volume, VWAP, ema9)
         facts = [x for x in ex.split(" למה: ", 1)[1].split(" סטופ ")[0].rstrip(".").split("; ") if not x.startswith("קפצה")]
@@ -553,6 +554,20 @@ def money(x):
     return f"{x:.2f}$" if x >= 1 else f"{x:.4f}$"
 
 
+# 12-11 audit + coordinator OK (display only): levels shown in emails are on the US tick grid ($1+ = 0.01, below $1 = 0.0001) so Blink
+# accepts them as typed. Stop rounded UP (never looser than James's stop), take-profit rounded DOWN. Internal tracking is unchanged.
+def _tick(x):
+    return 0.01 if x >= 1 else 0.0001
+
+
+def money_stop(x):
+    q = _tick(x); return money(math.ceil(round(x / q, 6)) * q)
+
+
+def money_tgt(x):
+    q = _tick(x); return money(math.floor(round(x / q, 6)) * q)
+
+
 def log_row(name, row):
     os.makedirs(LOG, exist_ok=True)
     path = os.path.join(LOG, name)
@@ -791,7 +806,7 @@ class Session:
         extra = cap_off and not self.watch and n > MAX_TRADES     # would have been cut by the old 2-a-day cap
         valid = now + FRESH
         far = trig["last"] > trig["entry"] + 0.5 * risk
-        subject = f"🟢 קנייה {ticker} ב-{money(trig['entry'])} | טייק פרופיט {money(target) if target else 'נגרר'} | סטופ {money(stop)}"
+        subject = f"🟢 קנייה {ticker} ב-{money(trig['entry'])} | טייק פרופיט {money_tgt(target) if target else 'נגרר'} | סטופ {money_stop(stop)}"
         if score10(ans["p"]):
             subject += f" | ציון {score10(ans['p'])}/10"
         if extra:
@@ -804,9 +819,9 @@ class Session:
             f"קנייה:        {money(trig['entry'])}" + (f"  (מחיר השוק ב-{priced})" if priced else ""),
             f"כמות:         {shares} מניות  ·  סכום {cost:.2f}$" if shares else
             "כמות:         0 (הסיכון למניה גדול מ-1% מהחשבון, לא נכנסים)",
-            f"טייק פרופיט:  {money(target)}{tp_pct}" if target else f"טייק פרופיט:  בלי יעד קבוע ({how})",
-            f"סטופ לוס:     {money(stop)}",
-            (lambda st, part: f"שלב 2:        טייק פרופיט אחד: כשהמחיר מגיע ל-{money(trig['entry'] * (1 + st))} (+{st:.0%}) תקבל מייל: לבטל את הסטופ ולמכור הכול. אחרת למכור לפני הסגירה" if part >= 1 else f"שלב 2:        ב-{money(trig['entry'] * (1 + st))} (+{st:.0%}) למכור {PART_HE[part]} ולהזיז את הסטופ ל-{money(trig['entry'])}. את השאר למכור ב-{money(trig['entry'] * 1.15)} (+15%)")(*BLINK_PLANS[plan]) if plan in BLINK_PLANS else "",
+            f"טייק פרופיט:  {money_tgt(target)}{tp_pct}" if target else f"טייק פרופיט:  בלי יעד קבוע ({how})",
+            f"סטופ לוס:     {money_stop(stop)}",
+            (lambda st, part: f"שלב 2:        טייק פרופיט אחד: כשהמחיר מגיע ל-{money_tgt(trig['entry'] * (1 + st))} (+{st:.0%}) תקבל מייל: לבטל את הסטופ ולמכור הכול. אחרת למכור לפני הסגירה" if part >= 1 else f"שלב 2:        ב-{money(trig['entry'] * (1 + st))} (+{st:.0%}) למכור {PART_HE[part]} ולהזיז את הסטופ ל-{money(trig['entry'])}. את השאר למכור ב-{money(trig['entry'] * 1.15)} (+15%)")(*BLINK_PLANS[plan]) if plan in BLINK_PLANS else "",
             f"סיכון: {shares * risk:.2f}$  ·  רווח ביעד: {shares * (target - trig['entry']):.2f}$" if shares and target else "",
             f"בתוקף עד {il(valid)} שעון ישראל",
             "━━━━━━━━━━━━━━━━",
@@ -820,8 +835,8 @@ class Session:
             f"רוג׳ר: להיכנס ל-{ticker} (ביטחון {ans['p']:.0%}" + (f", ציון {score10(ans['p'])}/10)" if score10(ans['p']) else ")"),
             f"מערך: {NAMES_HE.get(trig['setup'], trig['setup'])}",
             f"כניסה: {money(trig['entry'])}   מחיר אחרון: {money(trig['last'])}",
-            f"סטופ (ג׳יימס): {money(stop)}",
-            f"יעד: {money(target) if target else 'אין'} ({how})",
+            f"סטופ (ג׳יימס): {money_stop(stop)}",
+            f"יעד: {money_tgt(target) if target else 'אין'} ({how})",
             (f"כמות: חצי מהחשבון ({ACCOUNT * TRADE_SHARE:.0f}$): {shares} מניות" if plan in BLINK_PLANS else f"כמות לפי 1% סיכון מ-{ACCOUNT:.0f}$: {shares} מניות") if shares else
             f"הסיכון למניה ({money(risk)}) גדול מ-1% מהחשבון, אז לפי הכלל לא נכנסים בכסף אמיתי.",
             f"המחיר כבר ירד מתחת לכניסה. אפשר לשים פקודת קנייה בפריצה של {money(trig['entry'])}." if trig["last"] < trig["entry"] else "",
