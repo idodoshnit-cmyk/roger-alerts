@@ -3,7 +3,7 @@ date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
 2026-12-11,B147 RASCHKE_ANTI,own,own,0,0,0,,,0.0,0,0,
 2026-12-11,B148 RASCHKE_TURTLESOUP,own,own,0,0,0,,,0.0,0,0,
 2026-12-11,B149 CONNORS_RSI2,own,own,0,0,0,,,0.0,0,0,
-2026-12-11,B150 NISON_ENGULF,own,own,0,0,0,,,0.0,0,0,
+2026-12-11,B150 NISON_ENGULF,own,own,0,2,2,100.0,0.915,1.83,2,2,JDZG SUJA
 2026-12-11,B151 NISON_HAMMER,own,own,0,0,0,,,0.0,0,0,
 2026-12-11,B152 BROOKS_H2,own,own,0,0,0,,,0.0,0,0,
 2026-12-11,B153 BROOKS_BOPB,own,own,0,0,0,,,0.0,0,0,
@@ -18,7 +18,7 @@ date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
 2026-12-11,B162 AZIZ_BOTTOMREV,own,own,0,0,0,,,0.0,0,0,
 2026-12-11,B163 AZIZ_EMA9,own,own,0,0,0,,,0.0,0,0,
 2026-12-11,B164 BREITSTEIN_CAPIT,own,own,0,0,0,,,0.0,0,0,
-2026-12-11,B165 SMB_OPENDRIVE,own,own,0,1,0,0.0,-1.1,-1.1,2,1,LI
+2026-12-11,B165 SMB_OPENDRIVE,own,own,0,1,0,0.0,-1.39,-1.39,2,1,LI
 2026-12-11,B166 DARVAS_BOX,own,own,0,0,0,,,0.0,0,0,
 2026-12-11,B167 TURTLE_DONCHIAN,own,own,0,0,0,,,0.0,0,0,
 2026-12-11,B168 DEMARK_TD9,own,own,0,0,0,,,0.0,0,0,
@@ -36,4 +36,4 @@ date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
 2026-12-11,B180 GRIMES_PULLBACK,own,own,0,0,0,,,0.0,0,0,
 2026-12-11,B181 LWILLIAMS_PCTR,own,own,0,0,0,,,0.0,0,0,
 2026-12-11,B182 SMB_VWAP2SD,own,own,0,0,0,,,0.0,0,0,
-2026-12-11,B183 SYKES_SUPERNOVA_DIP,own,own,0,0,0,,,0.0,0,0,
+2026-12-11,B183 SYKES_SUPERNOVA_DIP,own,own,0,1,0,0.0,-8.11,-8.11,1,0,XHG
