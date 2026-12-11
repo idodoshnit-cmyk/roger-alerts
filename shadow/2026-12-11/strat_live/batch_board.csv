@@ -1,10 +1,10 @@
 date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
 2026-12-11,B209 A_PMH_RETEST,own,own,0,2,0,0.0,-4.485,-8.97,4,0,CABO JBLU
-2026-12-11,B210 A_PML_RECLAIM,own,own,0,2,1,50.0,0.285,0.57,3,1,MITK TRLV
-2026-12-11,B211 A_PM_MID_HOLD,own,own,0,2,1,50.0,6.515,13.03,3,2,SFIX VLRS
-2026-12-11,B212 A_GAP_FULLFILL_REV,own,own,0,2,0,0.0,-1.985,-3.97,2,2,MITK NX
+2026-12-11,B210 A_PML_RECLAIM,own,own,0,2,1,50.0,-0.645,-1.29,3,1,MITK TRLV
+2026-12-11,B211 A_PM_MID_HOLD,own,own,0,2,2,100.0,6.805,13.61,3,2,SFIX VLRS
+2026-12-11,B212 A_GAP_FULLFILL_REV,own,own,0,2,0,0.0,-1.87,-3.74,2,2,MITK NX
 2026-12-11,B213 A_OPEN_FLUSH_RECOVER,own,own,0,0,0,,,0.0,0,0,
-2026-12-11,B214 A_FIRSTBAR_INSIDE_BO,own,own,0,2,1,50.0,-1.115,-2.23,2,1,CAL TRLV
+2026-12-11,B214 A_FIRSTBAR_INSIDE_BO,own,own,0,2,1,50.0,-1.6,-3.2,2,1,CAL TRLV
 2026-12-11,B215 A_NR4_BO,own,own,0,0,0,,,0.0,0,0,
 2026-12-11,B216 A_NR7_BO,own,own,0,0,0,,,0.0,0,0,
 2026-12-11,B217 A_TRIPLE_INSIDE_BO,own,own,0,0,0,,,0.0,0,0,
@@ -18,7 +18,7 @@ date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
 2026-12-11,B225 A_DOUBLE_BOTTOM_W,own,own,0,0,0,,,0.0,0,0,
 2026-12-11,B226 A_INV_HEAD_SHOULDERS,own,own,0,0,0,,,0.0,0,0,
 2026-12-11,B227 A_CUP_HANDLE,own,own,0,0,0,,,0.0,0,0,
-2026-12-11,B228 A_ROUND_RECLAIM,own,own,0,2,0,0.0,-1.685,-3.37,4,0,AAL CAL
+2026-12-11,B228 A_ROUND_RECLAIM,own,own,0,2,0,0.0,-1.685,-3.37,8,0,AAL CAL
 2026-12-11,B229 A_ROUND_BREAK_VOL,own,own,0,0,0,,,0.0,0,0,
 2026-12-11,B230 A_PM_DIP_ABOVE_PC,own,own,0,0,0,,,0.0,0,0,
 2026-12-11,B231 A_STRONG_1500,own,own,0,0,0,,,0.0,0,0,
@@ -75,7 +75,7 @@ date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
 2026-12-11,B282 M4_PRICE5_EMA_VWAP_UPVOL,own,own,0,0,0,,,0.0,0,0,
 2026-12-11,B283 M2_GAPBREAKAWAY_HL,own,own,0,0,0,,,0.0,0,0,
 2026-12-11,B284 D_PMVOL_ORH_VWAP,own,own,0,0,0,,,0.0,0,0,
-2026-12-11,B285 D_FIRSTBAR_HAMMER_VWAP,own,own,0,2,0,0.0,-2.185,-4.37,4,1,AAL CAL
+2026-12-11,B285 D_FIRSTBAR_HAMMER_VWAP,own,own,0,2,0,0.0,-1.805,-3.61,5,1,AAL CAL
 2026-12-11,B286 D_PC_SUPPORT_HAMMER,own,own,0,0,0,,,0.0,0,0,
 2026-12-11,B287 D_VOLRANK1_GREEN_TOP,own,own,0,0,0,,,0.0,0,0,
 2026-12-11,B288 D_HOD_NEAR_TIGHT_UPVOL,own,own,0,0,0,,,0.0,0,0,
@@ -93,7 +93,7 @@ date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
 2026-12-11,B300 D_GAPBREAK_STREAK2_VOL,own,own,0,0,0,,,0.0,0,0,
 2026-12-11,B301 D_NEARHOD_RSI_PMVOL,own,own,0,0,0,,,0.0,0,0,
 2026-12-11,B302 D_OR_MID_HL_UPVOL_VWAP,own,own,0,0,0,,,0.0,0,0,
-2026-12-11,B303 D_STREAK3_NEWHOD_EARLY,own,own,0,0,0,,,0.0,0,0,
+2026-12-11,B303 D_STREAK3_NEWHOD_EARLY,own,own,0,1,0,0.0,-1.16,-1.16,1,1,TRLV
 2026-12-11,B304 D_PC_SUPPORT_OBV_LT2,own,own,0,0,0,,,0.0,0,0,
 2026-12-11,B305 D_FIRSTBAR_RED_RECLAIM_ORH,own,own,0,0,0,,,0.0,0,0,
 2026-12-11,B306 D_VOLRANK_HAMMER_LOD,own,own,0,0,0,,,0.0,0,0,
@@ -109,7 +109,7 @@ date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
 2026-12-11,B316 E_MOMO_NOCHASE_VOL,own,own,0,0,0,,,0.0,0,0,
 2026-12-11,B317 E_MOMO_NOCHASE_FLOW_EMA,own,own,0,0,0,,,0.0,0,0,
 2026-12-11,B318 E_MOMO_PC10_TIGHT_HOD,own,own,0,0,0,,,0.0,0,0,
-2026-12-11,B319 E_VOTE3,own,own,0,1,0,0.0,-0.52,-0.52,1,1,AAL
+2026-12-11,B319 E_VOTE3,own,own,0,1,1,100.0,0.25,0.25,1,1,AAL
 2026-12-11,B320 E_VOTE4,own,own,0,0,0,,,0.0,0,0,
 2026-12-11,B321 E_VOTE5,own,own,0,0,0,,,0.0,0,0,
 2026-12-11,B322 E_VOTE3_LT2,own,own,0,0,0,,,0.0,0,0,
@@ -147,7 +147,7 @@ date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
 2026-12-11,B371 H_DIPREV_L5+RECHECK5,own,own,0,0,0,,,0.0,0,0,
 2026-12-11,B372 H_DIPREV_M+BUYVOL+LOWFLOAT,own,own,0,0,0,,,0.0,0,0,
 2026-12-11,B373 H_DIPREV_L5+RECHECK5+LOWFLOAT,own,own,0,0,0,,,0.0,0,0,
-2026-12-11,B374 H_ORB15_M,own,own,0,0,0,,,0.0,0,0,
+2026-12-11,B374 H_ORB15_M,own,own,0,2,0,0.0,-0.68,-1.36,2,2,SFIX TRLV
 2026-12-11,B375 H_ORB15_M+BUYVOL,own,own,0,0,0,,,0.0,0,0,
 2026-12-11,B376 H_ORB15_M+BUYVOL+NEWS,own,own,0,0,0,,,0.0,0,0,
 2026-12-11,B377 H_ORB15_M+BUYVOL+NEWS60,own,own,0,0,0,,,0.0,0,0,
@@ -157,7 +157,7 @@ date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
 2026-12-11,B381 H_ORB15_L5+RECHECK5,own,own,0,0,0,,,0.0,0,0,
 2026-12-11,B382 H_ORB15_M+BUYVOL+LOWFLOAT,own,own,0,0,0,,,0.0,0,0,
 2026-12-11,B383 H_ORB15_L5+RECHECK5+LOWFLOAT,own,own,0,0,0,,,0.0,0,0,
-2026-12-11,B384 H_VWAPRECL_M,own,own,0,2,0,0.0,-5.435,-10.87,2,1,JDZG LI
+2026-12-11,B384 H_VWAPRECL_M,own,own,0,2,0,0.0,-5.52,-11.04,3,1,JDZG LI
 2026-12-11,B385 H_VWAPRECL_M+BUYVOL,own,own,0,0,0,,,0.0,0,0,
 2026-12-11,B386 H_VWAPRECL_M+BUYVOL+NEWS,own,own,0,0,0,,,0.0,0,0,
 2026-12-11,B387 H_VWAPRECL_M+BUYVOL+NEWS60,own,own,0,0,0,,,0.0,0,0,
@@ -177,7 +177,7 @@ date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
 2026-12-11,B401 H_FIRSTPB_L5+RECHECK5,own,own,0,0,0,,,0.0,0,0,
 2026-12-11,B402 H_FIRSTPB_M+BUYVOL+LOWFLOAT,own,own,0,0,0,,,0.0,0,0,
 2026-12-11,B403 H_FIRSTPB_L5+RECHECK5+LOWFLOAT,own,own,0,0,0,,,0.0,0,0,
-2026-12-11,B404 H_R2G_M,own,own,0,2,0,0.0,-7.565,-15.13,2,1,JDZG NX
+2026-12-11,B404 H_R2G_M,own,own,0,2,0,0.0,-6.54,-13.08,3,1,JDZG NX
 2026-12-11,B405 H_R2G_M+BUYVOL,own,own,0,0,0,,,0.0,0,0,
 2026-12-11,B406 H_R2G_M+BUYVOL+NEWS,own,own,0,0,0,,,0.0,0,0,
 2026-12-11,B407 H_R2G_M+BUYVOL+NEWS60,own,own,0,0,0,,,0.0,0,0,

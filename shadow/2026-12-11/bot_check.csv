@@ -56,3 +56,27 @@ check_et,item,status,detail
 2026-12-11T09:52,trades_guide,OK,2 taken; 
 2026-12-11T09:52,trades_batch,OK,19 taken; 
 2026-12-11T09:52,trades_committee,OK,5 taken; 
+2026-12-11T09:57,board_rows_strat,OK,12/12
+2026-12-11T09:57,board_rows_combo,OK,101/101
+2026-12-11T09:57,board_rows_guide,OK,38/38
+2026-12-11T09:57,board_rows_candle,OK,25/25
+2026-12-11T09:57,board_rows_batch,FAIL,188/189 missing [414]
+2026-12-11T09:57,board_rows_tuned,OK,12/12
+2026-12-11T09:57,board_rows_committee,OK,5/5
+2026-12-11T09:57,board_unknown_bots,OK,[]
+2026-12-11T09:57,roger_shadow_live(heartbeat),OK,2 min
+2026-12-11T09:57,collector(quotes.csv),OK,1 min
+2026-12-11T09:57,fresh_strat_trades,OK,0 min
+2026-12-11T09:57,fresh_combo_trades,OK,0 min
+2026-12-11T09:57,fresh_guide_trades,OK,0 min
+2026-12-11T09:57,fresh_candle_trades,OK,0 min
+2026-12-11T09:57,fresh_batch_trades,OK,0 min
+2026-12-11T09:57,fresh_tuned_trades,OK,0 min
+2026-12-11T09:57,fresh_committee_trades,OK,0 min
+2026-12-11T09:57,bars_files,OK,120
+2026-12-11T09:57,bars_feed_alive,OK,"newest bar 09:57, 99% of 120 tickers have a bar in the last 25 min"
+2026-12-11T09:57,trades_strat,OK,7 taken; 
+2026-12-11T09:57,trades_combo,OK,28 taken; 
+2026-12-11T09:57,trades_guide,OK,2 taken; 
+2026-12-11T09:57,trades_batch,OK,22 taken; 
+2026-12-11T09:57,trades_committee,OK,5 taken; 

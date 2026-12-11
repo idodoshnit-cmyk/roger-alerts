@@ -18,7 +18,7 @@ date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
 2026-12-11,B162 AZIZ_BOTTOMREV,own,own,0,0,0,,,0.0,0,0,
 2026-12-11,B163 AZIZ_EMA9,own,own,0,0,0,,,0.0,0,0,
 2026-12-11,B164 BREITSTEIN_CAPIT,own,own,0,0,0,,,0.0,0,0,
-2026-12-11,B165 SMB_OPENDRIVE,own,own,0,1,0,0.0,-0.89,-0.89,2,1,LI
+2026-12-11,B165 SMB_OPENDRIVE,own,own,0,1,0,0.0,-1.05,-1.05,2,1,LI
 2026-12-11,B166 DARVAS_BOX,own,own,0,0,0,,,0.0,0,0,
 2026-12-11,B167 TURTLE_DONCHIAN,own,own,0,0,0,,,0.0,0,0,
 2026-12-11,B168 DEMARK_TD9,own,own,0,0,0,,,0.0,0,0,
