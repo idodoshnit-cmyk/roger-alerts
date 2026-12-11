@@ -6,6 +6,7 @@ DAY/decision_log.csv  (append-only)  one row per NEW event, stamped with the wal
     logged_utc, logged_et, run_id, family, num, bot, ticker, entry_time, entry, stop, target, status, exit_at_log, event
     status = TAKEN (counts for the bot, cap_taken=1) | NOT_TAKEN_CAP (bot signalled, but its daily cap was already full)
     event  = NEW (first time this bot+ticker+entry_time is seen) | STATUS (taken/not-taken flipped) | EXIT (exit changed, e.g. open -> stop)
+             | VANISHED (12-11: a logged row the bot no longer produces, e.g. after a Yahoo bar revision; logged once)
 DAY/scan_log.csv      (append-only)  every ticker every bot family looked at this cycle (same 5m bars + meta all lab bots read):
     logged_utc, run_id, ticker, open0, prev_close, gap, avg_vol20, n_closed_bars, last_closed_bar, in_universe, why_out
     A ticker scanned with in_universe=1 and no TAKEN/NOT_TAKEN row for a bot = that bot looked at it and its rule gave no signal.
@@ -63,10 +64,20 @@ def decisions():
     for r in rows_of(P("committee_trades.csv")):
         r = dict(r, family="committee")
         cur[("committee", r["num"], r["ticker"], r["entry_time"])] = (r, "TAKEN" if str(r.get("taken")) in ("1", "1.0") else "NOT_TAKEN_CAP")
-    last = {}
+    last = {}; lastrow = {}
     for r in rows_of(P("decision_log.csv")):
-        last[(r["family"], r["num"], r["ticker"], r["entry_time"])] = (r["status"], r["exit_at_log"])
+        k = (r["family"], r["num"], r["ticker"], r["entry_time"])
+        if r["event"] == "VANISHED": last[k] = ("VANISHED", r["exit_at_log"]); continue
+        last[k] = (r["status"], r["exit_at_log"]); lastrow[k] = r
     out = []
+    # 12-11 audit: a logged row that is no longer produced by its bot (bar revision moved/removed the signal) gets ONE VANISHED row;
+    # if it comes back later it is logged again as STATUS/EXIT against the VANISHED state.
+    for k in sorted(set(lastrow) - set(cur)):
+        if last[k][0] == "VANISHED": continue
+        r = lastrow[k]
+        out.append({"logged_utc": UTC_S, "logged_et": ET_S, "run_id": RUN, "family": k[0], "num": k[1], "bot": r.get("bot", ""), "ticker": k[2],
+                    "entry_time": k[3], "entry": r.get("entry", ""), "stop": r.get("stop", ""), "target": r.get("target", ""),
+                    "status": r.get("status", ""), "exit_at_log": r.get("exit_at_log", ""), "event": "VANISHED", "code_sha": CODE_SHA, "run_sha": RUN_SHA})
     for k, (r, status) in sorted(cur.items()):
         ex = str(r.get("exit", ""))
         ev = "NEW" if k not in last else ("STATUS" if last[k][0] != status else ("EXIT" if last[k][1] != ex else None))
@@ -114,10 +125,18 @@ try:
     if day == ET.strftime("%Y-%m-%d") and "09:30:00" <= ET_S <= "16:15:59":
         _DEC = decisions()
         b1 = append(P("decision_log.csv"), DEC_COLS, _DEC)
-        b2 = append(P("scan_log.csv"), SCAN_COLS, scan())
-        # 12-10 sim thread (live-match): the exact bars the lab read this cycle for every ticker with a decision event now -> seen_bars.csv.gz
+        _SCAN = scan()
+        b2 = append(P("scan_log.csv"), SCAN_COLS, _SCAN)
+        # 12-10 sim thread (live-match): the exact bars the lab read this cycle -> seen_bars.csv.gz. From 12-14 (coordinator OK 12-11): every
+        # in_universe ticker + every ticker with a decision event, but only bars that are NEW or CHANGED since the last logged copy
+        # (state in seen_bars_state.json: ticker -> {bar_start: "O|H|L|C|V"}), so the file stays small and every revision is still visible.
         try:
-            _tk = sorted({r["ticker"] for r in _DEC})
+            _SC = [r for r in _SCAN if str(r.get("in_universe")) == "1"]
+            _tk = sorted({r["ticker"] for r in _DEC} | {r["ticker"] for r in _SC})
+            import json as _json
+            _stf = P("seen_bars_state.json")
+            try: _ST = _json.load(open(_stf)) if os.path.exists(_stf) else {}
+            except Exception: _ST = {}
             W = os.path.join(D, "strat_live", "bars") if os.path.isdir(os.path.join(D, "strat_live", "bars")) else P("bars")
             import gzip, io as _io
             buf = _io.StringIO(); w = csv.writer(buf, lineterminator="\n")
@@ -126,12 +145,17 @@ try:
                 f = os.path.join(W, tk + ".csv")
                 if not os.path.exists(f): continue
                 fu = dt.datetime.fromtimestamp(os.path.getmtime(f), dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+                _s = _ST.setdefault(tk, {})
                 for r in rows_of(f):
                     ts = next(iter(r.values()))
                     if str(ts)[:10] != day: continue
+                    v = f'{r.get("Open")}|{r.get("High")}|{r.get("Low")}|{r.get("Close")}|{r.get("Volume")}'
+                    if _s.get(ts) == v: continue
+                    _s[ts] = v
                     w.writerow([UTC_S, CODE_SHA, tk, ts, r.get("Open"), r.get("High"), r.get("Low"), r.get("Close"), r.get("Volume"), fu])
             if buf.tell():
                 with gzip.open(P("seen_bars.csv.gz"), "ab") as fh: fh.write(buf.getvalue().encode())
+            _json.dump(_ST, open(_stf + ".tmp", "w")); os.replace(_stf + ".tmp", _stf)
         except Exception:
             with open(P("decision_log_err.txt"), "a") as fh: fh.write(UTC_S + " seen_bars\n" + traceback.format_exc()[-1500:] + "\n")
         ch = rows_of(P("decision_chain.csv")); prev = ch[-1]["sha256"] if ch else ""

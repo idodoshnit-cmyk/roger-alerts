@@ -163,7 +163,122 @@ _F = [_fz(r, x) for r, x in zip(A.itertuples(), _R)]
 A["stop_frozen"] = [x[0] for x in _F]; A["target_frozen"] = [x[1] for x in _F]
 A["real_ret_abs_frozen"] = [round(x[2] * 100, 2) if x[2] == x[2] else _np.nan for x in _F]; A["real_exit_abs_frozen"] = [x[3] for x in _F]
 A["halt"] = [x[4] for x in _F]
+# ---- 12-11 post-close (coordinator OKs 13:49Z / 14:52Z, audit 15:25Z / 17:35Z / 18:35Z): NEW columns only, every old column unchanged ----
+# known_time = when the signal could be known: entry_time when the entry equals the entry bar's open or the previous bar's close (at-open /
+# on-close entries), else entry_time + 5 (stop-type breakout, known at the bar's end). real_entry_k = open of the first 5m bar starting
+# >= known_time + 10; real_ret_abs_k / real_exit_abs_k = the bot's absolute stop/target walked from there (stop_already/target_already = no trade).
+_VAN = []
+def _known(r):
+    try:
+        bb = _bars(r.ticker)
+        if bb is None or not isinstance(r.entry_time, str): return ""
+        b, T5 = bb
+        if r.entry_time not in T5: return ""
+        i = T5.index(r.entry_time); e0 = float(r.entry); o = b.Open.values; c = b.Close.values
+        tol = 6e-7 + 1e-9 * e0  # trade files keep 6 decimals
+        at = abs(e0 - float(o[i])) <= tol or (i > 0 and abs(e0 - float(c[i - 1])) <= tol)
+        m = _mins(r.entry_time) + (0 if at else 5); return f"{m // 60:02d}:{m % 60:02d}"
+    except Exception: return ""
+def _real_k(r, kt):
+    try:
+        if str(r.side) == "S" or not kt: return (_np.nan, _np.nan, "")
+        bb = _bars(r.ticker)
+        if bb is None: return (_np.nan, _np.nan, "nobars")
+        b, T5 = bb; tmin = _mins(kt) + 10
+        idx = [i for i, t in enumerate(T5) if _mins(t) >= tmin]
+        if not idx or T5[idx[0]] > "15:50": return (_np.nan, _np.nan, "none")
+        i = idx[0]; o, h, l, c = (b[k].values for k in ("Open", "High", "Low", "Close")); e = float(o[i]); n = len([t for t in T5 if t <= "15:50"])
+        sa = float(r.stop) if str(r.stop) not in ("", "nan") else -1.0; ga = float(r.target) if str(r.target) not in ("", "nan") else _np.inf
+        if e <= sa: return (e, _np.nan, "stop_already")
+        if e >= ga: return (e, _np.nan, "target_already")
+        ra, xa = _walk(o, h, l, c, T5, i, e, sa, ga, n); return (e, ra, xa)
+    except Exception: return (_np.nan, _np.nan, "err")
+def _add_k(X):
+    kt = [_known(r) for r in X.itertuples()]; rk = [_real_k(r, k) for r, k in zip(X.itertuples(), kt)]
+    X["known_time"] = kt; X["real_entry_k"] = [round(x[0], 6) if x[0] == x[0] else _np.nan for x in rk]
+    X["real_ret_abs_k"] = [round(x[1] * 100, 2) if x[1] == x[1] else _np.nan for x in rk]; X["real_exit_abs_k"] = [x[2] for x in rk]
+try:
+    _add_k(A)
+    # first_logged_et / first_status = the first NEW row of decision_log (the audit's frozen "taken"); live_univ = the ticker was in_universe in
+    # scan_log no later than entry_time + 15 min; live_at_log = first logged <= entry_time + 15 and live_univ and the bot was live that day.
+    # cap_taken_first = the bot's daily cap replayed in LOGGING order over live_at_log rows only (backfill / late rows never take a slot);
+    # cap N per bot = the lab's own cap (max cap_taken==1 rows per day, floor 1). Empty on days without decision_log (before 12-10).
+    A["first_logged_et"] = ""; A["first_status"] = ""; A["live_univ"] = _np.nan; A["live_at_log"] = _np.nan; A["cap_taken_first"] = _np.nan
+    if os.path.exists(P("decision_log.csv")):
+        _d = pd.read_csv(P("decision_log.csv"), dtype=str).fillna("")
+        _d = _d[_d.family != "committee"]
+        _n1 = _d[_d.event == "NEW"].drop_duplicates(["family", "num", "ticker", "entry_time"])
+        _FL = {(f, n, t, e): (lt, st) for f, n, t, e, lt, st in zip(_n1.family, _n1.num, _n1.ticker, _n1.entry_time, _n1.logged_et, _n1.status)}
+        _U = {}
+        if os.path.exists(P("scan_log.csv")):
+            _s = pd.read_csv(P("scan_log.csv"), usecols=["logged_utc", "ticker", "in_universe"], dtype=str)
+            _s = _s[_s.in_universe.isin(["1", "1.0"])]
+            _s["et"] = pd.to_datetime(_s.logged_utc, utc=True).dt.tz_convert("America/New_York").dt.strftime("%H:%M:%S")
+            _U = _s.groupby("ticker").et.min().to_dict()
+        _ky = lambda f, n, t, e: (str(f), str(n), str(t), str(e))
+        A["first_logged_et"] = [_FL.get(_ky(f, n, t, e), ("", ""))[0] for f, n, t, e in zip(A.family, A.num, A.ticker, A.entry_time)]
+        A["first_status"] = [_FL.get(_ky(f, n, t, e), ("", ""))[1] for f, n, t, e in zip(A.family, A.num, A.ticker, A.entry_time)]
+        _lim = lambda e: _mins(e) + 15
+        def _lu(t, e): return (_np.nan if not _U and not os.path.exists(P("scan_log.csv")) else int(t in _U and _mins(_U[t][:5]) <= _lim(e)))
+        A["live_univ"] = [_lu(t, e) for t, e in zip(A.ticker, A.entry_time)]
+        # VANISHED (audit 15:25Z): first-NEW TAKEN rows that are no longer in the lab rows (bar revisions) -> lab_vanished.csv, frozen levels
+        _have = set(_ky(f, n, t, e) for f, n, t, e in zip(A.family, A.num, A.ticker, A.entry_time))
+        _v = _n1[(_n1.status == "TAKEN") & ~pd.Series([_ky(f, n, t, e) in _have for f, n, t, e in zip(_n1.family, _n1.num, _n1.ticker, _n1.entry_time)], index=_n1.index)]
+        if len(_v):
+            V = pd.DataFrame({"date": day, "family": _v.family, "num": _v.num.astype(int), "bot": _v.bot, "side": "L", "ticker": _v.ticker,
+                              "entry_time": _v.entry_time, "entry": pd.to_numeric(_v.entry), "stop": pd.to_numeric(_v.stop, errors="coerce"),
+                              "target": pd.to_numeric(_v.target, errors="coerce"), "vanished": 1, "first_logged_et": _v.logged_et, "first_status": "TAKEN"})
+            _RV = [_real(r) for r in V.itertuples()]
+            V["real_entry"] = [x[0] for x in _RV]; V["real_ret_abs"] = [round(x[3] * 100, 2) if x[3] == x[3] else _np.nan for x in _RV]; V["real_exit_abs"] = [x[4] for x in _RV]
+            _add_k(V); V["live_univ"] = [_lu(t, e) for t, e in zip(V.ticker, V.entry_time)]; _VAN.append(V)
+        # cap replay over logged rows (lab rows + vanished rows), logging order, ties by entry_time then ticker (lab tie-break)
+        R0 = A[["family", "num", "ticker", "entry_time", "first_logged_et", "live_univ"]].copy(); R0["src"] = "A"; R0["ix"] = A.index
+        if _VAN: R1 = _VAN[0][["family", "num", "ticker", "entry_time", "first_logged_et", "live_univ"]].copy(); R1["src"] = "V"; R1["ix"] = _VAN[0].index; R0 = pd.concat([R0, R1])
+        R0 = R0[R0.first_logged_et != ""]
+        # cap N per bot = the lab's own rule (guide_bots / strat_bots / combo_bots); fallback = this day's cap_taken count
+        _capN = A[A.cap_taken == 1].groupby("num").size().to_dict()
+        try:
+            sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import guides_146 as _G
+            for _n, _v in _G.GUIDES.items(): _capN[int(_n)] = int(_v[4])
+        except Exception as _e: print("guide caps", _e)
+        for _n in set(A.num):
+            _f = A[A.num == _n].family.iloc[0]
+            if _f in ("strat", "combo", "candle"): _capN[int(_n)] = 2
+            elif _f == "batch": _capN[int(_n)] = 1 if (346 <= int(_n) <= 353 or 359 <= int(_n) <= 363) else 2
+        _tcf = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tuned_clones_334.csv")
+        if os.path.exists(_tcf):
+            for _r in pd.read_csv(_tcf).itertuples(): _capN[int(_r.num)] = int(_r.cap)
+        R0["lal"] = [int(day >= _from(int(n)) and lu == 1 and _mins(fl[:5]) <= _lim(e)) for n, fl, e, lu in zip(R0.num, R0.first_logged_et, R0.entry_time, R0.live_univ)]
+        R0 = R0.sort_values(["first_logged_et", "entry_time", "ticker"], kind="stable"); used = {}; ctf = []
+        for n, f, l in zip(R0.num, R0.family, R0.lal):
+            N = 10 ** 6 if f == "board" else max(int(_capN.get(int(n), 1)), 1); k = used.get(int(n), 0)
+            if l and k < N: used[int(n)] = k + 1; ctf.append(1)
+            else: ctf.append(0)
+        R0["ctf"] = ctf
+        for src, X in (("A", A), ("V", _VAN[0] if _VAN else None)):
+            if X is None: continue
+            g = R0[R0.src == src]; X.loc[g.ix.values, "live_at_log"] = g.lal.values; X.loc[g.ix.values, "cap_taken_first"] = g.ctf.values
+    # emailed = this bot+ticker+entry was in a sent lab email (top_sent_levels.csv, written by top_mail from 12-14); email levels as sent,
+    # real_ret_abs_email = the emailed (tick-rounded) stop/target walked from real_entry. 12-10/11 emails: back-filled from the GitHub issues.
+    A["emailed"] = 0; A["email_stop"] = _np.nan; A["email_target"] = _np.nan; A["real_ret_abs_email"] = _np.nan
+    for _lf in (P("top_sent_levels.csv"), P("email_levels_backfill.csv")):
+        if not os.path.exists(_lf): continue
+        _e = pd.read_csv(_lf, dtype=str); _E = {(str(n), t, e): (s_, g_) for n, t, e, s_, g_ in zip(_e.num, _e.ticker, _e.entry_time, _e.email_stop, _e.email_target)}
+        for j, r in zip(A.index, A.itertuples()):
+            k = (str(r.num), r.ticker, str(r.entry_time))
+            if k not in _E: continue
+            s_, g_ = (float(v) if str(v) not in ("", "nan") else _np.nan for v in _E[k]); A.at[j, "emailed"] = 1; A.at[j, "email_stop"] = s_; A.at[j, "email_target"] = g_
+            try:
+                b, T5 = _bars(r.ticker); o, h, l, c = (b[q].values for q in ("Open", "High", "Low", "Close")); e = r.real_entry
+                i = [x for x, t in enumerate(T5) if _mins(t) >= _mins(r.entry_time) + 10][0]; e = float(o[i]); n = len([t for t in T5 if t <= "15:50"])  # same bar as real_entry
+                sa = s_ if s_ == s_ else -1.0; ga = g_ if g_ == g_ else _np.inf
+                ra = _np.nan if (e <= sa or e >= ga) else _walk(o, h, l, c, T5, i, e, sa, ga, n)[0]
+                A.at[j, "real_ret_abs_email"] = round(ra * 100, 2) if ra == ra else _np.nan
+            except Exception: pass
+except Exception as _e:
+    import traceback; open(P("uncapped_err.txt"), "a").write("live cols\n" + traceback.format_exc()[-2000:] + "\n")
 A.to_csv(P("lab_all_trades.csv"), index=False)
+if _VAN: _VAN[0].to_csv(P("lab_vanished.csv"), index=False)
 _k = A[(A.cap_taken == 1) & (A.exit.astype(str) != "open") & A.real_ret.notna()]
 _k.groupby(["family", "num", "bot"]).agg(n=("real_ret", "size"), avg_real=("real_ret", "mean"), avg_real_abs=("real_ret_abs", "mean"), n_abs=("real_ret_abs", "count"), avg_lab=("result_pct", "mean"), n_stop_already=("real_exit_abs", lambda x: int((x == "stop_already").sum())),
     n_target_already=("real_exit_abs", lambda x: int((x == "target_already").sum())),
