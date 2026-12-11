@@ -1,1 +1,1 @@
-09:37 ET bot_check: 4/4 OK
+09:42 ET bot_check: 11/13 OK | FAIL: board_rows_batch: 188/189 missing [414] | board_rows_committee: 0/5 missing [354, 355, 356, 357, 358]
