@@ -46,3 +46,4 @@ bot,ticker,time,status,detail
 44 DIPCH,NXL,10:30,OK,
 34 ORB15,CAL,10:40,OK,
 35 ORB30,CAL,10:40,OK,
+35 ORB30,SFIX,10:45,OK,
