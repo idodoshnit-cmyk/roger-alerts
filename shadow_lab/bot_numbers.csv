@@ -414,12 +414,12 @@ num,code,name_he
 412,B412 H_R2G_M+BUYVOL+LOWFLOAT,פגישה H: M+BUYVOL+LOWFLOAT
 413,B413 H_R2G_L5+RECHECK5+LOWFLOAT,פגישה H: L5+RECHECK5+LOWFLOAT
 414,B414 ROGER_LOWBUY_UNDERVWAP,רוג׳ר + מעט קונים + מתחת ל-VWAP (צל בלבד)
-415,B415 DTS_ORB15_2R,day-trader-skill: פריצת טווח פתיחה 15 דק׳, סטופ אמצע הטווח, יעד 2R (צל בלבד)
-416,B416 DTS_ORB15_1R,day-trader-skill: פריצת טווח פתיחה 15 דק׳, סטופ אמצע הטווח, יעד 1R (צל בלבד)
+415,B415 DTS_ORB15_2R,"day-trader-skill: פריצת טווח פתיחה 15 דק׳, סטופ אמצע הטווח, יעד 2R (צל בלבד)"
+416,B416 DTS_ORB15_1R,"day-trader-skill: פריצת טווח פתיחה 15 דק׳, סטופ אמצע הטווח, יעד 1R (צל בלבד)"
 421,B421 S_DTS_ORB15_VOL,סקיל day-trader: פריצת 15 דק׳ + נפח (צל בלבד)
-422,B422 S_DTS_ORB15_ORLOW,סקיל day-trader: פריצת 15 דק׳, סטופ בתחתית הטווח (צל בלבד)
-423,B423 S_DTS_ORB15_ATR,סקיל day-trader: פריצת 15 דק׳, סטופ ATR (צל בלבד)
-424,B424 S_DTS_ORB15_1.5R,סקיל day-trader: פריצת 15 דק׳, יעד 1.5R (צל בלבד)
+422,B422 S_DTS_ORB15_ORLOW,"סקיל day-trader: פריצת 15 דק׳, סטופ בתחתית הטווח (צל בלבד)"
+423,B423 S_DTS_ORB15_ATR,"סקיל day-trader: פריצת 15 דק׳, סטופ ATR (צל בלבד)"
+424,B424 S_DTS_ORB15_1.5R,"סקיל day-trader: פריצת 15 דק׳, יעד 1.5R (צל בלבד)"
 425,B425 S_DTS_ORB15_NEWS,סקיל day-trader: פריצת 15 דק׳ + חדשות (צל בלבד)
 426,B426 S_DTS_ORB30,סקיל day-trader: פריצת 30 דק׳ (צל בלבד)
 427,B427 S_TM_VCP_INTRADAY,סקיל tradermonty: VCP תוך-יומי (צל בלבד)
