@@ -222,13 +222,6 @@ def live_list():
 def main():
     metas = {}
     seed = live_list()
-    # 12-12 audit I1/A17: a new lab run (morning -> afternoon) started with an empty watch list and overwrote tickers.json, so stocks
-    # found earlier that day stopped being fetched (bar files ended mid-day, still scored). Keep today's earlier list in the seed.
-    try:
-        _prior = json.load(open(os.path.join(OUT, "tickers.json"))) if os.path.exists(os.path.join(OUT, "tickers.json")) else []
-    except Exception:
-        _prior = []
-    seed = list(dict.fromkeys(seed + [str(x) for x in _prior]))
     print("live list:", len(seed), flush=True)
     end = datetime.now(ET).replace(hour=live.WATCH_LAST_ENTRY.hour, minute=live.WATCH_LAST_ENTRY.minute, second=0)
     first = True
