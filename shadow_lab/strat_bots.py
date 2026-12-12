@@ -41,10 +41,27 @@ with ThreadPoolExecutor(8) as ex:
 meta_df = pd.concat([old, pd.DataFrame(new)], ignore_index=True).drop_duplicates("ticker")
 meta_df.to_csv(MP, index=False)
 if LIVE:
+    _flog = []   # 12-12 audit I1: per-pass fetch log (logging + one retry); a failed fetch used to leave the old file silently
     def b1(t):
+        st = "ok"
         b = yget(t, interval="5m", range="1d", includePrePost="true")
-        if b is not None and len(b): b.dropna(subset=["Close"]).to_csv(os.path.join(W, "bars", f"{t}.csv"))
+        if b is None or not len(b):
+            b = yget(t, interval="5m", range="1d", includePrePost="true"); st = "ok_retry"
+        if b is not None and len(b):
+            b = b.dropna(subset=["Close"]); b.to_csv(os.path.join(W, "bars", f"{t}.csv"))
+            _flog.append([pd.Timestamp.now(tz="UTC").strftime("%Y-%m-%dT%H:%M:%SZ"), t, st, len(b), str(b.index[-1])[11:16] if len(b) else ""])
+        else:
+            _flog.append([pd.Timestamp.now(tz="UTC").strftime("%Y-%m-%dT%H:%M:%SZ"), t, "fail" if b is None else "empty", 0, ""])
     with ThreadPoolExecutor(8) as ex: list(ex.map(b1, tickers))
+    try:
+        import csv as _csv
+        _fp = os.path.join(D, "fetch_log.csv"); _new = not os.path.exists(_fp)
+        with open(_fp, "a", newline="") as fh:
+            w = _csv.writer(fh)
+            if _new: w.writerow(["done_utc", "ticker", "status", "n_bars", "last_bar_et"])
+            w.writerows(sorted(_flog, key=lambda r: r[1]))
+    except Exception:
+        pass
     meta_df.to_csv(os.path.join(W, "strat_meta.csv"), index=False)
 now = pd.Timestamp.now(tz="America/New_York")
 if not LIVE: now = pd.Timestamp(f"{day} 23:59", tz="America/New_York")
