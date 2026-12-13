@@ -22,7 +22,7 @@ import pandas as pd
 # 12-11 20:19Z USER (coordinator relay): from Mon 12-14 follow the LIVE top 5 (verified live rows 12-01..10 + 12-11 first-logged TAKEN closed,
 # real_ret_abs, >=5 trades): 45 DIPCH+2ND (+6.82 n6), 50 DIPCH+GAP10 (+5.98 n5), 143 DIPCH_NO_OFFERING (+5.64 n6), 90 HOT_HAND (same trades as 143),
 # 140 PM_DIP_X_FIT (+5.45 n5, rests on one trade). Small sample, NOT proven (James's standard: 30 trades). One email per ticker names every bot.
-BOTS = ["45", "50", "143", "90", "140"]
+BOTS = ["98", "45", "146", "143", "47"]  # USER 12-13 20:34Z: top 5 by live real_ret_abs_k (>=5 trades, 12-01..12-11): 98 +7.43 n7, 45 +5.16 n7, 146 +4.17 n7, 143 +4.15 n7, 47 +4.13 n6
 SIM_TEST = False
 LIVE_TOP = True  # label: "live top 5, small sample"
 FROM_ET = ""   # "HH:MM": a mid-session bot switch emails only signals with entry_time >= this (no catch-up flood of the new bots' earlier trades)
@@ -94,7 +94,7 @@ for tk, g in t.groupby("ticker", sort=False):
     title = f"🧪 בוט {nums} (לא רוג׳ר): קנה {tk} בסביבות ${px(e)}" + (" | מאוחר" if late else "") + (" | המחיר קפץ" if jump else "") + (" (מבחן סימולטור)" if SIM_TEST else " (5 המובילים בלייב, מדגם קטן)" if LIVE_TOP else " (תרגול)")
     il = lambda hhmm: f"{(mins(hhmm) + 7 * 60) // 60:02d}:{(mins(hhmm) + 7 * 60) % 60:02d}"  # NY -> Israel (+7h in December)
     head = (f"בוטי מעבדה {'+'.join(ns)}: מבחן סימולטור (4 המובילים בסימולטור), לא בוט מוכח, לא רוג׳ר." if SIM_TEST else
-            f"בוטי מעבדה {'+'.join(ns)}: מ-5 המובילים במסחר החי, מדגם קטן (3-9 עסקאות), לא בוט מוכח, לא רוג׳ר." if LIVE_TOP else
+            f"בוטי מעבדה {'+'.join(ns)}: מ-5 המובילים במסחר החי, מדגם קטן (6-7 עסקאות), לא בוט מוכח, לא רוג׳ר." if LIVE_TOP else
             f"בוטי מעבדה {'+'.join(ns)}, לא רוג׳ר. תרגול בלבד, לא מוכח.")
     lines = [head, "", f"מניה: {tk}", f"כניסה של הבוט: ${px(e)} (נר {et} ניו יורק = {il(et)} ישראל)", "סכום: 50% מה-$100 = $50"]
     if jump: lines.append(f"⚠️ המחיר כבר קפץ: עכשיו ${px(cur)}, יותר מ-3% מעל הכניסה (אולי עצירת מסחר). עדיף לדלג.")

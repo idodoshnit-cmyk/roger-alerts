@@ -370,6 +370,14 @@ def send(subject, body, dry=False):
         body = body.replace("{sent}", datetime.now(IL).strftime("%H:%M:%S"))
         print(f"\n=== {subject}\n{body}")
         return datetime.now(ET)
+    # USER 12-13 20:34Z: Roger is ON VACATION from 12-14: no buy/follow-up/summary emails; he keeps running and logging silently
+    # (send() pretends it went out, so every decision and log is unchanged). Only the start email still goes out, marked, because
+    # the lab reads its stock list (shadow_live.live_list), plus the "Roger did not run" alarm.
+    if VACATION_FROM and datetime.now(ET).strftime("%Y-%m-%d") >= VACATION_FROM and not subject.startswith(("רוג׳ר התחיל", "רוג׳ר לא רץ")):
+        print(f"\n=== [vacation, not sent] {subject}")
+        return datetime.now(ET)
+    if VACATION_FROM and datetime.now(ET).strftime("%Y-%m-%d") >= VACATION_FROM and subject.startswith("רוג׳ר התחיל"):
+        subject += " (רוג׳ר בחופשה: בלי הוראות קנייה ממנו, רק מבוטי המעבדה)"
     global MAIL_BROKEN
     pushed = send_ntfy(subject, body)          # phone push first: it arrives in 1-2 seconds
     sent = None
@@ -382,6 +390,7 @@ def send(subject, body, dry=False):
 
 
 MAIL_BROKEN = False
+VACATION_FROM = "2026-12-14"   # USER 12-13: Roger on vacation (no emails except the start email); "" = back to work
 
 
 def send_ntfy(subject, body):
