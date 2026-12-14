@@ -1,6 +1,6 @@
 {
  "date": "2026-12-14",
- "day_r": 0.0,
+ "day_r": 1.2200000000000002,
  "stopped": false,
  "trades": [
   {
@@ -10,15 +10,18 @@
    "stop": 9.567,
    "target": 12.756,
    "i": 3,
-   "open": true,
-   "r": null,
+   "open": false,
+   "r": -0.0,
    "p": 0.6216001096035109,
    "plan": "tp20",
    "shares": 4,
-   "k": 41,
+   "k": 75,
    "half": false,
    "bank": 0.0,
-   "risk": 1.0630000000000006
+   "risk": 1.0630000000000006,
+   "warned": true,
+   "how": "close",
+   "pct": -0.000470366886171287
   },
   {
    "ticker": "TRTX",
@@ -27,15 +30,18 @@
    "stop": 6.0309,
    "target": 8.0412,
    "i": 3,
-   "open": true,
-   "r": null,
+   "open": false,
+   "r": 0.04,
    "p": 0.5601815787625187,
    "plan": "tp20",
    "shares": 7,
-   "k": 42,
+   "k": 75,
    "half": false,
    "bank": 0.0,
-   "risk": 0.6700999999999997
+   "risk": 0.6700999999999997,
+   "warned": true,
+   "how": "close",
+   "pct": 0.0043277151281132225
   },
   {
    "ticker": "JLHL",
@@ -44,15 +50,18 @@
    "stop": 8.255700000000001,
    "target": 11.0076,
    "i": 14,
-   "open": true,
-   "r": null,
+   "open": false,
+   "r": 0.54,
    "p": 0.5590477856441147,
    "plan": "tp20",
    "shares": 5,
-   "k": 24,
+   "k": 46,
    "half": false,
    "bank": 0.0,
-   "risk": 0.9172999999999991
+   "risk": 0.9172999999999991,
+   "warned": true,
+   "how": "close",
+   "pct": 0.05418075616417151
   },
   {
    "ticker": "BARK",
@@ -61,16 +70,39 @@
    "stop": 8.406,
    "target": 11.208,
    "i": 28,
-   "open": true,
-   "r": null,
+   "open": false,
+   "r": -0.01,
    "p": 0.544636218180204,
    "plan": "tp20",
    "shares": 5,
-   "k": 31,
+   "k": 55,
    "half": false,
    "bank": 0.0,
-   "risk": 0.9339999999999993
+   "risk": 0.9339999999999993,
+   "warned": true,
+   "how": "close",
+   "pct": -0.0010706719800797828
+  },
+  {
+   "ticker": "MSAI",
+   "setup": "holy_grail",
+   "entry": 3.858,
+   "stop": 3.4722,
+   "target": 4.6296,
+   "i": 67,
+   "open": false,
+   "r": 0.65,
+   "p": 0.5538639217778042,
+   "plan": "tp20",
+   "shares": 12,
+   "k": 75,
+   "half": false,
+   "bank": 0.0,
+   "risk": 0.38580000000000014,
+   "warned": true,
+   "how": "close",
+   "pct": 0.06474857617067262
   }
  ],
- "done": false
+ "done": true
 }
