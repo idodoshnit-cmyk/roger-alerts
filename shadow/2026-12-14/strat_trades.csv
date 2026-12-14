@@ -104,4 +104,4 @@ bot,ticker,signal_time,entry_time,entry,stop,target,result_pct,exit,taken
 35 ORB30,IQMX,14:30,14:35,11.41,10.269,,-1.12,close,0
 43 ELEPHANT,MLYS,15:15,15:20,13.23,13.18,13.329998,-0.58,stop,0
 43 ELEPHANT,QDEL,15:40,15:45,7.56,7.46,7.76,-1.52,stop,0
-43 ELEPHANT,SVV,15:45,15:50,9.875,9.7975,10.03,0.0,close,0
+43 ELEPHANT,SVV,15:45,15:50,9.84,9.7975,9.925,0.36,close,0
