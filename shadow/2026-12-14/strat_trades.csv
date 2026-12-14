@@ -1,1 +1,4 @@
 bot,ticker,signal_time,entry_time,entry,stop,target,result_pct,exit,taken
+33 ORB5,AKAN,09:30,09:35,1.8902,1.80005,,2.97,open,1
+33 ORB5,GNLN,09:30,09:35,2.13,1.917,,9.42,open,1
+33 ORB5,WNW,09:30,09:35,1.35,1.25,,-4.84,open,0

@@ -1,0 +1,13 @@
+date,family,num,bot,side,ticker,entry_time,entry,stop,target,result_pct,exit,cap_taken,live,real_entry,real_ret,real_exit,real_ret_abs,real_exit_abs,stop_frozen,target_frozen,real_ret_abs_frozen,real_exit_abs_frozen,halt,first_logged_et,first_status,live_univ,live_at_log,cap_taken_first,known_time,real_entry_k,real_ret_abs_k,real_exit_abs_k,emailed,email_stop,email_target,real_ret_abs_email
+2026-12-14,strat,33,33 ORB5,L,AKAN,09:35,1.8902,1.80005,,2.97,open,1,1,,,none,,none,,,,,0,,,,,,09:40,,,none,0,,,
+2026-12-14,strat,33,33 ORB5,L,GNLN,09:35,2.13,1.917,,9.42,open,1,1,,,none,,none,,,,,0,,,,,,09:40,,,none,0,,,
+2026-12-14,strat,33,33 ORB5,L,WNW,09:35,1.35,1.25,,-4.84,open,0,1,,,none,,none,,,,,0,,,,,,09:35,,,none,0,,,
+2026-12-14,combo,90,90 HOT_HAND,L,AKAN,09:35,1.8902,1.80005,,2.97,open,1,1,,,none,,none,,,,,0,,,,,,09:40,,,none,0,,,
+2026-12-14,combo,123,123 ORB5_X_FIT,L,AKAN,09:35,1.8902,1.757886,2.07922,2.97,open,1,1,,,none,,none,,,,,0,,,,,,09:40,,,none,0,,,
+2026-12-14,combo,135,135 ORB5_X_WIDE,L,AKAN,09:35,1.8902,1.663376,2.26824,2.97,open,1,1,,,none,,none,,,,,0,,,,,,09:40,,,none,0,,,
+2026-12-14,combo,90,90 HOT_HAND,L,GNLN,09:35,2.13,1.917,,9.42,open,1,1,,,none,,none,,,,,0,,,,,,09:40,,,none,0,,,
+2026-12-14,combo,123,123 ORB5_X_FIT,L,GNLN,09:35,2.13,1.9809,2.343,9.42,open,1,1,,,none,,none,,,,,0,,,,,,09:40,,,none,0,,,
+2026-12-14,combo,135,135 ORB5_X_WIDE,L,GNLN,09:35,2.13,1.8744,2.556,9.42,open,1,1,,,none,,none,,,,,0,,,,,,09:40,,,none,0,,,
+2026-12-14,combo,90,90 HOT_HAND,L,WNW,09:35,1.35,1.25,,-4.84,open,0,1,,,none,,none,,,,,0,,,,,,09:35,,,none,0,,,
+2026-12-14,combo,123,123 ORB5_X_FIT,L,WNW,09:35,1.35,1.2555,1.485,-4.84,open,0,1,,,none,,none,,,,,0,,,,,,09:35,,,none,0,,,
+2026-12-14,combo,135,135 ORB5_X_WIDE,L,WNW,09:35,1.35,1.188,1.62,-4.84,open,0,1,,,none,,none,,,,,0,,,,,,09:35,,,none,0,,,
