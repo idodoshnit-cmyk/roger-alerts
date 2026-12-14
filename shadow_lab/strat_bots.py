@@ -52,7 +52,13 @@ if LIVE:
             _flog.append([pd.Timestamp.now(tz="UTC").strftime("%Y-%m-%dT%H:%M:%SZ"), t, st, len(b), str(b.index[-1])[11:16] if len(b) else ""])
         else:
             _flog.append([pd.Timestamp.now(tz="UTC").strftime("%Y-%m-%dT%H:%M:%SZ"), t, "fail" if b is None else "empty", 0, ""])
-    with ThreadPoolExecutor(8) as ex: list(ex.map(b1, tickers))
+    # 12-12 audit r3_bars (coordinator OK 12-12, live after the 12-14 close): a ticker that left tickers.json kept a bar file that stopped
+    # mid-day, and bots still scored on it (12-11: 35/170 files ended before 15:50; NSTR closed at 14:10). At end of day (16:05 ET+)
+    # refetch EVERY bar file of the day, not only today's tickers.json. Intraday fetching is unchanged.
+    _fetch = list(tickers)
+    if pd.Timestamp.now(tz="America/New_York").strftime("%H:%M") >= "16:05":
+        _fetch = sorted(set(_fetch) | {os.path.basename(f)[:-4] for f in glob.glob(os.path.join(W, "bars", "*.csv"))})
+    with ThreadPoolExecutor(8) as ex: list(ex.map(b1, _fetch))
     try:
         import csv as _csv
         _fp = os.path.join(D, "fetch_log.csv"); _new = not os.path.exists(_fp)
