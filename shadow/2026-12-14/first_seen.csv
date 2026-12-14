@@ -1934,3 +1934,14 @@ batch|211|WNW|12:15,12:22,stop
 batch|384|WNW|12:15,12:22,open
 batch|244|YSXT|12:15,12:22,open
 tuned|340|YSXT|12:15,12:22,open
+guide|167|AKAN|12:15,12:27,open
+guide|173|AKAN|12:20,12:27,open
+guide|173|GNLN|12:20,12:27,stop
+guide|175|NKLR|12:20,12:27,open
+guide|178|QDEL|12:20,12:27,open
+batch|417|SEVN|12:20,12:27,open
+batch|251|AKAN|12:20,12:27,open
+batch|263|AKAN|12:20,12:27,open
+batch|289|AKAN|12:20,12:27,open
+batch|261|IZM|12:20,12:27,open
+batch|268|PSQL|12:20,12:27,open
