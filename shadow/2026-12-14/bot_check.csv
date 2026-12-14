@@ -1771,3 +1771,30 @@ check_et,item,status,detail
 2026-12-14T15:27,trades_tuned,OK,11 taken; 
 2026-12-14T15:27,trades_committee,OK,5 taken; 
 2026-12-14T15:27,lab_emails,FAIL,"taken ['GNLN', 'NKLR', 'NXL', 'TAOX', 'TWG'] sent ['GNLN', 'NKLR', 'NXL', 'TWG'] missing ['TAOX']"
+2026-12-14T15:32,board_rows_strat,OK,12/12
+2026-12-14T15:32,board_rows_combo,OK,101/101
+2026-12-14T15:32,board_rows_guide,OK,38/38
+2026-12-14T15:32,board_rows_candle,OK,25/25
+2026-12-14T15:32,board_rows_batch,FAIL,208/209 missing [414]
+2026-12-14T15:32,board_rows_tuned,OK,12/12
+2026-12-14T15:32,board_rows_committee,OK,5/5
+2026-12-14T15:32,board_unknown_bots,OK,[]
+2026-12-14T15:32,roger_shadow_live(heartbeat),OK,2 min
+2026-12-14T15:32,collector(quotes.csv),OK,0 min
+2026-12-14T15:32,fresh_strat_trades,OK,0 min
+2026-12-14T15:32,fresh_combo_trades,OK,0 min
+2026-12-14T15:32,fresh_guide_trades,OK,0 min
+2026-12-14T15:32,fresh_candle_trades,OK,0 min
+2026-12-14T15:32,fresh_batch_trades,OK,0 min
+2026-12-14T15:32,fresh_tuned_trades,OK,0 min
+2026-12-14T15:32,fresh_committee_trades,OK,0 min
+2026-12-14T15:32,bars_files,OK,203
+2026-12-14T15:32,bars_feed_alive,OK,"newest bar 15:32, 94% of 203 tickers have a bar in the last 25 min"
+2026-12-14T15:32,trades_strat,OK,22 taken; 
+2026-12-14T15:32,trades_combo,OK,163 taken; 
+2026-12-14T15:32,trades_guide,OK,64 taken; 
+2026-12-14T15:32,trades_candle,OK,44 taken; 
+2026-12-14T15:32,trades_batch,FAIL,"322 taken; entry price not in bar/prev close ['419 B_RED_TO_GREEN:ANNX', '420 B_HOD_BREAK:CORT']"
+2026-12-14T15:32,trades_tuned,OK,11 taken; 
+2026-12-14T15:32,trades_committee,OK,5 taken; 
+2026-12-14T15:32,lab_emails,FAIL,"taken ['GNLN', 'NKLR', 'NXL', 'TAOX', 'TWG'] sent ['GNLN', 'NKLR', 'NXL', 'TWG'] missing ['TAOX']"
