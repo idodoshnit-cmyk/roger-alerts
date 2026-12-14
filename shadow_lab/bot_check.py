@@ -114,7 +114,13 @@ if hm >= "10:40" and os.path.exists(P("strat_trades.csv")):
         _all = pd.concat([pd.read_csv(P(f)) for f in ("strat_trades.csv", "combo_trades.csv", "batch_trades.csv") if os.path.exists(P(f))])
         _all = _all[_all.bot.astype(str).str.extract(r"^(\d+)")[0].isin(TB) & (_all.taken == 1)]
         _cut = (now - pd.Timedelta(minutes=15)).strftime("%H:%M")
-        want |= set(_all[(_all.entry_time.astype(str) <= _cut) & (_all.entry_time.astype(str) <= "15:30")].ticker)
+        _w = set(_all[(_all.entry_time.astype(str) <= _cut) & (_all.entry_time.astype(str) <= "15:30")].ticker)
+        if os.path.exists(P("decision_log.csv")):  # audit A73 (12-14 TAOX): skip live=0 = trade already closed when first logged (top_mail sends only open trades)
+            _dl = pd.read_csv(P("decision_log.csv"), dtype=str)
+            _dl = _dl[_dl.num.isin(TB) & (_dl.event == "NEW") & (_dl.status == "TAKEN")]
+            _closed = set(_dl.groupby("ticker").exit_at_log.agg(lambda s: (s != "open").all()).pipe(lambda z: z[z].index))
+            _w -= _closed
+        want |= _w
     add("lab_emails", want <= sent or not want, f"taken {sorted(want)} sent {sorted(sent & want)} missing {sorted(want - sent)}")
 with open(P("bot_check.csv"), "a", newline="") as f:
     w = csv.writer(f)
