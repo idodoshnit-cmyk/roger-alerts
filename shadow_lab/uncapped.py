@@ -214,10 +214,32 @@ def _real_k(r, kt):
         if e >= ga: return (e, _np.nan, "target_already")
         ra, xa = _walk(o, h, l, c, T5, i, e, sa, ga, n); return (e, ra, xa)
     except Exception: return (_np.nan, _np.nan, "err")
+_M1 = {}
+def _real_k_v2(r, kt, e):
+    """exit_v2 (James ruling 12-12 + Amendment 2, shared shadow_lab/exitv2.py, 1e-6 tolerant touch) on the _k trade: same fill (Open of the
+    first 5m bar >= known_time + 10) and same frozen levels as real_ret_abs_k. SCORING ONLY, new columns."""
+    try:
+        if str(r.side) == "S" or not kt or e != e: return (_np.nan, "", "")
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import exitv2 as _X2
+        b, T5 = _bars(r.ticker); tmin = _mins(kt) + 10
+        i = [x for x, t in enumerate(T5) if _mins(t) >= tmin][0]; o, h, l, c = (b[k].values for k in ("Open", "High", "Low", "Close"))
+        n = len([t for t in T5 if t <= "15:50"])
+        S0, G0 = r.stop, r.target
+        sf = getattr(r, "stop_frozen", _np.nan)
+        if str(sf) not in ("", "nan"): S0, G0 = sf, getattr(r, "target_frozen", _np.nan)
+        sa = float(S0) if str(S0) not in ("", "nan") else -1.0; ga = float(G0) if str(G0) not in ("", "nan") else None
+        if r.ticker not in _M1: _M1[r.ticker] = _X2.find_1m(r.ticker, day, D)
+        pr, kd, bar, path = _X2.walk_v2(T5, o, h, l, c, i, e, sa, ga, n, m1=_M1[r.ticker], fill_min=T5[i])
+        if pr is None: return (_np.nan, "none", "")
+        if kd == "close" and T5[n - 1] < "15:50" and day == _now.strftime("%Y-%m-%d") and _hm < "16:00": return (_np.nan, "open", path)
+        return (pr / e - 1 - 0.002, kd, path)
+    except Exception: return (_np.nan, "err", "")
 def _add_k(X):
     kt = [_known(r) for r in X.itertuples()]; rk = [_real_k(r, k) for r, k in zip(X.itertuples(), kt)]
     X["known_time"] = kt; X["real_entry_k"] = [round(x[0], 6) if x[0] == x[0] else _np.nan for x in rk]
     X["real_ret_abs_k"] = [round(x[1] * 100, 2) if x[1] == x[1] else _np.nan for x in rk]; X["real_exit_abs_k"] = [x[2] for x in rk]
+    X["_v2"] = [(_np.nan, x[2], "") if x[2] in ("stop_already", "target_already", "nobars", "none", "err", "") else _real_k_v2(r, k, x[0])
+                for r, k, x in zip(X.itertuples(), kt, rk)]
 try:
     # first_logged_et / first_status = the first NEW row of decision_log (the audit's frozen "taken"); live_univ = the ticker was in_universe in
     # scan_log no later than entry_time + 15 min; live_at_log = first logged <= entry_time + 15 and live_univ and the bot was live that day.
@@ -298,6 +320,11 @@ try:
             except Exception: pass
 except Exception as _e:
     import traceback; open(P("uncapped_err.txt"), "a").write("live cols\n" + traceback.format_exc()[-2000:] + "\n")
+for _X in [A] + _VAN:  # exit_v2 columns LAST (12-14 post-close, James ruling 12-12): old columns unchanged
+    if "_v2" not in _X.columns: _X["_v2"] = [(_np.nan, "", "")] * len(_X)
+    _X["real_ret_abs_k_v2"] = [round(x[0] * 100, 2) if x[0] == x[0] else _np.nan for x in _X["_v2"]]
+    _X["real_exit_abs_k_v2"] = [x[1] for x in _X["_v2"]]; _X["exit_v2_path"] = [x[2] for x in _X["_v2"]]
+    _X.drop(columns="_v2", inplace=True)
 A.to_csv(P("lab_all_trades.csv"), index=False)
 if _VAN: _VAN[0].to_csv(P("lab_vanished.csv"), index=False)
 _k = A[(A.cap_taken == 1) & (A.exit.astype(str) != "open") & A.real_ret.notna()]
