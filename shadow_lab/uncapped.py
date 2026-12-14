@@ -103,6 +103,18 @@ def _walk(o, h, l, c, T5, i, e, st, tg, n):
         if h[j] >= tg: return tg / e - 1 - 0.002, "target"
     if T5[n - 1] < "15:50" and day == _now.strftime("%Y-%m-%d") and _hm < "16:00": return _np.nan, "open"
     return c[n - 1] / e - 1 - 0.002, "close"
+def _walk_tol(o, h, l, c, T5, i, e, st, tg, n, eps=1e-6):
+    """audit A71/A60 (12-14): same walk as _walk, touch-equal counts with a 1e-6 relative tolerance (Yahoo float32 bars). Email columns only."""
+    S = st * (1 + eps); G = tg * (1 - eps)
+    if l[i] <= S: return st / e - 1 - 0.002, "stop"
+    if h[i] >= G and c[i] >= G: return tg / e - 1 - 0.002, "target"
+    for j in range(i + 1, n):
+        if o[j] <= S: return min(o[j], st) / e - 1 - 0.002, "stop"
+        if l[j] <= S: return st / e - 1 - 0.002, "stop"
+        if o[j] >= G: return max(o[j], tg) / e - 1 - 0.002, "target"
+        if h[j] >= G: return tg / e - 1 - 0.002, "target"
+    if T5[n - 1] < "15:50" and day == _now.strftime("%Y-%m-%d") and _hm < "16:00": return _np.nan, "open"
+    return c[n - 1] / e - 1 - 0.002, "close"
 NA5 = (_np.nan, _np.nan, "", _np.nan, "")
 def _real(r):
     """-> (real_entry, real_ret pct-rewalk, real_exit, real_ret_abs, real_exit_abs). abs = the email's ABSOLUTE stop/target from the later
@@ -281,7 +293,7 @@ try:
                 b, T5 = _bars(r.ticker); o, h, l, c = (b[q].values for q in ("Open", "High", "Low", "Close")); e = r.real_entry
                 i = [x for x, t in enumerate(T5) if _mins(t) >= _mins(r.entry_time) + 10][0]; e = float(o[i]); n = len([t for t in T5 if t <= "15:50"])  # same bar as real_entry
                 sa = s_ if s_ == s_ else -1.0; ga = g_ if g_ == g_ else _np.inf
-                ra = _np.nan if (e <= sa or e >= ga) else _walk(o, h, l, c, T5, i, e, sa, ga, n)[0]
+                ra = _np.nan if (e <= sa * (1 + 1e-6) or e >= ga * (1 - 1e-6)) else _walk_tol(o, h, l, c, T5, i, e, sa, ga, n)[0]  # A71: email levels, tolerant touch
                 A.at[j, "real_ret_abs_email"] = round(ra * 100, 2) if ra == ra else _np.nan
             except Exception: pass
 except Exception as _e:
