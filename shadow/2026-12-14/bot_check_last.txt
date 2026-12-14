@@ -1,1 +1,1 @@
-10:27 ET bot_check: 24/26 OK | FAIL: board_rows_batch: 208/209 missing [414] | trades_batch: 147 taken; entry price not in bar/prev close ['419 B_RED_TO_GREEN:ANNX']
+10:32 ET bot_check: 24/26 OK | FAIL: board_rows_batch: 208/209 missing [414] | trades_batch: 159 taken; entry price not in bar/prev close ['419 B_RED_TO_GREEN:ANNX']
