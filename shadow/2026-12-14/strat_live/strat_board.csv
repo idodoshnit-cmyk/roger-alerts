@@ -1,13 +1,13 @@
 date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
-2026-12-14,B33 ORB5,own,own,0,2,1,50.0,4.325,8.65,5,2,AKAN GNLN
-2026-12-14,B34 ORB15,own,own,0,0,0,,,0.0,0,0,
+2026-12-14,B33 ORB5,own,own,0,2,1,50.0,-0.04,-0.08,9,2,AKAN GNLN
+2026-12-14,B34 ORB15,own,own,0,2,1,50.0,-0.43,-0.86,5,2,CNEY IZM
 2026-12-14,B35 ORB30,own,own,0,0,0,,,0.0,0,0,
 2026-12-14,B36 GAPGO,own,own,0,0,0,,,0.0,0,0,
 2026-12-14,B37 MICRO,own,own,0,0,0,,,0.0,0,0,
 2026-12-14,B38 VWAPPB,own,own,0,0,0,,,0.0,0,0,
 2026-12-14,B39 SHANNON,own,own,0,0,0,,,0.0,0,0,
 2026-12-14,B40 FLAG,own,own,0,0,0,,,0.0,0,0,
-2026-12-14,B41 R2G,own,own,0,0,0,,,0.0,0,0,
-2026-12-14,B42 FIRSTPB,own,own,0,2,0,0.0,-3.22,-6.44,2,1,KODK XLAB
+2026-12-14,B41 R2G,own,own,0,2,0,0.0,-0.195,-0.39,2,2,SVV TRTX
+2026-12-14,B42 FIRSTPB,own,own,0,2,0,0.0,-1.955,-3.91,3,1,KODK QSI
 2026-12-14,B43 ELEPHANT,own,own,0,0,0,,,0.0,0,0,
 2026-12-14,B44 DIPCH,own,own,0,0,0,,,0.0,0,0,

@@ -1,1 +1,4 @@
 family,num,bot,n,avg_real,avg_real_abs,n_abs,avg_lab,n_stop_already,n_target_already,n_live,date
+batch,211,211 A_PM_MID_HOLD,1,-1.11,,0,-1.11,1,0,0,2026-12-14
+combo,123,123 ORB5_X_FIT,1,-7.2,,0,9.8,0,0,1,2026-12-14
+guide,154,154 QULLA_EP_ORB,1,-1.26,-2.31,1,-1.26,0,0,0,2026-12-14
