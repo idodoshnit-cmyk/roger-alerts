@@ -1,3 +1,7 @@
 date,family,num,bot,side,ticker,entry_time,entry,stop,target,vanished,first_logged_et,first_status,real_entry,real_ret_abs,real_exit_abs,known_time,real_entry_k,real_ret_abs_k,real_exit_abs_k,live_univ,live_at_log,cap_taken_first
 2026-12-14,batch,292,292 D_ENGULF_VWAP_PMH,L,TRTX,09:45,6.66,6.621047,6.737905,1,09:52:24,TAKEN,6.679999828338623,,open,09:53,6.71,,open,1,1.0,1.0
-2026-12-14,batch,307,307 D_TIGHT_PMH_EMA_CLOSETOP,L,TRTX,09:50,6.701,6.58,6.943001,1,09:57:24,TAKEN,6.684999942779541,,open,09:58,,,none,1,1.0,1.0
+2026-12-14,batch,307,307 D_TIGHT_PMH_EMA_CLOSETOP,L,TRTX,09:50,6.701,6.58,6.943001,1,09:57:24,TAKEN,6.684999942779541,,open,09:58,6.695,,open,1,1.0,1.0
+2026-12-14,combo,119,119 ORB30_X_FIT,L,KEP,10:00,10.665,9.91845,11.7315,1,10:07:24,TAKEN,10.654999732971191,,open,10:08,,,none,1,1.0,1.0
+2026-12-14,combo,131,131 ORB30_X_WIDE,L,KEP,10:00,10.665,9.3852,12.798,1,10:07:24,TAKEN,10.654999732971191,,open,10:08,,,none,1,1.0,1.0
+2026-12-14,strat,35,35 ORB30,L,KEP,10:00,10.665,10.57,,1,10:07:24,TAKEN,10.654999732971191,,open,10:08,,,none,1,1.0,1.0
+2026-12-14,combo,65,65 VWAPPB+2ND2,L,KEP,10:05,10.67,10.517293,10.975414,1,10:12:26,TAKEN,,,none,10:13,,,none,1,1.0,1.0
