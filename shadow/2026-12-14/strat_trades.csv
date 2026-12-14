@@ -1,4 +1,8 @@
 bot,ticker,signal_time,entry_time,entry,stop,target,result_pct,exit,taken
-33 ORB5,AKAN,09:30,09:35,1.8902,1.80005,,2.97,open,1
+33 ORB5,AKAN,09:30,09:35,1.8902,1.80005,,-0.77,open,1
 33 ORB5,GNLN,09:30,09:35,2.13,1.917,,9.42,open,1
-33 ORB5,WNW,09:30,09:35,1.35,1.25,,-4.84,open,0
+33 ORB5,WNW,09:30,09:35,1.35,1.25,,-7.61,stop,0
+42 FIRSTPB,KODK,09:35,09:40,9.1199,8.92,9.519699,-2.39,stop,1
+33 ORB5,XLAB,09:35,09:40,2.83,2.547,,-6.09,open,0
+42 FIRSTPB,XLAB,09:35,09:40,2.77,2.57,3.17,-4.05,open,1
+33 ORB5,YMAT,09:35,09:40,2.78,2.65,,-4.88,stop,0
