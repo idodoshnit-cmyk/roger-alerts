@@ -2471,3 +2471,15 @@ batch|431|YSXT|14:00,14:07,open
 tuned|336|GNLN|14:00,14:07,open
 tuned|336|TWG|14:00,14:07,open
 tuned|336|YMAT|14:00,14:07,open
+guide|174|GNLN|14:05,14:12,open
+guide|148|QDEL|14:05,14:12,open
+guide|148|YMAT|14:05,14:12,open
+candle|186|ARMP|14:05,14:12,stop
+candle|195|ARMP|14:05,14:12,stop
+candle|202|ARMP|14:05,14:12,stop
+candle|207|ARMP|14:05,14:12,open
+candle|193|NKLR|14:05,14:12,open
+batch|223|ARMP|13:50,14:12,stop
+batch|239|KODK|13:55,14:12,open
+batch|318|TROO|14:05,14:12,open
+batch|431|TROO|14:05,14:12,open
