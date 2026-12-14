@@ -1,7 +1,7 @@
 date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
 2026-12-14,B33 ORB5,own,own,0,2,0,0.0,-7.585,-15.17,15,0,AKAN GNLN
-2026-12-14,B34 ORB15,own,own,0,2,0,0.0,-6.845,-13.69,17,0,CNEY ISOU
-2026-12-14,B35 ORB30,own,own,0,2,0,0.0,-6.845,-13.69,16,0,CNEY ISOU
+2026-12-14,B34 ORB15,own,own,0,2,0,0.0,-6.92,-13.84,17,0,CNEY ISOU
+2026-12-14,B35 ORB30,own,own,0,2,0,0.0,-6.92,-13.84,16,0,CNEY ISOU
 2026-12-14,B36 GAPGO,own,own,0,0,0,,,0.0,0,0,
 2026-12-14,B37 MICRO,own,own,0,2,0,0.0,-6.205,-12.41,3,0,YMAT XLAB
 2026-12-14,B38 VWAPPB,own,own,0,2,1,50.0,0.61,1.22,9,0,KEP TROO
