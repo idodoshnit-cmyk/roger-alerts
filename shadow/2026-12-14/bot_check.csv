@@ -105,3 +105,28 @@ check_et,item,status,detail
 2026-12-14T10:02,trades_candle,OK,6 taken; 
 2026-12-14T10:02,trades_batch,FAIL,55 taken; entry price not in bar/prev close ['419 B_RED_TO_GREEN:ANNX']
 2026-12-14T10:02,trades_committee,OK,5 taken; 
+2026-12-14T10:07,board_rows_strat,OK,12/12
+2026-12-14T10:07,board_rows_combo,OK,101/101
+2026-12-14T10:07,board_rows_guide,OK,38/38
+2026-12-14T10:07,board_rows_candle,OK,25/25
+2026-12-14T10:07,board_rows_batch,FAIL,208/209 missing [414]
+2026-12-14T10:07,board_rows_tuned,OK,12/12
+2026-12-14T10:07,board_rows_committee,OK,5/5
+2026-12-14T10:07,board_unknown_bots,OK,[]
+2026-12-14T10:07,roger_shadow_live(heartbeat),OK,2 min
+2026-12-14T10:07,collector(quotes.csv),OK,0 min
+2026-12-14T10:07,fresh_strat_trades,OK,0 min
+2026-12-14T10:07,fresh_combo_trades,OK,0 min
+2026-12-14T10:07,fresh_guide_trades,OK,0 min
+2026-12-14T10:07,fresh_candle_trades,OK,0 min
+2026-12-14T10:07,fresh_batch_trades,OK,0 min
+2026-12-14T10:07,fresh_tuned_trades,OK,0 min
+2026-12-14T10:07,fresh_committee_trades,OK,0 min
+2026-12-14T10:07,bars_files,OK,142
+2026-12-14T10:07,bars_feed_alive,OK,"newest bar 10:07, 100% of 142 tickers have a bar in the last 25 min"
+2026-12-14T10:07,trades_strat,OK,12 taken; 
+2026-12-14T10:07,trades_combo,OK,76 taken; 
+2026-12-14T10:07,trades_guide,OK,4 taken; 
+2026-12-14T10:07,trades_candle,OK,11 taken; 
+2026-12-14T10:07,trades_batch,FAIL,68 taken; entry price not in bar/prev close ['419 B_RED_TO_GREEN:ANNX']
+2026-12-14T10:07,trades_committee,OK,5 taken; 
