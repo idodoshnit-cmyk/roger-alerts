@@ -1,4 +1,7 @@
 family,num,bot,n,avg_real,avg_real_abs,n_abs,avg_lab,n_stop_already,n_target_already,n_live,date
 batch,209,209 A_PMH_RETEST,1,-2.81,,0,-2.81,1,0,0,2026-12-15
 batch,210,210 A_PML_RECLAIM,2,-0.11,0.94,2,-0.11,0,0,1,2026-12-15
+batch,212,212 A_GAP_FULLFILL_REV,1,-6.98,-5.1,1,-6.98,0,0,1,2026-12-15
+batch,228,228 A_ROUND_RECLAIM,1,-6.98,-5.1,1,-6.98,0,0,1,2026-12-15
+combo,84,84 GAPFILL_HOLD,1,0.58,-2.92,1,-8.29,0,0,0,2026-12-15
 strat,42,42 FIRSTPB,1,-4.24,,0,-4.24,1,0,0,2026-12-15

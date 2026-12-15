@@ -5,4 +5,4 @@ date,family,num,bot,side,ticker,entry_time,entry,stop,target,vanished,first_logg
 2026-12-15,combo,79,79 BEST4,L,SMHI,09:35,9.24,9.21,9.3,1,09:42:22,TAKEN,9.274999618530273,0.07,target,09:43,9.3,,target_already,1,1.0,1.0,,target_already,
 2026-12-15,combo,80,80 BEST4 R10,L,SMHI,09:35,9.24,8.316,11.088,1,09:42:22,TAKEN,9.274999618530273,,open,09:43,9.3,,open,1,1.0,1.0,,open,eod
 2026-12-15,strat,36,36 GAPGO,L,SMHI,09:35,9.24,9.21,9.3,1,09:42:22,TAKEN,9.274999618530273,0.07,target,09:43,9.3,,target_already,1,1.0,1.0,,target_already,
-2026-12-15,combo,52,52 R2G+CHEAP,L,SPCE,09:45,1.12,1.06,1.24,1,09:52:24,TAKEN,1.0901000499725342,,open,09:53,,,none,1,1.0,1.0,,none,
+2026-12-15,combo,52,52 R2G+CHEAP,L,SPCE,09:45,1.12,1.06,1.24,1,09:52:24,TAKEN,1.0901000499725342,-2.96,stop,09:53,,,none,1,1.0,1.0,,none,
