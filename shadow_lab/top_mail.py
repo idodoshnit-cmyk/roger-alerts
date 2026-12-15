@@ -67,8 +67,18 @@ if EARLY and not os.environ.get("TOPMAIL_FAST") and CANCEL_ON and os.path.exists
     _lv = _lv[(_lv.entry_time == EARLY_BAR) & (_lv.sent_et.map(mins) < mins(EARLY_BAR) + 2)]  # sent by the fast pass (before the 10:32 pass)
     _cp = os.path.join(D, "top_cancel.txt"); _done = set(open(_cp).read().split()) if os.path.exists(_cp) else set()
     _now_keep = set(zip(t.ticker.astype(str), t.num.astype(str)))
+    _lp = os.path.join(D, "top_cancel_log.csv")  # audit 12-15: log every fast-vs-10:32 difference (partial drops and added bots too)
+    _logged = set(open(_lp).read().splitlines()[1:]) if os.path.exists(_lp) else set()
     for _tk, _g in _lv.groupby("ticker"):
-        if _tk in _done or any((_tk, str(n)) in _now_keep for n in _g.num): continue
+        _em = set(_g.num.astype(str)); _nw = set(n for k, n in _now_keep if k == _tk)
+        _kind = "CANCEL" if not (_em & _nw) else "PARTIAL" if (_em - _nw) else "ADDED" if (_nw - _em) else ""
+        if _kind:
+            _row = f"{EARLY_BAR},{_tk},{_kind},{'+'.join(sorted(_em, key=int))},{'+'.join(sorted(_nw, key=int))},{'+'.join(sorted(_em - _nw, key=int))},{'+'.join(sorted(_nw - _em, key=int))}"
+            if _row not in _logged:
+                with open(_lp, "a") as f:
+                    if not os.path.exists(_lp) or os.path.getsize(_lp) == 0: f.write("entry_bar,ticker,kind,emailed_bots,bots_at_1032,dropped,added\n")
+                    f.write(_row + "\n")
+        if _tk in _done or _kind != "CANCEL": continue
         _title = f"❌ ביטול: בוט {'+'.join(sorted(set(_g.num), key=int))} כבר לא קונה {_tk}"
         _body = "\n".join([f"ביטול ההוראה על {_tk} מ-{_g.sent_et.iloc[0]} ניו יורק.",
                            "בבדיקה השנייה (נתוני נר 10:25 סופיים יותר) הבוט כבר לא קונה את המניה.",
