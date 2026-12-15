@@ -1870,3 +1870,15 @@ batch|322|ONCO|14:00,14:07,open
 batch|323|ONCO|14:00,14:07,open
 batch|432|ONCO|14:00,14:07,open
 batch|230|RZLV|14:00,14:07,open
+guide|148|CMTG|13:55,14:12,open
+guide|172|LFMD|14:05,14:12,open
+guide|175|SHMD|14:05,14:12,stop
+candle|184|IMDX|14:00,14:12,open
+candle|207|IMDX|14:00,14:12,open
+batch|415|CRMD|14:05,14:12,open
+batch|416|CRMD|14:05,14:12,open
+batch|420|CRMD|14:05,14:12,open
+batch|317|GEVO|14:05,14:12,open
+batch|329|LAES|14:05,14:12,open
+batch|215|LFMD|14:05,14:12,target
+batch|216|LFMD|14:05,14:12,target
