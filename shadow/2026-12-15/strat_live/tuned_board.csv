@@ -8,6 +8,6 @@ date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
 2026-12-15,B340 T196_PERSONAL,own,own,0,0,0,,,0.0,0,0,
 2026-12-15,B341 T173_PERSONAL,own,own,0,0,0,,,0.0,0,0,
 2026-12-15,B342 T328_PERSONAL,own,own,0,0,0,,,0.0,0,0,
-2026-12-15,B343 T283_PERSONAL,own,own,0,1,0,0.0,-3.71,-3.71,1,1,CNEY
+2026-12-15,B343 T283_PERSONAL,own,own,0,1,1,100.0,0.75,0.75,1,1,CNEY
 2026-12-15,B344 T124_PERSONAL,own,own,0,0,0,,,0.0,0,0,
-2026-12-15,B345 T45_PERSONAL,own,own,0,1,0,0.0,-0.6,-0.6,2,1,CMTG
+2026-12-15,B345 T45_PERSONAL,own,own,0,1,0,0.0,-1.01,-1.01,2,1,CMTG
