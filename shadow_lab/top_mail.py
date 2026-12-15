@@ -99,7 +99,7 @@ def bars_fetched_min(tk):  # ET minute when this ticker's bars were last fetched
 # 12-15 EMERGENCY (user 16:02Z "serious errors, fix now"; audit A79 INHD #469 sent 17 min after its entry candle, late universe join):
 # a regular-pass email goes out only within MAX_LAG min of the entry candle's open (normal path = entry + 7 min). Older rows are not sent;
 # each block is logged once in top_skipped.csv (reason LATE) for the auditors.
-MAX_LAG = 8  # 12-15 16:35Z user: why 10; normal regular send = entry + 7, so 8 blocks anything a cycle late
+MAX_LAG = 6  # 12-15 17:01Z user: "6 min max" (16:35Z it was 8). NOTE: the regular send is entry + 7, so today this blocks every regular-pass email (146)
 _spp = os.path.join(D, "top_sent.txt"); sent_pre = set(open(_spp).read().split()) if os.path.exists(_spp) else set()
 if not EARLY and len(t):
     _late = t[hm - t.entry_time.astype(str).map(mins) > MAX_LAG]
