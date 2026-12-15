@@ -29,9 +29,19 @@ if "--fetch" in sys.argv:  # 12-15 shadow test (user: send at ~10:30:45): own fr
             idx = pd.to_datetime(res["timestamp"], unit="s", utc=True).tz_convert("America/New_York")
             b = pd.DataFrame({"Open": q["open"], "High": q["high"], "Low": q["low"], "Close": q["close"], "Volume": q["volume"]}, index=idx).dropna(subset=["Close"])
             if len(b): b.to_csv(os.path.join(FB, f"{t}.csv"))
+            # audit 12-15 (1): the candle before the cut + the cut candle as fetched, with the fetch time, so revisions can be proven later
+            _p = pd.Timestamp(f"{day} {BAR}", tz="America/New_York"); _r = []
+            for _ts in (_p - pd.Timedelta(minutes=5), _p):
+                _x = b[b.index == _ts]
+                _r.append([t, _ts.strftime("%H:%M"), pd.Timestamp.now(tz="UTC").strftime("%H:%M:%S.%f")[:12]] +
+                          ([*_x.iloc[0][["Open", "High", "Low", "Close", "Volume"]].tolist()] if len(_x) else [""] * 5))
+            FETCHLOG.extend(_r)
         except Exception: pass
+    FETCHLOG = []
     _tk = [os.path.basename(f)[:-4] for f in glob.glob(os.path.join(src, "*.csv"))]
     with ThreadPoolExecutor(16) as ex: list(ex.map(_f, _tk))
+    pd.DataFrame(FETCHLOG, columns=["ticker", "bar", "fetch_utc", "Open", "High", "Low", "Close", "Volume"]).to_csv(
+        os.path.join(D, f"early_fetch_bars_{BAR.replace(':', '')}{'_dry' if DRY else ''}.csv"), index=False)
     print("fetched", len(os.listdir(FB)), "of", len(_tk), pd.Timestamp.now(tz="America/New_York").strftime("%H:%M:%S"), flush=True)
     src = FB
 cut = pd.Timestamp(f"{day} {BAR}", tz="America/New_York")
