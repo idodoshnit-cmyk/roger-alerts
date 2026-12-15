@@ -94,16 +94,24 @@ def _send(title, body, key):
 def _sweep_mailbox():
     """a later pass: mailbox emails without a ledger entry while no wait run is alive -> ledger first, then dispatch (once)"""
     try:
-        c, b = _api("GET", f"contents/mail/{now:%Y-%m-%d}?ref=mailbox")
-        if c != "200" or _waiter_alive(): return
-        c2, b2 = _api("GET", f"contents/sent/{now:%Y-%m-%d}?ref=mailbox"); done = set(x["name"] for x in json.loads(b2)) if c2 == "200" else set()
+        if _waiter_alive(): return
+        c, b = _api("GET", "git/ref/heads/mailbox")  # audit M2: tree by sha, not the (lagging) contents listing
+        if c != "200": return
+        c, b = _api("GET", f"git/trees/{json.loads(b)['object']['sha']}?recursive=1")
+        if c != "200": return
+        tr = [x["path"] for x in json.loads(b).get("tree", []) if x["type"] == "blob"]
+        pm, ps = f"mail/{now:%Y-%m-%d}/", f"sent/{now:%Y-%m-%d}/"
+        done = set(p[len(ps):] for p in tr if p.startswith(ps))
         import base64
-        for x in json.loads(b):
+        for x in [{"name": p[len(pm):]} for p in tr if p.startswith(pm)]:
             if not x["name"].endswith(".json") or x["name"] in done: continue
-            cl, _ = _api("PUT", f"contents/sent/{now:%Y-%m-%d}/{x['name']}", {"message": "ledger", "branch": "mailbox", "content": base64.b64encode(b"fallback").decode()})
+            cl, bl = _api("PUT", f"contents/sent/{now:%Y-%m-%d}/{x['name']}", {"message": "ledger", "branch": "mailbox", "content": base64.b64encode(b"fallback").decode()})
             if cl != "201": continue  # someone else wrote the ledger first
             cf, bf = _api("GET", f"contents/mail/{now:%Y-%m-%d}/{x['name']}?ref=mailbox"); m = json.loads(base64.b64decode(json.loads(bf)["content"]))
-            print("mailbox fallback", x["name"], "DRY " + m["title"] if os.environ.get("TOPMAIL_SWEEP_DRY") else _dispatch(m["title"], m["body"]))
+            rc = "DRY" if os.environ.get("TOPMAIL_SWEEP_DRY") else _dispatch(m["title"], m["body"])
+            print("mailbox fallback", x["name"], rc)
+            if rc not in ("204", "DRY"):  # audit M1: a failed send must not leave a ledger entry behind (else it is never sent)
+                print("ledger removed", _api("DELETE", f"contents/sent/{now:%Y-%m-%d}/{x['name']}", {"message": "unledger", "branch": "mailbox", "sha": json.loads(bl)["content"]["sha"]})[0])
     except Exception as e: print("sweep", e)
 if not os.environ.get("TOPMAIL_DRY") and not os.environ.get("TOPMAIL_FAST") and 631 <= hm <= 640: _sweep_mailbox()
 
@@ -137,11 +145,13 @@ if PHASE and CANCEL_ON and os.path.exists(os.path.join(D, "top_sent_levels.csv")
         if _kind != "CANCEL":
             rl = _real(_tk); ee = float(_g.entry.iloc[0])
             if rl is not None:
-                ro, rh, rlo = rl; s_r, g_r = stop_dn(ro * 0.90), tgt_up(ro * 1.15)
+                ro, rh, rlo = rl  # N2: the bot's own stop/target % (as emailed: levels / emailed entry), applied to the real Open
+                _sp = float(_g.stop.iloc[0]) / ee; _tp = float(_g.target.iloc[0]) / ee if str(_g.target.iloc[0]) not in ("", "nan") else None
+                s_r = stop_dn(ro * _sp); g_r = tgt_up(ro * _tp) if _tp else None
                 s_e, g_e = float(_g.email_stop.iloc[0]), (float(_g.email_target.iloc[0]) if str(_g.email_target.iloc[0]) not in ("", "nan") else None)
                 far = abs(ro / ee - 1) > 0.02
                 tch = (abs(s_r - s_e) >= tick(s_r) - 1e-9 and rlo <= max(s_r, s_e) * (1 + 1e-6)) or \
-                      (g_e is not None and abs(g_r - g_e) >= tick(g_r) - 1e-9 and rh >= min(g_r, g_e) * (1 - 1e-6))
+                      (g_e is not None and g_r is not None and abs(g_r - g_e) >= tick(g_r) - 1e-9 and rh >= min(g_r, g_e) * (1 - 1e-6))
                 if far or tch: _pr = f"PRICE real_open={ro} emailed={ee} stop {s_e}->{s_r} target {g_e}->{g_r} far={int(far)} touched={int(tch)}"
         for kd in [k for k in (_kind, "PRICE" if _pr else "") if k]:
             _row = f"{PHASE},{EARLY_BAR},{_tk},{kd},{'+'.join(sorted(_em, key=int))},{'+'.join(sorted(_nw, key=int))},{'+'.join(sorted(_em - _nw, key=int))},{'+'.join(sorted(_nw - _em, key=int))},\"{_pr if kd == 'PRICE' else ''}\""
@@ -164,7 +174,7 @@ if PHASE and CANCEL_ON and os.path.exists(os.path.join(D, "top_sent_levels.csv")
         if _pr and f"{_tk}:PRICE" not in _done:
             sends.append((f"{_tk}:PRICE", f"✏️ עדכון מחיר: {_tk} כניסה של הבוט ${px(ro)}",
                           [f"תיקון למייל על {_tk}: מחיר הכניסה האמיתי של הבוט (פתיחת נר {EARLY_BAR}) הוא ${px(ro)} ולא ${px(ee)}.",
-                           f"הרמות של הבוט לפי המחיר הזה: סטופ ${px(s_r)} | יעד ${px(g_r)}.", "אם קנית לפי המייל הקודם: עדכן את הסטופ והיעד לרמות האלה, או החלט בעצמך."]))
+                           f"הרמות של הבוט לפי המחיר הזה: סטופ ${px(s_r)} | יעד " + (f"${px(g_r)}." if g_r else "אין, למכור לפני הסגירה."), "אם קנית לפי המייל הקודם: עדכן את הסטופ והיעד לרמות האלה, או החלט בעצמך."]))
         for key, title, body in sends:
             body = "\n".join(body + ["", "זה תרגול, לא ייעוץ השקעות"])
             if os.environ.get("TOPMAIL_DRY"): print("DRY", title, "\n" + body); continue
