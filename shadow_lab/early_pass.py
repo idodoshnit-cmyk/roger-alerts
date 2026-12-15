@@ -53,7 +53,7 @@ if "--fetch" in sys.argv:  # 12-15 shadow test (user: send at ~10:30:45): own fr
     print("fetched", len(os.listdir(FB)), "of", len(_tk), pd.Timestamp.now(tz="America/New_York").strftime("%H:%M:%S"), flush=True)
     src = FB
 cut = pd.Timestamp(f"{day} {BAR}", tz="America/New_York")
-n_ok = 0; SI = []
+n_ok = 0; SI = []; MISS = []  # audit A80 note: tickers without a cut row or stand-in (missing from early_standin_*), with the reason
 ONLY = set(json.load(open(sys.argv[sys.argv.index("--tickers") + 1]))) if "--tickers" in sys.argv else None  # replay: universe at that time
 for f in glob.glob(os.path.join(src, "*.csv")):
     if ONLY is not None and os.path.basename(f)[:-4] not in ONLY: continue
@@ -76,9 +76,10 @@ for f in glob.glob(os.path.join(src, "*.csv")):
             row = pd.DataFrame({"Open": [op], "High": [op], "Low": [op], "Close": [op], "Volume": [0]}, index=[cut.isoformat(sep=" ")])
             b = pd.concat([b, row]); SI.append([tkr, "rmp" if ok else "prev", op, rp if rp is not None else "",
                                                 pd.Timestamp(rt, unit="s", tz="UTC").tz_convert("America/New_York").strftime("%H:%M:%S") if rt else ""])
+        elif STANDIN: MISS.append([tkr, "no_prev_candle", ix[-1].strftime("%H:%M") if len(ix) else ""])
         b.to_csv(os.path.join(E, "bars", os.path.basename(f)))
     except Exception as ex:
-        print("early skip", f, ex)
+        print("early skip", f, ex); MISS.append([os.path.basename(f)[:-4], "read_error", str(ex)[:80]])
 for x in ("strat_meta.csv", "news_log.csv", "halts.csv", "candidates.csv", "combo_daily.csv", "IWM_5m.csv", "board_trades.csv"):
     p = os.path.join(D, x)
     if os.path.exists(p): shutil.copy(p, os.path.join(E, x))
@@ -88,7 +89,13 @@ _si = pd.DataFrame(SI, columns=["ticker", "kind", "open", "rmp", "rmp_time_et"])
 _si.to_csv(os.path.join(E, "standin.csv"), index=False)  # top_mail (early) emails only real/rmp entries
 pd.DataFrame([[k, v[0]] for k, v in RMP.items() if v[0] is not None and v[1] and pd.Timestamp(v[1], unit="s", tz="UTC") >= cut],  # audit: no old price
              columns=["ticker", "rmp"]).to_csv(os.path.join(E, "rmp.csv"), index=False)
-if STANDIN: _si.to_csv(os.path.join(D, f"early_standin_{BAR.replace(':', '')}{TAG}.csv"), index=False)
+if STANDIN:
+    _si.to_csv(os.path.join(D, f"early_standin_{BAR.replace(':', '')}{TAG}.csv"), index=False)
+    _have = {os.path.basename(f)[:-4] for f in glob.glob(os.path.join(src, "*.csv"))}
+    try: _univ = set(json.load(open(tk))) if os.path.exists(tk) else set()
+    except Exception: _univ = set()
+    MISS += [[x, "no_bar_file", ""] for x in sorted(_univ - _have) if ONLY is None or x in ONLY]
+    pd.DataFrame(MISS, columns=["ticker", "reason", "detail"]).to_csv(os.path.join(D, f"early_missing_{BAR.replace(':', '')}{TAG}.csv"), index=False)
 print(f"early {day} {BAR}: {n_ok} bar files have the {BAR} candle, stand-ins {int((_si.kind != 'real').sum())}"
       f" (rmp {int((_si.kind == 'rmp').sum())})", flush=True)
 env = dict(os.environ, TOPMAIL_EARLY=D, TOPMAIL_EARLY_BAR=BAR)
