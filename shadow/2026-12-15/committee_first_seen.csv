@@ -86,3 +86,7 @@ key,first_seen,exit_first
 355|INHD|09:40,10:47,open
 356|INHD|09:40,10:47,target
 357|INHD|09:40,10:47,open
+354|TCX|09:50,12:17,open
+355|TCX|09:50,12:17,open
+356|TCX|09:50,12:17,stop
+357|TCX|09:50,12:17,open
