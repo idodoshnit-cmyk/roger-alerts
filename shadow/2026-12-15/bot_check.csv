@@ -3,3 +3,16 @@ check_et,item,status,detail
 2026-12-15T09:37,roger_shadow_live(heartbeat),OK,2 min
 2026-12-15T09:37,collector(quotes.csv),OK,0 min
 2026-12-15T09:37,bars_files,OK,133
+2026-12-15T09:42,board_rows_strat,OK,12/12
+2026-12-15T09:42,board_rows_combo,OK,101/101
+2026-12-15T09:42,board_rows_guide,OK,38/38
+2026-12-15T09:42,board_rows_candle,OK,25/25
+2026-12-15T09:42,board_rows_batch,FAIL,"208/210 missing [414, 435]"
+2026-12-15T09:42,board_rows_tuned,OK,12/12
+2026-12-15T09:42,board_rows_committee,FAIL,"0/5 missing [354, 355, 356, 357, 358]"
+2026-12-15T09:42,board_unknown_bots,OK,[]
+2026-12-15T09:42,roger_shadow_live(heartbeat),OK,2 min
+2026-12-15T09:42,collector(quotes.csv),OK,0 min
+2026-12-15T09:42,bars_files,OK,141
+2026-12-15T09:42,trades_strat,OK,3 taken; 
+2026-12-15T09:42,trades_combo,OK,11 taken; 
