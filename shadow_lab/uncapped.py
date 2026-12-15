@@ -274,8 +274,8 @@ try:
             V["real_entry"] = [x[0] for x in _RV]; V["real_ret_abs"] = [round(x[3] * 100, 2) if x[3] == x[3] else _np.nan for x in _RV]; V["real_exit_abs"] = [x[4] for x in _RV]
             _add_k(V); V["live_univ"] = [_lu(t, e) for t, e in zip(V.ticker, V.entry_time)]; _VAN.append(V)
         # cap replay over logged rows (lab rows + vanished rows), logging order, ties by entry_time then ticker (lab tie-break)
-        R0 = A[["family", "num", "ticker", "entry_time", "first_logged_et", "live_univ"]].copy(); R0["src"] = "A"; R0["ix"] = A.index
-        if _VAN: R1 = _VAN[0][["family", "num", "ticker", "entry_time", "first_logged_et", "live_univ"]].copy(); R1["src"] = "V"; R1["ix"] = _VAN[0].index; R0 = pd.concat([R0, R1])
+        R0 = A[["family", "num", "ticker", "entry_time", "first_logged_et", "first_status", "live_univ"]].copy(); R0["src"] = "A"; R0["ix"] = A.index
+        if _VAN: R1 = _VAN[0][["family", "num", "ticker", "entry_time", "first_logged_et", "first_status", "live_univ"]].copy(); R1["src"] = "V"; R1["ix"] = _VAN[0].index; R0 = pd.concat([R0, R1])
         R0 = R0[R0.first_logged_et != ""]
         # cap N per bot = the lab's own rule (guide_bots / strat_bots / combo_bots); fallback = this day's cap_taken count
         _capN = A[A.cap_taken == 1].groupby("num").size().to_dict()
@@ -291,7 +291,10 @@ try:
         if os.path.exists(_tcf):
             for _r in pd.read_csv(_tcf).itertuples(): _capN[int(_r.num)] = int(_r.cap)
         R0["lal"] = [int(day >= _from(int(n)) and lu == 1 and _mins(fl[:5]) <= _lim(e)) for n, fl, e, lu in zip(R0.num, R0.first_logged_et, R0.entry_time, R0.live_univ)]
-        R0 = R0.sort_values(["first_logged_et", "entry_time", "ticker"], kind="stable"); used = {}; ctf = []
+        # A76 (12-15): rows logged at the SAME time go in the order live decided them (first NEW TAKEN before NOT_TAKEN_*), then entry_time,
+        # ticker. Before, the tie went by ticker only, so 98 on 12-14 got GNLN+NKLR although live took (and emailed) GNLN+TWG.
+        R0["_tk"] = (R0.first_status != "TAKEN").astype(int)
+        R0 = R0.sort_values(["first_logged_et", "_tk", "entry_time", "ticker"], kind="stable"); used = {}; ctf = []
         for n, f, l in zip(R0.num, R0.family, R0.lal):
             N = 10 ** 6 if f == "board" else max(int(_capN.get(int(n), 1)), 1); k = used.get(int(n), 0)
             if l and k < N: used[int(n)] = k + 1; ctf.append(1)
