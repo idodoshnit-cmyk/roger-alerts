@@ -16,6 +16,24 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 src = sys.argv[sys.argv.index("--bars") + 1] if "--bars" in sys.argv else os.path.join(D, "strat_live", "bars")
 E = os.path.join(os.environ.get("EARLY_ROOT", "/tmp/early_pass"), day)
 shutil.rmtree(E, ignore_errors=True); os.makedirs(os.path.join(E, "bars"))
+if "--fetch" in sys.argv:  # 12-15 shadow test (user: send at ~10:30:45): own fresh 5m fetch of the lab's bar-file tickers (same request as strat_bots)
+    import requests
+    from concurrent.futures import ThreadPoolExecutor
+    UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120 Safari/537.36"}
+    FB = os.path.join(os.path.dirname(E), day + "_fetch"); shutil.rmtree(FB, ignore_errors=True); os.makedirs(FB)
+    def _f(t):
+        try:
+            j = requests.get(f"https://query2.finance.yahoo.com/v8/finance/chart/{t}", timeout=20, headers=UA,
+                             params=dict(interval="5m", range="1d", includePrePost="true")).json()
+            res = j["chart"]["result"][0]; q = res["indicators"]["quote"][0]
+            idx = pd.to_datetime(res["timestamp"], unit="s", utc=True).tz_convert("America/New_York")
+            b = pd.DataFrame({"Open": q["open"], "High": q["high"], "Low": q["low"], "Close": q["close"], "Volume": q["volume"]}, index=idx).dropna(subset=["Close"])
+            if len(b): b.to_csv(os.path.join(FB, f"{t}.csv"))
+        except Exception: pass
+    _tk = [os.path.basename(f)[:-4] for f in glob.glob(os.path.join(src, "*.csv"))]
+    with ThreadPoolExecutor(8) as ex: list(ex.map(_f, _tk))
+    print("fetched", len(os.listdir(FB)), "of", len(_tk), pd.Timestamp.now(tz="America/New_York").strftime("%H:%M:%S"), flush=True)
+    src = FB
 cut = pd.Timestamp(f"{day} {BAR}", tz="America/New_York")
 n_ok = 0
 ONLY = set(json.load(open(sys.argv[sys.argv.index("--tickers") + 1]))) if "--tickers" in sys.argv else None  # replay: universe at that time

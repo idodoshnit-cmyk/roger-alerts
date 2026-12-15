@@ -46,7 +46,7 @@ t = pd.concat([pd.read_csv(f) for f in [p] + [os.path.join(DT, f"{x}_trades.csv"
 t["num"] = t.bot.astype(str).str.extract(r"^(\d+)")[0]
 t = t[t.num.isin(BOTS) & (t.taken == 1) & (t.get("side", "L") != "S")].copy()
 mins = lambda s: int(s[:2]) * 60 + int(s[3:5])
-t = t[t.entry_time.astype(str).map(mins) + 2 <= hm]
+t = t[t.entry_time.astype(str).map(mins) + (0 if EARLY else 2) <= hm]
 if FROM_ET: t = t[t.entry_time.astype(str).map(mins) >= mins(FROM_ET)]
 if EARLY: t = t[t.entry_time.astype(str) == EARLY_BAR]  # early copy: the entry candle is cut to its Open, so the walk has no exit yet
 else: t = t[t.exit.astype(str) == "open"]  # a trade that already hit its stop/target is not sent (it is over)
