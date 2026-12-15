@@ -1,1 +1,1 @@
-11:52 ET bot_check: 25/27 OK | FAIL: board_rows_batch: 208/210 missing [414, 435] | trades_batch: 213 taken; entry price not in bar/prev close ['419 B_RED_TO_GREEN:YAAS', '419 B_RED_TO_GREEN:BNAI', '420 B_HOD_BREAK:XTND', '420 B_HOD_BREAK:ABVX']
+11:57 ET bot_check: 25/27 OK | FAIL: board_rows_batch: 208/210 missing [414, 435] | trades_batch: 217 taken; entry price not in bar/prev close ['419 B_RED_TO_GREEN:YAAS', '419 B_RED_TO_GREEN:BNAI', '420 B_HOD_BREAK:XTND', '420 B_HOD_BREAK:ABVX']
