@@ -30,6 +30,11 @@ import math
 def tick(x): return 0.01 if x >= 1 else 0.0001  # US tick: $1+ = 1 cent, below $1 = 0.0001 (audit 12-11: Blink rejects/rounds off-grid levels)
 def stop_up(x): q = tick(x); return round(math.ceil(round(x / q, 6)) * q, 4)    # stop rounded UP (tighter, never looser than the bot)
 def tgt_down(x): q = tick(x); return round(math.floor(round(x / q, 6)) * q, 4)  # target rounded DOWN
+# 12-15 (user: email follower must get the lab result): prices trade on the tick grid, so the bot's own trigger "Low <= 1.79082" is
+# exactly "Low <= 1.79" and "High >= 1.598615" is exactly "High >= 1.60". Stop rounded DOWN, target rounded UP = the same trigger as
+# the bot (replay 12-03..12-14, 7,560 live trades: same exit 98.9% vs 97.6% with up/down; the rest are sub-penny prints).
+def stop_dn(x): q = tick(x); return round(math.floor(round(x / q, 6)) * q, 4)
+def tgt_up(x): q = tick(x); return round(math.ceil(round(x / q, 6)) * q, 4)
 def px(x): q = tick(x); return f"{round(round(x / q) * q, 4):.2f}" if q == 0.01 else f"{round(round(x / q) * q, 4):.4f}"
 D = sys.argv[1].rstrip("/"); now = datetime.now(ZoneInfo("America/New_York"))
 hm = int(os.environ.get("TOPMAIL_TEST_HM", now.hour * 60 + now.minute))
@@ -108,7 +113,7 @@ for tk, g in t.groupby("ticker", sort=False):
     lev = []
     for x in g.itertuples():
         xe = float(x.entry); e = xe  # each bot's own entry (bots can enter the same ticker at different bars/prices)
-        s_em = stop_up(float(x.stop)); g_em = tgt_down(float(x.target)) if str(x.target) not in ("", "nan") else None
+        s_em = stop_dn(float(x.stop)); g_em = tgt_up(float(x.target)) if str(x.target) not in ("", "nan") else None
         tg = f"${px(g_em)} ({(g_em / e - 1) * 100:+.0f}%)" if g_em is not None else "אין, למכור לפני הסגירה"
         lines.append(f"• {x.bot}: כניסה ${px(xe)} ({x.entry_time}) | סטופ ${px(s_em)} ({(s_em / e - 1) * 100:+.0f}%) | יעד {tg}")
         lev.append({"date": now.strftime("%Y-%m-%d"), "sent_et": f"{hm // 60:02d}:{hm % 60:02d}", "ticker": tk, "num": x.num, "bot": x.bot, "entry_time": x.entry_time,
