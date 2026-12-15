@@ -6,7 +6,7 @@ date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
 2026-12-15,B338 T172_PERSONAL,own,own,0,0,0,,,0.0,0,0,
 2026-12-15,B339 T186_PERSONAL,own,own,0,0,0,,,0.0,0,0,
 2026-12-15,B340 T196_PERSONAL,own,own,0,0,0,,,0.0,0,0,
-2026-12-15,B341 T173_PERSONAL,own,own,0,1,1,100.0,0.9,0.9,4,1,KDK
+2026-12-15,B341 T173_PERSONAL,own,own,0,1,1,100.0,0.77,0.77,4,1,KDK
 2026-12-15,B342 T328_PERSONAL,own,own,0,0,0,,,0.0,0,0,
 2026-12-15,B343 T283_PERSONAL,own,own,0,1,0,0.0,-15.2,-15.2,1,0,CNEY
 2026-12-15,B344 T124_PERSONAL,own,own,0,0,0,,,0.0,0,0,
