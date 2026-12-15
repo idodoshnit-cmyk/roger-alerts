@@ -247,14 +247,19 @@ for tk, g in t.groupby("ticker", sort=False):
         print("top mail SKIP_THIN", tk, why); continue
     g = g.sort_values("num", key=lambda s: s.astype(int)); e = float(g.entry.iloc[0]); et = str(g.entry_time.iloc[0])
     late = hm - mins(et) > 20; cur = last_price(tk)  # 12-10 audit (XHG halt): always check the price at send time
+    BK = bool(os.environ.get("TOPMAIL_BACKUP"))  # 12-15 17:06Z user: backup sends at 10:31:30/40, 10:32:00 when the fast email did not go out
+    if EARLY and os.path.exists(os.path.join(DT, "rmp.csv")):  # fresh Yahoo price from this pass's own fetch
+        _rm = pd.read_csv(os.path.join(DT, "rmp.csv")); _rm = _rm[_rm.ticker == tk]
+        if len(_rm): cur = float(_rm.rmp.iloc[0])
     jump = cur is not None and cur > e * 1.03
     g = g.drop_duplicates("num"); ns = list(g.num); nums = "+".join(ns) if len(ns) <= 6 else "+".join(ns[:6]) + f" ועוד {len(ns) - 6}"
-    title = f"🧪 בוט {nums} (לא רוג׳ר): קנה {tk} בסביבות ${px(e)}" + (" | מאוחר" if late else "") + (" | המחיר קפץ" if jump else "") + (" (מבחן סימולטור)" if SIM_TEST else " (5 המובילים בלייב, מדגם קטן)" if LIVE_TOP else " (תרגול)")
+    title = f"🧪 בוט {nums} (לא רוג׳ר): קנה {tk} בסביבות ${px(e)}" + (" | מאוחר" if late else "") + (" | גיבוי, מאוחר" if BK else "") + (" | המחיר קפץ" if jump else "") + (" (מבחן סימולטור)" if SIM_TEST else " (5 המובילים בלייב, מדגם קטן)" if LIVE_TOP else " (תרגול)")
     il = lambda hhmm: f"{(mins(hhmm) + 7 * 60) // 60:02d}:{(mins(hhmm) + 7 * 60) % 60:02d}"  # NY -> Israel (+7h in December)
     head = (f"בוטי מעבדה {'+'.join(ns)}: מבחן סימולטור (4 המובילים בסימולטור), לא בוט מוכח, לא רוג׳ר." if SIM_TEST else
             f"בוטי מעבדה {'+'.join(ns)}: מ-5 המובילים במסחר החי, מדגם קטן (6-7 עסקאות), לא בוט מוכח, לא רוג׳ר." if LIVE_TOP else
             f"בוטי מעבדה {'+'.join(ns)}, לא רוג׳ר. תרגול בלבד, לא מוכח.")
     lines = [head, "", f"מניה: {tk}", f"כניסה של הבוט: ${px(e)} (נר {et} ניו יורק = {il(et)} ישראל)", "סכום: 50% מה-$100 = $50"]
+    if BK: lines.append(f"⚠️ גיבוי: המייל המהיר לא יצא. ההחלטה הייתה ב-{et} ניו יורק, עכשיו {now:%H:%M:%S}. מחיר עכשיו: " + (f"${px(cur)}" if cur else "לא ידוע") + ". אם המחיר רחוק מהכניסה, עדיף לדלג.")
     if jump: lines.append(f"⚠️ המחיר כבר קפץ: עכשיו ${px(cur)}, יותר מ-3% מעל הכניסה (אולי עצירת מסחר). עדיף לדלג.")
     if late and not jump: lines.append(f"⚠️ מאוחר: האות היה ב-{et} ניו יורק. מחיר אחרון: " + (f"${px(cur)}" if cur else "לא ידוע") + ". אם המחיר רחוק מהכניסה, עדיף לדלג.")
     lev = []
