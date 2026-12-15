@@ -1,13 +1,13 @@
 date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
-2026-12-15,B33 ORB5,own,own,0,2,0,0.0,-5.35,-10.7,7,1,BRUN GEVO
-2026-12-15,B34 ORB15,own,own,0,2,2,100.0,0.335,0.67,4,2,KDK SMHI
-2026-12-15,B35 ORB30,own,own,0,2,1,50.0,-0.11,-0.22,2,2,KYNB SMHI
+2026-12-15,B33 ORB5,own,own,0,2,0,0.0,-5.51,-11.02,7,1,BRUN GEVO
+2026-12-15,B34 ORB15,own,own,0,2,1,50.0,-1.39,-2.78,4,2,KDK SMHI
+2026-12-15,B35 ORB30,own,own,0,2,0,0.0,-1.11,-2.22,2,2,KYNB SMHI
 2026-12-15,B36 GAPGO,own,own,0,0,0,,,0.0,0,0,
 2026-12-15,B37 MICRO,own,own,0,0,0,,,0.0,0,0,
 2026-12-15,B38 VWAPPB,own,own,0,0,0,,,0.0,0,0,
 2026-12-15,B39 SHANNON,own,own,0,0,0,,,0.0,0,0,
 2026-12-15,B40 FLAG,own,own,0,0,0,,,0.0,0,0,
-2026-12-15,B41 R2G,own,own,0,2,0,0.0,-2.46,-4.92,3,2,KYTX SHMD
-2026-12-15,B42 FIRSTPB,own,own,0,2,1,50.0,-1.935,-3.87,3,1,CMTG LAES
+2026-12-15,B41 R2G,own,own,0,2,0,0.0,-2.935,-5.87,3,1,KYTX SHMD
+2026-12-15,B42 FIRSTPB,own,own,0,2,0,0.0,-3.105,-6.21,3,1,CMTG LAES
 2026-12-15,B43 ELEPHANT,own,own,0,0,0,,,0.0,0,0,
 2026-12-15,B44 DIPCH,own,own,0,0,0,,,0.0,0,0,
