@@ -53,6 +53,7 @@ p = os.path.join(DT, "combo_trades.csv")
 if not os.path.exists(p): sys.exit(0)
 t = pd.concat([pd.read_csv(f) for f in [p] + [os.path.join(DT, f"{x}_trades.csv") for x in ("strat", "batch", "guide", "candle", "tuned", "committee")] if os.path.exists(f)], ignore_index=True)  # 12-10: every live lab family
 t["num"] = t.bot.astype(str).str.extract(r"^(\d+)")[0]
+T_SIG = t[t.num.isin(BOTS) & (t.get("side", "L") != "S")].copy()  # A80: taken or not (a signal row pushed out by the cap)
 t = t[t.num.isin(BOTS) & (t.taken == 1) & (t.get("side", "L") != "S")].copy()
 T_ALL = t.copy()  # every taken email-bot row (the 10:37 check must also see trades that are already closed)
 mins = lambda s: int(s[:2]) * 60 + int(s[3:5])
@@ -129,6 +130,12 @@ if PHASE and CANCEL_ON and os.path.exists(os.path.join(D, "top_sent_levels.csv")
     _lim = mins(EARLY_BAR) + (2 if PHASE == "1032" else 7)
     _lv = _lv[(_lv.entry_time == EARLY_BAR) & ((_lv.sent_et.map(mins) <= _lim) if PHASE == "1032" else (_lv.sent_et.map(mins) < _lim))]  # audit: 10:32:00 backup
     _T = (t if PHASE == "1032" else T_ALL[T_ALL.entry_time.astype(str) == EARLY_BAR])
+    _LATE_BOTS = set()  # audit A80: at 1037 a row that joined after the 10:32 pass (not in its ticker list) can displace an on-time row in the
+    if PHASE == "1037":  # lab cap; for such a bot no PARTIAL/CANCEL is sent (logged LATE_DISPLACE), the on-time emails stand
+        _ul = os.path.join(D, f"early_standin_{EARLY_BAR.replace(':', '')}_1032.csv")
+        if os.path.exists(_ul):
+            _ok = set(pd.read_csv(_ul, dtype=str).ticker)
+            _LATE_BOTS = set(_T[~_T.ticker.astype(str).isin(_ok)].num.astype(str))
     _cp = os.path.join(D, "top_cancel.txt"); _done = set(open(_cp).read().split()) if os.path.exists(_cp) else set()
     _lp = os.path.join(D, "top_cancel_log.csv")
     _logged = set(open(_lp).read().splitlines()[1:]) if os.path.exists(_lp) else set()
@@ -141,6 +148,9 @@ if PHASE and CANCEL_ON and os.path.exists(os.path.join(D, "top_sent_levels.csv")
     for _tk, _g in _lv.groupby("ticker"):
         _em = set(_g.num.astype(str)); _rows = _T[_T.ticker.astype(str) == _tk]; _nw = set(_rows.num.astype(str))
         _kind = "CANCEL" if not (_em & _nw) else "PARTIAL" if (_em - _nw) else "ADDED" if (_nw - _em) else ""
+        _sig = set(T_SIG[(T_SIG.ticker.astype(str) == _tk) & (T_SIG.entry_time.astype(str) == EARLY_BAR)].num.astype(str))
+        if _kind in ("CANCEL", "PARTIAL") and (_em - _nw) <= (_LATE_BOTS & _sig):  # every dropped bot: still has the signal + has a late row
+            _kind = "LATE_DISPLACE"  # a late row took the slot: log only (A80)
         _pr = ""
         if _kind != "CANCEL":
             rl = _real(_tk); ee = float(_g.entry.iloc[0])
