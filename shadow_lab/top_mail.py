@@ -59,6 +59,29 @@ t = t[t.entry_time.astype(str).map(mins) + (0 if EARLY else 2) <= hm]
 if FROM_ET: t = t[t.entry_time.astype(str).map(mins) >= mins(FROM_ET)]
 if EARLY: t = t[t.entry_time.astype(str) == EARLY_BAR]  # early copy: the entry candle is cut to its Open, so the walk has no exit yet
 else: t = t[t.exit.astype(str) == "open"]  # a trade that already hit its stop/target is not sent (it is over)
+# 12-15 CANCEL (audit request; EXYN 12-07 lesson): the 10:30:20 fast pass decides on a 10:25 candle only 20 s old. In the 10:32 early pass
+# (fresh fetch, same frozen code) a ticker the fast pass emailed whose emailed bots ALL no longer take it gets ONE "ביטול" email.
+CANCEL_ON = False
+if EARLY and not os.environ.get("TOPMAIL_FAST") and CANCEL_ON and os.path.exists(os.path.join(D, "top_sent_levels.csv")):
+    _lv = pd.read_csv(os.path.join(D, "top_sent_levels.csv"), dtype=str)
+    _lv = _lv[(_lv.entry_time == EARLY_BAR) & (_lv.sent_et.map(mins) < mins(EARLY_BAR) + 2)]  # sent by the fast pass (before the 10:32 pass)
+    _cp = os.path.join(D, "top_cancel.txt"); _done = set(open(_cp).read().split()) if os.path.exists(_cp) else set()
+    _now_keep = set(zip(t.ticker.astype(str), t.num.astype(str)))
+    for _tk, _g in _lv.groupby("ticker"):
+        if _tk in _done or any((_tk, str(n)) in _now_keep for n in _g.num): continue
+        _title = f"❌ ביטול: בוט {'+'.join(sorted(set(_g.num), key=int))} כבר לא קונה {_tk}"
+        _body = "\n".join([f"ביטול ההוראה על {_tk} מ-{_g.sent_et.iloc[0]} ניו יורק.",
+                           "בבדיקה השנייה (נתוני נר 10:25 סופיים יותר) הבוט כבר לא קונה את המניה.",
+                           "אם עוד לא קנית: לא לקנות.", "אם כבר קנית: הבוט לא מנהל את העסקה הזאת. אפשר להשאיר את הסטופ והיעד מהמייל או למכור.",
+                           "", "זה תרגול, לא ייעוץ השקעות"])
+        if os.environ.get("TOPMAIL_DRY"): print("DRY", _title, "\n" + _body); continue
+        _r = subprocess.run(["curl", "-s", "-o", "/dev/null", "-w", "%{http_code}", "-X", "POST",
+                             "-H", "Authorization: Bearer " + os.environ.get("DISPATCH_TOKEN", ""), "-H", "Accept: application/vnd.github+json",
+                             f"https://api.github.com/repos/{os.environ.get('GITHUB_REPOSITORY', '')}/actions/workflows/dipch_email.yml/dispatches",
+                             "-d", json.dumps({"ref": "main", "inputs": {"title": _title, "body": _body}})], capture_output=True, text=True)
+        print("top mail CANCEL", _tk, _r.stdout)
+        if _r.stdout.strip() == "204":
+            with open(_cp, "a") as f: f.write(_tk + "\n")
 def bars_fetched_min(tk):  # ET minute when this ticker's bars were last fetched: the signal bar must have been final then
     f = os.path.join(D, "strat_live", "bars", tk + ".csv")
     if not os.path.exists(f): return 10 ** 6 if os.environ.get("TOPMAIL_TEST_HM") else -1
