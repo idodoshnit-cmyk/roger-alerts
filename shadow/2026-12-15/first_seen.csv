@@ -2085,3 +2085,17 @@ batch|385|KDK|15:10,15:17,open
 batch|386|KDK|15:10,15:17,open
 batch|427|PLAY|15:10,15:17,open
 batch|319|SPWH|15:10,15:17,open
+combo|81|LAES|15:15,15:22,stop
+combo|141|LAES|15:15,15:22,open
+guide|148|GEVO|15:15,15:22,stop
+guide|147|ONCO|15:15,15:22,open
+batch|417|ELMT|09:55,15:22,target
+batch|415|ELMT|10:05,15:22,target
+batch|416|ELMT|10:05,15:22,target
+batch|420|ELMT|13:30,15:22,stop
+batch|211|LAES|15:15,15:22,stop
+batch|246|LAES|15:15,15:22,stop
+batch|241|NWCL|15:15,15:22,open
+batch|251|NWCL|15:15,15:22,open
+batch|242|TCX|15:15,15:22,open
+batch|250|TCX|15:15,15:22,open
