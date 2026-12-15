@@ -17,3 +17,16 @@ combo|79|SMHI|09:35,09:42,open
 combo|80|SMHI|09:35,09:42,open
 combo|113|SMHI|09:35,09:42,open
 combo|125|SMHI|09:35,09:42,open
+batch|211|BRUN|09:35,09:47,stop
+batch|211|CMTG|09:35,09:47,open
+batch|210|KYNB|09:35,09:47,target
+batch|210|LENZ|09:35,09:47,open
+batch|210|PLAY|09:35,09:47,stop
+batch|210|CABO|09:40,09:47,open
+batch|212|CABO|09:40,09:47,open
+batch|228|CABO|09:40,09:47,open
+batch|209|CMTG|09:40,09:47,stop
+batch|285|CMTG|09:40,09:47,open
+batch|364|SMHI|09:40,09:47,open
+batch|384|SMHI|09:40,09:47,open
+batch|404|SMHI|09:40,09:47,open

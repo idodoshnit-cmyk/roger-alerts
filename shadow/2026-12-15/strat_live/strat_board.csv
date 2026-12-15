@@ -1,8 +1,8 @@
 date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
-2026-12-15,B33 ORB5,own,own,0,2,1,50.0,-0.49,-0.98,3,2,BRUN KYNB
+2026-12-15,B33 ORB5,own,own,0,2,0,0.0,-4.655,-9.31,3,1,BRUN KYNB
 2026-12-15,B34 ORB15,own,own,0,0,0,,,0.0,0,0,
 2026-12-15,B35 ORB30,own,own,0,0,0,,,0.0,0,0,
-2026-12-15,B36 GAPGO,own,own,0,1,1,100.0,0.02,0.02,1,1,SMHI
+2026-12-15,B36 GAPGO,own,own,0,0,0,,,0.0,0,0,
 2026-12-15,B37 MICRO,own,own,0,0,0,,,0.0,0,0,
 2026-12-15,B38 VWAPPB,own,own,0,0,0,,,0.0,0,0,
 2026-12-15,B39 SHANNON,own,own,0,0,0,,,0.0,0,0,

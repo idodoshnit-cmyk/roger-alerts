@@ -11,7 +11,7 @@ date,brain,side,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,ti
 2026-12-15,B54 R2G+BVOL2,L,own,own,0,0,0,,,0.0,0,0,
 2026-12-15,B55 R2G+RSCORE,L,own,own,0,0,0,,,0.0,0,0,
 2026-12-15,B56 R2G R10,L,own,own,0,0,0,,,0.0,0,0,
-2026-12-15,B57 GAPGO+PRICE5,L,own,own,0,1,1,100.0,0.02,0.02,1,1,SMHI
+2026-12-15,B57 GAPGO+PRICE5,L,own,own,0,0,0,,,0.0,0,0,
 2026-12-15,B58 GAPGO+2ND,L,own,own,0,0,0,,,0.0,0,0,
 2026-12-15,B59 GAPGO+BVOL2,L,own,own,0,0,0,,,0.0,0,0,
 2026-12-15,B60 GAPGO+RSCORE,L,own,own,0,0,0,,,0.0,0,0,
@@ -33,8 +33,8 @@ date,brain,side,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,ti
 2026-12-15,B76 NOTEXT3+RVOL05,L,own,own,0,0,0,,,0.0,0,0,
 2026-12-15,B77 AGREE2,L,own,own,0,0,0,,,0.0,0,0,
 2026-12-15,B78 AGREE3,L,own,own,0,0,0,,,0.0,0,0,
-2026-12-15,B79 BEST4,L,own,own,0,1,1,100.0,0.02,0.02,1,1,SMHI
-2026-12-15,B80 BEST4 R10,L,own,own,0,1,1,100.0,0.02,0.02,1,1,SMHI
+2026-12-15,B79 BEST4,L,own,own,0,0,0,,,0.0,0,0,
+2026-12-15,B80 BEST4 R10,L,own,own,0,0,0,,,0.0,0,0,
 2026-12-15,B81 SHAKEOUT,L,own,own,0,0,0,,,0.0,0,0,
 2026-12-15,B82 VWAP_RECLAIM,L,own,own,0,0,0,,,0.0,0,0,
 2026-12-15,B83 PM_DIP,L,own,own,0,0,0,,,0.0,0,0,
@@ -44,7 +44,7 @@ date,brain,side,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,ti
 2026-12-15,B87 ATR_ORB,L,own,own,0,0,0,,,0.0,0,0,
 2026-12-15,B88 NOCHASE_ROGER,L,own,own,0,0,0,,,0.0,0,0,
 2026-12-15,B89 REGIME,L,own,own,0,0,0,,,0.0,0,0,
-2026-12-15,B90 HOT_HAND,L,own,own,0,2,1,50.0,-0.49,-0.98,3,2,BRUN KYNB
+2026-12-15,B90 HOT_HAND,L,own,own,0,2,0,0.0,-4.34,-8.68,3,2,BRUN KYNB
 2026-12-15,B91 CHEAP_DEMAND,L,own,own,0,0,0,,,0.0,0,0,
 2026-12-15,B92 LATE_R2G,L,own,own,0,0,0,,,0.0,0,0,
 2026-12-15,B93 VP_VAL_LONG,L,own,own,0,0,0,,,0.0,0,0,
@@ -71,7 +71,7 @@ date,brain,side,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,ti
 2026-12-15,B144 ROGER_NO_OFFERING,L,own,own,0,0,0,,,0.0,0,0,
 2026-12-15,B145 PLAYBOOK_V2,L,own,own,0,0,0,,,0.0,0,0,
 2026-12-15,B112 DIPCH_X_FIT,L,own,own,0,0,0,,,0.0,0,0,
-2026-12-15,B113 GAPGO_X_FIT,L,own,own,0,1,1,100.0,0.02,0.02,1,1,SMHI
+2026-12-15,B113 GAPGO_X_FIT,L,own,own,0,0,0,,,0.0,0,0,
 2026-12-15,B114 SHANNON_X_FIT,L,own,own,0,0,0,,,0.0,0,0,
 2026-12-15,B115 MICRO_X_FIT,L,own,own,0,0,0,,,0.0,0,0,
 2026-12-15,B116 FLAG_X_FIT,L,own,own,0,0,0,,,0.0,0,0,
@@ -81,9 +81,9 @@ date,brain,side,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,ti
 2026-12-15,B120 VWAPPB_X_FIT,L,own,own,0,0,0,,,0.0,0,0,
 2026-12-15,B121 ELEPHANT_X_FIT,L,own,own,0,0,0,,,0.0,0,0,
 2026-12-15,B122 ORB15_X_FIT,L,own,own,0,0,0,,,0.0,0,0,
-2026-12-15,B123 ORB5_X_FIT,L,own,own,0,2,1,50.0,-0.49,-0.98,3,2,BRUN KYNB
+2026-12-15,B123 ORB5_X_FIT,L,own,own,0,2,0,0.0,-3.96,-7.92,3,1,BRUN KYNB
 2026-12-15,B124 DIPCH_X_HOLD,L,own,own,0,0,0,,,0.0,0,0,
-2026-12-15,B125 GAPGO_X_WIDE,L,own,own,0,1,1,100.0,0.02,0.02,1,1,SMHI
+2026-12-15,B125 GAPGO_X_WIDE,L,own,own,0,0,0,,,0.0,0,0,
 2026-12-15,B126 SHANNON_X_WIDE,L,own,own,0,0,0,,,0.0,0,0,
 2026-12-15,B127 MICRO_X_WIDE,L,own,own,0,0,0,,,0.0,0,0,
 2026-12-15,B128 FLAG_X_WIDE,L,own,own,0,0,0,,,0.0,0,0,
@@ -93,7 +93,7 @@ date,brain,side,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,ti
 2026-12-15,B132 VWAPPB_X_WIDE,L,own,own,0,0,0,,,0.0,0,0,
 2026-12-15,B133 ELEPHANT_X_WIDE,L,own,own,0,0,0,,,0.0,0,0,
 2026-12-15,B134 ORB15_X_WIDE,L,own,own,0,0,0,,,0.0,0,0,
-2026-12-15,B135 ORB5_X_WIDE,L,own,own,0,2,1,50.0,-0.49,-0.98,3,2,BRUN KYNB
+2026-12-15,B135 ORB5_X_WIDE,L,own,own,0,2,0,0.0,-4.34,-8.68,3,2,BRUN KYNB
 2026-12-15,B136 ROGER_X_SCALP,L,own,own,0,0,0,,,0.0,0,0,
 2026-12-15,B137 ROGER_X_HOLD,L,own,own,0,0,0,,,0.0,0,0,
 2026-12-15,B138 DIPCH_GAP15_X_FIT,L,own,own,0,0,0,,,0.0,0,0,
