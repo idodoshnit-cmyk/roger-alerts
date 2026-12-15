@@ -1,54 +1,59 @@
 ticker,reason,fetched_utc
-ALIS,"no rows: [{'code': 1001, 'errorMessage': 'Symbol not exists",2026-12-12T17:20:40Z
-INV,"no rows: [{'code': 1001, 'errorMessage': 'Symbol not exists",2026-12-12T17:20:40Z
-OMEX,"no rows: [{'code': 1001, 'errorMessage': 'Symbol not exists",2026-12-12T17:20:40Z
-REFR,"no rows: [{'code': 1001, 'errorMessage': 'Symbol not exists",2026-12-12T17:20:40Z
-RPID,"no rows: [{'code': 1001, 'errorMessage': 'Symbol not exists",2026-12-12T17:20:40Z
-TGHL,"no rows: [{'code': 1001, 'errorMessage': 'Symbol not exists",2026-12-12T17:20:40Z
-AGM-A,no rows: None,2026-12-12T17:20:40Z
-AKO-A,no rows: None,2026-12-12T17:20:40Z
-AKO-B,no rows: None,2026-12-12T17:20:40Z
-AMUB,"no rows: [{'code': 1001, 'errorMessage': 'Symbol not exists",2026-12-12T17:20:40Z
-ATMP,"no rows: [{'code': 1001, 'errorMessage': 'Symbol not exists",2026-12-12T17:20:40Z
-BAR,"no rows: [{'code': 1001, 'errorMessage': 'Symbol not exists",2026-12-12T17:20:40Z
-BDCZ,"no rows: [{'code': 1001, 'errorMessage': 'Symbol not exists",2026-12-12T17:20:40Z
-BF-A,no rows: None,2026-12-12T17:20:40Z
-BF-B,no rows: None,2026-12-12T17:20:40Z
-BH-A,no rows: None,2026-12-12T17:20:40Z
-BIO-B,no rows: None,2026-12-12T17:20:40Z
-BURU,"no rows: [{'code': 1001, 'errorMessage': 'Symbol not exists",2026-12-12T17:20:40Z
-CECO,"no rows: [{'code': 1001, 'errorMessage': 'Symbol not exists",2026-12-12T17:20:40Z
-CFR,"no rows: [{'code': 1001, 'errorMessage': 'Symbol not exists",2026-12-12T17:20:40Z
-CIG-C,no rows: None,2026-12-12T17:20:40Z
-CRD-A,no rows: None,2026-12-12T17:20:40Z
-CRD-B,no rows: None,2026-12-12T17:20:40Z
-DDS,"no rows: [{'code': 1001, 'errorMessage': 'Symbol not exists",2026-12-12T17:20:40Z
-DDT,"no rows: [{'code': 1001, 'errorMessage': 'Symbol not exists",2026-12-12T17:20:40Z
-DGP,"no rows: [{'code': 1001, 'errorMessage': 'Symbol not exists",2026-12-12T17:20:40Z
-DGZ,"no rows: [{'code': 1001, 'errorMessage': 'Symbol not exists",2026-12-12T17:20:40Z
-DJP,"no rows: [{'code': 1001, 'errorMessage': 'Symbol not exists",2026-12-12T17:20:40Z
-DZZ,"no rows: [{'code': 1001, 'errorMessage': 'Symbol not exists",2026-12-12T17:20:40Z
-FNGD,"no rows: [{'code': 1001, 'errorMessage': 'Symbol not exists",2026-12-12T17:20:40Z
-FNGO,"no rows: [{'code': 1001, 'errorMessage': 'Symbol not exists",2026-12-12T17:20:40Z
-GEF-B,no rows: None,2026-12-12T17:20:40Z
-GRN,"no rows: [{'code': 1001, 'errorMessage': 'Symbol not exists",2026-12-12T17:20:40Z
-GTN-A,no rows: None,2026-12-12T17:20:40Z
-HEI-A,no rows: None,2026-12-12T17:20:40Z
-HVT-A,no rows: None,2026-12-12T17:20:40Z
-IBOC,"no rows: [{'code': 1001, 'errorMessage': 'Symbol not exists",2026-12-12T17:20:40Z
-LEN-B,no rows: None,2026-12-12T17:20:40Z
-MKC-V,no rows: None,2026-12-12T17:20:40Z
-MLPB,"no rows: [{'code': 1001, 'errorMessage': 'Symbol not exists",2026-12-12T17:20:40Z
-MOG-A,no rows: None,2026-12-12T17:20:40Z
-MOG-B,no rows: None,2026-12-12T17:20:40Z
-OBK,"no rows: [{'code': 1001, 'errorMessage': 'Symbol not exists",2026-12-12T17:20:40Z
-OGN,no rows: None,2026-12-12T17:20:40Z
-SMHB,"no rows: [{'code': 1001, 'errorMessage': 'Symbol not exists",2026-12-12T17:20:40Z
-STEM,no rows: None,2026-12-12T17:20:40Z
-TAP-A,no rows: None,2026-12-12T17:20:40Z
-TXCP,"no rows: [{'code': 1001, 'errorMessage': 'Symbol not exists",2026-12-12T17:20:40Z
-UCIB,"no rows: [{'code': 1001, 'errorMessage': 'Symbol not exists",2026-12-12T17:20:40Z
-UHAL-B,no rows: None,2026-12-12T17:20:40Z
-VXX,"no rows: [{'code': 1001, 'errorMessage': 'Symbol not exists",2026-12-12T17:20:40Z
-VXZ,"no rows: [{'code': 1001, 'errorMessage': 'Symbol not exists",2026-12-12T17:20:40Z
-WSO-B,no rows: None,2026-12-12T17:20:40Z
+ALIS,"no rows: [{'code': 1001, 'errorMessage': 'Symbol not exists",2026-12-15T22:09:14Z
+DRMA,"no rows: [{'code': 1001, 'errorMessage': 'Symbol not exists",2026-12-15T22:09:14Z
+FULC,"no rows: [{'code': 1001, 'errorMessage': 'Symbol not exists",2026-12-15T22:09:14Z
+INV,"no rows: [{'code': 1001, 'errorMessage': 'Symbol not exists",2026-12-15T22:09:14Z
+NXTC,"no rows: [{'code': 1001, 'errorMessage': 'Symbol not exists",2026-12-15T22:09:14Z
+OMEX,"no rows: [{'code': 1001, 'errorMessage': 'Symbol not exists",2026-12-15T22:09:14Z
+REFR,"no rows: [{'code': 1001, 'errorMessage': 'Symbol not exists",2026-12-15T22:09:14Z
+RPID,"no rows: [{'code': 1001, 'errorMessage': 'Symbol not exists",2026-12-15T22:09:14Z
+RYET,"no rows: [{'code': 1001, 'errorMessage': 'Symbol not exists",2026-12-15T22:09:14Z
+TGHL,"no rows: [{'code': 1001, 'errorMessage': 'Symbol not exists",2026-12-15T22:09:14Z
+AGM-A,no rows: None,2026-12-15T22:09:14Z
+AKO-A,no rows: None,2026-12-15T22:09:14Z
+AKO-B,no rows: None,2026-12-15T22:09:14Z
+AMUB,"no rows: [{'code': 1001, 'errorMessage': 'Symbol not exists",2026-12-15T22:09:14Z
+ATMP,"no rows: [{'code': 1001, 'errorMessage': 'Symbol not exists",2026-12-15T22:09:14Z
+BAR,"no rows: [{'code': 1001, 'errorMessage': 'Symbol not exists",2026-12-15T22:09:14Z
+BDCZ,"no rows: [{'code': 1001, 'errorMessage': 'Symbol not exists",2026-12-15T22:09:14Z
+BF-A,no rows: None,2026-12-15T22:09:14Z
+BF-B,no rows: None,2026-12-15T22:09:14Z
+BH-A,no rows: None,2026-12-15T22:09:14Z
+BIO-B,no rows: None,2026-12-15T22:09:14Z
+BURU,"no rows: [{'code': 1001, 'errorMessage': 'Symbol not exists",2026-12-15T22:09:14Z
+CECO,"no rows: [{'code': 1001, 'errorMessage': 'Symbol not exists",2026-12-15T22:09:14Z
+CFR,"no rows: [{'code': 1001, 'errorMessage': 'Symbol not exists",2026-12-15T22:09:14Z
+CIG-C,no rows: None,2026-12-15T22:09:14Z
+CRD-A,no rows: None,2026-12-15T22:09:14Z
+CRD-B,no rows: None,2026-12-15T22:09:14Z
+DDS,"no rows: [{'code': 1001, 'errorMessage': 'Symbol not exists",2026-12-15T22:09:14Z
+DDT,"no rows: [{'code': 1001, 'errorMessage': 'Symbol not exists",2026-12-15T22:09:14Z
+DGP,"no rows: [{'code': 1001, 'errorMessage': 'Symbol not exists",2026-12-15T22:09:14Z
+DGZ,"no rows: [{'code': 1001, 'errorMessage': 'Symbol not exists",2026-12-15T22:09:14Z
+DJP,"no rows: [{'code': 1001, 'errorMessage': 'Symbol not exists",2026-12-15T22:09:14Z
+DZZ,"no rows: [{'code': 1001, 'errorMessage': 'Symbol not exists",2026-12-15T22:09:14Z
+FNGD,"no rows: [{'code': 1001, 'errorMessage': 'Symbol not exists",2026-12-15T22:09:14Z
+FNGO,"no rows: [{'code': 1001, 'errorMessage': 'Symbol not exists",2026-12-15T22:09:14Z
+GEF-B,no rows: None,2026-12-15T22:09:14Z
+GRN,"no rows: [{'code': 1001, 'errorMessage': 'Symbol not exists",2026-12-15T22:09:14Z
+GTN-A,no rows: None,2026-12-15T22:09:14Z
+HEI-A,no rows: None,2026-12-15T22:09:14Z
+HVT-A,no rows: None,2026-12-15T22:09:14Z
+IBOC,"no rows: [{'code': 1001, 'errorMessage': 'Symbol not exists",2026-12-15T22:09:14Z
+JACS,"no rows: [{'code': 1001, 'errorMessage': 'Symbol not exists",2026-12-15T22:09:14Z
+LEN-B,no rows: None,2026-12-15T22:09:14Z
+MKC-V,no rows: None,2026-12-15T22:09:14Z
+MLPB,"no rows: [{'code': 1001, 'errorMessage': 'Symbol not exists",2026-12-15T22:09:14Z
+MOG-A,no rows: None,2026-12-15T22:09:14Z
+MOG-B,no rows: None,2026-12-15T22:09:14Z
+OBK,"no rows: [{'code': 1001, 'errorMessage': 'Symbol not exists",2026-12-15T22:09:14Z
+OGN,"no rows: [{'code': 1001, 'errorMessage': 'Symbol not exists",2026-12-15T22:09:14Z
+SMHB,"no rows: [{'code': 1001, 'errorMessage': 'Symbol not exists",2026-12-15T22:09:14Z
+STEM,"no rows: [{'code': 1001, 'errorMessage': 'Symbol not exists",2026-12-15T22:09:14Z
+TAP-A,no rows: None,2026-12-15T22:09:14Z
+TXCP,"no rows: [{'code': 1001, 'errorMessage': 'Symbol not exists",2026-12-15T22:09:14Z
+UCIB,"no rows: [{'code': 1001, 'errorMessage': 'Symbol not exists",2026-12-15T22:09:14Z
+UHAL-B,no rows: None,2026-12-15T22:09:14Z
+VXX,"no rows: [{'code': 1001, 'errorMessage': 'Symbol not exists",2026-12-15T22:09:14Z
+VXZ,"no rows: [{'code': 1001, 'errorMessage': 'Symbol not exists",2026-12-15T22:09:14Z
+WSO-B,no rows: None,2026-12-15T22:09:14Z
