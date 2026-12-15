@@ -96,6 +96,24 @@ def bars_fetched_min(tk):  # ET minute when this ticker's bars were last fetched
     f = os.path.join(D, "strat_live", "bars", tk + ".csv")
     if not os.path.exists(f): return 10 ** 6 if os.environ.get("TOPMAIL_TEST_HM") else -1
     d = datetime.fromtimestamp(os.path.getmtime(f), ZoneInfo("America/New_York")); return d.hour * 60 + d.minute
+# 12-15 EMERGENCY (user 16:02Z "serious errors, fix now"; audit A79 INHD #469 sent 17 min after its entry candle, late universe join):
+# a regular-pass email goes out only within 10 min of the entry candle's open (normal path = entry + 7 min). Older rows are not sent;
+# each block is logged once in top_skipped.csv (reason LATE) for the auditors.
+MAX_LAG = 10
+_spp = os.path.join(D, "top_sent.txt"); sent_pre = set(open(_spp).read().split()) if os.path.exists(_spp) else set()
+if not EARLY and len(t):
+    _late = t[hm - t.entry_time.astype(str).map(mins) > MAX_LAG]
+    if len(_late):
+        _sk = os.path.join(D, "top_skipped.csv"); _old = set(open(_sk).read().splitlines()) if os.path.exists(_sk) else set()
+        for _tk, _g in _late.groupby("ticker"):
+            if _tk in sent_pre: continue
+            if not any(l.split(",")[2:4] == [_tk, "LATE"] for l in _old if l.count(",") >= 3):
+                _hdr = not os.path.exists(_sk)
+                with open(_sk, "a") as f:
+                    if _hdr: f.write("date,time_et,ticker,reason,bots,detail\n")
+                    f.write(f"{now:%Y-%m-%d},{hm // 60:02d}:{hm % 60:02d},{_tk},LATE,{'+'.join(sorted(set(_g.num)))},\"entry {_g.entry_time.iloc[0]}, {hm - mins(str(_g.entry_time.iloc[0]))} min old (max {MAX_LAG})\"\n")
+                print("top mail SKIP_LATE", _tk)
+    t = t[hm - t.entry_time.astype(str).map(mins) <= MAX_LAG]
 if t.empty: sys.exit(0)  # 12-09: nothing to send (an empty list selector dropped all columns)
 if not EARLY: t = t[[bars_fetched_min(x.ticker) >= mins(str(x.entry_time)) + 2 for x in t.itertuples()]]
 sp = os.path.join(D, "top_sent.txt")
