@@ -38,15 +38,24 @@ save() {
 strat() {   # strategy bots 33+ (user 12-03): every 10 min during the session, own rules, sends nothing
   git -C $REPO fetch -q origin main 2>/dev/null && for f in $(git -C $REPO ls-tree --name-only origin/main shadow_lab/ | grep -E 'shadow_lab/(batch_[0-9]+\.py|batch_common\.py|conds_[0-9]+\.py|top_mail\.py|uncapped\.py|bot_numbers\.csv|bot_check\.py|tuned_clones_[0-9]+\.csv|committee\.py|committee_methods\.csv|bot_live_from\.csv)$'); do git -C $REPO show origin/main:$f > $BASE/shadow/.tmp_f && mv $BASE/shadow/.tmp_f $BASE/shadow/$(basename $f); done  # 12-08: batches added after the run started
   local hm=$(TZ=America/New_York date +%H%M)
-  if [ "$hm" -ge 0935 ] && [ "$hm" -le 1615 ]; then (cd /tmp && timeout 480 python3 $BASE/shadow/strat_bots.py $OUT --live > /dev/null 2>&1; if [ "$hm" -ge 1031 ] && [ "$hm" -le 1036 ]; then DISPATCH_TOKEN=$DISPATCH_TOKEN timeout 100 python3 $BASE/shadow/early_pass.py $OUT 10:30 >> /tmp/early_pass.log 2>&1; fi; DISPATCH_TOKEN=$DISPATCH_TOKEN timeout 60 python3 $BASE/shadow/dipch_mail.py $OUT >> /tmp/dipch_mail.log 2>&1; timeout 300 python3 $BASE/shadow/combo_bots.py $OUT --live > /dev/null 2>&1; DISPATCH_TOKEN=$DISPATCH_TOKEN timeout 60 python3 $BASE/shadow/top_mail.py $OUT >> /tmp/top_mail.log 2>&1; timeout 300 python3 $BASE/shadow/guide_bots.py $OUT --live > /dev/null 2>&1; DISPATCH_TOKEN=$DISPATCH_TOKEN timeout 60 python3 $BASE/shadow/top_mail.py $OUT >> /tmp/top_mail.log 2>&1; timeout 120 python3 $BASE/shadow/uncapped.py $OUT > /dev/null 2>&1; timeout 120 python3 $BASE/shadow/bot_check.py $OUT > /dev/null 2>&1); fi  # combos 45-92 (12-05)
+  if [ "$hm" -ge 0935 ] && [ "$hm" -le 1615 ]; then (cd /tmp && timeout 480 python3 $BASE/shadow/strat_bots.py $OUT --live > /dev/null 2>&1; if [ "$hm" -ge 1031 ] && [ "$hm" -le 1036 ]; then DISPATCH_TOKEN=$DISPATCH_TOKEN timeout 100 python3 $BASE/shadow/early_pass.py $OUT 10:30 --standin --tag _1032 >> $OUT/early_1032.txt 2>&1; fi; DISPATCH_TOKEN=$DISPATCH_TOKEN timeout 60 python3 $BASE/shadow/dipch_mail.py $OUT >> /tmp/dipch_mail.log 2>&1; timeout 300 python3 $BASE/shadow/combo_bots.py $OUT --live > /dev/null 2>&1; DISPATCH_TOKEN=$DISPATCH_TOKEN timeout 60 python3 $BASE/shadow/top_mail.py $OUT >> /tmp/top_mail.log 2>&1; timeout 300 python3 $BASE/shadow/guide_bots.py $OUT --live > /dev/null 2>&1; DISPATCH_TOKEN=$DISPATCH_TOKEN timeout 60 python3 $BASE/shadow/top_mail.py $OUT >> /tmp/top_mail.log 2>&1; timeout 120 python3 $BASE/shadow/uncapped.py $OUT > /dev/null 2>&1; timeout 120 python3 $BASE/shadow/bot_check.py $OUT > /dev/null 2>&1); fi  # combos 45-92 (12-05)
 }
 # 12-09 (audit: lab emails reached the user 8-13 min after the entry candle): cycles every 5 min, 2 min 15 s after each 5-min candle
 # opens (the previous candle is final on Yahoo by then; top_mail needs entry+2 min) instead of a free-running 10-min sleep
 # 12-15 FAST pass LIVE (user 12-15 13:01Z: email at most 1 min after the decision; the DIPCH decision is final when the 10:25 candle closes
-# at 10:30:00): one early pass at 10:30:20 ET with its own fresh Yahoo fetch, SENDS the 10:30 emails (~10:30:50 + email workflow start). The 10:32 early pass stays
-# as the fallback: it skips tickers already in top_sent.txt and sends any ticker the fast pass missed (fetch gap, late Yahoo candle).
+# at 10:30:00): one early pass at 10:30:20 ET with its own fresh Yahoo fetch, SENDS the 10:30 emails. The 10:32 early pass stays the
+# fallback (skips tickers in top_sent.txt) and checks the fast emails (cancel / label / price corrections, top_mail).
+# 12-16 (user 16:35Z: within ~35 s; coordinator OK 12-15 16:36Z): (1) 10:29:00 a dipch_email "mailbox wait" run is dispatched by this
+# job, so the fast pass's email needs no runner start; (2) --standin: every candidate without a 10:30 candle yet gets a stand-in row, so
+# the cap ranking sees all candidates (A78); (3) a DRY probe at 10:30:05 logs the 5-s-old 10:25 candles and its signals (audit (a):
+# the send stays at 10:30:20 until 3 days show no DIPCH flip between a 10:30:05 fetch and the final bars).
+( now=$(TZ=America/New_York date +%H%M%S); if [ "$now" -lt 102900 ]; then sleep $(( $(TZ=America/New_York date -d "10:29:00" +%s) - $(date +%s) )); \
+  curl -s -o /dev/null -w "mailbox wait dispatched: HTTP %{http_code}\n" -X POST -H "Authorization: Bearer $DISPATCH_TOKEN" -H "Accept: application/vnd.github+json" \
+    "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/workflows/dipch_email.yml/dispatches" -d '{"ref":"main","inputs":{"mode":"wait","wait_until":"10:31:30"}}' >> $OUT/early_fast_1030.txt 2>&1; fi ) &
+( now=$(TZ=America/New_York date +%H%M%S); if [ "$now" -lt 103000 ]; then sleep $(( $(TZ=America/New_York date -d "10:30:05" +%s) - $(date +%s) )); \
+  cd /tmp && EARLY_ROOT=/tmp/early_probe timeout 60 python3 $BASE/shadow/early_pass.py $OUT 10:30 --fetch --standin --dry --keep --no-mail --tag _probe > $OUT/early_probe_1030.txt 2>&1; fi ) &
 ( now=$(TZ=America/New_York date +%H%M%S); if [ "$now" -lt 103000 ]; then sleep $(( $(TZ=America/New_York date -d "10:30:20" +%s) - $(date +%s) )); \
-  cd /tmp && EARLY_ROOT=/tmp/early_fast TOPMAIL_FAST=1 DISPATCH_TOKEN=$DISPATCH_TOKEN timeout 85 python3 $BASE/shadow/early_pass.py $OUT 10:30 --fetch > $OUT/early_fast_1030.txt 2>&1; \
+  cd /tmp && EARLY_ROOT=/tmp/early_fast TOPMAIL_FAST=1 TOPMAIL_MAILBOX=1 DISPATCH_TOKEN=$DISPATCH_TOKEN timeout 85 python3 $BASE/shadow/early_pass.py $OUT 10:30 --fetch --standin --keep >> $OUT/early_fast_1030.txt 2>&1; \
   date -u +"%H:%M:%S fast pass done" >> $OUT/early_fast_1030.txt; fi ) &
 ( while true; do s=$(date +%s); m=$(( s / 60 + 1 )); while [ $(( m % 5 )) -ne 2 ]; do m=$(( m + 1 )); done; sleep $(( m * 60 + 15 - s )); strat; save; done ) &
 SAVER=$!

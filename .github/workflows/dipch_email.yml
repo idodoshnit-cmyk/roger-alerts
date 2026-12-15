@@ -1,24 +1,41 @@
 name: DIPCH practice email (bot 44)
+run-name: ${{ inputs.mode == 'wait' && 'mailbox wait' || 'email' }}
 
 # George 2026-12-07, user request + coordinator OK: one email per buy of the lab's leading bot (44 DIPCH), practice only.
 # Separate from Roger's alerts run. Opens an issue that mentions the owner, so GitHub emails it (same path as Roger's emails).
+# 12-16 (user: email within ~35 s; coordinator OK 12-15 16:36Z): mode=wait is started by the shadow job at 10:29 ET and polls the
+# "mailbox" branch (contents API, no raw cache) every 2 s until wait_until ET; each mail/<day>/<key>.json gets its ledger entry
+# sent/<day>/<key>.json written FIRST (a ledger that already exists = someone else sends it), then its issue. Same recipient/secrets.
 on:
   workflow_dispatch:
     inputs:
       title:
-        required: true
+        required: false
+        default: ""
       body:
-        required: true
+        required: false
+        default: ""
+      mode:
+        required: false
+        default: "send"
+      wait_until:
+        required: false
+        default: "10:31:30"
+      dry:
+        required: false
+        default: "0"
 
 permissions:
   issues: write
+  contents: write   # mailbox branch ledger (wait mode)
 
 jobs:
   send:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - name: open issue
+        if: ${{ inputs.mode != 'wait' }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TITLE: ${{ inputs.title }}
@@ -31,4 +48,40 @@ jobs:
               data=json.dumps({"title": os.environ["TITLE"], "body": body}).encode(),
               headers={"Authorization": "Bearer " + os.environ["GH_TOKEN"], "Accept": "application/vnd.github+json"})
           print(urllib.request.urlopen(req).status)
+          P
+      - name: mailbox wait
+        if: ${{ inputs.mode == 'wait' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          WAIT_UNTIL: ${{ inputs.wait_until }}
+          DRY: ${{ inputs.dry }}
+        run: |
+          python3 - <<'P'
+          import base64, json, os, time, urllib.request, urllib.error
+          from datetime import datetime
+          from zoneinfo import ZoneInfo
+          R = os.environ["GITHUB_REPOSITORY"]; H = {"Authorization": "Bearer " + os.environ["GH_TOKEN"], "Accept": "application/vnd.github+json"}
+          def api(method, path, data=None):
+              req = urllib.request.Request(f"https://api.github.com/repos/{R}/{path}", method=method, headers=H,
+                                           data=None if data is None else json.dumps(data).encode())
+              try:
+                  with urllib.request.urlopen(req, timeout=15) as r: return r.status, json.loads(r.read() or b"null")
+              except urllib.error.HTTPError as e: return e.code, None
+          ny = lambda: datetime.now(ZoneInfo("America/New_York"))
+          day = ny().strftime("%Y-%m-%d"); end = ny().replace(hour=int(os.environ["WAIT_UNTIL"][:2]), minute=int(os.environ["WAIT_UNTIL"][3:5]), second=int(os.environ["WAIT_UNTIL"][6:8]))
+          done = set(); print("mailbox wait until", end.strftime("%H:%M:%S"), flush=True)
+          while ny() < end:
+              c, ls = api("GET", f"contents/mail/{day}?ref=mailbox")
+              for x in (ls or []) if c == 200 else []:
+                  n = x["name"]
+                  if not n.endswith(".json") or n in done: continue
+                  done.add(n)
+                  cl, _ = api("PUT", f"contents/sent/{day}/{n}", {"message": "ledger", "branch": "mailbox", "content": base64.b64encode(b"wait").decode()})
+                  if cl != 201: print("ledger exists or failed", n, cl); continue   # ledger FIRST: never a double send
+                  cf, f = api("GET", f"contents/mail/{day}/{n}?ref=mailbox"); m = json.loads(base64.b64decode(f["content"]))
+                  if os.environ.get("DRY") == "1": print("DRY would open issue:", m["title"]); ci = "dry"
+                  else: ci, _ = api("POST", "issues", {"title": m["title"], "body": "@" + os.environ["GITHUB_REPOSITORY_OWNER"] + "\n\n" + m["body"]})
+                  print(ny().strftime("%H:%M:%S"), "sent", n, ci, flush=True)
+              time.sleep(2)
+          print("mailbox wait done", flush=True)
           P

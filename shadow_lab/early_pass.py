@@ -12,6 +12,12 @@ import pandas as pd
 D = sys.argv[1].rstrip("/"); day = os.path.basename(os.path.realpath(D))[-10:]
 BAR = next((a for a in sys.argv[2:] if len(a) == 5 and a[2] == ":"), "10:30")
 DRY = "--dry" in sys.argv
+STANDIN = "--standin" in sys.argv  # 12-16 (A78): every ticker that has the candle before the cut but not the cut candle gets a stand-in cut row
+TAG = sys.argv[sys.argv.index("--tag") + 1] if "--tag" in sys.argv else ("_dry" if DRY else "")  # suffix of the files written to the day dir
+RMP = {}
+if "--rmp" in sys.argv:  # replay only: ticker,price,time_et file standing in for Yahoo's regularMarketPrice/Time at fetch time
+    for _r in pd.read_csv(sys.argv[sys.argv.index("--rmp") + 1], dtype={"time_et": str}).itertuples():
+        RMP[_r.ticker] = (float(_r.price), pd.Timestamp(f"{day} {_r.time_et}", tz="America/New_York").timestamp())
 HERE = os.path.dirname(os.path.abspath(__file__))
 src = sys.argv[sys.argv.index("--bars") + 1] if "--bars" in sys.argv else os.path.join(D, "strat_live", "bars")
 E = os.path.join(os.environ.get("EARLY_ROOT", "/tmp/early_pass"), day)
@@ -26,6 +32,7 @@ if "--fetch" in sys.argv:  # 12-15 shadow test (user: send at ~10:30:45): own fr
             j = requests.get(f"https://query2.finance.yahoo.com/v8/finance/chart/{t}", timeout=20, headers=UA,
                              params=dict(interval="5m", range="1d", includePrePost="true")).json()
             res = j["chart"]["result"][0]; q = res["indicators"]["quote"][0]
+            _m = res.get("meta", {}); RMP[t] = (_m.get("regularMarketPrice"), _m.get("regularMarketTime"))
             idx = pd.to_datetime(res["timestamp"], unit="s", utc=True).tz_convert("America/New_York")
             b = pd.DataFrame({"Open": q["open"], "High": q["high"], "Low": q["low"], "Close": q["close"], "Volume": q["volume"]}, index=idx).dropna(subset=["Close"])
             if len(b): b.to_csv(os.path.join(FB, f"{t}.csv"))
@@ -34,18 +41,19 @@ if "--fetch" in sys.argv:  # 12-15 shadow test (user: send at ~10:30:45): own fr
             for _ts in (_p - pd.Timedelta(minutes=5), _p):
                 _x = b[b.index == _ts]
                 _r.append([t, _ts.strftime("%H:%M"), pd.Timestamp.now(tz="UTC").strftime("%H:%M:%S.%f")[:12]] +
-                          ([*_x.iloc[0][["Open", "High", "Low", "Close", "Volume"]].tolist()] if len(_x) else [""] * 5))
+                          ([*_x.iloc[0][["Open", "High", "Low", "Close", "Volume"]].tolist()] if len(_x) else [""] * 5) +
+                          [RMP[t][0], "" if not RMP[t][1] else pd.Timestamp(RMP[t][1], unit="s", tz="UTC").tz_convert("America/New_York").strftime("%H:%M:%S")])
             FETCHLOG.extend(_r)
         except Exception: pass
     FETCHLOG = []
     _tk = [os.path.basename(f)[:-4] for f in glob.glob(os.path.join(src, "*.csv"))]
     with ThreadPoolExecutor(16) as ex: list(ex.map(_f, _tk))
-    pd.DataFrame(FETCHLOG, columns=["ticker", "bar", "fetch_utc", "Open", "High", "Low", "Close", "Volume"]).to_csv(
-        os.path.join(D, f"early_fetch_bars_{BAR.replace(':', '')}{'_dry' if DRY else ''}.csv"), index=False)
+    pd.DataFrame(FETCHLOG, columns=["ticker", "bar", "fetch_utc", "Open", "High", "Low", "Close", "Volume", "rmp", "rmp_time_et"]).to_csv(
+        os.path.join(D, f"early_fetch_bars_{BAR.replace(':', '')}{TAG}.csv"), index=False)
     print("fetched", len(os.listdir(FB)), "of", len(_tk), pd.Timestamp.now(tz="America/New_York").strftime("%H:%M:%S"), flush=True)
     src = FB
 cut = pd.Timestamp(f"{day} {BAR}", tz="America/New_York")
-n_ok = 0
+n_ok = 0; SI = []
 ONLY = set(json.load(open(sys.argv[sys.argv.index("--tickers") + 1]))) if "--tickers" in sys.argv else None  # replay: universe at that time
 for f in glob.glob(os.path.join(src, "*.csv")):
     if ONLY is not None and os.path.basename(f)[:-4] not in ONLY: continue
@@ -54,10 +62,20 @@ for f in glob.glob(os.path.join(src, "*.csv")):
         ix = pd.to_datetime(b.index, utc=True).tz_convert("America/New_York")
         keep = (ix < cut) | (ix == cut)
         b = b[keep].copy(); ix = ix[keep]
+        tkr = os.path.basename(f)[:-4]
         if (ix == cut).any():
             k = (ix == cut); o = b.loc[k, "Open"].values
             b.loc[k, "High"] = o; b.loc[k, "Low"] = o; b.loc[k, "Close"] = o; b.loc[k, "Volume"] = 0
-            n_ok += 1
+            n_ok += 1; SI.append([tkr, "real", float(o[0]), "", ""])
+        elif STANDIN and (ix == cut - pd.Timedelta(minutes=5)).any():
+            # stand-in so the cap ranking sees every candidate of this entry candle (A78). Open = Yahoo's regularMarketPrice when that
+            # trade printed at/after the cut (kind rmp, may be emailed), else the last Close (kind prev: ranking only, never emailed).
+            pv = float(b.Close.values[-1]); rp, rt = RMP.get(tkr, (None, None))
+            ok = rp is not None and rt and pd.Timestamp(rt, unit="s", tz="UTC") >= cut
+            op = float(rp) if ok else pv
+            row = pd.DataFrame({"Open": [op], "High": [op], "Low": [op], "Close": [op], "Volume": [0]}, index=[cut.isoformat(sep=" ")])
+            b = pd.concat([b, row]); SI.append([tkr, "rmp" if ok else "prev", op, rp if rp is not None else "",
+                                                pd.Timestamp(rt, unit="s", tz="UTC").tz_convert("America/New_York").strftime("%H:%M:%S") if rt else ""])
         b.to_csv(os.path.join(E, "bars", os.path.basename(f)))
     except Exception as ex:
         print("early skip", f, ex)
@@ -66,12 +84,19 @@ for x in ("strat_meta.csv", "news_log.csv", "halts.csv", "candidates.csv", "comb
     if os.path.exists(p): shutil.copy(p, os.path.join(E, x))
 tk = sys.argv[sys.argv.index("--tickers") + 1] if "--tickers" in sys.argv else os.path.join(D, "tickers.json")
 if os.path.exists(tk): shutil.copy(tk, os.path.join(E, "tickers.json"))
-print(f"early {day} {BAR}: {n_ok} bar files have the {BAR} candle", flush=True)
+_si = pd.DataFrame(SI, columns=["ticker", "kind", "open", "rmp", "rmp_time_et"])
+_si.to_csv(os.path.join(E, "standin.csv"), index=False)  # top_mail (early) emails only real/rmp entries
+if STANDIN: _si.to_csv(os.path.join(D, f"early_standin_{BAR.replace(':', '')}{TAG}.csv"), index=False)
+print(f"early {day} {BAR}: {n_ok} bar files have the {BAR} candle, stand-ins {int((_si.kind != 'real').sum())}"
+      f" (rmp {int((_si.kind == 'rmp').sum())})", flush=True)
 env = dict(os.environ, TOPMAIL_EARLY=D, TOPMAIL_EARLY_BAR=BAR)
 if DRY: env["TOPMAIL_DRY"] = "1"
 for cmd, to in ((["python3", os.path.join(HERE, "strat_bots.py"), E], 240), (["python3", os.path.join(HERE, "combo_bots.py"), E], 200)):
     r = subprocess.run(cmd, cwd="/tmp", capture_output=True, text=True, timeout=to)
     if r.returncode: print("early step failed", cmd[1], r.stderr[-400:]); sys.exit(1)
+if "--keep" in sys.argv:  # 12-16 probe: keep the copy's trades for the daily flip check (audit (a))
+    for x in ("strat_trades.csv", "combo_trades.csv"):
+        if os.path.exists(os.path.join(E, x)): shutil.copy(os.path.join(E, x), os.path.join(D, f"early_{BAR.replace(':', '')}{TAG}_{x}"))
 if "--no-mail" in sys.argv: sys.exit(0)
 r = subprocess.run(["python3", os.path.join(HERE, "top_mail.py"), E], cwd="/tmp", capture_output=True, text=True, timeout=60, env=env)
 print(r.stdout[-3000:], r.stderr[-800:])

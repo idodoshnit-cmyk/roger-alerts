@@ -54,44 +54,122 @@ if not os.path.exists(p): sys.exit(0)
 t = pd.concat([pd.read_csv(f) for f in [p] + [os.path.join(DT, f"{x}_trades.csv") for x in ("strat", "batch", "guide", "candle", "tuned", "committee")] if os.path.exists(f)], ignore_index=True)  # 12-10: every live lab family
 t["num"] = t.bot.astype(str).str.extract(r"^(\d+)")[0]
 t = t[t.num.isin(BOTS) & (t.taken == 1) & (t.get("side", "L") != "S")].copy()
+T_ALL = t.copy()  # every taken email-bot row (the 10:37 check must also see trades that are already closed)
 mins = lambda s: int(s[:2]) * 60 + int(s[3:5])
 t = t[t.entry_time.astype(str).map(mins) + (0 if EARLY else 2) <= hm]
 if FROM_ET: t = t[t.entry_time.astype(str).map(mins) >= mins(FROM_ET)]
 if EARLY: t = t[t.entry_time.astype(str) == EARLY_BAR]  # early copy: the entry candle is cut to its Open, so the walk has no exit yet
 else: t = t[t.exit.astype(str) == "open"]  # a trade that already hit its stop/target is not sent (it is over)
-# 12-15 CANCEL (audit request; EXYN 12-07 lesson): the 10:30:20 fast pass decides on a 10:25 candle only 20 s old. In the 10:32 early pass
-# (fresh fetch, same frozen code) a ticker the fast pass emailed whose emailed bots ALL no longer take it gets ONE "ביטול" email.
+# ---- sending (12-16): one helper for every email. The fast pass (TOPMAIL_FAST + TOPMAIL_MAILBOX) drops the email into the "mailbox" branch,
+# where a dipch_email.yml run started at 10:29 ("wait" mode) is already polling, so no 20-30 s runner start. If no wait run is alive the
+# normal dispatch is used. The wait run writes its ledger (sent/<day>/<key>) BEFORE opening the issue; a later pass sends every mailbox
+# email that has no ledger entry once the wait run is gone (dead wait run -> fallback, never a double send).
+REPO_ = os.environ.get("GITHUB_REPOSITORY", ""); TOK = os.environ.get("DISPATCH_TOKEN", "")
+def _api(method, path, data=None):
+    a = ["curl", "-s", "-w", "\n%{http_code}", "-X", method, "-H", "Authorization: Bearer " + TOK, "-H", "Accept: application/vnd.github+json",
+         f"https://api.github.com/repos/{REPO_}/{path}"]
+    if data is not None: a += ["-d", json.dumps(data)]
+    r = subprocess.run(a, capture_output=True, text=True, timeout=20); body, _, code = r.stdout.rpartition("\n")
+    return code.strip(), body
+def _dispatch(title, body):
+    return _api("POST", "actions/workflows/dipch_email.yml/dispatches", {"ref": "main", "inputs": {"title": title, "body": body}})[0]
+_ALIVE = None
+def _waiter_alive():
+    global _ALIVE
+    if _ALIVE is None:
+        try:
+            c, b = _api("GET", "actions/workflows/dipch_email.yml/runs?status=in_progress&per_page=10")
+            _ALIVE = c == "200" and any(r.get("display_title") == "mailbox wait" for r in json.loads(b).get("workflow_runs", []))
+        except Exception: _ALIVE = False
+    return _ALIVE
+def _send(title, body, key):
+    """returns "204" when the email is on its way (dispatched, or in the mailbox of a live wait run)"""
+    if os.environ.get("TOPMAIL_MAILBOX") and _waiter_alive():
+        import base64
+        c, _ = _api("PUT", f"contents/mail/{now:%Y-%m-%d}/{key}.json", {"message": f"mail {key}", "branch": "mailbox",
+                    "content": base64.b64encode(json.dumps({"title": title, "body": body}, ensure_ascii=False).encode()).decode()})
+        if c == "201": return "204"
+        print("mailbox put failed", c, "-> dispatch")
+    return _dispatch(title, body)
+def _sweep_mailbox():
+    """a later pass: mailbox emails without a ledger entry while no wait run is alive -> ledger first, then dispatch (once)"""
+    try:
+        c, b = _api("GET", f"contents/mail/{now:%Y-%m-%d}?ref=mailbox")
+        if c != "200" or _waiter_alive(): return
+        c2, b2 = _api("GET", f"contents/sent/{now:%Y-%m-%d}?ref=mailbox"); done = set(x["name"] for x in json.loads(b2)) if c2 == "200" else set()
+        import base64
+        for x in json.loads(b):
+            if not x["name"].endswith(".json") or x["name"] in done: continue
+            cl, _ = _api("PUT", f"contents/sent/{now:%Y-%m-%d}/{x['name']}", {"message": "ledger", "branch": "mailbox", "content": base64.b64encode(b"fallback").decode()})
+            if cl != "201": continue  # someone else wrote the ledger first
+            cf, bf = _api("GET", f"contents/mail/{now:%Y-%m-%d}/{x['name']}?ref=mailbox"); m = json.loads(base64.b64decode(json.loads(bf)["content"]))
+            print("mailbox fallback", x["name"], "DRY " + m["title"] if os.environ.get("TOPMAIL_SWEEP_DRY") else _dispatch(m["title"], m["body"]))
+    except Exception as e: print("sweep", e)
+if not os.environ.get("TOPMAIL_DRY") and not os.environ.get("TOPMAIL_FAST") and 631 <= hm <= 640: _sweep_mailbox()
+
+# ---- checks of early emails (12-15 CANCEL, 12-16 PARTIAL/PRICE; audit A78 + 16:36Z (d); coordinator OK 13:09Z + 16:36Z).
+# phase 1032 = the 10:32 early pass (fresh 10:32 bars, same frozen code, stand-ins for missing 10:30 rows): checks what the FAST pass sent.
+# phase 1037 = the first regular passes after the lab itself has the 10:30 rows (10:37-10:44): checks everything sent for 10:30 before.
+# CANCEL: none of the emailed bots takes the ticker any more -> "ביטול". PARTIAL: some emailed bots dropped it -> "עדכון: רק בוט X".
+# PRICE: the real 10:30 Open is >2% from the emailed entry, or its rounded stop/target differs by >= 1 tick and that level was already
+# touched -> "עדכון מחיר" with the bot's real levels. ADDED (a bot that was not emailed takes it) is logged only. Ledger top_cancel.txt
+# (written BEFORE each send) holds TK (cancel), TK:PARTIAL, TK:PRICE; every difference is logged in top_cancel_log.csv.
 CANCEL_ON = True  # coordinator approved 12-15 13:09Z
-if EARLY and not os.environ.get("TOPMAIL_FAST") and CANCEL_ON and os.path.exists(os.path.join(D, "top_sent_levels.csv")):
+PHASE = "1032" if (EARLY and not os.environ.get("TOPMAIL_FAST")) else "1037" if (not EARLY and mins(EARLY_BAR) + 7 <= hm <= mins(EARLY_BAR) + 14) else ""
+if PHASE and CANCEL_ON and os.path.exists(os.path.join(D, "top_sent_levels.csv")):
     _lv = pd.read_csv(os.path.join(D, "top_sent_levels.csv"), dtype=str)
-    _lv = _lv[(_lv.entry_time == EARLY_BAR) & (_lv.sent_et.map(mins) < mins(EARLY_BAR) + 2)]  # sent by the fast pass (before the 10:32 pass)
+    _lim = mins(EARLY_BAR) + (2 if PHASE == "1032" else 7)
+    _lv = _lv[(_lv.entry_time == EARLY_BAR) & (_lv.sent_et.map(mins) < _lim)]
+    _T = (t if PHASE == "1032" else T_ALL[T_ALL.entry_time.astype(str) == EARLY_BAR])
     _cp = os.path.join(D, "top_cancel.txt"); _done = set(open(_cp).read().split()) if os.path.exists(_cp) else set()
-    _now_keep = set(zip(t.ticker.astype(str), t.num.astype(str)))
-    _lp = os.path.join(D, "top_cancel_log.csv")  # audit 12-15: log every fast-vs-10:32 difference (partial drops and added bots too)
+    _lp = os.path.join(D, "top_cancel_log.csv")
     _logged = set(open(_lp).read().splitlines()[1:]) if os.path.exists(_lp) else set()
+    def _real(tk):  # (real Open, High, Low so far) of the entry candle: lab rows at 1037, the 10:32 bar file at 1032
+        try:
+            f = os.path.join(D, "strat_live", "bars", tk + ".csv"); bb = pd.read_csv(f, index_col=0)
+            bb.index = pd.to_datetime(bb.index, utc=True).tz_convert("America/New_York"); r = bb[bb.index.strftime("%H:%M") == EARLY_BAR]
+            return (float(r.Open.iloc[0]), float(r.High.iloc[0]), float(r.Low.iloc[0])) if len(r) else None
+        except Exception: return None
     for _tk, _g in _lv.groupby("ticker"):
-        _em = set(_g.num.astype(str)); _nw = set(n for k, n in _now_keep if k == _tk)
+        _em = set(_g.num.astype(str)); _rows = _T[_T.ticker.astype(str) == _tk]; _nw = set(_rows.num.astype(str))
         _kind = "CANCEL" if not (_em & _nw) else "PARTIAL" if (_em - _nw) else "ADDED" if (_nw - _em) else ""
-        if _kind:
-            _row = f"{EARLY_BAR},{_tk},{_kind},{'+'.join(sorted(_em, key=int))},{'+'.join(sorted(_nw, key=int))},{'+'.join(sorted(_em - _nw, key=int))},{'+'.join(sorted(_nw - _em, key=int))}"
+        _pr = ""
+        if _kind != "CANCEL":
+            rl = _real(_tk); ee = float(_g.entry.iloc[0])
+            if rl is not None:
+                ro, rh, rlo = rl; s_r, g_r = stop_dn(ro * 0.90), tgt_up(ro * 1.15)
+                s_e, g_e = float(_g.email_stop.iloc[0]), (float(_g.email_target.iloc[0]) if str(_g.email_target.iloc[0]) not in ("", "nan") else None)
+                far = abs(ro / ee - 1) > 0.02
+                tch = (abs(s_r - s_e) >= tick(s_r) - 1e-9 and rlo <= max(s_r, s_e) * (1 + 1e-6)) or \
+                      (g_e is not None and abs(g_r - g_e) >= tick(g_r) - 1e-9 and rh >= min(g_r, g_e) * (1 - 1e-6))
+                if far or tch: _pr = f"PRICE real_open={ro} emailed={ee} stop {s_e}->{s_r} target {g_e}->{g_r} far={int(far)} touched={int(tch)}"
+        for kd in [k for k in (_kind, "PRICE" if _pr else "") if k]:
+            _row = f"{PHASE},{EARLY_BAR},{_tk},{kd},{'+'.join(sorted(_em, key=int))},{'+'.join(sorted(_nw, key=int))},{'+'.join(sorted(_em - _nw, key=int))},{'+'.join(sorted(_nw - _em, key=int))},\"{_pr if kd == 'PRICE' else ''}\""
             if _row not in _logged:
+                _new = not os.path.exists(_lp) or os.path.getsize(_lp) == 0
                 with open(_lp, "a") as f:
-                    if not os.path.exists(_lp) or os.path.getsize(_lp) == 0: f.write("entry_bar,ticker,kind,emailed_bots,bots_at_1032,dropped,added\n")
+                    if _new: f.write("phase,entry_bar,ticker,kind,emailed_bots,bots_now,dropped,added,detail\n")
                     f.write(_row + "\n")
-        if _tk in _done or _kind != "CANCEL": continue
-        _title = f"❌ ביטול: בוט {'+'.join(sorted(set(_g.num), key=int))} כבר לא קונה {_tk}"
-        _body = "\n".join([f"ביטול ההוראה על {_tk} מ-{_g.sent_et.iloc[0]} ניו יורק.",
-                           "בבדיקה השנייה (נתוני נר 10:25 סופיים יותר) הבוט כבר לא קונה את המניה.",
-                           "אם עוד לא קנית: לא לקנות.", "אם כבר קנית: הבוט לא מנהל את העסקה הזאת. אפשר להשאיר את הסטופ והיעד מהמייל או למכור.",
-                           "", "זה תרגול, לא ייעוץ השקעות"])
-        if os.environ.get("TOPMAIL_DRY"): print("DRY", _title, "\n" + _body); continue
-        _r = subprocess.run(["curl", "-s", "-o", "/dev/null", "-w", "%{http_code}", "-X", "POST",
-                             "-H", "Authorization: Bearer " + os.environ.get("DISPATCH_TOKEN", ""), "-H", "Accept: application/vnd.github+json",
-                             f"https://api.github.com/repos/{os.environ.get('GITHUB_REPOSITORY', '')}/actions/workflows/dipch_email.yml/dispatches",
-                             "-d", json.dumps({"ref": "main", "inputs": {"title": _title, "body": _body}})], capture_output=True, text=True)
-        print("top mail CANCEL", _tk, _r.stdout)
-        if _r.stdout.strip() == "204":
-            with open(_cp, "a") as f: f.write(_tk + "\n")
+                _logged.add(_row)
+        sends = []
+        if _kind == "CANCEL" and _tk not in _done:
+            sends.append((_tk, f"❌ ביטול: בוט {'+'.join(sorted(_em, key=int))} כבר לא קונה {_tk}",
+                          [f"ביטול ההוראה על {_tk} מ-{_g.sent_et.iloc[0]} ניו יורק.", "בבדיקה עם נתונים סופיים יותר הבוט כבר לא קונה את המניה.",
+                           "אם עוד לא קנית: לא לקנות.", "אם כבר קנית: הבוט לא מנהל את העסקה הזאת. אפשר להשאיר את הסטופ והיעד מהמייל או למכור."]))
+        if _kind == "PARTIAL" and f"{_tk}:PARTIAL" not in _done:
+            _keep = sorted(_em & _nw, key=int); _drop = sorted(_em - _nw, key=int)
+            sends.append((f"{_tk}:PARTIAL", f"✏️ עדכון: {_tk} רק בוט {'+'.join(_keep)}",
+                          [f"תיקון למייל על {_tk} מ-{_g.sent_et.iloc[0]} ניו יורק: רק בוט {'+'.join(_keep)} קונה אותה.",
+                           f"בוט {'+'.join(_drop)} כבר לא (במגבלת העסקאות היומית שלו נכנסו מניות אחרות של אותה דקה).", "ההוראה עצמה בתוקף לבוט " + "+".join(_keep) + "."]))
+        if _pr and f"{_tk}:PRICE" not in _done:
+            sends.append((f"{_tk}:PRICE", f"✏️ עדכון מחיר: {_tk} כניסה של הבוט ${px(ro)}",
+                          [f"תיקון למייל על {_tk}: מחיר הכניסה האמיתי של הבוט (פתיחת נר {EARLY_BAR}) הוא ${px(ro)} ולא ${px(ee)}.",
+                           f"הרמות של הבוט לפי המחיר הזה: סטופ ${px(s_r)} | יעד ${px(g_r)}.", "אם קנית לפי המייל הקודם: עדכן את הסטופ והיעד לרמות האלה, או החלט בעצמך."]))
+        for key, title, body in sends:
+            body = "\n".join(body + ["", "זה תרגול, לא ייעוץ השקעות"])
+            if os.environ.get("TOPMAIL_DRY"): print("DRY", title, "\n" + body); continue
+            with open(_cp, "a") as f: f.write(key + "\n")  # ledger BEFORE the send (audit 16:36Z (c)): never a double send
+            print("top mail", key, _send(title, body, key.replace(":", "_") + "_fix"))
 def bars_fetched_min(tk):  # ET minute when this ticker's bars were last fetched: the signal bar must have been final then
     f = os.path.join(D, "strat_live", "bars", tk + ".csv")
     if not os.path.exists(f): return 10 ** 6 if os.environ.get("TOPMAIL_TEST_HM") else -1
@@ -142,8 +220,12 @@ def thin_why(tk):
     w = b[b.index + pd.Timedelta(minutes=5) > nowts - pd.Timedelta(minutes=30)]; dol = float((w.Volume * w.Close).sum())
     return f"only ${dol:,.0f} traded in the last 30 min (min $20,000)" if dol < 20000 else ""
 SK = os.path.join(D, "top_skipped.csv")
+SRC = {}  # 12-16 early copy: entry source per ticker (real candle / rmp stand-in / prev stand-in = ranking only, never emailed)
+if EARLY and os.path.exists(os.path.join(DT, "standin.csv")):
+    _sd = pd.read_csv(os.path.join(DT, "standin.csv"), dtype=str); SRC = dict(zip(_sd.ticker, _sd.kind))
 for tk, g in t.groupby("ticker", sort=False):
     if tk in sent: continue
+    if EARLY and SRC.get(tk) == "prev": print("top mail NOPRICE", tk, "(stand-in for ranking only)"); continue
     why = thin_why(tk)
     if why:
         old = set(open(SK).read().splitlines()) if os.path.exists(SK) else set()
@@ -172,24 +254,28 @@ for tk, g in t.groupby("ticker", sort=False):
         tg = f"${px(g_em)} ({(g_em / e - 1) * 100:+.0f}%)" if g_em is not None else "אין, למכור לפני הסגירה"
         lines.append(f"• {x.bot}: כניסה ${px(xe)} ({x.entry_time}) | סטופ ${px(s_em)} ({(s_em / e - 1) * 100:+.0f}%) | יעד {tg}")
         lev.append({"date": now.strftime("%Y-%m-%d"), "sent_et": f"{hm // 60:02d}:{hm % 60:02d}", "ticker": tk, "num": x.num, "bot": x.bot, "entry_time": x.entry_time,
-                    "entry": xe, "stop": x.stop, "target": x.target, "email_entry": px(xe), "email_stop": px(s_em), "email_target": "" if g_em is None else px(g_em)})
+                    "entry": xe, "stop": x.stop, "target": x.target, "email_entry": px(xe), "email_stop": px(s_em), "email_target": "" if g_em is None else px(g_em),
+                    "entry_src": SRC.get(tk, "real") if EARLY else "lab"})
     small = [x.bot for x in g.itertuples() if str(x.target) not in ("", "nan") and float(x.target) / float(x.entry) - 1 < 0.04]
     lines += ["אם לא נגע בסטופ או ביעד: למכור לפני הסגירה (15:55 ניו יורק = 22:55 ישראל)."]
     lines.append("סטופ ב-Blink הוא פקודת שוק: בקפיצה או אחרי עצירת מסחר הוא יכול להתמלא מתחת למחיר הסטופ.")  # audit 12-15 condition (3)
     if small: lines.append("⚠️ היעד קטן מעמלות Blink (בערך 3.5% הלוך-חזור על $50 אחרי 10 הפקודות החינמיות): גם אם היעד יגיע, העסקה תפסיד.")
     lines += ["⚠️ לא מוכח: אחרי עמלות Blink אף בוט עוד לא רווחי.", "", "זה תרגול, לא ייעוץ השקעות"]
     if os.environ.get("TOPMAIL_DRY"): print("DRY", title, "\n" + "\n".join(lines)); continue
-    payload = json.dumps({"ref": "main", "inputs": {"title": title, "body": "\n".join(lines)}})
     if os.environ.get("TOPMAIL_GH"):  # manual bridge from George's session (gh CLI)
+        payload = json.dumps({"ref": "main", "inputs": {"title": title, "body": "\n".join(lines)}})
         g2 = subprocess.run(["gh", "api", "-X", "POST", f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/workflows/dipch_email.yml/dispatches", "--input", "-"],
                             input=payload, capture_output=True, text=True)
-        r = type("R", (), {"stdout": "204" if g2.returncode == 0 else g2.stderr[:80]})()
-    else: r = subprocess.run(["curl", "-s", "-o", "/dev/null", "-w", "%{http_code}", "-X", "POST",
-                        "-H", "Authorization: Bearer " + os.environ.get("DISPATCH_TOKEN", ""), "-H", "Accept: application/vnd.github+json",
-                        f"https://api.github.com/repos/{os.environ.get('GITHUB_REPOSITORY', '')}/actions/workflows/dipch_email.yml/dispatches",
-                        "-d", json.dumps({"ref": "main", "inputs": {"title": title, "body": "\n".join(lines)}})], capture_output=True, text=True)
+        code = "204" if g2.returncode == 0 else g2.stderr[:80]
+    else:
+        with open(sp, "a") as f: f.write(tk + "\n")  # 12-16 ledger BEFORE the send (audit 16:36Z (c)); removed again if the send fails
+        code = _send(title, "\n".join(lines), tk)
+        if code != "204":
+            _l = open(sp).read().split(); _l.remove(tk); open(sp, "w").write("".join(x + "\n" for x in _l))
+    r = type("R", (), {"stdout": code})()
     print("top mail", tk, nums, r.stdout)
     if r.stdout.strip() == "204":
-        with open(sp, "a") as f: f.write(tk + "\n")
+        if os.environ.get("TOPMAIL_GH"):
+            with open(sp, "a") as f: f.write(tk + "\n")
         LV = os.path.join(D, "top_sent_levels.csv")  # 12-11 audit: exact emailed levels per bot (emailed=1 rows; email_stop/target as the user saw them)
         pd.DataFrame(lev).to_csv(LV, mode="a", header=not os.path.exists(LV), index=False)
