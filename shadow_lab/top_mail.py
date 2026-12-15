@@ -22,7 +22,7 @@ import pandas as pd
 # 12-11 20:19Z USER (coordinator relay): from Mon 12-14 follow the LIVE top 5 (verified live rows 12-01..10 + 12-11 first-logged TAKEN closed,
 # real_ret_abs, >=5 trades): 45 DIPCH+2ND (+6.82 n6), 50 DIPCH+GAP10 (+5.98 n5), 143 DIPCH_NO_OFFERING (+5.64 n6), 90 HOT_HAND (same trades as 143),
 # 140 PM_DIP_X_FIT (+5.45 n5, rests on one trade). Small sample, NOT proven (James's standard: 30 trades). One email per ticker names every bot.
-BOTS = ["98", "45", "146", "143", "47"]  # USER 12-13 20:34Z: top 5 by live real_ret_abs_k (>=5 trades, 12-01..12-11): 98 +7.43 n7, 45 +5.16 n7, 146 +4.17 n7, 143 +4.15 n7, 47 +4.13 n6
+BOTS = ["46", "99", "103", "50", "47"]  # 12-15 EOD (audit STAMPED 21:43Z, rank 12-01..12-15, real_ret_abs_k - 3.3): top 5 that the fast 10:30 path can email (DIPCH). 46=99 same trades. 46 +7.62 n6, 99 +7.62 n6, 103 +3.73 n6, 50 +3.46 n8, 47 +1.77 n9. Within luck, not proven.
 SIM_TEST = False
 LIVE_TOP = True  # label: "live top 5, small sample"
 FROM_ET = ""   # "HH:MM": a mid-session bot switch emails only signals with entry_time >= this (no catch-up flood of the new bots' earlier trades)
