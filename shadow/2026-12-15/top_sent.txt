@@ -1,1 +1,4 @@
 SPCE
+CMTG
+GEVO
+LFMD

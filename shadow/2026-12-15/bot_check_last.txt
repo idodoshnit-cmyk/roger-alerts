@@ -1,1 +1,1 @@
-10:32 ET bot_check: 24/26 OK | FAIL: board_rows_batch: 208/210 missing [414, 435] | trades_batch: 105 taken; entry price not in bar/prev close ['419 B_RED_TO_GREEN:YAAS']
+10:37 ET bot_check: 24/26 OK | FAIL: board_rows_batch: 208/210 missing [414, 435] | trades_batch: 134 taken; entry price not in bar/prev close ['419 B_RED_TO_GREEN:YAAS']
