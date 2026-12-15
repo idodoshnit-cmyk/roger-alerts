@@ -67,21 +67,35 @@ jobs:
               try:
                   with urllib.request.urlopen(req, timeout=15) as r: return r.status, json.loads(r.read() or b"null")
               except urllib.error.HTTPError as e: return e.code, None
+              except Exception as e: print("api error", path, e, flush=True); return 0, None
           ny = lambda: datetime.now(ZoneInfo("America/New_York"))
           day = ny().strftime("%Y-%m-%d"); end = ny().replace(hour=int(os.environ["WAIT_UNTIL"][:2]), minute=int(os.environ["WAIT_UNTIL"][3:5]), second=int(os.environ["WAIT_UNTIL"][6:8]))
           done = set(); print("mailbox wait until", end.strftime("%H:%M:%S"), flush=True)
+          pre = f"mail/{day}/"
           while ny() < end:
-              c, ls = api("GET", f"contents/mail/{day}?ref=mailbox")
-              for x in (ls or []) if c == 200 else []:
-                  n = x["name"]
-                  if not n.endswith(".json") or n in done: continue
+              # audit M2: the branch head by sha, then its tree by sha (the contents listing of a directory can lag minutes)
+              c, ref = api("GET", "git/ref/heads/mailbox")
+              c2, tr = api("GET", f"git/trees/{ref['object']['sha']}?recursive=1") if c == 200 else (0, None)
+              for x in (tr or {}).get("tree", []) if c2 == 200 else []:
+                  pth = x["path"]
+                  if x["type"] != "blob" or not pth.startswith(pre) or not pth.endswith(".json"): continue
+                  n = pth[len(pre):]
+                  if n in done: continue
                   done.add(n)
-                  cl, _ = api("PUT", f"contents/sent/{day}/{n}", {"message": "ledger", "branch": "mailbox", "content": base64.b64encode(b"wait").decode()})
+                  cl, led = api("PUT", f"contents/sent/{day}/{n}", {"message": "ledger", "branch": "mailbox", "content": base64.b64encode(b"wait").decode()})
                   if cl != 201: print("ledger exists or failed", n, cl); continue   # ledger FIRST: never a double send
-                  cf, f = api("GET", f"contents/mail/{day}/{n}?ref=mailbox"); m = json.loads(base64.b64decode(f["content"]))
+                  cb, blob = api("GET", f"git/blobs/{x['sha']}"); m = json.loads(base64.b64decode(blob["content"]))
+                  ci, num = "", None
                   if os.environ.get("DRY") == "1": print("DRY would open issue:", m["title"]); ci = "dry"
-                  else: ci, _ = api("POST", "issues", {"title": m["title"], "body": "@" + os.environ["GITHUB_REPOSITORY_OWNER"] + "\n\n" + m["body"]})
-                  print(ny().strftime("%H:%M:%S"), "sent", n, ci, flush=True)
+                  else:
+                      for k in range(3):  # audit M1: retry; a failed send removes its ledger so the 10:32 sweep sends it
+                          ci, iss = api("POST", "issues", {"title": m["title"], "body": "@" + os.environ["GITHUB_REPOSITORY_OWNER"] + "\n\n" + m["body"]})
+                          if ci == 201: num = iss.get("number"); break
+                          time.sleep(1)
+                      if ci != 201:
+                          cd, _ = api("DELETE", f"contents/sent/{day}/{n}", {"message": "unledger", "branch": "mailbox", "sha": led["content"]["sha"]})
+                          done.discard(n); print("SEND FAILED", n, ci, "ledger removed", cd, flush=True); continue
+                  print(ny().strftime("%H:%M:%S"), "sent", n, ci, "issue", num, flush=True)
               time.sleep(2)
           print("mailbox wait done", flush=True)
           P
