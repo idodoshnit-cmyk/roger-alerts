@@ -1450,3 +1450,17 @@ batch|250|SHMD|12:50,12:57,open
 batch|260|SHMD|12:50,12:57,open
 batch|264|SHMD|12:50,12:57,open
 batch|244|TONX|12:50,12:57,open
+guide|146|CMTG|12:40,13:02,stop
+guide|174|IMDX|12:55,13:02,open
+guide|175|KYTX|12:55,13:02,stop
+guide|170|SMHI|12:55,13:02,open
+guide|176|TONX|12:55,13:02,open
+batch|244|CMTG|12:55,13:02,open
+batch|329|GEVO|12:55,13:02,open
+batch|248|IMDX|12:55,13:02,open
+batch|262|IMDX|12:55,13:02,open
+batch|364|IMDX|12:55,13:02,open
+batch|268|KDK|12:55,13:02,stop
+batch|278|KDK|12:55,13:02,stop
+batch|216|KYTX|12:55,13:02,stop
+batch|239|KYTX|12:55,13:02,open
