@@ -127,7 +127,7 @@ PHASE = "1032" if (EARLY and not os.environ.get("TOPMAIL_FAST")) else "1037" if 
 if PHASE and CANCEL_ON and os.path.exists(os.path.join(D, "top_sent_levels.csv")):
     _lv = pd.read_csv(os.path.join(D, "top_sent_levels.csv"), dtype=str)
     _lim = mins(EARLY_BAR) + (2 if PHASE == "1032" else 7)
-    _lv = _lv[(_lv.entry_time == EARLY_BAR) & (_lv.sent_et.map(mins) < _lim)]
+    _lv = _lv[(_lv.entry_time == EARLY_BAR) & ((_lv.sent_et.map(mins) <= _lim) if PHASE == "1032" else (_lv.sent_et.map(mins) < _lim))]  # audit: 10:32:00 backup
     _T = (t if PHASE == "1032" else T_ALL[T_ALL.entry_time.astype(str) == EARLY_BAR])
     _cp = os.path.join(D, "top_cancel.txt"); _done = set(open(_cp).read().split()) if os.path.exists(_cp) else set()
     _lp = os.path.join(D, "top_cancel_log.csv")
@@ -250,7 +250,7 @@ for tk, g in t.groupby("ticker", sort=False):
     BK = bool(os.environ.get("TOPMAIL_BACKUP"))  # 12-15 17:06Z user: backup sends at 10:31:30/40, 10:32:00 when the fast email did not go out
     if EARLY and os.path.exists(os.path.join(DT, "rmp.csv")):  # fresh Yahoo price from this pass's own fetch
         _rm = pd.read_csv(os.path.join(DT, "rmp.csv")); _rm = _rm[_rm.ticker == tk]
-        if len(_rm): cur = float(_rm.rmp.iloc[0])
+        cur = float(_rm.rmp.iloc[0]) if len(_rm) else (None if BK else cur)  # backup: only a price traded after the decision, else "לא ידוע"
     jump = cur is not None and cur > e * 1.03
     g = g.drop_duplicates("num"); ns = list(g.num); nums = "+".join(ns) if len(ns) <= 6 else "+".join(ns[:6]) + f" ועוד {len(ns) - 6}"
     title = f"🧪 בוט {nums} (לא רוג׳ר): קנה {tk} בסביבות ${px(e)}" + (" | מאוחר" if late else "") + (" | גיבוי, מאוחר" if BK else "") + (" | המחיר קפץ" if jump else "") + (" (מבחן סימולטור)" if SIM_TEST else " (5 המובילים בלייב, מדגם קטן)" if LIVE_TOP else " (תרגול)")

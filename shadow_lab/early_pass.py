@@ -86,7 +86,8 @@ tk = sys.argv[sys.argv.index("--tickers") + 1] if "--tickers" in sys.argv else o
 if os.path.exists(tk): shutil.copy(tk, os.path.join(E, "tickers.json"))
 _si = pd.DataFrame(SI, columns=["ticker", "kind", "open", "rmp", "rmp_time_et"])
 _si.to_csv(os.path.join(E, "standin.csv"), index=False)  # top_mail (early) emails only real/rmp entries
-pd.DataFrame([[k, v[0]] for k, v in RMP.items() if v[0] is not None], columns=["ticker", "rmp"]).to_csv(os.path.join(E, "rmp.csv"), index=False)
+pd.DataFrame([[k, v[0]] for k, v in RMP.items() if v[0] is not None and v[1] and pd.Timestamp(v[1], unit="s", tz="UTC") >= cut],  # audit: no old price
+             columns=["ticker", "rmp"]).to_csv(os.path.join(E, "rmp.csv"), index=False)
 if STANDIN: _si.to_csv(os.path.join(D, f"early_standin_{BAR.replace(':', '')}{TAG}.csv"), index=False)
 print(f"early {day} {BAR}: {n_ok} bar files have the {BAR} candle, stand-ins {int((_si.kind != 'real').sum())}"
       f" (rmp {int((_si.kind == 'rmp').sum())})", flush=True)
