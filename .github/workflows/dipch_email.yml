@@ -54,6 +54,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           WAIT_UNTIL: ${{ inputs.wait_until }}
+          PYTHONUNBUFFERED: "1"   # log lines carry their real time (12-15 test: an unflushed print looked like a 3-min lag)
           DRY: ${{ inputs.dry }}
         run: |
           python3 - <<'P'
@@ -83,7 +84,7 @@ jobs:
                   if n in done: continue
                   done.add(n)
                   cl, led = api("PUT", f"contents/sent/{day}/{n}", {"message": "ledger", "branch": "mailbox", "content": base64.b64encode(b"wait").decode()})
-                  if cl != 201: print("ledger exists or failed", n, cl); continue   # ledger FIRST: never a double send
+                  if cl != 201: print(ny().strftime("%H:%M:%S"), "ledger exists or failed", n, cl, flush=True); continue   # ledger FIRST: never a double send
                   cb, blob = api("GET", f"git/blobs/{x['sha']}"); m = json.loads(base64.b64decode(blob["content"]))
                   ci, num = "", None
                   if os.environ.get("DRY") == "1": print("DRY would open issue:", m["title"]); ci = "dry"
