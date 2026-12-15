@@ -1,0 +1,4 @@
+fetched 166 of 166 10:30:21
+early 2026-12-15 10:30: 2 bar files have the 10:30 candle
+ 
+15:30:24 fast pass done

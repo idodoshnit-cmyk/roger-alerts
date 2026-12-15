@@ -1,10 +1,10 @@
 date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
 2026-12-15,B33 ORB5,own,own,0,2,0,0.0,-5.985,-11.97,7,0,BRUN GEVO
-2026-12-15,B34 ORB15,own,own,0,2,0,0.0,-1.335,-2.67,4,2,KDK SMHI
-2026-12-15,B35 ORB30,own,own,0,2,1,50.0,1.15,2.3,2,2,KYNB SMHI
+2026-12-15,B34 ORB15,own,own,0,2,0,0.0,-0.74,-1.48,4,2,KDK SMHI
+2026-12-15,B35 ORB30,own,own,0,2,1,50.0,4.395,8.79,2,2,KYNB SMHI
 2026-12-15,B36 GAPGO,own,own,0,0,0,,,0.0,0,0,
 2026-12-15,B37 MICRO,own,own,0,0,0,,,0.0,0,0,
-2026-12-15,B38 VWAPPB,own,own,0,2,0,0.0,-2.54,-5.08,2,2,NWCL KYNB
+2026-12-15,B38 VWAPPB,own,own,0,2,2,100.0,1.38,2.76,2,2,NWCL KYNB
 2026-12-15,B39 SHANNON,own,own,0,0,0,,,0.0,0,0,
 2026-12-15,B40 FLAG,own,own,0,0,0,,,0.0,0,0,
 2026-12-15,B41 R2G,own,own,0,2,0,0.0,-3.15,-6.3,3,0,KYTX SHMD
