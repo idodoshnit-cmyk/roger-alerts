@@ -31,7 +31,7 @@ if "--fetch" in sys.argv:  # 12-15 shadow test (user: send at ~10:30:45): own fr
             if len(b): b.to_csv(os.path.join(FB, f"{t}.csv"))
         except Exception: pass
     _tk = [os.path.basename(f)[:-4] for f in glob.glob(os.path.join(src, "*.csv"))]
-    with ThreadPoolExecutor(8) as ex: list(ex.map(_f, _tk))
+    with ThreadPoolExecutor(16) as ex: list(ex.map(_f, _tk))
     print("fetched", len(os.listdir(FB)), "of", len(_tk), pd.Timestamp.now(tz="America/New_York").strftime("%H:%M:%S"), flush=True)
     src = FB
 cut = pd.Timestamp(f"{day} {BAR}", tz="America/New_York")

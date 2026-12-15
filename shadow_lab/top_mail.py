@@ -43,6 +43,10 @@ if not (575 <= hm < 950): sys.exit(0)  # 09:35-15:50 ET
 # 12-15 EARLY pass (user 12-15: 7.5-min email delay; coordinator OK 07:22Z): early_pass.py runs the frozen strat/combo code on a throwaway
 # copy DT of the day where the still-open entry candle is cut to its Open; this run reads trades from DT, everything else (sent list,
 # levels, thin check, price) from the real day dir D. Only rows with entry_time = EARLY_BAR; exit/fetch filters do not apply there.
+# 12-15 KILL SWITCH for the 10:30:20 fast pass (gh_run.sh sets TOPMAIL_FAST=1 there): top_mail is refreshed from main every cycle, so
+# FAST_OFF = True on main turns that pass into a dry run (prints only); the 10:32 early pass then sends as before.
+FAST_OFF = False
+if os.environ.get("TOPMAIL_FAST") and FAST_OFF: os.environ["TOPMAIL_DRY"] = "1"
 EARLY = os.environ.get("TOPMAIL_EARLY", ""); EARLY_BAR = os.environ.get("TOPMAIL_EARLY_BAR", "10:30"); DT = D
 if EARLY: D = EARLY.rstrip("/")
 p = os.path.join(DT, "combo_trades.csv")

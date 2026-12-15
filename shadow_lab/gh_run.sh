@@ -42,10 +42,12 @@ strat() {   # strategy bots 33+ (user 12-03): every 10 min during the session, o
 }
 # 12-09 (audit: lab emails reached the user 8-13 min after the entry candle): cycles every 5 min, 2 min 15 s after each 5-min candle
 # opens (the previous candle is final on Yahoo by then; top_mail needs entry+2 min) instead of a free-running 10-min sleep
-# 12-15 SHADOW test (user: emails at ~10:30:45 instead of ~10:33): one dry early pass at 10:30:40 ET with its own fetch; prints the
-# emails it WOULD send to $OUT/early_shadow_1030.txt (sends nothing). Compared after the session with the 10:32 early emails.
-( now=$(TZ=America/New_York date +%H%M%S); if [ "$now" -lt 103000 ]; then sleep $(( $(TZ=America/New_York date -d "10:30:40" +%s) - $(date +%s) )); \
-  cd /tmp && EARLY_ROOT=/tmp/early_shadow timeout 90 python3 $BASE/shadow/early_pass.py $OUT 10:30 --fetch --dry > $OUT/early_shadow_1030.txt 2>&1; fi ) &
+# 12-15 FAST pass LIVE (user 12-15 13:01Z: email at most 1 min after the decision; the DIPCH decision is final when the 10:25 candle closes
+# at 10:30:00): one early pass at 10:30:20 ET with its own fresh Yahoo fetch, SENDS the 10:30 emails (~10:30:50 + email workflow start). The 10:32 early pass stays
+# as the fallback: it skips tickers already in top_sent.txt and sends any ticker the fast pass missed (fetch gap, late Yahoo candle).
+( now=$(TZ=America/New_York date +%H%M%S); if [ "$now" -lt 103000 ]; then sleep $(( $(TZ=America/New_York date -d "10:30:20" +%s) - $(date +%s) )); \
+  cd /tmp && EARLY_ROOT=/tmp/early_fast TOPMAIL_FAST=1 DISPATCH_TOKEN=$DISPATCH_TOKEN timeout 85 python3 $BASE/shadow/early_pass.py $OUT 10:30 --fetch > $OUT/early_fast_1030.txt 2>&1; \
+  date -u +"%H:%M:%S fast pass done" >> $OUT/early_fast_1030.txt; fi ) &
 ( while true; do s=$(date +%s); m=$(( s / 60 + 1 )); while [ $(( m % 5 )) -ne 2 ]; do m=$(( m + 1 )); done; sleep $(( m * 60 + 15 - s )); strat; save; done ) &
 SAVER=$!
 # new live data types for the 12-11 overhaul (quotes 1 min, halts 5 min, news 30 min, premarket 09:31/09:46); sends nothing
