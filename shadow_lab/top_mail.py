@@ -61,7 +61,7 @@ if EARLY: t = t[t.entry_time.astype(str) == EARLY_BAR]  # early copy: the entry 
 else: t = t[t.exit.astype(str) == "open"]  # a trade that already hit its stop/target is not sent (it is over)
 # 12-15 CANCEL (audit request; EXYN 12-07 lesson): the 10:30:20 fast pass decides on a 10:25 candle only 20 s old. In the 10:32 early pass
 # (fresh fetch, same frozen code) a ticker the fast pass emailed whose emailed bots ALL no longer take it gets ONE "ביטול" email.
-CANCEL_ON = False
+CANCEL_ON = True  # coordinator approved 12-15 13:09Z
 if EARLY and not os.environ.get("TOPMAIL_FAST") and CANCEL_ON and os.path.exists(os.path.join(D, "top_sent_levels.csv")):
     _lv = pd.read_csv(os.path.join(D, "top_sent_levels.csv"), dtype=str)
     _lv = _lv[(_lv.entry_time == EARLY_BAR) & (_lv.sent_et.map(mins) < mins(EARLY_BAR) + 2)]  # sent by the fast pass (before the 10:32 pass)
