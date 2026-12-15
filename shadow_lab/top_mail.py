@@ -35,21 +35,27 @@ D = sys.argv[1].rstrip("/"); now = datetime.now(ZoneInfo("America/New_York"))
 hm = int(os.environ.get("TOPMAIL_TEST_HM", now.hour * 60 + now.minute))
 if not BOTS: sys.exit(0)  # paused (user 12-10 18:52Z)
 if not (575 <= hm < 950): sys.exit(0)  # 09:35-15:50 ET
-p = os.path.join(D, "combo_trades.csv")
+# 12-15 EARLY pass (user 12-15: 7.5-min email delay; coordinator OK 07:22Z): early_pass.py runs the frozen strat/combo code on a throwaway
+# copy DT of the day where the still-open entry candle is cut to its Open; this run reads trades from DT, everything else (sent list,
+# levels, thin check, price) from the real day dir D. Only rows with entry_time = EARLY_BAR; exit/fetch filters do not apply there.
+EARLY = os.environ.get("TOPMAIL_EARLY", ""); EARLY_BAR = os.environ.get("TOPMAIL_EARLY_BAR", "10:30"); DT = D
+if EARLY: D = EARLY.rstrip("/")
+p = os.path.join(DT, "combo_trades.csv")
 if not os.path.exists(p): sys.exit(0)
-t = pd.concat([pd.read_csv(f) for f in [p] + [os.path.join(D, f"{x}_trades.csv") for x in ("strat", "batch", "guide", "candle", "tuned", "committee")] if os.path.exists(f)], ignore_index=True)  # 12-10: every live lab family
+t = pd.concat([pd.read_csv(f) for f in [p] + [os.path.join(DT, f"{x}_trades.csv") for x in ("strat", "batch", "guide", "candle", "tuned", "committee")] if os.path.exists(f)], ignore_index=True)  # 12-10: every live lab family
 t["num"] = t.bot.astype(str).str.extract(r"^(\d+)")[0]
 t = t[t.num.isin(BOTS) & (t.taken == 1) & (t.get("side", "L") != "S")].copy()
 mins = lambda s: int(s[:2]) * 60 + int(s[3:5])
 t = t[t.entry_time.astype(str).map(mins) + 2 <= hm]
 if FROM_ET: t = t[t.entry_time.astype(str).map(mins) >= mins(FROM_ET)]
-t = t[t.exit.astype(str) == "open"]  # a trade that already hit its stop/target is not sent (it is over)
+if EARLY: t = t[t.entry_time.astype(str) == EARLY_BAR]  # early copy: the entry candle is cut to its Open, so the walk has no exit yet
+else: t = t[t.exit.astype(str) == "open"]  # a trade that already hit its stop/target is not sent (it is over)
 def bars_fetched_min(tk):  # ET minute when this ticker's bars were last fetched: the signal bar must have been final then
     f = os.path.join(D, "strat_live", "bars", tk + ".csv")
     if not os.path.exists(f): return 10 ** 6 if os.environ.get("TOPMAIL_TEST_HM") else -1
     d = datetime.fromtimestamp(os.path.getmtime(f), ZoneInfo("America/New_York")); return d.hour * 60 + d.minute
 if t.empty: sys.exit(0)  # 12-09: nothing to send (an empty list selector dropped all columns)
-t = t[[bars_fetched_min(x.ticker) >= mins(str(x.entry_time)) + 2 for x in t.itertuples()]]
+if not EARLY: t = t[[bars_fetched_min(x.ticker) >= mins(str(x.entry_time)) + 2 for x in t.itertuples()]]
 sp = os.path.join(D, "top_sent.txt")
 sent = set(open(sp).read().split()) if os.path.exists(sp) else set()
 if os.path.exists(os.path.join(D, "dipch_sent.txt")): sent |= set(open(os.path.join(D, "dipch_sent.txt")).read().split())
