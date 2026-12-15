@@ -120,6 +120,7 @@ for tk, g in t.groupby("ticker", sort=False):
                     "entry": xe, "stop": x.stop, "target": x.target, "email_entry": px(xe), "email_stop": px(s_em), "email_target": "" if g_em is None else px(g_em)})
     small = [x.bot for x in g.itertuples() if str(x.target) not in ("", "nan") and float(x.target) / float(x.entry) - 1 < 0.04]
     lines += ["אם לא נגע בסטופ או ביעד: למכור לפני הסגירה (15:55 ניו יורק = 22:55 ישראל)."]
+    lines.append("סטופ ב-Blink הוא פקודת שוק: בקפיצה או אחרי עצירת מסחר הוא יכול להתמלא מתחת למחיר הסטופ.")  # audit 12-15 condition (3)
     if small: lines.append("⚠️ היעד קטן מעמלות Blink (בערך 3.5% הלוך-חזור על $50 אחרי 10 הפקודות החינמיות): גם אם היעד יגיע, העסקה תפסיד.")
     lines += ["⚠️ לא מוכח: אחרי עמלות Blink אף בוט עוד לא רווחי.", "", "זה תרגול, לא ייעוץ השקעות"]
     if os.environ.get("TOPMAIL_DRY"): print("DRY", title, "\n" + "\n".join(lines)); continue
