@@ -2115,3 +2115,16 @@ batch|250|BRUN|15:25,15:32,open
 batch|250|LAES|15:25,15:32,open
 batch|365|SPCE|15:25,15:32,open
 batch|366|SPCE|15:25,15:32,open
+batch|272|SPCE|15:20,15:37,open
+batch|226|INHD|15:25,15:37,open
+batch|240|INHD|15:25,15:37,target
+batch|333|CNEY|15:30,15:37,open
+batch|234|GAME|15:30,15:37,stop
+batch|320|GAME|15:30,15:37,stop
+batch|245|IMDX|15:30,15:37,open
+batch|286|IMDX|15:30,15:37,open
+batch|320|IMDX|15:30,15:37,open
+batch|321|IMDX|15:30,15:37,open
+batch|270|KDK|15:30,15:37,open
+batch|242|LAES|15:30,15:37,open
+batch|277|SPCE|15:30,15:37,open
