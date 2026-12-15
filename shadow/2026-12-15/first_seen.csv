@@ -1464,3 +1464,17 @@ batch|268|KDK|12:55,13:02,stop
 batch|278|KDK|12:55,13:02,stop
 batch|216|KYTX|12:55,13:02,stop
 batch|239|KYTX|12:55,13:02,open
+combo|82|INHD|12:50,13:07,open
+guide|161|INHD|12:50,13:07,stop
+guide|179|INHD|12:50,13:07,stop
+guide|170|SMHI|12:50,13:07,own_exit
+guide|178|IMDX|13:00,13:07,open
+guide|152|LFMD|13:00,13:07,stop
+batch|415|CLYM|10:05,13:07,target
+batch|416|CLYM|10:05,13:07,target
+batch|420|CLYM|12:45,13:07,target
+batch|261|INHD|12:50,13:07,stop
+batch|320|INHD|12:50,13:07,stop
+batch|222|CMTG|13:00,13:07,open
+batch|240|PLAY|13:00,13:07,open
+batch|240|SMHI|13:00,13:07,open
