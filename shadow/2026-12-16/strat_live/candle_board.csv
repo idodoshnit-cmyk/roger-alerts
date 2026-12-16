@@ -1,6 +1,6 @@
 date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
 2026-12-16,B184 C_HAMMER,own,own,0,2,1,50.0,0.47,0.94,3,0,HCAI TGEN
-2026-12-16,B185 C_INV_HAMMER,own,own,0,2,1,50.0,0.71,1.42,2,1,QMCO TMC
+2026-12-16,B185 C_INV_HAMMER,own,own,0,2,2,100.0,1.27,2.54,2,1,QMCO TMC
 2026-12-16,B186 C_ENGULF,own,own,0,2,1,50.0,5.215,10.43,8,0,LIDR FRVO
 2026-12-16,B187 C_PIERCING,own,own,0,1,0,0.0,-2.15,-2.15,1,0,GYRE
 2026-12-16,B188 C_MORNING_STAR,own,own,0,1,1,100.0,4.56,4.56,1,1,GDHG
@@ -10,9 +10,9 @@ date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
 2026-12-16,B192 C_HARAMI_CROSS,own,own,0,0,0,,,0.0,0,0,
 2026-12-16,B193 C_TWEEZER,own,own,0,2,1,50.0,5.21,10.42,9,0,BRUN LIDR
 2026-12-16,B194 C_DRAGONFLY,own,own,0,0,0,,,0.0,0,0,
-2026-12-16,B195 C_MARUBOZU,own,own,0,2,0,0.0,-3.585,-7.17,2,1,NXL MEDS
+2026-12-16,B195 C_MARUBOZU,own,own,0,2,0,0.0,-4.21,-8.42,2,1,NXL MEDS
 2026-12-16,B196 C_3_INSIDE_UP,own,own,0,1,0,0.0,-7.23,-7.23,1,0,TGEN
-2026-12-16,B197 C_3_OUTSIDE_UP,own,own,0,2,1,50.0,0.12,0.24,4,1,UMC LIDR
+2026-12-16,B197 C_3_OUTSIDE_UP,own,own,0,2,0,0.0,-1.44,-2.88,4,1,UMC LIDR
 2026-12-16,B198 C_KICKER,own,own,0,0,0,,,0.0,0,0,
 2026-12-16,B199 C_HAMMER_VWAP,own,own,0,0,0,,,0.0,0,0,
 2026-12-16,B200 C_ENGULF_VOL,own,own,0,0,0,,,0.0,0,0,
@@ -22,5 +22,5 @@ date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
 2026-12-16,B204 C_PIERCING_VWAP,own,own,0,0,0,,,0.0,0,0,
 2026-12-16,B205 C_HAMMER_GAP15,own,own,0,1,1,100.0,5.88,5.88,1,0,HCAI
 2026-12-16,B206 C_ENGULF_EARLY,own,own,0,2,1,50.0,5.215,10.43,6,0,LIDR FRVO
-2026-12-16,B207 C_ANY_BULL_R10,own,own,0,2,1,50.0,1.105,2.21,14,2,UMC LIDR
+2026-12-16,B207 C_ANY_BULL_R10,own,own,0,2,1,50.0,-0.44,-0.88,14,2,UMC LIDR
 2026-12-16,B208 C_DRAGONFLY_SUPPORT,own,own,0,0,0,,,0.0,0,0,
