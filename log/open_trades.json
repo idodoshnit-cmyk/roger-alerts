@@ -1,6 +1,6 @@
 {
  "date": "2026-12-16",
- "day_r": 0.0,
+ "day_r": 0.19000000000000003,
  "stopped": false,
  "trades": [
   {
@@ -10,16 +10,39 @@
    "stop": 14.04,
    "target": 18.72,
    "i": 11,
-   "open": true,
-   "r": null,
+   "open": false,
+   "r": 0.28,
    "p": 0.6030860991610308,
    "plan": "tp20",
    "shares": 3,
-   "k": 41,
+   "k": 74,
    "half": false,
    "bank": 0.0,
-   "risk": 1.5600000000000005
+   "risk": 1.5600000000000005,
+   "warned": true,
+   "how": "close",
+   "pct": 0.02820518689277847
+  },
+  {
+   "ticker": "QMCO",
+   "setup": "hod_break",
+   "entry": 16.255,
+   "stop": 14.6295,
+   "target": 19.505999999999997,
+   "i": 58,
+   "open": false,
+   "r": -0.09,
+   "p": 0.5431412448603747,
+   "plan": "tp20",
+   "shares": 3,
+   "k": 75,
+   "half": false,
+   "bank": 0.0,
+   "risk": 1.6254999999999988,
+   "warned": true,
+   "how": "close",
+   "pct": -0.008920294656932422
   }
  ],
- "done": false
+ "done": true
 }
