@@ -1,28 +1,25 @@
 {
- "date": "2026-12-15",
- "day_r": 0.19,
+ "date": "2026-12-16",
+ "day_r": 0.0,
  "stopped": false,
  "trades": [
   {
-   "ticker": "NWCL",
+   "ticker": "VCX",
    "setup": "orb15",
-   "entry": 2.38,
-   "stop": 2.142,
-   "target": 2.856,
-   "i": 7,
-   "open": false,
-   "r": 0.19,
-   "p": 0.5604376996554258,
+   "entry": 15.6,
+   "stop": 14.04,
+   "target": 18.72,
+   "i": 11,
+   "open": true,
+   "r": null,
+   "p": 0.6030860991610308,
    "plan": "tp20",
-   "shares": 21,
-   "k": 63,
+   "shares": 3,
+   "k": 41,
    "half": false,
    "bank": 0.0,
-   "risk": 0.238,
-   "warned": true,
-   "how": "close",
-   "pct": 0.018907542990035414
+   "risk": 1.5600000000000005
   }
  ],
- "done": true
+ "done": false
 }
