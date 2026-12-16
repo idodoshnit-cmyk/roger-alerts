@@ -51,17 +51,19 @@ strat() {   # strategy bots 33+ (user 12-03): every 10 min during the session, o
 # the send stays at 10:30:20 until 3 days show no DIPCH flip between a 10:30:05 fetch and the final bars).
 # 12-15 17:06Z USER: when the fast email does not go out, backups at 10:31:30, 10:31:40, 10:32:00 (same fast pass, fresh fetch, marked
 # "גיבוי"); each skips tickers already sent. The 10:32:15 early pass stays the last fallback + the checks.
+# 12-17 (user 12-16 16:21Z: no late backup emails, under a minute, else retry every 3 s): the fast pass itself re-checks every 3 s until
+# 10:32:10 the tickers with no trade after 10:30 yet (sent the moment a price exists) and any failed send; it holds /tmp/early_bk.lock the
+# whole time, so the 10:32 pass waits for it. The marked backup now runs only if the fast pass crashed (rc != 0).
 ( now=$(TZ=America/New_York date +%H%M%S); if [ "$now" -lt 102900 ]; then sleep $(( $(TZ=America/New_York date -d "10:29:00" +%s) - $(date +%s) )); \
   curl -s -o /dev/null -w "mailbox wait dispatched: HTTP %{http_code}\n" -X POST -H "Authorization: Bearer $DISPATCH_TOKEN" -H "Accept: application/vnd.github+json" \
     "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/workflows/dipch_email.yml/dispatches" -d '{"ref":"main","inputs":{"mode":"wait","wait_until":"10:32:30"}}' >> $OUT/early_fast_1030.txt 2>&1; fi ) &
 ( now=$(TZ=America/New_York date +%H%M%S); if [ "$now" -lt 103000 ]; then sleep $(( $(TZ=America/New_York date -d "10:30:05" +%s) - $(date +%s) )); \
   cd /tmp && EARLY_ROOT=/tmp/early_probe timeout 60 python3 $BASE/shadow/early_pass.py $OUT 10:30 --fetch --standin --dry --keep --no-mail --tag _probe > $OUT/early_probe_1030.txt 2>&1; fi ) &
 ( now=$(TZ=America/New_York date +%H%M%S); if [ "$now" -lt 103000 ]; then sleep $(( $(TZ=America/New_York date -d "10:30:20" +%s) - $(date +%s) )); \
-  cd /tmp && EARLY_ROOT=/tmp/early_fast TOPMAIL_FAST=1 TOPMAIL_MAILBOX=1 DISPATCH_TOKEN=$DISPATCH_TOKEN timeout 85 python3 $BASE/shadow/early_pass.py $OUT 10:30 --fetch --standin --keep >> $OUT/early_fast_1030.txt 2>&1; \
-  date -u +"%H:%M:%S fast pass done" >> $OUT/early_fast_1030.txt; \
-  touch /tmp/early_bk.lock; for bk in 10:31:30 10:31:40 10:32:00; do w=$(( $(TZ=America/New_York date -d "$bk" +%s) - $(date +%s) )); [ $w -gt 0 ] && sleep $w; \
-    EARLY_ROOT=/tmp/early_bk TOPMAIL_FAST=1 TOPMAIL_BACKUP=1 TOPMAIL_MAILBOX=1 DISPATCH_TOKEN=$DISPATCH_TOKEN timeout 25 python3 $BASE/shadow/early_pass.py $OUT 10:30 --fetch --standin --tag _bk${bk//:/} >> $OUT/early_fast_1030.txt 2>&1; \
-    date -u +"%H:%M:%S backup $bk done" >> $OUT/early_fast_1030.txt; done; rm -f /tmp/early_bk.lock; fi ) &
+  touch /tmp/early_bk.lock; cd /tmp && EARLY_ROOT=/tmp/early_fast TOPMAIL_FAST=1 TOPMAIL_MAILBOX=1 DISPATCH_TOKEN=$DISPATCH_TOKEN timeout 170 python3 $BASE/shadow/early_pass.py $OUT 10:30 --fetch --standin --keep >> $OUT/early_fast_1030.txt 2>&1; rc=$?; \
+  date -u +"%H:%M:%S fast pass done rc=$rc" >> $OUT/early_fast_1030.txt; \
+  if [ $rc -ne 0 ]; then EARLY_ROOT=/tmp/early_bk TOPMAIL_FAST=1 TOPMAIL_BACKUP=1 TOPMAIL_MAILBOX=1 DISPATCH_TOKEN=$DISPATCH_TOKEN timeout 25 python3 $BASE/shadow/early_pass.py $OUT 10:30 --fetch --standin --tag _bkfail >> $OUT/early_fast_1030.txt 2>&1; \
+    date -u +"%H:%M:%S failsafe backup done" >> $OUT/early_fast_1030.txt; fi; rm -f /tmp/early_bk.lock; fi ) &  # 12-17 (user 12-16 16:21Z): the fast pass retries every 3 s itself (top_mail, to 10:32:10); the marked backup runs only if the fast pass crashed
 ( while true; do s=$(date +%s); m=$(( s / 60 + 1 )); while [ $(( m % 5 )) -ne 2 ]; do m=$(( m + 1 )); done; sleep $(( m * 60 + 15 - s )); strat; save; done ) &
 SAVER=$!
 # new live data types for the 12-11 overhaul (quotes 1 min, halts 5 min, news 30 min, premarket 09:31/09:46); sends nothing
