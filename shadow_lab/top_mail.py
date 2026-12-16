@@ -264,11 +264,11 @@ for tk, g in t.groupby("ticker", sort=False):
     jump = cur is not None and cur > e * 1.03
     g = g.drop_duplicates("num"); ns = list(g.num); nums = "+".join(ns) if len(ns) <= 6 else "+".join(ns[:6]) + f" ועוד {len(ns) - 6}"
     title = f"🧪 בוט {nums} (לא רוג׳ר): קנה {tk} בסביבות ${px(e)}" + (" | מאוחר" if late else "") + (" | גיבוי, מאוחר" if BK else "") + (" | המחיר קפץ" if jump else "") + (" (מבחן סימולטור)" if SIM_TEST else " (5 המובילים בלייב, מדגם קטן)" if LIVE_TOP else " (תרגול)")
-    il = lambda hhmm: f"{(mins(hhmm) + 7 * 60) // 60:02d}:{(mins(hhmm) + 7 * 60) % 60:02d}"  # NY -> Israel (+7h in December)
+    il = lambda hhmm, h=7: f"{(mins(hhmm) + h * 60) // 60:02d}:{(mins(hhmm) + h * 60) % 60:02d}"  # NY -> Israel (+7h in December), Germany h=6
     head = (f"בוטי מעבדה {'+'.join(ns)}: מבחן סימולטור (4 המובילים בסימולטור), לא בוט מוכח, לא רוג׳ר." if SIM_TEST else
-            f"בוטי מעבדה {'+'.join(ns)}: מ-5 המובילים במסחר החי, מדגם קטן (6-7 עסקאות), לא בוט מוכח, לא רוג׳ר." if LIVE_TOP else
+            f"בוטי מעבדה {'+'.join(ns)}: מ-5 המובילים במסחר החי, מדגם קטן (6-9 עסקאות), לא בוט מוכח, לא רוג׳ר." if LIVE_TOP else
             f"בוטי מעבדה {'+'.join(ns)}, לא רוג׳ר. תרגול בלבד, לא מוכח.")
-    lines = [head, "", f"מניה: {tk}", f"כניסה של הבוט: ${px(e)} (נר {et} ניו יורק = {il(et)} ישראל)", "סכום: 50% מה-$100 = $50"]
+    lines = [head, "", f"מניה: {tk}", f"כניסה של הבוט: ${px(e)} (נר {et} ניו יורק = {il(et, 6)} גרמניה = {il(et)} ישראל)", "סכום: 50% מה-$100 = $50"]
     if BK: lines.append(f"⚠️ גיבוי: המייל המהיר לא יצא. ההחלטה הייתה ב-{et} ניו יורק, עכשיו {now:%H:%M:%S}. מחיר עכשיו: " + (f"${px(cur)}" if cur else "לא ידוע") + ". אם המחיר רחוק מהכניסה, עדיף לדלג.")
     if jump: lines.append(f"⚠️ המחיר כבר קפץ: עכשיו ${px(cur)}, יותר מ-3% מעל הכניסה (אולי עצירת מסחר). עדיף לדלג.")
     if late and not jump: lines.append(f"⚠️ מאוחר: האות היה ב-{et} ניו יורק. מחיר אחרון: " + (f"${px(cur)}" if cur else "לא ידוע") + ". אם המחיר רחוק מהכניסה, עדיף לדלג.")
@@ -282,7 +282,7 @@ for tk, g in t.groupby("ticker", sort=False):
                     "entry": xe, "stop": x.stop, "target": x.target, "email_entry": px(xe), "email_stop": px(s_em), "email_target": "" if g_em is None else px(g_em),
                     "entry_src": SRC.get(tk, "real") if EARLY else "lab"})
     small = [x.bot for x in g.itertuples() if str(x.target) not in ("", "nan") and float(x.target) / float(x.entry) - 1 < 0.04]
-    lines += ["אם לא נגע בסטופ או ביעד: למכור לפני הסגירה (15:55 ניו יורק = 22:55 ישראל)."]
+    lines += ["אם לא נגע בסטופ או ביעד: למכור לפני הסגירה (15:55 ניו יורק = 21:55 גרמניה = 22:55 ישראל)."]
     lines.append("סטופ ב-Blink הוא פקודת שוק: בקפיצה או אחרי עצירת מסחר הוא יכול להתמלא מתחת למחיר הסטופ.")  # audit 12-15 condition (3)
     if small: lines.append("⚠️ היעד קטן מעמלות Blink (בערך 3.5% הלוך-חזור על $50 אחרי 10 הפקודות החינמיות): גם אם היעד יגיע, העסקה תפסיד.")
     lines += ["⚠️ לא מוכח: אחרי עמלות Blink אף בוט עוד לא רווחי.", "", "זה תרגול, לא ייעוץ השקעות"]
