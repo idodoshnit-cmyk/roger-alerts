@@ -243,9 +243,9 @@ SK = os.path.join(D, "top_skipped.csv")
 SRC = {}  # 12-16 early copy: entry source per ticker (real candle / rmp stand-in / prev stand-in = ranking only, never emailed)
 if EARLY and os.path.exists(os.path.join(DT, "standin.csv")):
     _sd = pd.read_csv(os.path.join(DT, "standin.csv"), dtype=str); SRC = dict(zip(_sd.ticker, _sd.kind))
-for tk, g in t.groupby("ticker", sort=False):
-    if tk in sent: continue
-    if EARLY and SRC.get(tk) == "prev": print("top mail NOPRICE", tk, "(stand-in for ranking only)"); continue
+def _emit(tk, g):  # 12-17: one email for ticker tk (rows g); returns ok / fail / noprice / thin / sent / dry
+    if tk in sent: return "sent"
+    if EARLY and SRC.get(tk) == "prev": print("top mail NOPRICE", tk, "(stand-in for ranking only)", flush=True); return "noprice"
     why = thin_why(tk)
     if why:
         old = set(open(SK).read().splitlines()) if os.path.exists(SK) else set()
@@ -254,7 +254,7 @@ for tk, g in t.groupby("ticker", sort=False):
             with open(SK, "a") as f:
                 if not old: f.write("date,time_et,ticker,reason,bots,detail\n")
                 f.write(f"{nowts:%Y-%m-%d},{nowts:%H:%M},{tk},{rs},{'+'.join(sorted(set(g.num)))},\"{why}\"\n")
-        print("top mail SKIP_THIN", tk, why); continue
+        print("top mail SKIP_THIN", tk, why); return "thin"
     g = g.sort_values("num", key=lambda s: s.astype(int)); e = float(g.entry.iloc[0]); et = str(g.entry_time.iloc[0])
     late = hm - mins(et) > 20; cur = last_price(tk)  # 12-10 audit (XHG halt): always check the price at send time
     BK = bool(os.environ.get("TOPMAIL_BACKUP"))  # 12-15 17:06Z user: backup sends at 10:31:30/40, 10:32:00 when the fast email did not go out
@@ -278,7 +278,7 @@ for tk, g in t.groupby("ticker", sort=False):
         s_em = stop_dn(float(x.stop)); g_em = tgt_up(float(x.target)) if str(x.target) not in ("", "nan") else None
         tg = f"${px(g_em)} ({(g_em / e - 1) * 100:+.0f}%)" if g_em is not None else "אין, למכור לפני הסגירה"
         lines.append(f"• {x.bot}: כניסה ${px(xe)} ({x.entry_time}) | סטופ ${px(s_em)} ({(s_em / e - 1) * 100:+.0f}%) | יעד {tg}")
-        lev.append({"date": now.strftime("%Y-%m-%d"), "sent_et": f"{hm // 60:02d}:{hm % 60:02d}", "ticker": tk, "num": x.num, "bot": x.bot, "entry_time": x.entry_time,
+        lev.append({"date": now.strftime("%Y-%m-%d"), "sent_et": _hmnow(), "ticker": tk, "num": x.num, "bot": x.bot, "entry_time": x.entry_time,
                     "entry": xe, "stop": x.stop, "target": x.target, "email_entry": px(xe), "email_stop": px(s_em), "email_target": "" if g_em is None else px(g_em),
                     "entry_src": SRC.get(tk, "real") if EARLY else "lab"})
     small = [x.bot for x in g.itertuples() if str(x.target) not in ("", "nan") and float(x.target) / float(x.entry) - 1 < 0.04]
@@ -286,7 +286,7 @@ for tk, g in t.groupby("ticker", sort=False):
     lines.append("סטופ ב-Blink הוא פקודת שוק: בקפיצה או אחרי עצירת מסחר הוא יכול להתמלא מתחת למחיר הסטופ.")  # audit 12-15 condition (3)
     if small: lines.append("⚠️ היעד קטן מעמלות Blink (בערך 3.5% הלוך-חזור על $50 אחרי 10 הפקודות החינמיות): גם אם היעד יגיע, העסקה תפסיד.")
     lines += ["⚠️ לא מוכח: אחרי עמלות Blink אף בוט עוד לא רווחי.", "", "זה תרגול, לא ייעוץ השקעות"]
-    if os.environ.get("TOPMAIL_DRY"): print("DRY", title, "\n" + "\n".join(lines)); continue
+    if os.environ.get("TOPMAIL_DRY"): print("DRY", title, "\n" + "\n".join(lines), flush=True); return "dry"
     if os.environ.get("TOPMAIL_GH"):  # manual bridge from George's session (gh CLI)
         payload = json.dumps({"ref": "main", "inputs": {"title": title, "body": "\n".join(lines)}})
         g2 = subprocess.run(["gh", "api", "-X", "POST", f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/workflows/dipch_email.yml/dispatches", "--input", "-"],
@@ -298,9 +298,64 @@ for tk, g in t.groupby("ticker", sort=False):
         if code != "204":
             _l = open(sp).read().split(); _l.remove(tk); open(sp, "w").write("".join(x + "\n" for x in _l))
     r = type("R", (), {"stdout": code})()
-    print("top mail", tk, nums, r.stdout)
+    print("top mail", tk, nums, r.stdout, datetime.now(ZoneInfo("America/New_York")).strftime("%H:%M:%S"), flush=True)
     if r.stdout.strip() == "204":
         if os.environ.get("TOPMAIL_GH"):
             with open(sp, "a") as f: f.write(tk + "\n")
         LV = os.path.join(D, "top_sent_levels.csv")  # 12-11 audit: exact emailed levels per bot (emailed=1 rows; email_stop/target as the user saw them)
         pd.DataFrame(lev).to_csv(LV, mode="a", header=not os.path.exists(LV), index=False)
+    return "ok" if r.stdout.strip() == "204" else "fail"
+
+def _hmnow():  # sent_et = the minute the email actually goes out (12-17: retries can send after the pass minute)
+    if os.environ.get("TOPMAIL_TEST_HM"): return f"{hm // 60:02d}:{hm % 60:02d}"
+    n = datetime.now(ZoneInfo("America/New_York")); return f"{n.hour:02d}:{n.minute:02d}"
+PEND = {}
+for tk, g in t.groupby("ticker", sort=False):
+    st = _emit(tk, g)
+    if st in ("noprice", "fail"): PEND[tk] = (g, st)
+# 12-17 (user 12-16 16:21Z: no late backup emails; under a minute, else retry every 3 s): in the fast pass a ticker without a trade after
+# the cut (prev stand-in) or a failed send is retried every 3 s until TOPMAIL_RETRY_UNTIL ET (default 10:32:10). A price is the cut
+# candle's Open from a fresh Yahoo 5m fetch (kind real) or regularMarketPrice traded at/after the cut (kind rmp); the bot's levels keep
+# their own % (stop/entry, target/entry of the ranked row). Each retry is logged; the ledger top_sent.txt stops double sends.
+if PEND and EARLY and os.environ.get("TOPMAIL_FAST"):
+    import time, requests
+    _UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120 Safari/537.36"}
+    _cut = pd.Timestamp(f"{now:%Y-%m-%d} {EARLY_BAR}", tz="America/New_York")
+    _until = pd.Timestamp(f"{now:%Y-%m-%d} {os.environ.get('TOPMAIL_RETRY_UNTIL', '10:32:10')}", tz="America/New_York")
+    def _poll(tk):  # (price, kind) or (None, "")
+        try:
+            j = requests.get(f"https://query2.finance.yahoo.com/v8/finance/chart/{tk}", timeout=4, headers=_UA,
+                             params=dict(interval="5m", range="1d", includePrePost="true")).json()["chart"]["result"][0]
+            q = j["indicators"]["quote"][0]; ts = pd.to_datetime(j["timestamp"], unit="s", utc=True).tz_convert("America/New_York")
+            for i, x in enumerate(ts):
+                if x == _cut and q["open"][i] is not None: return float(q["open"][i]), "real"
+            m = j.get("meta", {})
+            if m.get("regularMarketPrice") and m.get("regularMarketTime") and pd.Timestamp(m["regularMarketTime"], unit="s", tz="UTC") >= _cut:
+                return float(m["regularMarketPrice"]), "rmp"
+        except Exception: pass
+        return None, ""
+    _rl = os.path.join(D, "top_retry_log.csv")
+    def _rlog(tk, what, detail=""):
+        _h = not os.path.exists(_rl)
+        with open(_rl, "a") as f:
+            if _h: f.write("time_et,ticker,event,detail\n")
+            f.write(f"{datetime.now(ZoneInfo('America/New_York')):%H:%M:%S},{tk},{what},{detail}\n")
+    for tk, (g, st) in PEND.items(): _rlog(tk, "PENDING", st)
+    while PEND and pd.Timestamp.now(tz="America/New_York") < _until:
+        time.sleep(3)
+        sent = set(open(sp).read().split()) if os.path.exists(sp) else set()
+        for tk in list(PEND):
+            g, st = PEND[tk]
+            if tk in sent: _rlog(tk, "ALREADY_SENT"); PEND.pop(tk); continue
+            if st == "noprice":
+                pr, kd = _poll(tk)
+                if pr is None: continue
+                g = g.copy(); old = g.entry.astype(float)
+                g["stop"] = g.stop.astype(float) * pr / old
+                g["target"] = [float(x) * pr / o if str(x) not in ("", "nan") else x for x, o in zip(g.target, old)]
+                g["entry"] = pr; SRC[tk] = kd; _rlog(tk, "PRICE", f"{kd} {pr}")
+            r2 = _emit(tk, g)
+            _rlog(tk, "SEND", r2)
+            if r2 in ("ok", "dry", "sent", "thin"): PEND.pop(tk)
+            else: PEND[tk] = (g, "fail" if r2 == "fail" else "noprice")
+    for tk in PEND: _rlog(tk, "GAVE_UP", PEND[tk][1])
