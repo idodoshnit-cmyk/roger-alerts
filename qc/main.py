@@ -35,6 +35,7 @@ class RogerOnQC(QCAlgorithm):
         self.bars = {}          # ticker -> list of 1m bars (time, o, h, l, c, v)
         self.prev_close = {}
         self.dip_done = False
+        self.trades = []
         self.schedule.on(self.date_rules.every_day(self.spy), self.time_rules.at(9, 0), self.start_day)
         self.schedule.on(self.date_rules.every_day(self.spy), self.time_rules.at(15, 55), self.close_all)
         self.schedule.on(self.date_rules.every_day(self.spy), self.time_rules.at(16, 5), self.end_day)
@@ -140,10 +141,13 @@ class RogerOnQC(QCAlgorithm):
             return
         tag = pos["tag"]
         if ev.direction == OrderDirection.BUY:
+            pos["entry_px"] = float(ev.fill_price)
             q = pos["qty"]
             pos["st"] = self.stop_market_order(sym, -q, round(pos["stop"], 4), tag=f"STOP|{tag}")
             pos["tg"] = self.limit_order(sym, -q, round(pos["target"], 4), tag=f"TARGET|{tag}")
         else:
+            kind = "stop" if (pos.get("st") is not None and ev.order_id == pos["st"].order_id) else "target"
+            self.record(pos, float(ev.fill_price), kind)
             for k in ("st", "tg"):
                 t = pos.get(k)
                 if t is not None and t.order_id != ev.order_id and t.status not in (OrderStatus.FILLED, OrderStatus.CANCELED):
@@ -158,8 +162,32 @@ class RogerOnQC(QCAlgorithm):
                     t.cancel()
             q = self.portfolio[sym].quantity
             if q > 0:
+                px = self.securities[sym].bid_price or self.securities[sym].price
                 self.market_order(sym, -q, tag=f"CLOSE|{pos['tag']}")
+                self.record(pos, float(px), "close")
             self.open_pos.pop(sym, None)
+
+    def record(self, pos, exit_px, kind):
+        e = pos.get("entry_px")
+        if not e:
+            return
+        pct = (exit_px / e - 1) * 100 - 0.2      # our 0.2% fee, same as sim2 "light flat"
+        self.trades.append((pos["tag"], e, exit_px, kind, pct))
+
+    def on_end_of_algorithm(self):
+        t = self.trades
+        n = len(t); w = sum(1 for x in t if x[4] > 0)
+        avg = sum(x[4] for x in t) / n if n else 0.0
+        money = 100.0
+        for x in t:
+            money *= 1 + 0.5 * x[4] / 100       # $100, 50% per trade, like our reports
+        self.set_runtime_statistic("Trades", str(n))
+        self.set_runtime_statistic("Win %", f"{100 * w / n:.0f}" if n else "-")
+        self.set_runtime_statistic("Avg % net", f"{avg:+.2f}")
+        self.set_runtime_statistic("$100 ->", f"{money:.0f}")
+        self.log(f"SUMMARY|{MODE}|n={n}|win={w}|avg={avg:+.3f}|money={money:.1f}")
+        for x in t:
+            self.log(f"T|{x[0]}|{x[1]:.4f}|{x[2]:.4f}|{x[3]}|{x[4]:+.2f}")
 
     def end_day(self):
         for t, sym in list(self.subs.items()):
