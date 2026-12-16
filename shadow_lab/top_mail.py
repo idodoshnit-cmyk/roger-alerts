@@ -35,7 +35,9 @@ def tgt_down(x): q = tick(x); return round(math.floor(round(x / q, 6)) * q, 4)  
 # the bot (replay 12-03..12-14, 7,560 live trades: same exit 98.9% vs 97.6% with up/down; the rest are sub-penny prints).
 def stop_dn(x): q = tick(x); return round(math.floor(round(x / q, 6)) * q, 4)
 def tgt_up(x): q = tick(x); return round(math.ceil(round(x / q, 6)) * q, 4)
-def px(x): q = tick(x); return f"{round(round(x / q) * q, 4):.2f}" if q == 0.01 else f"{round(round(x / q) * q, 4):.4f}"
+def px(x):  # display at the tick; 12-17 audit: Decimal ROUND_HALF_UP (float/banker's rounding showed 1.245 -> 1.25 but 1.085 -> 1.08)
+    from decimal import Decimal, ROUND_HALF_UP
+    q = tick(x); return str(Decimal(repr(float(x))).quantize(Decimal("0.01") if q == 0.01 else Decimal("0.0001"), rounding=ROUND_HALF_UP))
 D = sys.argv[1].rstrip("/"); now = datetime.now(ZoneInfo("America/New_York"))
 hm = int(os.environ.get("TOPMAIL_TEST_HM", now.hour * 60 + now.minute))
 if not BOTS: sys.exit(0)  # paused (user 12-10 18:52Z)
