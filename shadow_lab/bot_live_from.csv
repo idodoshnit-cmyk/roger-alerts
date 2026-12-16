@@ -13,3 +13,4 @@ num_from,num_to,live_from,note
 421,434,2026-12-14,batch S skill bots 421-434 (popular Claude trading skills, user 12-11 evening) added after the 12-11 close
 417,420,2026-12-14,bots 417-420 skills4 (Hans 12-11, spec sim2/skills4/SPEC_SKILLS4.md; user 21:36Z all lab bots live) added after the 12-11 close
 435,435,2026-12-15,bot 435 ROGER_REDBAR_REDOPEN (board family, Hans 12-13, CANDIDATE) added after the 12-14 close
+436,436,2026-12-17,bot 436 ROGER_REDOPEN_GREENSTREAK (board family, Hans 12-16, CANDIDATE) added after the 12-16 close

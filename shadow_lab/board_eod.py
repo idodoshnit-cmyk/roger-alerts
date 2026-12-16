@@ -69,6 +69,9 @@ BOARD = {
     # 12-13: bot 435 (Hans, spec shadow/specs/roger_filter_435.md md5 2253b373, coordinator OK 12-13 10:04Z), LOG ONLY, CANDIDATE, live from 12-15:
     # Roger's live take + signal-bar body <= -0.3546 (red bar) + first_bar_ret <= 0.0 (missing = pass), first 2/day, frozen thresholds
     "B435 ROGER_REDBAR_REDOPEN": (lambda r: live(r) and (not has(r, "body") or f(r, "body") <= -0.3546) and (not has(r, "first_bar_ret") or f(r, "first_bar_ret") <= 0.0), 2, None),
+    # 12-16: bot 436 (Hans, spec shadow/specs/roger_filter_436.md md5 18daadc4, coordinator OK 12-16 21:15Z), LOG ONLY, CANDIDATE, live from 12-17:
+    # Roger's live take + first_bar_ret <= -0.00274 + green_streak >= 2 (missing = pass), first 2/day, frozen thresholds; shares trades with 435
+    "B436 ROGER_REDOPEN_GREENSTREAK": (lambda r: live(r) and (not has(r, "first_bar_ret") or f(r, "first_bar_ret") <= -0.00274) and (not has(r, "green_streak") or f(r, "green_streak") >= 2), 2, None),
 }
 STOPS, TPS, DELAYS = (0.08, 0.10, 0.12), (0.15, 0.20, 0.25), (0, 1, 3)
 
