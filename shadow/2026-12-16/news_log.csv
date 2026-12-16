@@ -3932,3 +3932,84 @@ first_seen_utc,ticker,published_utc,publisher,title,uuid
 2026-12-16T19:30:37Z,STM,2026-12-16T19:12:26Z,MarketBeat,"STMicroelectronics Lands Second Multibillion-Dollar AWS Deal, Targets AI Data Center Lasers",0899dcba-bd7a-3a38-9cbe-363c8a272d54
 2026-12-16T19:30:37Z,WOR,2026-12-16T19:27:47Z,MT Newswires,"Update: Worthington Enterprises Shares Climb After Posting Fiscal Q2 Adjusted Earnings, Revenue Beat",3164f4eb-02e6-350e-a163-a51e8e874ea9
 2026-12-16T19:30:37Z,XENE,2026-12-16T19:01:11Z,GuruFocus.com,Xenon Pharmaceuticals Stocks Soar 23.8% After Depression Drug Clears Phase 3 Trial,743cb48d-4972-351a-a73c-5256faa57e37
+2026-12-16T20:00:36Z,ALAB,2026-12-16T19:37:02Z,TIKR,"10% Upside for Astera Labs? Piper Sandler Thinks So, and Here’s How",6cdde59c-e4fc-3d59-841c-0e2d52de4e97
+2026-12-16T20:00:36Z,ASX,2026-12-16T19:38:58Z,TIKR,"Nebius Soars 8%, ASE Technology Holding Co. Up 8% as AI Stocks Rebound, Shrugging Off Baird’s Target Cut",09fa351f-e5f5-32f1-875a-f42e7701f8aa
+2026-12-16T20:00:36Z,BE,2026-12-16T19:42:59Z,TIKR,"Bloom Energy Soars 7%, GE Vernova Up 8% as AI Power Stocks Rebound From Selloff",55989185-d144-37b2-96b6-a08544f0eb43
+2026-12-16T20:00:36Z,CBRS,2026-12-16T19:32:17Z,GuruFocus.com,Cerebras Stocks Surge 12.1% After Susquehanna Starts Coverage With $150 Target,94f7c2c4-6ac3-376c-89b0-36c21e5af5de
+2026-12-16T20:00:36Z,CLS,2026-12-16T19:38:58Z,TIKR,"Nebius Soars 8%, ASE Technology Holding Co. Up 8% as AI Stocks Rebound, Shrugging Off Baird’s Target Cut",09fa351f-e5f5-32f1-875a-f42e7701f8aa
+2026-12-16T20:00:36Z,CLS,2026-12-16T19:28:26Z,TIKR,CoreWeave Soars 12% as Jabil’s AI Beat Sparks Rebound in Battered AI Stocks,9b3dcf71-12fa-3298-8208-22ab6356e1d8
+2026-12-16T20:00:36Z,CRDO,2026-12-16T19:37:02Z,TIKR,"10% Upside for Astera Labs? Piper Sandler Thinks So, and Here’s How",6cdde59c-e4fc-3d59-841c-0e2d52de4e97
+2026-12-16T20:00:36Z,CRTO,2026-12-16T19:29:00Z,Proactive,"AppLovin's $1.5B Criteo deal could boost growth, Wedbush says",a1298b0c-6fe2-3922-af44-1833bb73039d
+2026-12-16T20:00:36Z,CRTO,2026-12-16T12:21:00Z,Proactive,MARKETS LIVE: Wall Street moves higher as FTSE finishes deep in the red,a38cd759-c438-32d6-9f2d-d369378ab425
+2026-12-16T20:00:36Z,CRWV,2026-12-16T19:28:26Z,TIKR,CoreWeave Soars 12% as Jabil’s AI Beat Sparks Rebound in Battered AI Stocks,9b3dcf71-12fa-3298-8208-22ab6356e1d8
+2026-12-16T20:00:36Z,CRWV,2026-12-16T19:17:25Z,TIKR,"Neocloud Capex Forecast Cut “From $1.2 Trillion Down to $700 Billion,” per George Noble. CoreWeave’s Landlords Feel It First",83dd25ab-66e8-30cb-929c-5308ed4871b8
+2026-12-16T20:00:36Z,EXK,2026-12-16T12:21:00Z,Proactive,MARKETS LIVE: Wall Street moves higher as FTSE finishes deep in the red,a38cd759-c438-32d6-9f2d-d369378ab425
+2026-12-16T20:00:36Z,JBL,2026-12-16T19:43:57Z,Motley Fool,Jabil (JBL) Q1 2027 Earnings Call Transcript,3deff11a-37a9-3fb0-a74c-afd7eba2ef97
+2026-12-16T20:00:36Z,JBL,2026-12-16T19:42:59Z,TIKR,"Bloom Energy Soars 7%, GE Vernova Up 8% as AI Power Stocks Rebound From Selloff",55989185-d144-37b2-96b6-a08544f0eb43
+2026-12-16T20:00:36Z,JBL,2026-12-16T19:41:29Z,TIKR,"Ciena Soars 12% as Susquehanna Starts Coverage, Calls It One of AI’s “Major Beneficiaries”",2b8a640b-ef76-3617-bd4b-85f95abc009d
+2026-12-16T20:00:36Z,JBL,2026-12-16T19:38:58Z,TIKR,"Nebius Soars 8%, ASE Technology Holding Co. Up 8% as AI Stocks Rebound, Shrugging Off Baird’s Target Cut",09fa351f-e5f5-32f1-875a-f42e7701f8aa
+2026-12-16T20:00:36Z,JBL,2026-12-16T19:28:26Z,TIKR,CoreWeave Soars 12% as Jabil’s AI Beat Sparks Rebound in Battered AI Stocks,9b3dcf71-12fa-3298-8208-22ab6356e1d8
+2026-12-16T20:00:36Z,LIDR,2026-12-16T19:37:38Z,Yahoo Finance,AEye stock nearly doubles after lidar company lands 5-year deal with Anduril,a6d55e99-1211-4fe9-bf5e-975c2e514e25
+2026-12-16T20:00:36Z,LPTH,2026-12-16T19:38:53Z,MT Newswires,Update: LightPath Shares Rise After Optical Assembly Order,8bf364b0-1bc3-3277-8126-3a237e5f9f83
+2026-12-16T20:00:36Z,MPWR,2026-12-16T19:38:58Z,TIKR,"Nebius Soars 8%, ASE Technology Holding Co. Up 8% as AI Stocks Rebound, Shrugging Off Baird’s Target Cut",09fa351f-e5f5-32f1-875a-f42e7701f8aa
+2026-12-16T20:00:36Z,MU,2026-12-16T19:16:16Z,TIKR,"“Electronics Discounts” Are Shrinking Because of AI Memory, per Bloomberg Economics’ Anna Wong. Micron’s Pricing Now Shows Up in Inflation",26a223de-db90-3bd2-9f8e-db3838e9b334
+2026-12-16T20:00:36Z,OSUR,2026-12-09T21:20:00Z,GlobeNewswire,OraSure Technologies Issues Statement Regarding Islet Management Letter,dfcbf043-223b-3854-96b7-521aebe9cd6d
+2026-12-16T20:00:36Z,OSUR,2026-12-09T13:00:00Z,Business Wire,Islet Management Issues Open Letter to OraSure Board of Directors Highlighting Repeated Execution and Accountability Failures and Outlining Clear Steps Required to Reverse Destruction of Shareholder Value,47c6ed16-c614-3691-98ff-365ce315bd60
+2026-12-16T20:00:36Z,OSUR,2026-12-08T14:50:00Z,GlobeNewswire,"CRISPR Diagnostics Market Forecast to Grow from $0.26 Billion (2026) to $1.65 Billion by 2036, Profiling OraSure Technologies, Mammoth Biosciences, VedaBio & 5 Other Key Players",4205ee21-871b-3220-8003-5a445c8d0b52
+2026-12-16T20:00:36Z,OSUR,2026-11-12T23:02:21Z,GuruFocus.com,OraSure Technologies Inc (OSUR) (Q3 2026) Earnings Call Highlights: Return to 14% Revenue ...,0f9d7b31-90db-3234-a679-175d39f2707a
+2026-12-16T20:00:36Z,OSUR,2026-11-10T18:49:56Z,Insider Monkey,OraSure Technologies (OSUR) Sees Activist Pressure Ease After Reaching Agreement with Altai Capital,27061d7d-0570-3721-a8f6-1cd8ce4c0494
+2026-12-16T20:00:36Z,OSUR,2026-11-10T14:43:19Z,Motley Fool,OraSure (OSUR) Q3 2026 Earnings Call Transcript,159892bf-9055-3b11-ac35-4c6244cbc570
+2026-12-16T20:00:36Z,OSUR,2026-11-10T13:30:00Z,Moby,"OraSure Technologies, Inc. Q3 2026 Earnings Call Summary",ec7bf615-1d21-3638-80c4-44f54060e629
+2026-12-16T20:00:36Z,OSUR,2026-11-10T01:14:45Z,MarketBeat,OraSure Technologies Q3 Earnings Call Highlights,0d15471c-e803-3b2b-abab-8699288cd15a
+2026-12-16T20:00:36Z,OSUR,2026-11-09T22:17:09Z,Associated Press,OraSure: Q3 Earnings Snapshot,0409e4ef-56d1-35d0-8407-38ad452fae3c
+2026-12-16T20:00:36Z,OSUR,2026-11-09T21:05:00Z,GlobeNewswire,OraSure Announces Third Quarter 2026 Financial Results; Strategic Execution Drives Double-Digit Year-Over-Year Growth and Margin Expansion,d968172a-864a-3b78-92cb-39df3fcf2ad1
+2026-12-16T20:00:36Z,OSUR,2026-11-05T11:35:04Z,Zacks,Prestige Consumer Healthcare (PBH) Beats Q2 Earnings and Revenue Estimates,c2952519-68da-3492-9703-53569e7466dc
+2026-12-16T20:00:36Z,OSUR,2026-11-03T14:09:37Z,Simply Wall St.,OraSure Technologies (OSUR) Stock Fair Value Rises As Testing Funding Outlook Stabilizes,77da9fe5-529c-3ad2-adbc-196b659bb2fc
+2026-12-16T20:00:36Z,OSUR,2026-11-02T10:00:00Z,GlobeNewswire,OraSure Technologies Joins the World Coalition on Sickle Cell Disease to Advance Access to Earlier Diagnosis and Care,5a316162-29fc-31df-82d8-96c835302460
+2026-12-16T20:00:36Z,OSUR,2026-10-26T20:05:00Z,GlobeNewswire,OraSure to Announce Third Quarter 2026 Financial Results and Host Earnings Call on November 9th,d6d14ab1-4bc0-33a7-9eda-b400bdf3670a
+2026-12-16T20:00:36Z,SKHY,2026-12-16T19:46:12Z,TIKR,"SK hynix Soars 9% as Trump, Xi Agree to “Cooperate in the Chip Sector”",bd11f587-cf99-3025-be02-2acab748b427
+2026-12-16T20:00:36Z,SKHY,2026-12-16T19:35:30Z,GuruFocus.com,SK hynix Stocks Rise 1.82% in Seoul as 20 Trillion Won Buyback Nears Completion,89aaed6d-87cf-3db2-993a-b780aee6ba76
+2026-12-16T20:00:36Z,SNDK,2026-12-16T19:16:16Z,TIKR,"“Electronics Discounts” Are Shrinking Because of AI Memory, per Bloomberg Economics’ Anna Wong. Micron’s Pricing Now Shows Up in Inflation",26a223de-db90-3bd2-9f8e-db3838e9b334
+2026-12-16T20:00:36Z,STM,2026-12-16T19:37:48Z,GuruFocus.com,Amazon Stocks Fall 1.31% as AWS Locks In AI Laser Supply With STMicroelectronics Warrants,5c7d3e6e-7762-3c65-b57a-2dcbfaf09c39
+2026-12-16T20:00:36Z,STM,2026-12-16T19:12:19Z,Simply Wall St.,What Does Amazon.com (AMZN) Gain From Its Laser AI Chip Deal?,faab47ec-8805-31c6-9a89-4d1e916feec3
+2026-12-16T20:00:36Z,TXG,2026-12-16T19:25:40Z,TIKR,10x Genomics Soars 15% as Life Science Tools Stocks Rally,c3356bde-c161-34e6-95f1-0f6e17aea013
+2026-12-16T20:00:36Z,TXG,2026-12-16T18:37:05Z,MT Newswires,Sector Update: Healthcare Stocks Advance Wednesday Afternoon,cfe59299-22dc-37bb-b1d5-092c4a629887
+2026-12-16T20:00:36Z,TXG,2026-12-16T14:53:05Z,MT Newswires,"10x Genomics, UC San Diego Team Up to Advance Cancer Diagnostics Research",69cf39d1-8d4a-3a96-bbf3-69b611c94d46
+2026-12-16T20:00:36Z,TXG,2026-12-16T14:00:00Z,PR Newswire,"10x Genomics Announces Collaboration to Advance Research in Diagnostic Applications of Single Cell and Spatial Technologies Across Pancreatic, Kidney and Prostate Cancers",366abd82-46d5-3917-9f4f-8cf87046fc10
+2026-12-16T20:00:36Z,TXG,2026-12-15T17:00:00Z,GlobeNewswire,"Spatial Genomics & Transcriptomics Market Forecast to Grow from $0.67 Billion (2026) to $1.23 Billion by 2031, Profiling 10x Genomics, Illumina, Bruker & 23 Other Key Players",b1200f36-dbe1-3278-b989-b269f1e26199
+2026-12-16T20:00:36Z,TXG,2026-12-14T15:16:00Z,GlobeNewswire,"Single-Cell Genome Sequencing Market Forecast to Grow from $1.5 Billion (2025) to $4.1 Billion by 2032, Profiling 10x Genomics, Illumina, BGI & 12 Other Key Players",b370b017-6d87-3b4f-83aa-aa3b4f5287e0
+2026-12-16T20:00:36Z,TXG,2026-12-14T15:08:00Z,GlobeNewswire,"Spatial Genomics and Transcriptomics Market Forecast to Grow from $176.5 Million (2025) to $367.5 Million by 2032, Profiling 10x Genomics, Illumina, NanoString & 7 Other Key Players",2b1d8164-7771-3119-bca1-63f84ceb82e7
+2026-12-16T20:00:36Z,TXG,2026-12-14T14:00:00Z,Business Wire,CLISEQ and Weizmann Institute of Science Present Early Results Showing Potential of Single Cell Blood Test to Transform Hematological Disease Diagnostics,be6b4642-7468-30d7-9ab2-11ae4082d91a
+2026-12-16T20:00:36Z,TXG,2026-12-09T12:25:04Z,MT Newswires,Wells Fargo Initiates 10x Genomics at Equalweight With $65 Price Target,0c5adf67-6dff-3f50-acda-95398690217b
+2026-12-16T20:00:36Z,TXG,2026-12-01T02:09:33Z,Simply Wall St.,10x Genomics (TXG) Stock Looks Fully Priced On Current Sales,0c037343-638d-33a4-8b14-b815cd914eb4
+2026-12-16T20:00:36Z,TXG,2026-11-23T17:14:15Z,TIKR,Cathie Wood Just Bought $10 Million of Twist Bioscience Across 2 ARK Funds,3f967b2e-7edc-38f4-80d1-58d19ae31461
+2026-12-16T20:00:36Z,TXG,2026-11-21T07:12:26Z,Simply Wall St.,10x Genomics Stock Gets A Diagnostics Push From New Research Deals,c21a1d87-6f6c-3aa6-af2e-f0699c86ccdf
+2026-12-16T20:00:36Z,TXG,2026-11-18T17:31:03Z,Insider Monkey,"ARKK Is Down, But These 10 Cathie Wood Stocks Have Soared Up to 285% in 2026",51419f59-871b-363e-a8b3-f0fe0dbacf86
+2026-12-16T20:00:36Z,TXG,2026-11-16T21:05:00Z,PR Newswire,10x Genomics Expands Global Research in Blood-Based Diagnostics for Autoimmune Disease with Two New Collaborations,4d039f7a-baa7-3257-9d5f-9ed197ba7607
+2026-12-16T20:00:36Z,TXG,2026-11-12T17:27:00Z,Zacks,10x Genomics' Xenium Platform to Support Breast Cancer Biomarker Study,59e46c74-5364-3d6f-833b-1465cfd1fe3e
+2026-12-16T20:00:36Z,TXG,2026-11-12T16:42:06Z,Insider Monkey,What Makes 10x Genomics (TXG) a Strong Position Ahead of Its H2 2026 Atera Launch?,65cb9df7-1559-3964-aa77-bfcaff17430f
+2026-12-16T20:00:36Z,TXG,2026-11-10T09:57:36Z,StockStory,TXG Q3 2026 deep dive: spatial platform launch and AI-driven demand shape outlook,741236ad-0b25-3a16-b7d2-943dfdb898ed
+2026-12-16T20:00:36Z,TXG,2026-11-07T11:11:16Z,Simply Wall St.,10x Genomics (TXG) Could Be 24% Undervalued After Raising Its 2026 Revenue Outlook,cab5c552-641d-3f38-9a32-6b06eb1736e2
+2026-12-16T20:00:36Z,TXG,2026-11-06T17:13:49Z,GuruFocus.com,10x Genomics Inc (TXG) (Q3 2026) Earnings Call Highlights: Atera Launch Takes Flight as Revenue ...,d0b13a87-4a98-3626-9808-42a3aeebf217
+2026-12-16T20:00:36Z,TXG,2026-11-06T15:54:00Z,Zacks,10x Genomics Launches Sentira AI Tool to Simplify Cell Analysis,10fc10b8-0648-3a95-9bfb-ecc1b8a0502d
+2026-12-16T20:00:36Z,WOLF,2026-12-16T14:50:00Z,Zacks,Can ON Semiconductor Capitalize on the Booming AI Data Center Market?,05ac1fe9-7c47-394b-8b4a-8bc3f762a49d
+2026-12-16T20:00:36Z,WOLF,2026-12-14T15:56:00Z,GlobeNewswire,"Silicon Carbide Power Semiconductor Market Forecast to Grow from $3.41 Billion (2026) to $10.26 Billion by 2031, Profiling Infineon, STMicroelectronics, Wolfspeed & 17 Other Key Players",7feff81a-ded4-375d-b121-2ebb1c424654
+2026-12-16T20:00:36Z,WOLF,2026-12-11T13:25:00Z,Zacks,Can AXT's Integrated Supply Chain Strengthen Its Competitive Edge?,a2b3c45e-6a3e-3c33-8356-534dfd927747
+2026-12-16T20:00:36Z,WOLF,2026-12-09T18:42:00Z,GlobeNewswire,"Third-Generation Semiconductor Devices & Modules Market Forecast to Grow from $9.79 Billion (2026) to $23.51 Billion by 2032, Profiling Infineon, Wolfspeed, STMicroelectronics, ROHM & 16 Other Key Players",6f8afbde-7663-3b5a-9cc1-c47e2339f8e1
+2026-12-16T20:00:36Z,WOLF,2026-12-04T20:12:52Z,Motley Fool,More Than Half of This Stock Is Sold Short. That Doesn't Make It a Squeeze.,28d4f5ed-7b50-37a2-be6a-c70a938db9c0
+2026-12-16T20:00:36Z,WOLF,2026-12-02T14:24:00Z,GlobeNewswire,"Global Silicon Carbide (SiC) Single Crystal Substrates Market Report 2026 | Capitalize on EV Demand as Wolfspeed, STMicroelectronics and ROHM Target a $4.42B Market by 2030",73392516-85d5-3b56-8337-327207c3ab65
+2026-12-16T20:00:36Z,WOLF,2026-12-01T20:28:00Z,Barrons.com,"Nvidia’s Trump Bump May Be Fleeting, Judging by the Administration’s Past Picks",fdc530c7-4c16-3d9f-b18b-5686f1111fdf
+2026-12-16T20:00:36Z,WOLF,2026-11-08T12:14:05Z,MarketBeat,Wolfspeed Q1 Earnings Call Highlights,146650e3-1acf-3a0e-bfd9-858a3c792159
+2026-12-16T20:00:36Z,WOLF,2026-11-06T19:31:53Z,Yahoo Finance,These 4 Trump-backed chip stocks have seen steeper losses than the beleaguered sector,e4f33c16-bcfa-49ef-a954-816e00de90d7
+2026-12-16T20:00:36Z,WOLF,2026-11-05T20:50:02Z,Motley Fool,"Wolfspeed’s Latest Quarter: Progress, and a Long Way to Go",68385322-c707-328f-8c8c-f6c25a61520e
+2026-12-16T20:00:36Z,WOLF,2026-11-05T19:31:20Z,Motley Fool,Wolfspeed (WOLF) Q1 2027 Earnings Call Transcript,1979a7c0-60dc-353e-a296-bec846d93145
+2026-12-16T20:00:36Z,WOLF,2026-11-05T05:12:49Z,GuruFocus.com,Wolfspeed Inc (WOLF) Q1 2027 Earnings Call Highlights: Revenue Tops Guidance as AI Data Center ...,34365bd3-d4c6-3078-9129-6e90edb07b70
+2026-12-16T20:00:36Z,WOLF,2026-11-04T21:05:00Z,Business Wire,Wolfspeed Reports Financial Results for the First Quarter of Fiscal 2027,fb0dcbf6-c296-38c1-9910-095feff7d5cf
+2026-12-16T20:00:36Z,WOLF,2026-11-03T08:09:38Z,Simply Wall St.,Wolfspeed (WOLF) Could Be 17% Undervalued Following New Silicon Carbide Deals,9705e6d7-4cfd-3303-81be-b42fe6a5124f
+2026-12-16T20:00:36Z,WOLF,2026-11-03T07:08:19Z,Simply Wall St.,Wolfspeed (WOLF) Stock Could Trade Above Fair Value After Recent Selloff,84b3449e-0df9-3817-a228-ae46b5227ddd
+2026-12-16T20:00:36Z,WOLF,2026-11-03T06:09:27Z,Simply Wall St.,What Is Wolfspeed (WOLF) Signaling With Its New Tech And EV Supply Deal?,433d8ef9-0472-3027-890e-9620fb374713
+2026-12-16T20:00:36Z,WOLF,2026-11-01T16:30:05Z,Barchart,WOLF Stock: Wolfspeed Just Got a New Catalyst from BorgWarner,5a5a7d7c-0e77-3def-b8bf-420102ac8a0a
+2026-12-16T20:00:36Z,WOLF,2026-10-30T19:02:49Z,24/7 Wall St.,"Wolfspeed Is Down 25% in October: Stay the Course, or Just Stay Away?",b948cac2-0f40-3c01-9bd7-9012e1b61f79
+2026-12-16T20:00:36Z,WOLF,2026-10-29T21:08:29Z,Simply Wall St.,"BorgWarner (BWA) Cuts 2026 Outlook After Earnings Beat, Is The Pullback A Buying Opportunity",95bca7d7-81bf-3d74-a784-da84af4fb943
+2026-12-16T20:00:36Z,WOLF,2026-10-29T20:05:00Z,Business Wire,Wolfspeed Commercially Introduces Transparent Silicon Carbide Technology for Augmented Reality and Quantum Computing,590052bc-4786-334c-b334-921c5b64fddf
+2026-12-16T20:00:36Z,WOR,2026-12-16T12:21:00Z,Proactive,MARKETS LIVE: Wall Street moves higher as FTSE finishes deep in the red,a38cd759-c438-32d6-9f2d-d369378ab425
