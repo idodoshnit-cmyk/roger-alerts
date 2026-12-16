@@ -5394,3 +5394,69 @@ body {
   font-weight: 500;
   letter-spacing: 0.04em;
 }
+
+/* ======================= v26: smaller photos — they go with the words and never fill the screen ======================= */
+
+/* the story: small photos, centred between the paragraphs */
+.story__fig,
+.story__fig--tall,
+.story__fig--wide {
+  justify-self: center;
+  margin: 6px auto;
+}
+
+.story__fig--tall {
+  width: min(60%, 260px);
+}
+
+.story__fig--wide {
+  width: min(82%, 400px);
+}
+
+@media (min-width: 760px) {
+  .story__fig--tall {
+    width: 260px;
+  }
+  .story__fig--wide {
+    width: 400px;
+  }
+}
+
+/* the gallery: a smaller frame */
+.slider {
+  max-width: calc(290px + 2 * var(--gutter));
+}
+
+@media (min-width: 760px) {
+  .slider {
+    max-width: calc(380px + 2 * var(--gutter));
+  }
+}
+
+/* the catalogue on wider screens: three models a row, so each photo is smaller */
+@media (min-width: 900px) {
+  .cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: 900px;
+    margin-inline: auto;
+    gap: 56px 28px;
+  }
+  .catalog .sec-title {
+    max-width: 900px;
+    margin-inline: auto;
+  }
+  .card__name {
+    font-size: 1.45rem;
+  }
+  .card__price {
+    font-size: 1.2rem;
+  }
+}
+
+/* the embroidery photo on a computer: no wider than 440px */
+@media (min-width: 900px) {
+  .emb__grid {
+    grid-template-columns: minmax(0, 440px) minmax(0, 360px);
+    justify-content: center;
+  }
+}
