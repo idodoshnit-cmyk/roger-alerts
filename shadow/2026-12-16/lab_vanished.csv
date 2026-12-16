@@ -1,0 +1,2 @@
+date,family,num,bot,side,ticker,entry_time,entry,stop,target,vanished,first_logged_et,first_status,real_entry,real_ret_abs,real_exit_abs,known_time,real_entry_k,real_ret_abs_k,real_exit_abs_k,live_univ,live_at_log,cap_taken_first,real_ret_abs_k_v2,real_exit_abs_k_v2,exit_v2_path
+2026-12-16,batch,262,262 C_AD_LEADS,L,CANG,09:45,1.2491,1.16,1.4273,1,09:52:30,TAKEN,,,none,09:53,,,none,1,1.0,1.0,,none,
