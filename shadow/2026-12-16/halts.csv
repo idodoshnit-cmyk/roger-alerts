@@ -19,3 +19,4 @@ first_seen_utc,symbol,name,market,reason,halt_date,halt_time,pause_price,resume_
 2026-12-16T13:05:06Z,NTAQW,KRAKacquisition Corp Wt,NASDAQ,M1,12/15/2026,20:56:00.090,,12/16/2026,08:00:00,08:00:00
 2026-12-16T13:05:06Z,NTAQ,KRAKacquisition Corp Cl A Ord,NASDAQ,M1,12/15/2026,20:56:00.006,,12/16/2026,08:00:00,08:00:00
 2026-12-16T13:30:07Z,RSVR,"Reservoir Media, Inc. Cmn",NASDAQ,T1,12/16/2026,08:25:00.000,,,,
+2026-12-16T13:45:12Z,RSVR,"Reservoir Media, Inc. Cmn",NASDAQ,T3,12/16/2026,08:25:00.000,,12/16/2026,08:55:00,09:00:00
