@@ -107,5 +107,5 @@ if "--keep" in sys.argv:  # 12-16 probe: keep the copy's trades for the daily fl
     for x in ("strat_trades.csv", "combo_trades.csv"):
         if os.path.exists(os.path.join(E, x)): shutil.copy(os.path.join(E, x), os.path.join(D, f"early_{BAR.replace(':', '')}{TAG}_{x}"))
 if "--no-mail" in sys.argv: sys.exit(0)
-r = subprocess.run(["python3", os.path.join(HERE, "top_mail.py"), E], cwd="/tmp", capture_output=True, text=True, timeout=(150 if os.environ.get("TOPMAIL_FAST") and not os.environ.get("TOPMAIL_BACKUP") else 60), env=env)  # 12-17: fast pass retries to 10:32:10
+r = subprocess.run(["python3", os.path.join(HERE, "top_mail.py"), E], cwd="/tmp", capture_output=True, text=True, timeout=(150 if os.environ.get("TOPMAIL_FAST") and not os.environ.get("TOPMAIL_BACKUP") else 60), env=env)  # 12-17: fast pass retries to 10:32:00
 print(r.stdout[-3000:], r.stderr[-800:])
