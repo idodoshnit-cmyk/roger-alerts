@@ -1,37 +1,37 @@
 /* Tevel — landing page and mini shop
    Layout: a video hero, then ivory "sheets" that slide over the band before; the catalogue two models a row.
-   Fonts: Fredoka (headings, buttons, names) and Varela Round (text), both rounded. SIL OFL, see assets/fonts. */
+   Fonts: Bellefair (headings, names, prices) and Assistant (text, buttons). SIL OFL, see assets/fonts. */
 
 @font-face {
-  font-family: "Fredoka";
+  font-family: "Bellefair";
   font-style: normal;
-  font-weight: 300 700;
+  font-weight: 400;
   font-display: swap;
-  src: url("../fonts/fredoka-hebrew-wght-normal.woff2") format("woff2");
+  src: url("../fonts/bellefair-hebrew-400-normal.woff2") format("woff2");
   unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;
 }
 @font-face {
-  font-family: "Fredoka";
+  font-family: "Bellefair";
   font-style: normal;
-  font-weight: 300 700;
+  font-weight: 400;
   font-display: swap;
-  src: url("../fonts/fredoka-latin-wght-normal.woff2") format("woff2");
+  src: url("../fonts/bellefair-latin-400-normal.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: "Varela Round";
+  font-family: "Assistant";
   font-style: normal;
-  font-weight: 400;
+  font-weight: 200 800;
   font-display: swap;
-  src: url("../fonts/varela-round-hebrew-400-normal.woff2") format("woff2");
+  src: url("../fonts/assistant-hebrew-wght-normal.woff2") format("woff2");
   unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;
 }
 @font-face {
-  font-family: "Varela Round";
+  font-family: "Assistant";
   font-style: normal;
-  font-weight: 400;
+  font-weight: 200 800;
   font-display: swap;
-  src: url("../fonts/varela-round-latin-400-normal.woff2") format("woff2");
+  src: url("../fonts/assistant-latin-wght-normal.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
@@ -4999,4 +4999,300 @@ body::after {
 
 .slide img {
   transition: transform 0s linear 0.7s;
+}
+
+/* ======================= v24: a more luxurious type, the story, the new products ======================= */
+
+:root {
+  --font-sans: "Assistant", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-display: "Bellefair", "Times New Roman", serif;
+  --font-name: "Bellefair", "Times New Roman", serif;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-weight: 400;
+}
+
+/* headings, names and prices: Bellefair (one weight, the logo's family of letters) */
+.display,
+.sec-title,
+.hero__sub,
+.card__name,
+.qv__name,
+.line__name,
+.cart__title,
+.foot__say,
+.emb__price,
+.menu__nav a,
+.ribbon__item,
+.slider__count,
+.card__price,
+.qv__price,
+.line__price,
+.cart__total strong,
+.story__title,
+.story__end {
+  font-family: var(--font-display);
+  font-weight: 400;
+}
+
+/* everything you press or read in small type: Assistant */
+.btn,
+button,
+.pill,
+.menu__pill,
+.minibar,
+.bar__count,
+.card__cta,
+.bar__cart-label,
+.bar__menu-label,
+.bar__nav a,
+.eyebrow,
+.opt__label,
+.field__label,
+strong,
+b {
+  font-family: var(--font-sans);
+}
+
+.btn,
+.card__cta,
+.pill,
+.menu__pill,
+.bar__cart-label,
+.bar__menu-label,
+.bar__nav a,
+.minibar__label {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.sec-title {
+  letter-spacing: 0;
+  line-height: 1.08;
+}
+
+.hero__sub {
+  letter-spacing: 0.01em;
+}
+
+.cart__title {
+  font-size: 1.75rem;
+}
+
+/* model names: larger, Latin letters spaced like the logo */
+.card__name {
+  font-size: 1.3rem;
+  line-height: 1.2;
+}
+
+.card__name .latin {
+  font-weight: 400;
+  letter-spacing: 0.1em;
+}
+
+.card__price {
+  font-size: 1.125rem;
+  padding: 2px 12px 1px;
+}
+
+@media (min-width: 560px) {
+  .card__name {
+    font-size: 1.7rem;
+  }
+  .card__price {
+    font-size: 1.35rem;
+  }
+}
+
+@media (min-width: 1100px) {
+  .card__name {
+    font-size: 2rem;
+  }
+  .card__price {
+    font-size: 1.5rem;
+  }
+}
+
+/* a second line under the name (the Adidas skirt) */
+.card__sub {
+  display: block;
+  margin-top: 3px;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--ink-soft);
+}
+
+@media (min-width: 560px) {
+  .card__sub {
+    font-size: 0.9375rem;
+  }
+}
+
+/* sold out: a quiet tag instead of a price, and no button to press */
+.card__price--out {
+  background: #ece6dc;
+  color: #6f6558;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 4px 12px 3px;
+}
+
+.card__cta--out {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-style: dashed;
+  border-color: rgba(19, 34, 38, 0.25);
+  color: var(--ink-soft);
+  background: transparent;
+  cursor: default;
+  pointer-events: none;
+}
+
+.card__cta--out::after {
+  content: none;
+}
+
+.card--out .gal__slide img {
+  filter: saturate(0.75);
+}
+
+/* the viewer hides its add button for a product that is sold out */
+.qv__add[hidden] {
+  display: none !important;
+}
+
+/* ---------- the story ---------- */
+
+.story {
+  padding-block: clamp(48px, 8vw, 96px) calc(var(--sec) + 12px);
+  background: var(--paper);
+}
+
+.story.sheet {
+  margin-top: 0;
+  border-radius: 0;
+}
+
+.story::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  left: 0;
+  right: 0;
+  bottom: calc(100% - 1px);
+  height: clamp(28px, 4vw, 56px);
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath d='M0 26c240 28 480 28 720 6s480-28 720 0V60H0z' fill='%23fffdf9'/%3E%3C/svg%3E") no-repeat center bottom / 100% 100%;
+}
+
+.story__inner {
+  position: relative;
+  display: grid;
+  gap: 20px;
+  max-width: calc(640px + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.story__title {
+  margin-bottom: 10px;
+  font-size: clamp(1.6rem, 1.1rem + 2.6vw, 2.75rem);
+  line-height: 1.25;
+  letter-spacing: 0.14em;
+  text-align: center;
+  color: var(--sea-deep);
+}
+
+.story__p {
+  font-size: 1.0625rem;
+  line-height: 1.85;
+  color: var(--ink);
+}
+
+.story__fig {
+  margin: 10px 0;
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--sand);
+  box-shadow: var(--shadow-soft);
+}
+
+.story__fig img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (min-width: 760px) {
+  .story__fig--tall {
+    width: 82%;
+    margin-inline: auto;
+  }
+  .story__p {
+    font-size: 1.125rem;
+  }
+}
+
+.story__end {
+  margin-top: 14px;
+  font-size: clamp(1.5rem, 1rem + 2.4vw, 2.4rem);
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+  text-align: center;
+  color: var(--sea-deep);
+}
+
+/* long names wrap instead of running out of the card */
+.card__name {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 559px) {
+  .card__name {
+    font-size: 1.15rem;
+  }
+  .card__name .latin {
+    letter-spacing: 0.05em;
+  }
+}
+
+/* a sold-out card has nothing to press, so it needs no space for a button */
+.card--out .card__body {
+  display: none;
+}
+
+/* very narrow phones: the cart button stays clear of the logo */
+@media (max-width: 360px) {
+  .bar__cart {
+    gap: 6px;
+    padding: 0 10px 0 12px;
+  }
+  .bar__cart-label {
+    font-size: 0.8125rem;
+  }
+  .bar__menu-label {
+    font-size: 0.8125rem;
+  }
+}
+
+/* the straight stitched line under 'רקמה אישית': a gentle fade in (a fully clipped element is never seen
+   as on screen, so the old wipe could stay hidden) */
+.reveal-on [data-reveal="stitch"] {
+  clip-path: none;
+  opacity: 0;
+  transform: none;
+  transition: opacity 1s var(--ease) 0.3s;
+}
+
+.reveal-on [data-reveal="stitch"].is-in {
+  clip-path: none;
+  opacity: 1;
 }

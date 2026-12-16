@@ -557,8 +557,10 @@
         qvDots.appendChild(d);
       }
     });
-    $('[data-qv-name]', qv).textContent = card.dataset.name;
-    $('[data-qv-price]', qv).textContent = card.dataset.price + '\u00a0₪';
+    var soldOut = card.dataset.soldout === '1';
+    $('#qv-title', qv).textContent = card.dataset.title || ('דגם ' + card.dataset.name);
+    $('[data-qv-price]', qv).textContent = soldOut ? 'אזל מהמלאי' : card.dataset.price + '\u00a0₪';
+    $('[data-qv-add]', qv).hidden = soldOut;
     $('[data-qv-add]', qv).setAttribute('aria-label', 'הוספה לסל, ' + card.dataset.name);
     qv.hidden = false;
     pageInert(true, qv);
@@ -832,6 +834,7 @@
     products[el.dataset.product] = {
       id: el.dataset.product,
       name: el.dataset.name,
+      title: el.dataset.title || ('דגם ' + el.dataset.name),
       price: parseInt(el.dataset.price, 10),
       thumb: el.dataset.thumb
     };
@@ -921,7 +924,7 @@
   function message() {
     var lines = [];
     items.forEach(function (item) {
-      var line = 'דגם ' + products[item.id].name + ', כמות ' + item.qty;
+      var line = products[item.id].title + ', כמות ' + item.qty;
       if (item.emb) line += ', עם רקמה אישית';
       lines.push(line + ' – ' + money(unitPrice(item) * item.qty));
       if (item.emb) lines.push('הטקסט לרקמה: ' + (item.text.trim() || '___'));
@@ -979,7 +982,7 @@
     var img = $('.line__img', li);
     img.src = product.thumb;
     img.alt = '';
-    $('.line__name .latin', li).textContent = product.name;
+    $('.line__name', li).textContent = product.title;
     /* the mark keeps the plus sign on the left of the number in right-to-left text */
     $('[data-emb-price-label]', li).textContent = '\u200e+' + money(EMB_PRICE);
     $('.qty', li).setAttribute('aria-label', 'כמות, ' + product.name);
