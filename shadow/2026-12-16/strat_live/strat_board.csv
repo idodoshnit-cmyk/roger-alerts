@@ -1,5 +1,5 @@
 date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
-2026-12-16,B33 ORB5,own,own,0,2,1,50.0,-1.965,-3.93,2,2,FRVO TGEN
+2026-12-16,B33 ORB5,own,own,0,2,1,50.0,-2.235,-4.47,2,2,FRVO TGEN
 2026-12-16,B34 ORB15,own,own,0,0,0,,,0.0,0,0,
 2026-12-16,B35 ORB30,own,own,0,0,0,,,0.0,0,0,
 2026-12-16,B36 GAPGO,own,own,0,0,0,,,0.0,0,0,
@@ -8,6 +8,6 @@ date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
 2026-12-16,B39 SHANNON,own,own,0,0,0,,,0.0,0,0,
 2026-12-16,B40 FLAG,own,own,0,0,0,,,0.0,0,0,
 2026-12-16,B41 R2G,own,own,0,0,0,,,0.0,0,0,
-2026-12-16,B42 FIRSTPB,own,own,0,0,0,,,0.0,0,0,
+2026-12-16,B42 FIRSTPB,own,own,0,2,1,50.0,0.635,1.27,2,2,FLNC GYRE
 2026-12-16,B43 ELEPHANT,own,own,0,0,0,,,0.0,0,0,
 2026-12-16,B44 DIPCH,own,own,0,0,0,,,0.0,0,0,
