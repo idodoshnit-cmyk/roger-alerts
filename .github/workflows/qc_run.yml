@@ -1,0 +1,48 @@
+name: QuantConnect cross-check (sends nothing)
+
+# 12-16 user request: run our bots on QuantConnect's simulator and data, compare with sim2.
+# Needs repo secrets QC_USER_ID and QC_API_TOKEN. No email secrets here. Results -> qc/out/ on this branch.
+on:
+  push:
+    branches: [claude/project-thread-47f2ar]
+    paths: [qc/run.txt]
+  workflow_dispatch:
+    inputs:
+      modes:
+        description: "ping, emails, dipch (space separated)"
+        default: "ping"
+
+concurrency:
+  group: qc-run
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  qc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Run on QuantConnect
+        env:
+          PYTHONUNBUFFERED: "1"
+          QC_USER_ID: ${{ secrets.QC_USER_ID }}
+          QC_API_TOKEN: ${{ secrets.QC_API_TOKEN }}
+          MODES: ${{ github.event.inputs.modes }}
+        run: |
+          if [ -z "$QC_USER_ID" ] || [ -z "$QC_API_TOKEN" ]; then echo "QC secrets missing"; exit 1; fi
+          M="${MODES:-$(cat qc/run.txt)}"
+          for m in $M; do python qc/run_qc.py "$m" || echo "mode $m failed"; done
+      - name: Save results to this branch
+        if: always()
+        run: |
+          git config user.name "george-bot"; git config user.email "actions@users.noreply.github.com"
+          git add qc/out || true
+          git commit -m "qc results $(date -u +%m-%d_%H%M)" || exit 0
+          for i in 1 2 3; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break; sleep 5; done
