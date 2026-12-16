@@ -83,5 +83,5 @@ bot,ticker,signal_time,entry_time,entry,stop,target,result_pct,exit,taken
 35 ORB30,UMC,14:55,15:00,12.835,12.56,,-0.08,close,0
 34 ORB15,FCEL,15:15,15:20,8.03,7.73,,-0.07,close,0
 35 ORB30,FCEL,15:15,15:20,8.03,7.6601,,-0.07,close,0
-34 ORB15,EXK,15:35,15:40,7.88,7.4,,-0.77,close,0
-35 ORB30,EXK,15:35,15:40,7.88,7.4,,-0.77,close,0
+34 ORB15,EXK,15:35,15:40,7.88,7.4,,-0.83,close,0
+35 ORB30,EXK,15:35,15:40,7.88,7.4,,-0.83,close,0

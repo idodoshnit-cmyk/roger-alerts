@@ -22,5 +22,5 @@ date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
 2026-12-16,B204 C_PIERCING_VWAP,own,own,0,0,0,,,0.0,0,0,
 2026-12-16,B205 C_HAMMER_GAP15,own,own,0,1,1,100.0,5.88,5.88,1,0,HCAI
 2026-12-16,B206 C_ENGULF_EARLY,own,own,0,2,1,50.0,2.85,5.7,5,0,LIDR NXL
-2026-12-16,B207 C_ANY_BULL_R10,own,own,0,2,2,100.0,1.615,3.23,27,0,UMC LIDR
+2026-12-16,B207 C_ANY_BULL_R10,own,own,0,2,2,100.0,1.61,3.22,27,0,UMC LIDR
 2026-12-16,B208 C_DRAGONFLY_SUPPORT,own,own,0,1,0,0.0,-1.38,-1.38,1,0,MEDS
