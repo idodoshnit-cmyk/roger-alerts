@@ -1,0 +1,7 @@
+date,family,num,bot,side,ticker,entry_time,entry,stop,target,result_pct,exit,cap_taken,live,real_entry,real_ret,real_exit,real_ret_abs,real_exit_abs,stop_frozen,target_frozen,real_ret_abs_frozen,real_exit_abs_frozen,halt,first_logged_et,first_status,live_univ,live_at_log,cap_taken_first,known_time,real_entry_k,real_ret_abs_k,real_exit_abs_k,emailed,email_stop,email_target,real_ret_abs_email,real_ret_abs_k_v2,real_exit_abs_k_v2,exit_v2_path
+2026-12-16,strat,33,33 ORB5,L,FRVO,09:35,15.87,14.79,,1.12,open,1,1,,,none,,none,,,,,0,,,,,,09:40,,,none,0,,,,,none,
+2026-12-16,strat,33,33 ORB5,L,TGEN,09:35,2.06,1.854,,-5.05,open,1,1,,,none,,none,,,,,0,,,,,,09:40,,,none,0,,,,,none,
+2026-12-16,combo,123,123 ORB5_X_FIT,L,FRVO,09:35,15.87,14.7591,17.457,1.12,open,1,1,,,none,,none,,,,,0,,,,,,09:40,,,none,0,,,,,none,
+2026-12-16,combo,135,135 ORB5_X_WIDE,L,FRVO,09:35,15.87,13.9656,19.044,1.12,open,1,1,,,none,,none,,,,,0,,,,,,09:40,,,none,0,,,,,none,
+2026-12-16,combo,123,123 ORB5_X_FIT,L,TGEN,09:35,2.06,1.9158,2.266,-5.05,open,1,1,,,none,,none,,,,,0,,,,,,09:40,,,none,0,,,,,none,
+2026-12-16,combo,135,135 ORB5_X_WIDE,L,TGEN,09:35,2.06,1.8128,2.472,-5.05,open,1,1,,,none,,none,,,,,0,,,,,,09:40,,,none,0,,,,,none,
