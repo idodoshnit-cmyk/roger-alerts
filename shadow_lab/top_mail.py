@@ -243,6 +243,7 @@ SK = os.path.join(D, "top_skipped.csv")
 SRC = {}  # 12-16 early copy: entry source per ticker (real candle / rmp stand-in / prev stand-in = ranking only, never emailed)
 if EARLY and os.path.exists(os.path.join(DT, "standin.csv")):
     _sd = pd.read_csv(os.path.join(DT, "standin.csv"), dtype=str); SRC = dict(zip(_sd.ticker, _sd.kind))
+CUR_RT = {}  # 12-17 retry: latest Yahoo regularMarketPrice per ticker (for the late-send line)
 def _emit(tk, g):  # 12-17: one email for ticker tk (rows g); returns ok / fail / noprice / thin / sent / dry
     if tk in sent: return "sent"
     if EARLY and SRC.get(tk) == "prev": print("top mail NOPRICE", tk, "(stand-in for ranking only)", flush=True); return "noprice"
@@ -270,6 +271,10 @@ def _emit(tk, g):  # 12-17: one email for ticker tk (rows g); returns ok / fail 
             f"בוטי מעבדה {'+'.join(ns)}, לא רוג׳ר. תרגול בלבד, לא מוכח.")
     lines = [head, "", f"מניה: {tk}", f"כניסה של הבוט: ${px(e)} (נר {et} ניו יורק = {il(et, 6)} גרמניה = {il(et)} ישראל)", "סכום: 50% מה-$100 = $50"]
     if BK: lines.append(f"⚠️ גיבוי: המייל המהיר לא יצא. ההחלטה הייתה ב-{et} ניו יורק, עכשיו {now:%H:%M:%S}. מחיר עכשיו: " + (f"${px(cur)}" if cur else "לא ידוע") + ". אם המחיר רחוק מהכניסה, עדיף לדלג.")
+    _nw = datetime.now(ZoneInfo("America/New_York"))
+    if EARLY and os.environ.get("TOPMAIL_FAST") and not BK and _nw.hour * 60 + _nw.minute >= mins(et) + 1:  # audit C1 (12-16): a retry send after HH:31:00
+        _c = CUR_RT.get(tk) or cur
+        lines.append(f"⚠️ נשלח ב-{_nw:%H:%M:%S} ניו יורק ({(_nw.hour + 6) % 24:02d}:{_nw:%M:%S} גרמניה), מחיר עכשיו " + (f"${px(_c)}" if _c else "לא ידוע") + "; אם רחוק מהכניסה, עדיף לדלג.")
     if jump: lines.append(f"⚠️ המחיר כבר קפץ: עכשיו ${px(cur)}, יותר מ-3% מעל הכניסה (אולי עצירת מסחר). עדיף לדלג.")
     if late and not jump: lines.append(f"⚠️ מאוחר: האות היה ב-{et} ניו יורק. מחיר אחרון: " + (f"${px(cur)}" if cur else "לא ידוע") + ". אם המחיר רחוק מהכניסה, עדיף לדלג.")
     lev = []
@@ -314,18 +319,19 @@ for tk, g in t.groupby("ticker", sort=False):
     st = _emit(tk, g)
     if st in ("noprice", "fail"): PEND[tk] = (g, st)
 # 12-17 (user 12-16 16:21Z: no late backup emails; under a minute, else retry every 3 s): in the fast pass a ticker without a trade after
-# the cut (prev stand-in) or a failed send is retried every 3 s until TOPMAIL_RETRY_UNTIL ET (default 10:32:10). A price is the cut
+# the cut (prev stand-in) or a failed send is retried every 3 s until TOPMAIL_RETRY_UNTIL ET (default 10:32:00). A price is the cut
 # candle's Open from a fresh Yahoo 5m fetch (kind real) or regularMarketPrice traded at/after the cut (kind rmp); the bot's levels keep
 # their own % (stop/entry, target/entry of the ranked row). Each retry is logged; the ledger top_sent.txt stops double sends.
 if PEND and EARLY and os.environ.get("TOPMAIL_FAST"):
     import time, requests
     _UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120 Safari/537.36"}
     _cut = pd.Timestamp(f"{now:%Y-%m-%d} {EARLY_BAR}", tz="America/New_York")
-    _until = pd.Timestamp(f"{now:%Y-%m-%d} {os.environ.get('TOPMAIL_RETRY_UNTIL', '10:32:10')}", tz="America/New_York")
+    _until = pd.Timestamp(f"{now:%Y-%m-%d} {os.environ.get('TOPMAIL_RETRY_UNTIL', '10:32:00')}", tz="America/New_York")
     def _poll(tk):  # (price, kind) or (None, "")
         try:
             j = requests.get(f"https://query2.finance.yahoo.com/v8/finance/chart/{tk}", timeout=4, headers=_UA,
                              params=dict(interval="5m", range="1d", includePrePost="true")).json()["chart"]["result"][0]
+            if j.get("meta", {}).get("regularMarketPrice"): CUR_RT[tk] = float(j["meta"]["regularMarketPrice"])
             q = j["indicators"]["quote"][0]; ts = pd.to_datetime(j["timestamp"], unit="s", utc=True).tz_convert("America/New_York")
             for i, x in enumerate(ts):
                 if x == _cut and q["open"][i] is not None: return float(q["open"][i]), "real"
