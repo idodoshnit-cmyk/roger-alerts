@@ -1,1 +1,1 @@
-16:02 ET bot_check: 25/27 OK | FAIL: board_rows_batch: 208/210 missing [414, 435] | trades_batch: 321 taken; entry price not in bar/prev close ['420 B_HOD_BREAK:WWW']
+16:07 ET bot_check: 25/27 OK | FAIL: board_rows_batch: 208/210 missing [414, 435] | trades_batch: 321 taken; entry price not in bar/prev close ['420 B_HOD_BREAK:WWW']
