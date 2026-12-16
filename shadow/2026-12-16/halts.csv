@@ -22,3 +22,7 @@ first_seen_utc,symbol,name,market,reason,halt_date,halt_time,pause_price,resume_
 2026-12-16T13:45:12Z,RSVR,"Reservoir Media, Inc. Cmn",NASDAQ,T3,12/16/2026,08:25:00.000,,12/16/2026,08:55:00,09:00:00
 2026-12-16T14:30:48Z,FHIL,Federated Hermes International Leaders ETF,Non NASDAQ,M,12/16/2026,09:30:28.543,,,,
 2026-12-16T14:30:48Z,PCSA,"Processa Pharmaceuticals, Inc.",NASDAQ,LUDP,12/16/2026,09:30:16.790,,12/16/2026,09:30:16,
+2026-12-16T14:35:48Z,TLIH,Ten-League Intl Hld Ltd Ord,NASDAQ,LUDP,12/16/2026,09:34:00.870,,12/16/2026,09:34:00,
+2026-12-16T14:35:48Z,MB,MasterBeef Grp Ord,NASDAQ,LUDP,12/16/2026,09:33:05.330,,12/16/2026,09:33:05,
+2026-12-16T14:35:48Z,SKIL,Skillsoft Corp. Class A Common Stock,NYSE,M,12/16/2026,09:32:18.103,,,,
+2026-12-16T14:35:48Z,NWGL,CL Workshop Group Limited ADS,NASDAQ,LUDP,12/16/2026,09:31:06.330,,12/16/2026,09:31:06,
