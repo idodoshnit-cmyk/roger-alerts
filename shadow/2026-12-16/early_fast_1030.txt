@@ -1,0 +1,23 @@
+mailbox wait dispatched: HTTP 204
+fetched 200 of 200 10:30:22
+early 2026-12-16 10:30: 5 bar files have the 10:30 candle, stand-ins 169 (rmp 121)
+top mail NOPRICE GDHG (stand-in for ranking only)
+top mail MEDS 47 204
+top mail NXL 46+50+99+103 204
+top mail NOPRICE PROK (stand-in for ranking only)
+ 
+15:30:31 fast pass done
+fetched 200 of 200 10:31:32
+early 2026-12-16 10:30: 118 bar files have the 10:30 candle, stand-ins 60 (rmp 43)
+top mail GDHG 46+50+99+103 204
+top mail PROK 47 204
+ 
+15:31:41 backup 10:31:30 done
+fetched 200 of 200 10:31:43
+early 2026-12-16 10:30: 123 bar files have the 10:30 candle, stand-ins 55 (rmp 41)
+ 
+15:31:49 backup 10:31:40 done
+fetched 200 of 200 10:32:02
+early 2026-12-16 10:30: 133 bar files have the 10:30 candle, stand-ins 46 (rmp 32)
+ 
+15:32:07 backup 10:32:00 done
