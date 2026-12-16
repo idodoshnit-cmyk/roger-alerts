@@ -330,6 +330,19 @@ for _X in [A] + _VAN:  # exit_v2 columns LAST (12-14 post-close, James ruling 12
     _X.drop(columns="_v2", inplace=True)
 A.to_csv(P("lab_all_trades.csv"), index=False)
 if _VAN: _VAN[0].to_csv(P("lab_vanished.csv"), index=False)
+try:  # 12-17 audit A81: append-only vanish_events.csv (lab_vanished.csv is current-state: a row that comes back leaves no trace there)
+    _ve = P("vanish_events.csv"); _cur = set()
+    if _VAN: _cur = set(zip(_VAN[0].family.astype(str), _VAN[0].num.astype(str), _VAN[0].ticker.astype(str), _VAN[0].entry_time.astype(str)))
+    _last = {}
+    if os.path.exists(_ve):
+        for _r in pd.read_csv(_ve, dtype=str).itertuples(): _last[(_r.family, _r.num, _r.ticker, _r.entry_time)] = _r.event
+    _ev = [(k, "VANISH") for k in sorted(_cur) if _last.get(k) != "VANISH"] + [(k, "RETURN") for k, e in sorted(_last.items()) if e == "VANISH" and k not in _cur]
+    if _ev:
+        _t = pd.Timestamp.now(tz="America/New_York").strftime("%H:%M:%S")
+        pd.DataFrame([[day, _t, *k, e] for k, e in _ev], columns=["date", "time_et", "family", "num", "ticker", "entry_time", "event"]).to_csv(
+            _ve, mode="a", header=not os.path.exists(_ve), index=False)
+except Exception:
+    import traceback; open(P("uncapped_err.txt"), "a").write("vanish_events\n" + traceback.format_exc()[-1000:] + "\n")
 _k = A[(A.cap_taken == 1) & (A.exit.astype(str) != "open") & A.real_ret.notna()]
 _k.groupby(["family", "num", "bot"]).agg(n=("real_ret", "size"), avg_real=("real_ret", "mean"), avg_real_abs=("real_ret_abs", "mean"), n_abs=("real_ret_abs", "count"), avg_lab=("result_pct", "mean"), n_stop_already=("real_exit_abs", lambda x: int((x == "stop_already").sum())),
     n_target_already=("real_exit_abs", lambda x: int((x == "target_already").sum())),

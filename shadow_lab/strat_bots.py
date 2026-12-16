@@ -41,6 +41,28 @@ with ThreadPoolExecutor(8) as ex:
 meta_df = pd.concat([old, pd.DataFrame(new)], ignore_index=True).drop_duplicates("ticker")
 meta_df.to_csv(MP, index=False)
 if LIVE:
+    # 12-17 audit A81 (12-16 13:10 handoff rewrote ~20% of the day's rows: a new runner got Yahoo's revised/thinner history, e.g. VCX
+    # 60 -> 45 bars). Intraday, a whole 5-min bar that STARTED more than FREEZE_MIN (20) min ago and is already in the file keeps its stored values, and a
+    # stored bar missing from the new fetch is kept; only newer bars come from the fetch. Every override is logged in DAY/bar_freeze_log.csv.
+    # The 16:05+ end-of-day refetch is unchanged (it takes Yahoo's final bars as before).
+    FREEZE_MIN = 20; _fzlog = []
+    def _freeze(t, b):
+        f = os.path.join(W, "bars", f"{t}.csv"); nw = pd.Timestamp.now(tz="America/New_York")
+        if nw.strftime("%H:%M") >= "16:05" or not os.path.exists(f): return b
+        try:
+            o = pd.read_csv(f, index_col=0); o = o[pd.to_numeric(o.Close, errors="coerce").notna()]
+            o.index = pd.to_datetime(o.index, utc=True).tz_convert("America/New_York"); o = o[~o.index.duplicated(keep="last")]
+            n = b.copy(); n.index = pd.to_datetime(n.index, utc=True).tz_convert("America/New_York")
+            if not len(o) or o.index[0].date() != nw.date(): return b
+            keep = o[(o.index < nw - pd.Timedelta(minutes=FREEZE_MIN)) & (o.index.second == 0) & (o.index.minute % 5 == 0)]  # only whole 5-min bars (Yahoo's live partial bar has an odd stamp)
+            both = keep.index.intersection(n.index); c = ["Open", "High", "Low", "Close"]
+            nrev = int((keep.loc[both, c].astype(float) - n.loc[both, c].astype(float)).abs().gt(1e-9).any(axis=1).sum())
+            nmiss = int(len(keep.index.difference(n.index)))
+            if nrev or nmiss: _fzlog.append([pd.Timestamp.now(tz="UTC").strftime("%Y-%m-%dT%H:%M:%SZ"), t, nrev, nmiss, len(o), len(n)])
+            m = pd.concat([keep, n[~n.index.isin(keep.index)]]).sort_index()
+            m.index = m.index.astype(str); m.index.name = b.index.name; return m[b.columns]
+        except Exception:
+            return b
     _flog = []   # 12-12 audit I1: per-pass fetch log (logging + one retry); a failed fetch used to leave the old file silently
     def b1(t):
         st = "ok"
@@ -48,7 +70,9 @@ if LIVE:
         if b is None or not len(b):
             b = yget(t, interval="5m", range="1d", includePrePost="true"); st = "ok_retry"
         if b is not None and len(b):
-            b = b.dropna(subset=["Close"]); b.to_csv(os.path.join(W, "bars", f"{t}.csv"))
+            b = b.dropna(subset=["Close"])
+            b = _freeze(t, b)
+            b.to_csv(os.path.join(W, "bars", f"{t}.csv"))
             _flog.append([pd.Timestamp.now(tz="UTC").strftime("%Y-%m-%dT%H:%M:%SZ"), t, st, len(b), str(b.index[-1])[11:16] if len(b) else ""])
         else:
             _flog.append([pd.Timestamp.now(tz="UTC").strftime("%Y-%m-%dT%H:%M:%SZ"), t, "fail" if b is None else "empty", 0, ""])
@@ -68,6 +92,9 @@ if LIVE:
             w.writerows(sorted(_flog, key=lambda r: r[1]))
     except Exception:
         pass
+    if _fzlog:
+        _zp = os.path.join(D, "bar_freeze_log.csv"); _zn = not os.path.exists(_zp)
+        pd.DataFrame(_fzlog, columns=["done_utc", "ticker", "values_kept", "bars_kept_missing_in_fetch", "n_file", "n_fetch"]).to_csv(_zp, mode="a", header=_zn, index=False)
     meta_df.to_csv(os.path.join(W, "strat_meta.csv"), index=False)
 now = pd.Timestamp.now(tz="America/New_York")
 if not LIVE: now = pd.Timestamp(f"{day} 23:59", tz="America/New_York")
