@@ -44,7 +44,10 @@
         progress.style.setProperty('--p', max > 0 ? Math.min(1, y / max).toFixed(4) : 0);
       }
       if (quickbar) quickbar.classList.toggle('is-shown', y > window.innerHeight * 0.6);
+      /* Decorative elements that turn with the scroll (beige version's seal); never on their own */
+      for (var s = 0; s < spins.length; s++) spins[s].style.setProperty('--r', motionOff() ? '0deg' : (y * 0.12).toFixed(1) + 'deg');
     }
+    var spins = document.querySelectorAll('[data-spin]');
     function requestScroll() { if (!ticking) { ticking = true; window.requestAnimationFrame(onScroll); } }
     onScroll();
     window.addEventListener('scroll', requestScroll, { passive: true });

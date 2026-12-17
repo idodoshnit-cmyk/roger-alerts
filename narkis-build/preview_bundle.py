@@ -4,7 +4,8 @@
 All 207 pages are stored gzip-compressed inside the file; fonts, CSS, JS and the
 portrait are inlined. Clicking an internal link swaps the page in place.
 
-Usage:  python3 preview_bundle.py  ->  ../narkis-preview/narkis-site-preview.html
+Usage:  python3 preview_bundle.py         ->  ../narkis-preview/narkis-site-preview.html        (dark version)
+        python3 preview_bundle.py beige   ->  ../narkis-preview/narkis-site-beige-preview.html  (beige version)
 """
 import base64
 import glob
@@ -12,9 +13,14 @@ import gzip
 import json
 import os
 import re
+import sys
 
-SITE = os.path.join(os.path.dirname(__file__), '..', 'narkis-site')
-OUT = os.path.join(os.path.dirname(__file__), '..', 'narkis-preview', 'narkis-site-preview.html')
+BEIGE = len(sys.argv) > 1 and sys.argv[1] == 'beige'
+SITE = os.path.join(os.path.dirname(__file__), '..', 'narkis-site-beige' if BEIGE else 'narkis-site')
+OUT = os.path.join(os.path.dirname(__file__), '..', 'narkis-preview',
+                   'narkis-site-beige-preview.html' if BEIGE else 'narkis-site-preview.html')
+TOAST = ('background:#2A231D;color:#FAF7F2;border:1px solid #A9865A;padding:12px 20px;font:15px Rubik,sans-serif' if BEIGE else
+         'background:#0E0F11;color:#F3EFE7;border:1px solid #C9A46A;padding:12px 20px;font:15px Heebo,sans-serif')
 
 
 def b64(path):
@@ -44,7 +50,7 @@ for s in (css, js):
 ROUTER = r"""(function(){
 var PV=window.__PV; if(!PV) return;
 function toast(msg){var t=document.createElement('div');t.setAttribute('role','status');t.textContent=msg;
- t.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:999;background:#0E0F11;color:#F3EFE7;border:1px solid #C9A46A;padding:12px 20px;font:15px Heebo,sans-serif;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.35)';
+ t.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:999;__TOAST__;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.35)';
  document.body.appendChild(t);setTimeout(function(){t.remove()},2600);}
 PV.toast=toast;
 function jump(hash){var id=decodeURIComponent(hash.replace(/^#/,''));var el=id&&document.getElementById(id);
@@ -62,6 +68,7 @@ document.addEventListener('click',function(e){
 },true);
 if(PV.hash){var h=PV.hash;PV.hash='';setTimeout(function(){jump(h)},30);}
 })();"""
+ROUTER = ROUTER.replace('__TOAST__', TOAST)
 
 
 def process(html):

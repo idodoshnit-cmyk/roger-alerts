@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8">
+<!-- Share image (og.jpg) for the beige version. Render at 1200x630 from inside narkis-site-beige/. -->
+<style>
+@font-face{font-family:B;src:url(assets/fonts/bona-nova-hebrew.woff2) format("woff2");font-weight:400}
+@font-face{font-family:B;src:url(assets/fonts/bona-nova-latin.woff2) format("woff2");font-weight:400;unicode-range:U+0000-00FF}
+@font-face{font-family:R;src:url(assets/fonts/rubik-hebrew.woff2) format("woff2");font-weight:300 900}
+@font-face{font-family:R;src:url(assets/fonts/rubik-latin.woff2) format("woff2");font-weight:300 900;unicode-range:U+0000-00FF}
+*{box-sizing:border-box}
+html,body{margin:0;width:1200px;height:630px;overflow:hidden;background:#F1EAE0}
+.og{position:relative;width:1200px;height:630px;color:#2A231D;font-family:R,sans-serif;font-variant-numeric:lining-nums;
+  background:radial-gradient(55% 70% at 50% 60%,#FAF7F2 0%,rgba(250,247,242,0) 75%),#F1EAE0}
+.kick{position:absolute;top:44px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:16px;font-size:17px;letter-spacing:.34em;color:#655849;margin:0}
+.kick::before,.kick::after{content:"";width:44px;height:1px;background:#A9865A}
+.stage{position:absolute;left:0;right:0;top:104px;display:grid;grid-template-columns:1fr 300px 1fr;column-gap:44px;align-items:center}
+.w{font-family:B,serif;font-size:112px;line-height:1;margin:0}
+.w1{justify-self:end}.w2{justify-self:start}
+.arch{position:relative;width:300px;height:375px}
+.arch::before{content:"";position:absolute;inset:-12px -12px 0;border:1px solid rgba(169,134,90,.6);border-bottom:0;border-radius:999px 999px 0 0}
+.frame{position:absolute;inset:0;border-radius:999px 999px 0 0;overflow:hidden;background:#E7DDCE}
+.frame img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;mix-blend-mode:multiply;display:block}
+.role{position:absolute;left:0;right:0;top:500px;text-align:center;font-size:19px;letter-spacing:.42em;color:#76572F;margin:0}
+.foot{position:absolute;left:0;right:0;bottom:34px;display:flex;justify-content:center;gap:22px;align-items:center;font-size:20px;color:#655849}
+.foot b{font-family:B,serif;font-weight:400;font-size:28px;color:#2A231D;direction:ltr}
+.foot i{width:6px;height:6px;border:1px solid #A9865A;transform:rotate(45deg)}
+</style></head><body>
+<div class="og">
+  <p class="kick">נרקיס, מרקוס · משרד עורכי דין ונוטריון</p>
+  <div class="stage">
+    <p class="w w1">שלומי</p>
+    <div class="arch"><div class="frame"><img src="assets/img/shlomi-narkis-1000.jpg" alt=""></div></div>
+    <p class="w w2">נרקיס</p>
+  </div>
+  <p class="role">עורך דין ונוטריון</p>
+  <div class="foot"><span>ירושה, צוואות ועזבונות ודיני משפחה · רמת גן</span><i></i><b>03-5753430</b></div>
+</div>
+</body></html>
