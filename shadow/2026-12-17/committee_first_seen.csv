@@ -275,3 +275,12 @@ key,first_seen,exit_first
 355|NCT|11:10,13:22,open
 356|NCT|11:10,13:22,target
 357|NCT|11:10,13:22,open
+354|MEI|10:00,16:07,close
+355|MEI|10:00,16:07,close
+356|MEI|10:00,16:07,target
+357|MEI|10:00,16:07,close
+354|UWMC|10:05,16:07,close
+355|UWMC|10:05,16:07,close
+356|UWMC|10:05,16:07,close
+357|UWMC|10:05,16:07,close
+354|EMPD|10:15,16:07,stop
