@@ -1,0 +1,17 @@
+{
+  "name": "נרקיס, מרקוס — משרד עורכי-דין ונוטריון",
+  "shortName": "נרקיס · מרקוס",
+  "descriptor": "משרד עורכי-דין ונוטריון",
+  "url": "https://narkis.advlaw.net",
+  "phone": "03-5753430",
+  "mobile": "052-2583544",
+  "fax": "03-5753431",
+  "email": "",
+  "address": { "street": "דרך דוד בן-גוריון 34", "building": "בית הלפיד", "city": "רמת-גן", "country": "IL" },
+  "social": [
+    { "label": "YouTube", "url": "https://www.youtube.com/channel/UCVpSLEYNDMGF8wB_gTQix9g" },
+    { "label": "Facebook", "url": "https://www.facebook.com/shlomi.narkis/" },
+    { "label": "Instagram", "url": "https://www.instagram.com/shlominarkis/" }
+  ],
+  "magazineSignupUrl": "http://otzar1.inwise.net/narkislaw"
+}
