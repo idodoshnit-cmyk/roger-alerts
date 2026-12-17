@@ -10,3 +10,4 @@ date,family,num,bot,side,ticker,entry_time,entry,stop,target,vanished,first_logg
 2026-12-17,batch,390,390 H_VWAPRECL_M+BUYVOL+CANDLE+FORMULA,L,UWMC,10:45,1.045,0.9405,1.254,1,10:52:45,TAKEN,1.0299999713897705,,open,10:53,1.03,,open,1,1.0,1.0,,open,eod
 2026-12-17,combo,54,54 R2G+BVOL2,L,MEI,10:50,7.02,6.96,7.14,1,10:57:45,TAKEN,7.13070011138916,-0.07,target,10:58,7.26,,target_already,1,1.0,1.0,,target_already,
 2026-12-17,batch,221,221 A_SECOND_WIND,L,SECZ,11:00,5.04,4.96,5.2,1,11:07:46,TAKEN,5.03980016708374,,open,11:08,,,none,1,1.0,1.0,,none,
+2026-12-17,batch,221,221 A_SECOND_WIND,L,BKKT,11:10,1.865,1.8,1.995,1,11:17:46,TAKEN,,,none,11:18,,,none,1,1.0,0.0,,none,
