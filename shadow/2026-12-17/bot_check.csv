@@ -2095,3 +2095,30 @@ check_et,item,status,detail
 2026-12-17T16:12,trades_tuned,OK,10 taken; 
 2026-12-17T16:12,trades_committee,OK,5 taken; 
 2026-12-17T16:12,lab_emails,OK,"taken ['AMIX', 'ESYN', 'WIMI'] sent ['AMIX', 'ESYN', 'WIMI'] missing []"
+2026-12-17T16:14,board_rows_strat,OK,12/12
+2026-12-17T16:14,board_rows_combo,OK,101/101
+2026-12-17T16:14,board_rows_guide,OK,38/38
+2026-12-17T16:14,board_rows_candle,OK,25/25
+2026-12-17T16:14,board_rows_batch,FAIL,"208/211 missing [414, 435, 436]"
+2026-12-17T16:14,board_rows_tuned,OK,12/12
+2026-12-17T16:14,board_rows_committee,OK,5/5
+2026-12-17T16:14,board_unknown_bots,OK,[]
+2026-12-17T16:14,roger_shadow_live(heartbeat),OK,44 min
+2026-12-17T16:14,collector(quotes.csv),OK,15 min
+2026-12-17T16:14,fresh_strat_trades,OK,0 min
+2026-12-17T16:14,fresh_combo_trades,OK,0 min
+2026-12-17T16:14,fresh_guide_trades,OK,0 min
+2026-12-17T16:14,fresh_candle_trades,OK,0 min
+2026-12-17T16:14,fresh_batch_trades,OK,0 min
+2026-12-17T16:14,fresh_tuned_trades,OK,0 min
+2026-12-17T16:14,fresh_committee_trades,OK,0 min
+2026-12-17T16:14,bars_files,OK,363
+2026-12-17T16:14,bars_feed_alive,OK,"newest bar 16:14, 100% of 363 tickers have a bar in the last 25 min"
+2026-12-17T16:14,trades_strat,OK,23 taken; 
+2026-12-17T16:14,trades_combo,OK,168 taken; 
+2026-12-17T16:14,trades_guide,OK,70 taken; 
+2026-12-17T16:14,trades_candle,OK,47 taken; 
+2026-12-17T16:14,trades_batch,OK,343 taken; 
+2026-12-17T16:14,trades_tuned,OK,10 taken; 
+2026-12-17T16:14,trades_committee,FAIL,7 taken; still open after close ['358 COMM_ROGER_CHAIR']
+2026-12-17T16:14,lab_emails,OK,"taken ['AMIX', 'ESYN', 'WIMI'] sent ['AMIX', 'ESYN', 'WIMI'] missing []"
