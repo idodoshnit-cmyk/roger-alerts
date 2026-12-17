@@ -44,7 +44,7 @@ for s in (css, js):
 ROUTER = r"""(function(){
 var PV=window.__PV; if(!PV) return;
 function toast(msg){var t=document.createElement('div');t.setAttribute('role','status');t.textContent=msg;
- t.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:999;background:#0B1220;color:#F6F1E7;border:1px solid #C9A96E;padding:12px 18px;font:15px Assistant,sans-serif;border-radius:4px;box-shadow:0 10px 30px rgba(0,0,0,.35)';
+ t.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:999;background:#0E0F11;color:#F3EFE7;border:1px solid #C9A46A;padding:12px 20px;font:15px Heebo,sans-serif;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.35)';
  document.body.appendChild(t);setTimeout(function(){t.remove()},2600);}
 PV.toast=toast;
 function jump(hash){var id=decodeURIComponent(hash.replace(/^#/,''));var el=id&&document.getElementById(id);

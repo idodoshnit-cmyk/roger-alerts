@@ -82,31 +82,56 @@ NAV = [('about.html', 'המשרד'), ('practice.html', 'תחומי עיסוק'),
        ('articles/', 'מרכז הידע'), ('contact.html', 'צור קשר')]
 
 
+def brand(p, extra=''):
+    return (f'<a class="brand" href="{p}index.html"{extra}><span class="brand-name">{E(C.FIRM_SHORT)}</span>'
+            f'<span class="brand-sub">משרד עורכי דין ונוטריון</span><span class="visually-hidden"> – לעמוד הבית</span></a>')
+
+
 def header(p, active):
     items = []
-    for href, label in NAV:
+    for i, (href, label) in enumerate(NAV):
         cur = ' aria-current="page"' if active == href else ''
-        items.append(f'<li><a href="{p}{href}"{cur}>{label}</a></li>')
+        items.append(f'<li><a href="{p}{href}"{cur}><span class="mi" style="--i:{i}" aria-hidden="true">{i + 1:02d}</span>'
+                     f'<span class="mt" style="--i:{i}">{label}</span></a></li>')
     return f'''<a class="skip-link" href="#main">דילוג לתוכן העמוד</a>
+<div class="progress" aria-hidden="true"><span></span></div>
 <header class="site-header">
-  <div class="wrap header-main">
-    <a class="brand" href="{p}index.html">
-      <span class="brand-text"><span class="brand-name">{E(C.FIRM_SHORT)}</span> <span class="brand-sub">משרד עורכי דין ונוטריון</span><span class="visually-hidden"> – לעמוד הבית</span></span>
-    </a>
-    <nav class="nav" id="site-nav" aria-label="ניווט ראשי">
-      <ul>{"".join(items)}</ul>
-      <div class="nav-extra">
-        <a class="btn" href="tel:{C.PHONE_INTL}">{icon("phone")}חיוג למשרד <span dir="ltr">{C.PHONE}</span></a>
-        <a class="btn btn--ghost" href="tel:{C.MOBILE_INTL}">נייד <span dir="ltr">{C.MOBILE}</span></a>
-      </div>
-    </nav>
-    <div class="nav-backdrop" aria-hidden="true"></div>
-    <div class="header-cta">
-      <a class="header-tel" href="tel:{C.PHONE_INTL}" aria-label="חיוג למשרד {C.PHONE}">{icon("phone")}<span dir="ltr">{C.PHONE}</span></a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="פתיחת תפריט הניווט">{icon("menu")}</button>
+  <div class="header-main">
+    {brand(p)}
+    <div class="header-end">
+      <a class="pill pill--tel" href="tel:{C.PHONE_INTL}" aria-label="חיוג למשרד {C.PHONE}">{icon("phone")}<span dir="ltr">{C.PHONE}</span></a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu"><span class="menu-btn-label">תפריט</span><span class="menu-btn-icon" aria-hidden="true"><i></i><i></i></span></button>
+      <a class="menu-btn menu-nojs" href="#f-site"><span class="menu-btn-label">תפריט</span><span class="menu-btn-icon" aria-hidden="true"><i></i><i></i></span></a>
     </div>
   </div>
-</header>'''
+</header>
+<div class="site-menu" id="site-menu" role="dialog" aria-modal="true" aria-label="תפריט ראשי" hidden>
+  <div class="menu-top">
+    {brand(p)}
+    <button class="menu-btn menu-close" type="button"><span class="menu-btn-label">סגירה</span><span class="menu-btn-icon" aria-hidden="true"><i></i><i></i></span><span class="visually-hidden"> של התפריט</span></button>
+  </div>
+  <div class="menu-body">
+    <nav class="menu-nav" aria-label="ניווט ראשי"><ol>{"".join(items)}</ol></nav>
+    <div class="menu-side">
+      <div>
+        <h2>למשרד</h2>
+        <a class="menu-tel" href="tel:{C.PHONE_INTL}" dir="ltr">{C.PHONE}</a>
+        <ul style="margin-top:.6rem">
+          <li>נייד: <a href="tel:{C.MOBILE_INTL}" dir="ltr">{C.MOBILE}</a></li>
+          <li><a href="mailto:{C.EMAIL}">{C.EMAIL}</a></li>
+          <li>{E(C.ADDRESS)}</li>
+        </ul>
+      </div>
+      <div>
+        <h2>במרכז הידע</h2>
+        <ul><li><a href="{p}articles/">מאמרים</a></li><li><a href="{p}rulings.html">פסיקה</a></li><li><a href="{p}faq.html">שאלות ותשובות</a></li><li><a href="{p}videos.html">סרטונים</a></li></ul>
+      </div>
+      <ul class="menu-legal">
+        <li><a href="{p}accessibility.html">הצהרת נגישות</a></li><li><a href="{p}privacy.html">מדיניות פרטיות</a></li><li><a href="{p}terms.html">תנאי שימוש</a></li>
+      </ul>
+    </div>
+  </div>
+</div>'''
 
 
 def a11y_widget(p):
@@ -140,11 +165,18 @@ def a11y_widget(p):
 
 def footer(p):
     areas = ''.join(f'<li><a href="{p}{a.get("href", a["slug"] + ".html")}">{E(a["nav"])}</a></li>' for a in C.AREAS)
-    return f'''<footer class="site-footer on-ink">
+    return f'''<footer class="site-footer">
   <div class="wrap">
+    <div class="footer-cta">
+      <p>כל עניין משפטי מתחיל בשיחה אחת.</p>
+      <div class="footer-cta-actions">
+        <a class="footer-tel" href="tel:{C.PHONE_INTL}" dir="ltr" aria-label="חיוג למשרד {C.PHONE}">{C.PHONE}</a>
+        <a class="link-arrow" href="{p}contact.html">השארת פרטים{icon("arrow")}</a>
+      </div>
+    </div>
     <div class="footer-grid">
       <div class="footer-brand">
-        <a class="brand" href="{p}index.html"><span class="brand-text"><span class="brand-name">{E(C.FIRM_SHORT)}</span> <span class="brand-sub">משרד עורכי דין ונוטריון</span><span class="visually-hidden"> – לעמוד הבית</span></span></a>
+        {brand(p)}
         <p>ייצוג וליווי משפטי אישי בדיני ירושה, צוואות ועזבונות, בדיני משפחה ובענייני נוטריון.</p>
         <div class="social">
           <a href="{C.FACEBOOK}" rel="noopener" aria-label="עמוד הפייסבוק של עו&quot;ד שלומי נרקיס">{icon("facebook")}</a>
@@ -166,6 +198,7 @@ def footer(p):
         <li><a href="mailto:{C.EMAIL}">{C.EMAIL}</a></li></ul></div>
     </div>
     <p class="footer-note">{E(C.DISCLAIMER)} אין להעתיק ו/או להפיץ תכנים מהאתר, בכל צורה שהיא, ללא אישור מראש ובכתב של עו"ד שלומי נרקיס.</p>
+    <p class="footer-word" aria-hidden="true">{E(C.FIRM_SHORT)}</p>
     <div class="footer-bottom">
       <p>© <span data-year>2026</span> כל הזכויות שמורות לעו"ד שלומי נרקיס.</p>
       <ul>
@@ -194,7 +227,7 @@ def jsonld_org(p_url):
     return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + '</script>'
 
 
-def page(path, title, desc, body, active=None, extra_head='', og_type='website', prefix=None):
+def page(path, title, desc, body, active=None, extra_head='', og_type='website', prefix=None, pre_body=''):
     depth = path.count('/')
     p = '../' * depth if prefix is None else prefix
     canonical = C.BASE_URL + '/' + (path[:-10] if path.endswith('index.html') else path)
@@ -207,7 +240,7 @@ def page(path, title, desc, body, active=None, extra_head='', og_type='website',
 <title>{E(full_title)}</title>
 <meta name="description" content="{E(desc)}">
 <link rel="canonical" href="{E(canonical)}">
-<meta name="theme-color" content="#0B1220">
+<meta name="theme-color" content="#0E0F11">
 <meta property="og:type" content="{og_type}">
 <meta property="og:locale" content="he_IL">
 <meta property="og:site_name" content="{E(C.FIRM)}">
@@ -216,14 +249,13 @@ def page(path, title, desc, body, active=None, extra_head='', og_type='website',
 <meta property="og:url" content="{E(canonical)}">
 <meta property="og:image" content="{C.BASE_URL}/assets/img/og.jpg">
 <link rel="icon" href="{p}assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="{p}assets/fonts/noto-serif-hebrew.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="{p}assets/fonts/plex-400-hebrew.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{p}assets/fonts/heebo-hebrew.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{p}assets/css/site.css">
-<script>try{{var s=JSON.parse(localStorage.getItem('nm-a11y')||'{{}}'),d=document.documentElement;d.className+=' js';for(var k in s){{if(s[k]&&k!=='fs')d.className+=' a11y-'+k}}if(s.fs)d.className+=' a11y-fs-'+s.fs;if(innerWidth<=1180*([1,1.125,1.25,1.4375][s.fs|0]||1))d.className+=' nav-compact'}}catch(e){{}}</script>
+<script>try{{var s=JSON.parse(localStorage.getItem('nm-a11y')||'{{}}'),d=document.documentElement;d.className+=' js';for(var k in s){{if(s[k]&&k!=='fs')d.className+=' a11y-'+k}}if(s.fs)d.className+=' a11y-fs-'+s.fs}}catch(e){{}}</script>
 {extra_head}
 </head>
 <body>
-{header(p, active)}
+{pre_body}{header(p, active)}
 <main id="main" tabindex="-1">
 {body}
 </main>
@@ -246,7 +278,9 @@ def page_hero(p, crumbs, title, lead='', eyebrow='', extra=''):
     cr = ''.join(f'<li><a href="{p}{h}">{E(t)}</a></li>' if h else f'<li aria-current="page">{E(t)}</li>' for t, h in crumbs)
     eb = f'<p class="eyebrow">{E(eyebrow)}</p>' if eyebrow else ''
     ld = f'<p class="lead">{lead}</p>' if lead else ''
-    return f'''<section class="page-hero">
+    plain = html.unescape(re.sub(r'<[^>]+>', '', title))
+    mod = ' page-hero--long' if len(plain) > 34 else ''
+    return f'''<section class="page-hero{mod}">
   <div class="wrap">
     <nav class="breadcrumbs" aria-label="פירורי לחם"><ol><li><a href="{p}index.html">דף הבית</a></li>{cr}</ol></nav>
     {eb}<h1>{title}</h1>{ld}{extra}
@@ -335,92 +369,128 @@ def contact_form(p, idp='cf', heading='נשמח לעמוד לרשותכם', leve
 </form>'''
 
 
-def cta_band(p):
-    return f'''<section class="section--tight section--sand" aria-labelledby="cta-title">
-  <div class="wrap cta-band reveal">
-    <div><h2 id="cta-title">כל עניין משפטי מתחיל בשיחה אחת.</h2><p class="lead">נשמח לשמוע את פרטי העניין ולחזור אליכם בהקדם.</p></div>
-    <div class="actions">
-      <a class="btn" href="tel:{C.PHONE_INTL}">{icon("phone")}<span dir="ltr">{C.PHONE}</span></a>
-      <a class="btn btn--ghost" href="{p}contact.html">השארת פרטים</a>
-    </div>
-  </div>
-</section>'''
-
-
 # ================================================================== pages
-def build_home():
-    p = ''
-    areas = ''
+def split_words(text, start=0):
+    """Wrap each word in a span so the statement can rise word by word (pure CSS, see .w)."""
+    out = []
+    for i, w in enumerate(text.split(' ')):
+        out.append(f'<span class="w" style="--i:{start + i}">{w}</span>')
+    return ' '.join(out), start + len(out)
+
+
+def area_rows(p, level='h3'):
+    rows = ''
     for i, a in enumerate(C.AREAS, 1):
         href = a.get('href', a['slug'] + '.html')
-        areas += f'''<a class="area reveal" href="{href}">
-  <h3>{E(a["title"])}</h3>
+        rows += f'''<a class="area reveal" href="{p}{href}">
+  <span class="area-num" aria-hidden="true">{i:02d}</span>
+  <{level}>{E(a["title"])}</{level}>
   <p>{E(a["short"])}</p>
-  <span class="link-arrow" aria-hidden="true">למידע נוסף{icon("arrow")}</span>
+  <span class="area-go" aria-hidden="true">{icon("arrow")}</span>
 </a>'''
+    return f'<div class="areas">{rows}</div>'
+
+
+def build_home():
+    p = ''
     latest = ''.join(article_card(p, a) for a in ARTS[:3])
     faq = ''.join(f'''<details><summary>{E(q["q"])}<span class="pm" aria-hidden="true"></span></summary><div class="answer"><p>{E(q["a"])}</p></div></details>'''
                   for q in [FAQ[0], FAQ[1], FAQ[2], FAQ[10]])
-    books = ''.join(f'''<article class="book reveal"><span class="book-author">שלומי נרקיס, עו"ד ונוטריון</span><span class="book-orn" aria-hidden="true"></span><h3>{E(b["t"])}</h3>
-  <span class="book-foot"><span>{E(b.get("y", ""))}</span><span>{E(b["k"])}</span></span></article>''' for b in C.BOOKS[:5])
+    books = ''.join(f'''<article class="book"><span class="book-author">שלומי נרקיס, עו"ד ונוטריון</span><span class="book-orn" aria-hidden="true"></span><h3>{E(b["t"])}</h3>
+  <span class="book-foot"><span>{E(b.get("y", ""))}</span><span>{E(b["k"])}</span></span></article>''' for b in C.BOOKS[:10])
+    s1, n = split_words('צוואה, ירושה ועזבון אינם רק סוגיות משפטיות.')
+    s2, n = split_words('הם המשך של משפחה, של רצון ושל אמון.', n + 1)
+    intro = '''<div class="intro" aria-hidden="true">
+  <div class="intro-name"><span>נרקיס, מרקוס</span></div>
+  <div class="intro-line"></div>
+  <div class="intro-sub">משרד עורכי דין ונוטריון</div>
+</div>
+'''
+    intro_js = ("<script>try{var m=matchMedia('(prefers-reduced-motion: reduce)').matches,s=JSON.parse(localStorage.getItem('nm-a11y')||'{}');"
+                "if(!m&&!s.nomotion&&!sessionStorage.getItem('nm-intro')){sessionStorage.setItem('nm-intro','1');document.documentElement.className+=' has-intro'}}catch(e){}</script>")
     body = f'''
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero-text">
-    <p class="hero-label">עורך דין ונוטריון · רמת גן</p>
-    <h1 id="hero-title" class="display">שלומי נרקיס</h1>
-    <p class="hero-sub"><strong>ירושה, צוואות ועיזבונות ודיני משפחה.</strong> ייצוג וליווי אישי ודיסקרטי – מעריכת הצוואה ועד בית המשפט העליון.</p>
+    <p class="hero-kicker">משרד עורכי דין ונוטריון · רמת גן</p>
+    <h1 id="hero-title"><span class="ln"><span style="--i:0">שלומי</span></span><span class="ln"><span style="--i:1">נרקיס</span></span><span class="ln ln--title"><span style="--i:2">עורך דין ונוטריון</span></span></h1>
+    <p class="hero-sub"><strong>ירושה, צוואות ועזבונות ודיני משפחה.</strong> ייצוג וליווי אישי ודיסקרטי – מעריכת הצוואה ועד בית המשפט העליון.</p>
     <div class="hero-actions">
       <a class="btn" href="tel:{C.PHONE_INTL}">{icon("phone")}חיוג למשרד <span dir="ltr">{C.PHONE}</span></a>
-      <a class="btn btn--ghost" href="contact.html">השארת פרטים</a>
+      <a class="btn btn--ghost" href="#areas-title">תחומי העיסוק</a>
     </div>
+    <span class="hero-scroll" aria-hidden="true"></span>
   </div>
   <figure class="hero-photo">
     <picture>
-      <source type="image/webp" srcset="assets/img/shlomi-narkis-640.webp 640w, assets/img/shlomi-narkis-1000.webp 1000w" sizes="(max-width: 900px) 100vw, 40vw">
-      <img src="assets/img/shlomi-narkis-1000.jpg" srcset="assets/img/shlomi-narkis-640.jpg 640w, assets/img/shlomi-narkis-1000.jpg 1000w" sizes="(max-width: 900px) 100vw, 40vw" width="1000" height="1250" alt="עו&quot;ד שלומי נרקיס" fetchpriority="high">
+      <source type="image/webp" srcset="assets/img/shlomi-narkis-640.webp 640w, assets/img/shlomi-narkis-1000.webp 1000w" sizes="(max-width: 900px) 100vw, 41vw">
+      <img src="assets/img/shlomi-narkis-1000.jpg" srcset="assets/img/shlomi-narkis-640.jpg 640w, assets/img/shlomi-narkis-1000.jpg 1000w" sizes="(max-width: 900px) 100vw, 41vw" width="1000" height="1250" alt="עו&quot;ד ונוטריון שלומי נרקיס" fetchpriority="high">
     </picture>
+    <figcaption><b>עו"ד ונוטריון שלומי נרקיס</b><span>בית הלפיד, רמת גן</span></figcaption>
   </figure>
 </section>
-<div class="creds-band">
-  <div class="wrap creds">
-    <div class="cred"><b>20+</b><span>ספרים מקצועיים פרי עטו</span></div>
-    <div class="cred"><b>180+</b><span>מאמרים במרכז הידע</span></div>
-    <div class="cred"><b>נוטריון</b><span>שירותי נוטריון במשרד</span></div>
-    <div class="cred"><b>כל הערכאות</b><span>ייצוג עד בית המשפט העליון</span></div>
-  </div>
-</div>
 
 <section class="section section--paper" aria-labelledby="about-title">
-  <div class="wrap statement">
-    <div class="reveal">
-      <p class="eyebrow">המשרד</p>
-      <h2 id="about-title" class="visually-hidden">אודות המשרד</h2>
-      <blockquote><p>צוואה, ירושה ועזבון אינם רק סוגיות משפטיות. הם המשך של משפחה, של רצון ושל אמון.</p></blockquote>
-    </div>
-    <div class="reveal">
-      <p class="lead">משרד עורכי הדין נרקיס, מרקוס מעניק שירות משפטי אישי ודיסקרטי, המותאם באופן פרטני לכל לקוח – תוך שילוב ידע מעמיק, ניסיון רב שנים ובקיאות במגוון תחומי משפט.</p>
-      <p>עורכי הדין שלומי נרקיס ואיריס מרקוס עוסקים בייצוג משפטי מקיף בכלל הערכאות, מבית המשפט לענייני משפחה ועד לבית המשפט העליון, והם מחבריהם של ספרים רבים בתחום דיני הירושה והעזבון. הגישה שלנו משלבת נחישות בפעולה למען התוצאה המיטבית ללקוח, לצד רגישות ואחריות אישית לאורך כל הדרך.</p>
-      <a class="link-arrow" href="about.html">על המשרד ועורכי הדין{icon("arrow")}</a>
+  <div class="wrap">
+    <p class="eyebrow"><span class="idx">01</span>המשרד</p>
+    <h2 id="about-title" class="statement-text reveal">{s1} <em>{s2}</em></h2>
+    <div class="intro-grid">
+      <div class="intro-copy reveal">
+        <p class="lead">משרד עורכי הדין נרקיס, מרקוס מעניק שירות משפטי אישי ודיסקרטי, המותאם באופן פרטני לכל לקוח – תוך שילוב ידע מעמיק, ניסיון רב שנים ובקיאות במגוון תחומי משפט.</p>
+        <p>עורכי הדין שלומי נרקיס ואיריס מרקוס עוסקים בייצוג משפטי מקיף בכלל הערכאות, מבית המשפט לענייני משפחה ועד לבית המשפט העליון, והם מחבריהם של ספרים רבים בתחום דיני הירושה והעזבון.</p>
+        <a class="link-arrow" href="about.html">על המשרד ועורכי הדין{icon("arrow")}</a>
+      </div>
+      <dl class="stats reveal">
+        <div class="stat"><dt>ספרים מקצועיים פרי עטו של עו"ד נרקיס</dt><dd>20<small>+</small></dd></div>
+        <div class="stat"><dt>מאמרים מקצועיים במרכז הידע</dt><dd>180<small>+</small></dd></div>
+        <div class="stat"><dt>ייצוג מהרשם לענייני ירושה ועד בית המשפט העליון</dt><dd class="word">כל הערכאות</dd></div>
+        <div class="stat"><dt>שירותי נוטריון במשרד, ברמת גן</dt><dd class="word">נוטריון</dd></div>
+      </dl>
     </div>
   </div>
 </section>
 
-<section class="section section--ivory" aria-labelledby="areas-title">
+<section class="section section--ivory" aria-labelledby="areas-title" id="areas">
   <div class="wrap">
-    <div class="section-head reveal">
-      <p class="eyebrow">תחומי עיסוק</p>
-      <h2 id="areas-title" class="section-title">ליווי בכל שלב – מתכנון העתיד ועד ההכרעה.</h2>
-      <p class="lead">המשרד עוסק בדיני ירושה, צוואות ועזבונות, בדיני משפחה ובשירותי נוטריון.</p>
+    <div class="section-head section-head--split reveal">
+      <p class="eyebrow"><span class="idx">02</span>תחומי עיסוק</p>
+      <h2 id="areas-title" class="section-title">ליווי בכל שלב, <em>מתכנון העתיד ועד ההכרעה.</em></h2>
+      <p class="lead">דיני ירושה, צוואות ועזבונות, דיני משפחה ושירותי נוטריון – תחת קורת גג אחת.</p>
     </div>
-    <div class="areas">{areas}</div>
+    {area_rows(p)}
   </div>
 </section>
 
-<section class="section section--sand" aria-labelledby="why-title">
+<section class="section on-ink section--books" aria-labelledby="books-title">
   <div class="wrap">
-    <div class="section-head reveal">
-      <p class="eyebrow">הגישה שלנו</p>
-      <h2 id="why-title" class="section-title">ידע מעמיק. יחס אישי. נחישות.</h2>
+    <div class="section-head section-head--split reveal">
+      <p class="eyebrow"><span class="idx">03</span>ספרים</p>
+      <h2 id="books-title" class="section-title">ספרייה מקצועית שלמה, <em>פרי עטו של עו"ד נרקיס.</em></h2>
+      <p class="lead">ספרים בדיני ירושה, צוואות, עזבונות ומשפחה, המשמשים עורכי דין ומשפטנים – ובראשם "הפרשנות לחוק הירושה ודיני עזבונות".</p>
+    </div>
+  </div>
+  <div class="shelf shelf--strip" tabindex="0" role="region" aria-label="מבחר מספריו של עו&quot;ד נרקיס – ניתן לגלול לצדדים" data-strip>{books}</div>
+  <div class="wrap">
+    <div class="strip-ui">
+      <div class="strip-bar" aria-hidden="true"><span></span></div>
+      <div class="strip-btns">
+        <button type="button" class="prev" data-strip-prev aria-label="הספרים הקודמים">{icon("arrow")}</button>
+        <button type="button" class="next" data-strip-next aria-label="הספרים הבאים">{icon("arrow")}</button>
+      </div>
+      <a class="link-arrow" href="books.html">לכל הספרים{icon("arrow")}</a>
+    </div>
+    <figure class="foreword reveal">
+      <blockquote><p>{E(C.FOREWORD)}</p></blockquote>
+      <figcaption><footer>{E(C.FOREWORD_SRC)}</footer></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section section--paper" aria-labelledby="why-title">
+  <div class="wrap">
+    <div class="section-head section-head--split reveal">
+      <p class="eyebrow"><span class="idx">04</span>הגישה שלנו</p>
+      <h2 id="why-title" class="section-title">ידע מעמיק. יחס אישי. <em>נחישות.</em></h2>
+      <p class="lead">גישה מקצועית המשלבת נחישות למען התוצאה המיטבית ללקוח, לצד רגישות ואחריות אישית לאורך כל הדרך.</p>
     </div>
     <div class="pillars">
       <div class="pillar reveal">{icon("book")}<h3>ידע שנכתב בספרים</h3><p>עו"ד נרקיס חיבר למעלה מעשרים ספרים מקצועיים בדיני ירושה, עזבון ומשפחה, ומרצה בפני קהלים מקצועיים.</p></div>
@@ -428,74 +498,53 @@ def build_home():
       <div class="pillar reveal">{icon("scale")}<h3>נחישות לצד רגישות</h3><p>פעולה נחושה למען התוצאה המיטבית ללקוח, ברגישות הנדרשת בעניינים משפחתיים.</p></div>
       <div class="pillar reveal">{icon("columns")}<h3>ייצוג בכלל הערכאות</h3><p>מהרשם לענייני ירושה ובית המשפט לענייני משפחה, ועד לבית המשפט העליון.</p></div>
     </div>
-  </div>
-</section>
-
-<section class="section section--paper" aria-labelledby="process-title">
-  <div class="wrap">
-    <div class="section-head reveal"><p class="eyebrow">איך זה עובד</p><h2 id="process-title" class="section-title">תהליך ברור, מהשיחה הראשונה.</h2></div>
-    <ol class="steps">
-      <li class="step reveal"><h3>שיחת היכרות</h3><p>שיחה ראשונית להבנת הצורך, הנסיבות והשאלות שמעסיקות אתכם.</p></li>
-      <li class="step reveal"><h3>בחינה מעמיקה</h3><p>בחינת המסמכים, העובדות והדין החל על העניין.</p></li>
-      <li class="step reveal"><h3>דרך פעולה</h3><p>הצגת האפשרויות העומדות בפניכם וגיבוש דרך פעולה מותאמת.</p></li>
-      <li class="step reveal"><h3>ליווי עד הסוף</h3><p>ליווי אישי בכל שלב, עד להשלמת ההליך.</p></li>
+    <div class="subhead reveal"><h3 id="process-title">תהליך ברור, מהשיחה הראשונה.</h3></div>
+    <ol class="steps" aria-labelledby="process-title">
+      <li class="step reveal"><h4 class="step-t">שיחת היכרות</h4><p>שיחה ראשונית להבנת הצורך, הנסיבות והשאלות שמעסיקות אתכם.</p></li>
+      <li class="step reveal"><h4 class="step-t">בחינה מעמיקה</h4><p>בחינת המסמכים, העובדות והדין החל על העניין.</p></li>
+      <li class="step reveal"><h4 class="step-t">דרך פעולה</h4><p>הצגת האפשרויות העומדות בפניכם וגיבוש דרך פעולה מותאמת.</p></li>
+      <li class="step reveal"><h4 class="step-t">ליווי עד הסוף</h4><p>ליווי אישי בכל שלב, עד להשלמת ההליך.</p></li>
     </ol>
-  </div>
-</section>
-
-<section class="section on-ink" aria-labelledby="books-title">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <p class="eyebrow">ספרים</p>
-      <h2 id="books-title" class="section-title">ספרייה מקצועית שלמה, פרי עטו של עו"ד נרקיס.</h2>
-      <p class="lead">ספרים בדיני ירושה, צוואות, עזבונות ומשפחה – המשמשים עורכי דין ומשפטנים, ובראשם "הפרשנות לחוק הירושה ודיני עזבונות".</p>
-    </div>
-    <div class="shelf">{books}</div>
-    <figure class="foreword reveal">
-      <blockquote><p>{E(C.FOREWORD)}</p></blockquote>
-      <figcaption><footer>{E(C.FOREWORD_SRC)}</footer></figcaption>
-    </figure>
-    <p style="margin-top:2.5rem"><a class="link-arrow" href="books.html">לרשימת הספרים המלאה{icon("arrow")}</a></p>
   </div>
 </section>
 
 <section class="section section--ivory" aria-labelledby="kn-title">
   <div class="wrap">
-    <div class="section-head reveal">
-      <p class="eyebrow">מרכז הידע</p>
-      <h2 id="kn-title" class="section-title">מאמרים אחרונים</h2>
+    <div class="section-head section-head--split reveal">
+      <p class="eyebrow"><span class="idx">05</span>מרכז הידע</p>
+      <h2 id="kn-title" class="section-title">מאמרים <em>אחרונים</em></h2>
       <p class="lead">למעלה מ-180 מאמרים מקצועיים בדיני ירושה, צוואות, עזבונות ומשפחה – פרי כתיבתו של עו"ד נרקיס.</p>
     </div>
     <div class="cards">{latest}</div>
-    <p style="margin-top:2.5rem"><a class="link-arrow" href="articles/">לכל המאמרים{icon("arrow")}</a></p>
+    <p style="margin-top:2.75rem"><a class="link-arrow" href="articles/">לכל המאמרים{icon("arrow")}</a></p>
   </div>
 </section>
 
 <section class="section section--paper" aria-labelledby="faq-title">
-  <div class="wrap content-grid">
-    <div>
-      <div class="section-head reveal"><p class="eyebrow">שאלות ותשובות</p><h2 id="faq-title" class="section-title">שאלות שחוזרות על עצמן</h2></div>
-      <div class="faq reveal">{faq}</div>
-      <p style="margin-top:2rem"><a class="link-arrow" href="faq.html">לכל השאלות והתשובות{icon("arrow")}</a></p>
+  <div class="wrap faq-layout">
+    <div class="section-head reveal">
+      <p class="eyebrow"><span class="idx">06</span>שאלות ותשובות</p>
+      <h2 id="faq-title" class="section-title">שאלות <em>שחוזרות על עצמן</em></h2>
+      <p><a class="link-arrow" href="faq.html">לכל השאלות והתשובות{icon("arrow")}</a></p>
     </div>
-    <aside class="aside" aria-label="יצירת קשר">{aside_contact(p)}</aside>
+    <div class="faq reveal">{faq}</div>
   </div>
 </section>
 
-<section class="section section--sand" aria-labelledby="cf-title">
-  <div class="wrap contact-grid">
+<section class="section section--ivory" aria-labelledby="contact-title">
+  <div class="wrap contact-home">
     <div class="reveal">
-      <p class="eyebrow">צור קשר</p>
-      <h2 class="section-title">נשמח לשמוע מכם.</h2>
+      <p class="eyebrow"><span class="idx">07</span>צור קשר</p>
+      <h2 id="contact-title" class="section-title">נשמח <em>לשמוע מכם.</em></h2>
       <p class="lead">השאירו פרטים ונחזור אליכם בהקדם, או פנו אלינו ישירות.</p>
       {contact_details(p)}
     </div>
-    <div class="reveal">{contact_form(p, "cf")}</div>
+    <div class="reveal">{contact_form(p, "cf", "השארת פרטים", "h3")}</div>
   </div>
 </section>
 '''
     page('index.html', '', 'משרד עורכי הדין נרקיס, מרקוס ברמת גן – עו"ד ונוטריון שלומי נרקיס. עריכת צוואות, התנגדות לצוואה, צו ירושה, ניהול עזבונות, ייפוי כוח מתמשך, דיני משפחה ושירותי נוטריון.',
-         body, active='index.html', extra_head=jsonld_org(''))
+         body, active='index.html', extra_head=jsonld_org('') + '\n' + intro_js, pre_body=intro)
 
 
 def contact_details(p):
@@ -546,18 +595,12 @@ def build_areas():
     </div>
     <aside class="aside" aria-label="מידע נוסף">{aside_contact(p)}{area_nav(p, a["slug"])}</aside>
   </div>
-</section>
-{cta_band(p)}'''
+</section>'''
         page(a['slug'] + '.html', a['title'], a['short'], body, active='practice.html')
 
     # overview
-    cards = ''
-    for i, a in enumerate(C.AREAS, 1):
-        href = a.get('href', a['slug'] + '.html')
-        cards += f'''<a class="area reveal" href="{href}"><h2>{E(a["title"])}</h2><p>{E(a["short"])}</p><span class="link-arrow" aria-hidden="true">למידע נוסף{icon("arrow")}</span></a>'''
     body = page_hero(p, [('תחומי עיסוק', None)], 'תחומי עיסוק', 'דיני ירושה, צוואות ועזבונות, דיני משפחה ושירותי נוטריון – ליווי משפטי אישי, מתכנון העתיד ועד ההכרעה.', 'המשרד') + f'''
-<section class="section section--ivory"><div class="wrap"><div class="areas">{cards}</div></div></section>
-{cta_band(p)}'''
+<section class="section section--ivory"><div class="wrap">{area_rows(p, "h2")}</div></section>'''
     page('practice.html', 'תחומי עיסוק', 'תחומי העיסוק של משרד עורכי הדין נרקיס, מרקוס: עריכת צוואות, צו ירושה וצו קיום צוואה, התנגדות לצוואה, הגנה על צוואה, ניהול עזבונות, גישור, ייפוי כוח מתמשך, דיני משפחה ונוטריון.',
          body, active='practice.html')
 
@@ -588,8 +631,7 @@ def build_notary():
     </div>
     <aside class="aside" aria-label="מידע נוסף">{aside_contact(p, "שירותי נוטריון במשרד")}{area_nav(p, "notary")}</aside>
   </div>
-</section>
-{cta_band(p)}'''
+</section>'''
     page('notary.html', 'שירותי נוטריון ברמת גן', 'שירותי נוטריון ברמת גן – עו"ד ונוטריון שלומי נרקיס: צוואה נוטריונית, אישור הסכם ממון, אישור ייפוי כוח, אימות חתימה ותרגום נוטריוני.',
          body, active='notary.html')
 
@@ -605,9 +647,9 @@ def build_about():
     body = page_hero(p, [('המשרד ועורכי הדין', None)], 'שילוב של ידע, ניסיון ויחס אישי',
                      'משרד עורכי הדין נרקיס, מרקוס מעניק שירות משפטי אישי ודיסקרטי בדיני ירושה, צוואות ועזבונות ובדיני משפחה, ושירותי נוטריון.', 'המשרד') + f'''
 <section class="section section--paper">
-  <div class="wrap statement">
-    <div class="reveal">
-      <figure class="portrait" style="width:min(100%,400px)">
+  <div class="wrap about-split">
+    <div class="reveal about-photo">
+      <figure class="portrait">
         <div class="portrait-frame"><picture>
           <source type="image/webp" srcset="assets/img/shlomi-narkis-640.webp 640w, assets/img/shlomi-narkis-1000.webp 1000w" sizes="400px">
           <img src="assets/img/shlomi-narkis-640.jpg" width="640" height="800" alt="עו&quot;ד שלומי נרקיס" loading="lazy"></picture></div>
@@ -639,8 +681,7 @@ def build_about():
     </div>
     <aside class="aside" aria-label="קישורים">{aside_contact(p)}</aside>
   </div>
-</section>
-{cta_band(p)}'''
+</section>'''
     page('about.html', 'המשרד ועורכי הדין', 'משרד עורכי הדין נרקיס, מרקוס – עו"ד ונוטריון שלומי נרקיס ועו"ד איריס מרקוס. ייצוג בכלל הערכאות בדיני ירושה, צוואות, עזבונות ומשפחה.',
          body, active='about.html')
 
@@ -854,13 +895,13 @@ def build_contact():
       </div>
       <div class="map-art" aria-hidden="true">
         <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
-          <defs><pattern id="g" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0v24" fill="none" stroke="rgba(31,74,58,.08)"/></pattern></defs>
+          <defs><pattern id="g" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0v24" fill="none" stroke="rgba(243,239,231,.06)"/></pattern></defs>
           <rect width="400" height="300" fill="url(#g)"/>
-          <path d="M-10 210 C 90 180, 170 200, 230 150 S 360 80, 420 70" stroke="rgba(31,74,58,.35)" stroke-width="10" fill="none"/>
-          <path d="M60 -10 L 140 310" stroke="rgba(31,74,58,.14)" stroke-width="5"/>
-          <path d="M300 -10 L 250 310" stroke="rgba(31,74,58,.14)" stroke-width="5"/>
-          <circle cx="232" cy="150" r="34" fill="rgba(31,74,58,.12)"/><circle cx="232" cy="150" r="9" fill="#1F4A3A"/>
-          <text x="232" y="112" text-anchor="middle" fill="#1F4A3A" font-family="IBM Plex Sans Hebrew, Arial" font-size="15">דרך בן גוריון 34</text>
+          <path d="M-10 210 C 90 180, 170 200, 230 150 S 360 80, 420 70" stroke="rgba(201,164,106,.55)" stroke-width="10" fill="none"/>
+          <path d="M60 -10 L 140 310" stroke="rgba(243,239,231,.12)" stroke-width="5"/>
+          <path d="M300 -10 L 250 310" stroke="rgba(243,239,231,.12)" stroke-width="5"/>
+          <circle cx="232" cy="150" r="34" fill="rgba(201,164,106,.14)"/><circle cx="232" cy="150" r="9" fill="#C9A46A"/>
+          <text x="232" y="112" text-anchor="middle" fill="#F3EFE7" font-family="Heebo, Arial" font-size="15" font-weight="500">דרך בן גוריון 34</text>
         </svg>
       </div>
     </div>
@@ -958,9 +999,8 @@ def build_sitemap_and_misc():
 
 def write_static():
     # favicon
-    fav = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#0B1220"/>'
-           '<rect x="5" y="5" width="54" height="54" fill="none" stroke="#C9A96E" stroke-width="2"/>'
-           '<text x="32" y="43" text-anchor="middle" font-family="Georgia, serif" font-size="30" fill="#E2C99A">נ</text></svg>')
+    fav = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0E0F11"/>'
+           '<text x="32" y="45" text-anchor="middle" font-family="Frank Ruhl Libre, Georgia, serif" font-size="36" font-weight="400" fill="#C9A46A">נ</text></svg>')
     open(os.path.join(OUT, 'assets/img/favicon.svg'), 'w', encoding='utf-8').write(fav)
     # robots + sitemap.xml
     open(os.path.join(OUT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {C.BASE_URL}/sitemap.xml\n')

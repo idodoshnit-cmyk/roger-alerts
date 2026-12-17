@@ -14,12 +14,6 @@
     TOGGLES.forEach(function (k) { doc.classList.toggle('a11y-' + k, !!prefs[k]); });
     doc.classList.remove('a11y-fs-1', 'a11y-fs-2', 'a11y-fs-3');
     if (prefs.fs) doc.classList.add('a11y-fs-' + prefs.fs);
-    updateCompact();
-  }
-  /* Drawer navigation below 1180px, scaled by the chosen text size (root font-size does not move media queries) */
-  var FS_SCALE = [1, 1.125, 1.25, 1.4375];
-  function updateCompact() {
-    doc.classList.toggle('nav-compact', window.innerWidth <= 1180 * (FS_SCALE[prefs.fs || 0] || 1));
   }
   function savePrefs() { try { localStorage.setItem(A11Y_KEY, JSON.stringify(prefs)); } catch (e) {} }
   applyPrefs();
@@ -27,43 +21,141 @@
   function ready(fn) { if (document.readyState !== 'loading') fn(); else document.addEventListener('DOMContentLoaded', fn); }
 
   ready(function () {
-    /* ---------- Header state ---------- */
-    var header = document.querySelector('.site-header');
-    var onScroll = function () { if (header) header.classList.toggle('is-scrolled', window.scrollY > 8); };
-    onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function motionOff() { return reduce || doc.classList.contains('a11y-nomotion'); }
 
-    /* ---------- Mobile navigation ---------- */
-    var toggle = document.querySelector('.menu-toggle');
-    var nav = document.getElementById('site-nav');
-    var backdrop = document.querySelector('.nav-backdrop');
-    function setNav(open, returnFocus) {
-      if (!toggle || !nav) return;
-      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      toggle.setAttribute('aria-label', open ? 'סגירת תפריט הניווט' : 'פתיחת תפריט הניווט');
-      nav.classList.toggle('is-open', open);
-      if (backdrop) backdrop.classList.toggle('is-open', open);
-      document.body.classList.toggle('nav-open', open);
-      if (open) { var first = nav.querySelector('a'); if (first) first.focus(); }
-      else if (returnFocus) toggle.focus();
+    /* ---------- Header state, reading progress, quick bar ---------- */
+    var header = document.querySelector('.site-header');
+    var hero = document.querySelector('.hero, .page-hero');
+    var progress = document.querySelector('.progress');
+    var quickbar = document.querySelector('.quickbar');
+    var ticking = false;
+    function onScroll() {
+      ticking = false;
+      var y = window.scrollY || window.pageYOffset;
+      if (header) {
+        var heroEnd = hero ? hero.offsetTop + hero.offsetHeight - header.offsetHeight : 0;
+        var past = !hero || y >= heroEnd;
+        header.classList.toggle('is-light', past);
+        header.classList.toggle('is-dark', !past && y > 10);
+      }
+      if (progress) {
+        var max = document.documentElement.scrollHeight - window.innerHeight;
+        progress.style.setProperty('--p', max > 0 ? Math.min(1, y / max).toFixed(4) : 0);
+      }
+      if (quickbar) quickbar.classList.toggle('is-shown', y > window.innerHeight * 0.6);
     }
-    if (toggle && nav) {
-      toggle.addEventListener('click', function () { setNav(toggle.getAttribute('aria-expanded') !== 'true'); });
-      if (backdrop) backdrop.addEventListener('click', function () { setNav(false, true); });
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') setNav(false, true);
+    function requestScroll() { if (!ticking) { ticking = true; window.requestAnimationFrame(onScroll); } }
+    onScroll();
+    window.addEventListener('scroll', requestScroll, { passive: true });
+    window.addEventListener('resize', requestScroll);
+
+    /* ---------- Full-screen menu (modal dialog) ---------- */
+    var menu = document.getElementById('site-menu');
+    var opener = document.querySelector('.site-header .menu-btn');
+    var closer = menu ? menu.querySelector('.menu-close') : null;
+    var closeTimer;
+    function focusables() {
+      return Array.prototype.filter.call(menu.querySelectorAll('a[href],button:not([disabled])'), function (el) { return el.offsetParent !== null; });
+    }
+    function setBackgroundInert(on) {
+      Array.prototype.forEach.call(document.body.children, function (el) {
+        if (el === menu || el.tagName === 'SCRIPT') return;
+        if (on) { el.setAttribute('inert', ''); } else { el.removeAttribute('inert'); }
       });
-      nav.addEventListener('keydown', function (e) {
-        if (e.key !== 'Tab' || toggle.getAttribute('aria-expanded') !== 'true') return;
-        var items = nav.querySelectorAll('a,button');
+    }
+    function setMenu(open, returnFocus) {
+      if (!menu || !opener) return;
+      clearTimeout(closeTimer);
+      opener.setAttribute('aria-expanded', open ? 'true' : 'false');
+      document.body.classList.toggle('menu-open', open);
+      setBackgroundInert(open);
+      if (open) {
+        menu.hidden = false;
+        void menu.offsetWidth; // let the closed clip-path paint before opening
+        menu.classList.add('is-open');
+        var current = menu.querySelector('.menu-nav [aria-current]') || menu.querySelector('.menu-nav a');
+        if (current) current.focus({ preventScroll: true });
+      } else {
+        menu.classList.remove('is-open');
+        if (motionOff()) menu.hidden = true;
+        else closeTimer = setTimeout(function () { menu.hidden = true; }, 850);
+        if (returnFocus) opener.focus({ preventScroll: true });
+      }
+    }
+    if (menu && opener) {
+      opener.addEventListener('click', function () { setMenu(true); });
+      if (closer) closer.addEventListener('click', function () { setMenu(false, true); });
+      menu.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') { e.preventDefault(); setMenu(false, true); return; }
+        if (e.key !== 'Tab') return;
+        var items = focusables(); if (!items.length) return;
         var first = items[0], last = items[items.length - 1];
-        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); toggle.focus(); }
-        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); toggle.focus(); }
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
       });
-      window.addEventListener('resize', function () { updateCompact(); if (!doc.classList.contains('nav-compact')) setNav(false); });
+      /* Same-page links (e.g. "#areas") close the menu before scrolling */
+      menu.addEventListener('click', function (e) {
+        var a = e.target.closest('a[href*="#"]');
+        if (a && a.pathname === location.pathname) setMenu(false);
+      });
     }
+
+    /* ---------- Intro overlay (home, once per visit) ---------- */
+    var intro = document.querySelector('.intro');
+    if (intro) {
+      if (doc.classList.contains('has-intro')) setTimeout(function () { intro.remove(); }, 2700);
+      else intro.remove();
+    }
+
+    /* ---------- Books strip: drag, buttons, progress ---------- */
+    document.querySelectorAll('[data-strip]').forEach(function (strip) {
+      var ui = strip.nextElementSibling && strip.nextElementSibling.querySelector('.strip-ui');
+      var bar = ui ? ui.querySelector('.strip-bar') : null;
+      var prev = ui ? ui.querySelector('[data-strip-prev]') : null;
+      var next = ui ? ui.querySelector('[data-strip-next]') : null;
+      var rtl = getComputedStyle(strip).direction === 'rtl';
+      function pos() { return Math.abs(strip.scrollLeft); }
+      function maxPos() { return Math.max(0, strip.scrollWidth - strip.clientWidth); }
+      function update() {
+        var m = maxPos(), p = pos();
+        var view = strip.scrollWidth ? strip.clientWidth / strip.scrollWidth : 1;
+        if (bar) bar.style.setProperty('--p', m > 0 ? (view + (1 - view) * (p / m)).toFixed(4) : 1);
+        if (prev) prev.disabled = p <= 2;
+        if (next) next.disabled = p >= m - 2;
+      }
+      function step(dir) {
+        var card = strip.querySelector('.book');
+        var gap = parseFloat(getComputedStyle(strip).columnGap) || 0;
+        var w = card ? card.getBoundingClientRect().width + gap : strip.clientWidth * 0.8;
+        var by = Math.max(w, Math.floor(strip.clientWidth / w) * w) * dir;
+        strip.scrollBy({ left: rtl ? -by : by, behavior: motionOff() ? 'auto' : 'smooth' });
+      }
+      if (prev) prev.addEventListener('click', function () { step(-1); });
+      if (next) next.addEventListener('click', function () { step(1); });
+      strip.addEventListener('scroll', function () { window.requestAnimationFrame(update); }, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+      /* Mouse drag (touch and trackpads scroll natively) */
+      var down = false, moved = false, startX = 0, startLeft = 0;
+      strip.addEventListener('pointerdown', function (e) {
+        if (e.pointerType !== 'mouse' || e.button !== 0) return;
+        down = true; moved = false; startX = e.clientX; startLeft = strip.scrollLeft;
+      });
+      window.addEventListener('pointermove', function (e) {
+        if (!down) return;
+        var dx = e.clientX - startX;
+        if (!moved && Math.abs(dx) > 6) { moved = true; strip.classList.add('is-dragging'); }
+        if (moved) { e.preventDefault(); strip.scrollLeft = startLeft - dx; }
+      });
+      window.addEventListener('pointerup', function () {
+        if (!down) return; down = false;
+        if (moved) setTimeout(function () { strip.classList.remove('is-dragging'); }, 0);
+      });
+      strip.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); } }, true);
+    });
 
     /* ---------- Reveal on scroll ---------- */
-    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var reveals = document.querySelectorAll('.reveal');
     if (!reduce && 'IntersectionObserver' in window) {
       var io = new IntersectionObserver(function (entries) {
