@@ -722,6 +722,11 @@ html.a11y-nomotion .seal{transform:none!important}
   .intro{display:none!important}
 }
 
+/* ---------- Without JavaScript: menu through :target ---------- */
+html:not(.js) .site-menu:target{display:block;clip-path:inset(0 0 0 0);animation:menuReveal .85s var(--ease-io) both}
+html:not(.js) .site-menu:target .menu-nav .mt,html:not(.js) .site-menu:target .menu-nav .mi{animation:menuIn 1s var(--ease) both;animation-delay:calc(.3s + var(--i,0) * .055s)}
+@keyframes menuReveal{from{clip-path:inset(0 0 100% 0)}}
+
 /* ---------- Print ---------- */
 @media print{
   .site-header,.site-menu,.site-footer,.quickbar,.a11y-toggle,.a11y-panel,.aside,.article-tools,.skip-link,.cta-band,.page-hero .breadcrumbs,.progress,.intro,.seal{display:none!important}

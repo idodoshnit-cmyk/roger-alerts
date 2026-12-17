@@ -114,7 +114,7 @@ def header(p, active):
     <div class="header-end">
       <a class="pill pill--tel" href="tel:{C.PHONE_INTL}" aria-label="חיוג למשרד {C.PHONE}">{icon("phone")}<span dir="ltr">{C.PHONE}</span></a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu"><span class="menu-btn-label">תפריט</span><span class="menu-btn-icon" aria-hidden="true"><i></i><i></i></span></button>
-      <a class="menu-btn menu-nojs" href="#f-site"><span class="menu-btn-label">תפריט</span><span class="menu-btn-icon" aria-hidden="true"><i></i><i></i></span></a>
+      <a class="menu-btn menu-nojs" href="#site-menu"><span class="menu-btn-label">תפריט</span><span class="menu-btn-icon" aria-hidden="true"><i></i><i></i></span></a>
     </div>
   </div>
 </header>
@@ -122,6 +122,7 @@ def header(p, active):
   <div class="menu-top">
     {brand(p)}
     <button class="menu-btn menu-close" type="button"><span class="menu-btn-label">סגירה</span><span class="menu-btn-icon" aria-hidden="true"><i></i><i></i></span><span class="visually-hidden"> של התפריט</span></button>
+    <a class="menu-btn menu-close menu-nojs" href="#main"><span class="menu-btn-label">סגירה</span><span class="menu-btn-icon" aria-hidden="true"><i></i><i></i></span><span class="visually-hidden"> של התפריט</span></a>
   </div>
   <div class="menu-body">
     <nav class="menu-nav" aria-label="ניווט ראשי"><ol>{"".join(items)}</ol></nav>

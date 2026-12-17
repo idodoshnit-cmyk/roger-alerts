@@ -162,7 +162,7 @@ body.menu-open{overflow:hidden}
 
 /* ---------- Intro (home page, once per visit) ---------- */
 .intro{display:none}
-html.has-intro .intro{position:fixed;inset:0;z-index:300;display:grid;place-content:center;justify-items:center;gap:1.1rem;background:var(--ink);color:var(--on-ink);pointer-events:none;
+html.has-intro .intro,html:not(.js) .intro{position:fixed;inset:0;z-index:300;display:grid;place-content:center;justify-items:center;gap:1.1rem;background:var(--ink);color:var(--on-ink);pointer-events:none;
   animation:introOut 1s var(--ease-io) 1.35s both}
 .intro-name{overflow:hidden;font-weight:800;font-size:clamp(2.8rem,8vw,7rem);letter-spacing:-.045em;line-height:1.08;padding-bottom:.04em}
 .intro-name span{display:block;animation:lineUp 1.1s var(--ease) .1s both}
@@ -200,11 +200,11 @@ html.has-intro .intro{position:fixed;inset:0;z-index:300;display:grid;place-cont
 @keyframes scrollCue{0%{transform:translateY(-100%)}60%,100%{transform:translateY(100%)}}
 @keyframes clipUp{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
 @keyframes kenburns{from{transform:scale(1.14)}}
-html.has-intro .hero h1 .ln>span{animation-delay:calc(1.75s + var(--i,0) * .12s)}
-html.has-intro .hero-kicker{animation-delay:2.05s}
-html.has-intro .hero-sub{animation-delay:2.2s}
-html.has-intro .hero-actions{animation-delay:2.35s}
-html.has-intro .hero-photo,html.has-intro .hero-photo img{animation-delay:1.55s}
+html.has-intro .hero h1 .ln>span,html:not(.js) .hero h1 .ln>span{animation-delay:calc(1.75s + var(--i,0) * .12s)}
+html.has-intro .hero-kicker,html:not(.js) .hero-kicker{animation-delay:2.05s}
+html.has-intro .hero-sub,html:not(.js) .hero-sub{animation-delay:2.2s}
+html.has-intro .hero-actions,html:not(.js) .hero-actions{animation-delay:2.35s}
+html.has-intro .hero-photo,html.has-intro .hero-photo img,html:not(.js) .hero-photo,html:not(.js) .hero-photo img{animation-delay:1.55s}
 @media (max-width:900px){
   .hero{grid-template-columns:1fr;min-height:0}
   .hero-text{min-height:86vh;min-height:86svh;padding-inline:var(--gutter);padding-bottom:2.75rem}
@@ -699,6 +699,43 @@ html.a11y-nomotion .portrait-frame img{transform:none!important}
   .js .reveal .portrait-frame img{transform:none}
   .intro{display:none!important}
 }
+
+/* ---------- Without JavaScript ----------
+   Some viewers open the file with scripts switched off (WhatsApp and Mail previews on iPhone, for example).
+   Everything below recreates the motion and the menu in CSS alone; with JavaScript the rules above take over. */
+html:not(.js) .a11y-toggle,html:not(.js) .filters .chips{display:none}
+/* Full-screen menu through :target – the header link points to #site-menu, the close link leaves it */
+html:not(.js) .site-menu:target{display:block;clip-path:inset(0 0 0 0);animation:menuReveal .85s var(--ease-io) both}
+html:not(.js) .site-menu:target .menu-nav .mt,html:not(.js) .site-menu:target .menu-nav .mi{animation:menuIn 1s var(--ease) both;animation-delay:calc(.3s + var(--i,0) * .055s)}
+html:not(.js) .site-menu:target .menu-side{animation:fadeUp 1s var(--ease) .65s both}
+@keyframes menuReveal{from{clip-path:inset(0 0 100% 0)}}
+/* Header: without scroll-driven animations keep a dark bar so it stays readable over light sections */
+html:not(.js) .site-header{background:rgba(14,15,17,.86);-webkit-backdrop-filter:saturate(1.3) blur(14px);backdrop-filter:saturate(1.3) blur(14px)}
+@supports (animation-timeline:scroll()){
+  html:not(.js) .site-header{animation:njHeader linear both;animation-timeline:scroll(root);animation-range:0 90px}
+  html:not(.js) .progress span{animation:njProgress linear both;animation-timeline:scroll(root)}
+}
+@keyframes njHeader{from{background-color:rgba(14,15,17,0);-webkit-backdrop-filter:none;backdrop-filter:none}}
+@keyframes njProgress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+/* Reveal on scroll, driven by the scroll position itself */
+@supports (animation-timeline:view()) and (animation-range:entry 0% entry 100%){
+  @media (prefers-reduced-motion:no-preference){
+    html:not(.js) .reveal{animation:njUp linear both;animation-timeline:view();animation-range:entry 0px entry 260px}
+    html:not(.js) .reveal.statement-text,html:not(.js) .reveal.portrait{animation:none}
+    html:not(.js) .statement-text{view-timeline:--stmt block}
+    html:not(.js) .statement-text .w{animation:njWord linear both;animation-timeline:--stmt;animation-range:entry calc(30px + var(--i,0) * 16px) entry calc(190px + var(--i,0) * 16px)}
+    html:not(.js) .reveal .portrait-frame{animation:clipUp linear both;animation-timeline:view();animation-range:entry 0% entry 80%}
+    html:not(.js) .area,html:not(.js) .card,html:not(.js) .shelf:not(.shelf--strip) .book,html:not(.js) .shelf--strip{animation:njUp linear both;animation-timeline:view();animation-range:entry 0px entry 200px}
+    html:not(.js) .footer-word{animation:njWordmark linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
+    html:not(.js) .section--books{timeline-scope:--strip}
+    html:not(.js) .shelf--strip{scroll-timeline:--strip inline}
+    html:not(.js) .strip-bar span{animation:njStrip linear both;animation-timeline:--strip}
+  }
+}
+@keyframes njUp{from{opacity:0;transform:translateY(42px)}}
+@keyframes njWord{from{opacity:0;transform:translateY(.5em)}}
+@keyframes njWordmark{from{opacity:0;transform:translateY(35%)}}
+@keyframes njStrip{from{transform:scaleX(.2)}to{transform:scaleX(1)}}
 
 /* ---------- Print ---------- */
 @media print{
