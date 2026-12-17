@@ -1,8 +1,9 @@
 date,family,num,bot,side,ticker,entry_time,entry,stop,target,vanished,first_logged_et,first_status,real_entry,real_ret_abs,real_exit_abs,known_time,real_entry_k,real_ret_abs_k,real_exit_abs_k,live_univ,live_at_log,cap_taken_first,real_ret_abs_k_v2,real_exit_abs_k_v2,exit_v2_path
 2026-12-17,candle,193,193 C_TWEEZER,L,BW,09:55,4.28,4.215,4.41,1,10:02:40,TAKEN,4.289999961853027,,open,10:03,4.32,,open,1,1.0,1.0,,open,eod
-2026-12-17,batch,269,269 M2_VWAP_HAMMER_VOL,L,BW,10:05,4.29,4.21,4.45,1,10:12:40,TAKEN,4.320000171661377,,open,10:13,4.2301,,open,1,1.0,1.0,,open,eod
-2026-12-17,batch,287,287 D_VOLRANK1_GREEN_TOP,L,BW,10:05,4.29,4.21,4.53,1,10:12:40,TAKEN,4.320000171661377,,open,10:13,4.2301,,open,1,1.0,1.0,,open,eod
-2026-12-17,batch,306,306 D_VOLRANK_HAMMER_LOD,L,BW,10:05,4.29,4.21,4.53,1,10:12:40,TAKEN,4.320000171661377,,open,10:13,4.2301,,open,1,1.0,1.0,,open,eod
-2026-12-17,batch,321,321 E_VOTE5,L,BW,10:05,4.29,4.21,4.49,1,10:12:40,TAKEN,4.320000171661377,,open,10:13,4.2301,,open,1,1.0,1.0,,open,eod
+2026-12-17,batch,269,269 M2_VWAP_HAMMER_VOL,L,BW,10:05,4.29,4.21,4.45,1,10:12:40,TAKEN,4.320000171661377,,open,10:13,4.235,,open,1,1.0,1.0,,open,eod
+2026-12-17,batch,287,287 D_VOLRANK1_GREEN_TOP,L,BW,10:05,4.29,4.21,4.53,1,10:12:40,TAKEN,4.320000171661377,,open,10:13,4.235,,open,1,1.0,1.0,,open,eod
+2026-12-17,batch,306,306 D_VOLRANK_HAMMER_LOD,L,BW,10:05,4.29,4.21,4.53,1,10:12:40,TAKEN,4.320000171661377,,open,10:13,4.235,,open,1,1.0,1.0,,open,eod
+2026-12-17,batch,321,321 E_VOTE5,L,BW,10:05,4.29,4.21,4.49,1,10:12:40,TAKEN,4.320000171661377,,open,10:13,4.235,,open,1,1.0,1.0,,open,eod
 2026-12-17,batch,263,263 C_UPVOL_BURST,L,DNA,10:10,6.98,6.83,7.28,1,10:17:42,TAKEN,7.019999980926514,,open,10:18,6.97,,open,1,1.0,1.0,,open,eod
 2026-12-17,batch,386,386 H_VWAPRECL_M+BUYVOL+NEWS,L,ANVS,10:20,1.3283,1.19547,1.59396,1,10:27:42,TAKEN,1.315000057220459,,open,10:28,,,none,1,1.0,1.0,,none,
+2026-12-17,batch,432,432 S_SB_EXHAUSTION_HAMMER,L,MEI,10:30,7.104,6.95,7.412,1,10:37:45,TAKEN,,,none,10:38,,,none,1,1.0,1.0,,none,
