@@ -2194,3 +2194,129 @@ first_seen_utc,ticker,published_utc,publisher,title,uuid
 2026-12-17T13:00:02Z,YMAT,2026-11-09T12:00:00Z,GlobeNewswire,"J-Star Holding Co., Ltd. Highlights U.S. Operational Progress with Delegation Visit from Global Tier 1 Carbon Fiber Manufacturer",bcfdf2c0-d96b-3c0e-a692-73724d7a590e
 2026-12-17T13:00:02Z,YMAT,2026-11-04T14:45:00Z,GlobeNewswire,"J-Star Holding Co., Ltd. Provides Update on Capital Structure Authorization and Strategic Execution Timeline",b3334bc3-5ed3-3711-b540-d10050e5e8d4
 2026-12-17T13:00:02Z,YMAT,2026-11-02T22:30:00Z,GlobeNewswire,"J-Star Holding Co., Ltd. Receives Shareholder Approval for Capital Restructuring and Reinforces Strategic Focus on U.S. Growth",5c5fb048-fd04-32d7-92d5-2ffb5e420792
+2026-12-17T13:30:06Z,AMD,2026-12-17T13:02:59Z,MT Newswires,"Market Chatter: Nvidia's H200 Chips to Be Most Advanced Chips US Sells to China, Bessent Says",1c903436-50a0-340c-b00c-eb135a73b344
+2026-12-17T13:30:06Z,AMD,2026-12-17T12:03:16Z,TIKR,Intel Is Up 45% in 2026 but 62% Below Its June High. Time to Buy Before January’s Report?,422a729d-3175-3456-9114-3e253894e09e
+2026-12-17T13:30:06Z,ANVS,2026-12-17T12:00:00Z,GlobeNewswire,Annovis’ Buntanetap Slows Decline by 44% Over 2-3 Years Off Treatment in Parkinson's Patients with Alpha-Synuclein Pathology,b5634f8e-9ce0-33c4-8744-80567e940ea5
+2026-12-17T13:30:06Z,ANVS,2026-12-03T15:42:40Z,InvestorsHub,Annovis Bio Publishes Phase 3 Data Showing Cognitive Improvements With Buntanetap in Parkinson’s Patients With Amyloid Pathology,f63ec4f8-82af-3a45-9c21-87f1b95825d1
+2026-12-17T13:30:06Z,ANVS,2026-12-03T13:00:00Z,GlobeNewswire,Annovis Published Phase 3 Data Showing Buntanetap Improved Cognition in Parkinson’s Patients with Alzheimer’s Pathology,3972d080-c00b-3548-ba77-259c5ec9658b
+2026-12-17T13:30:06Z,ANVS,2026-12-01T13:00:00Z,GlobeNewswire,Annovis Announces Peer-Reviewed Publication Showing Combination of Buntanetap and Dulaglutide Restores Memory and Synaptic Function in Alzheimer’s Disease Model,f31c71ef-bb33-3526-8b67-3756e0fc6265
+2026-12-17T13:30:06Z,ANVS,2026-11-27T21:30:00Z,GlobeNewswire,Annovis Bio Receives NYSE Notice Regarding Continued Listing Standard,f2f04d21-d0bd-3f37-9b91-2bb50f30c72e
+2026-12-17T13:30:06Z,ANVS,2026-11-20T13:00:00Z,GlobeNewswire,"Annovis Secures FDA Agreement on Integrated Summary of Safety Plan, Combining Alzheimer’s and Parkinson’s Data Ahead of Buntanetap NDA",5ea01661-2cf3-38ea-a8cb-c775322a18b0
+2026-12-17T13:30:06Z,ANVS,2026-11-19T17:08:00Z,GlobeNewswire,PRISM MarketView Highlights Four Small Caps Working on Alzheimer’s Disease for National Alzheimer’s Disease Awareness Month,c7746e1c-e6ff-34ff-8d54-c681ccd016eb
+2026-12-17T13:30:06Z,ANVS,2026-11-17T13:00:00Z,GlobeNewswire,Annovis Receives Second Positive DSMB Recommendation for its Phase 3 DUET-AD Study,c08fe43a-18d8-37c1-a059-835b114238ef
+2026-12-17T13:30:06Z,ANVS,2026-11-13T13:00:00Z,GlobeNewswire,Annovis Provides Corporate Updates and Reports Third Quarter 2026 Financial Results,bf6b70c2-7e1d-3f1b-a512-a6368892684f
+2026-12-17T13:30:06Z,ANVS,2026-11-12T13:00:00Z,GlobeNewswire,Annovis Bio Granted U.S. Patent Covering New Crystalline Form of Buntanetap,9482cc92-9273-3ba0-ae49-3ec9fc17d4b1
+2026-12-17T13:30:06Z,ANVS,2026-11-09T12:00:00Z,GlobeNewswire,Annovis Announces Closing of $21.0 Million Public Offering with 24% Contribution from the Board Chairman,3224b3f4-f7ff-3b26-b15c-8df35894f81f
+2026-12-17T13:30:06Z,ANVS,2026-11-05T13:05:00Z,GlobeNewswire,Annovis Announces Pricing of $21.0 Million Public Offering,7441962b-031e-3a63-b841-2ff74528394d
+2026-12-17T13:30:06Z,ANVS,2026-11-05T12:45:39Z,MT Newswires,Top Premarket Decliners,c0dc91fc-a78a-3cb6-b091-f8ea32ad9abd
+2026-12-17T13:30:06Z,ANVS,2026-11-04T21:07:00Z,GlobeNewswire,Annovis Announces Launch of Proposed Public Offering,117de9dd-28ba-3c7e-ab77-cde4ec33e12c
+2026-12-17T13:30:06Z,ANVS,2026-10-30T21:00:00Z,GlobeNewswire,"Annovis Bio, Inc. Receives Continued Listing Standard Notice from the NYSE",ded3658b-7864-3687-bcd1-0fc1a2c4c859
+2026-12-17T13:30:06Z,ANVS,2026-10-29T12:00:00Z,GlobeNewswire,Annovis to Participate in U.S. Biotech Day 2026 and Pharma Partnering Summit 2026,f5be5999-a9a7-39de-889b-acb85767d720
+2026-12-17T13:30:06Z,ANVS,2026-10-22T12:00:00Z,GlobeNewswire,Annovis to Attend the CTAD 2026 with Three Presentations,0006f524-0d51-377e-aaf2-66173bc0e189
+2026-12-17T13:30:06Z,ANVS,2026-10-06T14:31:00Z,PR Newswire,Parkinson's Disease Market Poised for Expansion During the Forecast Period (2026-2036) Amid JUVMO Approval and Emerging Therapeutic Innovations | DelveInsight,b21495c8-3f4b-33ed-a817-00d2eff44fd6
+2026-12-17T13:30:06Z,ANVS,2026-09-23T12:00:00Z,GlobeNewswire,"Annovis Announces Partnership with Weave Bio, AI Regulatory Platform, in Preparation of NDA for Buntanetap in Alzheimer’s Disease",8e27f7a7-832d-3c55-882b-6a3bee174776
+2026-12-17T13:30:06Z,BE,2026-12-17T11:44:00Z,Barrons.com,How Anthropic Just Kickstarted Another AI Rally,b6936e2a-8b5e-3e88-b2fc-aca0af6d82de
+2026-12-17T13:30:06Z,BNAI,2026-12-17T12:38:00Z,PR Newswire,Brand Engagement Network Secures U.S. Patent for Technology Designed to Put Organizations in Control of Their Data in the AI Era,1a4141bd-2bd4-37fb-85b8-c90a0327fa6e
+2026-12-17T13:30:06Z,BNAI,2026-12-09T00:16:35Z,Simply Wall St.,Does Debt Funded AI Buildout Change The Bull Case For Oracle Stock (ORCL)?,67b3a2c7-b098-303d-9fa3-d3195236236d
+2026-12-17T13:30:06Z,BNAI,2026-12-08T01:12:23Z,MarketBeat,What Brand Engagement Network (BNAI) Said on Its Q3 Earnings Call,4e7283ed-be8f-3b1f-b8a6-269c4c50228b
+2026-12-17T13:30:06Z,BNAI,2026-12-07T23:20:15Z,GuruFocus.com,Brand Engagement Network Inc (BNAI) (Q3 2026) Earnings Call Highlights: Revenue Surges Tenfold ...,55f7b745-30ea-327a-b60e-fa41950a5d0a
+2026-12-17T13:30:06Z,BNAI,2026-12-07T13:30:00Z,Moby,"Brand Engagement Network, Inc. Q3 2026 Earnings Call Summary",4cb93ac4-2221-306a-8c06-0ea3d7fa5900
+2026-12-17T13:30:06Z,BNAI,2026-12-03T17:55:00Z,PR Newswire,"Brand Engagement Network to Host Earnings Conference Call on December 7, 2026",9ceefd30-27e6-3022-8713-0929e7d88dcd
+2026-12-17T13:30:06Z,BNAI,2026-12-02T13:02:06Z,Benzinga,Why Is Brand Engagement Stock Trading Higher On Wednesday?,6961c12e-a4a0-38d7-aa71-383dce6d2206
+2026-12-17T13:30:06Z,BNAI,2026-12-01T14:25:00Z,PR Newswire,Brand Engagement Network Increases Ownership in Accelevate Solutions to 20%,a8ad2f9a-1827-30f7-8567-880698c111a6
+2026-12-17T13:30:06Z,BNAI,2026-11-30T11:40:00Z,PR Newswire,Brand Engagement Network's Cataneo MYDAS Platform Now Available on Oracle Cloud Marketplace,3af30923-0da8-35e8-9482-9ebcf6d2b688
+2026-12-17T13:30:06Z,BNAI,2026-11-25T13:13:05Z,InvestorsHub,Brand Engagement Network Shares Surge 23.3% Following Strong Revenue Growth and Narrower Quarterly Loss,809774e3-cbc1-3d5d-853e-ccace550fa68
+2026-12-17T13:30:06Z,BNAI,2026-11-25T12:07:39Z,MT Newswires,Top Premarket Gainers,a84498dd-4d1b-3f50-980d-d9c7fe870bd4
+2026-12-17T13:30:06Z,BNAI,2026-11-23T11:35:00Z,PR Newswire,Brand Engagement Network Reports Third Quarter 2026 Results,e731c74f-bd40-3119-96fd-599cfc254d47
+2026-12-17T13:30:06Z,BNAI,2026-10-29T10:00:00Z,PR Newswire,Brand Engagement Network (NASDAQ: BNAI) Co-Founder and AI Pioneer Dr. Patrick Nunally Invited to Speak at the Vatican on AI and the Human Spirit,a3b48b6e-f04d-3577-ae27-9809ab0fb7f9
+2026-12-17T13:30:06Z,BNAI,2026-09-22T13:27:00Z,PR Newswire,Brand Engagement Network Secures $1.05 Million Private Placement at a Premium to Market,2993f51c-476e-37db-bf0c-fc9997f17ba2
+2026-12-17T13:30:06Z,BNAI,2026-09-18T14:58:00Z,PR Newswire,BEN Shareholder Skye Africa Intelligence Commissioned to Develop SafariOS Concierge in Tanzania,6011f29d-8efb-30d2-a54d-51c11e989c8c
+2026-12-17T13:30:06Z,CBRS,2026-12-17T12:51:25Z,Trefis,What Is Behind The Move In Cerebras Stock?,6072060d-9145-3dec-9306-83b822bef0cc
+2026-12-17T13:30:06Z,CLS,2026-12-17T13:08:40Z,TIKR,9 Big Funds Bought Celestica Last Quarter. It’s Down 44% Since. Time to Buy?,07430e20-e2f8-3e08-8451-832ab122e9d2
+2026-12-17T13:30:06Z,CRWV,2026-12-17T13:17:07Z,24/7 Wall St.,Hold CoreWeave Near $47: Why Monday’s 9.6M-Share Index Dump Matters Less Than Its $709M Loss,ba3f51d1-cc01-33b2-95f4-24a0ac0be522
+2026-12-17T13:30:06Z,EXK,2026-12-17T12:57:54Z,Trefis,Why Did First Majestic Stock Drop?,f7d0b5a4-c517-3822-a213-f73d702d54e3
+2026-12-17T13:30:06Z,IBRX,2026-12-16T07:09:19Z,Stocktwits,IBRX Bulls See Blockchain Trading As A Potential Game-Changer As Founder Patrick Soon-Shiong’s NantX Gets FINRA Approval,86efa9d2-372a-32aa-9a56-0180e1037b10
+2026-12-17T13:30:06Z,IBRX,2026-12-15T11:30:43Z,Stocktwits,ImmunityBio Faces Potential Setback In Germany As Health Agency Sees No Proof Of Added Benefit Of Anktiva Plus BCG Over Existing Treatments,695bc396-9f6d-3bd2-a6d9-514220f67570
+2026-12-17T13:30:06Z,IBRX,2026-12-09T15:30:09Z,Zacks,Why Is ImmunityBio (IBRX) Down 26.2% Since Last Earnings Report?,7b40d703-a2af-3cce-931a-bdc1c3195114
+2026-12-17T13:30:06Z,IBRX,2026-12-08T06:36:22Z,Stocktwits,IBRX Stock Rises Overnight: ImmunityBio Puts A Date On Share Cap Hike — Bladder Cancer Ad Catches Retail’s Eye,80bddff3-74f7-3abc-bc2d-963d0b1ecd05
+2026-12-17T13:30:06Z,IBRX,2026-12-01T17:50:00Z,Zacks,ImmunityBio Seeks FDA Nod for Expanded Use of Bladder Cancer Therapy,4d5b9d1c-abc0-345e-a7cc-dd91d1166d71
+2026-12-17T13:30:06Z,IBRX,2026-12-01T03:41:48Z,Stocktwits,SMMT Vs. MLTX Vs. IBRX: Which Biotech Stock Has The Biggest Upside As FDA Catalysts Approach?,54479ac4-e33b-366a-851b-ad00c71d0c93
+2026-12-17T13:30:06Z,IBRX,2026-11-30T15:53:39Z,Stocktwits,ImmunityBio Seeks FDA Nod To Expand Anktiva’s Use In Bladder Cancer — Founder Soon-Shiong Sees Potential New Standard Of Care,09bc757a-69b0-3f79-8dbe-339a8117f6e8
+2026-12-17T13:30:06Z,IBRX,2026-11-30T13:50:26Z,InvestorsHub,ImmunityBio Submits FDA Application for ANKTIVA as First-Line Treatment for Non-Muscle Invasive Bladder Cancer,229d0b4b-887d-3caa-b53f-926e093114c2
+2026-12-17T13:30:06Z,IBRX,2026-11-30T13:32:46Z,MT Newswires,ImmunityBio Files for Expanded Use of Anktiva Bladder Cancer Drug,ba0ebb2d-591b-3278-b5bc-7ce7f434413b
+2026-12-17T13:30:06Z,IBRX,2026-11-30T12:30:00Z,Business Wire,ImmunityBio Announces Submission of Supplemental BLA to FDA for ANKTIVA Plus BCG as First-Line Treatment for BCG-Naïve Non-Muscle Invasive Bladder Cancer,1d7cde9c-55ff-3a9c-8d4b-a1c1ca88098a
+2026-12-17T13:30:06Z,IBRX,2026-11-26T07:23:00Z,Stocktwits,IBRX Eyes Red Week As ImmunityBio Moves To Lift Share Cap To 2B — Retail Traders Split Over Repaying Debt With Stock,6d83691f-029c-33f5-b394-30813b4adb9d
+2026-12-17T13:30:06Z,IBRX,2026-11-26T05:19:46Z,Simply Wall St.,ImmunityBio (IBRX) Stock Could Stay Above Fair Value On Dilution Fears,ec372fed-3162-329b-ab77-de72a5dd7e6c
+2026-12-17T13:30:06Z,IBRX,2026-11-25T08:49:05Z,Stocktwits,"Nelson Peltz-Backed Janus Henderson Loads Up On ImmunityBio: IBRX Stake Worth More Than SLS, CAPR And IOVA Combined",8f6a69dc-2fef-3b3f-8e05-e09d8ab2c65f
+2026-12-17T13:30:06Z,IBRX,2026-11-24T04:33:48Z,Stocktwits,IBRX Eyes Worst Month Since 2024 As Oberland’s $400M Deal Stokes Retail Dilution Fears Before Anktiva’s FDA Filing,1466354d-401f-3b76-98b3-82225e6e25a1
+2026-12-17T13:30:06Z,IBRX,2026-11-21T15:01:50Z,Insider Monkey,"Does ImmunityBio, Inc. (IBRX) Have More Upside on Major ANKTIVA Milestones",bcbcab3a-daa6-3349-8a9e-f0589550f71e
+2026-12-17T13:30:06Z,IBRX,2026-11-19T13:30:00Z,Business Wire,ImmunityBio Named No. 2 Fastest-Growing Technology Company in North America on the 2026 Deloitte Technology Fast 500™,c7bd5205-b5aa-313e-8198-5dd856851ed0
+2026-12-17T13:30:06Z,IBRX,2026-11-19T03:22:08Z,Simply Wall St.,ImmunityBio (IBRX) Could Be 53% Undervalued As Anktiva Trial Results Lift FDA Hopes,16133e81-0850-35c5-b3a8-aaa434826f3c
+2026-12-17T13:30:06Z,IBRX,2026-11-17T06:38:36Z,Stocktwits,IBRX CEO Reveals Fresh Anktiva Data After Bladder Cancer Trial Win — Says FDA Filing Is Just Weeks Away,00d395c3-f495-3c04-976e-bcff5f1f5151
+2026-12-17T13:30:06Z,IBRX,2026-11-16T07:31:33Z,Stocktwits,"SLS, IBRX And IOVA Join Merck And Lilly On BlackRock’s Q3 Buy List — A Vanguard Unit Adds All Of Them Too",f46863d3-9a73-3d36-9539-01bb9c40a74f
+2026-12-17T13:30:06Z,IBRX,2026-11-13T17:28:27Z,Stocktwits,IBRX Stock In Focus As Institutional Investor Boosts Stake By Over 15% In Q3 — All Eyes On ImmunityBio’s London Conferences Next Week,f4bf0ca8-ba9f-377b-9e13-1c8d60f5434a
+2026-12-17T13:30:06Z,JBL,2026-12-17T13:13:22Z,Simply Wall St.,US Stock Market Today: S&P 500 Futures Climb On Tech Rally And Firm Yields,bc670736-cef4-39bd-b434-246190009774
+2026-12-17T13:30:06Z,JBL,2026-12-17T12:49:20Z,Trefis,Is It Too Late To Buy Jabil Stock?,4fc64a2c-111b-359d-ae70-37f5b072d7a2
+2026-12-17T13:30:06Z,LITE,2026-12-17T13:03:45Z,24/7 Wall St.,Amazon Picks STMicro to Supply Laser Chips for Its AI Data Centers,84177bdc-3da0-314b-b965-196199c80108
+2026-12-17T13:30:06Z,MRVL,2026-12-17T12:52:10Z,24/7 Wall St.,"SpaceX Wants Its Own AI Chip, and Broadcom Stock Could Be the Winner",a18db8e1-aa9b-389b-bb1a-efea827291c2
+2026-12-17T13:30:06Z,MRVL,2026-12-17T11:52:00Z,Barrons.com,"Micron, Nvidia, Lennar, and More Stocks That Explain Today’s Market",3c664bdc-c722-34c8-8b0b-8dc8e1a722ef
+2026-12-17T13:30:06Z,MU,2026-12-17T13:14:37Z,Investor's Business Daily,Stock Market Today: Dow Rallies Ahead Of Lutnick Testimony; Micron Jumps With Earnings On Tap (Live Coverage),42b5844c-8c09-33c6-9ecc-52d91fe158f8
+2026-12-17T13:30:06Z,MU,2026-12-17T13:13:11Z,Investing.com,"Premarket movers: CarMax jumps; Lennar, MillerKnoll fall",f6fb9081-aaad-3cf9-a710-c541c9dd53b0
+2026-12-17T13:30:06Z,MU,2026-12-17T13:09:57Z,MT Newswires,"Exchange-Traded Funds, Equity Futures Higher Pre-Bell Thursday as Technology Shares Rebound",10cc2e6f-b31c-39ff-b887-5552ec41bd01
+2026-12-17T13:30:06Z,MU,2026-12-17T13:00:00Z,Trefis,What Is Driving Everpure Stock Higher?,4cb94790-f9f8-357e-b729-51196a7797dd
+2026-12-17T13:30:06Z,MU,2026-12-17T12:59:37Z,MT Newswires,US Equity Futures Rise Pre-Bell as Tech Stocks Continue Rally,89f8a755-0935-3ffe-b73b-9de0ff654530
+2026-12-17T13:30:06Z,MU,2026-12-17T12:53:31Z,Trefis,What Sent Sandisk Stock Higher?,9220da12-7919-3d2f-bbd6-aabbd5f52ca1
+2026-12-17T13:30:06Z,MU,2026-12-17T12:46:00Z,Barrons.com,Nvidia and Anthropic: The Unlikely Dream Team Saving the Stock Market,137b32d8-d92f-3e76-9eeb-bbb8dd6506f7
+2026-12-17T13:30:06Z,MU,2026-12-17T11:52:00Z,Barrons.com,"Micron, Nvidia, Lennar, and More Stocks That Explain Today’s Market",3c664bdc-c722-34c8-8b0b-8dc8e1a722ef
+2026-12-17T13:30:06Z,MU,2026-12-17T11:44:00Z,Barrons.com,How Anthropic Just Kickstarted Another AI Rally,b6936e2a-8b5e-3e88-b2fc-aca0af6d82de
+2026-12-17T13:30:06Z,OCC,2026-12-17T13:00:00Z,PR Newswire,OPTICAL CABLE CORPORATION REPORTS FOURTH QUARTER AND FISCAL YEAR 2026 FINANCIAL RESULTS,896b933c-c8b0-336e-bd46-82a292f85e76
+2026-12-17T13:30:06Z,OCC,2026-12-15T21:15:00Z,PR Newswire,OPTICAL CABLE CORPORATION SCHEDULES CONFERENCE CALL TO DISCUSS FOURTH QUARTER AND FISCAL YEAR 2026 RESULTS,02dbeba7-fc59-36ff-b560-f56e0c79bf6e
+2026-12-17T13:30:06Z,OCC,2026-12-10T12:15:02Z,Zacks,Ciena (CIEN) Misses Q4 Earnings Estimates,4150280c-0b6c-3160-8813-c0b877f439cf
+2026-12-17T13:30:06Z,OCC,2026-11-24T00:02:46Z,Trefis,Why Motorola's Premium Over Cisco Is Harder To Justify,e68ecd5b-631c-34cd-a0e4-1107b0539b59
+2026-12-17T13:30:06Z,ON,2026-12-17T12:56:43Z,MT Newswires,Wells Fargo Adjusts Price Target on ON Semiconductor to $85 From $90,387b365b-7814-3ab7-ac9d-52d48ece099a
+2026-12-17T13:30:06Z,P,2026-12-17T13:00:00Z,Trefis,What Is Driving Everpure Stock Higher?,4cb94790-f9f8-357e-b729-51196a7797dd
+2026-12-17T13:30:06Z,PPCB,2026-12-15T15:30:20Z,Associated Press,BC-Most Active Stocks,e31a0abc-c300-3c23-adc2-ddef2c724c32
+2026-12-17T13:30:06Z,PPCB,2026-11-30T13:30:00Z,GlobeNewswire,Propanc Biopharma Advances PPC-001 Toward Phase 1b First-In-Human Study and Reports Fiscal Q1 2027 Results,dd29002b-1eee-3a50-9d66-aae46defca9d
+2026-12-17T13:30:06Z,PPCB,2026-11-02T13:30:00Z,GlobeNewswire,Propanc Biopharma Reports Preclinical Data with PRP & PRP plus TGF-β Inhibitor on TGF-β Pathway in Pancreatic Cancer,f0179445-473c-33ae-807f-8b4a9a2fb37a
+2026-12-17T13:30:06Z,PPCB,2026-10-30T12:30:00Z,GlobeNewswire,Propanc Biopharma Advances Bioanalytical & Immunogenicity Assay Development for Phase 1b First-In-Human Study in up to 50 Advanced Cancer Patients,1c00eff8-df4a-33fb-91e9-19dbacf51756
+2026-12-17T13:30:06Z,PPCB,2026-10-28T12:30:00Z,GlobeNewswire,Propanc Biopharma Advances Clinical Development Preparation for PRP Phase 1b First-In-Human Study in Up to 50 Advanced Cancer Patients,84ec0e19-a41e-3272-be32-24a87d05d1b5
+2026-12-17T13:30:06Z,PPCB,2026-10-26T12:30:00Z,GlobeNewswire,Propanc Biopharma Publishes New Data: PRP Reprograms Chemotherapy-Resistant Pancreatic Cancer Cells & Restores Therapeutic Vulnerability,10701ee8-e506-3d90-8326-1b9168967144
+2026-12-17T13:30:06Z,PPCB,2026-10-22T20:24:00Z,GlobeNewswire,CORRECTION -- Propanc Biopharma Implements Reverse Stock Split to Support Continued Nasdaq Listing and Growth Plans,7e16fdc8-00b6-34c3-ad27-30089bd77694
+2026-12-17T13:30:06Z,PPCB,2026-10-22T12:30:00Z,GlobeNewswire,Propanc Biopharma Implements Reverse Stock Split to Support Continued Nasdaq Listing and Growth Plans,f9f93263-039a-3372-9a0d-f76ff7e8bcb6
+2026-12-17T13:30:06Z,PPCB,2026-10-16T12:36:00Z,GlobeNewswire,Propanc Biopharma’s Lead Asset PRP Reprograms Chemotherapy-Resistant Pancreatic Cancer Cells,d4d12797-9163-3d5c-a1a7-0586b37b3db8
+2026-12-17T13:30:06Z,PPCB,2026-10-14T12:30:00Z,GlobeNewswire,Propanc Biopharma Announces Publication of Pilot Study Demonstrating Potent Anti-Tumor Efficacy of PRP Pancreatic Proenzyme Formulation in Pancreatic & Ovarian Cancer,0a0db7a1-e5a0-3694-8388-98f231ba7a18
+2026-12-17T13:30:06Z,PPCB,2026-10-07T12:30:00Z,GlobeNewswire,"Propanc Biopharma Reports Data Showing 90% Tumor Growth Inhibition with PRP in Pancreatic Cancer Models, Contrasting Profile with Revolution Medicines’ Daraxonrasib",c3bec24d-ba31-31fc-8f4c-58dcbca3254d
+2026-12-17T13:30:06Z,PPCB,2026-09-29T12:30:00Z,GlobeNewswire,"Propanc Biopharma Provides Corporate Update & Year-End June 30, 2025-26, Financial Results",c022df6f-9c1c-3cb9-a9f8-665fb9f0e3a6
+2026-12-17T13:30:06Z,PPCB,2026-09-22T12:30:00Z,GlobeNewswire,Propanc Biopharma Highlights Differentiated PRP Pancreatic Cancer Data Versus Emerging Pan-RAS Program ERAS-0015,d3d555e8-0885-30ef-91bb-e12dae8196b2
+2026-12-17T13:30:06Z,SKHY,2026-12-17T13:11:10Z,Simply Wall St.,3 ETFs For Owning SK hynix As Chip Stocks Rebound,51aa29af-4709-3991-8fce-a4434091ae67
+2026-12-17T13:30:06Z,SKHY,2026-12-17T11:38:00Z,Barrons.com,Micron Stock Remains Under Pressure Despite Surging Revenue,467a5b13-191b-3a72-b0fa-c18353f68f42
+2026-12-17T13:30:06Z,SLS,2026-12-17T06:02:35Z,Stocktwits,"SLS Stock Climbs Overnight After Nearly 40% Rout: Sellas CEO Says ‘Nothing Has Changed’ In Drug Pipeline,  But Retail Wants More Than Reassurances",6ac0b61c-07e7-32fa-aff2-27fb196ef59e
+2026-12-17T13:30:06Z,SLS,2026-12-16T02:10:52Z,Simply Wall St.,SELLAS Life Sciences Group (SLS) Stock May Trade At A Premium After Phase 2 AML Results,df40ec9a-7ceb-3207-9554-bf37ed665d65
+2026-12-17T13:30:06Z,SLS,2026-12-15T11:09:04Z,Simply Wall St.,Why Did SELLAS Life Sciences Group (SLS) Shares Drop Today?,295339c1-8f99-3bba-a30e-4ab1be940746
+2026-12-17T13:30:06Z,SLS,2026-12-15T10:06:21Z,Simply Wall St.,SELLAS Life Sciences Group (SLS) Phase 2 AML Data Gives SLS009 Early Momentum,785eea88-7b67-3447-884e-efd0cf47bc5f
+2026-12-17T13:30:06Z,SLS,2026-12-15T07:40:02Z,Stocktwits,SLS Stock Plunges 15% Despite Positive AML Results — Here’s What Retail Spotted In The Fine Print,a720d8d1-cdd6-38d5-8aae-a4944a7478d9
+2026-12-17T13:30:06Z,SLS,2026-12-15T02:18:13Z,Insider Monkey,SELLAS Life (SLS) Faces a Tough Road. Did Its Trial Results Disappoint?,2d0a2d24-06b5-3e9b-82fc-0639037b2a54
+2026-12-17T13:30:06Z,SLS,2026-12-14T15:56:24Z,Stocktwits,Sellas’ SLS009 Combination Shows More Than Double Response Rate Of Standard Therapy In TP53-Mutated AML Patients,567f23e8-3779-3831-9b1b-16b39cd246d2
+2026-12-17T13:30:06Z,SLS,2026-12-14T14:40:50Z,MT Newswires,SELLAS Life Sciences Reports Higher Response Rates for SLS009 in Phase 2 Acute Myeloid Leukemia Trial,0ac35e26-f328-3286-9f0d-86ee4ea34501
+2026-12-17T13:30:06Z,SLS,2026-12-14T13:35:00Z,GlobeNewswire,SELLAS Life Sciences Announces Positive Preliminary Phase 2 Data Showing SLS009 In Combination with Azacitidine/Venetoclax More Than Doubled Response Rate in Newly Diagnosed TP53-Mutated AML,6144cbed-434f-3d22-b221-f3a5d17661ab
+2026-12-17T13:30:06Z,SLS,2026-12-14T04:00:41Z,Stocktwits,"SLS Stock Clocks Worst Week In Over A Month — Sellas Vaccine Inventor Sells Shares, CEO Reflects On Drug Development Setbacks",d97e5947-688a-306a-9e9e-a506c49246a2
+2026-12-17T13:30:06Z,SLS,2026-12-14T01:50:51Z,Stocktwits,Sellas’ Second Leukemia Bet And Pfizer’s 2027 Outlook Lead This Week’s Biotech Watchlist As 2 FDA Deadlines Loom,4d696809-cc0f-3a00-a19d-0d7677f4d89c
+2026-12-17T13:30:06Z,SLS,2026-12-10T05:19:55Z,Stocktwits,SLS Stock Snaps 2-Day Losing Streak: Short Interest Hit 2026 Low After Sellas’ Leukemia Vaccine Trial Win,40e67fa6-0f44-33e4-b087-72e01eda5920
+2026-12-17T13:30:06Z,SLS,2026-12-08T07:35:33Z,Stocktwits,SLS Stock Climbs Overnight: Sellas Has Reportedly Settled On A Leukemia Vaccine Price Before Filing For FDA Approval,2ec303b4-ea64-373d-994b-ba4ff1571af3
+2026-12-17T13:30:06Z,SLS,2026-12-07T16:59:04Z,Stocktwits,"SELLAS To Outline 2027 Milestones, GPS, SLS009 Updates At JP Morgan Conference — Retail Calls It Biggest Positive News Since Regal Results",b3e383ff-7665-389c-8e82-ea87c48b4a67
+2026-12-17T13:30:06Z,SLS,2026-12-07T13:35:00Z,GlobeNewswire,SELLAS Life Sciences to Present at the 45th Annual J.P. Morgan Healthcare Conference,6aa3e93e-6c4d-3ee2-a1c9-43ea63d903d9
+2026-12-17T13:30:06Z,SLS,2026-12-07T09:27:36Z,MT Newswires,"Sellas Life Sciences Group Insider Sold Shares Worth $1,021,939, According to a Recent SEC Filing",c1f0836f-e149-311e-ac72-c1cebf6339ea
+2026-12-17T13:30:06Z,SLS,2026-12-07T09:27:11Z,MT Newswires,"Sellas Life Sciences Group Insider Sold Shares Worth $3,542,923, According to a Recent SEC Filing",74d6e5c4-292c-3a9a-b69d-f07a112b6055
+2026-12-17T13:30:06Z,SLS,2026-12-07T09:26:45Z,MT Newswires,"Sellas Life Sciences Group Insider Sold Shares Worth $250,530, According to a Recent SEC Filing",7c4160f5-ddc2-388b-b23f-616521c3e9f8
+2026-12-17T13:30:06Z,SLS,2026-12-07T04:11:56Z,Stocktwits,"SLS Stock Extends 6-Day Rally Overnight: Traders Await ASH Leukemia Trial Update, CEO Addresses Insider Sales",e428a637-c726-3590-920e-071a44b793bb
+2026-12-17T13:30:06Z,SLS,2026-12-04T04:59:03Z,Stocktwits,SLS Stock Slips Overnight As 3 Directors Disclose Planned Share Sales — Bulls Bet A Second AML Drug Can Steal The Show At ASH,55687f89-84b1-310d-b71c-c1fa52c7be5c
+2026-12-17T13:30:06Z,SNDK,2026-12-17T12:53:31Z,Trefis,What Sent Sandisk Stock Higher?,9220da12-7919-3d2f-bbd6-aabbd5f52ca1
+2026-12-17T13:30:06Z,SNDK,2026-12-17T11:52:00Z,Barrons.com,"Micron, Nvidia, Lennar, and More Stocks That Explain Today’s Market",3c664bdc-c722-34c8-8b0b-8dc8e1a722ef
+2026-12-17T13:30:06Z,SNDK,2026-12-17T11:44:00Z,Barrons.com,How Anthropic Just Kickstarted Another AI Rally,b6936e2a-8b5e-3e88-b2fc-aca0af6d82de
+2026-12-17T13:30:06Z,STM,2026-12-17T13:03:45Z,24/7 Wall St.,Amazon Picks STMicro to Supply Laser Chips for Its AI Data Centers,84177bdc-3da0-314b-b965-196199c80108
+2026-12-17T13:30:06Z,STX,2026-12-17T12:47:14Z,Trefis,What Just Happened To Seagate Stock?,f2c3b73e-1ca2-3474-9dff-6db24b397c07
+2026-12-17T13:30:06Z,STX,2026-12-17T02:30:32Z,TIKR,"“Every Quarter Pricing Will Contribute” to Revenue and Profit, Says Seagate’s CFO. Slower Hikes Still Add Up",f45d34d7-2d56-3a0a-877d-77c5a324341e
+2026-12-17T13:30:06Z,WATR,2026-12-14T21:31:00Z,CNW Group,Canadian Investment Regulatory Organization Trade Resumption - WATR,7c2f5fd5-41c0-31e5-a002-46252c6c6551
+2026-12-17T13:30:06Z,WATR,2026-12-10T21:00:00Z,GlobeNewswire,Current Water Technologies Inc. Corporate Update,9ae0e7b1-c8ab-3dd8-b1ab-d77319b0aa57
+2026-12-17T13:30:06Z,WATR,2026-11-17T12:00:00Z,PR Newswire,Air Water Ventures to Acquire Proud Source Water,7921a676-c3c3-353b-b1dc-5c32eee793ac
+2026-12-17T13:30:06Z,WDC,2026-12-17T02:30:32Z,TIKR,"“Every Quarter Pricing Will Contribute” to Revenue and Profit, Says Seagate’s CFO. Slower Hikes Still Add Up",f45d34d7-2d56-3a0a-877d-77c5a324341e
