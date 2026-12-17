@@ -94,6 +94,11 @@ def _send(title, body, key, meta=None):
         if c == "201": return "204"
         print("mailbox put failed", c, "-> dispatch")
     return _dispatch(title, body)
+def last_price(tk):  # 12-18: moved up so the 10:32 sweep (_late_mail) can use it
+    for f in (os.path.join(D, "strat_live", "bars", tk + ".csv"), os.path.join(D, "bars", tk + ".csv")):
+        try: return float(pd.read_csv(f).Close.dropna().iloc[-1])
+        except Exception: pass
+    return None
 def _late_mail(m):
     """12-18 (audit A82): the 10:32 sweep sends a mailbox email the fast path did not deliver. Mark it late: send time (NY + Germany),
     Yahoo price now, and the 3% jump check against the bot's entry (meta written by _send; old mails without meta get the time line only)."""
@@ -106,6 +111,9 @@ def _late_mail(m):
                                  headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120 Safari/537.36"}).json()
                 cur = float(j["chart"]["result"][0]["meta"]["regularMarketPrice"])
             except Exception: cur = None
+            if cur is None:  # audit C1: no requests / Yahoo error -> last stored price
+                try: cur = last_price(tk)
+                except Exception: cur = None
         jump = cur is not None and e and cur > float(e) * 1.03
         ln = (f"⚠️ מאוחר: המייל המהיר נתקע, נשלח ב-{nw:%H:%M:%S} ניו יורק ({(nw.hour + 6) % 24:02d}:{nw:%M:%S} גרמניה). מחיר עכשיו "
               + (f"${px(cur)}" if cur else "לא ידוע") + ("; המחיר כבר קפץ יותר מ-3% מעל הכניסה, עדיף לדלג." if jump else "; אם רחוק מהכניסה, עדיף לדלג."))
@@ -243,11 +251,6 @@ if not EARLY: t = t[[bars_fetched_min(x.ticker) >= mins(str(x.entry_time)) + 2 f
 sp = os.path.join(D, "top_sent.txt")
 sent = set(open(sp).read().split()) if os.path.exists(sp) else set()
 if os.path.exists(os.path.join(D, "dipch_sent.txt")): sent |= set(open(os.path.join(D, "dipch_sent.txt")).read().split())
-def last_price(tk):
-    for f in (os.path.join(D, "strat_live", "bars", tk + ".csv"), os.path.join(D, "bars", tk + ".csv")):
-        try: return float(pd.read_csv(f).Close.dropna().iloc[-1])
-        except Exception: pass
-    return None
 # SKIP_THIN (coordinator 12-09 16:24Z, same rule as Roger live.py thin_why): the last closed 5-min candle <= 10 min old and >= $20,000 traded
 # (volume x close) in the 30 min before now; else no email this cycle (it can still go out on a later cycle, marked late). Every skip is
 # logged once per ticker+reason in top_skipped.csv for the auditors.

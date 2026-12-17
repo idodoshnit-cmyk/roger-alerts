@@ -72,6 +72,12 @@ jobs:
           ny = lambda: datetime.now(ZoneInfo("America/New_York"))
           day = ny().strftime("%Y-%m-%d"); end = ny().replace(hour=int(os.environ["WAIT_UNTIL"][:2]), minute=int(os.environ["WAIT_UNTIL"][3:5]), second=int(os.environ["WAIT_UNTIL"][6:8]))
           done = set(); print("mailbox wait until", end.strftime("%H:%M:%S"), flush=True)
+          def _rl(tag):  # audit C2 (12-18): REST budget of this token (rate_limit itself is free)
+              try:
+                  with urllib.request.urlopen(urllib.request.Request("https://api.github.com/rate_limit", headers=H), timeout=10) as q: r = json.loads(q.read())
+              except Exception: r = None
+              print(tag, "rate limit remaining", (r or {}).get("resources", {}).get("core", {}).get("remaining"), flush=True)
+          _rl("start")
           pre = f"mail/{day}/"
           while ny() < end:
               # audit M2: the branch head by sha, then its tree by sha (the contents listing of a directory can lag minutes)
@@ -88,8 +94,10 @@ jobs:
                   for k in range(5):
                       cl, led = api("PUT", f"contents/sent/{day}/{n}", {"message": "ledger", "branch": "mailbox", "content": base64.b64encode(b"wait").decode()})
                       if cl == 201: break
-                      ce, _ = api("GET", f"contents/sent/{day}/{n}?ref=mailbox")
-                      print(ny().strftime("%H:%M:%S"), "ledger put", n, cl, "exists" if ce == 200 else "absent -> retry", flush=True)
+                      ce, cur = api("GET", f"contents/sent/{day}/{n}?ref=mailbox")
+                      mine = ce == 200 and base64.b64decode((cur or {}).get("content", "")) == b"wait"  # audit C3: only this waiter writes "wait"
+                      print(ny().strftime("%H:%M:%S"), "ledger put", n, cl, "ours (put landed)" if mine else "exists" if ce == 200 else "absent -> retry", flush=True)
+                      if mine: cl, led = 201, {"content": {"sha": cur["sha"]}}; break
                       if ce == 200: break
                       time.sleep(0.3)
                   if cl != 201:
@@ -108,5 +116,5 @@ jobs:
                           done.discard(n); print("SEND FAILED", n, ci, "ledger removed", cd, flush=True); continue
                   print(ny().strftime("%H:%M:%S"), "sent", n, ci, "issue", num, flush=True)
               time.sleep(1)  # 12-18: 2 s -> 1 s (user: every second counts)
-          print("mailbox wait done", flush=True)
+          _rl("end"); print("mailbox wait done", flush=True)
           P
