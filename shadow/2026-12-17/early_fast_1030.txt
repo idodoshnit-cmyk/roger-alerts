@@ -1,0 +1,8 @@
+mailbox wait dispatched: HTTP 204
+fetched 262 of 262 10:30:24
+early 2026-12-17 10:30: 6 bar files have the 10:30 candle, stand-ins 231 (rmp 181)
+top mail AMIX 46+47+50+99 204 10:30:33
+top mail ESYN 47+50 204 10:30:35
+top mail WIMI 46+99+103 204 10:30:36
+ 
+15:30:36 fast pass done rc=0
