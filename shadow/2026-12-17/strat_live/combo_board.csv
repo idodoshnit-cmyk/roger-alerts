@@ -37,7 +37,7 @@ date,brain,side,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,ti
 2026-12-17,B80 BEST4 R10,L,own,own,0,2,0,0.0,-3.25,-6.5,28,0,ABTC USDE
 2026-12-17,B81 SHAKEOUT,L,own,own,0,2,1,50.0,2.635,5.27,24,0,ABSI AMIX
 2026-12-17,B82 VWAP_RECLAIM,L,own,own,0,2,1,50.0,4.8,9.6,7,0,VBIO MWYN
-2026-12-17,B83 PM_DIP,L,own,own,0,2,0,0.0,-5.2,-10.4,6,1,AMIX GRO
+2026-12-17,B83 PM_DIP,L,own,own,0,2,0,0.0,-5.2,-10.4,6,0,AMIX GRO
 2026-12-17,B84 GAPFILL_HOLD,L,own,own,0,2,2,100.0,1.135,2.27,11,0,FWDI TMC
 2026-12-17,B85 POWER_HOUR,L,own,own,0,2,1,50.0,2.215,4.43,10,0,ARCT BKKT
 2026-12-17,B86 DAY2,L,own,own,0,0,0,,,0.0,0,0,
@@ -98,5 +98,5 @@ date,brain,side,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,ti
 2026-12-17,B137 ROGER_X_HOLD,L,own,own,0,2,2,100.0,4.92,9.84,10,0,BKKT UMAC
 2026-12-17,B138 DIPCH_GAP15_X_FIT,L,own,own,0,1,1,100.0,29.8,29.8,1,0,WIMI
 2026-12-17,B139 DIPCH_VOL_X_FIT,L,own,own,0,2,1,50.0,9.8,19.6,2,0,AMIX WIMI
-2026-12-17,B140 PM_DIP_X_FIT,L,own,own,0,2,0,0.0,-5.2,-10.4,6,1,AMIX GRO
+2026-12-17,B140 PM_DIP_X_FIT,L,own,own,0,2,0,0.0,-5.2,-10.4,6,0,AMIX GRO
 2026-12-17,B141 SHAKEOUT_X_WIDE,L,own,own,0,2,1,50.0,-3.33,-6.66,24,0,ABSI AMIX
