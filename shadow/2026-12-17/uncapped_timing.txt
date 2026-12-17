@@ -1,1 +1,1 @@
-15:02:39 before committee: 1.0s
+15:07:41 before committee: 1.2s
