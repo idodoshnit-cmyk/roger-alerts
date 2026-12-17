@@ -1,2 +1,6 @@
 date,time_et,family,num,ticker,entry_time,event
 2026-12-17,10:07:41,candle,193,BW,09:55,VANISH
+2026-12-17,10:17:41,batch,269,BW,10:05,VANISH
+2026-12-17,10:17:41,batch,287,BW,10:05,VANISH
+2026-12-17,10:17:41,batch,306,BW,10:05,VANISH
+2026-12-17,10:17:41,batch,321,BW,10:05,VANISH
