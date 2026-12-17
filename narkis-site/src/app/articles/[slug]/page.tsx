@@ -55,7 +55,7 @@ export default async function ArticlePage({ params }: P) {
         <div className="wrap">
           <Crumbs items={[{ label: 'מרכז הידע', href: '/knowledge' }, { label: 'מאמרים', href: '/articles' }, { label: cat.label, href: `/articles/category/${a.category}` }, { label: a.title }]} />
           <div className="grid enter">
-            <div className="page-head__main" style={{ gridColumn: '1 / span 10' }}>
+            <div className="page-head__main page-head__main--wide">
               <h1>{a.title}</h1>
               <div className="byline meta">
                 <span>מאת <Link href={`/about#${a.author}`}>{authorName(a.author)}</Link></span>

@@ -10,8 +10,6 @@
     "cms": "decap-server"
   },
   "dependencies": {
-    "@fontsource-variable/assistant": "^5.3.1",
-    "@fontsource-variable/frank-ruhl-libre": "^5.3.1",
     "gray-matter": "^4.0.3",
     "marked": "^18.4.2",
     "next": "^16.5.3",

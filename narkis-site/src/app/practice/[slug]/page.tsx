@@ -70,7 +70,7 @@ export default async function PracticePage({ params }: P) {
       <section className="section--tight">
         <div className="wrap">
           <Link href={`/practice/${next.slug}`} className="index__link next-link" style={{ borderBlock: '1px solid var(--c-line)' }}>
-            <span className="index__title" style={{ gridColumn: '1 / span 5' }}><span className="label" style={{ display: 'block', marginBlockEnd: '0.5rem' }}>התחום הבא</span>{next.title}</span>
+            <span className="index__title next-title"><span className="label" style={{ display: 'block', marginBlockEnd: '0.5rem' }}>התחום הבא</span>{next.title}</span>
             <span className="index__text">{next.summary}</span>
             <span className="index__end"><Arrow /></span>
           </Link>

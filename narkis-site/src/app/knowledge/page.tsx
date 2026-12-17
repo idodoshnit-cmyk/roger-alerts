@@ -50,11 +50,11 @@ export default function Knowledge() {
             <Link href="/articles" className="link sec-head__aside">לארכיון המאמרים<Arrow /></Link>
           </div>
           <ArticleRows items={articles.slice(0, 6)} />
-          <div className="chips" style={{ marginBlockStart: 'var(--s-6)' }} role="list" aria-label="נושאים">
+          <ul className="chips" style={{ marginBlockStart: 'var(--s-6)' }} aria-label="נושאים">
             {(Object.keys(CATEGORIES) as CategoryKey[]).filter((c) => count(c)).map((c) => (
-              <Link role="listitem" key={c} href={`/articles/category/${c}`} className="chip">{CATEGORIES[c].label}<span className="num">{count(c)}</span></Link>
+              <li key={c}><Link href={`/articles/category/${c}`} className="chip">{CATEGORIES[c].label}<span className="num">{count(c)}</span></Link></li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
       <ContactBand />

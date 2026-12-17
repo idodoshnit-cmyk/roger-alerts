@@ -95,7 +95,7 @@ export default function Home() {
                   <h3 className="person__name">{a.name}</h3>
                   <p className="meta person__role">{a.role}</p>
                   <p>{a.summary}</p>
-                  <Link href={`/about#${a.slug}`} className="link" aria-label={`עוד על ${a.name}`}>לפרופיל<Arrow /></Link>
+                  <Link href={`/about#${a.slug}`} className="link">לפרופיל<span className="sr-only"> של {a.name}</span><Arrow /></Link>
                 </article>
               ))}
             </div>

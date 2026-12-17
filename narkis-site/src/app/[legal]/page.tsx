@@ -22,7 +22,7 @@ export default async function Legal({ params }: P) {
         {updated && <p className="meta" style={{ marginBlockStart: 'var(--s-4)' }}>עודכן לאחרונה: <time dateTime={updated}>{formatDate(updated)}</time></p>}
       </PageHead>
       <section className="rule-top" style={{ paddingBlock: 'var(--section)' }}>
-        <div className="wrap split"><div className="split__main" style={{ gridColumn: '4 / span 7' }}><Prose html={renderMarkdown(p.body, { references: false }).html} page /></div></div>
+        <div className="wrap split"><div className="split__main split__main--center"><Prose html={renderMarkdown(p.body, { references: false }).html} page /></div></div>
       </section>
     </>
   );

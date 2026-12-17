@@ -30,6 +30,7 @@ function markReferences(html: string): string {
 export function renderMarkdown(src: string, opts: { references?: boolean; headingOffset?: number } = {}): { html: string; toc: TocItem[] } {
   const toc: TocItem[] = [];
   const used = new Map<string, number>();
+  src = src.replace(/^#{1,6}[ \t]*(?:[-–—_][ \t]*)+$/gm, '');
   const marked = new Marked({ gfm: true, breaks: false });
   marked.use({
     renderer: {

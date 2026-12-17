@@ -8,13 +8,13 @@
   --c-bg: #f7f6f2;
   --c-surface: #efeee9;
   --c-surface-raised: #fbfaf7;
-  --c-ink: #20211f;          /* primary text  — 15.1:1 on bg */
-  --c-ink-2: #55564f;        /* secondary text — 7.0:1 on bg */
+  --c-ink: #20211f;          /* primary text  — 15.0:1 on bg */
+  --c-ink-2: #55564f;        /* secondary text — 6.9:1 on bg */
   --c-ink-3: #6b6b64;        /* muted / meta   — 5.0:1 on bg, 4.6:1 on surface */
   --c-line: #deddd6;
   --c-line-strong: #c4c2b8;
-  --c-accent: #9a805b;       /* decorative only (rules, markers) — 3.6:1 */
-  --c-accent-ink: #725d3c;   /* accent used as text — 5.9:1 on bg */
+  --c-accent: #9a805b;       /* decorative only (rules, markers) — 3.5:1 */
+  --c-accent-ink: #725d3c;   /* accent used as text — 5.8:1 on bg */
   --c-dark: #191a18;
   --c-on-dark: #f2f0ea;
   --c-on-dark-2: #bdbab0;    /* 9.0:1 on dark */
@@ -270,11 +270,14 @@ a.row:hover { background: color-mix(in srgb, var(--c-surface) 70%, transparent);
 .split__label { grid-column: 1 / span 3; padding-block-start: 0.6em; }
 .split__main { grid-column: 4 / span 7; }
 .split__main--wide { grid-column: 4 / -1; }
+.split__main--center { grid-column: 4 / span 7; }
+.fw__label { grid-column: 1 / span 4; }
+.fw__main { grid-column: 6 / -1; }
 .statement { font-family: var(--f-display); font-size: clamp(1.6rem, 1.2rem + 1.7vw, 2.75rem); line-height: 1.32; font-weight: 400; text-wrap: pretty; }
 .statement + .cols { margin-block-start: clamp(2rem, 1.5rem + 2vw, 3.5rem); }
 .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-6) var(--col-gap); color: var(--c-ink-2); }
 .cols > * { max-inline-size: 30em; }
-@media (max-width: 60rem) { .split__label, .split__main, .split__main--wide { grid-column: 1 / -1; } .split__label { padding-block-start: 0; } .cols { grid-template-columns: 1fr; } }
+@media (max-width: 60rem) { .split__label, .split__main, .split__main--wide, .split__main--center, .fw__label, .fw__main { grid-column: 1 / -1; } .split__label { padding-block-start: 0; } .cols { grid-template-columns: 1fr; } }
 
 /* ---------- people ---------- */
 .people { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap); row-gap: var(--s-7); align-items: start; }
@@ -476,7 +479,7 @@ dl { margin: 0; }
 .video__play:hover .ring { transform: scale(1.06); background: var(--c-dark); color: var(--c-on-dark); }
 .video__play svg { inline-size: 1.1rem; block-size: 1.1rem; margin-inline-start: 0.2rem; }
 .video__play .n { font-size: var(--fs-meta); color: var(--c-ink-3); letter-spacing: 0.05em; }
-.video h3 { margin-block-start: var(--s-4); font-size: 1.3rem; font-weight: 400; line-height: 1.4; }
+.video h2 { margin-block-start: var(--s-4); font-size: 1.3rem; font-weight: 400; line-height: 1.4; }
 
 /* ---------- footer ---------- */
 .footer { background: var(--c-dark); color: var(--c-on-dark); padding-block: clamp(3.5rem, 2.5rem + 4vw, 6rem) var(--s-6); }
@@ -529,7 +532,7 @@ dl { margin: 0; }
   @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
   @supports (animation-timeline: view()) {
     .reveal { animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
-    @keyframes reveal { from { opacity: 0.45; transform: translateY(14px); } }
+    @keyframes reveal { from { transform: translateY(12px); } } /* position only: text is never dimmed below AA contrast */
     .portrait img { animation: unveil linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
     @keyframes unveil { from { clip-path: inset(0 0 22% 0); transform: scale(1.04); } to { clip-path: inset(0); transform: none; } }
   }
@@ -563,3 +566,7 @@ dl { margin: 0; }
 .display em { display: block; }
 .footer address .fax { display: block; min-block-size: 2.25rem; padding-block-start: 0.3rem; }
 @media (max-width: 48rem) { .home-latest li:nth-child(n + 4), .shelf__list li:nth-child(n + 6) { display: none; } }
+
+.page-head__main--wide { grid-column: 1 / span 10; }
+.next-title { grid-column: 1 / span 5; }
+@media (max-width: 60rem) { .page-head__main--wide, .next-title { grid-column: 1 / -1; } }

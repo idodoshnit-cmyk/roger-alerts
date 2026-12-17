@@ -19,6 +19,10 @@ export default function ContactForm({ phone, phoneHref }: { phone: string; phone
     setErrors((e) => ({ ...e, [k]: v.ok ? undefined : v.errors[k] }));
   };
 
+  // once a field shows an error, re-check it while typing: the message clears as soon as the value is valid,
+  // so nothing shifts under the pointer when the visitor moves on to the submit button
+  const change = (k: keyof FieldErrors) => () => { if (errors[k]) blur(k)(); };
+
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     if (status === 'sending') return;
@@ -60,7 +64,7 @@ export default function ContactForm({ phone, phoneHref }: { phone: string; phone
     <div className="field">
       <label htmlFor={`f-${name}`}>{label} {optional ? <span className="opt">(לא חובה)</span> : <span aria-hidden>*</span>}</label>
       <input id={`f-${name}`} name={name} type={type} required={!optional} aria-required={!optional} aria-invalid={!!errors[name]}
-        aria-describedby={errors[name] ? `e-${name}` : undefined} onBlur={blur(name)} {...rest} />
+        aria-describedby={errors[name] ? `e-${name}` : undefined} onBlur={blur(name)} onChange={change(name)} {...rest} />
       {errors[name] && <p id={`e-${name}`} className="field__err" role="alert">{errors[name]}</p>}
     </div>
   );
@@ -77,7 +81,7 @@ export default function ContactForm({ phone, phoneHref }: { phone: string; phone
       <div className="field">
         <label htmlFor="f-message">נושא הפנייה <span aria-hidden>*</span></label>
         <textarea id="f-message" name="message" required aria-required aria-invalid={!!errors.message} maxLength={2000}
-          aria-describedby={`h-message${errors.message ? ' e-message' : ''}`} onBlur={blur('message')} />
+          aria-describedby={`h-message${errors.message ? ' e-message' : ''}`} onBlur={blur('message')} onChange={change('message')} />
         <p id="h-message" className="field__hint">תיאור קצר בלבד. אין צורך לפרט מידע רגיש או לצרף מסמכים בשלב זה.</p>
         {errors.message && <p id="e-message" className="field__err" role="alert">{errors.message}</p>}
       </div>

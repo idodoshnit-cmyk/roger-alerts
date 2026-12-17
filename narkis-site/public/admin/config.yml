@@ -1,0 +1,278 @@
+# Decap CMS configuration — content lives in the repository as Markdown / JSON.
+# Production: GitHub backend (each editor signs in with their own GitHub account; repository
+# permissions are the role system). Local testing: `npm run cms` + `npm run dev`, then /admin.
+backend:
+  name: github
+  repo: idodoshnit-cmyk/roger-alerts   # TODO on launch: point to the site's own repository
+  branch: main
+  commit_messages:
+    create: 'תוכן: יצירת {{collection}} "{{slug}}"'
+    update: 'תוכן: עדכון {{collection}} "{{slug}}"'
+    delete: 'תוכן: מחיקת {{collection}} "{{slug}}"'
+local_backend: true
+
+# Drafts -> In review -> Ready. Nothing is published until an entry is moved to "Ready" and published.
+# (Active with the GitHub backend. The local test server works in simple mode: it writes files directly.)
+publish_mode: editorial_workflow
+locale: he
+site_url: https://narkis.advlaw.net
+display_url: https://narkis.advlaw.net
+media_folder: narkis-site/public/media/uploads
+public_folder: /media/uploads
+slug:
+  encoding: unicode
+  clean_accents: false
+  sanitize_replacement: '-'
+
+x-seo: &seo
+  - { label: 'כותרת לגוגל (לא חובה)', name: seoTitle, widget: string, required: false, hint: 'עד כ-60 תווים. אם ריק, תשמש כותרת העמוד.' }
+  - { label: 'תיאור לגוגל (לא חובה)', name: seoDescription, widget: text, required: false, hint: 'עד כ-155 תווים.' }
+x-author: &author
+  label: 'מחבר/ת'
+  name: author
+  widget: relation
+  collection: attorneys
+  search_fields: [name]
+  value_field: '{{slug}}'
+  display_fields: [name]
+
+collections:
+  - name: articles
+    label: 'מאמרים'
+    label_singular: 'מאמר'
+    folder: narkis-site/content/articles
+    create: true
+    slug: '{{title}}'
+    preview_path: 'articles/{{slug}}'
+    summary: '{{title}} — {{date}}'
+    sortable_fields: [date, title]
+    view_filters:
+      - { label: 'ירושה ועיזבון', field: category, pattern: inheritance }
+      - { label: 'דיני משפחה', field: category, pattern: family }
+      - { label: 'טיוטות', field: draft, pattern: true }
+    fields:
+      - { label: 'כותרת', name: title, widget: string }
+      - { label: 'תאריך פרסום', name: date, widget: datetime, format: 'YYYY-MM-DD', date_format: 'DD.MM.YYYY', time_format: false }
+      - { label: 'תאריך עדכון (לא חובה)', name: updated, widget: datetime, format: 'YYYY-MM-DD', date_format: 'DD.MM.YYYY', time_format: false, required: false, default: '' }
+      - *author
+      - label: 'נושא'
+        name: category
+        widget: select
+        options:
+          - { label: 'ירושה ועיזבון', value: inheritance }
+          - { label: 'דיני משפחה', value: family }
+          - { label: 'ייפוי-כוח מתמשך', value: poa }
+          - { label: 'כללי', value: general }
+      - { label: 'תקציר', name: excerpt, widget: text, hint: 'משפט או שניים. מוצג ברשימות ובתוצאות חיפוש.' }
+      - { label: 'טיוטה (לא יפורסם)', name: draft, widget: boolean, default: false, required: false }
+      - { label: 'גוף המאמר', name: body, widget: markdown, hint: 'כותרות ביניים (כותרת 2) בונות את תוכן העניינים.' }
+      - { label: 'מזהה באתר הישן', name: legacyId, widget: number, required: false, hint: 'לשימוש ההפניות מהאתר הישן. אין לשנות.' }
+      - { label: 'כותרת לגוגל (לא חובה)', name: seoTitle, widget: string, required: false }
+      - { label: 'תיאור לגוגל (לא חובה)', name: seoDescription, widget: text, required: false }
+
+  - name: practice
+    label: 'תחומי עיסוק'
+    label_singular: 'תחום עיסוק'
+    folder: narkis-site/content/practice
+    create: true
+    slug: '{{slug}}'
+    preview_path: 'practice/{{slug}}'
+    fields:
+      - { label: 'שם התחום', name: title, widget: string }
+      - { label: 'סדר הופעה', name: order, widget: number, value_type: int }
+      - { label: 'תקציר', name: summary, widget: text }
+      - { label: 'שירותים בתחום', name: services, widget: list, field: { label: 'שירות', name: service, widget: string }, required: false }
+      - label: 'נושא המאמרים הקשור'
+        name: related
+        widget: select
+        required: false
+        options: [{ label: 'ירושה ועיזבון', value: inheritance }, { label: 'דיני משפחה', value: family }, { label: 'ייפוי-כוח מתמשך', value: poa }]
+      - { label: 'תיאור לגוגל', name: seoDescription, widget: text, required: false }
+      - { label: 'תוכן העמוד', name: body, widget: markdown }
+      - { label: 'מזהה באתר הישן', name: legacyId, widget: hidden, required: false }
+
+  - name: attorneys
+    label: 'עורכי-הדין'
+    label_singular: 'עורך/ת-דין'
+    folder: narkis-site/content/attorneys
+    create: true
+    slug: '{{slug}}'
+    fields:
+      - { label: 'שם', name: name, widget: string }
+      - { label: 'תואר', name: role, widget: string }
+      - { label: 'סדר הופעה', name: order, widget: number, value_type: int }
+      - { label: 'תמונה', name: photo, widget: image, required: false }
+      - { label: 'תיאור התמונה (לנגישות)', name: photoAlt, widget: string, required: false }
+      - { label: 'תקציר', name: summary, widget: text }
+      - { label: 'ביוגרפיה', name: body, widget: markdown }
+
+  - name: books
+    label: 'ספרים'
+    label_singular: 'ספר'
+    folder: narkis-site/content/books
+    create: true
+    slug: '{{title}}'
+    preview_path: 'books/{{slug}}'
+    fields:
+      - { label: 'שם הספר', name: title, widget: string }
+      - *author
+      - { label: 'מועד הוצאה', name: published, widget: string, required: false, hint: 'לדוגמה: מרץ 2025' }
+      - { label: 'כריכה', name: cover, widget: image, required: false }
+      - { label: 'קישור לרכישה', name: purchaseUrl, widget: string, required: false }
+      - { label: 'תקציר', name: excerpt, widget: text, required: false }
+      - { label: 'תיאור הספר', name: body, widget: markdown, required: false }
+      - { label: 'מזהה באתר הישן', name: legacyId, widget: number, required: false }
+
+  - name: legislation
+    label: 'חקיקה'
+    label_singular: 'נוסח חקיקה'
+    folder: narkis-site/content/legislation
+    create: true
+    slug: '{{title}}'
+    fields:
+      - { label: 'שם החוק / התקנות', name: title, widget: string }
+      - { label: 'נוסח', name: body, widget: markdown }
+      - { label: 'מזהה באתר הישן', name: legacyId, widget: number, required: false }
+
+  - name: forewords
+    label: 'דברי פתיחה לספרים'
+    label_singular: 'דבר פתיחה'
+    folder: narkis-site/content/forewords
+    create: true
+    slug: '{{title}}'
+    fields:
+      - { label: 'כותרת', name: title, widget: string }
+      - { label: 'תוכן', name: body, widget: markdown }
+      - { label: 'מזהה באתר הישן', name: legacyId, widget: number, required: false }
+
+  - name: legal
+    label: 'עמודים משפטיים'
+    label_singular: 'עמוד משפטי'
+    folder: narkis-site/content/legal
+    create: false
+    fields:
+      - { label: 'כותרת', name: title, widget: string }
+      - label: 'סטטוס'
+        name: status
+        widget: select
+        options: [{ label: 'טיוטה — ממתין לאישור עורך-דין', value: draft }, { label: 'מאושר לפרסום', value: approved }]
+      - { label: 'עודכן לאחרונה', name: updated, widget: datetime, format: 'YYYY-MM-DD', date_format: 'DD.MM.YYYY', time_format: false }
+      - { label: 'תקציר', name: summary, widget: string }
+      - { label: 'תוכן', name: body, widget: markdown }
+
+  - name: pages
+    label: 'עמודי תוכן'
+    files:
+      - name: about
+        label: 'המשרד'
+        file: narkis-site/content/pages/about.md
+        fields:
+          - { label: 'כותרת', name: title, widget: string }
+          - { label: 'משפט פתיחה', name: lede, widget: text }
+          - { label: 'תוכן', name: body, widget: markdown }
+      - name: press
+        label: 'כתבו עלינו'
+        file: narkis-site/content/pages/press.md
+        fields: [{ label: 'כותרת', name: title, widget: string }, { label: 'תוכן', name: body, widget: markdown }, { label: 'מזהה באתר הישן', name: legacyId, widget: hidden, required: false }]
+      - name: cited
+        label: 'ציטטו אותנו בפסקי-דין'
+        file: narkis-site/content/pages/cited.md
+        fields: [{ label: 'כותרת', name: title, widget: string }, { label: 'תוכן', name: body, widget: markdown }, { label: 'מזהה באתר הישן', name: legacyId, widget: hidden, required: false }]
+      - name: magazine
+        label: 'המגזין — אודות'
+        file: narkis-site/content/pages/magazine.md
+        fields: [{ label: 'כותרת', name: title, widget: string }, { label: 'תוכן', name: body, widget: markdown }, { label: 'מזהה באתר הישן', name: legacyId, widget: hidden, required: false }]
+      - name: magazine-issue-1
+        label: 'המגזין — גיליון 1'
+        file: narkis-site/content/pages/magazine-issue-1.md
+        fields: [{ label: 'כותרת', name: title, widget: string }, { label: 'תוכן', name: body, widget: markdown }, { label: 'מזהה באתר הישן', name: legacyId, widget: hidden, required: false }]
+
+  - name: data
+    label: 'רשימות והגדרות'
+    files:
+      - name: site
+        label: 'פרטי המשרד'
+        file: narkis-site/content/data/site.json
+        fields:
+          - { label: 'שם המשרד', name: name, widget: string }
+          - { label: 'שם מקוצר (לוגו)', name: shortName, widget: string, hint: 'שני חלקים מופרדים ב-" · "' }
+          - { label: 'תיאור', name: descriptor, widget: string }
+          - { label: 'כתובת האתר', name: url, widget: string }
+          - { label: 'טלפון', name: phone, widget: string }
+          - { label: 'נייד', name: mobile, widget: string }
+          - { label: 'פקס', name: fax, widget: string }
+          - { label: 'דוא"ל (מוצג באתר)', name: email, widget: string, required: false }
+          - label: 'כתובת'
+            name: address
+            widget: object
+            fields:
+              - { label: 'רחוב ומספר', name: street, widget: string }
+              - { label: 'בניין', name: building, widget: string, required: false }
+              - { label: 'עיר', name: city, widget: string }
+              - { label: 'מדינה', name: country, widget: hidden, default: IL }
+          - label: 'רשתות חברתיות'
+            name: social
+            widget: list
+            fields: [{ label: 'שם', name: label, widget: string }, { label: 'קישור', name: url, widget: string }]
+          - { label: 'קישור להרשמה למגזין', name: magazineSignupUrl, widget: string, required: false }
+      - name: judgments
+        label: 'פסקי-דין'
+        file: narkis-site/content/data/judgments.json
+        fields:
+          - label: 'פסקי-דין'
+            name: items
+            widget: list
+            summary: '{{fields.title}}'
+            fields:
+              - { label: 'כותרת (השאלה שנדונה)', name: title, widget: text }
+              - { label: 'תאריך', name: date, widget: datetime, format: 'YYYY-MM-DD', date_format: 'DD.MM.YYYY', time_format: false, required: false }
+              - { label: 'תחום', name: area, widget: select, options: [{ label: 'ירושה ועיזבון', value: inheritance }, { label: 'דיני משפחה', value: family }] }
+              - { label: 'קובץ PDF', name: file, widget: file, hint: 'יש להעלות רק נוסח שהותר לפרסום, ללא פרטים מזהים.' }
+      - name: faq
+        label: 'שאלות ותשובות'
+        file: narkis-site/content/data/faq.json
+        fields:
+          - label: 'שאלות'
+            name: items
+            widget: list
+            summary: '{{fields.q}}'
+            fields:
+              - { label: 'שאלה', name: q, widget: string }
+              - { label: 'תשובה', name: a, widget: text }
+              - { label: 'נושא', name: topic, widget: select, options: [{ label: 'ירושה', value: inheritance }, { label: 'משפחה', value: family }], default: inheritance }
+      - name: videos
+        label: 'סרטונים'
+        file: narkis-site/content/data/videos.json
+        fields:
+          - { label: 'טקסט רקע', name: intro, widget: markdown, required: false }
+          - label: 'סרטונים'
+            name: items
+            widget: list
+            summary: '{{fields.title}}'
+            fields:
+              - { label: 'כותרת', name: title, widget: string }
+              - { label: 'תיאור', name: description, widget: text, required: false }
+              - { label: 'קישור לקובץ הווידאו (MP4)', name: src, widget: string }
+      - name: lectures
+        label: 'הרצאות'
+        file: narkis-site/content/data/lectures.json
+        fields:
+          - label: 'הרצאות'
+            name: items
+            widget: list
+            summary: '{{fields.title}} — {{fields.date}}'
+            fields:
+              - { label: 'נושא', name: title, widget: string }
+              - { label: 'תאריך', name: date, widget: datetime, format: 'YYYY-MM-DD', date_format: 'DD.MM.YYYY', time_format: false }
+              - { label: 'מקום', name: venue, widget: string }
+      - name: redirects
+        label: 'הפניות (301)'
+        file: narkis-site/content/data/redirects.json
+        fields:
+          - label: 'הפניות'
+            name: items
+            widget: list
+            summary: '{{fields.from}} → {{fields.to}}'
+            fields:
+              - { label: 'מכתובת', name: from, widget: string, hint: 'נתיב באתר, לדוגמה /old-page' }
+              - { label: 'לכתובת', name: to, widget: string }

@@ -31,9 +31,10 @@ export async function POST(req: Request) {
   let body: Record<string, unknown>;
   try { body = await req.json(); } catch { return NextResponse.json({ error: 'bad-json' }, { status: 400 }); }
 
-  // spam traps: hidden field must stay empty; a human needs more than 2.5s to fill the form
+  // spam traps: hidden field must stay empty; a human needs more than 2.5s to fill the form.
+  // Rejected openly (never a pretend success), so a real visitor caught by a trap is told to retry or phone.
   const elapsed = Date.now() - Number(body.startedAt ?? 0);
-  if (body.website || !Number.isFinite(elapsed) || elapsed < 2500) return NextResponse.json({ ok: true });
+  if (body.website || !Number.isFinite(elapsed) || elapsed < 2500) return NextResponse.json({ error: 'rejected' }, { status: 400 });
 
   const v = validateContact(body);
   if (!v.ok) return NextResponse.json({ error: 'validation', errors: v.errors }, { status: 422 });

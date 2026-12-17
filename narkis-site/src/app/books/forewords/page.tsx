@@ -17,8 +17,8 @@ export default function Forewords() {
         <div className="wrap">
           {getForewords().map((f) => (
             <article key={f.slug} id={String(f.legacyId)} className="split" style={{ paddingBlock: 'var(--s-8)', borderBlockStart: '1px solid var(--c-line)' }}>
-              <h2 className="split__label" style={{ fontSize: 'var(--fs-h3)', gridColumn: '1 / span 4' }}>{f.title}</h2>
-              <div className="split__main" style={{ gridColumn: '6 / -1' }}><Prose html={renderMarkdown(f.body, { references: false, headingOffset: 1 }).html} page /></div>
+              <h2 className="split__label fw__label" style={{ fontSize: 'var(--fs-h3)' }}>{f.title}</h2>
+              <div className="split__main fw__main"><Prose html={renderMarkdown(f.body, { references: false, headingOffset: 1 }).html} page /></div>
             </article>
           ))}
         </div>

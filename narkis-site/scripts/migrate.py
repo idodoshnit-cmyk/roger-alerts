@@ -143,7 +143,7 @@ def excerpt(m, n=190):
     if len(t) <= n: return t
     c = t[:n]; return c[:c.rfind(' ')].rstrip(' ,;:-') + '…'
 
-for d in ['articles', 'books', 'legislation', 'forewords', 'pages']:
+for d in ['articles', 'books', 'legislation', 'forewords']  # 'pages' also holds hand-written files (about.md) — never wiped:
     shutil.rmtree(os.path.join(C, d), ignore_errors=True)
 os.makedirs(os.path.join(C, 'data'), exist_ok=True)
 

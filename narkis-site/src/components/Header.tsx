@@ -43,9 +43,9 @@ export default function Header({ groups, phone, phoneHref, brand, descriptor }: 
   const openSearch = () => { searchRef.current?.showModal(); setSearchOpen(true); };
 
   const Brand = () => (
-    <Link href="/" className="brand" aria-label={`${brand[0]} ${brand[1]} — ${descriptor}, לדף הבית`}>
+    <Link href="/" className="brand">
       <span className="brand__name">{brand[0]}<span className="brand__dot" aria-hidden>·</span>{brand[1]}</span>
-      <span className="brand__desc">{descriptor}</span>
+      <span className="brand__desc">{descriptor}</span><span className="sr-only"> — לדף הבית</span>
     </Link>
   );
 
