@@ -85,15 +85,37 @@ def _waiter_alive():
             _ALIVE = c == "200" and any(r.get("display_title") == "mailbox wait" for r in json.loads(b).get("workflow_runs", []))
         except Exception: _ALIVE = False
     return _ALIVE
-def _send(title, body, key):
+def _send(title, body, key, meta=None):
     """returns "204" when the email is on its way (dispatched, or in the mailbox of a live wait run)"""
     if os.environ.get("TOPMAIL_MAILBOX") and _waiter_alive():
         import base64
         c, _ = _api("PUT", f"contents/mail/{now:%Y-%m-%d}/{key}.json", {"message": f"mail {key}", "branch": "mailbox",
-                    "content": base64.b64encode(json.dumps({"title": title, "body": body}, ensure_ascii=False).encode()).decode()})
+                    "content": base64.b64encode(json.dumps(dict({"title": title, "body": body}, **(meta or {})), ensure_ascii=False).encode()).decode()})
         if c == "201": return "204"
         print("mailbox put failed", c, "-> dispatch")
     return _dispatch(title, body)
+def _late_mail(m):
+    """12-18 (audit A82): the 10:32 sweep sends a mailbox email the fast path did not deliver. Mark it late: send time (NY + Germany),
+    Yahoo price now, and the 3% jump check against the bot's entry (meta written by _send; old mails without meta get the time line only)."""
+    try:
+        nw = datetime.now(ZoneInfo("America/New_York")); tk, e = m.get("ticker"), m.get("entry"); cur = None
+        if tk:
+            try:
+                import requests
+                j = requests.get(f"https://query2.finance.yahoo.com/v8/finance/chart/{tk}", timeout=4, params=dict(interval="1m", range="1d"),
+                                 headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120 Safari/537.36"}).json()
+                cur = float(j["chart"]["result"][0]["meta"]["regularMarketPrice"])
+            except Exception: cur = None
+        jump = cur is not None and e and cur > float(e) * 1.03
+        ln = (f"⚠️ מאוחר: המייל המהיר נתקע, נשלח ב-{nw:%H:%M:%S} ניו יורק ({(nw.hour + 6) % 24:02d}:{nw:%M:%S} גרמניה). מחיר עכשיו "
+              + (f"${px(cur)}" if cur else "לא ידוע") + ("; המחיר כבר קפץ יותר מ-3% מעל הכניסה, עדיף לדלג." if jump else "; אם רחוק מהכניסה, עדיף לדלג."))
+        b = m["body"].split("\n"); b.insert(min(5, len(b)), ln)
+        t = m["title"]; i = t.rfind(" (")
+        add = " | מאוחר" + (" | המחיר קפץ" if jump else "")
+        t = t[:i] + add + t[i:] if i > 0 else t + add
+        return dict(m, title=t, body="\n".join(b))
+    except Exception as ex:
+        print("late mail", ex); return m
 def _sweep_mailbox():
     """a later pass: mailbox emails without a ledger entry while no wait run is alive -> ledger first, then dispatch (once)"""
     try:
@@ -111,7 +133,9 @@ def _sweep_mailbox():
             cl, bl = _api("PUT", f"contents/sent/{now:%Y-%m-%d}/{x['name']}", {"message": "ledger", "branch": "mailbox", "content": base64.b64encode(b"fallback").decode()})
             if cl != "201": continue  # someone else wrote the ledger first
             cf, bf = _api("GET", f"contents/mail/{now:%Y-%m-%d}/{x['name']}?ref=mailbox"); m = json.loads(base64.b64decode(json.loads(bf)["content"]))
+            m = _late_mail(m)  # 12-18 audit A82: a swept email is late; say so with the time and the price now
             rc = "DRY" if os.environ.get("TOPMAIL_SWEEP_DRY") else _dispatch(m["title"], m["body"])
+            if os.environ.get("TOPMAIL_SWEEP_DRY"): print("SWEEP DRY", m["title"], "\n" + m["body"])
             print("mailbox fallback", x["name"], rc)
             if rc not in ("204", "DRY"):  # audit M1: a failed send must not leave a ledger entry behind (else it is never sent)
                 print("ledger removed", _api("DELETE", f"contents/sent/{now:%Y-%m-%d}/{x['name']}", {"message": "unledger", "branch": "mailbox", "sha": json.loads(bl)["content"]["sha"]})[0])
@@ -301,7 +325,7 @@ def _emit(tk, g):  # 12-17: one email for ticker tk (rows g); returns ok / fail 
         code = "204" if g2.returncode == 0 else g2.stderr[:80]
     else:
         with open(sp, "a") as f: f.write(tk + "\n")  # 12-16 ledger BEFORE the send (audit 16:36Z (c)); removed again if the send fails
-        code = _send(title, "\n".join(lines), tk)
+        code = _send(title, "\n".join(lines), tk, {"ticker": tk, "entry": float(e), "entry_time": et})
         if code != "204":
             _l = open(sp).read().split(); _l.remove(tk); open(sp, "w").write("".join(x + "\n" for x in _l))
     r = type("R", (), {"stdout": code})()

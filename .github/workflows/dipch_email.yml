@@ -4,7 +4,7 @@ run-name: ${{ inputs.mode == 'wait' && 'mailbox wait' || 'email' }}
 # George 2026-12-07, user request + coordinator OK: one email per buy of the lab's leading bot (44 DIPCH), practice only.
 # Separate from Roger's alerts run. Opens an issue that mentions the owner, so GitHub emails it (same path as Roger's emails).
 # 12-16 (user: email within ~35 s; coordinator OK 12-15 16:36Z): mode=wait is started by the shadow job at 10:29 ET and polls the
-# "mailbox" branch (contents API, no raw cache) every 2 s until wait_until ET; each mail/<day>/<key>.json gets its ledger entry
+# "mailbox" branch (contents API, no raw cache) every 1 s (12-18; was 2 s) until wait_until ET; each mail/<day>/<key>.json gets its ledger entry
 # sent/<day>/<key>.json written FIRST (a ledger that already exists = someone else sends it), then its issue. Same recipient/secrets.
 on:
   workflow_dispatch:
@@ -83,8 +83,18 @@ jobs:
                   n = pth[len(pre):]
                   if n in done: continue
                   done.add(n)
-                  cl, led = api("PUT", f"contents/sent/{day}/{n}", {"message": "ledger", "branch": "mailbox", "content": base64.b64encode(b"wait").decode()})
-                  if cl != 201: print(ny().strftime("%H:%M:%S"), "ledger exists or failed", n, cl, flush=True); continue   # ledger FIRST: never a double send
+                  # 12-18 (audit A82, AMIX 12-17): a ledger PUT can fail with 409 when another commit moves the mailbox head at the same moment.
+                  # Only an EXISTING ledger means "someone else sends it"; otherwise retry fast, and if it still fails, leave it for the next loop.
+                  for k in range(5):
+                      cl, led = api("PUT", f"contents/sent/{day}/{n}", {"message": "ledger", "branch": "mailbox", "content": base64.b64encode(b"wait").decode()})
+                      if cl == 201: break
+                      ce, _ = api("GET", f"contents/sent/{day}/{n}?ref=mailbox")
+                      print(ny().strftime("%H:%M:%S"), "ledger put", n, cl, "exists" if ce == 200 else "absent -> retry", flush=True)
+                      if ce == 200: break
+                      time.sleep(0.3)
+                  if cl != 201:
+                      if ce != 200: done.discard(n); print(ny().strftime("%H:%M:%S"), "ledger retry next loop", n, flush=True)
+                      continue   # ledger FIRST: never a double send
                   cb, blob = api("GET", f"git/blobs/{x['sha']}"); m = json.loads(base64.b64decode(blob["content"]))
                   ci, num = "", None
                   if os.environ.get("DRY") == "1": print("DRY would open issue:", m["title"]); ci = "dry"
@@ -97,6 +107,6 @@ jobs:
                           cd, _ = api("DELETE", f"contents/sent/{day}/{n}", {"message": "unledger", "branch": "mailbox", "sha": led["content"]["sha"]})
                           done.discard(n); print("SEND FAILED", n, ci, "ledger removed", cd, flush=True); continue
                   print(ny().strftime("%H:%M:%S"), "sent", n, ci, "issue", num, flush=True)
-              time.sleep(2)
+              time.sleep(1)  # 12-18: 2 s -> 1 s (user: every second counts)
           print("mailbox wait done", flush=True)
           P

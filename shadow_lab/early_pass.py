@@ -103,6 +103,7 @@ if DRY: env["TOPMAIL_DRY"] = "1"
 for cmd, to in ((["python3", os.path.join(HERE, "strat_bots.py"), E], 240), (["python3", os.path.join(HERE, "combo_bots.py"), E], 200)):
     r = subprocess.run(cmd, cwd="/tmp", capture_output=True, text=True, timeout=to)
     if r.returncode: print("early step failed", cmd[1], r.stderr[-400:]); sys.exit(1)
+    print("step done", os.path.basename(cmd[1]), pd.Timestamp.now(tz="America/New_York").strftime("%H:%M:%S.%f")[:-4], flush=True)  # 12-18: where the seconds go
 if "--keep" in sys.argv:  # 12-16 probe: keep the copy's trades for the daily flip check (audit (a))
     for x in ("strat_trades.csv", "combo_trades.csv"):
         if os.path.exists(os.path.join(E, x)): shutil.copy(os.path.join(E, x), os.path.join(D, f"early_{BAR.replace(':', '')}{TAG}_{x}"))
