@@ -15,8 +15,8 @@
 <meta property="og:url" content="https://shlomi-narkis.co.il/">
 <meta property="og:image" content="https://shlomi-narkis.co.il/assets/img/og.jpg">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/frank-hebrew.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/assistant-hebrew.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/noto-serif-hebrew.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/plex-400-hebrew.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
 <script>try{var s=JSON.parse(localStorage.getItem('nm-a11y')||'{}'),d=document.documentElement;d.className+=' js';for(var k in s){if(s[k]&&k!=='fs')d.className+=' a11y-'+k}if(s.fs)d.className+=' a11y-fs-'+s.fs;if(innerWidth<=1180*([1,1.125,1.25,1.4375][s.fs|0]||1))d.className+=' nav-compact'}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LegalService", "name": "נרקיס, מרקוס – משרד עורכי דין ונוטריון", "url": "https://shlomi-narkis.co.il/", "telephone": "+97235753430", "faxNumber": "+97235753431", "email": "shlomi@shlomi-narkis.co.il", "image": "https://shlomi-narkis.co.il/assets/img/shlomi-narkis-1000.jpg", "address": {"@type": "PostalAddress", "streetAddress": "דרך בן גוריון דוד 34, בית הלפיד", "addressLocality": "רמת גן", "addressCountry": "IL"}, "areaServed": "IL", "knowsLanguage": "he", "employee": [{"@type": "Person", "name": "שלומי נרקיס", "jobTitle": "עורך דין ונוטריון"}, {"@type": "Person", "name": "איריס מרקוס", "jobTitle": "עורכת דין"}], "sameAs": ["https://www.facebook.com/shlomi.narkis/", "https://www.instagram.com/shlominarkis/", "https://www.youtube.com/channel/UCVpSLEYNDMGF8wB_gTQix9g"]}</script>
@@ -24,71 +24,51 @@
 <body>
 <a class="skip-link" href="#main">דילוג לתוכן העמוד</a>
 <header class="site-header">
-  <div class="topbar">
-    <div class="wrap">
-      <div class="topbar-items">
-        <span>דרך בן גוריון 34, רמת גן</span>
-        <span aria-hidden="true">◆</span>
-        <a href="mailto:shlomi@shlomi-narkis.co.il">shlomi@shlomi-narkis.co.il</a>
-      </div>
-      <div class="topbar-items">
-        <a href="accessibility.html">הצהרת נגישות</a>
-        <a href="tel:+972522583544">נייד: <span dir="ltr">052-2583544</span></a>
-      </div>
-    </div>
-  </div>
   <div class="wrap header-main">
     <a class="brand" href="index.html">
-      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="1" y="1" width="46" height="46" fill="none" stroke="#C9A96E" stroke-width="1"/><rect x="5" y="5" width="38" height="38" fill="none" stroke="#C9A96E" stroke-width=".6" opacity=".55"/><text x="24" y="31.5" text-anchor="middle" font-family="Bellefair, Frank Ruhl Libre, serif" font-size="20" fill="#E2C99A" letter-spacing="1">נ·מ</text></svg>
       <span class="brand-text"><span class="brand-name">נרקיס, מרקוס</span> <span class="brand-sub">משרד עורכי דין ונוטריון</span><span class="visually-hidden"> – לעמוד הבית</span></span>
     </a>
     <nav class="nav" id="site-nav" aria-label="ניווט ראשי">
       <ul><li><a href="about.html">המשרד</a></li><li><a href="practice.html">תחומי עיסוק</a></li><li><a href="notary.html">נוטריון</a></li><li><a href="books.html">ספרים</a></li><li><a href="articles/">מרכז הידע</a></li><li><a href="contact.html">צור קשר</a></li></ul>
       <div class="nav-extra">
-        <a class="btn" href="contact.html">לתיאום פגישת ייעוץ</a>
-        <a class="btn btn--ghost" href="tel:+97235753430"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span dir="ltr">03-5753430</span></a>
+        <a class="btn" href="tel:+97235753430"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>חיוג למשרד <span dir="ltr">03-5753430</span></a>
+        <a class="btn btn--ghost" href="tel:+972522583544">נייד <span dir="ltr">052-2583544</span></a>
       </div>
     </nav>
     <div class="nav-backdrop" aria-hidden="true"></div>
     <div class="header-cta">
-      <a class="btn btn--ghost btn--phone" href="tel:+97235753430" aria-label="חיוג למשרד 03-5753430"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span dir="ltr">03-5753430</span></a>
-      <a class="btn btn--cta" href="contact.html">לתיאום פגישה</a>
+      <a class="header-tel" href="tel:+97235753430" aria-label="חיוג למשרד 03-5753430"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span dir="ltr">03-5753430</span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="פתיחת תפריט הניווט"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path class="l1" d="M4 7h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 17h16"/></svg></button>
     </div>
   </div>
 </header>
 <main id="main" tabindex="-1">
 
-<section class="hero on-ink grain" aria-labelledby="hero-title">
-  <div class="wrap">
-    <div class="hero-grid">
-      <div>
-        <p class="eyebrow">משרד עורכי דין ונוטריון · רמת גן</p>
-        <h1 id="hero-title" class="display">שלומי נרקיס<span class="gold">עורך דין ונוטריון</span></h1>
-        <p class="lead">ייצוג וליווי משפטי אישי ודיסקרטי בדיני ירושה, צוואות ועזבונות ובדיני משפחה – מעריכת צוואה ועד סכסוכי ירושה מורכבים, בכלל הערכאות.</p>
-        <div class="hero-actions">
-          <a class="btn" href="contact.html">לתיאום פגישת ייעוץ</a>
-          <a class="btn btn--ghost" href="tel:+97235753430"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span dir="ltr">03-5753430</span></a>
-        </div>
-      </div>
-      <figure class="portrait">
-        <div class="portrait-frame">
-          <picture>
-            <source type="image/webp" srcset="assets/img/shlomi-narkis-640.webp 640w, assets/img/shlomi-narkis-1000.webp 1000w" sizes="(max-width: 960px) 78vw, 440px">
-            <img src="assets/img/shlomi-narkis-1000.jpg" srcset="assets/img/shlomi-narkis-640.jpg 640w, assets/img/shlomi-narkis-1000.jpg 1000w" sizes="(max-width: 960px) 78vw, 440px" width="1000" height="1250" alt="עו&quot;ד שלומי נרקיס" fetchpriority="high">
-          </picture>
-        </div>
-        <figcaption><strong>מחבר למעלה מעשרים ספרים</strong>בדיני ירושה, עזבון ומשפחה</figcaption>
-      </figure>
-    </div>
-    <div class="creds">
-      <div class="cred"><b>+20</b><span>ספרים מקצועיים פרי עטו</span></div>
-      <div class="cred"><b>+180</b><span>מאמרים מקצועיים במרכז הידע</span></div>
-      <div class="cred"><b>נוטריון</b><span>שירותי נוטריון במשרד</span></div>
-      <div class="cred"><b>כלל הערכאות</b><span>ייצוג עד בית המשפט העליון</span></div>
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-text">
+    <p class="hero-label">עורך דין ונוטריון · רמת גן</p>
+    <h1 id="hero-title" class="display">שלומי נרקיס</h1>
+    <p class="hero-sub"><strong>ירושה, צוואות ועיזבונות ודיני משפחה.</strong> ייצוג וליווי אישי ודיסקרטי – מעריכת הצוואה ועד בית המשפט העליון.</p>
+    <div class="hero-actions">
+      <a class="btn" href="tel:+97235753430"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>חיוג למשרד <span dir="ltr">03-5753430</span></a>
+      <a class="btn btn--ghost" href="contact.html">השארת פרטים</a>
     </div>
   </div>
+  <figure class="hero-photo">
+    <picture>
+      <source type="image/webp" srcset="assets/img/shlomi-narkis-640.webp 640w, assets/img/shlomi-narkis-1000.webp 1000w" sizes="(max-width: 900px) 100vw, 40vw">
+      <img src="assets/img/shlomi-narkis-1000.jpg" srcset="assets/img/shlomi-narkis-640.jpg 640w, assets/img/shlomi-narkis-1000.jpg 1000w" sizes="(max-width: 900px) 100vw, 40vw" width="1000" height="1250" alt="עו&quot;ד שלומי נרקיס" fetchpriority="high">
+    </picture>
+  </figure>
 </section>
+<div class="creds-band">
+  <div class="wrap creds">
+    <div class="cred"><b>20+</b><span>ספרים מקצועיים פרי עטו</span></div>
+    <div class="cred"><b>180+</b><span>מאמרים במרכז הידע</span></div>
+    <div class="cred"><b>נוטריון</b><span>שירותי נוטריון במשרד</span></div>
+    <div class="cred"><b>כל הערכאות</b><span>ייצוג עד בית המשפט העליון</span></div>
+  </div>
+</div>
 
 <section class="section section--paper" aria-labelledby="about-title">
   <div class="wrap statement">
@@ -113,47 +93,38 @@
       <p class="lead">המשרד עוסק בדיני ירושה, צוואות ועזבונות, בדיני משפחה ובשירותי נוטריון.</p>
     </div>
     <div class="areas"><a class="area reveal" href="wills.html">
-  <span class="area-num" aria-hidden="true">01</span>
   <h3>עריכת צוואות</h3>
   <p>צוואה בעדים, צוואה הדדית וצוואה בפני נוטריון – מסמך מדויק המשקף את רצונכם, כולל הפקדה אצל הרשם לענייני ירושה.</p>
   <span class="link-arrow" aria-hidden="true">למידע נוסף<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span>
 </a><a class="area reveal" href="probate.html">
-  <span class="area-num" aria-hidden="true">02</span>
   <h3>צו ירושה וצו קיום צוואה</h3>
   <p>הגשת הבקשה לרשם לענייני ירושה, תצהירי הסתלקות ובקשות לתיקון או לביטול צו – בליווי אישי, מהצעד הראשון ועד לקבלת הצו.</p>
   <span class="link-arrow" aria-hidden="true">למידע נוסף<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span>
 </a><a class="area reveal" href="will-contests.html">
-  <span class="area-num" aria-hidden="true">03</span>
   <h3>התנגדות לצוואה</h3>
   <p>צוואה שאינה משקפת את רצונו האמיתי של המנוח? בחינת פגמים צורניים ומהותיים, איסוף ראיות והגשת התנגדות מבוססת.</p>
   <span class="link-arrow" aria-hidden="true">למידע נוסף<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span>
 </a><a class="area reveal" href="will-defense.html">
-  <span class="area-num" aria-hidden="true">04</span>
   <h3>הגנה על צוואה</h3>
   <p>מישהו מערער על צוואה שנערכה כדין? ייצוג נחוש של יורשים על-פי צוואה מול טענות של השפעה, זיוף או חוסר כשירות.</p>
   <span class="link-arrow" aria-hidden="true">למידע נוסף<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span>
 </a><a class="area reveal" href="estate-administration.html">
-  <span class="area-num" aria-hidden="true">05</span>
   <h3>ניהול עזבונות</h3>
   <p>ממינוי מנהל עזבון זמני או קבוע ועד לחלוקה הסופית – ניהול יעיל, שקוף ומסודר של נכסי העזבון.</p>
   <span class="link-arrow" aria-hidden="true">למידע נוסף<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span>
 </a><a class="area reveal" href="inheritance-disputes.html">
-  <span class="area-num" aria-hidden="true">06</span>
   <h3>סכסוכי ירושה וגישור</h3>
   <p>ייצוג בסכסוכי ירושה מורכבים בבית המשפט, וניהול גישורים בענייני ירושה ועזבון – לפתרון מוסכם, דיסקרטי ומהיר יותר.</p>
   <span class="link-arrow" aria-hidden="true">למידע נוסף<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span>
 </a><a class="area reveal" href="lasting-power-of-attorney.html">
-  <span class="area-num" aria-hidden="true">07</span>
   <h3>ייפוי כוח מתמשך</h3>
   <p>עריכת ייפוי כוח מתמשך בעניינים אישיים, רכושיים ורפואיים – על-ידי עורך דין שהוסמך לכך מטעם האפוטרופוס הכללי.</p>
   <span class="link-arrow" aria-hidden="true">למידע נוסף<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span>
 </a><a class="area reveal" href="family-law.html">
-  <span class="area-num" aria-hidden="true">08</span>
   <h3>דיני משפחה</h3>
   <p>גירושין, מזונות, הסכמי ממון, הסדרי שהות, ידועים בציבור ותביעות לשון הרע בתוך המשפחה.</p>
   <span class="link-arrow" aria-hidden="true">למידע נוסף<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span>
 </a><a class="area reveal" href="notary.html">
-  <span class="area-num" aria-hidden="true">09</span>
   <h3>שירותי נוטריון</h3>
   <p>צוואה נוטריונית, אישור הסכם ממון, אישור ייפוי כוח, אימות חתימה ותרגום נוטריוני.</p>
   <span class="link-arrow" aria-hidden="true">למידע נוסף<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span>
@@ -161,7 +132,7 @@
   </div>
 </section>
 
-<section class="section on-ink grain" aria-labelledby="why-title">
+<section class="section section--sand" aria-labelledby="why-title">
   <div class="wrap">
     <div class="section-head reveal">
       <p class="eyebrow">הגישה שלנו</p>
@@ -188,7 +159,7 @@
   </div>
 </section>
 
-<section class="section on-ink grain" aria-labelledby="books-title">
+<section class="section on-ink" aria-labelledby="books-title">
   <div class="wrap">
     <div class="section-head reveal">
       <p class="eyebrow">ספרים</p>
@@ -240,8 +211,8 @@
       <div class="faq reveal"><details><summary>מה המועד בו יש להגיש התנגדות לבקשה לצו ירושה/לבקשה לצו קיום צוואה?<span class="pm" aria-hidden="true"></span></summary><div class="answer"><p>תקנה 17 לתקנות הירושה קובעת כי כתב ההתנגדות יוגש בתוך 14 ימים מיום פרסום או תקופה ארוכה יותר לפי קביעת הרשם לענייני ירושה. לכן, במידה והינך מעוניין להגיש התנגדות עליך להגישה בתוך המועד הקבוע, קרי, 14 ימים.</p></div></details><details><summary>מה היתרונות בעריכת צוואה?<span class="pm" aria-hidden="true"></span></summary><div class="answer"><p>צוואה שנערכה כדין ובהתאם לחוק הירושה יכולה למנוע בעתיד, לאחר מות המצווה, מחלוקות בין יורשים. לעריכת צוואה מספר יתרונות מרכזיים: הראשון, מניעת מחלוקות בין יורשים וחלוקה מסודרת של נכסי העזבון; השני, מתן אפשרות לשלול זכויות מיורש על-פי דין (הדרת/סילוק יורש מירושתו); השלישי, מתן אפשרות לקבוע חלוקת רכוש/כספים וכיוצא בזה שונה מזו הקבועה בחוק הירושה; הרביעי, בעשיית צוואה כדין המצווה יכול להיות בטוח שחלוקת עזבונו תמומש; החמישי, במסגרת הצוואה ניתן להוריש לאדם שאינן בן משפחה (אינו יורש על-פי דין); השישי, בזוגיות פרק ב&#x27;, למשל, ניתן להבטיח כי נכסי העזבון השייכים למצווה יועברו לילדיו מנישואיו ראשוניים.</p></div></details><details><summary>מהי צוואה הדדית?<span class="pm" aria-hidden="true"></span></summary><div class="answer"><p>צוואה הדדית היא צוואה משותפת של שני מצווים כאשר ההסדרים שקבע אחד המצווים מבוססים על ההסדרים שקבע המצווה השני ולא היו נערכים לולא הסדרים כאמור {דוגמא טיפוסית היא צוואה של בני זוג שהיא פרי החלטה משותפת לערוך צוואה}. בצוואה המשותפת וההדדית קיים אינטרס הסתמכות ברור. על-פי עצם ההגדרה של ההדדיות, ההוראות של המצווה האחד נקבעות על יסוד הוראותיו של המצווה האחר. הוראותיו של האחד הן התמורה להוראותיו של האחר. על-כן, בצוואה משותפת והדדית יש להתחשב - שעה שמפרשים את הוראות הצוואה - באומד-הדעת המשותף של המצווים כולם. מבחינה זו דומה צוואה משותפת והדדית לחוזה יותר משהיא דומה לצוואה.</p></div></details><details><summary>מהי צוואה נוטריונית?<span class="pm" aria-hidden="true"></span></summary><div class="answer"><p>צוואה בפני נוטריון הינה למעשה צוואה בפני רשות המוגדרת בסעיף 22 לחוק הירושה. על-פי החוק, ישנם מספר תנאים לקבילותה של צוואה מסוג זה. ראשית, צוואה נעשית בעל-פה או בכתב בפני נוטריון. לאחר-מכן, דברי המצווה נקראים בפניו על-ידי הנוטריון והמצווה צריך להצהיר כי זו אכן צוואתו. הנוטריון מאשר על פני הצוואה כי המצווה הצהיר כי זו צוואתו ושהדברים הוקראו בפניו. המצווה רשאי להפקיד את הצוואה אשר נערכה בפני הנוטריון אצל הרשם לענייני ירושה. על-פי החוק צוואה בפני נוטריון הינה ראיה לכאורה כי המצווה ערך אותה כרצונו, בתאריך ובמקום אשר נקובים בה.</p></div></details></div>
       <p style="margin-top:2rem"><a class="link-arrow" href="faq.html">לכל השאלות והתשובות<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></p>
     </div>
-    <aside class="aside" aria-label="יצירת קשר"><div class="aside-box on-ink">
-  <h2>לתיאום פגישת ייעוץ</h2>
+    <aside class="aside" aria-label="יצירת קשר"><div class="aside-box">
+  <h2>לשיחה עם המשרד</h2>
   <p>נשמח לשמוע את פרטי העניין ולחזור אליכם בהקדם.</p>
   <a class="tel" href="tel:+97235753430">03-5753430</a>
   <a class="btn" href="contact.html">השארת פרטים</a>
@@ -249,7 +220,7 @@
   </div>
 </section>
 
-<section class="section on-ink grain" aria-labelledby="cf-title">
+<section class="section section--sand" aria-labelledby="cf-title">
   <div class="wrap contact-grid">
     <div class="reveal">
       <p class="eyebrow">צור קשר</p>
@@ -310,7 +281,7 @@
   <div class="wrap">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="1" y="1" width="46" height="46" fill="none" stroke="#C9A96E" stroke-width="1"/><rect x="5" y="5" width="38" height="38" fill="none" stroke="#C9A96E" stroke-width=".6" opacity=".55"/><text x="24" y="31.5" text-anchor="middle" font-family="Bellefair, Frank Ruhl Libre, serif" font-size="20" fill="#E2C99A" letter-spacing="1">נ·מ</text></svg><span class="brand-text"><span class="brand-name">נרקיס, מרקוס</span> <span class="brand-sub">משרד עורכי דין ונוטריון</span><span class="visually-hidden"> – לעמוד הבית</span></span></a>
+        <a class="brand" href="index.html"><span class="brand-text"><span class="brand-name">נרקיס, מרקוס</span> <span class="brand-sub">משרד עורכי דין ונוטריון</span><span class="visually-hidden"> – לעמוד הבית</span></span></a>
         <p>ייצוג וליווי משפטי אישי בדיני ירושה, צוואות ועזבונות, בדיני משפחה ובענייני נוטריון.</p>
         <div class="social">
           <a href="https://www.facebook.com/shlomi.narkis/" rel="noopener" aria-label="עמוד הפייסבוק של עו&quot;ד שלומי נרקיס"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v7h4v-7h3l1-4h-4V8z" fill="currentColor" stroke="none"/></svg></a>
@@ -342,8 +313,7 @@
   </div>
 </footer>
 <nav class="quickbar" aria-label="פעולות מהירות">
-  <a href="tel:+97235753430"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>חיוג למשרד</a>
-  <a href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="1.5"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>תיאום פגישה</a>
+  <a href="tel:+97235753430"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>חיוג למשרד <span dir="ltr">03-5753430</span></a>
 </nav>
 <button class="a11y-toggle" type="button" aria-expanded="false" aria-controls="a11y-panel" aria-label="תפריט נגישות"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="4.5" r="2"/><path d="M4 8.5c3 .8 5.5 1 8 1s5-.2 8-1"/><path d="M12 9.5V14m0 0-3.5 7M12 14l3.5 7"/></svg></button>
 <div class="a11y-panel" id="a11y-panel" role="dialog" aria-modal="false" aria-labelledby="a11y-title" hidden>

@@ -78,12 +78,6 @@ def icon(name, cls=''):
             f'stroke-linejoin="round" aria-hidden="true" focusable="false">{I[name]}</svg>')
 
 
-MONOGRAM = ('<svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">'
-            '<rect x="1" y="1" width="46" height="46" fill="none" stroke="#C9A96E" stroke-width="1"/>'
-            '<rect x="5" y="5" width="38" height="38" fill="none" stroke="#C9A96E" stroke-width=".6" opacity=".55"/>'
-            '<text x="24" y="31.5" text-anchor="middle" font-family="Bellefair, Frank Ruhl Libre, serif" font-size="20" fill="#E2C99A" '
-            'letter-spacing="1">נ·מ</text></svg>')
-
 NAV = [('about.html', 'המשרד'), ('practice.html', 'תחומי עיסוק'), ('notary.html', 'נוטריון'), ('books.html', 'ספרים'),
        ('articles/', 'מרכז הידע'), ('contact.html', 'צור קשר')]
 
@@ -95,35 +89,20 @@ def header(p, active):
         items.append(f'<li><a href="{p}{href}"{cur}>{label}</a></li>')
     return f'''<a class="skip-link" href="#main">דילוג לתוכן העמוד</a>
 <header class="site-header">
-  <div class="topbar">
-    <div class="wrap">
-      <div class="topbar-items">
-        <span>{E(C.ADDRESS_SHORT)}</span>
-        <span aria-hidden="true">◆</span>
-        <a href="mailto:{C.EMAIL}">{C.EMAIL}</a>
-      </div>
-      <div class="topbar-items">
-        <a href="{p}accessibility.html">הצהרת נגישות</a>
-        <a href="tel:{C.MOBILE_INTL}">נייד: <span dir="ltr">{C.MOBILE}</span></a>
-      </div>
-    </div>
-  </div>
   <div class="wrap header-main">
     <a class="brand" href="{p}index.html">
-      {MONOGRAM}
       <span class="brand-text"><span class="brand-name">{E(C.FIRM_SHORT)}</span> <span class="brand-sub">משרד עורכי דין ונוטריון</span><span class="visually-hidden"> – לעמוד הבית</span></span>
     </a>
     <nav class="nav" id="site-nav" aria-label="ניווט ראשי">
       <ul>{"".join(items)}</ul>
       <div class="nav-extra">
-        <a class="btn" href="{p}contact.html">לתיאום פגישת ייעוץ</a>
-        <a class="btn btn--ghost" href="tel:{C.PHONE_INTL}">{icon("phone")}<span dir="ltr">{C.PHONE}</span></a>
+        <a class="btn" href="tel:{C.PHONE_INTL}">{icon("phone")}חיוג למשרד <span dir="ltr">{C.PHONE}</span></a>
+        <a class="btn btn--ghost" href="tel:{C.MOBILE_INTL}">נייד <span dir="ltr">{C.MOBILE}</span></a>
       </div>
     </nav>
     <div class="nav-backdrop" aria-hidden="true"></div>
     <div class="header-cta">
-      <a class="btn btn--ghost btn--phone" href="tel:{C.PHONE_INTL}" aria-label="חיוג למשרד {C.PHONE}">{icon("phone")}<span dir="ltr">{C.PHONE}</span></a>
-      <a class="btn btn--cta" href="{p}contact.html">לתיאום פגישה</a>
+      <a class="header-tel" href="tel:{C.PHONE_INTL}" aria-label="חיוג למשרד {C.PHONE}">{icon("phone")}<span dir="ltr">{C.PHONE}</span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="פתיחת תפריט הניווט">{icon("menu")}</button>
     </div>
   </div>
@@ -165,7 +144,7 @@ def footer(p):
   <div class="wrap">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a class="brand" href="{p}index.html">{MONOGRAM}<span class="brand-text"><span class="brand-name">{E(C.FIRM_SHORT)}</span> <span class="brand-sub">משרד עורכי דין ונוטריון</span><span class="visually-hidden"> – לעמוד הבית</span></span></a>
+        <a class="brand" href="{p}index.html"><span class="brand-text"><span class="brand-name">{E(C.FIRM_SHORT)}</span> <span class="brand-sub">משרד עורכי דין ונוטריון</span><span class="visually-hidden"> – לעמוד הבית</span></span></a>
         <p>ייצוג וליווי משפטי אישי בדיני ירושה, צוואות ועזבונות, בדיני משפחה ובענייני נוטריון.</p>
         <div class="social">
           <a href="{C.FACEBOOK}" rel="noopener" aria-label="עמוד הפייסבוק של עו&quot;ד שלומי נרקיס">{icon("facebook")}</a>
@@ -197,8 +176,7 @@ def footer(p):
   </div>
 </footer>
 <nav class="quickbar" aria-label="פעולות מהירות">
-  <a href="tel:{C.PHONE_INTL}">{icon("phone")}חיוג למשרד</a>
-  <a href="{p}contact.html">{icon("calendar")}תיאום פגישה</a>
+  <a href="tel:{C.PHONE_INTL}">{icon("phone")}חיוג למשרד <span dir="ltr">{C.PHONE}</span></a>
 </nav>'''
 
 
@@ -238,8 +216,8 @@ def page(path, title, desc, body, active=None, extra_head='', og_type='website',
 <meta property="og:url" content="{E(canonical)}">
 <meta property="og:image" content="{C.BASE_URL}/assets/img/og.jpg">
 <link rel="icon" href="{p}assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="{p}assets/fonts/frank-hebrew.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="{p}assets/fonts/assistant-hebrew.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{p}assets/fonts/noto-serif-hebrew.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{p}assets/fonts/plex-400-hebrew.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{p}assets/css/site.css">
 <script>try{{var s=JSON.parse(localStorage.getItem('nm-a11y')||'{{}}'),d=document.documentElement;d.className+=' js';for(var k in s){{if(s[k]&&k!=='fs')d.className+=' a11y-'+k}}if(s.fs)d.className+=' a11y-fs-'+s.fs;if(innerWidth<=1180*([1,1.125,1.25,1.4375][s.fs|0]||1))d.className+=' nav-compact'}}catch(e){{}}</script>
 {extra_head}
@@ -268,7 +246,7 @@ def page_hero(p, crumbs, title, lead='', eyebrow='', extra=''):
     cr = ''.join(f'<li><a href="{p}{h}">{E(t)}</a></li>' if h else f'<li aria-current="page">{E(t)}</li>' for t, h in crumbs)
     eb = f'<p class="eyebrow">{E(eyebrow)}</p>' if eyebrow else ''
     ld = f'<p class="lead">{lead}</p>' if lead else ''
-    return f'''<section class="page-hero on-ink grain">
+    return f'''<section class="page-hero">
   <div class="wrap">
     <nav class="breadcrumbs" aria-label="פירורי לחם"><ol><li><a href="{p}index.html">דף הבית</a></li>{cr}</ol></nav>
     {eb}<h1>{title}</h1>{ld}{extra}
@@ -276,8 +254,8 @@ def page_hero(p, crumbs, title, lead='', eyebrow='', extra=''):
 </section>'''
 
 
-def aside_contact(p, title='לתיאום פגישת ייעוץ'):
-    return f'''<div class="aside-box on-ink">
+def aside_contact(p, title='לשיחה עם המשרד'):
+    return f'''<div class="aside-box">
   <h2>{title}</h2>
   <p>נשמח לשמוע את פרטי העניין ולחזור אליכם בהקדם.</p>
   <a class="tel" href="tel:{C.PHONE_INTL}">{C.PHONE}</a>
@@ -358,12 +336,12 @@ def contact_form(p, idp='cf', heading='נשמח לעמוד לרשותכם', leve
 
 
 def cta_band(p):
-    return f'''<section class="section--tight on-ink grain" aria-labelledby="cta-title">
+    return f'''<section class="section--tight section--sand" aria-labelledby="cta-title">
   <div class="wrap cta-band reveal">
-    <div><p class="eyebrow">פגישת ייעוץ</p><h2 id="cta-title">כל עניין משפטי מתחיל בשיחה אחת.</h2></div>
+    <div><h2 id="cta-title">כל עניין משפטי מתחיל בשיחה אחת.</h2><p class="lead">נשמח לשמוע את פרטי העניין ולחזור אליכם בהקדם.</p></div>
     <div class="actions">
-      <a class="btn" href="{p}contact.html">לתיאום פגישה</a>
-      <a class="btn btn--ghost" href="tel:{C.PHONE_INTL}">{icon("phone")}<span dir="ltr">{C.PHONE}</span></a>
+      <a class="btn" href="tel:{C.PHONE_INTL}">{icon("phone")}<span dir="ltr">{C.PHONE}</span></a>
+      <a class="btn btn--ghost" href="{p}contact.html">השארת פרטים</a>
     </div>
   </div>
 </section>'''
@@ -376,7 +354,6 @@ def build_home():
     for i, a in enumerate(C.AREAS, 1):
         href = a.get('href', a['slug'] + '.html')
         areas += f'''<a class="area reveal" href="{href}">
-  <span class="area-num" aria-hidden="true">{i:02d}</span>
   <h3>{E(a["title"])}</h3>
   <p>{E(a["short"])}</p>
   <span class="link-arrow" aria-hidden="true">למידע נוסף{icon("arrow")}</span>
@@ -387,36 +364,31 @@ def build_home():
     books = ''.join(f'''<article class="book reveal"><span class="book-author">שלומי נרקיס, עו"ד ונוטריון</span><span class="book-orn" aria-hidden="true"></span><h3>{E(b["t"])}</h3>
   <span class="book-foot"><span>{E(b.get("y", ""))}</span><span>{E(b["k"])}</span></span></article>''' for b in C.BOOKS[:5])
     body = f'''
-<section class="hero on-ink grain" aria-labelledby="hero-title">
-  <div class="wrap">
-    <div class="hero-grid">
-      <div>
-        <p class="eyebrow">משרד עורכי דין ונוטריון · רמת גן</p>
-        <h1 id="hero-title" class="display">שלומי נרקיס<span class="gold">עורך דין ונוטריון</span></h1>
-        <p class="lead">ייצוג וליווי משפטי אישי ודיסקרטי בדיני ירושה, צוואות ועזבונות ובדיני משפחה – מעריכת צוואה ועד סכסוכי ירושה מורכבים, בכלל הערכאות.</p>
-        <div class="hero-actions">
-          <a class="btn" href="contact.html">לתיאום פגישת ייעוץ</a>
-          <a class="btn btn--ghost" href="tel:{C.PHONE_INTL}">{icon("phone")}<span dir="ltr">{C.PHONE}</span></a>
-        </div>
-      </div>
-      <figure class="portrait">
-        <div class="portrait-frame">
-          <picture>
-            <source type="image/webp" srcset="assets/img/shlomi-narkis-640.webp 640w, assets/img/shlomi-narkis-1000.webp 1000w" sizes="(max-width: 960px) 78vw, 440px">
-            <img src="assets/img/shlomi-narkis-1000.jpg" srcset="assets/img/shlomi-narkis-640.jpg 640w, assets/img/shlomi-narkis-1000.jpg 1000w" sizes="(max-width: 960px) 78vw, 440px" width="1000" height="1250" alt="עו&quot;ד שלומי נרקיס" fetchpriority="high">
-          </picture>
-        </div>
-        <figcaption><strong>מחבר למעלה מעשרים ספרים</strong>בדיני ירושה, עזבון ומשפחה</figcaption>
-      </figure>
-    </div>
-    <div class="creds">
-      <div class="cred"><b>+20</b><span>ספרים מקצועיים פרי עטו</span></div>
-      <div class="cred"><b>+180</b><span>מאמרים מקצועיים במרכז הידע</span></div>
-      <div class="cred"><b>נוטריון</b><span>שירותי נוטריון במשרד</span></div>
-      <div class="cred"><b>כלל הערכאות</b><span>ייצוג עד בית המשפט העליון</span></div>
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-text">
+    <p class="hero-label">עורך דין ונוטריון · רמת גן</p>
+    <h1 id="hero-title" class="display">שלומי נרקיס</h1>
+    <p class="hero-sub"><strong>ירושה, צוואות ועיזבונות ודיני משפחה.</strong> ייצוג וליווי אישי ודיסקרטי – מעריכת הצוואה ועד בית המשפט העליון.</p>
+    <div class="hero-actions">
+      <a class="btn" href="tel:{C.PHONE_INTL}">{icon("phone")}חיוג למשרד <span dir="ltr">{C.PHONE}</span></a>
+      <a class="btn btn--ghost" href="contact.html">השארת פרטים</a>
     </div>
   </div>
+  <figure class="hero-photo">
+    <picture>
+      <source type="image/webp" srcset="assets/img/shlomi-narkis-640.webp 640w, assets/img/shlomi-narkis-1000.webp 1000w" sizes="(max-width: 900px) 100vw, 40vw">
+      <img src="assets/img/shlomi-narkis-1000.jpg" srcset="assets/img/shlomi-narkis-640.jpg 640w, assets/img/shlomi-narkis-1000.jpg 1000w" sizes="(max-width: 900px) 100vw, 40vw" width="1000" height="1250" alt="עו&quot;ד שלומי נרקיס" fetchpriority="high">
+    </picture>
+  </figure>
 </section>
+<div class="creds-band">
+  <div class="wrap creds">
+    <div class="cred"><b>20+</b><span>ספרים מקצועיים פרי עטו</span></div>
+    <div class="cred"><b>180+</b><span>מאמרים במרכז הידע</span></div>
+    <div class="cred"><b>נוטריון</b><span>שירותי נוטריון במשרד</span></div>
+    <div class="cred"><b>כל הערכאות</b><span>ייצוג עד בית המשפט העליון</span></div>
+  </div>
+</div>
 
 <section class="section section--paper" aria-labelledby="about-title">
   <div class="wrap statement">
@@ -444,7 +416,7 @@ def build_home():
   </div>
 </section>
 
-<section class="section on-ink grain" aria-labelledby="why-title">
+<section class="section section--sand" aria-labelledby="why-title">
   <div class="wrap">
     <div class="section-head reveal">
       <p class="eyebrow">הגישה שלנו</p>
@@ -471,7 +443,7 @@ def build_home():
   </div>
 </section>
 
-<section class="section on-ink grain" aria-labelledby="books-title">
+<section class="section on-ink" aria-labelledby="books-title">
   <div class="wrap">
     <div class="section-head reveal">
       <p class="eyebrow">ספרים</p>
@@ -510,7 +482,7 @@ def build_home():
   </div>
 </section>
 
-<section class="section on-ink grain" aria-labelledby="cf-title">
+<section class="section section--sand" aria-labelledby="cf-title">
   <div class="wrap contact-grid">
     <div class="reveal">
       <p class="eyebrow">צור קשר</p>
@@ -582,7 +554,7 @@ def build_areas():
     cards = ''
     for i, a in enumerate(C.AREAS, 1):
         href = a.get('href', a['slug'] + '.html')
-        cards += f'''<a class="area reveal" href="{href}"><span class="area-num" aria-hidden="true">{i:02d}</span><h2 style="font-size:1.6rem;margin:0">{E(a["title"])}</h2><p>{E(a["short"])}</p><span class="link-arrow" aria-hidden="true">למידע נוסף{icon("arrow")}</span></a>'''
+        cards += f'''<a class="area reveal" href="{href}"><h2>{E(a["title"])}</h2><p>{E(a["short"])}</p><span class="link-arrow" aria-hidden="true">למידע נוסף{icon("arrow")}</span></a>'''
     body = page_hero(p, [('תחומי עיסוק', None)], 'תחומי עיסוק', 'דיני ירושה, צוואות ועזבונות, דיני משפחה ושירותי נוטריון – ליווי משפטי אישי, מתכנון העתיד ועד ההכרעה.', 'המשרד') + f'''
 <section class="section section--ivory"><div class="wrap"><div class="areas">{cards}</div></div></section>
 {cta_band(p)}'''
@@ -614,7 +586,7 @@ def build_notary():
       <ul>{article_link(p, 119)}{article_link(p, 169)}{article_link(p, 214)}</ul>
       <p class="note">אגרות השירותים הנוטריוניים נקבעות בתקנות הנוטריונים (שכר שירותים). {E(C.DISCLAIMER)}</p>
     </div>
-    <aside class="aside" aria-label="מידע נוסף">{aside_contact(p, "לתיאום שירות נוטריוני")}{area_nav(p, "notary")}</aside>
+    <aside class="aside" aria-label="מידע נוסף">{aside_contact(p, "שירותי נוטריון במשרד")}{area_nav(p, "notary")}</aside>
   </div>
 </section>
 {cta_band(p)}'''
@@ -677,7 +649,7 @@ def build_books():
     p = ''
     shelf = ''
     for b in C.BOOKS:
-        shelf += f'''<article class="book reveal"><span class="book-author">שלומי נרקיס, עו"ד ונוטריון</span><span class="book-orn" aria-hidden="true"></span><h2 style="font-family:var(--serif);font-size:1.2rem;line-height:1.4;color:#fff;margin:0">{E(b["t"])}</h2>
+        shelf += f'''<article class="book reveal"><span class="book-author">שלומי נרקיס, עו"ד ונוטריון</span><span class="book-orn" aria-hidden="true"></span><h2>{E(b["t"])}</h2>
   <span class="book-foot"><span>{E(b.get("y", ""))}</span><span>{E(b["k"])}</span></span></article>'''
     detailed = ''.join(f'<h3>{E(b["t"])}</h3><p>{E(b["d"])}</p>' for b in C.BOOKS if b.get('d'))
     body = page_hero(p, [('ספרים', None)], 'ספרים פרי עטו של עו"ד שלומי נרקיס',
@@ -852,7 +824,7 @@ def build_contact():
     p = ''
     body = page_hero(p, [('צור קשר', None)], 'צור קשר',
                      'מעוניינים לערוך צוואה, להגיש התנגדות לצו ירושה או לצו קיום צוואה, או להתייעץ בכל עניין אחר הקשור לירושה ולמשפחה? השאירו פרטים ונחזור אליכם בהקדם.', 'נשמח לעמוד לרשותכם') + f'''
-<section class="section on-ink grain">
+<section class="section section--paper">
   <div class="wrap contact-grid">
     <div>
       <h2 class="section-title" style="font-size:2rem">פרטי המשרד</h2>
@@ -882,13 +854,13 @@ def build_contact():
       </div>
       <div class="map-art" aria-hidden="true">
         <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
-          <defs><pattern id="g" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0v24" fill="none" stroke="rgba(201,169,110,.12)"/></pattern></defs>
+          <defs><pattern id="g" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0v24" fill="none" stroke="rgba(31,74,58,.08)"/></pattern></defs>
           <rect width="400" height="300" fill="url(#g)"/>
-          <path d="M-10 210 C 90 180, 170 200, 230 150 S 360 80, 420 70" stroke="rgba(201,169,110,.55)" stroke-width="10" fill="none"/>
-          <path d="M60 -10 L 140 310" stroke="rgba(201,169,110,.25)" stroke-width="5"/>
-          <path d="M300 -10 L 250 310" stroke="rgba(201,169,110,.25)" stroke-width="5"/>
-          <circle cx="232" cy="150" r="34" fill="rgba(201,169,110,.15)"/><circle cx="232" cy="150" r="9" fill="#E2C99A"/>
-          <text x="232" y="112" text-anchor="middle" fill="#E2C99A" font-family="Assistant, Arial" font-size="15">דרך בן גוריון 34</text>
+          <path d="M-10 210 C 90 180, 170 200, 230 150 S 360 80, 420 70" stroke="rgba(31,74,58,.35)" stroke-width="10" fill="none"/>
+          <path d="M60 -10 L 140 310" stroke="rgba(31,74,58,.14)" stroke-width="5"/>
+          <path d="M300 -10 L 250 310" stroke="rgba(31,74,58,.14)" stroke-width="5"/>
+          <circle cx="232" cy="150" r="34" fill="rgba(31,74,58,.12)"/><circle cx="232" cy="150" r="9" fill="#1F4A3A"/>
+          <text x="232" y="112" text-anchor="middle" fill="#1F4A3A" font-family="IBM Plex Sans Hebrew, Arial" font-size="15">דרך בן גוריון 34</text>
         </svg>
       </div>
     </div>
@@ -1003,19 +975,6 @@ def write_static():
     for k, v in PAGE_MAP.items():
         lines.append(f'/index2.php id={k} /{v} 301')
     open(os.path.join(OUT, '_redirects'), 'w').write('\n'.join(lines) + '\n')
-
-
-def build_og():
-    from PIL import Image, ImageDraw, ImageFont
-    base = Image.open(os.path.join(OUT, 'assets/img/og-base.jpg')).convert('RGB')
-    d = ImageDraw.Draw(base)
-    d.rectangle([504, 0, 1200, 630], fill=(11, 18, 32))
-    d.line([(560, 360), (700, 360)], fill=(201, 169, 110), width=2)
-    try:
-        f1 = ImageFont.truetype('/tmp/claude-0/s/022722099323/scratchpad/fonts/FrankRuhl.ttf', 64)
-    except Exception:
-        f1 = None
-    base.save(os.path.join(OUT, 'assets/img/og.jpg'), quality=86)
 
 
 if __name__ == '__main__':

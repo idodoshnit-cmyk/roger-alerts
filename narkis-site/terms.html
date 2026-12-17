@@ -15,8 +15,8 @@
 <meta property="og:url" content="https://shlomi-narkis.co.il/terms.html">
 <meta property="og:image" content="https://shlomi-narkis.co.il/assets/img/og.jpg">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/frank-hebrew.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/assistant-hebrew.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/noto-serif-hebrew.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/plex-400-hebrew.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
 <script>try{var s=JSON.parse(localStorage.getItem('nm-a11y')||'{}'),d=document.documentElement;d.className+=' js';for(var k in s){if(s[k]&&k!=='fs')d.className+=' a11y-'+k}if(s.fs)d.className+=' a11y-fs-'+s.fs;if(innerWidth<=1180*([1,1.125,1.25,1.4375][s.fs|0]||1))d.className+=' nav-compact'}catch(e){}</script>
 
@@ -24,41 +24,26 @@
 <body>
 <a class="skip-link" href="#main">דילוג לתוכן העמוד</a>
 <header class="site-header">
-  <div class="topbar">
-    <div class="wrap">
-      <div class="topbar-items">
-        <span>דרך בן גוריון 34, רמת גן</span>
-        <span aria-hidden="true">◆</span>
-        <a href="mailto:shlomi@shlomi-narkis.co.il">shlomi@shlomi-narkis.co.il</a>
-      </div>
-      <div class="topbar-items">
-        <a href="accessibility.html">הצהרת נגישות</a>
-        <a href="tel:+972522583544">נייד: <span dir="ltr">052-2583544</span></a>
-      </div>
-    </div>
-  </div>
   <div class="wrap header-main">
     <a class="brand" href="index.html">
-      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="1" y="1" width="46" height="46" fill="none" stroke="#C9A96E" stroke-width="1"/><rect x="5" y="5" width="38" height="38" fill="none" stroke="#C9A96E" stroke-width=".6" opacity=".55"/><text x="24" y="31.5" text-anchor="middle" font-family="Bellefair, Frank Ruhl Libre, serif" font-size="20" fill="#E2C99A" letter-spacing="1">נ·מ</text></svg>
       <span class="brand-text"><span class="brand-name">נרקיס, מרקוס</span> <span class="brand-sub">משרד עורכי דין ונוטריון</span><span class="visually-hidden"> – לעמוד הבית</span></span>
     </a>
     <nav class="nav" id="site-nav" aria-label="ניווט ראשי">
       <ul><li><a href="about.html">המשרד</a></li><li><a href="practice.html">תחומי עיסוק</a></li><li><a href="notary.html">נוטריון</a></li><li><a href="books.html">ספרים</a></li><li><a href="articles/">מרכז הידע</a></li><li><a href="contact.html">צור קשר</a></li></ul>
       <div class="nav-extra">
-        <a class="btn" href="contact.html">לתיאום פגישת ייעוץ</a>
-        <a class="btn btn--ghost" href="tel:+97235753430"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span dir="ltr">03-5753430</span></a>
+        <a class="btn" href="tel:+97235753430"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>חיוג למשרד <span dir="ltr">03-5753430</span></a>
+        <a class="btn btn--ghost" href="tel:+972522583544">נייד <span dir="ltr">052-2583544</span></a>
       </div>
     </nav>
     <div class="nav-backdrop" aria-hidden="true"></div>
     <div class="header-cta">
-      <a class="btn btn--ghost btn--phone" href="tel:+97235753430" aria-label="חיוג למשרד 03-5753430"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span dir="ltr">03-5753430</span></a>
-      <a class="btn btn--cta" href="contact.html">לתיאום פגישה</a>
+      <a class="header-tel" href="tel:+97235753430" aria-label="חיוג למשרד 03-5753430"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span dir="ltr">03-5753430</span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="פתיחת תפריט הניווט"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path class="l1" d="M4 7h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 17h16"/></svg></button>
     </div>
   </div>
 </header>
 <main id="main" tabindex="-1">
-<section class="page-hero on-ink grain">
+<section class="page-hero">
   <div class="wrap">
     <nav class="breadcrumbs" aria-label="פירורי לחם"><ol><li><a href="index.html">דף הבית</a></li><li aria-current="page">תנאי שימוש</li></ol></nav>
     <h1>תנאי שימוש</h1><p class="lead">השימוש באתר זה כפוף לתנאים המפורטים להלן. הגלישה באתר מהווה הסכמה לתנאים אלה. עודכנו לאחרונה: 17.12.2026.</p>
@@ -70,7 +55,7 @@
       <nav class="toc" aria-labelledby="ltoc"><h2 id="ltoc">בעמוד זה</h2><ol><li><a href="#s1">כללי</a></li><li><a href="#s2">המידע באתר אינו ייעוץ משפטי</a></li><li><a href="#s3">יחסי עורך דין–לקוח</a></li><li><a href="#s4">קניין רוחני</a></li><li><a href="#s5">פסקי דין וחקיקה</a></li><li><a href="#s6">קישורים חיצוניים</a></li><li><a href="#s7">אחריות</a></li><li><a href="#s8">פרטיות ונגישות</a></li><li><a href="#s9">דין וסמכות שיפוט</a></li><li><a href="#s10">יצירת קשר</a></li></ol></nav>
       <h2 id="s1">כללי</h2><p>אתר זה מופעל על-ידי משרד עורכי הדין נרקיס, מרקוס – משרד עורכי דין ונוטריון (להלן: "המשרד"). התנאים מנוסחים בלשון זכר מטעמי נוחות בלבד, והם מתייחסים לכל המגדרים.</p><h2 id="s2">המידע באתר אינו ייעוץ משפטי</h2><p>האמור באתר זה הוא מידע כללי בלבד, ואינו מהווה ייעוץ משפטי, חוות דעת או תחליף להתייעצות עם עורך דין בהתאם לנסיבות הספציפיות של כל מקרה. פנייה דרך האתר אינה יוצרת יחסי עורך דין–לקוח.</p><p>המידע, המאמרים, השאלות והתשובות והסרטונים באתר נכתבו במועדים שונים ועשויים שלא לשקף את המצב המשפטי העדכני. אין להסתמך עליהם לצורך קבלת החלטות, ויש להתייעץ עם עורך דין בטרם נקיטת כל פעולה.</p><h2 id="s3">יחסי עורך דין–לקוח</h2><p>פנייה למשרד באמצעות האתר, בטלפון או בדואר אלקטרוני אינה יוצרת יחסי עורך דין–לקוח ואינה מחייבת את המשרד לטפל בעניין. יחסי עורך דין–לקוח ייווצרו רק לאחר הסכמה מפורשת וחתימה על הסכם התקשרות.</p><h2 id="s4">קניין רוחני</h2><p>כל הזכויות בתכני האתר – לרבות המאמרים, הטקסטים, העיצוב, הסמלים, התמונות והסרטונים – שמורות לעו"ד שלומי נרקיס ולמשרד, אלא אם צוין אחרת. אין להעתיק, להפיץ, לשכפל, לפרסם, לתרגם או לעשות שימוש מסחרי בתכנים, בכל צורה ובכל אמצעי – לרבות צילום, הקלטה והקלדה – ללא אישור מראש ובכתב של עו"ד שלומי נרקיס. מותר לשתף קישור לעמודי האתר ולצטט קטעים קצרים לשימוש אישי, תוך ציון המקור.</p><h2 id="s5">פסקי דין וחקיקה</h2><p>פסקי הדין המוצגים באתר מובאים כפי שפורסמו, לצורכי מידע בלבד. נוסחי החקיקה מוצגים באמצעות קישורים למאגרים חיצוניים; הנוסח המחייב הוא הנוסח הרשמי כפי שפורסם ברשומות.</p><h2 id="s6">קישורים חיצוניים</h2><p>האתר כולל קישורים לאתרים של צדדים שלישיים. המשרד אינו אחראי לתוכנם, לזמינותם או למדיניות הפרטיות שלהם.</p><h2 id="s7">אחריות</h2><p>המשרד עושה מאמצים לשמור על אתר מדויק, זמין ומאובטח, אך אינו מתחייב שהאתר יפעל ללא תקלות או הפרעות. המשרד לא יישא באחריות לכל נזק שייגרם כתוצאה מהסתמכות על המידע באתר או מהשימוש בו.</p><h2 id="s8">פרטיות ונגישות</h2><p>השימוש במידע אישי באתר כפוף ל<a href="privacy.html">מדיניות הפרטיות</a>. פרטים על נגישות האתר והמשרד מופיעים ב<a href="accessibility.html">הצהרת הנגישות</a>.</p><h2 id="s9">דין וסמכות שיפוט</h2><p>על תנאי שימוש אלה ועל השימוש באתר יחולו דיני מדינת ישראל בלבד. סמכות השיפוט הייחודית בכל עניין הנוגע לאתר נתונה לבתי המשפט המוסמכים במחוז תל אביב-יפו.</p><h2 id="s10">יצירת קשר</h2><ul><li>בטלפון: <a href="tel:+97235753430" dir="ltr">03-5753430</a></li><li>בדואר אלקטרוני: <a href="mailto:shlomi@shlomi-narkis.co.il">shlomi@shlomi-narkis.co.il</a></li><li>בדואר: דרך בן גוריון דוד 34, בית הלפיד, רמת גן</li></ul>
     </div>
-    <aside class="aside" aria-label="מידע נוסף"><div class="aside-box on-ink">
+    <aside class="aside" aria-label="מידע נוסף"><div class="aside-box">
   <h2>שאלות בנושא?</h2>
   <p>נשמח לשמוע את פרטי העניין ולחזור אליכם בהקדם.</p>
   <a class="tel" href="tel:+97235753430">03-5753430</a>
@@ -83,7 +68,7 @@
   <div class="wrap">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="1" y="1" width="46" height="46" fill="none" stroke="#C9A96E" stroke-width="1"/><rect x="5" y="5" width="38" height="38" fill="none" stroke="#C9A96E" stroke-width=".6" opacity=".55"/><text x="24" y="31.5" text-anchor="middle" font-family="Bellefair, Frank Ruhl Libre, serif" font-size="20" fill="#E2C99A" letter-spacing="1">נ·מ</text></svg><span class="brand-text"><span class="brand-name">נרקיס, מרקוס</span> <span class="brand-sub">משרד עורכי דין ונוטריון</span><span class="visually-hidden"> – לעמוד הבית</span></span></a>
+        <a class="brand" href="index.html"><span class="brand-text"><span class="brand-name">נרקיס, מרקוס</span> <span class="brand-sub">משרד עורכי דין ונוטריון</span><span class="visually-hidden"> – לעמוד הבית</span></span></a>
         <p>ייצוג וליווי משפטי אישי בדיני ירושה, צוואות ועזבונות, בדיני משפחה ובענייני נוטריון.</p>
         <div class="social">
           <a href="https://www.facebook.com/shlomi.narkis/" rel="noopener" aria-label="עמוד הפייסבוק של עו&quot;ד שלומי נרקיס"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v7h4v-7h3l1-4h-4V8z" fill="currentColor" stroke="none"/></svg></a>
@@ -115,8 +100,7 @@
   </div>
 </footer>
 <nav class="quickbar" aria-label="פעולות מהירות">
-  <a href="tel:+97235753430"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>חיוג למשרד</a>
-  <a href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="1.5"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>תיאום פגישה</a>
+  <a href="tel:+97235753430"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>חיוג למשרד <span dir="ltr">03-5753430</span></a>
 </nav>
 <button class="a11y-toggle" type="button" aria-expanded="false" aria-controls="a11y-panel" aria-label="תפריט נגישות"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="4.5" r="2"/><path d="M4 8.5c3 .8 5.5 1 8 1s5-.2 8-1"/><path d="M12 9.5V14m0 0-3.5 7M12 14l3.5 7"/></svg></button>
 <div class="a11y-panel" id="a11y-panel" role="dialog" aria-modal="false" aria-labelledby="a11y-title" hidden>
