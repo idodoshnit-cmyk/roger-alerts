@@ -4,4 +4,4 @@ date,family,num,bot,side,ticker,entry_time,entry,stop,target,vanished,first_logg
 2026-12-17,batch,287,287 D_VOLRANK1_GREEN_TOP,L,BW,10:05,4.29,4.21,4.53,1,10:12:40,TAKEN,4.315000057220459,,open,10:13,,,none,1,1.0,1.0,,none,
 2026-12-17,batch,306,306 D_VOLRANK_HAMMER_LOD,L,BW,10:05,4.29,4.21,4.53,1,10:12:40,TAKEN,4.315000057220459,,open,10:13,,,none,1,1.0,1.0,,none,
 2026-12-17,batch,321,321 E_VOTE5,L,BW,10:05,4.29,4.21,4.49,1,10:12:40,TAKEN,4.315000057220459,,open,10:13,,,none,1,1.0,1.0,,none,
-2026-12-17,batch,263,263 C_UPVOL_BURST,L,DNA,10:10,6.98,6.83,7.28,1,10:17:42,TAKEN,,,none,10:18,,,none,1,1.0,1.0,,none,
+2026-12-17,batch,263,263 C_UPVOL_BURST,L,DNA,10:10,6.98,6.83,7.28,1,10:17:42,TAKEN,7.019999980926514,,open,10:18,,,none,1,1.0,1.0,,none,
