@@ -1,2 +1,2 @@
 date,family,num,bot,side,ticker,entry_time,entry,stop,target,vanished,first_logged_et,first_status,real_entry,real_ret_abs,real_exit_abs,known_time,real_entry_k,real_ret_abs_k,real_exit_abs_k,live_univ,live_at_log,cap_taken_first,real_ret_abs_k_v2,real_exit_abs_k_v2,exit_v2_path
-2026-12-18,candle,199,199 C_HAMMER_VWAP,L,CABO,10:50,3.5665,3.37,3.9595,1,10:57:31,TAKEN,,,none,10:58,,,none,1,1.0,1.0,,none,
+2026-12-18,candle,199,199 C_HAMMER_VWAP,L,CABO,10:50,3.5665,3.37,3.9595,1,10:57:31,TAKEN,3.5460000038146973,,open,10:58,,,none,1,1.0,1.0,,none,
