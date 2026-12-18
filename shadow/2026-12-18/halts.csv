@@ -156,3 +156,6 @@ first_seen_utc,symbol,name,market,reason,halt_date,halt_time,pause_price,resume_
 2026-12-18T18:03:50Z,HCAI,Huachen AI Parking Mg Cl A OS,NASDAQ,LUDP,12/18/2026,12:53:23.420,,12/18/2026,12:53:23,12:58:23
 2026-12-18T18:08:55Z,HCAI,Huachen AI Parking Mg Cl A OS,NASDAQ,LUDP,12/18/2026,13:04:10.030,,12/18/2026,13:04:10,
 2026-12-18T18:08:55Z,HCAI,Huachen AI Parking Mg Cl A OS,NASDAQ,LUDP,12/18/2026,12:58:38.553,,12/18/2026,12:58:38,13:03:38
+2026-12-18T18:13:59Z,HCAI,Huachen AI Parking Mg Cl A OS,NASDAQ,LUDP,12/18/2026,13:04:10.030,,12/18/2026,13:04:10,13:09:10
+2026-12-18T18:13:59Z,GPUS,"Hyperscale Data, Inc. Common Stock",AMEX,T1,12/18/2026,12:57:05.399,,,,
+2026-12-18T18:13:59Z,GPUS-D,"Hyperscale Data, Inc. 13.00% Series D Cumulative Redeemable Perpetual Preferred Stock",AMEX,T1,12/18/2026,12:57:05.399,,,,

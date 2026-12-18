@@ -1597,3 +1597,15 @@ batch|323|SKIL|13:05,13:12,open
 batch|324|SKIL|13:05,13:12,open
 batch|270|YSXT|13:05,13:12,open
 batch|323|YSXT|13:05,13:12,open
+guide|172|AVO|13:10,13:17,open
+guide|168|GTE|13:10,13:17,stop
+guide|172|GTE|13:10,13:17,stop
+candle|191|OMSW|13:10,13:17,open
+candle|193|OMSW|13:10,13:17,open
+batch|415|SPIR|09:50,13:17,open
+batch|416|SPIR|09:50,13:17,target
+batch|323|BDRX|13:10,13:17,stop
+batch|268|OMSW|13:10,13:17,open
+batch|244|PPCB|13:10,13:17,stop
+batch|320|SKIL|13:10,13:17,open
+batch|216|TRVG|13:10,13:17,stop
