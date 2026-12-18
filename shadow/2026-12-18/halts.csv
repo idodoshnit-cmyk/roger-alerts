@@ -32,3 +32,4 @@ first_seen_utc,symbol,name,market,reason,halt_date,halt_time,pause_price,resume_
 2026-12-18T13:15:08Z,BAK,Braskem S.A. American Depositary Shares (Each representing Two Class A Preferred Shares),NYSE,T1,12/18/2026,07:58:49.606,,,,
 2026-12-18T13:56:07Z,BAK,Braskem S.A. American Depositary Shares (Each representing Two Class A Preferred Shares),NYSE,T3,12/18/2026,07:58:49.606,,12/18/2026,08:50:35,08:50:35
 2026-12-18T14:16:11Z,CNEY,CN Energy Group A Ord Sh,NASDAQ,T12,12/18/2026,09:12:38.060,,,,
+2026-12-18T14:31:13Z,PRLD,Prelude Therapeutics Incorpora,NASDAQ,LUDP,12/18/2026,09:30:32.443,,12/18/2026,09:30:32,
