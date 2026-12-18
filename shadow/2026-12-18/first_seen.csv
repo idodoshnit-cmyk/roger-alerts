@@ -1805,3 +1805,15 @@ batch|248|TRVG|14:00,14:07,open
 batch|277|TRVG|14:00,14:07,open
 batch|323|TRVG|14:00,14:07,open
 tuned|336|OMSW|14:00,14:07,open
+guide|152|BDRX|14:05,14:12,target
+guide|176|BDRX|14:05,14:12,open
+guide|172|ELRY|14:05,14:12,stop
+guide|182|OMSW|14:05,14:12,stop
+guide|148|PPCB|14:05,14:12,open
+batch|249|BDRX|14:05,14:12,open
+batch|249|CGTL|14:05,14:12,open
+batch|323|ELRY|14:05,14:12,stop
+batch|323|PPCB|14:05,14:12,open
+batch|249|SKIL|14:05,14:12,stop
+batch|234|XHLD|14:05,14:12,open
+batch|245|XHLD|14:05,14:12,open
