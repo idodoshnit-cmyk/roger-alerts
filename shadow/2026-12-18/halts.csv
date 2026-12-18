@@ -219,3 +219,5 @@ first_seen_utc,symbol,name,market,reason,halt_date,halt_time,pause_price,resume_
 2026-12-18T20:32:51Z,BIII=,,NYSE,M,12/18/2026,15:24:25.603,,12/18/2026,15:29:34,15:29:34
 2026-12-18T20:37:55Z,MSOX,AdvisorShares MSOS Daily Leveraged ETF,NYSE Arca,M,12/18/2026,15:34:52.216,,,,
 2026-12-18T20:37:55Z,MSOS,AdvisorShares Pure US Cannabis ETF,NYSE Arca,M,12/18/2026,15:34:40.820,,,,
+2026-12-18T20:42:59Z,MSOX,AdvisorShares MSOS Daily Leveraged ETF,NYSE Arca,M,12/18/2026,15:34:52.216,,12/18/2026,15:39:52,15:39:52
+2026-12-18T20:42:59Z,MSOS,AdvisorShares Pure US Cannabis ETF,NYSE Arca,M,12/18/2026,15:34:40.820,,12/18/2026,15:39:40,15:39:40
