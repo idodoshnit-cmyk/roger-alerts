@@ -1,4 +1,7 @@
 family,num,bot,n,avg_real,avg_real_abs,n_abs,avg_lab,n_stop_already,n_target_already,n_live,date
-batch,210,210 A_PML_RECLAIM,1,-2.27,,0,-2.27,1,0,0,2026-12-18
+batch,210,210 A_PML_RECLAIM,2,0.745,1.09,1,0.745,1,0,1,2026-12-18
 batch,211,211 A_PM_MID_HOLD,2,-1.8,-0.92,1,2.19,0,1,0,2026-12-18
+batch,228,228 A_ROUND_RECLAIM,1,9.19,6.69,1,9.19,0,0,1,2026-12-18
+combo,117,117 R2G_X_FIT,1,-5.2,,0,-5.2,0,1,0,2026-12-18
+combo,123,123 ORB5_X_FIT,1,9.8,13.78,1,9.8,0,0,1,2026-12-18
 strat,42,42 FIRSTPB,1,-2.83,,0,5.06,0,1,1,2026-12-18
