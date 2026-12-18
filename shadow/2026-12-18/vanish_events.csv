@@ -1,2 +1,4 @@
 date,time_et,family,num,ticker,entry_time,event
 2026-12-18,11:02:31,candle,199,CABO,10:50,VANISH
+2026-12-18,14:57:37,batch,366,GTE,14:45,VANISH
+2026-12-18,14:57:37,batch,368,GTE,14:45,VANISH
