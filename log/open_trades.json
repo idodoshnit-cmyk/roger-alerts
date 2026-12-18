@@ -10,16 +10,19 @@
    "stop": 11.132999897003174,
    "target": 14.843999862670898,
    "i": 4,
-   "open": true,
-   "r": null,
+   "open": false,
+   "r": 0.0,
    "p": 0.6774701671425504,
    "plan": "tp20",
    "shares": 4,
-   "k": 15,
+   "k": 25,
    "half": false,
    "bank": 0.0,
-   "risk": 1.2369999885559082
+   "risk": 1.2369999885559082,
+   "warned": true,
+   "how": "close",
+   "pct": 9.251488944696999e-09
   }
  ],
- "done": false
+ "done": true
 }
