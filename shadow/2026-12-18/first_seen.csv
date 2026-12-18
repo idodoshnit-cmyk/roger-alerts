@@ -1,0 +1,16 @@
+key,first_seen,exit_first
+strat|33|ALPS|09:35,09:42,open
+strat|33|DGXX|09:35,09:42,open
+strat|33|ESYN|09:35,09:42,open
+strat|33|MOBX|09:35,09:42,open
+strat|33|TROO|09:35,09:42,open
+combo|123|ALPS|09:35,09:42,open
+combo|135|ALPS|09:35,09:42,open
+combo|123|DGXX|09:35,09:42,open
+combo|135|DGXX|09:35,09:42,open
+combo|123|ESYN|09:35,09:42,open
+combo|135|ESYN|09:35,09:42,open
+combo|123|MOBX|09:35,09:42,open
+combo|135|MOBX|09:35,09:42,open
+combo|123|TROO|09:35,09:42,open
+combo|135|TROO|09:35,09:42,open
