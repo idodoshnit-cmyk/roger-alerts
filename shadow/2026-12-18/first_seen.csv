@@ -1817,3 +1817,10 @@ batch|323|PPCB|14:05,14:12,open
 batch|249|SKIL|14:05,14:12,stop
 batch|234|XHLD|14:05,14:12,open
 batch|245|XHLD|14:05,14:12,open
+guide|180|NWCL|14:10,14:17,open
+candle|192|NWCL|14:10,14:17,open
+batch|415|ALIT|10:00,14:17,target
+batch|416|ALIT|10:00,14:17,target
+batch|417|ALIT|10:55,14:17,target
+batch|419|MSTR|14:10,14:17,open
+batch|224|NXH|14:10,14:17,open
