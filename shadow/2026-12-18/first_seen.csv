@@ -1708,3 +1708,8 @@ batch|244|CABO|13:35,13:42,open
 batch|219|MOBX|13:35,13:42,open
 batch|323|NWCL|13:35,13:42,open
 batch|237|TRVG|13:35,13:42,open
+candle|185|JUNS|13:40,13:47,stop
+batch|415|BKSY|09:50,13:47,target
+batch|416|BKSY|09:50,13:47,target
+batch|420|BKSY|13:30,13:47,open
+batch|260|CGTL|13:40,13:47,open
