@@ -1,6 +1,6 @@
 date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
-2026-12-18,B184 C_HAMMER,own,own,0,2,1,50.0,0.82,1.64,2,1,GTE DUOT
-2026-12-18,B185 C_INV_HAMMER,own,own,0,2,0,0.0,-5.13,-10.26,2,1,BDRX YSXT
+2026-12-18,B184 C_HAMMER,own,own,0,2,1,50.0,0.72,1.44,3,1,GTE DUOT
+2026-12-18,B185 C_INV_HAMMER,own,own,0,2,0,0.0,-5.455,-10.91,2,1,BDRX YSXT
 2026-12-18,B186 C_ENGULF,own,own,0,2,0,0.0,-4.795,-9.59,5,0,ELRY CABO
 2026-12-18,B187 C_PIERCING,own,own,0,1,1,100.0,5.68,5.68,1,0,YSXT
 2026-12-18,B188 C_MORNING_STAR,own,own,0,0,0,,,0.0,0,0,
@@ -10,11 +10,11 @@ date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
 2026-12-18,B192 C_HARAMI_CROSS,own,own,0,0,0,,,0.0,0,0,
 2026-12-18,B193 C_TWEEZER,own,own,0,2,1,50.0,1.075,2.15,3,0,ELRY YSXT
 2026-12-18,B194 C_DRAGONFLY,own,own,0,1,0,0.0,-0.2,-0.2,1,1,ELRY
-2026-12-18,B195 C_MARUBOZU,own,own,0,1,0,0.0,-3.53,-3.53,1,0,ELRY
+2026-12-18,B195 C_MARUBOZU,own,own,0,2,0,0.0,-6.18,-12.36,2,0,ELRY ALPS
 2026-12-18,B196 C_3_INSIDE_UP,own,own,0,0,0,,,0.0,0,0,
-2026-12-18,B197 C_3_OUTSIDE_UP,own,own,0,0,0,,,0.0,0,0,
+2026-12-18,B197 C_3_OUTSIDE_UP,own,own,0,2,0,0.0,-0.515,-1.03,2,2,DUOT NWCL
 2026-12-18,B198 C_KICKER,own,own,0,0,0,,,0.0,0,0,
-2026-12-18,B199 C_HAMMER_VWAP,own,own,0,0,0,,,0.0,0,0,
+2026-12-18,B199 C_HAMMER_VWAP,own,own,0,1,0,0.0,-3.99,-3.99,1,1,CABO
 2026-12-18,B200 C_ENGULF_VOL,own,own,0,0,0,,,0.0,0,0,
 2026-12-18,B201 C_HAMMER_DIPCH,own,own,0,0,0,,,0.0,0,0,
 2026-12-18,B202 C_ENGULF_LOD,own,own,0,1,0,0.0,-3.53,-3.53,1,0,ELRY
@@ -22,5 +22,5 @@ date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
 2026-12-18,B204 C_PIERCING_VWAP,own,own,0,0,0,,,0.0,0,0,
 2026-12-18,B205 C_HAMMER_GAP15,own,own,0,0,0,,,0.0,0,0,
 2026-12-18,B206 C_ENGULF_EARLY,own,own,0,2,0,0.0,-4.795,-9.59,3,0,ELRY CABO
-2026-12-18,B207 C_ANY_BULL_R10,own,own,0,2,0,0.0,-1.535,-3.07,7,2,ELRY GTE
+2026-12-18,B207 C_ANY_BULL_R10,own,own,0,2,0,0.0,-1.635,-3.27,7,2,ELRY GTE
 2026-12-18,B208 C_DRAGONFLY_SUPPORT,own,own,0,0,0,,,0.0,0,0,
