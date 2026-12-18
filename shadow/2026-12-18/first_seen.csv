@@ -2093,3 +2093,13 @@ batch|365|GTE|15:05,15:12,open
 batch|366|GTE|15:05,15:12,open
 batch|325|NWCL|15:05,15:12,open
 batch|259|TRVG|15:05,15:12,open
+guide|148|ELRY|15:10,15:17,open
+batch|420|AMPX|15:10,15:17,open
+batch|420|YSS|15:10,15:17,open
+batch|260|DGXX|15:10,15:17,open
+batch|260|DUOT|15:10,15:17,stop
+batch|292|DUOT|15:10,15:17,stop
+batch|212|ELRY|15:10,15:17,open
+batch|239|JUNS|15:10,15:17,stop
+batch|244|NXH|15:10,15:17,stop
+batch|242|TROO|15:10,15:17,open
