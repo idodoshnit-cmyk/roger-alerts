@@ -1,14 +1,14 @@
 date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
-2026-12-18,B184 C_HAMMER,own,own,0,1,0,0.0,-0.26,-0.26,1,1,GTE
-2026-12-18,B185 C_INV_HAMMER,own,own,0,0,0,,,0.0,0,0,
+2026-12-18,B184 C_HAMMER,own,own,0,1,0,0.0,-0.5,-0.5,1,1,GTE
+2026-12-18,B185 C_INV_HAMMER,own,own,0,1,0,0.0,-4.05,-4.05,1,0,BDRX
 2026-12-18,B186 C_ENGULF,own,own,0,1,0,0.0,-3.53,-3.53,1,0,ELRY
-2026-12-18,B187 C_PIERCING,own,own,0,0,0,,,0.0,0,0,
+2026-12-18,B187 C_PIERCING,own,own,0,1,0,0.0,-1.18,-1.18,1,1,YSXT
 2026-12-18,B188 C_MORNING_STAR,own,own,0,0,0,,,0.0,0,0,
 2026-12-18,B189 C_MORNING_DOJI,own,own,0,0,0,,,0.0,0,0,
 2026-12-18,B190 C_3_SOLDIERS,own,own,0,0,0,,,0.0,0,0,
 2026-12-18,B191 C_HARAMI,own,own,0,0,0,,,0.0,0,0,
 2026-12-18,B192 C_HARAMI_CROSS,own,own,0,0,0,,,0.0,0,0,
-2026-12-18,B193 C_TWEEZER,own,own,0,1,0,0.0,-3.53,-3.53,1,0,ELRY
+2026-12-18,B193 C_TWEEZER,own,own,0,2,0,0.0,-2.355,-4.71,2,1,ELRY YSXT
 2026-12-18,B194 C_DRAGONFLY,own,own,0,0,0,,,0.0,0,0,
 2026-12-18,B195 C_MARUBOZU,own,own,0,1,0,0.0,-3.53,-3.53,1,0,ELRY
 2026-12-18,B196 C_3_INSIDE_UP,own,own,0,0,0,,,0.0,0,0,
@@ -22,5 +22,5 @@ date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
 2026-12-18,B204 C_PIERCING_VWAP,own,own,0,0,0,,,0.0,0,0,
 2026-12-18,B205 C_HAMMER_GAP15,own,own,0,0,0,,,0.0,0,0,
 2026-12-18,B206 C_ENGULF_EARLY,own,own,0,1,0,0.0,-3.53,-3.53,1,0,ELRY
-2026-12-18,B207 C_ANY_BULL_R10,own,own,0,2,0,0.0,-1.895,-3.79,2,2,ELRY GTE
+2026-12-18,B207 C_ANY_BULL_R10,own,own,0,2,1,50.0,0.23,0.46,3,2,ELRY GTE
 2026-12-18,B208 C_DRAGONFLY_SUPPORT,own,own,0,0,0,,,0.0,0,0,
