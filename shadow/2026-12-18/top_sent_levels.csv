@@ -1,0 +1,5 @@
+date,sent_et,ticker,num,bot,entry_time,entry,stop,target,email_entry,email_stop,email_target,entry_src
+2026-12-18,10:30,BDRX,46,46 DIPCH+RVOL1,10:30,1.7,1.53,1.955,1.70,1.53,1.96,rmp
+2026-12-18,10:30,BDRX,50,50 DIPCH+GAP10,10:30,1.7,1.53,1.955,1.70,1.53,1.96,rmp
+2026-12-18,10:30,BDRX,99,99 DIPCH_VOL,10:30,1.7,1.53,1.955,1.70,1.53,1.96,rmp
+2026-12-18,10:30,BDRX,103,103 DIPCH_GAP15,10:30,1.7,1.53,1.955,1.70,1.53,1.96,rmp

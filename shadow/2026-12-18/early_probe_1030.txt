@@ -1,0 +1,2 @@
+fetched 204 of 204 10:30:07
+early 2026-12-18 10:30: 2 bar files have the 10:30 candle, stand-ins 164 (rmp 87)
