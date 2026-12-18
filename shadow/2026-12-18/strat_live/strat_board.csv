@@ -1,7 +1,7 @@
 date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
-2026-12-18,B33 ORB5,own,own,0,2,1,50.0,7.31,14.62,10,1,ALPS CABO
-2026-12-18,B34 ORB15,own,own,0,2,1,50.0,-3.38,-6.76,15,2,MOBX XHLD
-2026-12-18,B35 ORB30,own,own,0,2,1,50.0,-1.415,-2.83,12,1,CABO CGTL
+2026-12-18,B33 ORB5,own,own,0,2,1,50.0,7.785,15.57,10,1,ALPS CABO
+2026-12-18,B34 ORB15,own,own,0,2,0,0.0,-3.78,-7.56,15,2,MOBX XHLD
+2026-12-18,B35 ORB30,own,own,0,2,1,50.0,-0.985,-1.97,12,1,CABO CGTL
 2026-12-18,B36 GAPGO,own,own,0,0,0,,,0.0,0,0,
 2026-12-18,B37 MICRO,own,own,0,1,0,0.0,-9.03,-9.03,1,0,JUNS
 2026-12-18,B38 VWAPPB,own,own,0,2,1,50.0,1.105,2.21,5,0,TRVG CABO
