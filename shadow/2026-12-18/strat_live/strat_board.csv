@@ -1,7 +1,7 @@
 date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
-2026-12-18,B33 ORB5,own,own,0,2,1,50.0,10.88,21.76,10,1,ALPS CABO
-2026-12-18,B34 ORB15,own,own,0,2,0,0.0,-3.2,-6.4,16,2,MOBX XHLD
-2026-12-18,B35 ORB30,own,own,0,2,1,50.0,1.8,3.6,13,1,CABO CGTL
+2026-12-18,B33 ORB5,own,own,0,2,1,50.0,11.675,23.35,10,1,ALPS CABO
+2026-12-18,B34 ORB15,own,own,0,2,1,50.0,-2.375,-4.75,16,2,MOBX XHLD
+2026-12-18,B35 ORB30,own,own,0,2,1,50.0,2.515,5.03,13,1,CABO CGTL
 2026-12-18,B36 GAPGO,own,own,0,0,0,,,0.0,0,0,
 2026-12-18,B37 MICRO,own,own,0,1,0,0.0,-9.03,-9.03,1,0,JUNS
 2026-12-18,B38 VWAPPB,own,own,0,2,1,50.0,1.105,2.21,7,0,TRVG CABO
@@ -9,5 +9,5 @@ date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
 2026-12-18,B40 FLAG,own,own,0,2,0,0.0,-1.385,-2.77,2,0,TRVG XHLD
 2026-12-18,B41 R2G,own,own,0,2,1,50.0,0.285,0.57,10,0,CGTL OMSW
 2026-12-18,B42 FIRSTPB,own,own,0,2,2,100.0,10.07,20.14,6,0,CGTL NWCL
-2026-12-18,B43 ELEPHANT,own,own,0,2,0,0.0,-3.575,-7.15,6,0,ALPS LICN
+2026-12-18,B43 ELEPHANT,own,own,0,2,0,0.0,-3.575,-7.15,7,0,ALPS LICN
 2026-12-18,B44 DIPCH,own,own,0,2,2,100.0,14.8,29.6,2,0,BDRX LICN
