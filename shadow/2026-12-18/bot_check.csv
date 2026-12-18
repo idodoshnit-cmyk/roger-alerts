@@ -798,3 +798,30 @@ check_et,item,status,detail
 2026-12-18T12:12,trades_tuned,OK,7 taken; 
 2026-12-18T12:12,trades_committee,OK,5 taken; 
 2026-12-18T12:12,lab_emails,OK,taken ['BDRX'] sent ['BDRX'] missing []
+2026-12-18T12:17,board_rows_strat,OK,12/12
+2026-12-18T12:17,board_rows_combo,OK,101/101
+2026-12-18T12:17,board_rows_guide,OK,38/38
+2026-12-18T12:17,board_rows_candle,OK,25/25
+2026-12-18T12:17,board_rows_batch,FAIL,"208/211 missing [414, 435, 436]"
+2026-12-18T12:17,board_rows_tuned,OK,12/12
+2026-12-18T12:17,board_rows_committee,OK,5/5
+2026-12-18T12:17,board_unknown_bots,OK,[]
+2026-12-18T12:17,roger_shadow_live(heartbeat),OK,2 min
+2026-12-18T12:17,collector(quotes.csv),OK,0 min
+2026-12-18T12:17,fresh_strat_trades,OK,0 min
+2026-12-18T12:17,fresh_combo_trades,OK,0 min
+2026-12-18T12:17,fresh_guide_trades,OK,0 min
+2026-12-18T12:17,fresh_candle_trades,OK,0 min
+2026-12-18T12:17,fresh_batch_trades,OK,0 min
+2026-12-18T12:17,fresh_tuned_trades,OK,0 min
+2026-12-18T12:17,fresh_committee_trades,OK,0 min
+2026-12-18T12:17,bars_files,OK,229
+2026-12-18T12:17,bars_feed_alive,OK,"newest bar 12:17, 97% of 229 tickers have a bar in the last 25 min"
+2026-12-18T12:17,trades_strat,OK,18 taken; 
+2026-12-18T12:17,trades_combo,OK,109 taken; 
+2026-12-18T12:17,trades_guide,OK,59 taken; 
+2026-12-18T12:17,trades_candle,OK,26 taken; 
+2026-12-18T12:17,trades_batch,FAIL,214 taken; entry price not in bar/prev close ['419 B_RED_TO_GREEN:ASTS']
+2026-12-18T12:17,trades_tuned,OK,7 taken; 
+2026-12-18T12:17,trades_committee,OK,5 taken; 
+2026-12-18T12:17,lab_emails,OK,taken ['BDRX'] sent ['BDRX'] missing []
