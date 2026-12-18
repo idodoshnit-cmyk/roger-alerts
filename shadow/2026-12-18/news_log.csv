@@ -3629,3 +3629,166 @@ first_seen_utc,ticker,published_utc,publisher,title,uuid
 2026-12-18T17:00:22Z,XNDU,2026-11-13T13:39:20Z,Insider Monkey,XNDU Stock Fell From $42 to $2.80. GlobalFoundries and ASML May Explain the Bounce Case,67b7d314-d2a1-3bee-97d9-959dde269b1d
 2026-12-18T17:00:22Z,XNDU,2026-11-13T13:12:53Z,Insider Monkey,Deep Value Deep Tech: 5 Quantum Computing Stocks Investors Accidentally Dumped,e1abdf1a-d432-30d8-bb02-64a435cb6fa7
 2026-12-18T17:00:22Z,XNDU,2026-11-13T09:14:15Z,Simply Wall St.,Aritzia And 2 Top Canadian Founder Led Stocks,1bc4f6bf-1c6d-3b99-aba1-5cb407b10366
+2026-12-18T17:30:27Z,AAOI,2026-12-18T16:58:36Z,TIKR,"Credo Falls 5%, Applied Optoelectronics Down 6% as Micron’s $68 Billion Outlook Cools AI Chip Rally",ed66b55d-18a0-3820-80aa-1c3cb3ca49f3
+2026-12-18T17:30:27Z,ACN,2026-12-18T16:57:11Z,24/7 Wall St.,ACN Stock Falls After Earnings. Is AI Eating Accenture’s Business?,41ac19d3-3edf-330c-b67a-d0b3af7bcb6a
+2026-12-18T17:30:27Z,ACN,2026-12-18T16:57:10Z,TIKR,Accenture Soars 6% on Twin Upgrades as Jefferies Says AI Is Getting “Harder for Clients to Ignore”,6e7b669f-9690-3732-83b5-54b7c874ea29
+2026-12-18T17:30:27Z,BBAI,2026-12-17T21:15:00Z,Business Wire,BigBear.ai and Washington Commanders Bring Football and Holiday Cheer to 100 Local Children,241d693d-7902-31c4-9bfa-b97355221a78
+2026-12-18T17:30:27Z,BBAI,2026-12-17T18:19:36Z,Motley Fool,BigBear.ai vs. IonQ: Here's the Stock I'd Buy Today,f7afc8b1-637b-347c-b8dd-86f6f6dac5a1
+2026-12-18T17:30:27Z,BBAI,2026-12-14T16:11:00Z,Zacks,BigBear.ai Trades at a 55% Discount: Is a Turnaround Likely in 2027?,7fe2711b-2c8c-360d-81a9-78efb484aec3
+2026-12-18T17:30:27Z,BBAI,2026-12-14T14:58:00Z,Zacks,"Will Serve Robotics' T-Mobile 5G Deal Fuel Its 1,700-Robot Expansion?",9c3ad31c-963f-31d8-ab97-9c8ade78574f
+2026-12-18T17:30:27Z,BBAI,2026-12-12T02:11:42Z,Simply Wall St.,Government Cybersecurity Stocks Facing New Scrutiny After State System Hacks,bebc19a8-59d2-3c02-9b36-63d96240fa3d
+2026-12-18T17:30:27Z,BBAI,2026-12-08T18:20:00Z,MarketBeat,3 Heavily Hyped Stocks With More to Lose If AI Demand Slows,4fa094b8-3ec4-3db6-9bc4-f44c884a5089
+2026-12-18T17:30:27Z,BBAI,2026-12-07T19:57:53Z,Motley Fool,BigBear.ai vs. Nebius: Which Artificial Intelligence Stock Is a Better Buy for 2027?,5fad9a9f-34fd-3aa3-be56-8c7c8c3efee8
+2026-12-18T17:30:27Z,BBAI,2026-12-01T14:00:00Z,Zacks,Will NVIDIA DRIVE Integration Boost Serve Robotics' Autonomy Push?,9d0e1a5d-b88b-3400-93fd-611b6cd504d2
+2026-12-18T17:30:27Z,BBAI,2026-11-30T12:47:00Z,Zacks,BigBear.ai vs. Palantir: Which Defense AI Stock Is the Safer Bet?,bf511584-2bdf-350e-b069-758d0c2850f9
+2026-12-18T17:30:27Z,BBAI,2026-11-29T11:09:12Z,Simply Wall St.,3 Stocks Tied To Export Controls As Chip Rules Raise Compliance Demand,a73680a1-61f9-3885-8705-62ba1acb52e7
+2026-12-18T17:30:27Z,BBAI,2026-11-27T19:11:04Z,Motley Fool,BigBear.ai vs. Cerebras Systems: Which Artificial Intelligence Stock Is a Better Buy for 2027?,15f43393-82e5-369f-b0ed-b3b004521acb
+2026-12-18T17:30:27Z,BBAI,2026-11-20T22:49:10Z,Motley Fool,BigBear.ai vs. Innodata: Which Technology Stock Is a Better Buy for 2027?,411f2378-6347-3da1-8358-5da92c68e0c1
+2026-12-18T17:30:27Z,BBAI,2026-11-20T13:20:57Z,Insider Monkey,5 Best AI Penny Stocks To Buy After the AI Crash,d2116f4b-aeb2-3f5a-acf3-2c43b2bddd1d
+2026-12-18T17:30:27Z,BBAI,2026-11-19T16:35:00Z,Zacks,BigBear.ai Stock Down 19.4% in a Month: Is Buying the Dip Too Risky?,d49cf18f-205f-37b2-848a-4454bdbc9d29
+2026-12-18T17:30:27Z,BBAI,2026-11-18T14:43:00Z,Zacks,Can BigBear.ai's $330M Backlog Strengthen Its Revenue Growth Outlook?,d3a0ed90-0328-37dc-a5f2-11c22719c9de
+2026-12-18T17:30:27Z,BBAI,2026-11-18T07:40:58Z,Motley Fool,BigBear.ai vs. SoundHound AI: Which Artificial Intelligence Stock Is a Better Buy Going into 2027?,e474364a-7ea7-3a02-aa1a-044cb38b586f
+2026-12-18T17:30:27Z,BBAI,2026-11-14T06:11:26Z,Simply Wall St.,BigBear.ai Is Down 68% Even Though Sales Rose,50510f84-d035-3278-813e-cc1f42190100
+2026-12-18T17:30:27Z,BBAI,2026-11-13T04:20:00Z,Motley Fool,"If an AI Bubble Triggers a Bear Market, History Says This Is the Best Move Investors Can Make",736fd772-444d-3f57-bbb1-308808552e69
+2026-12-18T17:30:27Z,BBAI,2026-11-10T18:00:00Z,Business Wire,BigBear.ai's Pangiam Threat Detection Receives Europe-Wide ECAC Certification for Airport Security Screening,db631a8b-5d14-3522-95d4-bd1f33ad4a24
+2026-12-18T17:30:27Z,BBAI,2026-11-10T12:20:00Z,Zacks,BigBear.ai Expands Gross Margin by 878 Bps: What Drives the Gains?,c9a37b8b-8efb-3f14-bea5-047fc920aaaf
+2026-12-18T17:30:27Z,CRDO,2026-12-18T16:58:36Z,TIKR,"Credo Falls 5%, Applied Optoelectronics Down 6% as Micron’s $68 Billion Outlook Cools AI Chip Rally",ed66b55d-18a0-3820-80aa-1c3cb3ca49f3
+2026-12-18T17:30:27Z,DRI,2026-12-18T17:13:23Z,MarketBeat,What Darden Restaurants (DRI) Said on Its Q2 Earnings Call,6b1c37b4-f3bf-3bb5-b76c-f1b81acdcbe8
+2026-12-18T17:30:27Z,EH,2026-12-18T14:13:56Z,24/7 Wall St.,"Cathie Wood Bought $2.5 Million of Archer Aviation With the Stock Down 64% This Year. Here’s What It Means for a 62-Year-Old With $150,000 in Archer",0a82523c-da29-3a06-b8a4-f6db1fd930e3
+2026-12-18T17:30:27Z,EH,2026-12-15T19:48:35Z,24/7 Wall St.,Archer Aviation Slides 7% Despite Expanding Its Exclusive Korean Air Partnership to Unmanned and Defense Aircraft,f690d444-984a-316a-b54b-509c6f856599
+2026-12-18T17:30:27Z,EH,2026-12-15T16:12:57Z,MarketBeat,EHang Q3 Earnings Call Highlights,9596e13b-48c4-32b9-a49a-cc392cb7039b
+2026-12-18T17:30:27Z,EH,2026-12-15T15:46:52Z,24/7 Wall St.,Joby Aviation Is Down 31% in a Month as Air Taxi Stocks Slide. What Will It Take to Get JOBY Stock Back to $5?,dee8f864-0d9e-3f93-96a7-5048f5942f45
+2026-12-18T17:30:27Z,EH,2026-12-15T15:20:17Z,GuruFocus.com,EHang Holdings Ltd (EH) (Q3 2026) Earnings Call Highlights: Revenue Plunges 85% as Regulatory ...,c45b9f2a-8483-3124-be04-c96d7f9a9673
+2026-12-18T17:30:27Z,EH,2026-12-15T08:00:00Z,GlobeNewswire,EHang Reports Third Quarter 2026 Unaudited Financial Results,9d69927a-ab7d-3670-b9da-fdf81599eb1d
+2026-12-18T17:30:27Z,EH,2026-12-15T07:30:00Z,GlobeNewswire,EHang Announces RMB1.17 Billion Equity Financing for EHang Intelligent,0f9c2ce2-d85c-3ff6-9302-919e71aefb55
+2026-12-18T17:30:27Z,EH,2026-12-14T19:03:05Z,24/7 Wall St.,Cathie Wood Kept Buying Archer Aviation as It Fell. Today the Stock Is Sliding 7% After Archer Registered Shares for Potential Boeing Resale,bb7839a4-8c32-3471-9ad4-3623f76ea748
+2026-12-18T17:30:27Z,EH,2026-12-10T06:33:00Z,GlobeNewswire,"EHang to Report Third Quarter 2026 Unaudited Financial Results on Tuesday, December 15, 2026",959abc8e-5f68-3893-bd55-31facd6f7216
+2026-12-18T17:30:27Z,EH,2026-12-02T16:53:32Z,24/7 Wall St.,"Joby Aviation Slides 5% as Air Taxi Stocks Retreat; EHang Drops 5%, Archer Aviation Declines 2% Despite Closing Boeing’s Wisk Deal",f6a7b7ad-7b28-357d-b129-3c136ecafbe6
+2026-12-18T17:30:27Z,EH,2026-12-01T18:17:13Z,24/7 Wall St.,Archer Aviation Had a Negative November but It’s Up 6% Today: Can the Buyers Get ACHR Stock to $4 This Year?,ebc3338c-c420-3717-80ae-320d96bf2e9e
+2026-12-18T17:30:27Z,EH,2026-11-30T17:54:25Z,24/7 Wall St.,Archer Aviation Just Gained 13% in a Week. Can ACHR Stock Double Your Money in 2027?,cabb55eb-148b-3003-bad9-2dae16fe5b00
+2026-12-18T17:30:27Z,EH,2026-11-30T14:03:37Z,24/7 Wall St.,The $1 Trillion Opportunity Behind This Flying-Taxi Stock,cb2fba57-db4d-3750-b57d-8c5e63752763
+2026-12-18T17:30:27Z,EH,2026-11-30T13:01:00Z,Zacks,Archer Aviation vs. EHang: Who Has the Edge in Future Air Mobility?,dd64dcc6-0530-32b3-a707-215b17fde63b
+2026-12-18T17:30:27Z,EH,2026-11-27T17:57:43Z,24/7 Wall St.,Archer Aviation Is Still Down 18% in a Month. Was $3 the Permanent Floor for ACHR Stock?,9375f622-87ec-3b4e-b130-bbab18d84de8
+2026-12-18T17:30:27Z,EH,2026-11-25T19:02:38Z,24/7 Wall St.,"Joby Aviation Jumps 9% as Air Taxi Stocks Defy Tech Selloff; Archer Aviation Rallies 7%, EHang Rises 6%",c53adefb-fa64-34d7-b074-6be5dd435954
+2026-12-18T17:30:27Z,EH,2026-11-24T17:55:30Z,24/7 Wall St.,"Joby Aviation Drops 7%, Archer Aviation Slides 6% as Air Taxi Stocks Give Back Monday’s Rebound; EHang Falls 5% Ahead of Earnings",256660fa-22c3-3472-aeb1-e92e51b2d2df
+2026-12-18T17:30:27Z,EH,2026-11-20T17:54:03Z,24/7 Wall St.,"Archer Aviation Tumbles 8%, Breaks Below $3 as Air Taxi Rout Rolls On; EHang Slides 6%, Joby Aviation Drops 3%",930a50a6-5f97-3e10-a87f-7f31ca20abb0
+2026-12-18T17:30:27Z,EH,2026-11-17T17:04:11Z,24/7 Wall St.,"Joby Aviation Falls 6% as Air Taxi Selloff Deepens; Archer Aviation Drops 4%, EHang Slides 2%",e365278d-c6a2-3053-ad5c-00f3347f3e21
+2026-12-18T17:30:27Z,EH,2026-11-16T17:02:47Z,24/7 Wall St.,"Archer Aviation Drops 6%, EHang Slides 7%, Joby Falls 5%: Is Cathie Wood Right to Keep Buying Air Taxi Stocks?",88c662b9-f51c-3656-8219-f20c4301c5f5
+2026-12-18T17:30:27Z,LEGN,2026-12-16T16:06:39Z,MT Newswires,Asian Equities Traded in the US as American Depositary Receipts Decline in Wednesday Trading,0c205532-300e-3fa6-94f2-729458d4da3c
+2026-12-18T17:30:27Z,LEGN,2026-12-16T09:44:57Z,TIKR,"Johnson & Johnson Just Dropped 11% in a Month. Is It Time to Sell, or Load Up?",a5fbeaa5-998c-3359-b283-867443305a59
+2026-12-18T17:30:27Z,LEGN,2026-12-15T14:37:26Z,TIKR,Guggenheim Raises Its Johnson & Johnson Target to $295. Is It Still Too Low?,f5c83e0e-9f57-3e12-93a5-67dee94b4b9f
+2026-12-18T17:30:27Z,LEGN,2026-12-14T23:16:06Z,Simply Wall St.,Legend Biotech (LEGN) Clinical Updates Recast The Outlook As Undervaluation Narrative Holds,3549e20e-9a42-3f60-a2e2-b15dfba4762d
+2026-12-18T17:30:27Z,LEGN,2026-12-14T17:05:19Z,MT Newswires,"Legend Biotech's Co-Developed Carvykti Seen Superior on Progression Free Survival to Anito-cel, Oppenheimer Says",05277bd5-4fbe-394f-a906-a25205fbfe41
+2026-12-18T17:30:27Z,LEGN,2026-12-14T16:28:20Z,MT Newswires,"UBS Adjusts Price Target on Legend Biotech to $21 From $24, Keeps Neutral Rating",58249128-e864-34ab-8c53-18a71e9299dd
+2026-12-18T17:30:27Z,LEGN,2026-12-14T15:01:05Z,Investing.com,Legend Biotech stock rises on LB2501 data showing 100% response rate,0587fafa-7bdb-3be7-8292-d201ca5004a4
+2026-12-18T17:30:27Z,LEGN,2026-12-14T14:41:26Z,InvestorsHub,Why Is Legend Biotech Stock Surging Today?,9433e849-7038-3e2e-8cce-f3aedce06ea1
+2026-12-18T17:30:27Z,LEGN,2026-12-13T14:00:00Z,GlobeNewswire,Legend Biotech Presents Expanded LB2501 Data at ASH 2026 Showing Early Clinical Activity of CD19/CD20 Dual-Targeting In Vivo CAR-T in Relapsed or Refractory B-Cell Non-Hodgkin Lymphoma,8729b907-3ae1-3234-959a-8e51e923eb10
+2026-12-18T17:30:27Z,LEGN,2026-12-12T20:00:00Z,GlobeNewswire,Legend Biotech Announces New CARVYKTI® Data Reinforcing Durable Outcomes in Earlier-Line Multiple Myeloma and Informing Strategies to Optimize Patient Care,45b16e41-a665-3db2-9e16-fb3e0059b15b
+2026-12-18T17:30:27Z,LEGN,2026-12-10T15:00:00Z,GlobeNewswire,"CAR T-Cell Therapy Market to Reach USD 193.6 Billion by 2035 as CARVYKTI Scales, In Vivo Deals Multiply and Low-Cost Access Models Spread",a9b4aa96-c1bb-3a26-9cb3-7685a4f5768c
+2026-12-18T17:30:27Z,LEGN,2026-12-10T12:41:00Z,PR Newswire,"Global CAR T-Cell Therapy Market to Hit US$ 14.69 Billion by 2031, Registering 16.7% CAGR: Wissen Research",b891119d-7fcc-35b0-aa29-2681094d7935
+2026-12-18T17:30:27Z,LEGN,2026-12-03T18:35:33Z,MT Newswires,"Gilead's Cancer-Treatment Data Unlikely to Outshine Rival Carvykti, RBC Says",0b15b397-c30b-3469-a478-37ad736061d8
+2026-12-18T17:30:27Z,LEGN,2026-12-02T09:49:58Z,TIKR,A $1.5 Billion Hedge Fund Bought These 3 Stocks Last Quarter,923c4781-8cc9-355b-8ca7-049dc822da88
+2026-12-18T17:30:27Z,LEGN,2026-12-01T12:47:00Z,Zacks,Legend Biotech Advances Next-Generation CAR-T Pipeline With LB2505,c39295c1-2c2e-3534-9d0b-44d91dcf9963
+2026-12-18T17:30:27Z,LEGN,2026-11-30T14:10:45Z,MT Newswires,Legend Biotech Doses First Patient in Phase 1 Trial of LB2505 in Multiple Myeloma,fd01748c-d1a5-3b4f-a6ca-8a26e0be27e1
+2026-12-18T17:30:27Z,LEGN,2026-11-30T13:00:00Z,GlobeNewswire,"Legend Biotech Announces First Patient Dosed in Investigator-Initiated Trial of LB2505, an Investigational BCMA-Targeted In Vivo CAR-T Therapy",2b9b67b7-5bb7-30d8-920b-9842d993747c
+2026-12-18T17:30:27Z,LEGN,2026-11-28T00:14:03Z,Simply Wall St.,Legend Biotech (LEGN) Stock Trades At A Discount On A 70% Three Year Slide,b42aa7f0-f95b-373c-846d-0f8553104572
+2026-12-18T17:30:27Z,LEGN,2026-11-27T13:00:00Z,GlobeNewswire,Legend Biotech to Host Investor Event During the 68th American Society of Hematology Annual Meeting and Exposition,5ccf82a0-c317-342c-b6dd-058229794dbb
+2026-12-18T17:30:27Z,LEGN,2026-11-26T23:07:26Z,Motley Fool,Legend Biotech: 3 Key Takeaways for Long-Term Investors,601b1414-c3c8-3411-be8a-040f2cd4a6dc
+2026-12-18T17:30:27Z,MRNA,2026-12-18T05:01:00Z,The Daily Upside,Moderna and Merck Take Another Shot at Cancer,320753bb-ca76-339a-b2fc-64519b047cc6
+2026-12-18T17:30:27Z,MX,2026-12-06T00:05:34Z,Motley Fool,Magnachip: 3 Key Takeaways for Long-Term Investors,f30a9698-8701-3452-b388-26f7ce3cbbe3
+2026-12-18T17:30:27Z,MX,2026-11-11T13:01:42Z,GuruFocus.com,MagnaChip Semiconductor Corp (MX) Q3 2026 Earnings Call Highlights: Strategic Pivot to ...,986f1fef-5af0-326f-b968-e1502739ce32
+2026-12-18T17:30:27Z,MX,2026-11-11T08:39:41Z,MT Newswires,"Magnachip Semiconductor Insider Bought Shares Worth $1,371,146, According to a Recent SEC Filing",fc848488-9c56-3ac8-90aa-e06bdc5e1de0
+2026-12-18T17:30:27Z,MX,2026-11-08T05:14:13Z,MarketBeat,What Magnachip Semiconductor (MX) Said on Its Q3 Earnings Call,c3724ea0-17b6-353f-8ce9-c66ba6f4b0bb
+2026-12-18T17:30:27Z,MX,2026-11-05T17:43:49Z,Motley Fool,Magnachip (MX) Q3 2026 Earnings Call Transcript,b6610f25-d963-3dc1-b2b9-7faea2a7bea4
+2026-12-18T17:30:27Z,MX,2026-11-05T13:30:00Z,Moby,Magnachip Semiconductor Corporation Q3 2026 Earnings Call Summary,b440902e-4e4f-387f-8f2d-1056adbff1bc
+2026-12-18T17:30:27Z,MX,2026-11-04T21:08:06Z,Associated Press,Magnachip: Q3 Earnings Snapshot,db0e4a40-08e7-39e0-ab4e-2bb58e80d3df
+2026-12-18T17:30:27Z,MX,2026-11-04T21:01:00Z,Business Wire,Magnachip Reports Results for Third Quarter 2026,1162ca02-fee1-37fb-ab49-68596ef2ebb5
+2026-12-18T17:30:27Z,MX,2026-10-14T20:40:00Z,Business Wire,"Magnachip to Announce Third Quarter 2026 Financial Results on November 4, 2026",446fb30f-6417-363e-a50d-8aaea951bc0f
+2026-12-18T17:30:27Z,MX,2026-10-05T11:00:00Z,Business Wire,"Magnachip Launches 15 New Gen6 E6 Super-Junction MOSFETs for TVs, Notebook Adapters and PC Power Supplies",8d6af236-0864-362e-8dba-4876bd97529f
+2026-12-18T17:30:27Z,MX,2026-09-28T11:24:12Z,MT Newswires,Top Premarket Gainers,3370aecf-ab53-317d-b637-18efd476f7c1
+2026-12-18T17:30:27Z,MX,2026-09-21T12:40:11Z,InvestorsHub,Magnachip Shares Rise 14% After Securing $5 Million Investment From Navitas,275618f5-8fed-3a0b-8630-f094d0b5290c
+2026-12-18T17:30:27Z,MX,2026-09-21T11:25:57Z,MT Newswires,Magnachip Semiconductor to Get $5 Million Investment From Navitas,b7866b10-0d6a-351c-8eef-b8a3c6d834c6
+2026-12-18T17:30:27Z,MX,2026-09-21T11:00:00Z,Business Wire,Magnachip Announces Strategic Investment by Navitas Semiconductor,654059c2-17c5-31ef-a2cc-f0a2d7dbce84
+2026-12-18T17:30:27Z,NVDA,2026-12-18T17:22:18Z,GuruFocus.com,NVDA: Jensen Huang's $1 Trillion Nvidia Forecast Is Getting Closer,e0288497-4a38-3791-a706-67205bc92b0c
+2026-12-18T17:30:27Z,NVDA,2026-12-18T17:20:02Z,Motley Fool,The Nasdaq Is in a Correction. 2 Consumer Stocks to Buy and Hold Through the Volatility,ea630679-9042-3c8d-aab6-25837bf59aeb
+2026-12-18T17:30:27Z,NVDA,2026-12-18T17:15:50Z,MT Newswires,"Top Midday Stories: Micron Q1 Earnings Top Estimates, Shares Fall; DOJ Sought to Question Commerce Official Over Alleged Nvidia Chip Smuggling to China",31669f19-99c1-3de3-98fe-06e78169bd20
+2026-12-18T17:30:27Z,NVDA,2026-12-18T17:08:00Z,TIKR,“The Fastest Ramp in the History of Capitalism”: AI Revenue Could Reach $400 Billion. Nvidia’s Customers Can Pay,9cf28ed8-bbc5-39e3-a859-3cd5ab353b84
+2026-12-18T17:30:27Z,NVDA,2026-12-18T17:05:13Z,Motley Fool,Costco Just Paid Its Biggest Special Dividend Ever. History Says What the Stock Did After the Last 3.,78791c8d-a28f-39df-a8c1-6d2f0838178f
+2026-12-18T17:30:27Z,NVDA,2026-12-18T17:04:02Z,Motley Fool,Could These 4 Letters Destroy Nvidia? Hint: They're Not About Jensen Huang.,fe8bda5e-0bfc-3dd3-b2ee-582f2f32320a
+2026-12-18T17:30:27Z,NVDA,2026-12-18T17:03:13Z,GuruFocus.com,Wells Fargo Sets $650 AMD Stock Target on AI Chip Growth,4f4b77bf-0c5a-322d-920d-e2bf834d69d3
+2026-12-18T17:30:27Z,NVDA,2026-12-18T17:03:00Z,TheStreet,"Jim Cramer has a new verdict on SpaceX, Nvidia and Micron stocks",716487cf-5ccb-3058-8661-20aa5c659c15
+2026-12-18T17:30:27Z,NVDA,2026-12-18T16:54:38Z,24/7 Wall St.,"A 65-Year-Old Who Bought 1,000 Intel Shares at $36 Has Watched a Six-Month Slide Send It Down 57%. Here’s What’s Left of His $98,000 Gain",a889cbbd-bf6d-3182-b467-5bae45bea66c
+2026-12-18T17:30:27Z,NVDA,2026-12-18T16:47:05Z,24/7 Wall St.,AMD Could Be Headed for a Different Kind of Rally. Here’s What Investors Should Watch,bd84a1dc-1a98-3069-88b8-d6209fc7617e
+2026-12-18T17:30:27Z,PCT,2026-12-03T22:12:31Z,Simply Wall St.,Did Polypropylene Supply Deal Just Shift WM Waste Management Stock Investment Narrative?,325e97dd-ee7c-3159-840f-6e870709823a
+2026-12-18T17:30:27Z,PCT,2026-12-03T21:14:34Z,Simply Wall St.,What Could Waste Management (WM) Gain From Its New Recycling Supply Deal?,4530f6c0-4837-3f5b-95a6-3f127b255314
+2026-12-18T17:30:27Z,PCT,2026-11-19T14:16:30Z,MT Newswires,PureCycle Technologies Signs Multiyear Feedstock Deal With Waste Management,13aaa167-575c-3ddd-ac49-ca47282a630d
+2026-12-18T17:30:27Z,PCT,2026-11-19T13:30:00Z,GlobeNewswire,PureCycle Announces Multi-Year Feedstock Agreement with WM for Nearly 25 Million Pounds of Polypropylene Per Year,cc744d6c-bf8b-3121-9215-3af508280a45
+2026-12-18T17:30:27Z,PCT,2026-11-17T13:30:00Z,GlobeNewswire,PureCycle Participates in PepsiCo Sustainability Innovation Hub 2026,7bd09bd2-b995-3eb7-ad16-2c15bc9f3957
+2026-12-18T17:30:27Z,PCT,2026-11-15T19:51:00Z,Barrons.com,"As Plastics, Package Makers Mark America Recycles Day, Hopes Run High for Action in Congress",80bac8bf-5e20-3dbf-8011-cee779027c1e
+2026-12-18T17:30:27Z,PCT,2026-11-09T13:49:19Z,Insider Monkey,Is PureCycle (PCT) Among the Best Materials Stocks to Invest According to Wall Street?,2eb35373-9df3-35d6-982b-1891143661fb
+2026-12-18T17:30:27Z,PCT,2026-11-07T23:29:48Z,Insider Monkey,19 Elite Billionaires Are Loading Up on PureCycle (PCT) at Its 52-Week Low,f2c83056-aa73-34e8-b13d-bcac60cc8d8b
+2026-12-18T17:30:27Z,PCT,2026-11-05T16:21:30Z,Motley Fool,PureCycle (PCT) Q3 2026 Earnings Call Transcript,dfb301e3-8973-3bdf-888c-4be08b411d5c
+2026-12-18T17:30:27Z,PCT,2026-11-05T13:30:00Z,Moby,"PureCycle Technologies, Inc. Q3 2026 Earnings Call Summary",4269b28d-964d-3a19-a799-01c0f92636e4
+2026-12-18T17:30:27Z,PCT,2026-11-05T09:10:38Z,GuruFocus.com,"PureCycle Technologies Inc (PCT) (Q3 2026) Earnings Call Highlights: Reliability Gains, L'Oreal ...",0aa7c42b-644e-3a0d-b138-c66c1832ff4d
+2026-12-18T17:30:27Z,PCT,2026-11-05T05:14:48Z,MarketBeat,PureCycle Technologies Q3 Earnings Call Highlights,61757361-67d3-3fe8-aeb1-ed7a5830000f
+2026-12-18T17:30:27Z,PCT,2026-11-04T23:45:11Z,Zacks,"PureCycle Technologies, Inc. (PCT) Reports Q3 Loss, Lags Revenue Estimates",e9d876ad-2fe4-380b-a966-d3182be48ff6
+2026-12-18T17:30:27Z,PCT,2026-11-04T21:01:00Z,GlobeNewswire,PureCycle Technologies Reports Third Quarter 2026 Results,edda5992-b532-3b25-9132-dda15a305dee
+2026-12-18T17:30:27Z,PCT,2026-10-21T20:05:00Z,GlobeNewswire,"PureCycle to Report Third Quarter 2026 Financial Results on November 4, 2026",ead64831-de4b-3b73-981d-84c6fd90e176
+2026-12-18T17:30:27Z,PCT,2026-09-19T18:21:05Z,Insider Monkey,PureCycle (PCT) Expands PureFive Use as Regulatory Tailwinds Meet Execution Risk,c514fd75-dc71-386e-a6e4-decd9d680ff8
+2026-12-18T17:30:27Z,SATL,2026-12-18T12:41:00Z,Zacks,3 Satellite Stocks to Watch for Better Connectivity Heading Into 2027,e5308eae-e544-3edf-a50a-f55b8487f9b8
+2026-12-18T17:30:27Z,SATL,2026-12-17T15:11:00Z,Zacks,PL's Latest Defense Deal Brings Cash Flow and Backlog Into Focus,b48c7560-eaf9-327b-9004-3c32abba1e12
+2026-12-18T17:30:27Z,SATL,2026-12-17T15:08:00Z,Zacks,Is PL Worth Buying as Defense Growth Meets a Steep Sales Premium?,9f955112-1f9a-3e69-b399-5bff075c235e
+2026-12-18T17:30:27Z,SATL,2026-12-17T14:56:00Z,Zacks,PL Falls 28% in 3 Months as Contracts Grow. Is a Recovery in Sight?,d13d9348-c4c6-3476-8c03-5e086d009a1a
+2026-12-18T17:30:27Z,SATL,2026-12-15T13:44:17Z,Trefis,Can Planet Labs Stock Jump 50%?,4f8d3484-a69f-3797-9cd1-a728942d3e2c
+2026-12-18T17:30:27Z,SATL,2026-12-10T13:45:04Z,MT Newswires,Satellogic Secures $13 Million Agreement for In-Orbit Satellite Transfer,e65f9d51-1f93-3084-83e2-b313bc69d999
+2026-12-18T17:30:27Z,SATL,2026-12-10T13:00:00Z,GlobeNewswire,Satellogic Signs $13 Million Agreement to Deliver In-Orbit NewSat Satellite to an International Government Customer,a61028e1-3ba2-3011-b9ba-6bf87997d039
+2026-12-18T17:30:27Z,SATL,2026-12-07T14:44:00Z,Zacks,Planet Labs Ahead of Q3 Earnings: How to Approach the Stock Now?,ffd0c6d0-cc86-368b-ad54-4f76773dd4b9
+2026-12-18T17:30:27Z,SATL,2026-11-24T18:07:31Z,Trefis,The Dates That Matter Most For Planet Labs Stock,8db8f6f2-e082-3ffd-8b58-e807c50a2e9d
+2026-12-18T17:30:27Z,SATL,2026-11-18T11:16:32Z,Trefis,Has Buying Planet Labs Stock Dips Paid Off?,6534de41-c72c-3b97-81cb-8b43c6c885df
+2026-12-18T17:30:27Z,SATL,2026-11-15T04:18:01Z,Simply Wall St.,Satellogic (SATL) Stock Fair Value Moves Lower After Cautious Analyst Target Cuts,341a4a1a-ef3f-3437-b4d8-ab217487a050
+2026-12-18T17:30:27Z,SATL,2026-11-12T20:32:58Z,Trefis,What Is Driving The Fall In Planet Labs Stock?,0fc7a348-d3a4-3d1e-a8dc-4325b22f6cf5
+2026-12-18T17:30:27Z,SATL,2026-11-11T13:30:00Z,Moby,Satellogic Inc. Q3 2026 Earnings Call Summary,bf0075bb-62e7-3cb9-8222-9b37d456cb2c
+2026-12-18T17:30:27Z,SATL,2026-11-11T13:05:50Z,GuruFocus.com,Satellogic Inc (SATL) (Q3 2026) Earnings Call Highlights: Record Revenue Surge and Sovereign ...,599af224-e8ae-31a2-b61e-e308bb7c3943
+2026-12-18T17:30:27Z,SATL,2026-11-11T03:34:15Z,Motley Fool,Satellogic (SATL) Q3 2026 Earnings Call Transcript,b9cdf586-a674-3561-b9e8-dd0e6678c656
+2026-12-18T17:30:27Z,SATL,2026-11-11T03:14:32Z,MarketBeat,What Satellogic (SATL) Said on Its Q3 Earnings Call,1801d43d-a826-320e-9682-0ab5cff3aabf
+2026-12-18T17:30:27Z,SATL,2026-11-10T22:40:03Z,Zacks,"Satellogic Inc. (SATL) Reports Q3 Loss, Beats Revenue Estimates",d16678ac-c431-33c4-ae36-6b56938a6a5d
+2026-12-18T17:30:27Z,SATL,2026-11-10T22:07:02Z,Trefis,One Reason To Buy Planet Labs Stock,d252cfac-25e3-3364-9a6d-2e9ae349f9c1
+2026-12-18T17:30:27Z,SATL,2026-11-10T21:05:00Z,GlobeNewswire,Satellogic Reports Third Quarter 2026 Financial Results,61550525-44fa-3c1b-a485-f002b46eb895
+2026-12-18T17:30:27Z,SATL,2026-11-03T12:41:31Z,Trefis,What Makes Planet Labs Stock A Buy Today?,c69865c9-a97a-3ba8-bb8a-e88c7655056a
+2026-12-18T17:30:27Z,SIDU,2026-12-18T13:31:00Z,PR Newswire,"Sidus Space's LizzieSat-4 Completes Testing, Joins LizzieSat-5 Awaiting Launch on SpaceX Bandwagon-6",25f70195-a402-39f6-abbb-844322f94376
+2026-12-18T17:30:27Z,SIDU,2026-12-16T13:31:00Z,PR Newswire,"""How is the GNC doing?"" Sidus Space's LizzieSat-3 Now Answers Operator Questions from Orbit",f418d5e9-6427-3739-84c3-29381f78ddbf
+2026-12-18T17:30:27Z,SIDU,2026-11-30T13:30:00Z,PR Newswire,Sidus Space Receives Nasdaq Notice Regarding Late Filing of Form 10-Q,c1002761-160b-3c4c-9ef9-9ef648a0c71a
+2026-12-18T17:30:27Z,SIDU,2026-11-21T00:40:00Z,PR Newswire,"/IMAGE UPDATE - Sidus Space, Inc./",e9f53ad3-7800-3540-9fbf-22333320ad6b
+2026-12-18T17:30:27Z,SIDU,2026-11-20T14:02:15Z,Barchart,"Ahead of Sidus Space Earnings, Here's What Barchart Data Says Comes Next for SIDU Stock",d061f027-e72b-340f-af05-970a4ec0853b
+2026-12-18T17:30:27Z,SIDU,2026-11-12T13:30:00Z,PR Newswire,Sidus Space Appoints Patent Attorney Mark R. Malek to Board of Directors,8c33e292-89e9-36c5-957e-b14e06cf5c54
+2026-12-18T17:30:27Z,SIDU,2026-10-29T12:30:00Z,PR Newswire,Sidus Space Appoints Hassan R. Baqar to Board of Directors,ac93d4a4-b330-3381-a420-4c30c352bce8
+2026-12-18T17:30:27Z,SIDU,2026-10-28T12:30:00Z,GlobeNewswire,ConnectM Appoints Leo Riera as Lead Independent Director; Former Bankers Trust Country Head Brings 40 Years of Capital Markets and Board Experience,f27583cb-fad2-38be-a53f-c43a1e4d00bc
+2026-12-18T17:30:27Z,SIDU,2026-10-15T16:19:00Z,Zacks,Momentus vs. Sidus Space: Which Space Stock Is a Better Buy Now?,199a5cff-7009-3d2f-bc5b-3bdf5866e2d8
+2026-12-18T17:30:27Z,SIDU,2026-10-14T12:30:00Z,PR Newswire,Sidus Space Secures More Than $3 Million in Space and Defense Manufacturing Awards in Third Quarter,d3dd5034-f49b-324d-922b-aa467754cf1c
+2026-12-18T17:30:27Z,SIDU,2026-10-12T12:31:00Z,PR Newswire,"Sidus Space Appoints Larry G. Swets Jr., CFA, to Board of Directors and Audit Committee Chair",3613a7dd-942f-35ef-b891-a9fa2012a08e
+2026-12-18T17:30:27Z,SIDU,2026-10-09T12:31:00Z,PR Newswire,Sidus Space to Present at The ThinkEquity Conference,36bbf068-c5b4-3447-b208-f54b860e4d94
+2026-12-18T17:30:27Z,SIDU,2026-09-28T14:45:23Z,Stocktwits,"Sidus Space Moves LizzieSat-5 To SpaceX Bandwagon-6, Aims Launch By April 2027",ae09870f-0aca-3095-b4ba-506775ff231f
+2026-12-18T17:30:27Z,SIDU,2026-09-28T13:43:29Z,MT Newswires,Sidus Space Targets April Launch for LizzieSat Satellites,e8f9a371-5463-373a-af11-aa96cfb181e3
+2026-12-18T17:30:27Z,SIDU,2026-09-28T12:31:00Z,PR Newswire,Sidus Space to Launch LizzieSat-4 and LizzieSat-5 Together on SpaceX Bandwagon-6,13a3f4eb-b9b2-31da-95ba-b4568745fcca
+2026-12-18T17:30:27Z,TLS,2026-12-17T13:15:12Z,Zacks,"Telos Corporation (TLS) Soars to 52-Week High, Time to Cash Out?",8d554f64-078f-3852-8008-32027f7d824a
+2026-12-18T17:30:27Z,TLS,2026-12-12T02:11:42Z,Simply Wall St.,Government Cybersecurity Stocks Facing New Scrutiny After State System Hacks,bebc19a8-59d2-3c02-9b36-63d96240fa3d
+2026-12-18T17:30:27Z,TLS,2026-12-09T11:45:07Z,Benzinga,Cybersecurity to Outperform in 2027: 6 Stocks Have Dan Ives ‘Doubling Down’,d38e7e0e-473a-3231-85a1-9e13f7591c94
+2026-12-18T17:30:27Z,TLS,2026-12-07T12:42:13Z,MT Newswires,"Wedbush Raises Price Target on Telos to $10 From $7, Keeps Neutral Rating",70d1069d-bb80-3cec-be05-cf0da4bfc87c
+2026-12-18T17:30:27Z,TLS,2026-11-30T13:15:02Z,Zacks,Telos Corporation (TLS) Hits Fresh High: Is There Still Room to Run?,589d8214-452a-3864-b022-c5de81e599fd
+2026-12-18T17:30:27Z,TLS,2026-11-25T13:35:02Z,Zacks,"ExlService Holdings, Inc. (EXLS) Hits Fresh High: Is There Still Room to Run?",fe1338a3-0c2e-3c90-a782-add31b22a4d0
+2026-12-18T17:30:27Z,TLS,2026-11-18T16:20:02Z,Zacks,Surging Earnings Estimates Signal Upside for Telos (TLS) Stock,5b238b01-cf9f-3a38-8855-d04753c3dee9
+2026-12-18T17:30:27Z,TLS,2026-11-17T06:12:56Z,Simply Wall St.,3 Stocks Tied To Pentagon Audit Spending Investors May Want To Watch,f3713485-9e6c-3077-bd42-c95451d9c85c
+2026-12-18T17:30:27Z,TLS,2026-11-16T21:12:04Z,Simply Wall St.,Telos (TLS) Stock Sees Fair Value Lift After Q3 Beat And Raised Outlook,1617d80e-34ce-3aec-966b-fa4ebc83b6cb
+2026-12-18T17:30:27Z,TLS,2026-11-12T13:15:02Z,Zacks,"Telos Corporation (TLS) Hit a 52 Week High, Can the Run Continue?",edeaf0b0-f653-3cbd-9dd6-619653a2f6f8
+2026-12-18T17:30:27Z,TLS,2026-11-10T14:00:00Z,Zacks,TLS Q3 Earnings Call Highlights 2027 Growth and Margin Plans,c143b2c3-db66-3fa1-a601-3c7ffac90d39
+2026-12-18T17:30:27Z,TLS,2026-11-10T12:59:24Z,MT Newswires,"B. Riley Adjusts Price Target on Telos to $11 From $9, Maintains Buy Rating",4323c908-c576-322b-a887-50feabd0fc7f
+2026-12-18T17:30:27Z,TLS,2026-11-10T12:59:23Z,MT Newswires,"Wedbush Raises Price Target on Telos to $7 From $5, Keeps Neutral Rating",2e6b3be0-97d7-37bf-b049-6a139dfc0d3b
+2026-12-18T17:30:27Z,TLS,2026-11-10T12:42:00Z,Zacks,"TLS Q3 Earnings Beat Estimates on Identity Strength, Guidance Raised",3682384a-c3f8-3e40-8a39-0277bfad99bb
+2026-12-18T17:30:27Z,TLS,2026-11-10T03:03:35Z,GuruFocus.com,Telos Corp (TLS) (Q3 2026) Earnings Call Highlights: Record Adjusted EBITDA and Raised Guidance ...,b2736be4-4b51-39c3-a8cf-f7cce83d946a
+2026-12-18T17:30:27Z,TLS,2026-11-09T22:12:44Z,Moby,Telos Corporation Q3 2026 Earnings Call Summary,76d76f91-d49f-3fc4-9f69-64b7a3e1b8ef
+2026-12-18T17:30:27Z,TLS,2026-11-09T19:13:27Z,Motley Fool,Telos Corp (TLS) Q3 2026 Earnings Call Transcript,205e26ac-8a05-30fa-a688-6238bb582dfb
+2026-12-18T17:30:27Z,TLS,2026-11-09T18:14:56Z,MarketBeat,What Telos (TLS) Said on Its Q3 Earnings Call,e711f9ea-b7e5-3b01-a93f-50b1a4153987
+2026-12-18T17:30:27Z,TLS,2026-11-09T14:15:01Z,Zacks,Telos Corporation (TLS) Q3 Earnings and Revenues Surpass Estimates,b94b654f-9834-343d-b757-96bcfb634706
+2026-12-18T17:30:27Z,TLS,2026-11-09T14:01:00Z,GlobeNewswire,Telos Corporation Announces Third Quarter 2026 Earnings,c1f345ca-ccfe-3f4d-a105-d91499cc2789
+2026-12-18T17:30:27Z,WDC,2026-12-18T17:08:46Z,Investor's Business Daily,America's Greatest Opportunities: How Western Digital Stock Flagged Its Top,29c168a2-8643-3d88-9c36-fa53bc56239d
+2026-12-18T17:30:27Z,WDC,2026-12-18T16:56:03Z,24/7 Wall St.,"‘It Needed to Do a Much Bigger Number and Give You a Much Bigger Buyback,’ Says Jim Cramer. Micron Just Tumbled 9% Despite a Record Quarter",f8f77760-3aa1-3797-be6d-2fa107ca2b77
