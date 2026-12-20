@@ -57,9 +57,13 @@ strat() {   # strategy bots 33+ (user 12-03): every 10 min during the session, o
 ( now=$(TZ=America/New_York date +%H%M%S); if [ "$now" -lt 102900 ]; then sleep $(( $(TZ=America/New_York date -d "10:29:00" +%s) - $(date +%s) )); \
   curl -s -o /dev/null -w "mailbox wait dispatched: HTTP %{http_code}\n" -X POST -H "Authorization: Bearer $DISPATCH_TOKEN" -H "Accept: application/vnd.github+json" \
     "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/workflows/dipch_email.yml/dispatches" -d '{"ref":"main","inputs":{"mode":"wait","wait_until":"10:32:30"}}' >> $OUT/early_fast_1030.txt 2>&1; fi ) &
-( now=$(TZ=America/New_York date +%H%M%S); if [ "$now" -lt 103000 ]; then sleep $(( $(TZ=America/New_York date -d "10:30:05" +%s) - $(date +%s) )); \
-  cd /tmp && EARLY_ROOT=/tmp/early_probe timeout 60 python3 $BASE/shadow/early_pass.py $OUT 10:30 --fetch --standin --dry --keep --no-mail --tag _probe > $OUT/early_probe_1030.txt 2>&1; fi ) &
-( now=$(TZ=America/New_York date +%H%M%S); if [ "$now" -lt 103000 ]; then sleep $(( $(TZ=America/New_York date -d "10:30:20" +%s) - $(date +%s) )); \
+# 12-21 (audit (a) passed 3/3 days 12-16..18, audit C1-C4 12-18): the SENDING fast pass moves to 10:30:05 (FAST_AT); the DRY pass moves to
+# 10:30:20 as a re-check (tag _recheck, logs its sets beside early_1030_*_trades.csv). A ticker the re-check finds that the fast pass did not
+# send is sent by the 10:32 early pass (fallback, skips top_sent.txt) and the 10:32/10:37 checks correct labels as before.
+FAST_AT=${FAST_AT:-10:30:05}; RECHECK_AT=${RECHECK_AT:-10:30:20}
+( now=$(TZ=America/New_York date +%H%M%S); if [ "$now" -lt 103000 ]; then sleep $(( $(TZ=America/New_York date -d "$RECHECK_AT" +%s) - $(date +%s) )); \
+  cd /tmp && EARLY_ROOT=/tmp/early_probe timeout 60 python3 $BASE/shadow/early_pass.py $OUT 10:30 --fetch --standin --dry --keep --no-mail --tag _recheck > $OUT/early_recheck_1030.txt 2>&1; fi ) &
+( now=$(TZ=America/New_York date +%H%M%S); if [ "$now" -lt 103000 ]; then sleep $(( $(TZ=America/New_York date -d "$FAST_AT" +%s) - $(date +%s) )); \
   touch /tmp/early_bk.lock; cd /tmp && EARLY_ROOT=/tmp/early_fast TOPMAIL_FAST=1 TOPMAIL_MAILBOX=1 DISPATCH_TOKEN=$DISPATCH_TOKEN timeout 160 python3 $BASE/shadow/early_pass.py $OUT 10:30 --fetch --standin --keep >> $OUT/early_fast_1030.txt 2>&1; rc=$?; \
   date -u +"%H:%M:%S fast pass done rc=$rc" >> $OUT/early_fast_1030.txt; \
   if [ $rc -ne 0 ]; then EARLY_ROOT=/tmp/early_bk TOPMAIL_FAST=1 TOPMAIL_BACKUP=1 TOPMAIL_MAILBOX=1 DISPATCH_TOKEN=$DISPATCH_TOKEN timeout 25 python3 $BASE/shadow/early_pass.py $OUT 10:30 --fetch --standin --tag _bkfail >> $OUT/early_fast_1030.txt 2>&1; \
