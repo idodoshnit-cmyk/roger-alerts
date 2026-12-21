@@ -22,7 +22,7 @@ import pandas as pd
 # 12-11 20:19Z USER (coordinator relay): from Mon 12-14 follow the LIVE top 5 (verified live rows 12-01..10 + 12-11 first-logged TAKEN closed,
 # real_ret_abs, >=5 trades): 45 DIPCH+2ND (+6.82 n6), 50 DIPCH+GAP10 (+5.98 n5), 143 DIPCH_NO_OFFERING (+5.64 n6), 90 HOT_HAND (same trades as 143),
 # 140 PM_DIP_X_FIT (+5.45 n5, rests on one trade). Small sample, NOT proven (James's standard: 30 trades). One email per ticker names every bot.
-BOTS = ["100", "138", "46", "103"]  # 12-21 user: top 4 email-capable (fast 10:30) by mean(live b, sim b), sim = mean(NautilusTrader, backtesting.py), b = pct - 3.3 Blink, n>=5, 12-01..12-18 (research/external_sim_1216/bots_1221/rank_live_sim_1221.csv): 100 +5.52 n7, 138 +2.69 n10, 46 +2.58 n11 (= 99, same trades), 103 +2.31 n10. Within luck, not proven.
+BOTS = ["315", "335", "344", "359"]  # 12-21 09:11Z user ("I want them"): the overall top 4 by mean(live b, sim b), sim = mean(NautilusTrader, backtesting.py), b = pct - 3.3, n>=5, 12-01..12-18 (research/external_sim_1216/bots_1221/rank_live_sim_1221.csv): 315 +11.66 n9 (live = chandelier exit, sim = fixed stop held to the close as emailed), 335 +8.66 n7, 344 +8.35, 359 +5.75. All enter at the 10:30 Open; fast via early_pass + guide_bots. Before: 100/138/46/103 (cc2648f58). Within luck, not proven.
 SIM_TEST = False
 LIVE_TOP = True  # label: "live top 5, small sample"
 FROM_ET = ""   # "HH:MM": a mid-session bot switch emails only signals with entry_time >= this (no catch-up flood of the new bots' earlier trades)
@@ -296,7 +296,7 @@ def _emit(tk, g):  # 12-17: one email for ticker tk (rows g); returns ok / fail 
     title = f"🧪 בוט {nums} (לא רוג׳ר): קנה {tk} בסביבות ${px(e)}" + (" | מאוחר" if late else "") + (" | גיבוי, מאוחר" if BK else "") + (" | המחיר קפץ" if jump else "") + (" (מבחן סימולטור)" if SIM_TEST else f" ({len(BOTS)} המובילים סימולטור+לייב, מדגם קטן)" if LIVE_TOP else " (תרגול)")
     il = lambda hhmm, h=7: f"{(mins(hhmm) + h * 60) // 60:02d}:{(mins(hhmm) + h * 60) % 60:02d}"  # NY -> Israel (+7h in December), Germany h=6
     head = (f"בוטי מעבדה {'+'.join(ns)}: מבחן סימולטור (4 המובילים בסימולטור), לא בוט מוכח, לא רוג׳ר." if SIM_TEST else
-            f"בוטי מעבדה {'+'.join(ns)}: מ-{len(BOTS)} המובילים בממוצע סימולטור+לייב, מדגם קטן (7-11 עסקאות), לא בוט מוכח, לא רוג׳ר." if LIVE_TOP else
+            f"בוטי מעבדה {'+'.join(ns)}: מ-{len(BOTS)} המובילים בממוצע סימולטור+לייב, מדגם קטן (7-9 עסקאות), לא בוט מוכח, לא רוג׳ר." if LIVE_TOP else
             f"בוטי מעבדה {'+'.join(ns)}, לא רוג׳ר. תרגול בלבד, לא מוכח.")
     lines = [head, "", f"מניה: {tk}", f"כניסה של הבוט: ${px(e)} (נר {et} ניו יורק = {il(et, 6)} גרמניה = {il(et)} ישראל)", "סכום: 50% מה-$100 = $50"]
     if BK: lines.append(f"⚠️ גיבוי: המייל המהיר לא יצא. ההחלטה הייתה ב-{et} ניו יורק, עכשיו {now:%H:%M:%S}. מחיר עכשיו: " + (f"${px(cur)}" if cur else "לא ידוע") + ". אם המחיר רחוק מהכניסה, עדיף לדלג.")
@@ -315,13 +315,18 @@ def _emit(tk, g):  # 12-17: one email for ticker tk (rows g); returns ok / fail 
         lev.append({"date": now.strftime("%Y-%m-%d"), "sent_et": _hmnow(), "ticker": tk, "num": x.num, "bot": x.bot, "entry_time": x.entry_time,
                     "entry": xe, "stop": x.stop, "target": x.target, "email_entry": px(xe), "email_stop": px(s_em), "email_target": "" if g_em is None else px(g_em),
                     "entry_src": SRC.get(tk, "real") if EARLY else "lab"})
-    _tg = [l["email_target"] for l in lev]
-    if len(set(_tg)) > 1:  # 12-21 audit C4: Blink takes ONE exit order -> say which target to place (the most common one among the bots)
-        from collections import Counter
-        _cc = Counter(_tg).most_common(); _tie = len(_cc) > 1 and _cc[0][1] == _cc[1][1]
-        _m = min([v for v, c in _cc if c == _cc[0][1]], key=lambda v: float(v) if v else 1e9) if _tie else _cc[0][0]; _o = sorted(set(_tg) - {_m}, key=lambda v: (v == "", v))
-        lines.append(f"⚠️ ב-Blink יש רק פקודת יציאה אחת: לשים יעד " + (f"${_m}" if _m else "אין (למכור לפני הסגירה)") + (" (תיקו בין הבוטים: היעד הנמוך). " if _tie else " (רוב הבוטים). ")
-                     + "; ".join(("בוט " + "+".join(l["num"] for l in lev if l["email_target"] == v) + " מחזיק ל-" + (f"${v}" if v else "סגירה")) for v in _o) + ".")
+    # 12-21 audit C4: Blink takes ONE stop and ONE target order -> when the bots differ, say which level to place (the most common one;
+    # tie -> the lower target / the higher (tighter) stop) and list the other bots' own level.
+    from collections import Counter
+    for _k, _nm, _tiepick, _none in (("email_stop", "סטופ", max, "אין"), ("email_target", "יעד", min, "אין, למכור לפני הסגירה")):
+        _v = [l[_k] for l in lev]
+        if len(set(_v)) < 2: continue
+        _cc = Counter(_v).most_common(); _tie = _cc[0][1] == _cc[1][1]
+        _f = lambda v: float(v) if v else 1e9
+        _m = _tiepick([v for v, c in _cc if c == _cc[0][1]], key=_f) if _tie else _cc[0][0]
+        _o = sorted(set(_v) - {_m}, key=_f)
+        lines.append(f"⚠️ ב-Blink יש רק {_nm} אחד: לשים {_nm} " + (f"${_m}" if _m else _none) + (" (תיקו בין הבוטים: " + ("היעד הנמוך" if _k == "email_target" else "הסטופ הצמוד") + "). " if _tie else " (רוב הבוטים). ")
+                     + "; ".join(("לבוט " + "+".join(l["num"] for l in lev if l[_k] == v) + f" {_nm} " + (f"${v}" if v else _none)) for v in _o) + ".")
     small = [x.bot for x in g.itertuples() if str(x.target) not in ("", "nan") and float(x.target) / float(x.entry) - 1 < 0.04]
     lines += ["אם לא נגע בסטופ או ביעד: למכור לפני הסגירה (15:55 ניו יורק = 21:55 גרמניה = 22:55 ישראל)."]
     lines.append("סטופ ב-Blink הוא פקודת שוק: בקפיצה או אחרי עצירת מסחר הוא יכול להתמלא מתחת למחיר הסטופ.")  # audit 12-15 condition (3)

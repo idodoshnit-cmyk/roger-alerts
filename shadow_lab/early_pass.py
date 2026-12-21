@@ -80,7 +80,7 @@ for f in glob.glob(os.path.join(src, "*.csv")):
         b.to_csv(os.path.join(E, "bars", os.path.basename(f)))
     except Exception as ex:
         print("early skip", f, ex); MISS.append([os.path.basename(f)[:-4], "read_error", str(ex)[:80]])
-for x in ("strat_meta.csv", "news_log.csv", "halts.csv", "candidates.csv", "combo_daily.csv", "IWM_5m.csv", "board_trades.csv"):
+for x in ("strat_meta.csv", "news_log.csv", "halts.csv", "candidates.csv", "combo_daily.csv", "IWM_5m.csv", "board_trades.csv", "float.csv"):  # float.csv: 12-21, for guide_bots batch ctx
     p = os.path.join(D, x)
     if os.path.exists(p): shutil.copy(p, os.path.join(E, x))
 tk = sys.argv[sys.argv.index("--tickers") + 1] if "--tickers" in sys.argv else os.path.join(D, "tickers.json")
@@ -100,12 +100,15 @@ print(f"early {day} {BAR}: {n_ok} bar files have the {BAR} candle, stand-ins {in
       f" (rmp {int((_si.kind == 'rmp').sum())})", flush=True)
 env = dict(os.environ, TOPMAIL_EARLY=D, TOPMAIL_EARLY_BAR=BAR)
 if DRY: env["TOPMAIL_DRY"] = "1"
-for cmd, to in ((["python3", os.path.join(HERE, "strat_bots.py"), E], 240), (["python3", os.path.join(HERE, "combo_bots.py"), E], 200)):
+# 12-21 user: the email bots now include batch/tuned bots (315/359 batch, 335/344 tuned: entry at the 10:30 Open, decided from candles to 10:25),
+# so the copy also runs guide_bots.py (guides, candles, batch, tuned; offline mode, ~7 s); tuned bases read the copy's strat/combo_trades.
+for cmd, to in ((["python3", os.path.join(HERE, "strat_bots.py"), E], 240), (["python3", os.path.join(HERE, "combo_bots.py"), E], 200),
+                (["python3", os.path.join(HERE, "guide_bots.py"), E], 200)):
     r = subprocess.run(cmd, cwd="/tmp", capture_output=True, text=True, timeout=to)
     if r.returncode: print("early step failed", cmd[1], r.stderr[-400:]); sys.exit(1)
     print("step done", os.path.basename(cmd[1]), pd.Timestamp.now(tz="America/New_York").strftime("%H:%M:%S.%f")[:-4], flush=True)  # 12-18: where the seconds go
 if "--keep" in sys.argv:  # 12-16 probe: keep the copy's trades for the daily flip check (audit (a))
-    for x in ("strat_trades.csv", "combo_trades.csv"):
+    for x in ("strat_trades.csv", "combo_trades.csv", "batch_trades.csv", "tuned_trades.csv"):
         if os.path.exists(os.path.join(E, x)): shutil.copy(os.path.join(E, x), os.path.join(D, f"early_{BAR.replace(':', '')}{TAG}_{x}"))
 if "--no-mail" in sys.argv: sys.exit(0)
 r = subprocess.run(["python3", os.path.join(HERE, "top_mail.py"), E], cwd="/tmp", capture_output=True, text=True, timeout=(150 if os.environ.get("TOPMAIL_FAST") and not os.environ.get("TOPMAIL_BACKUP") else 60), env=env)  # 12-17: fast pass retries to 10:32:00
