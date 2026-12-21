@@ -3624,3 +3624,16 @@ batch|323|XPON|15:05,15:12,open
 batch|385|XPON|15:05,15:12,open
 batch|386|XPON|15:05,15:12,open
 batch|392|XPON|15:05,15:12,open
+guide|167|MSAI|15:00,15:17,open
+batch|244|JZ|15:05,15:17,open
+batch|241|AGLT|15:10,15:17,open
+batch|218|ANGX|15:10,15:17,open
+batch|241|ANGX|15:10,15:17,open
+batch|225|MOVE|15:10,15:17,stop
+batch|244|MOVE|15:10,15:17,stop
+batch|240|NTHI|15:10,15:17,open
+batch|261|NTHI|15:10,15:17,open
+batch|239|VELO|15:10,15:17,open
+batch|263|XPON|15:10,15:17,open
+batch|295|XPON|15:10,15:17,stop
+batch|320|XPON|15:10,15:17,open

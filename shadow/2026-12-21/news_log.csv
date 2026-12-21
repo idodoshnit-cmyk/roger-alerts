@@ -2989,3 +2989,66 @@ first_seen_utc,ticker,published_utc,publisher,title,uuid
 2026-12-21T19:45:24Z,ELUT,2026-10-01T20:45:00Z,GlobeNewswire,Elutia Receives $8 Million Payment from Boston Scientific; Company Now Fully Funded into 2029,c76461f7-1ed9-3c6a-9f11-07f8e6d1c4fa
 2026-12-21T19:45:24Z,UMAC,2026-12-21T19:10:33Z,Motley Fool,Why Unusual Machines Stock Is Soaring Today,1d167cef-06e5-36dc-a8ad-89a273d4925c
 2026-12-21T19:45:24Z,XE,2026-12-21T19:22:22Z,Stocktwits,Amazon Ends Ban On Outside AI Agents With Partnership With Startup Instinct,9f64b46b-677d-3191-accb-0d1728a0d13e
+2026-12-21T20:15:27Z,ASTS,2026-12-21T12:08:00Z,Proactive,"MARKETS LIVE: Wall Street settles as technology stocks rally, Anthropic slides on Nasdaq 100 debut",d6ba1343-3eb5-3446-8c5e-410824ca6eaf
+2026-12-21T20:15:27Z,BYND,2026-12-21T19:53:23Z,LA Times,Beyond Meat founder ousted as company struggles to match competition,51bdc572-325b-320b-8062-8b6f7d7a4fb3
+2026-12-21T20:15:27Z,MSAI,2026-12-14T19:12:57Z,MT Newswires,Top Midday Gainers,83576104-d172-3cde-bd12-c6b2fa999e3e
+2026-12-21T20:15:27Z,MSAI,2026-12-14T15:30:16Z,Associated Press,BC-Most Active Stocks,38f6523c-5dac-32f9-af52-41ee4eb1e533
+2026-12-21T20:15:27Z,MSAI,2026-12-14T13:00:00Z,TMX Newsfile,MultiSensor AI Board Authorizes $1 Million Share Repurchase Program,d3f3e22e-c87a-36e3-a424-f8a3ecf358fb
+2026-12-21T20:15:27Z,MSAI,2026-12-02T13:00:00Z,TMX Newsfile,MultiSensor AI Appoints Jamie Teuscher as Vice President of Finance,780dcd96-87f9-342d-9c07-6bd3c9dcc57d
+2026-12-21T20:15:27Z,MSAI,2026-11-12T22:05:04Z,Zacks,"MultiSensor AI Holdings, Inc. (MSAI) Reports Q3 Loss, Lags Revenue Estimates",34776db2-e1d9-3b75-b881-ee632ca5fde9
+2026-12-21T20:15:27Z,MSAI,2026-11-12T21:17:00Z,TMX Newsfile,MultiSensor AI Announces Third Quarter 2026 Results,23fa2a2a-d16c-31dd-b156-8bba3f1e1bb7
+2026-12-21T20:15:27Z,MSAI,2026-11-11T13:03:34Z,GuruFocus.com,Earnings To Watch: MultiSensor AI Holdings Inc (MSAI) Q3 2026 -- GF Value Sees 130% Upside,55c9ecee-bdef-3692-9963-950b65eb0b12
+2026-12-21T20:15:27Z,MSAI,2026-11-05T21:45:08Z,Zacks,Five9 (FIVN) Surpasses Q3 Earnings and Revenue Estimates,b7257f83-e017-36ea-a3d9-43ad24318209
+2026-12-21T20:15:27Z,MSAI,2026-11-05T21:05:00Z,TMX Newsfile,MultiSensor AI to Announce Third Quarter 2026 Results,e5636fea-db96-389e-888e-fc085a285779
+2026-12-21T20:15:27Z,MSAI,2026-11-04T23:45:04Z,Zacks,Snap (SNAP) Lags Q3 Earnings and Revenue Estimates,060df22a-827a-323f-a06d-95e03e6bfb7d
+2026-12-21T20:15:27Z,MSAI,2026-10-26T16:40:00Z,Zacks,Acorn vs. MultiSensor AI: Which IoT Stock Is a Better Buy Right Now?,05a8a5d9-54db-3c78-94ee-ccf1ecf21fa0
+2026-12-21T20:15:27Z,MSAI,2026-10-06T12:00:00Z,TMX Newsfile,MultiSensor AI Appoints Monil Morar as Vice President of Engineering and AI Platform to Accelerate Its Connected Intelligence Strategy,f7a4c503-5397-3e6c-8062-b192a613d803
+2026-12-21T20:15:27Z,MSAI,2026-09-24T12:00:00Z,TMX Newsfile,MultiSensor AI Launches Solar Reflection Analysis to Reduce False Thermal Alerts in Solar Monitoring,7046cdab-7fc8-382d-9004-86e18e2454b7
+2026-12-21T20:15:27Z,PAYS,2026-12-08T15:41:42Z,MT Newswires,Paysign Enters Partnership With Phluence to Reduce Drugmakers' Copay Assistance Costs,7f133b5f-fc43-3194-91e6-9f67663ce868
+2026-12-21T20:15:27Z,PAYS,2026-12-08T14:05:00Z,Business Wire,Paysign and Phluence Partner to Help Pharma Manufacturers Counter Accumulators and Maximizers,7c89a70d-3a0e-3ce9-836c-603e073cb667
+2026-12-21T20:15:27Z,PAYS,2026-11-15T02:35:32Z,Motley Fool,Paysign: 3 Key Takeaways for Long-Term Investors,66513ff0-e1b9-3d2c-97b1-c87086d2375a
+2026-12-21T20:15:27Z,PAYS,2026-11-13T16:45:02Z,Zacks,"Is Paysign (PAYS) a Solid Growth Stock? 3 Reasons to Think ""Yes""",9b70ee8f-b533-30ac-a9ca-b8cba1428f5a
+2026-12-21T20:15:27Z,PAYS,2026-11-13T16:00:05Z,Zacks,All You Need to Know About Paysign (PAYS) Rating Upgrade to Buy,0123e726-4477-37b6-885f-20b3eb4ee84d
+2026-12-21T20:15:27Z,PAYS,2026-11-13T13:35:02Z,Zacks,"Down 39.2% in 4 Weeks, Here's Why Paysign (PAYS) Looks Ripe for a Turnaround",5cc45ade-6799-3dee-b66c-e09b43ddbaf6
+2026-12-21T20:15:27Z,PAYS,2026-11-10T13:30:00Z,Moby,"PaySign, Inc. Q3 2026 Earnings Call Summary",35ee461a-5bd8-3d22-afd7-7d1ef1abf221
+2026-12-21T20:15:27Z,PAYS,2026-11-10T06:47:00Z,Motley Fool,Paysign (PAYS) Q3 2026 Earnings Call Transcript,4d5a8a50-71fc-3bd7-b270-d424743cf789
+2026-12-21T20:15:27Z,PAYS,2026-11-10T05:09:46Z,GuruFocus.com,"PaySign Inc (PAYS) Q3 2026 Earnings Call Highlights: Record Revenue, Raised Guidance, and a ...",fe9de6b3-84ec-3640-93f8-e3475e547588
+2026-12-21T20:15:27Z,PAYS,2026-11-10T01:14:45Z,MarketBeat,Paysign Q3 Earnings Call Highlights,416da84a-ac13-33d1-870e-c5a3c9133fc5
+2026-12-21T20:15:27Z,PAYS,2026-11-09T21:05:00Z,Business Wire,"Paysign Reports Record Third Quarter 2026 Revenue of $30.8 Million, Up 43%; Operating Margin More Than Triples to 23.8%",501b85ea-e5fd-3d1a-b84a-463b9830140b
+2026-12-21T20:15:27Z,PAYS,2026-11-06T13:01:04Z,Investor's Business Daily,"Nvidia Partner CoreWeave Ready To Report Q3 As AI Stocks Crumble; Nebius, Qualys Also Due",1f843001-c94b-3d44-9a8c-33bfc2e1bc2b
+2026-12-21T20:15:27Z,PAYS,2026-10-16T16:13:18Z,Investor's Business Daily,Fintech Leader Vaults 203% To Highs: Earnings On Deck,ea77995f-74fd-3f83-acd2-ff13f357b14f
+2026-12-21T20:15:27Z,PAYS,2026-10-13T20:30:00Z,Business Wire,Paysign to Host Third Quarter 2026 Earnings Call,d75d7872-d9fd-3913-b1ea-0877bbd9b3e5
+2026-12-21T20:15:27Z,PS,2026-12-21T19:40:09Z,MT Newswires,Pershing Square Shares Rise After Citigroup Upgrade,4775b5f9-5479-3152-aa37-11ac4d350429
+2026-12-21T20:15:27Z,TSQ,2026-12-17T17:30:00Z,GlobeNewswire,Townsquare and Eagle Communications Partner to Bring Digital Advertising Solutions to Rural Communities,2de4b90d-2681-351b-9c71-a8e66aff0043
+2026-12-21T20:15:27Z,TSQ,2026-12-14T11:00:00Z,GlobeNewswire,Townsquare Receives NYSE Continued Listing Standard Notice,fbac7771-6a76-38f4-8f9e-7c0811c38029
+2026-12-21T20:15:27Z,TSQ,2026-11-23T22:02:51Z,MT Newswires,Townsquare Media Board Rejects Hoffmann Takeover Bid,ccf02c46-4533-3e94-9d42-22145c5de601
+2026-12-21T20:15:27Z,TSQ,2026-11-23T21:30:00Z,GlobeNewswire,Townsquare’s Board Of Directors  Rejects Unsolicited Acquisition Proposal,166adff0-8fac-3413-84b0-52a92f1a13b4
+2026-12-21T20:15:27Z,TSQ,2026-11-05T21:05:14Z,GuruFocus.com,Townsquare Media Inc (TSQ) (Q3 2026) Earnings Call Highlights: Digital Advertising Accelerates ...,b731de5e-9fe4-32b8-af59-801c18f75c40
+2026-12-21T20:15:27Z,TSQ,2026-11-04T19:17:22Z,Moby,"Townsquare Media, Inc. Q3 2026 Earnings Call Summary",6e2fbeef-2fe8-3a85-bebe-445248a9a5bf
+2026-12-21T20:15:27Z,TSQ,2026-11-04T13:30:04Z,Zacks,Townsquare (TSQ) Reports Q3 Earnings: What Key Metrics Have to Say,a4ce1148-6398-3f88-923a-1feeb0d099d3
+2026-12-21T20:15:27Z,TSQ,2026-11-04T11:20:03Z,Zacks,Townsquare Media (TSQ) Q3 Earnings Miss Estimates,605c215f-89fd-3be6-aa1f-2195bfa4fc3e
+2026-12-21T20:15:27Z,TSQ,2026-11-04T11:00:00Z,GlobeNewswire,Townsquare Reports Third Quarter 2026 Results,c4d6048c-ad17-37a0-a6a4-329999698d4f
+2026-12-21T20:15:27Z,TSQ,2026-11-02T15:20:02Z,Zacks,Fox (FOXA) Q1 Earnings and Revenues Beat Estimates,7367ccf7-c856-3b05-945b-b57646dfd060
+2026-12-21T20:15:27Z,TSQ,2026-10-26T11:05:30Z,GuruFocus.com,Townsquare Media Inc's Dividend Analysis,419c5b29-08c5-3241-b49a-a3af749d6df1
+2026-12-21T20:15:27Z,TSQ,2026-10-01T10:00:00Z,GlobeNewswire,Townsquare and Lakes Media Network Announce Digital  Advertising Partnership Serving Virginia and North Carolina,58faa8d7-0dd4-3d15-8b6b-05364985cdf2
+2026-12-21T20:15:27Z,TSQ,2026-09-30T13:00:00Z,GlobeNewswire,Townsquare Announces Conference Call To Discuss Third Quarter 2026 Results,9ffc4c52-2716-3646-93eb-7d302edd1181
+2026-12-21T20:15:27Z,XTND,2026-12-16T14:17:06Z,MT Newswires,Xtend AI Robotics Unit Signs $10.2 Million Deal With US Defense Customer,bba50673-33ce-3042-8bfe-9e0396d00042
+2026-12-21T20:15:27Z,XTND,2026-12-16T13:30:00Z,Business Wire,XTEND Signs Contract Valued at Up to $10 Million with U.S. Defense Customer,d92620b0-fc99-3d30-9971-da351d648dcc
+2026-12-21T20:15:27Z,XTND,2026-12-15T21:05:00Z,Business Wire,XTEND to Participate in the 29th Annual Needham Growth Conference,2e42ac28-2960-341b-af64-71f8a2d0d555
+2026-12-21T20:15:27Z,XTND,2026-12-14T15:43:13Z,MT Newswires,Xtend AI Robotics Added to Russell Indexes,2d64c1ef-64db-3f1f-93be-319a80154392
+2026-12-21T20:15:27Z,XTND,2026-12-14T14:15:00Z,Business Wire,XTEND AI Robotics Added to Russell 3000® and Russell 2000® Indexes,a45b6b96-d572-3749-8201-045bb8140dea
+2026-12-21T20:15:27Z,XTND,2026-12-14T12:00:00Z,Business Wire,XTEND Secures Invitation to Compete in U.S. Drone Dominance Program,cf00b463-6674-34b3-9e6c-226ccbba6a0a
+2026-12-21T20:15:27Z,XTND,2026-12-08T21:54:35Z,MT Newswires,Xtend Unit Secures US Patent for Enabling Drone Navigation,8e8bf29c-bd23-3c82-a280-55b3284a403a
+2026-12-21T20:15:27Z,XTND,2026-12-08T21:05:00Z,Business Wire,"XTEND AI Robotics, Inc. Secures U.S. Patent for Enabling Drone Navigation in Complex Indoor Environments",20680724-6c4e-30ed-acba-29c5b843243f
+2026-12-21T20:15:27Z,XTND,2026-12-03T14:02:57Z,MT Newswires,Xtend AI Robotics Launches XOS Command Tactical AI Device,08f90f1a-17df-3256-896c-018a6e313c6b
+2026-12-21T20:15:27Z,XTND,2026-12-03T13:30:00Z,Business Wire,"XTEND Launches XOS Command, Bringing AI, Robotics and Sensors Together at the Tactical Edge",d1f5512c-24c8-330e-b694-7246ea4891e1
+2026-12-21T20:15:27Z,XTND,2026-11-30T13:54:00Z,MT Newswires,Xtend AI Robotics to Participate in Axon's Arc Public Safety Marketplace,0133b565-b7d7-3657-ab44-2767b14d4861
+2026-12-21T20:15:27Z,XTND,2026-11-30T13:00:00Z,Business Wire,"XTEND AI Robotics, Inc. Signs MOU to Join Axon’s Arc Public Safety Marketplace",57614615-8a75-383a-aea4-ab22cde4cec5
+2026-12-21T20:15:27Z,XTND,2026-11-16T11:30:00Z,Business Wire,XTEND Reports Third Quarter 2026 Results,6e1f28c4-7ee2-328b-928a-fdb6f3a60899
+2026-12-21T20:15:27Z,XTND,2026-11-12T21:25:02Z,Zacks,Cisco Systems (CSCO) Q1 Earnings and Revenues Beat Estimates,69f65cc4-ed5d-3875-9b0d-71a0576ebbe5
+2026-12-21T20:15:27Z,XTND,2026-11-11T18:00:00Z,Business Wire,XTEND Announces Timing for Third Quarter Earnings Conference Call and Participation in Upcoming Investor Conferences,28536ef2-81bf-30aa-9b25-24a21c211544
+2026-12-21T20:15:27Z,XTND,2026-11-09T13:55:02Z,Zacks,"Xtend AI Robotics, Inc. (XTND) Forms 'Hammer Chart Pattern': Time for Bottom Fishing?",6272c617-d3b0-362e-984f-54ffc6721558
+2026-12-21T20:15:27Z,XTND,2026-11-09T11:55:02Z,Zacks,"Vivid Seats Inc. (SEAT) Reports Q3 Loss, Misses Revenue Estimates",d7dc4c0a-b7e8-3e2b-b98b-723a5f369114
+2026-12-21T20:15:27Z,XTND,2026-11-06T14:15:00Z,Business Wire,"XTEND AI Robotics, Inc. Receives $8.3 Million Defense Order for Systems in Asia-Pacific",9d15c1d4-7e0c-3e9f-8681-1b68362f0bec
+2026-12-21T20:15:27Z,XTND,2026-11-06T00:00:05Z,Zacks,"Blink Charging (BLNK) Reports Q3 Loss, Lags Revenue Estimates",670649b1-6237-3168-85b6-1232da8e60de
+2026-12-21T20:15:27Z,XTND,2026-11-03T14:54:00Z,Zacks,UMAC to Report Q3 Results: Can Revenue Growth Lift Earnings?,093dfb30-5eff-38fc-abaa-db5e27dbcfcb
