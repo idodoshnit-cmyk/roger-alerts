@@ -22,7 +22,8 @@ import pandas as pd
 # 12-11 20:19Z USER (coordinator relay): from Mon 12-14 follow the LIVE top 5 (verified live rows 12-01..10 + 12-11 first-logged TAKEN closed,
 # real_ret_abs, >=5 trades): 45 DIPCH+2ND (+6.82 n6), 50 DIPCH+GAP10 (+5.98 n5), 143 DIPCH_NO_OFFERING (+5.64 n6), 90 HOT_HAND (same trades as 143),
 # 140 PM_DIP_X_FIT (+5.45 n5, rests on one trade). Small sample, NOT proven (James's standard: 30 trades). One email per ticker names every bot.
-BOTS = ["100", "138", "46", "103"]  # 12-21 user: top 4 email-capable (fast 10:30) by mean(live b, sim b), sim = mean(NautilusTrader, backtesting.py), b = pct - 3.3 Blink, n>=5, 12-01..12-18 (research/external_sim_1216/bots_1221/rank_live_sim_1221.csv): 100 +5.52 n7, 138 +2.69 n10, 46 +2.58 n11 (= 99, same trades), 103 +2.31 n10. Within luck, not proven.
+BOTS = ["100", "138", "46", "103", "351", "164"]  # 12-21 user: top 4 email-capable (fast 10:30) by mean(live b, sim b), sim = mean(NautilusTrader, backtesting.py), b = pct - 3.3 Blink, n>=5, 12-01..12-18 (research/external_sim_1216/bots_1221/rank_live_sim_1221.csv): 100 +5.52 n7, 138 +2.69 n10, 46 +2.58 n11 (= 99, same trades), 103 +2.31 n10. Within luck, not proven.
+# 12-21 16:53Z user: + the next two best bots that can enter later in the day (mean(live, sim), entries after 11:00): 351 X_DIP_HAMMER_CONF +3.94 n5, 164 BREITSTEIN_CAPIT +2.69 n6.
 SIM_TEST = False
 LIVE_TOP = True  # label: "live top 5, small sample"
 FROM_ET = ""   # "HH:MM": a mid-session bot switch emails only signals with entry_time >= this (no catch-up flood of the new bots' earlier trades)
@@ -231,10 +232,12 @@ def bars_fetched_min(tk):  # ET minute when this ticker's bars were last fetched
 # 12-15 EMERGENCY (user 16:02Z "serious errors, fix now"; audit A79 INHD #469 sent 17 min after its entry candle, late universe join):
 # a regular-pass email goes out only within MAX_LAG min of the entry candle's open (normal path = entry + 7 min). Older rows are not sent;
 # each block is logged once in top_skipped.csv (reason LATE) for the auditors.
+MAX_LAG_BOT = {"351": 9, "164": 9}  # 12-21: batch/guide "buy at close" bots: decided when the signal candle closes (entry + 5), logged ~entry + 7.5
 MAX_LAG = 6  # 12-15 17:01Z user: "6 min max" (16:35Z it was 8). NOTE: the regular send is entry + 7, so today this blocks every regular-pass email (146)
 _spp = os.path.join(D, "top_sent.txt"); sent_pre = set(open(_spp).read().split()) if os.path.exists(_spp) else set()
 if not EARLY and len(t):
-    _late = t[hm - t.entry_time.astype(str).map(mins) > MAX_LAG]
+    _lag = t.num.astype(str).map(lambda n: MAX_LAG_BOT.get(n, MAX_LAG))
+    _late = t[hm - t.entry_time.astype(str).map(mins) > _lag]
     if len(_late):
         _sk = os.path.join(D, "top_skipped.csv"); _old = set(open(_sk).read().splitlines()) if os.path.exists(_sk) else set()
         for _tk, _g in _late.groupby("ticker"):
@@ -245,7 +248,7 @@ if not EARLY and len(t):
                     if _hdr: f.write("date,time_et,ticker,reason,bots,detail\n")
                     f.write(f"{now:%Y-%m-%d},{hm // 60:02d}:{hm % 60:02d},{_tk},LATE,{'+'.join(sorted(set(_g.num)))},\"entry {_g.entry_time.iloc[0]}, {hm - mins(str(_g.entry_time.iloc[0]))} min old (max {MAX_LAG})\"\n")
                 print("top mail SKIP_LATE", _tk)
-    t = t[hm - t.entry_time.astype(str).map(mins) <= MAX_LAG]
+    t = t[hm - t.entry_time.astype(str).map(mins) <= _lag]
 if t.empty: sys.exit(0)  # 12-09: nothing to send (an empty list selector dropped all columns)
 if not EARLY: t = t[[bars_fetched_min(x.ticker) >= mins(str(x.entry_time)) + 2 for x in t.itertuples()]]
 sp = os.path.join(D, "top_sent.txt")
@@ -296,7 +299,7 @@ def _emit(tk, g):  # 12-17: one email for ticker tk (rows g); returns ok / fail 
     title = f"🧪 בוט {nums} (לא רוג׳ר): קנה {tk} בסביבות ${px(e)}" + (" | מאוחר" if late else "") + (" | גיבוי, מאוחר" if BK else "") + (" | המחיר קפץ" if jump else "") + (" (מבחן סימולטור)" if SIM_TEST else f" ({len(BOTS)} המובילים סימולטור+לייב, מדגם קטן)" if LIVE_TOP else " (תרגול)")
     il = lambda hhmm, h=7: f"{(mins(hhmm) + h * 60) // 60:02d}:{(mins(hhmm) + h * 60) % 60:02d}"  # NY -> Israel (+7h in December), Germany h=6
     head = (f"בוטי מעבדה {'+'.join(ns)}: מבחן סימולטור (4 המובילים בסימולטור), לא בוט מוכח, לא רוג׳ר." if SIM_TEST else
-            f"בוטי מעבדה {'+'.join(ns)}: מ-{len(BOTS)} המובילים בממוצע סימולטור+לייב, מדגם קטן (7-11 עסקאות), לא בוט מוכח, לא רוג׳ר." if LIVE_TOP else
+            f"בוטי מעבדה {'+'.join(ns)}: מ-{len(BOTS)} המובילים בממוצע סימולטור+לייב, מדגם קטן (5-11 עסקאות), לא בוט מוכח, לא רוג׳ר." if LIVE_TOP else
             f"בוטי מעבדה {'+'.join(ns)}, לא רוג׳ר. תרגול בלבד, לא מוכח.")
     lines = [head, "", f"מניה: {tk}", f"כניסה של הבוט: ${px(e)} (נר {et} ניו יורק = {il(et, 6)} גרמניה = {il(et)} ישראל)", "סכום: 50% מה-$100 = $50"]
     if BK: lines.append(f"⚠️ גיבוי: המייל המהיר לא יצא. ההחלטה הייתה ב-{et} ניו יורק, עכשיו {now:%H:%M:%S}. מחיר עכשיו: " + (f"${px(cur)}" if cur else "לא ידוע") + ". אם המחיר רחוק מהכניסה, עדיף לדלג.")
