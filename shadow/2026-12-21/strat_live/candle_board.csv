@@ -7,9 +7,9 @@ date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
 2026-12-21,B189 C_MORNING_DOJI,own,own,0,0,0,,,0.0,0,0,
 2026-12-21,B190 C_3_SOLDIERS,own,own,0,0,0,,,0.0,0,0,
 2026-12-21,B191 C_HARAMI,own,own,0,0,0,,,0.0,0,0,
-2026-12-21,B192 C_HARAMI_CROSS,own,own,0,0,0,,,0.0,0,0,
+2026-12-21,B192 C_HARAMI_CROSS,own,own,0,2,0,0.0,-0.195,-0.39,2,2,ANGX MYND
 2026-12-21,B193 C_TWEEZER,own,own,0,0,0,,,0.0,0,0,
-2026-12-21,B194 C_DRAGONFLY,own,own,0,2,1,50.0,0.47,0.94,2,1,DRK JZ
+2026-12-21,B194 C_DRAGONFLY,own,own,0,2,1,50.0,0.115,0.23,2,1,DRK JZ
 2026-12-21,B195 C_MARUBOZU,own,own,0,0,0,,,0.0,0,0,
 2026-12-21,B196 C_3_INSIDE_UP,own,own,0,0,0,,,0.0,0,0,
 2026-12-21,B197 C_3_OUTSIDE_UP,own,own,0,0,0,,,0.0,0,0,
