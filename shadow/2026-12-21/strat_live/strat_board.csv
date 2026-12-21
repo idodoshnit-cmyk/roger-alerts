@@ -10,4 +10,4 @@ date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
 2026-12-21,B41 R2G,own,own,0,2,1,50.0,2.035,4.07,11,0,TROX RBNE
 2026-12-21,B42 FIRSTPB,own,own,0,2,0,0.0,-3.435,-6.87,14,0,BYND VBIO
 2026-12-21,B43 ELEPHANT,own,own,0,2,1,50.0,-2.785,-5.57,13,0,SDOT CSAI
-2026-12-21,B44 DIPCH,own,own,0,2,1,50.0,-3.055,-6.11,5,1,ALT JZ
+2026-12-21,B44 DIPCH,own,own,0,2,0,0.0,-3.785,-7.57,5,0,ALT JZ
