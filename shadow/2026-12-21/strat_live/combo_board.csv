@@ -44,7 +44,7 @@ date,brain,side,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,ti
 2026-12-21,B87 ATR_ORB,L,own,own,0,0,0,,,0.0,0,0,
 2026-12-21,B88 NOCHASE_ROGER,L,own,own,0,0,0,,,0.0,0,0,
 2026-12-21,B89 REGIME,L,own,own,0,0,0,,,0.0,0,0,
-2026-12-21,B90 HOT_HAND,L,own,own,0,2,1,50.0,-1.135,-2.27,7,2,AGLT CARS
+2026-12-21,B90 HOT_HAND,L,own,own,0,2,0,0.0,-1.15,-2.3,10,2,AGLT CARS
 2026-12-21,B91 CHEAP_DEMAND,L,own,own,0,0,0,,,0.0,0,0,
 2026-12-21,B92 LATE_R2G,L,own,own,0,0,0,,,0.0,0,0,
 2026-12-21,B93 VP_VAL_LONG,L,own,own,0,0,0,,,0.0,0,0,
@@ -76,24 +76,24 @@ date,brain,side,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,ti
 2026-12-21,B115 MICRO_X_FIT,L,own,own,0,0,0,,,0.0,0,0,
 2026-12-21,B116 FLAG_X_FIT,L,own,own,0,0,0,,,0.0,0,0,
 2026-12-21,B117 R2G_X_FIT,L,own,own,0,0,0,,,0.0,0,0,
-2026-12-21,B118 FIRSTPB_X_FIT,L,own,own,0,0,0,,,0.0,0,0,
+2026-12-21,B118 FIRSTPB_X_FIT,L,own,own,0,2,1,50.0,-0.15,-0.3,2,2,BYND VBIO
 2026-12-21,B119 ORB30_X_FIT,L,own,own,0,0,0,,,0.0,0,0,
 2026-12-21,B120 VWAPPB_X_FIT,L,own,own,0,0,0,,,0.0,0,0,
 2026-12-21,B121 ELEPHANT_X_FIT,L,own,own,0,0,0,,,0.0,0,0,
 2026-12-21,B122 ORB15_X_FIT,L,own,own,0,0,0,,,0.0,0,0,
-2026-12-21,B123 ORB5_X_FIT,L,own,own,0,2,1,50.0,-1.135,-2.27,7,2,AGLT CARS
+2026-12-21,B123 ORB5_X_FIT,L,own,own,0,2,0,0.0,-1.15,-2.3,10,2,AGLT CARS
 2026-12-21,B124 DIPCH_X_HOLD,L,own,own,0,0,0,,,0.0,0,0,
 2026-12-21,B125 GAPGO_X_WIDE,L,own,own,0,0,0,,,0.0,0,0,
 2026-12-21,B126 SHANNON_X_WIDE,L,own,own,0,0,0,,,0.0,0,0,
 2026-12-21,B127 MICRO_X_WIDE,L,own,own,0,0,0,,,0.0,0,0,
 2026-12-21,B128 FLAG_X_WIDE,L,own,own,0,0,0,,,0.0,0,0,
 2026-12-21,B129 R2G_X_WIDE,L,own,own,0,0,0,,,0.0,0,0,
-2026-12-21,B130 FIRSTPB_X_WIDE,L,own,own,0,0,0,,,0.0,0,0,
+2026-12-21,B130 FIRSTPB_X_WIDE,L,own,own,0,2,1,50.0,-0.15,-0.3,2,2,BYND VBIO
 2026-12-21,B131 ORB30_X_WIDE,L,own,own,0,0,0,,,0.0,0,0,
 2026-12-21,B132 VWAPPB_X_WIDE,L,own,own,0,0,0,,,0.0,0,0,
 2026-12-21,B133 ELEPHANT_X_WIDE,L,own,own,0,0,0,,,0.0,0,0,
 2026-12-21,B134 ORB15_X_WIDE,L,own,own,0,0,0,,,0.0,0,0,
-2026-12-21,B135 ORB5_X_WIDE,L,own,own,0,2,1,50.0,-1.135,-2.27,7,2,AGLT CARS
+2026-12-21,B135 ORB5_X_WIDE,L,own,own,0,2,0,0.0,-1.15,-2.3,10,2,AGLT CARS
 2026-12-21,B136 ROGER_X_SCALP,L,own,own,0,0,0,,,0.0,0,0,
 2026-12-21,B137 ROGER_X_HOLD,L,own,own,0,0,0,,,0.0,0,0,
 2026-12-21,B138 DIPCH_GAP15_X_FIT,L,own,own,0,0,0,,,0.0,0,0,
