@@ -22,7 +22,7 @@ import pandas as pd
 # 12-11 20:19Z USER (coordinator relay): from Mon 12-14 follow the LIVE top 5 (verified live rows 12-01..10 + 12-11 first-logged TAKEN closed,
 # real_ret_abs, >=5 trades): 45 DIPCH+2ND (+6.82 n6), 50 DIPCH+GAP10 (+5.98 n5), 143 DIPCH_NO_OFFERING (+5.64 n6), 90 HOT_HAND (same trades as 143),
 # 140 PM_DIP_X_FIT (+5.45 n5, rests on one trade). Small sample, NOT proven (James's standard: 30 trades). One email per ticker names every bot.
-BOTS = ["100", "46", "99", "103"]  # 12-17 EOD (rank 12-01..12-17, same stamped method, real_ret_abs_k - 3.3, n>=5; shadow/top5_1217/): the email-capable (10:30 DIPCH, fast path) bots with mean > 0 after Blink: 100 +3.98 n6, 46 +1.07 n10, 99 +1.07 n10, 103 +0.53 n9. 50/47 now negative (-1.98/-1.70) -> out. Within luck, not proven.
+BOTS = ["100", "138", "46", "103"]  # 12-21 user: top 4 email-capable (fast 10:30) by mean(live b, sim b), sim = mean(NautilusTrader, backtesting.py), b = pct - 3.3 Blink, n>=5, 12-01..12-18 (research/external_sim_1216/bots_1221/rank_live_sim_1221.csv): 100 +5.52 n7, 138 +2.69 n10, 46 +2.58 n11 (= 99, same trades), 103 +2.31 n10. Within luck, not proven.
 SIM_TEST = False
 LIVE_TOP = True  # label: "live top 5, small sample"
 FROM_ET = ""   # "HH:MM": a mid-session bot switch emails only signals with entry_time >= this (no catch-up flood of the new bots' earlier trades)
@@ -293,10 +293,10 @@ def _emit(tk, g):  # 12-17: one email for ticker tk (rows g); returns ok / fail 
         cur = float(_rm.rmp.iloc[0]) if len(_rm) else (None if BK else cur)  # backup: only a price traded after the decision, else "לא ידוע"
     jump = cur is not None and cur > e * 1.03
     g = g.drop_duplicates("num"); ns = list(g.num); nums = "+".join(ns) if len(ns) <= 6 else "+".join(ns[:6]) + f" ועוד {len(ns) - 6}"
-    title = f"🧪 בוט {nums} (לא רוג׳ר): קנה {tk} בסביבות ${px(e)}" + (" | מאוחר" if late else "") + (" | גיבוי, מאוחר" if BK else "") + (" | המחיר קפץ" if jump else "") + (" (מבחן סימולטור)" if SIM_TEST else f" ({len(BOTS)} המובילים בלייב, מדגם קטן)" if LIVE_TOP else " (תרגול)")
+    title = f"🧪 בוט {nums} (לא רוג׳ר): קנה {tk} בסביבות ${px(e)}" + (" | מאוחר" if late else "") + (" | גיבוי, מאוחר" if BK else "") + (" | המחיר קפץ" if jump else "") + (" (מבחן סימולטור)" if SIM_TEST else f" ({len(BOTS)} המובילים סימולטור+לייב, מדגם קטן)" if LIVE_TOP else " (תרגול)")
     il = lambda hhmm, h=7: f"{(mins(hhmm) + h * 60) // 60:02d}:{(mins(hhmm) + h * 60) % 60:02d}"  # NY -> Israel (+7h in December), Germany h=6
     head = (f"בוטי מעבדה {'+'.join(ns)}: מבחן סימולטור (4 המובילים בסימולטור), לא בוט מוכח, לא רוג׳ר." if SIM_TEST else
-            f"בוטי מעבדה {'+'.join(ns)}: מ-{len(BOTS)} המובילים במסחר החי, מדגם קטן (6-10 עסקאות), לא בוט מוכח, לא רוג׳ר." if LIVE_TOP else
+            f"בוטי מעבדה {'+'.join(ns)}: מ-{len(BOTS)} המובילים בממוצע סימולטור+לייב, מדגם קטן (7-11 עסקאות), לא בוט מוכח, לא רוג׳ר." if LIVE_TOP else
             f"בוטי מעבדה {'+'.join(ns)}, לא רוג׳ר. תרגול בלבד, לא מוכח.")
     lines = [head, "", f"מניה: {tk}", f"כניסה של הבוט: ${px(e)} (נר {et} ניו יורק = {il(et, 6)} גרמניה = {il(et)} ישראל)", "סכום: 50% מה-$100 = $50"]
     if BK: lines.append(f"⚠️ גיבוי: המייל המהיר לא יצא. ההחלטה הייתה ב-{et} ניו יורק, עכשיו {now:%H:%M:%S}. מחיר עכשיו: " + (f"${px(cur)}" if cur else "לא ידוע") + ". אם המחיר רחוק מהכניסה, עדיף לדלג.")
