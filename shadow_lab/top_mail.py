@@ -315,6 +315,12 @@ def _emit(tk, g):  # 12-17: one email for ticker tk (rows g); returns ok / fail 
         lev.append({"date": now.strftime("%Y-%m-%d"), "sent_et": _hmnow(), "ticker": tk, "num": x.num, "bot": x.bot, "entry_time": x.entry_time,
                     "entry": xe, "stop": x.stop, "target": x.target, "email_entry": px(xe), "email_stop": px(s_em), "email_target": "" if g_em is None else px(g_em),
                     "entry_src": SRC.get(tk, "real") if EARLY else "lab"})
+    _tg = [l["email_target"] for l in lev]
+    if len(set(_tg)) > 1:  # 12-21 audit C4: Blink takes ONE exit order -> say which target to place (the most common one among the bots)
+        from collections import Counter
+        _m = Counter(_tg).most_common(1)[0][0]; _o = sorted(set(_tg) - {_m}, key=lambda v: (v == "", v))
+        lines.append(f"⚠️ ב-Blink יש רק פקודת יציאה אחת: לשים יעד " + (f"${_m}" if _m else "אין (למכור לפני הסגירה)") + " (רוב הבוטים). "
+                     + "; ".join(("בוט " + "+".join(l["num"] for l in lev if l["email_target"] == v) + " מחזיק ל-" + (f"${v}" if v else "סגירה")) for v in _o) + ".")
     small = [x.bot for x in g.itertuples() if str(x.target) not in ("", "nan") and float(x.target) / float(x.entry) - 1 < 0.04]
     lines += ["אם לא נגע בסטופ או ביעד: למכור לפני הסגירה (15:55 ניו יורק = 21:55 גרמניה = 22:55 ישראל)."]
     lines.append("סטופ ב-Blink הוא פקודת שוק: בקפיצה או אחרי עצירת מסחר הוא יכול להתמלא מתחת למחיר הסטופ.")  # audit 12-15 condition (3)
