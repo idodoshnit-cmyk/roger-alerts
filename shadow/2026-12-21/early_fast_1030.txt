@@ -1,0 +1,11 @@
+mailbox wait dispatched: HTTP 204
+fetched 161 of 161 10:30:09
+early 2026-12-21 10:30: 7 bar files have the 10:30 candle, stand-ins 120 (rmp 45)
+step done strat_bots.py 10:30:11.69
+step done combo_bots.py 10:30:12.82
+top mail ALT 46+103+138 204 10:30:15
+top mail NOPRICE CANG (stand-in for ranking only)
+top mail MYND 103+138 204 10:30:16
+top mail CANG 46 204 10:32:04
+ 
+15:32:04 fast pass done rc=0

@@ -1,0 +1,4 @@
+time_et,ticker,event,detail
+10:30:16,CANG,PENDING,noprice
+10:32:02,CANG,PRICE,rmp 1.53
+10:32:04,CANG,SEND,ok
