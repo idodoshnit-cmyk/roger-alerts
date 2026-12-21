@@ -318,8 +318,9 @@ def _emit(tk, g):  # 12-17: one email for ticker tk (rows g); returns ok / fail 
     _tg = [l["email_target"] for l in lev]
     if len(set(_tg)) > 1:  # 12-21 audit C4: Blink takes ONE exit order -> say which target to place (the most common one among the bots)
         from collections import Counter
-        _m = Counter(_tg).most_common(1)[0][0]; _o = sorted(set(_tg) - {_m}, key=lambda v: (v == "", v))
-        lines.append(f"⚠️ ב-Blink יש רק פקודת יציאה אחת: לשים יעד " + (f"${_m}" if _m else "אין (למכור לפני הסגירה)") + " (רוב הבוטים). "
+        _cc = Counter(_tg).most_common(); _tie = len(_cc) > 1 and _cc[0][1] == _cc[1][1]
+        _m = min([v for v, c in _cc if c == _cc[0][1]], key=lambda v: float(v) if v else 1e9) if _tie else _cc[0][0]; _o = sorted(set(_tg) - {_m}, key=lambda v: (v == "", v))
+        lines.append(f"⚠️ ב-Blink יש רק פקודת יציאה אחת: לשים יעד " + (f"${_m}" if _m else "אין (למכור לפני הסגירה)") + (" (תיקו בין הבוטים: היעד הנמוך). " if _tie else " (רוב הבוטים). ")
                      + "; ".join(("בוט " + "+".join(l["num"] for l in lev if l["email_target"] == v) + " מחזיק ל-" + (f"${v}" if v else "סגירה")) for v in _o) + ".")
     small = [x.bot for x in g.itertuples() if str(x.target) not in ("", "nan") and float(x.target) / float(x.entry) - 1 < 0.04]
     lines += ["אם לא נגע בסטופ או ביעד: למכור לפני הסגירה (15:55 ניו יורק = 21:55 גרמניה = 22:55 ישראל)."]
