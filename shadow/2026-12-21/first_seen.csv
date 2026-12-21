@@ -3150,3 +3150,17 @@ batch|239|TROX|13:45,13:52,stop
 batch|320|UMAC|13:45,13:52,open
 batch|223|VELO|13:45,13:52,open
 batch|431|VELO|13:45,13:52,open
+strat|40|SANA|13:50,13:57,open
+combo|116|SANA|13:50,13:57,open
+combo|128|SANA|13:50,13:57,open
+guide|168|ATPC|13:50,13:57,open
+guide|147|KNOP|13:50,13:57,open
+guide|148|MYND|13:50,13:57,stop
+guide|171|MYND|13:50,13:57,stop
+guide|182|NTHI|13:50,13:57,stop
+guide|147|SANA|13:50,13:57,open
+guide|174|VRXA|13:50,13:57,open
+batch|418|JOB|09:45,13:57,target
+batch|415|JOB|09:50,13:57,target
+batch|416|JOB|09:50,13:57,target
+batch|420|PS|13:50,13:57,open
