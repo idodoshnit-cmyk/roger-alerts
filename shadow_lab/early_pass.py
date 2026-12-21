@@ -105,6 +105,9 @@ if DRY: env["TOPMAIL_DRY"] = "1"
 for cmd, to in ((["python3", os.path.join(HERE, "strat_bots.py"), E], 240), (["python3", os.path.join(HERE, "combo_bots.py"), E], 200),
                 (["python3", os.path.join(HERE, "guide_bots.py"), E], 200)):
     r = subprocess.run(cmd, cwd="/tmp", capture_output=True, text=True, timeout=to)
+    if r.returncode and cmd[1].endswith("guide_bots.py"):  # 12-21 audit R1: one retry; if it fails again, go on (strat/combo rows still reach top_mail)
+        print("early step failed (retry)", cmd[1], r.stderr[-400:], flush=True); r = subprocess.run(cmd, cwd="/tmp", capture_output=True, text=True, timeout=to)
+        if r.returncode: print("early step failed, continuing without it", cmd[1], r.stderr[-400:], flush=True); continue
     if r.returncode: print("early step failed", cmd[1], r.stderr[-400:]); sys.exit(1)
     print("step done", os.path.basename(cmd[1]), pd.Timestamp.now(tz="America/New_York").strftime("%H:%M:%S.%f")[:-4], flush=True)  # 12-18: where the seconds go
 if "--keep" in sys.argv:  # 12-16 probe: keep the copy's trades for the daily flip check (audit (a))

@@ -322,7 +322,7 @@ def _emit(tk, g):  # 12-17: one email for ticker tk (rows g); returns ok / fail 
         _v = [l[_k] for l in lev]
         if len(set(_v)) < 2: continue
         _cc = Counter(_v).most_common(); _tie = _cc[0][1] == _cc[1][1]
-        _f = lambda v: float(v) if v else 1e9
+        _f = lambda v, _k=_k: float(v) if v else (1e9 if _k == "email_target" else -1e9)  # audit N2: no level never wins as the tighter stop
         _m = _tiepick([v for v, c in _cc if c == _cc[0][1]], key=_f) if _tie else _cc[0][0]
         _o = sorted(set(_v) - {_m}, key=_f)
         lines.append(f"⚠️ ב-Blink יש רק {_nm} אחד: לשים {_nm} " + (f"${_m}" if _m else _none) + (" (תיקו בין הבוטים: " + ("היעד הנמוך" if _k == "email_target" else "הסטופ הצמוד") + "). " if _tie else " (רוב הבוטים). ")
