@@ -44,3 +44,4 @@ first_seen_utc,symbol,name,market,reason,halt_date,halt_time,pause_price,resume_
 2026-12-21T13:05:06Z,TRNR,Interactive Strength Inc. Cm,NASDAQ,M1,12/20/2026,20:56:00.113,,12/21/2026,08:00:00,08:00:00
 2026-12-21T13:05:06Z,MTEK,Maris-Tech Ltd. Ord Sh,NASDAQ,M1,12/20/2026,20:56:00.133,,12/21/2026,08:00:00,08:00:00
 2026-12-21T13:05:06Z,MTEKW,Maris-Tech Ltd. Warrants,NASDAQ,M1,12/20/2026,20:56:00.133,,12/21/2026,08:00:00,08:00:00
+2026-12-21T14:00:09Z,CRIS,Curis Inc.,NASDAQ,T1,12/21/2026,08:55:00.000,,,,
