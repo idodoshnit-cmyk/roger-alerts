@@ -363,6 +363,9 @@ if PEND and EARLY and os.environ.get("TOPMAIL_FAST"):
     _UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120 Safari/537.36"}
     _cut = pd.Timestamp(f"{now:%Y-%m-%d} {EARLY_BAR}", tz="America/New_York")
     _until = pd.Timestamp(f"{now:%Y-%m-%d} {os.environ.get('TOPMAIL_RETRY_UNTIL', '10:32:00')}", tz="America/New_York")
+    # A84: a ticker with no trade after the cut gets no fast email after NOPRICE_UNTIL (default 10:31:00); the 10:32 early pass decides it
+    # with fuller data (it sends only if the bot still buys it). Failed sends keep retrying to TOPMAIL_RETRY_UNTIL.
+    _np_until = pd.Timestamp(f"{now:%Y-%m-%d} {os.environ.get('TOPMAIL_NOPRICE_UNTIL', '10:31:00')}", tz="America/New_York")
     def _poll(tk):  # (price, kind) or (None, "")
         try:
             j = requests.get(f"https://query2.finance.yahoo.com/v8/finance/chart/{tk}", timeout=4, headers=_UA,
@@ -390,6 +393,8 @@ if PEND and EARLY and os.environ.get("TOPMAIL_FAST"):
             g, st = PEND[tk]
             if tk in sent: _rlog(tk, "ALREADY_SENT"); PEND.pop(tk); continue
             if st == "noprice":
+                if pd.Timestamp.now(tz="America/New_York") >= _np_until:  # 12-21 audit A84 (CANG: buy 10:32:04 then cancel 10:32:34)
+                    _rlog(tk, "TO_1032", "no price by " + _np_until.strftime("%H:%M:%S")); PEND.pop(tk); continue
                 pr, kd = _poll(tk)
                 if pr is None: continue
                 g = g.copy(); old = g.entry.astype(float)
