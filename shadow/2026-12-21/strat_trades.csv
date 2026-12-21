@@ -1,1 +1,8 @@
 bot,ticker,signal_time,entry_time,entry,stop,target,result_pct,exit,taken
+33 ORB5,AGLT,09:30,09:35,15.179,14.35,,-2.4,open,1
+33 ORB5,CARS,09:30,09:35,17.038,16.969999,,0.13,open,1
+33 ORB5,EUDA,09:30,09:35,5.8,5.22,,-10.2,stop,0
+33 ORB5,MOBX,09:30,09:35,1.957,1.7613,,9.1,open,0
+33 ORB5,NTHI,09:30,09:35,3.6077,3.4097,,-5.69,stop,0
+33 ORB5,SANA,09:30,09:35,2.725,2.54,,4.57,open,0
+33 ORB5,SLDP,09:30,09:35,1.6,1.525,,-2.07,open,0
