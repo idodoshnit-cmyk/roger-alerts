@@ -1,2 +1,2 @@
 date,family,num,bot,side,ticker,entry_time,entry,stop,target,vanished,first_logged_et,first_status,real_entry,real_ret_abs,real_exit_abs,known_time,real_entry_k,real_ret_abs_k,real_exit_abs_k,live_univ,live_at_log,cap_taken_first,real_ret_abs_k_v2,real_exit_abs_k_v2,exit_v2_path
-2026-12-22,combo,106,106 J4 BEST_EXITS,L,XRX,10:05,1.2296,1.12,1.4488,1,14:57:23,TAKEN,1.2549999952316284,-10.96,stop,14:58,1.285,,open,0,0.0,0.0,,open,eod
+2026-12-22,combo,106,106 J4 BEST_EXITS,L,XRX,10:05,1.2296,1.12,1.4488,1,14:57:23,TAKEN,1.2549999952316284,-10.96,stop,14:58,1.285,-1.76,close,0,0.0,0.0,-1.76,close,eod
