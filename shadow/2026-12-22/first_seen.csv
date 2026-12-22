@@ -1529,3 +1529,12 @@ batch|250|FLO|14:55,15:02,open
 batch|270|FLO|14:55,15:02,open
 batch|365|PMAX|14:55,15:02,open
 batch|372|PMAX|14:55,15:02,open
+guide|178|PMAX|15:00,15:07,open
+guide|148|WYY|15:00,15:07,open
+candle|188|VRA|15:00,15:07,open
+candle|203|VRA|15:00,15:07,open
+batch|272|BGLC|15:00,15:07,stop
+batch|431|FLO|15:00,15:07,open
+batch|231|KOS|15:00,15:07,open
+batch|231|UAMY|15:00,15:07,open
+batch|231|VRA|15:00,15:07,open
