@@ -1621,3 +1621,9 @@ guide|148|BGLC|15:20,15:27,stop
 guide|146|XRX|15:20,15:27,stop
 batch|244|BGLC|15:20,15:27,stop
 batch|268|BGLC|15:20,15:27,stop
+batch|417|FLO|15:25,15:32,open
+batch|218|BGLC|15:25,15:32,open
+batch|261|BGLC|15:25,15:32,open
+batch|250|EOSE|15:25,15:32,open
+batch|234|JDZG|15:25,15:32,stop
+batch|245|XRX|15:25,15:32,open

@@ -1,7 +1,7 @@
 date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
-2026-12-22,B33 ORB5,own,own,0,2,1,50.0,2.35,4.7,7,1,DAVA JDZG
-2026-12-22,B34 ORB15,own,own,0,2,2,100.0,5.12,10.24,11,2,DAVA FLO
-2026-12-22,B35 ORB30,own,own,0,2,2,100.0,10.74,21.48,9,2,KOS UAMY
+2026-12-22,B33 ORB5,own,own,0,2,1,50.0,2.18,4.36,7,1,DAVA JDZG
+2026-12-22,B34 ORB15,own,own,0,2,2,100.0,5.455,10.91,11,2,DAVA FLO
+2026-12-22,B35 ORB30,own,own,0,2,2,100.0,11.15,22.3,9,2,KOS UAMY
 2026-12-22,B36 GAPGO,own,own,0,0,0,,,0.0,0,0,
 2026-12-22,B37 MICRO,own,own,0,1,0,0.0,-7.86,-7.86,1,0,PMAX
 2026-12-22,B38 VWAPPB,own,own,0,2,0,0.0,-6.09,-12.18,7,0,PMAX JDZG
