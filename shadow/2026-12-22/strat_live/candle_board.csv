@@ -1,5 +1,5 @@
 date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
-2026-12-22,B184 C_HAMMER,own,own,0,2,1,50.0,-0.58,-1.16,9,0,XRX PMAX
+2026-12-22,B184 C_HAMMER,own,own,0,2,1,50.0,-0.58,-1.16,10,0,XRX PMAX
 2026-12-22,B185 C_INV_HAMMER,own,own,0,2,1,50.0,0.34,0.68,4,0,UAMY XRX
 2026-12-22,B186 C_ENGULF,own,own,0,2,0,0.0,-4.695,-9.39,10,0,WYY BTGO
 2026-12-22,B187 C_PIERCING,own,own,0,1,0,0.0,-6.05,-6.05,1,0,VBIO
@@ -10,7 +10,7 @@ date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
 2026-12-22,B192 C_HARAMI_CROSS,own,own,0,2,1,50.0,0.99,1.98,4,0,EUDA VENU
 2026-12-22,B193 C_TWEEZER,own,own,0,2,0,0.0,-5.33,-10.66,11,0,VBIO JDZG
 2026-12-22,B194 C_DRAGONFLY,own,own,0,1,1,100.0,10.97,10.97,1,0,VBIO
-2026-12-22,B195 C_MARUBOZU,own,own,0,2,2,100.0,3.335,6.67,8,0,WCT SER
+2026-12-22,B195 C_MARUBOZU,own,own,0,2,2,100.0,3.335,6.67,9,0,WCT SER
 2026-12-22,B196 C_3_INSIDE_UP,own,own,0,0,0,,,0.0,0,0,
 2026-12-22,B197 C_3_OUTSIDE_UP,own,own,0,2,2,100.0,12.37,24.74,2,0,JDZG XRX
 2026-12-22,B198 C_KICKER,own,own,0,2,0,0.0,-3.45,-6.9,2,0,EUDA GLSI
@@ -22,5 +22,5 @@ date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
 2026-12-22,B204 C_PIERCING_VWAP,own,own,0,0,0,,,0.0,0,0,
 2026-12-22,B205 C_HAMMER_GAP15,own,own,0,2,1,50.0,-0.89,-1.78,3,0,PMAX JDZG
 2026-12-22,B206 C_ENGULF_EARLY,own,own,0,2,0,0.0,-4.695,-9.39,3,0,WYY BTGO
-2026-12-22,B207 C_ANY_BULL_R10,own,own,0,2,0,0.0,-8.345,-16.69,17,0,WYY XRX
+2026-12-22,B207 C_ANY_BULL_R10,own,own,0,2,0,0.0,-8.36,-16.72,18,0,WYY XRX
 2026-12-22,B208 C_DRAGONFLY_SUPPORT,own,own,0,0,0,,,0.0,0,0,

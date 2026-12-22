@@ -83,3 +83,12 @@ key,first_seen,exit_first
 355|VENU|09:45,15:17,stop
 356|VENU|09:45,15:17,stop
 357|VENU|09:45,15:17,stop
+354|BGDE|09:35,16:10,stop
+355|VRA|09:40,16:10,close
+356|VRA|09:40,16:10,close
+357|VRA|09:40,16:10,close
+358|WCT|10:00,16:10,close
+355|BGDE|10:25,16:10,stop
+356|BGDE|10:25,16:10,stop
+357|BGDE|10:25,16:10,stop
+358|VRA|10:55,16:10,close
