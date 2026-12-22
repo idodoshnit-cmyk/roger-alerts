@@ -1538,3 +1538,6 @@ batch|431|FLO|15:00,15:07,open
 batch|231|KOS|15:00,15:07,open
 batch|231|UAMY|15:00,15:07,open
 batch|231|VRA|15:00,15:07,open
+batch|320|BTGO|15:05,15:12,open
+batch|261|EOSE|15:05,15:12,stop
+batch|327|XRX|15:05,15:12,stop
