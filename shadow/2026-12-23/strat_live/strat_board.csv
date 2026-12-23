@@ -1,7 +1,7 @@
 date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
 2026-12-23,B33 ORB5,own,own,0,2,1,50.0,-1.485,-2.97,14,0,ALM ALOY
-2026-12-23,B34 ORB15,own,own,0,2,1,50.0,3.42,6.84,20,0,ALM BCTX
-2026-12-23,B35 ORB30,own,own,0,2,0,0.0,-4.435,-8.87,17,0,ALM AREC
+2026-12-23,B34 ORB15,own,own,0,2,1,50.0,3.42,6.84,21,0,ALM BCTX
+2026-12-23,B35 ORB30,own,own,0,2,0,0.0,-4.435,-8.87,18,0,ALM AREC
 2026-12-23,B36 GAPGO,own,own,0,0,0,,,0.0,0,0,
 2026-12-23,B37 MICRO,own,own,0,2,0,0.0,-4.185,-8.37,3,0,CRML USAR
 2026-12-23,B38 VWAPPB,own,own,0,2,0,0.0,-2.485,-4.97,15,0,GRML UUUU
