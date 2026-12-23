@@ -1,7 +1,28 @@
 {
- "date": "2026-12-22",
- "day_r": 0.0,
+ "date": "2026-12-23",
+ "day_r": 0.42,
  "stopped": false,
- "trades": [],
+ "trades": [
+  {
+   "ticker": "HTCR",
+   "setup": "holy_grail",
+   "entry": 2.38,
+   "stop": 2.142,
+   "target": 2.856,
+   "i": 59,
+   "open": false,
+   "r": 0.42,
+   "p": 0.5711750136371091,
+   "plan": "tp20",
+   "shares": 21,
+   "k": 75,
+   "half": false,
+   "bank": 0.0,
+   "risk": 0.238,
+   "warned": true,
+   "how": "close",
+   "pct": 0.04201681473675901
+  }
+ ],
  "done": true
 }
