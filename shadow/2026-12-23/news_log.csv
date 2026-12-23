@@ -1,0 +1,878 @@
+first_seen_utc,ticker,published_utc,publisher,title,uuid
+2026-12-23T20:03:38Z,ADGM,2026-12-09T12:37:12Z,MT Newswires,Top Premarket Decliners,a2446104-0354-3d11-a603-0c465da7dea3
+2026-12-23T20:03:38Z,ADGM,2026-11-16T13:00:00Z,Business Wire,Adagio Medical Reports Third Quarter 2026 Results,2cd0dbea-74ce-318e-8f2c-8c53143998f2
+2026-12-23T20:03:38Z,ADGM,2026-11-10T13:00:00Z,Business Wire,Adagio Medical Provides Business Update: 22 Patients Treated with Next-Generation vCLAS™ Ultra System as FULCRUM-VT IDE Sub-Study Advances,2fb0e07d-9cfc-37c3-9ced-6d094b69b1be
+2026-12-23T20:03:38Z,AIIO,2026-12-23T15:04:16Z,Investing.com,Roboai stock jumps after unit wins first international auto deal,28b37eb0-ba89-33c8-9ea7-14d0270d1e2e
+2026-12-23T20:03:38Z,AIIO,2026-12-23T10:59:00Z,PR Newswire,ROBO.AI'S ALIF COMPOSITES SECURES FIRST INTERNATIONAL ORDER: MULTI-MILLION-DOLLAR CONTRACT WITH RENOWNED EUROPEAN AUTOMOTIVE MANUFACTURER,2b9cc968-b0dd-3481-bd9e-31c1326bc571
+2026-12-23T20:03:38Z,AIIO,2026-12-23T09:30:00Z,PR Newswire,Robo.ai Inc. Announces Results of Extraordinary General Meeting,113c77fd-1e73-3442-89c7-2f32771fd874
+2026-12-23T20:03:38Z,AIIO,2026-12-21T09:15:00Z,Zacks Small Cap Research,"AIIO: Initiation of UAE based advanced technology holding company pursuing growth through M&A in AI, data infrastructure, advanced manufacturing, security, and smart infrastructure.",31041f44-ca10-3bec-bdf2-9431bf2122f6
+2026-12-23T20:03:38Z,AIIO,2026-12-16T06:50:00Z,PR Newswire,"Robo.ai Inc. Announces Extraordinary General Meeting on December 22, 2026",f02fd7f3-3961-3900-a9d9-60e46d1bdcbf
+2026-12-23T20:03:38Z,AIIO,2026-12-12T15:55:00Z,ACCESS Newswire,"New to The Street Show #784 Premieres Tonight on Bloomberg Television with Graphene Manufacturing Group, BioVie, CleanGo Innovations and Opportunity Austin",febc6d71-af24-3404-b59e-57bbce1d5ea3
+2026-12-23T20:03:38Z,AIIO,2026-12-11T16:11:11Z,MT Newswires,Robo.ai's Neurovia AI Signs Visual Data Deal With Dubai Transport Authority,062b7dcb-532e-3eb6-9796-2f8ef46f69fd
+2026-12-23T20:03:38Z,AIIO,2026-12-11T15:12:00Z,PR Newswire,RTA and Robo.ai's Neurovia AI Sign MoU to Explore Enhanced Visual Data Management Efficiency in Support of Smart and Sustainable Mobility,3de5c54a-1e27-36fb-8e66-1602ab535d05
+2026-12-23T20:03:38Z,AIIO,2026-12-11T15:10:00Z,PR Newswire,RTA and Robo.ai's Neurovia AI Sign MoU to Explore Enhanced Visual Data Management Efficiency in Support of Smart and Sustainable Mobility,46cb5267-d08f-3f98-8732-dae6cad31a27
+2026-12-23T20:03:38Z,AIIO,2026-12-11T13:05:00Z,PR Newswire,RTA and Neurovia AI Sign MoU to Explore Enhanced Visual Data Management Efficiency in Support of Smart and Sustainable Mobility,b7c6a3c4-7c78-34b4-8b96-6c7791e67f44
+2026-12-23T20:03:38Z,AIIO,2026-12-10T13:19:00Z,PR Newswire,Robo.ai's Neurovia AI Signs Strategic Partnership with Cross Point Targeting a US$90 Million Commercial Opportunity in the UAE,8a4625d4-750c-3abe-9a90-b28ce31dd498
+2026-12-23T20:03:38Z,AIIO,2026-11-28T15:20:00Z,ACCESS Newswire,"New to The Street Show #782 Premieres Tonight on Bloomberg Television with Sullivan & Cromwell's Frank Aquila, Stewards, Robo.ai and Roadzen",77f86860-5392-36e6-a5a9-98d19ca2e663
+2026-12-23T20:03:38Z,AIIO,2026-11-25T13:37:00Z,PR Newswire,Neurovia AI to Showcase AI-Powered Visual Data Infrastructure Technologies at GITEX GLOBAL 2026,8fc0c516-562e-3c86-88a4-0834b3a14041
+2026-12-23T20:03:38Z,AIIO,2026-11-21T17:30:00Z,ACCESS Newswire,"New to The Street Show #781 Premieres Tonight on Bloomberg Television with Roadzen, Robo.ai, PureCipher and American Fusion",ac5caf41-40fc-3ce6-b8fc-2a418ebd3989
+2026-12-23T20:03:38Z,AIIO,2026-11-17T11:19:00Z,PR Newswire,ALIF Holding Plans to Establish ALIF Terra for Arid-Land Agriculture and Land Rehabilitation,5681c8b9-cb98-3d4a-add0-5389f0f725c6
+2026-12-23T20:03:38Z,AIIO,2026-11-14T17:18:00Z,ACCESS Newswire,"New to The Street Show #780 Premieres Tonight on Bloomberg Television with Robo.ai, American Fusion, Stewards Investment Capital and FreeCast",2dc76687-39b5-3db6-85dc-c25fc5cb72fc
+2026-12-23T20:03:38Z,AIIO,2026-11-09T11:57:20Z,InvestorsHub,Robo.ai Reports October Revenue Above $100 Million and Maintains $600 Million 2026 Forecast,bf7d2109-b677-32ae-8837-2bec4cf7af32
+2026-12-23T20:03:38Z,AIIO,2026-11-09T11:00:00Z,PR Newswire,Robo.ai Announces October Revenue of Over US$100 Million,5ac269b0-48bc-314f-bf46-3bbb3ea352c4
+2026-12-23T20:03:38Z,AIIO,2026-11-06T13:11:34Z,InvestorsHub,Robo.ai Reports Over $280 Million in Revenue and Targets $600 Million for 2026,5002bef2-adc0-3178-9b42-fd9fad71cecf
+2026-12-23T20:03:38Z,AIIO,2026-11-06T12:00:00Z,PR Newswire,Robo.ai CEO Issues Letter to Shareholders,bdff663f-25ea-3a6f-9928-bb44e9256d78
+2026-12-23T20:03:38Z,ALM,2026-12-23T19:12:38Z,Investing.com,Almonty Industries surges as Sangdong mine hits steady-state,6f194935-828f-32ea-8a69-7aca2b94e9cc
+2026-12-23T20:03:38Z,ALM,2026-12-21T23:22:58Z,Simply Wall St.,Almonty Stock Joins Russell 2000 As Sangdong Expansion Begins,ab82ad72-bc2b-3b74-bd74-97492ecd0811
+2026-12-23T20:03:38Z,ALM,2026-12-21T12:08:55Z,MT Newswires,Almonty Industries Completes Commissioning at Sangdong Plant,9844c7cf-47a2-3d9a-9f7b-87a8350436ec
+2026-12-23T20:03:38Z,ALM,2026-12-21T11:30:00Z,Business Wire,"Almonty’s Sangdong Processing Plant Achieves Continuous 24/7 Operation, Reaching Steady State as Commissioning Concludes",48c579bd-6d87-3dab-9b0e-a37745bfc8cd
+2026-12-23T20:03:38Z,ALM,2026-12-15T11:59:00Z,InvestorsHub,Inside Sangdong: How Almonty Brought a Dormant Tungsten Mine Back to Life,688215e6-18e9-3981-a536-d1f9713f5b85
+2026-12-23T20:03:38Z,ALM,2026-12-14T09:12:59Z,Mining Technology,Almonty starts Phase II infrastructure works at Sangdong mine,4f2f642e-d860-3990-a6fb-d40834e35d02
+2026-12-23T20:03:38Z,ALM,2026-12-11T11:52:12Z,MT Newswires,Almonty Industries Begins Phase II Infrastructure Expansion at Sangdong Tungsten Mine,23d90629-1fdd-39df-9cd3-fba99e6b57fd
+2026-12-23T20:03:38Z,ALM,2026-12-11T11:30:00Z,Business Wire,"Almonty Commences Phase II Infrastructure Build-Out at Sangdong Tungsten Mine, with Expansion Expected to Nearly Double Throughput Capacity",a05ead08-fb0f-382e-8d22-3f366a48b388
+2026-12-23T20:03:38Z,ALM,2026-12-03T23:00:31Z,Insider Monkey,5 Undervalued Stocks With Massive Upside Potential Right Now,f680fb93-4297-33cc-aef8-5c53f87b7dcc
+2026-12-23T20:03:38Z,ALM,2026-11-28T02:08:28Z,Simply Wall St.,Why Almonty Industries Stock Is In Focus After Earnings Cut And Strong Sell Rating,bda17b67-9c0a-3890-9383-0f93467cc912
+2026-12-23T20:03:38Z,ALM,2026-11-27T15:00:33Z,GuruFocus.com,Lifezone Metals (LZM) Stock Is Up 12.9% Today Without Company News,15cc1385-3753-3aa2-b453-414a5cf5e468
+2026-12-23T20:03:38Z,ALM,2026-11-26T09:52:00Z,Zacks,New Strong Sell Stocks for November 26th,f02c7ad8-0903-3f30-ba99-0ce06bb92818
+2026-12-23T20:03:38Z,ALM,2026-11-25T18:45:24Z,GuruFocus.com,TMC (TMC) Stock Is Up 14.3% Today Without Company News,b1097fe6-5f94-3810-bbc2-3ce8f5e08d43
+2026-12-23T20:03:38Z,ALM,2026-11-25T17:00:22Z,GuruFocus.com,Critical Metals (CRML) Stock Is Down 16.7% Today Amid Market Selloff,222a757a-2cef-3c29-a4dd-491590376fbe
+2026-12-23T20:03:38Z,ALM,2026-11-23T17:02:56Z,GuruFocus.com,Materion Stock Jumps 11% Without Company-Specific News on Nov. 23,1301ea86-80c9-384a-ae09-7dfe4248f8b3
+2026-12-23T20:03:38Z,ALM,2026-11-21T01:11:58Z,Simply Wall St.,Top 3 Insider Owned Growth Stocks To Watch In November 2026,ef72fc51-e07b-3775-aa14-28c7a60cb7cb
+2026-12-23T20:03:38Z,ALM,2026-11-21T00:15:33Z,Simply Wall St.,Almonty Industries (TSX:AII) Stock Fair Value Falls After Analysts Cut Growth Assumptions,b6d8d5e9-40ba-3952-94e1-dcf472fdac2b
+2026-12-23T20:03:38Z,ALM,2026-11-17T13:23:11Z,MT Newswires,Almonty to Pursue Secondary Listing on Korea Exchange,5253b6d4-70dd-39cd-8cea-844e52314991
+2026-12-23T20:03:38Z,ALM,2026-11-17T13:00:00Z,GlobeNewswire,"Diamond Equity Research Releases Update Note on Almonty Industries, Inc. (Nasdaq: ALM; Frankfurt: ALI1)",17309932-e845-3814-ad8f-34398d3a28a9
+2026-12-23T20:03:38Z,ALM,2026-11-17T12:41:11Z,MT Newswires,"B. Riley Adjusts Almonty Industries Price Target to $18 From $20, Maintains Buy Rating",49129392-dcf6-343b-8d14-671cd1d24f89
+2026-12-23T20:03:38Z,ALOY,2026-12-23T10:07:09Z,Simply Wall St.,Rare Earth Stocks to Watch If China Tightens Supply Again,1639baf4-8572-3ab4-adcf-a090d6bb50e6
+2026-12-23T20:03:38Z,ALOY,2026-12-17T10:15:00Z,Moneywise,Pentagon invests $500M in a scrappy startup recycling e-waste into rare earth metals to cut China's dominance,23b08f4c-a5f9-32b0-8377-1e21d6bb0e65
+2026-12-23T20:03:38Z,ALOY,2026-12-07T09:12:30Z,Mining Technology,Critical Metals completes Tanbreez pilot plant installation,672f4c1e-4e10-39c4-a8df-abd62cac4a04
+2026-12-23T20:03:38Z,ALOY,2026-12-05T18:19:44Z,Insider Monkey,8 Rare Earth Stocks To Buy for 2027 According to Hedge Funds,e68c5159-bb2a-3011-a460-9cf956234706
+2026-12-23T20:03:38Z,ALOY,2026-11-19T02:00:00Z,Oilprice.com,Inside the Army’s 75 Year Plan to Escape China’s Rare Earth Dominance,ef0c2cae-0504-3f6f-b979-ac8cd93600d1
+2026-12-23T20:03:38Z,ALOY,2026-11-18T02:00:00Z,Oilprice.com,In 45 Days Defense Giants Must Prove Their Magnets Are China-Free,800f5858-923c-307e-954c-0cf857b89323
+2026-12-23T20:03:38Z,ALOY,2026-11-17T02:00:00Z,Oilprice.com,The Army Just Did Something Extraordinary To Break China’s Rare Earth Monopoly,183c7f71-8861-3259-ad76-f9337de89fa2
+2026-12-23T20:03:38Z,ALOY,2026-11-13T14:00:00Z,GlobeNewswire,REalloys Reports Third Quarter 2026 Results,63a6fe0f-ab88-3ada-9ae0-3298ed7f6f4d
+2026-12-23T20:03:38Z,ALOY,2026-11-13T01:00:00Z,Oilprice.com,Rare Earth Wars: U.S. General Sounds Alarm Over China's Military Leverage,53b6c46c-7f30-3619-8548-26656d63132a
+2026-12-23T20:03:38Z,ALOY,2026-11-10T04:00:00Z,Oilprice.com,The 75-Year Army Deal That Could Reshape America's Rare Earth Supply,d17833ff-bf56-32b8-b702-4e5825f4c574
+2026-12-23T20:03:38Z,ALOY,2026-11-09T13:10:00Z,MarketBeat,"America’s Rare Earth Clock Is Running Out, But the Bottleneck Isn’t Where You Think",6c6f9bea-b357-319b-b54c-8a3637f95825
+2026-12-23T20:03:38Z,ALOY,2026-11-06T05:17:34Z,Simply Wall St.,Project Vault Puts REalloys Stock And US Rare Earths In Focus,a72126fc-82d7-3138-a489-1ba920f94f58
+2026-12-23T20:03:38Z,ALOY,2026-11-06T02:00:00Z,Oilprice.com,America’s Rare Earth Reckoning Is Less Than 60 Days Away,2488e322-8e99-397c-b6d2-1ab29a3ec709
+2026-12-23T20:03:38Z,ALOY,2026-11-04T01:22:00Z,Oilprice.com,Pentagon Eyes Unprecedented 75-Year Deal to End China's Rare Earth Stranglehold,10e06fea-7804-3a84-890b-88c01813cbc2
+2026-12-23T20:03:38Z,ALOY,2026-11-03T14:41:01Z,MT Newswires,REalloys Subsidiary Executes Term Sheet for Heavy Rare Earth Processing Facility in Utah,fc74562d-dd5e-306d-9a91-9f7bb3c5ad01
+2026-12-23T20:03:38Z,ALOY,2026-11-03T14:00:00Z,GlobeNewswire,REalloys and U.S. Army Execute Term Sheet for Heavy Rare Earth Processing Facility at Tooele Army Depot,e2cf214e-e09a-3215-9d53-182bf7c2b3cb
+2026-12-23T20:03:38Z,ALOY,2026-11-02T01:00:00Z,Oilprice.com,Why Is This Rare Earth Metal 346 Times More Expensive In America Than in China?,de322708-f560-3a62-85ab-fe3729b4bf36
+2026-12-23T20:03:38Z,ALOY,2026-10-26T00:00:00Z,Oilprice.com,The Pentagon's Rare Earth Deadline Is Almost Here. Is Anyone Ready?,d5bc0345-3aeb-378c-9686-08b8128bebf6
+2026-12-23T20:03:38Z,ALOY,2026-10-23T02:00:00Z,Oilprice.com,Why Trump Can't Afford to Lose The Rare Earth Race,6022de3f-338b-3270-aa6b-901dd3a728a3
+2026-12-23T20:03:38Z,ALOY,2026-10-20T03:12:37Z,Simply Wall St.,3 Rare Earth Stocks For Investors Seeking Non Chinese Magnet Supply,41276ea2-e3dc-3f53-9a35-4d448db210ce
+2026-12-23T20:03:38Z,ALTI,2026-12-23T09:10:00Z,Zacks,New Strong Sell Stocks for December 23rd,8440babc-b22a-3a30-8c0b-43c44bde2f93
+2026-12-23T20:03:38Z,ALTI,2026-12-21T21:03:31Z,Investing.com,AlTi Global shares jump on buyout talks report,1ff8cdee-7805-31ff-ad65-270d37a8af64
+2026-12-23T20:03:38Z,ALTI,2026-12-21T07:08:40Z,Simply Wall St.,3 Stocks That Could Benefit If Short Term Treasury Yields Stay Near 5%,d6d5b0c7-d932-3345-a3f7-d736b5cc1d53
+2026-12-23T20:03:38Z,ALTI,2026-11-21T15:09:47Z,Simply Wall St.,3 Stocks For Short Term US Treasury Cash Alternatives When Markets Turn Volatile,7021a762-eb54-3652-a9ec-bb35d505208d
+2026-12-23T20:03:38Z,ALTI,2026-11-16T14:49:00Z,GlobeNewswire,2026 NewYorkCIO ORBIE Awards Honor Top Technology Executives in Greater New York,9b7bc359-0ce1-38df-920f-3fcf9b3cdb73
+2026-12-23T20:03:38Z,ALTI,2026-11-13T13:10:46Z,Simply Wall St.,3 US Brokerage Stocks Investors Are Watching As Higher Rates Lift Cash Income,c7aa3994-3beb-3229-b487-0b2a43a088ed
+2026-12-23T20:03:38Z,ALTI,2026-11-10T17:03:34Z,GuruFocus.com,AlTi Global Inc (ALTI) Q3 2026 Earnings Call Highlights: Cost Cuts and $51. ...,27909b99-f1de-306b-97fe-1118efef7683
+2026-12-23T20:03:38Z,ALTI,2026-11-10T08:19:09Z,Motley Fool,AlTi Global: 3 Key Takeaways for Long-Term Investors,084c0804-90be-3c6b-a784-3bb2ae7124fc
+2026-12-23T20:03:38Z,ALTI,2026-11-10T07:48:28Z,Motley Fool,AlTi Global (ALTI) Q3 2026 Earnings Call Transcript,9b625f10-e366-302e-9254-a596d63628e8
+2026-12-23T20:03:38Z,ALTI,2026-11-10T01:05:01Z,Zacks,"AlTi Global, Inc. (ALTI) Reports Q3 Loss, Lags Revenue Estimates",3540ede3-8d03-3cff-bd70-a7617e8279ff
+2026-12-23T20:03:38Z,ALTI,2026-11-09T23:14:25Z,MarketBeat,AlTi Global Q3 Earnings Call Highlights,dc615072-1d6d-339b-b671-ac751beb6854
+2026-12-23T20:03:38Z,ALTI,2026-11-09T21:00:00Z,Business Wire,"AlTi Global, Inc. Reports Third Quarter 2026 Financial Results",31cbe644-8f37-399f-8f97-a19683b2e61f
+2026-12-23T20:03:38Z,ALTI,2026-11-05T11:35:03Z,Zacks,MidCap Financial Investment (MFIC) Lags Q3 Earnings and Revenue Estimates,68d766a3-e54b-3694-bf56-ef0342a7184a
+2026-12-23T20:03:38Z,ALTI,2026-11-02T21:00:00Z,Business Wire,"AlTi Global, Inc. to Announce Third Quarter 2026 Financial Results",c150c8f3-6126-38c8-93e1-31626c25be46
+2026-12-23T20:03:38Z,ALTI,2026-10-25T18:09:15Z,Simply Wall St.,3 US Cash Management Stocks Investors May Watch While Rates Stay Higher,220aa142-fa06-39c6-b6cf-f9af99e4e00a
+2026-12-23T20:03:38Z,ALTI,2026-10-16T12:17:00Z,Zacks,"Strength Seen in Core Scientific, Inc. (CORZ): Can Its 7.0% Jump Turn into More Strength?",c254100e-3a33-3943-b3c9-0610eba5ae34
+2026-12-23T20:03:38Z,ALTI,2026-10-13T15:13:01Z,Simply Wall St.,3 Money Market Stocks Worth Watching As Bond Yields Keep Shifting,bda2ce0f-cd7b-372d-af65-343cb7ea0cf4
+2026-12-23T20:03:38Z,ALTI,2026-10-03T12:09:00Z,Simply Wall St.,3 Brokerage Stocks Tied To Higher Treasury Yields,470d5372-717a-3df4-8a1d-ef3abd778d95
+2026-12-23T20:03:38Z,ANVS,2026-12-18T21:20:31Z,MT Newswires,Annovis Bio Files $250 Million Mixed Shelf,fe5c4ba6-be92-380c-975f-5ced7eb2f935
+2026-12-23T20:03:38Z,ANVS,2026-12-17T13:17:51Z,InvestorsHub,Annovis Bio Reports 44% Less Parkinson’s Disease Progression in Biomarker-Defined Subgroup Following Buntanetap Treatment,000bdd2b-e18c-3c86-880d-ba90223b3c88
+2026-12-23T20:03:38Z,ANVS,2026-12-17T12:00:00Z,GlobeNewswire,Annovis’ Buntanetap Slows Decline by 44% Over 2-3 Years Off Treatment in Parkinson's Patients with Alpha-Synuclein Pathology,b5634f8e-9ce0-33c4-8744-80567e940ea5
+2026-12-23T20:03:38Z,ANVS,2026-12-03T15:42:40Z,InvestorsHub,Annovis Bio Publishes Phase 3 Data Showing Cognitive Improvements With Buntanetap in Parkinson’s Patients With Amyloid Pathology,f63ec4f8-82af-3a45-9c21-87f1b95825d1
+2026-12-23T20:03:38Z,ANVS,2026-12-03T13:00:00Z,GlobeNewswire,Annovis Published Phase 3 Data Showing Buntanetap Improved Cognition in Parkinson’s Patients with Alzheimer’s Pathology,3972d080-c00b-3548-ba77-259c5ec9658b
+2026-12-23T20:03:38Z,ANVS,2026-12-01T13:00:00Z,GlobeNewswire,Annovis Announces Peer-Reviewed Publication Showing Combination of Buntanetap and Dulaglutide Restores Memory and Synaptic Function in Alzheimer’s Disease Model,f31c71ef-bb33-3526-8b67-3756e0fc6265
+2026-12-23T20:03:38Z,ANVS,2026-11-27T21:30:00Z,GlobeNewswire,Annovis Bio Receives NYSE Notice Regarding Continued Listing Standard,f2f04d21-d0bd-3f37-9b91-2bb50f30c72e
+2026-12-23T20:03:38Z,ANVS,2026-11-20T13:00:00Z,GlobeNewswire,"Annovis Secures FDA Agreement on Integrated Summary of Safety Plan, Combining Alzheimer’s and Parkinson’s Data Ahead of Buntanetap NDA",5ea01661-2cf3-38ea-a8cb-c775322a18b0
+2026-12-23T20:03:38Z,ANVS,2026-11-19T17:08:00Z,GlobeNewswire,PRISM MarketView Highlights Four Small Caps Working on Alzheimer’s Disease for National Alzheimer’s Disease Awareness Month,c7746e1c-e6ff-34ff-8d54-c681ccd016eb
+2026-12-23T20:03:38Z,ANVS,2026-11-17T13:00:00Z,GlobeNewswire,Annovis Receives Second Positive DSMB Recommendation for its Phase 3 DUET-AD Study,c08fe43a-18d8-37c1-a059-835b114238ef
+2026-12-23T20:03:38Z,ANVS,2026-11-13T13:00:00Z,GlobeNewswire,Annovis Provides Corporate Updates and Reports Third Quarter 2026 Financial Results,bf6b70c2-7e1d-3f1b-a512-a6368892684f
+2026-12-23T20:03:38Z,ANVS,2026-11-12T13:00:00Z,GlobeNewswire,Annovis Bio Granted U.S. Patent Covering New Crystalline Form of Buntanetap,9482cc92-9273-3ba0-ae49-3ec9fc17d4b1
+2026-12-23T20:03:38Z,ANVS,2026-11-09T12:00:00Z,GlobeNewswire,Annovis Announces Closing of $21.0 Million Public Offering with 24% Contribution from the Board Chairman,3224b3f4-f7ff-3b26-b15c-8df35894f81f
+2026-12-23T20:03:38Z,ANVS,2026-11-05T13:05:00Z,GlobeNewswire,Annovis Announces Pricing of $21.0 Million Public Offering,7441962b-031e-3a63-b841-2ff74528394d
+2026-12-23T20:03:38Z,ANVS,2026-11-05T12:45:39Z,MT Newswires,Top Premarket Decliners,c0dc91fc-a78a-3cb6-b091-f8ea32ad9abd
+2026-12-23T20:03:38Z,ANVS,2026-11-04T21:07:00Z,GlobeNewswire,Annovis Announces Launch of Proposed Public Offering,117de9dd-28ba-3c7e-ab77-cde4ec33e12c
+2026-12-23T20:03:38Z,ANVS,2026-10-30T21:00:00Z,GlobeNewswire,"Annovis Bio, Inc. Receives Continued Listing Standard Notice from the NYSE",ded3658b-7864-3687-bcd1-0fc1a2c4c859
+2026-12-23T20:03:38Z,ANVS,2026-10-29T12:00:00Z,GlobeNewswire,Annovis to Participate in U.S. Biotech Day 2026 and Pharma Partnering Summit 2026,f5be5999-a9a7-39de-889b-acb85767d720
+2026-12-23T20:03:38Z,ANVS,2026-10-22T12:00:00Z,GlobeNewswire,Annovis to Attend the CTAD 2026 with Three Presentations,0006f524-0d51-377e-aaf2-66173bc0e189
+2026-12-23T20:03:38Z,ANVS,2026-10-06T14:31:00Z,PR Newswire,Parkinson's Disease Market Poised for Expansion During the Forecast Period (2026-2036) Amid JUVMO Approval and Emerging Therapeutic Innovations | DelveInsight,b21495c8-3f4b-33ed-a817-00d2eff44fd6
+2026-12-23T20:03:38Z,AREC,2026-12-16T14:00:00Z,ACCESS Newswire,Replays Now Available from RedChip's Investor Conference on America's Defense and Industrial Renaissance,103597a8-3127-39ef-875d-0c5080f8b62c
+2026-12-23T20:03:38Z,AREC,2026-12-15T15:19:00Z,Zacks,3 Rare Earth Stocks for 2027 as Supply Security Stays in Sharp Focus,cb440246-2fe9-380b-81a9-b9107b515834
+2026-12-23T20:03:38Z,AREC,2026-12-08T13:00:00Z,ACCESS Newswire,ReElement Technologies Commences Weekly Production of Up to 99.999% Pure Germanium Dioxide at Its Marion Refining Campus,105359dc-2407-3ca2-8b69-49a8d0c4bb5e
+2026-12-23T20:03:38Z,AREC,2026-12-07T14:20:00Z,ACCESS Newswire,American Resources Corporation and ReElement Technologies Announce December Conference Participation,612fce97-0489-3dc5-aed9-f29ddbebc593
+2026-12-23T20:03:38Z,AREC,2026-12-03T12:30:00Z,Business Wire,REX American Resources Reports Record Fiscal Third Quarter 2026 Net Income Per Share Attributable to REX Common Shareholders of $1.15 vs. $0.71 in Fiscal Third Quarter 2025,3c665048-fe77-3431-ba9e-7a22f1b19926
+2026-12-23T20:03:38Z,AREC,2026-12-01T14:00:00Z,ACCESS Newswire,"RedChip's Mission Critical Conference to Showcase Innovation Across Defense, Critical Materials, and Advanced Manufacturing",818e5b0b-62d7-3f53-840f-201ef8afeaf2
+2026-12-23T20:03:38Z,AREC,2026-12-01T13:30:00Z,ACCESS Newswire,"American Resources' Electrified Materials Aggregates Record 144,893 Pounds of LFP Batteries in One Week",60453abb-620c-3d59-8ff5-c8ad1712fa1e
+2026-12-23T20:03:38Z,AREC,2026-11-26T09:12:32Z,MarketBeat,"American Resources Partners Win Kenya Rare Earth Tender, Plan $29 Million Study",6619bc9c-e28e-3782-a0ba-2bcade3bb8d6
+2026-12-23T20:03:38Z,AREC,2026-11-25T19:01:01Z,MT Newswires,Top Midday Decliners,0a9c794f-2f87-3576-a16d-42060715b3ca
+2026-12-23T20:03:38Z,AREC,2026-11-25T12:39:22Z,MT Newswires,Top Premarket Decliners,24c01a7e-ee65-3691-9373-174e3ee062ff
+2026-12-23T20:03:38Z,AREC,2026-11-25T09:52:51Z,MT Newswires,American Resources Receives Non-Compliance Notice From Nasdaq,b5efa917-f278-3396-8375-e36fc3bbcf2b
+2026-12-23T20:03:38Z,AREC,2026-11-24T21:30:00Z,ACCESS Newswire,American Resources Corporation Receives Nasdaq Staff Delisting Determination Letter,879ee27e-488d-39ab-8900-ee434509a4cf
+2026-12-23T20:03:38Z,AREC,2026-11-23T21:35:01Z,Zacks,"Compass Minerals (CMP) Reports Q4 Loss, Beats Revenue Estimates",ff05437c-c1b5-3938-9dfd-1d336125bbcf
+2026-12-23T20:03:38Z,AREC,2026-11-20T12:54:16Z,MT Newswires,Bunker Hill Consortium to Negotiate with Kenya Over Rare Earth-Niobium Project,00b3bdd6-44ed-37c6-9d86-14d195392d62
+2026-12-23T20:03:38Z,AREC,2026-11-20T12:02:00Z,The Wall Street Journal,Union Pacific CEO Apologizes as March Remark Fuels Opposition to Merger,857700ca-61d3-39c2-8885-5a1c04a8e90b
+2026-12-23T20:03:38Z,AREC,2026-11-20T12:00:00Z,GlobeNewswire,Bunker Hill-Backed Frontier Minerals Consortium Named Successful Bidder by Government of Kenya for Mrima Hill Rare Earth and Niobium Project,323a866c-fa21-356e-9a07-9ca588f2e594
+2026-12-23T20:03:38Z,AREC,2026-11-20T11:00:00Z,ACCESS Newswire,American Resources Corporation and ReElement Technologies Selected as Part of Winning U.S.-Led Consortium for Kenya's Strategic Mrima Hill Critical Minerals Project,fd808967-d4aa-30b8-ac62-0a0868ae053d
+2026-12-23T20:03:38Z,AREC,2026-11-19T17:44:00Z,The Wall Street Journal,U.S. Consortium Wins Bid to Prospect at $62 Billion Kenyan Rare-Earth Deposit,dc5df622-0cea-322b-bd3e-6d83c6ee1843
+2026-12-23T20:03:38Z,AREC,2026-11-19T12:30:00Z,Business Wire,"REX American Resources to Report Fiscal Q3 2026 Results and Host a Conference Call and Webcast on December 3rd, 2026",fd994fe8-d719-3b33-8729-73bc67c795f3
+2026-12-23T20:03:38Z,AREC,2026-11-18T12:00:00Z,ACCESS Newswire,American Resources Corporation Provides Strategic Business and Financial Reporting Update,3f8bed5e-fd19-362d-a479-ff6bfd8b2e77
+2026-12-23T20:03:38Z,ATCX,2026-12-22T12:30:00Z,TMX Newsfile,Atlas Critical Minerals Highlights up to 97% Magnetic Rare Earth Extraction at Its Alto do Paranaíba Project; Company with Neighboring Project Is Subject of Announced Takeover Bid,851139de-c528-371d-bf7d-789edd64b925
+2026-12-23T20:03:38Z,ATCX,2026-11-30T13:01:00Z,GlobeNewswire,"ATLAS CRITICAL MINERALS EXPANDS GRAPHITE RESOURCE TO 41.2 MILLION TONNES, INCLUDING 28.0 MILLION TONNES INDICATED AT 5.48% GRAPHITIC CARBON – LARGEST REPORTED IN LATIN AMERICA",ee7714b8-9f8d-3ec7-a852-abcfe58bc668
+2026-12-23T20:03:38Z,ATCX,2026-09-29T11:30:00Z,TMX Newsfile,"Atlas Critical Minerals Defines South America's Largest, Highest-Grade Reported Graphite Resource: 24.2 Million Tonnes, Including 17.2 Million Tonnes Indicated at 5.73% Graphitic Carbon",aad49194-9fc2-301b-8311-2741450754fc
+2026-12-23T20:03:38Z,AVXL,2026-12-22T21:00:00Z,GlobeNewswire,"Anavex Life Sciences to Report Fiscal Fourth Quarter and Full Year 2026 Results and Host Conference Call on Tuesday, December 29, 2026",66ccffd7-980b-313a-a3f7-47c936611b07
+2026-12-23T20:03:38Z,AVXL,2026-11-03T12:00:00Z,GlobeNewswire,"Anavex Life Sciences Names Terrie Kellmeyer, Ph.D., as President and Chief Executive Officer and Member of the Board of Directors",2e72789a-b75f-33b1-b0d6-6e60c729be36
+2026-12-23T20:03:38Z,AVXL,2026-10-21T11:41:50Z,Investing.com,Aevex stock drops 5% as US Navy halts $130M drone boat program,1df5705c-8aac-37ea-ba11-19c31333d592
+2026-12-23T20:03:38Z,AVXL,2026-10-20T20:00:00Z,GlobeNewswire,"Anavex Provides Corporate Update, Announces Completion of Clinical Conduct of ADME and DDI Clinical Studies",c61dce7b-49d5-3f43-88db-05630f38d909
+2026-12-23T20:03:38Z,AVXL,2026-10-16T13:33:17Z,InvestorsHub,"Anavex Receives FDA IND Clearance for Blarcamesine in Fragile X Syndrome, Enabling Phase 2a Trial",4448f99e-9eea-38ad-b9d0-d3ca7ea1198f
+2026-12-23T20:03:38Z,AVXL,2026-10-15T21:10:30Z,MT Newswires,Anavex Gets FDA Clearance to Study Blarcamesine in Fragile X Syndrome,c535ff61-6330-31de-9281-0c89fa587390
+2026-12-23T20:03:38Z,AVXL,2026-10-15T20:00:00Z,GlobeNewswire,Anavex Receives FDA Clearance of its IND Application for Blarcamesine in Fragile X Syndrome,62fb9bec-b256-39b6-989b-7bd4199958cf
+2026-12-23T20:03:38Z,BCTX,2026-12-11T12:30:00Z,GlobeNewswire,BriaCell Highlights 24-Month Phase 2 Response and New Phase 3 Clinical Analyses at SABCS® 2026,fe42ea1b-c415-370b-b670-26338eea5a44
+2026-12-23T20:03:38Z,BCTX,2026-12-09T12:30:00Z,GlobeNewswire,"BriaCell Highlights SABCS® 2026 Posters, Including Late-Breaking Phase 3 Biomarker Analysis",4f6ea2b3-5587-32d9-bdc0-b5ac2599ebb7
+2026-12-23T20:03:38Z,BCTX,2026-12-07T21:05:00Z,GlobeNewswire,BriaCell Therapeutics Announces Closing of Public Offering,78f01dbc-845f-3c50-ab47-45f8a8d9a50f
+2026-12-23T20:03:38Z,BCTX,2026-12-04T01:20:00Z,GlobeNewswire,BriaCell Therapeutics Announces Pricing of Public Offering,7a43c312-2e24-3249-a6bf-83184599c531
+2026-12-23T20:03:38Z,BCTX,2026-12-03T21:05:00Z,GlobeNewswire,BriaCell Therapeutics Announces Proposed Public Offering,fe836a7e-ed43-38e4-b379-42768503a549
+2026-12-23T20:03:38Z,BCTX,2026-12-03T12:30:00Z,GlobeNewswire,BriaCell Achieves Target Enrollment Milestone in Phase 3 Vaccine Immunotherapy Study in Metastatic Breast Cancer,f9112a70-0012-3d27-9f04-a33af312d4bc
+2026-12-23T20:03:38Z,BCTX,2026-11-24T12:00:00Z,GlobeNewswire,"BriaCell to Present Five Clinical Posters, Including Late-Breaking Phase 3 Biomarker and Safety Findings, at SABCS® 2026",f96bd988-c62e-334f-ab26-73def0845423
+2026-12-23T20:03:38Z,BCTX,2026-11-06T14:00:00Z,GlobeNewswire,BriaCell and BriaPro Present Positive Preclinical Immunotherapy Data Across Four Posters at SITC 2026,9aaf5752-de46-3d21-b473-103fb3c83fc8
+2026-12-23T20:03:38Z,BCTX,2026-11-05T13:00:00Z,GlobeNewswire,BriaCell Awarded 2026 “Immunotherapy Solution of the Year” By BioTech Breakthrough,96ff2d92-9a06-33b6-9b76-309248896ff2
+2026-12-23T20:03:38Z,BCTX,2026-11-03T14:00:00Z,GlobeNewswire,BriaCell and BriaPro to Present Preclinical Anti-Cancer Activity and Immunotherapy Findings at SITC 2026,07948f6b-bfa5-35f4-a5d5-052467b393cd
+2026-12-23T20:03:38Z,BCTX,2026-10-23T11:30:00Z,GlobeNewswire,BriaCell Announces ESMO 2026 Poster Highlighting Circulating Immune Biomarker Associated with Clinical Outcomes in Metastatic Breast Cancer,31319094-9fa0-3eec-b5b9-9c766e59d052
+2026-12-23T20:03:38Z,BCTX,2026-10-06T11:30:00Z,GlobeNewswire,BriaCell and BriaPro to Present Four Posters at SITC 2026 Annual Meeting,de4115b2-3c96-317d-b042-ef98c53fcdd9
+2026-12-23T20:03:38Z,BGSF,2026-12-04T21:15:00Z,GlobeNewswire,BGSF Announces Resignation of Co-Chief Executive Officer,c0c76201-7131-3e13-b4bc-7eaed947e89f
+2026-12-23T20:03:38Z,BGSF,2026-11-23T14:15:00Z,GlobeNewswire,BGSF Announces Notification of Noncompliance with NYSE Continued Listing Standard,58d981b8-6be4-342d-880e-f50d7d91a94b
+2026-12-23T20:03:38Z,BGSF,2026-11-21T23:14:07Z,Motley Fool,BGSF: 3 Key Takeaways for Long-Term Investors,96eefd32-9326-3d3e-810b-ae3a6e5de3ea
+2026-12-23T20:03:38Z,BGSF,2026-11-13T01:06:14Z,GuruFocus.com,BGSF Inc (BGSF) (Q3 2026) Earnings Call Highlights: Restructuring Drives $1. ...,fe402a93-3356-30ac-8d99-f57a4db1f115
+2026-12-23T20:03:38Z,BGSF,2026-11-09T14:53:00Z,Zacks,"BGSF Stock Falls Post Q3 Earnings Despite Profit Gains, Restructuring",7a623b4a-6091-30cb-942f-ad5ad9b485ee
+2026-12-23T20:03:38Z,BGSF,2026-11-05T22:14:53Z,Motley Fool,BGSF (BGSF) Q3 2026 Earnings Call Transcript,d5cc7173-d697-3863-b2e1-3cf84eca5ed5
+2026-12-23T20:03:38Z,BGSF,2026-11-05T13:30:00Z,Moby,"BGSF, Inc. Q3 2026 Earnings Call Summary",94652722-4118-3968-84b5-aa20abbc9fbc
+2026-12-23T20:03:38Z,BGSF,2026-11-04T22:54:42Z,Associated Press,BGSF: Q3 Earnings Snapshot,31bae59c-1ff2-3c05-956e-6463428033fd
+2026-12-23T20:03:38Z,BGSF,2026-11-04T21:40:00Z,GlobeNewswire,"BGSF, Inc. Reports Third Quarter 2026 Financial Results",8d449e11-7a0e-3120-a80b-88687f3e7201
+2026-12-23T20:03:38Z,BGSF,2026-11-02T10:09:00Z,Zacks,2 Restructuring Plays for Your Watchlist,94ad79db-3684-3689-b361-38e26ed5c795
+2026-12-23T20:03:38Z,BGSF,2026-10-22T20:05:00Z,GlobeNewswire,"BGSF, Inc. Announces Timing of Fiscal 2026 Third Quarter Results and Earnings Conference Call",62808a1e-877e-3384-a9db-e16b5fdc782e
+2026-12-23T20:03:38Z,BGSF,2026-10-05T14:53:00Z,Zacks,Zacks Initiates Coverage of BGSF With Neutral Recommendation,eec1d59c-6d15-307f-a5a7-b8039c58a283
+2026-12-23T20:03:38Z,BRUN,2026-12-22T21:05:00Z,Business Wire,"Boost Run Appoints CME Group Director, Former Deloitte Partner Kathryn Benesh and Chief Financial Officer Erik Guckel to Board of Directors",9f391031-e42d-3822-ae9b-afbf0c99dcd3
+2026-12-23T20:03:38Z,BRUN,2026-12-15T13:00:00Z,Business Wire,Boost Run Converts $469 Million of Backlog to Revenue-Generating Production and Surpasses $760 Million of Contracts in Operation,dc74104b-a964-3fa0-a8c6-152af2247b74
+2026-12-23T20:03:38Z,BRUN,2026-11-20T17:00:58Z,GuruFocus.com,Boost Run Inc (BRUN) Q3 2026 Earnings Call Highlights: Revenue Surges 496% as $2. ...,da642d1e-1672-3752-9550-73a2965676da
+2026-12-23T20:03:38Z,BRUN,2026-11-16T05:13:43Z,Simply Wall St.,Boost Run (BRUN) Stock Sees Fair Value Falls After Analysts Cut Growth Assumptions,6bb5fa65-d683-3a0b-8802-0c82b67d12c9
+2026-12-23T20:03:38Z,BRUN,2026-11-12T20:45:34Z,Motley Fool,Boost Run (BRUN) Q3 2026 Earnings Call Transcript,36b573f8-6dbf-3910-ad8e-ade22a229065
+2026-12-23T20:03:38Z,BRUN,2026-11-12T17:15:21Z,MarketBeat,What Boost Run (BRUN) Said on Its Q3 Earnings Call,2d4cc62a-1d1b-339a-a5c7-c136634deb11
+2026-12-23T20:03:38Z,BRUN,2026-11-12T12:30:00Z,Business Wire,"Boost Run Inc. Reports Third Quarter 2026 Results, Highlighting $2.7 Billion in Total Contract Value and 496% Year-Over-Year Revenue Growth",7c67c637-4a14-3370-a454-1c4bab561964
+2026-12-23T20:03:38Z,BRUN,2026-11-11T12:46:53Z,GuruFocus.com,Boost Run Inc (BRUN) Q3 2026: Everything You Need to Know Ahead of Earnings,3ae82a24-0e42-3823-9f5c-5fabe158d234
+2026-12-23T20:03:38Z,BRUN,2026-11-05T16:55:00Z,Zacks,Could New Analyst Coverage Unlock Upside for These 3 Stocks?,6dfa2c74-c640-3b49-a039-84ecb4bfbf41
+2026-12-23T20:03:38Z,BRUN,2026-11-05T16:09:00Z,Business Wire,Boost Run Announces Date of Third Quarter 2026 Financial Results Conference Call,58265a10-8058-3a94-b5ad-2f0f0e661c5b
+2026-12-23T20:03:38Z,BRUN,2026-10-26T21:40:15Z,Investing.com,Boost Run stock surges on AI infrastructure deployment,c76aecf3-44ea-3292-b9d2-d292518d07ce
+2026-12-23T20:03:38Z,BRUN,2026-10-26T20:05:00Z,Business Wire,"Boost Run Continues to Convert Backlog to Recurring Revenue as New Deployments Go Live, Backed by Non-Dilutive Financing",362aa250-c737-35c4-83c5-9e26c512b1b1
+2026-12-23T20:03:38Z,BRUN,2026-10-07T00:07:13Z,Motley Fool,Why Boost Run Stock Popped by Nearly 6% Today,d71e0dd9-5bcc-3688-ba3b-3e3e047c5c50
+2026-12-23T20:03:38Z,BRUN,2026-10-06T13:19:37Z,TIKR,Boost Run Soars 11% on $526 Million Sovereign AI Cloud Deal: “An Important Step”,0bd6399a-5879-3ced-a5d2-de4303876a55
+2026-12-23T20:03:38Z,BRUN,2026-10-06T12:48:26Z,InvestorsHub,Boost Run Shares Rise 9.5% After Signing $525.6 Million AI Cloud Services Agreement,5c9b5e36-3ae9-3ec1-a00b-3868110f9a9f
+2026-12-23T20:03:38Z,BRUN,2026-10-06T12:46:32Z,MT Newswires,Boost Run Signs $525.6 Million AI Compute Agreement; Shares Rise Pre-Bell,2f5b662e-c2e7-3d50-969e-f138b5c83872
+2026-12-23T20:03:38Z,BRUN,2026-10-06T12:00:00Z,Business Wire,"Boost Run Announces Five-Year, $525.6 Million AI Cloud Services Compute Agreement",2a71d8e3-02e6-3af1-b03e-7f17012fa60e
+2026-12-23T20:03:38Z,CLRO,2026-12-23T14:00:00Z,Business Wire,ClearOne and Vivani Medical Announce Issuance of Cortical Stimulator Patent to Vivani Subsidiary Cortigent,e9dc54ee-be5a-3164-bcc0-fc57c8cd61d7
+2026-12-23T20:03:38Z,CLRO,2026-12-17T13:00:00Z,Business Wire,ClearOne Provides Update on Pending Merger with Cortigent,2e13fb08-d283-3785-b1c4-9c90988e1bd9
+2026-12-23T20:03:38Z,CLRO,2026-11-10T23:48:26Z,Associated Press,ClearOne: Q3 Earnings Snapshot,6d0a88c6-8fee-3a7a-a07b-660ae68ec878
+2026-12-23T20:03:38Z,CLRO,2026-10-26T14:30:17Z,Associated Press,BC-Most Active Stocks,5b64c5f6-3fe4-33c2-bea5-115fa9b2438c
+2026-12-23T20:03:38Z,CNTN,2026-11-18T23:40:19Z,Exec Edge,Canton Strategic Holdings’ Validator Scaling and LaaS Growth – Quarterly Update Report,20f7c91b-6a51-3d3f-8234-a46fa6e45706
+2026-12-23T20:03:38Z,CNTN,2026-11-18T23:39:26Z,Exec Edge,Canton Strategic Holdings’ Validator Scaling and LaaS Growth – Downloadable Quarterly Update Report,55c164af-e3b6-32da-b647-abc88645d76a
+2026-12-23T20:03:38Z,CNTN,2026-11-04T14:49:00Z,CryptoProwl,"SEC Grants Canton Coin No-Action Relief, Recognizing Token as a Digital Commodity",86f77eb9-609b-32ff-8c58-088069210a10
+2026-12-23T20:03:38Z,CNTN,2026-11-02T17:05:42Z,Exec Edge,Institutional Tokenization Through the Canton Network – Initiation Report,bf16a564-e76a-31dd-a0a2-56d6e6a80f5a
+2026-12-23T20:03:38Z,CNTN,2026-11-02T17:05:17Z,Exec Edge,Institutional Tokenization Through the Canton Network – Downloadable Initiation Report,51ca6c41-7e43-3c01-8529-a1e0f78a3239
+2026-12-23T20:03:38Z,CNTN,2026-10-30T23:45:00Z,Unchained,Canton Strategic Holdings Moves to Tokenize Its Own Shares Under the SEC’s New Exemption,047e32e4-3463-3b2c-b11e-16078d6bf76e
+2026-12-23T20:03:38Z,CNTN,2026-10-29T17:27:00Z,CryptoProwl,Canton Strategic Holdings Plans Tokenized Trading of Its Own Shares on Canton Network,08654740-bff4-3830-a638-b05598a431a3
+2026-12-23T20:03:38Z,CNTN,2026-10-24T14:02:08Z,MarketBeat,Tharimmune Investor Update Spotlights Canton Network’s Tokenization Push,db8dd81a-ed95-37c4-ba05-f9d227a8fbef
+2026-12-23T20:03:38Z,CRML,2026-12-23T17:54:44Z,MT Newswires,Top Midday Gainers,d6d4f045-64e1-3ec1-9979-8d85e8e846de
+2026-12-23T20:03:38Z,CRML,2026-12-23T16:48:03Z,GuruFocus.com,Rare Earth Stocks Jump as China Threatens New Export Controls in AI Chip Battle,5ec57383-1bd2-378f-aa43-d9e8f850df8c
+2026-12-23T20:03:38Z,CRML,2026-12-23T15:30:18Z,Associated Press,BC-Most Active Stocks,551adb01-cd28-3562-9180-08b574b51b33
+2026-12-23T20:03:38Z,CRML,2026-12-23T12:16:00Z,Proactive,"MARKETS LIVE: Wall Street shrugs off stubborn inflation, FTSE finishes strongly",0674bcac-d689-30df-9e46-d315fe242536
+2026-12-23T20:03:38Z,CRML,2026-12-22T15:04:16Z,24/7 Wall St.,MP Materials Is Up 7% as Traders Bet China Could Retaliate With Rare Earths. What Will It Take to Get MP Stock Back to $50?,b3b92c5e-7ff6-32eb-a62b-77cf0d88bc7a
+2026-12-23T20:03:38Z,CRML,2026-12-22T00:51:33Z,Motley Fool,Why Critical Metals Stock Slumped on Monday,56a1bd76-3a38-3b0f-8610-2d24299d894e
+2026-12-23T20:03:38Z,CRML,2026-12-21T14:59:51Z,MT Newswires,"Critical Metals to Acquire Velta for Shares, Plans $31.5 Million Divestment",2be37913-ac86-396a-afe6-a0c804cd8998
+2026-12-23T20:03:38Z,CRML,2026-12-21T13:30:00Z,GlobeNewswire,Critical Metals Corp. Announces Velta (Titanium) Acquisition and Subsequently Executes a Letter of Intent for Its Proposed Divestment Involving US$31.5 Million Cash and Purchaser Equity,45f0e0f8-9577-3e01-b630-803351eb3360
+2026-12-23T20:03:38Z,CRML,2026-12-14T13:04:00Z,PR Newswire,Ace Green Holdings Announces Board of Directors Following Nasdaq Listing,c0803e49-2b31-3e44-9c12-3fdd74bab300
+2026-12-23T20:03:38Z,CRML,2026-12-14T13:04:00Z,PR Newswire,Ace Green Holdings Announces Board of Directors Following Nasdaq Listing,dcf4613e-c43e-391a-b154-d41af6bb7bfd
+2026-12-23T20:03:38Z,CRML,2026-12-11T07:08:48Z,Simply Wall St.,3 Lithium Stocks With Revenue Growth Up To 38%,ec2ee1ff-a729-34c0-9f0f-b6fc8249a653
+2026-12-23T20:03:38Z,CRML,2026-12-11T04:27:24Z,Simply Wall St.,Critical Metals And 2 Other Rare Earth Stocks To Watch,a839d27e-6374-3b3d-a816-fb98545e2b50
+2026-12-23T20:03:38Z,CRML,2026-12-08T17:03:32Z,24/7 Wall St.,"MP Materials Is Down 4% Today and 14% in Three Days as Rare Earth Stocks Keep Sliding. Here’s What It Means for a 65-Year-Old With $100,000 in MP Materials",8abddc51-7b65-3af9-90b8-b1d4feac47ca
+2026-12-23T20:03:38Z,CRML,2026-12-07T09:12:30Z,Mining Technology,Critical Metals completes Tanbreez pilot plant installation,672f4c1e-4e10-39c4-a8df-abd62cac4a04
+2026-12-23T20:03:38Z,CRML,2026-12-05T18:16:31Z,Insider Monkey,5 Best Rare Earth Stocks To Buy for 2027,cb62bb35-3012-3c1d-aab3-b2fad2b58b1e
+2026-12-23T20:03:38Z,CRML,2026-12-04T18:54:20Z,24/7 Wall St.,Trump Tightened Rules on Chinese Critical Minerals in July. MP Materials Just Fell 6% as the Pentagon Reportedly Plans Waivers for Defense Contractors,c2ba7dfd-cf37-3bb9-b3de-634a1c0a91af
+2026-12-23T20:03:38Z,CRML,2026-12-04T14:30:07Z,MT Newswires,Critical Metals Completes Tanbreez Pilot Plant Construction,51b85f77-debc-3c65-86c0-522806623f2b
+2026-12-23T20:03:38Z,CRML,2026-12-04T13:50:00Z,GlobeNewswire,Critical Metals Corp. (Nasdaq: CRML) Completes Mechanical Construction and Installation of Tanbreez Pilot Plant and Brings Laboratory Into Full Operation in Greenland,dc92168a-44c5-3926-9426-7769d2d6f896
+2026-12-23T20:03:38Z,CRML,2026-12-04T04:34:50Z,Simply Wall St.,3 Lithium Stocks With Market Caps Up To $520 Million,97c3b275-139e-3e72-a092-a6e3ab82937c
+2026-12-23T20:03:38Z,CRML,2026-12-04T03:14:21Z,Simply Wall St.,3 Rare Earth Stocks With Revenue Growth Up To 62%,e7055c31-29e7-3ee1-bda7-cfab5e894b52
+2026-12-23T20:03:38Z,CSAI,2026-12-16T16:33:20Z,MT Newswires,Cloudastructure Agrees to Acquire Paramount Helium,ac4f521b-639c-3bf8-ac04-400bd3ddeee8
+2026-12-23T20:03:38Z,CSAI,2026-12-16T15:30:23Z,Associated Press,BC-Most Active Stocks,4e65c9b4-326e-3cde-b596-eb6bd3a078b9
+2026-12-23T20:03:38Z,CSAI,2026-12-16T15:30:00Z,GlobeNewswire,"Cloudastructure to Acquire Independently Evaluated Helium Portfolio to Supply Critical Technology End Markets Including Semiconductor Manufacturing, AI, Space and Medical Technologies",5842df08-ffd7-388b-a4b8-459c6b0d5a69
+2026-12-23T20:03:38Z,CSAI,2026-12-02T14:00:00Z,GlobeNewswire,Cloudastructure Shortlisted in Five Categories of the 2026/27 Cloud Awards,44537249-bbdb-360e-b2b5-8732d3c3cb7c
+2026-12-23T20:03:38Z,CSAI,2026-11-24T14:00:00Z,GlobeNewswire,Cloudastructure Enhances AI-Powered Remote Guarding Platform with Automated Threat Deterrence and Advanced Reporting Capabilities,b0ff5b77-7fb6-305c-9d6f-9c6adc6229a6
+2026-12-23T20:03:38Z,CSAI,2026-11-18T01:00:41Z,GuruFocus.com,Cloudastructure Inc (CSAI) (Q3 2026) Earnings Call Highlights: Subscription Revenue Doubles as ...,0235ec9c-b43f-3afa-8065-62bb407835dd
+2026-12-23T20:03:38Z,CSAI,2026-11-16T23:05:01Z,Zacks,"Cloudastructure Inc. (CSAI) Reports Q3 Loss, Misses Revenue Estimates",0892f881-ffe7-3537-8029-c5b4ab196382
+2026-12-23T20:03:38Z,CSAI,2026-11-16T22:30:00Z,GlobeNewswire,Cloudastructure Reports 101% Year-Over-Year Growth in Subscription Revenue for the Third Quarter 2026,2db18395-ebc3-3e1f-8ed4-316ee04c7cd5
+2026-12-23T20:03:38Z,CSAI,2026-11-10T14:00:00Z,GlobeNewswire,Cloudastructure Schedules Q3 2026 Earnings Call,90e74e41-c8e4-3dc4-acc5-f11e35af561f
+2026-12-23T20:03:38Z,CSAI,2026-11-09T21:15:02Z,Zacks,Digital Turbine (APPS) Beats Q2 Earnings and Revenue Estimates,84a959f1-ba16-3602-82d2-43a94905e248
+2026-12-23T20:03:38Z,CSAI,2026-11-02T21:25:03Z,Zacks,Palantir Technologies Inc. (PLTR) Tops Q3 Earnings and Revenue Estimates,c5afb069-2de8-3bad-b439-aa4a985c9a5e
+2026-12-23T20:03:38Z,CSAI,2026-10-27T20:25:03Z,Zacks,F5 Networks (FFIV) Q4 Earnings and Revenues Top Estimates,35004d22-8e19-3f20-8d95-d2c5785c22b6
+2026-12-23T20:03:38Z,CSAI,2026-10-26T20:20:01Z,Zacks,AudioEye (AEYE) Q3 Earnings and Revenues Beat Estimates,4dcddce6-fcca-323e-bafe-a9e5d92bade8
+2026-12-23T20:03:38Z,CSAI,2026-10-20T13:00:00Z,GlobeNewswire,Cloudastructure Expands AI-Powered Security Platform With Launch of Fully Configurable Powered Enclosure,c2aa9c32-f424-3d57-9ee3-a3fb884fb993
+2026-12-23T20:03:38Z,CSAI,2026-10-15T12:30:00Z,GlobeNewswire,Cloudastructure Existing Customers Expand Use of AI Surveillance Technology at New Locations Across Three New Verticals,48ec3a2d-9477-3fb2-84ba-d35d50429941
+2026-12-23T20:03:38Z,CSAI,2026-10-13T12:30:00Z,GlobeNewswire,"Cloudastructure Adds Two New Deployments, Expanding Footprint with Existing Multifamily Customer to Nine Properties",60768bab-5917-31b7-910f-f3fc7f1c1be8
+2026-12-23T20:03:38Z,CSAI,2026-10-09T12:30:00Z,GlobeNewswire,Cloudastructure to Present at the Webull Emerging & Innovative Companies Webinar on October 14th,f17b3435-7918-39c5-ab57-10af9ff5312c
+2026-12-23T20:03:38Z,CSAI,2026-10-01T12:30:00Z,GlobeNewswire,Cloudastructure Expands Across Multifamily and Senior Living With Two New Deployments at Existing Housing Partner,bdbd11ef-79f6-3ac3-ba59-f91ffba00dc7
+2026-12-23T20:03:38Z,CUPR,2026-12-16T13:30:00Z,GlobeNewswire,Cuprina (Nasdaq: CUPR) Completes Acquisition of Seven-Clinic Singapore Healthcare Group and Begins Expansion into Medical Services,c444b4d5-48bf-384c-9016-b69aa9aad0b7
+2026-12-23T20:03:38Z,CUPR,2026-10-02T13:00:00Z,GlobeNewswire,Cuprina (Nasdaq: CUPR) to Acquire EBITDA-Positive Seven-Clinic Singapore Healthcare Group,d413b0cc-0ec4-327c-8aaa-0abf844fbf35
+2026-12-23T20:03:38Z,CUPR,2026-09-29T20:00:00Z,GlobeNewswire,Cuprina Holdings (Cayman) Limited Announces Closing of Underwriter’s Over-Allotment Option in Connection with Public Offering,fb64bac5-cfe0-3b81-80cd-214b6c2e0511
+2026-12-23T20:03:38Z,DAVA,2026-12-22T12:17:00Z,Business Wire,Endava Secures Lender Commitments to Extend Revolving Credit Facility and Provides Business Updates,461bdd21-3125-3ff7-8b81-83c8d844561a
+2026-12-23T20:03:38Z,DAVA,2026-12-17T14:15:02Z,Zacks,Accenture (ACN) Q1 Earnings and Revenues Surpass Estimates,3a9e382f-6509-31e1-a880-498ae7194f51
+2026-12-23T20:03:38Z,DAVA,2026-12-15T12:00:00Z,Business Wire,Endava and Geely Strengthen Strategic Partnership to Support Increased Global Sales,eadd5389-a69b-3544-be93-c3ced5401a4a
+2026-12-23T20:03:38Z,DAVA,2026-12-10T21:20:01Z,Zacks,Mitek Systems (MITK) Q4 Earnings and Revenues Beat Estimates,d27d482a-ae2c-3f0f-b615-ce88310f70ea
+2026-12-23T20:03:38Z,DAVA,2026-12-07T11:00:00Z,Business Wire,Endava and WTW Announce Agreement to Expand Engineering Capacity for WTW’s Insurance Consulting and Technology Practice,60e89146-d150-332a-a9d4-8c5bcbc4fda0
+2026-12-23T20:03:38Z,DAVA,2026-12-03T12:05:03Z,Zacks,SAIC (SAIC) Beats Q3 Earnings and Revenue Estimates,a1e20f1b-a8ad-3d59-be45-590029d016cc
+2026-12-23T20:03:38Z,DAVA,2026-11-30T12:35:00Z,Business Wire,Endava and AWS Expand Strategic Partnership to Accelerate AI-Enabled Transformation across Financial Services and Other Regulated Industries,0395011c-4cb7-36c6-a7ee-91d3be5de755
+2026-12-23T20:03:38Z,DAVA,2026-11-27T09:08:54Z,Simply Wall St.,Endava (DAVA) Stock Fair Value Moves Lower After Accounting Investigation Deepens,eb8c19aa-685c-3b04-a0e9-421045850b57
+2026-12-23T20:03:38Z,DAVA,2026-11-25T15:52:00Z,Business Wire,Endava Becomes Anthropic Select Partner to Accelerate AI-Native Engineering and Business AI Value,d51d1cab-b5b8-3dad-befa-93230526add9
+2026-12-23T20:03:38Z,DAVA,2026-11-19T21:15:00Z,Business Wire,Endava Receives Notice from NYSE Regarding Delayed Filing of Annual Report on Form 20-F,637b4b93-b7ae-3ddc-90ce-bb9db59f34a6
+2026-12-23T20:03:38Z,DAVA,2026-11-05T21:45:05Z,Zacks,"SoundHound AI, Inc. (SOUN) Reports Q3 Loss, Lags Revenue Estimates",42162e93-01ae-3b55-a55c-5b37f5be4b43
+2026-12-23T20:03:38Z,DAVA,2026-10-31T10:13:51Z,Simply Wall St.,Endava (DAVA) Stock Sees Fair Value Cut As Accounting Probe Clouds Outlook,b67991dd-dee9-3b72-b141-089811938b61
+2026-12-23T20:03:38Z,DAVA,2026-10-28T12:17:00Z,Business Wire,Endava Provides Update on Audit Committee Investigation,7c677b95-08e7-32d6-b466-c182522317d2
+2026-12-23T20:03:38Z,DBI,2026-12-09T21:10:00Z,Proactive,"Designer Brands' mixed third-quarter results better than feared, UBS says",09291fd6-c84f-391a-84b8-1ff795a30a11
+2026-12-23T20:03:38Z,DBI,2026-12-09T13:09:19Z,Motley Fool,Designer Brands: 3 Key Takeaways for Long-Term Investors,66daa5a5-c8d7-3973-b09c-dd3533b92767
+2026-12-23T20:03:38Z,DBI,2026-12-09T11:35:38Z,Retail Insight Network,Designer Brands updates annual sales guidance as quarterly profit drops,804602c0-521a-305a-abef-491ce666bd54
+2026-12-23T20:03:38Z,DBI,2026-12-08T18:49:34Z,Footwear News,Jessica Simpson’s Gen Z-approved Shoe Collection Continues to Drive Results at DSW Parent Company,f6d1f0cf-9e2b-3133-aea6-ee3134a039c8
+2026-12-23T20:03:38Z,DBI,2026-12-08T17:50:22Z,Moby,Designer Brands Inc. Q3 2026 Earnings Call Summary,70e90339-1c5d-360c-b5d8-739fc6b90286
+2026-12-23T20:03:38Z,DBI,2026-12-08T17:32:00Z,Retail Dive,DSW stumbles as consumers drag their feet,a8afc751-8f26-3082-b6db-7c4947ea2f3b
+2026-12-23T20:03:38Z,DBI,2026-12-08T16:28:55Z,Motley Fool,Designer Brands (DBI) Q3 2026 Earnings Call Transcript,c3a3adda-b29b-34b3-b61b-6eafc4fb869f
+2026-12-23T20:03:38Z,DBI,2026-12-08T14:37:24Z,InvestorsHub,Designer Brands Shares Rise 7.6% as Third-Quarter Earnings Exceed Estimates and Gross Margins Improve,8471c4a1-fd7d-3c93-b27d-1b30f3f7381c
+2026-12-23T20:03:38Z,DBI,2026-12-08T14:37:00Z,Proactive,Designer Brands adjusted profit beats forecasts but net sales miss expectations,faf1ac87-f548-36f4-a115-d8886225e86d
+2026-12-23T20:03:38Z,DBI,2026-12-08T14:20:19Z,GuruFocus.com,Designer Brands Inc (DBI) (Q3 2026) Earnings Call Highlights: Brand Portfolio Growth Offsets ...,eb7bbc95-3d5a-3b30-9cee-0754faf297f5
+2026-12-23T20:03:38Z,DBI,2026-12-08T13:35:32Z,Footwear News,DSW Parent Stock Jumps on Earnings Beat in Q3,30c192bc-e063-3dcc-b8e3-cb4e31297ffd
+2026-12-23T20:03:38Z,DBI,2026-12-08T11:55:02Z,Zacks,Designer Brands (DBI) Q3 Earnings Beat Estimates,8b49f07d-29f0-30ae-a39e-a28980dba56f
+2026-12-23T20:03:38Z,DBI,2026-12-08T11:51:48Z,Associated Press,Designer Brands: Fiscal Q3 Earnings Snapshot,c833b236-a2af-3da0-9562-2687edba8a36
+2026-12-23T20:03:38Z,DBI,2026-12-08T11:45:00Z,PR Newswire,Designer Brands Inc. Reports Third Quarter of 2026 Financial Results,bf9b31e7-2e33-38c6-befc-7997b1bfe523
+2026-12-23T20:03:38Z,DBI,2026-12-03T21:40:02Z,Zacks,"Torrid Holdings (CURV) Reports Q3 Loss, Misses Revenue Estimates",a6de0ce6-05d3-3ede-8630-b23d9aa7cf30
+2026-12-23T20:03:38Z,DBI,2026-12-01T19:56:00Z,Proactive,"Designer Brands faces earnings misses and guidance downgrade, UBS warns",39f63e57-ab4d-320d-8a37-5eb7a599c793
+2026-12-23T20:03:38Z,DBI,2026-12-01T17:47:13Z,MT Newswires,"Designer Brands Seen Facing Weak Q3 Results and Trends, UBS Says",e90a72b2-dc7a-345d-ae81-f71667a64b95
+2026-12-23T20:03:38Z,DBI,2026-11-25T06:13:31Z,Simply Wall St.,What Designer Brands Holders Bought Into,ce5f468d-a993-311a-b217-e656059520a7
+2026-12-23T20:03:38Z,DBI,2026-11-17T11:45:00Z,PR Newswire,Designer Brands Inc. Announces Third Quarter 2026 Earnings Release Date,38e616b9-8b47-3dde-9cc8-b784f6573fb1
+2026-12-23T20:03:38Z,DBI,2026-11-10T18:35:00Z,Zacks,Steven Madden's Wholesale Business Gains Strength From Branded Demand,2fdc8802-6fbf-3b77-9bc3-e83fc6c9e933
+2026-12-23T20:03:38Z,DDC,2026-12-07T09:19:52Z,Motley Fool,DDC Enterprise: 3 Key Takeaways for Long-Term Investors,c2305b57-eac8-3390-86e7-3761e39dadd8
+2026-12-23T20:03:38Z,DDC,2026-12-04T14:29:30Z,Motley Fool,DDC Enterprise (DDC) Q3 2026 Earnings Call Transcript,7b2d4a17-bc7f-3517-96cf-d9c67973d662
+2026-12-23T20:03:38Z,DDC,2026-12-04T13:30:00Z,Moby,DDC Enterprise Limited Q3 2026 Earnings Call Summary,e62dc22f-7ada-325d-b11e-d6a0edc1691a
+2026-12-23T20:03:38Z,DDC,2026-12-03T15:20:24Z,GuruFocus.com,DDC Enterprise Ltd (DDC) (Q3 2026) Earnings Call Highlights: Food Business Turns Profitable as ...,f2e0db64-00fd-3250-b2b8-399439e8ad08
+2026-12-23T20:03:38Z,DDC,2026-11-23T16:18:00Z,TheStreet,Halted food company's Bitcoin losses swell to $51M,59c832e6-8da0-3f23-8ef2-93477befe225
+2026-12-23T20:03:38Z,DDC,2026-11-06T22:30:14Z,TheStreet,Packaged-food company offers shares with 13.5% dividend,6b33d767-cc3d-369e-b37b-a3da2331f5b5
+2026-12-23T20:03:38Z,DDL,2026-12-22T15:45:51Z,MT Newswires,Asian Equities Traded in the US as American Depositary Receipts Fall in Tuesday Trading,e14458c9-9028-3e37-9abe-b1b59e74ad88
+2026-12-23T20:03:38Z,DDL,2026-11-12T11:00:00Z,PR Newswire,Dingdong (Cayman) Limited Announces Third Quarter 2026 Financial Results,bca863d0-64aa-3718-b43a-d1ee32c428c8
+2026-12-23T20:03:38Z,DDL,2026-11-11T04:00:00Z,PR Newswire,"Dingdong to Report Third Quarter 2026 Financial Results on November 12, 2026",ddae930d-b43b-3bec-9728-07c26a397d09
+2026-12-23T20:03:38Z,DDL,2026-10-01T13:25:00Z,PR Newswire,Dingdong (Cayman) Limited Announces the Change of Director,e0e98ebb-f6cf-35fb-a2d9-4bf302b38ce7
+2026-12-23T20:03:38Z,DUOT,2026-12-23T16:19:17Z,Investing.com,Duos Technologies stock jumps on $127M Axe Compute deal,c7d32fad-146c-3bb7-8320-a66ff1fa0df7
+2026-12-23T20:03:38Z,DUOT,2026-12-23T12:30:00Z,GlobeNewswire,"Duos Technologies Signs Five-Year, $127 Million Agreement with Axe Compute for 10 MW Columbus Expansion with On-Site Fuel Cell Power",142431fd-3385-3581-9686-ab8bfbfe667b
+2026-12-23T20:03:38Z,DUOT,2026-12-22T12:30:00Z,GlobeNewswire,Duos Technologies Closed $50 Million Non-Dilutive Bridge Financing to Accelerate 20 MW Data Center Campus,8e08617b-a309-35cc-8349-2a21d538352d
+2026-12-23T20:03:38Z,DUOT,2026-12-21T09:15:00Z,Zacks,New Strong Sell Stocks for December 21st,f8f57a5a-bd33-37a2-9364-270dc7b27a3c
+2026-12-23T20:03:38Z,DUOT,2026-12-20T00:11:02Z,Simply Wall St.,Duos Technologies Group (DUOT) Stock Fair Value Moves Lower After Mixed Data Center Views,7b703a1e-7657-3cdf-b3b8-eb567b847681
+2026-12-23T20:03:38Z,DUOT,2026-12-18T11:26:06Z,MT Newswires,TD Cowen Initiates Duos Technologies at Buy With $8 Price Target,4b8250c7-254d-3381-8ea1-8bcc23cb9a7a
+2026-12-23T20:03:38Z,DUOT,2026-11-24T13:30:00Z,GlobeNewswire,"Duos Technologies Group to Ring the Nasdaq Stock Market Opening Bell Friday, November 27, 2026",3cc99855-0b81-369d-b83e-2f46617bd12c
+2026-12-23T20:03:38Z,DUOT,2026-11-20T01:11:28Z,Simply Wall St.,Duos Technologies Group (DUOT) Stock Sees Fair Value Cut As Analysts Temper Growth Views,c1fae875-3595-3b93-a3c1-d9e571e0889f
+2026-12-23T20:03:38Z,DUOT,2026-11-17T17:03:00Z,GuruFocus.com,Duos Technologies Group Inc (DUOT) (Q3 2026) Earnings Call Highlights: $400 Million AI ...,58e8fabf-ba73-37ca-aa1a-8238e3234333
+2026-12-23T20:03:38Z,DUOT,2026-11-17T13:30:00Z,Moby,"Duos Technologies Group, Inc. Q3 2026 Earnings Call Summary",b7574e5d-05eb-3d6c-87b7-36fbb1c30aeb
+2026-12-23T20:03:38Z,DUOT,2026-11-16T23:14:00Z,MarketBeat,What Duos Technologies Group (DUOT) Said on Its Q3 Earnings Call,6d0551ce-3ad6-3155-afa6-71bc97d2d780
+2026-12-23T20:03:38Z,DUOT,2026-11-16T22:10:01Z,Zacks,"Duos Technologies Group, Inc. (DUOT) Reports Q3 Loss, Misses Revenue Estimates",6ece25ca-52af-3f77-870d-52e7d1348f4f
+2026-12-23T20:03:38Z,DUOT,2026-11-16T21:53:32Z,MT Newswires,"Duos Technologies Group Swings to Q3 Earnings, Revenue Rises",f3dead6e-3127-34ae-920e-58e7b10a1a80
+2026-12-23T20:03:38Z,DUOT,2026-11-16T21:05:00Z,GlobeNewswire,Duos Technologies Reports Third Quarter 2026 Results,e94c062c-998b-3098-86e7-58d6479105fe
+2026-12-23T20:03:38Z,DUOT,2026-11-13T12:18:51Z,GuruFocus.com,Duos Technologies Group Inc (DUOT) Q3 2026: Everything You Need To Know Ahead Of Earnings,9478fbc2-becf-3a6f-878c-89a371846a4b
+2026-12-23T20:03:38Z,DUOT,2026-11-12T22:05:04Z,Zacks,"Innventure, Inc. (INV) Surpasses Q3 Earnings and Revenue Estimates",7aea7ee3-5169-39f8-8b3d-f390099e0fa9
+2026-12-23T20:03:38Z,DUOT,2026-11-10T12:25:02Z,Zacks,"Bitdeer Technologies Group (BTDR) Reports Q3 Loss, Beats Revenue Estimates",4d5ca782-9980-3c9c-b48b-002bc6980db6
+2026-12-23T20:03:38Z,DUOT,2026-11-09T21:05:00Z,GlobeNewswire,"Duos Technologies Group Sets Third Quarter 2026 Earnings Call for Monday, November 16, 2026 at 4:30 PM ET",5ca484a8-83cc-3494-846c-50579a9b24ed
+2026-12-23T20:03:38Z,DUOT,2026-11-05T16:30:02Z,Zacks,ScanSource (SCSC) Misses Q1 Earnings Estimates,da00a4ba-f591-34ec-b35a-d9214c2d41f0
+2026-12-23T20:03:38Z,DUOT,2026-10-23T16:44:00Z,Zacks,OPTX Trades at a Premium to the Industry: How to Play the Stock?,64f5442e-404c-348d-bbfc-c68becfdd561
+2026-12-23T20:03:38Z,EHGO,2026-12-04T12:13:36Z,MT Newswires,Top Premarket Gainers,94e154e1-49aa-39fb-a59c-497f3948f1da
+2026-12-23T20:03:38Z,EOSE,2026-12-22T14:05:20Z,MT Newswires,Eos Energy Enterprises Agrees to Sell Up to $165 million of Production Tax Credits,10444c52-26ea-31f2-91a3-8bd7ac4d839d
+2026-12-23T20:03:38Z,EOSE,2026-12-22T13:30:00Z,GlobeNewswire,Eos Energy to Receive Up to $148.5 Million in Net Proceeds Through Sale of Section 45X Production Tax Credits,171449ad-f695-3379-af70-2fb09c6bd181
+2026-12-23T20:03:38Z,EOSE,2026-12-19T15:36:31Z,TIKR,"Tesla Built Its 30,000th Megapack 2 XL, Over 117 GWh in 4 Years. Can Energy Carry Tesla While Cars Stall?",bf913772-1f0a-3175-84c3-467a46fc9da7
+2026-12-23T20:03:38Z,EOSE,2026-12-17T16:55:00Z,MarketBeat,Eos Energy Is Down Nearly 90%—Can Its Battery Business Power a Recovery in 2027?,13f31fc1-eeb2-3e40-a72b-6ce4a898a127
+2026-12-23T20:03:38Z,EOSE,2026-12-14T11:12:47Z,TIKR,Trade Officials Probe Battery Imports. Tesla’s Megapack Business Has a Big Problem,c13f818b-db57-330e-99b7-9f26225a792d
+2026-12-23T20:03:38Z,EOSE,2026-12-08T20:21:30Z,TIKR,Tesla Builds “200 Megapack 3s/Week.” Its 2027 Megapack Supply Is Already Nearly Sold Out,31f6b9b6-2023-3b81-89aa-a996469a972e
+2026-12-23T20:03:38Z,EOSE,2026-12-03T00:04:58Z,Insider Monkey,5 Best Battery Stocks to Buy According to Billionaires,1338ea51-4a62-3d7e-a073-5cb629902c16
+2026-12-23T20:03:38Z,EOSE,2026-12-01T16:40:02Z,Motley Fool,Eos Energy Enterprises vs. Plug Power: Which Energy Storage Stock Is a Better Buy for 2027?,6f4e7195-c646-39a9-bfa2-faa4c6bc26a4
+2026-12-23T20:03:38Z,EOSE,2026-12-01T14:59:40Z,Insider Monkey,10 Best Battery and EV Stocks to Buy in 2027,7e5b775a-6e74-35c3-af67-e28220b89c2b
+2026-12-23T20:03:38Z,EOSE,2026-11-11T14:00:00Z,Business Wire,FlexGen to Integrate Long-Duration Storage at MN8 Energy's Mammoth Solar Campus,faca46b5-7509-3dfe-9864-efaf3c39d946
+2026-12-23T20:03:38Z,EOSE,2026-11-09T12:56:33Z,MT Newswires,"B. Riley Adjusts Price Target on Eos Energy Enterprises to $2 From $5, Keeps Neutral Rating",2a46a59d-993a-3098-abfb-888da7338323
+2026-12-23T20:03:38Z,EOSE,2026-11-06T13:18:08Z,Simply Wall St.,Eos Energy Enterprises (EOSE) Stock Looks Fully Priced After Revenue Jump,c1929664-4933-3d43-abe1-ee5b41d8cb82
+2026-12-23T20:03:38Z,EOSE,2026-11-06T07:11:28Z,GuruFocus.com,Eos Energy Enterprises Inc (EOSE) Q3 2026 Earnings Call Highlights: Record Revenue and Margin ...,a099bf08-8e03-3456-b520-d6926c21e65b
+2026-12-23T20:03:38Z,EOSE,2026-11-06T04:05:39Z,Moby,"Eos Energy Enterprises, Inc. Q3 2026 Earnings Call Summary",0c0d0a57-333c-3dd4-8836-406cbe564f64
+2026-12-23T20:03:38Z,EOSE,2026-11-05T21:35:04Z,Motley Fool,Eos Energy (EOSE) Q3 2026 Earnings Call Transcript,35207be9-d784-3782-96c5-176edf54b8a6
+2026-12-23T20:03:38Z,EOSE,2026-11-05T20:14:39Z,MarketBeat,What Eos Energy Enterprises (EOSE) Said on Its Q3 Earnings Call,9c53b521-0ed6-3bbe-bde6-a0e5785f4a7f
+2026-12-23T20:03:38Z,EOSE,2026-11-05T15:25:23Z,Simply Wall St.,Eos Energy Enterprises (EOSE) Beats On Earnings As Its Undervalued Narrative Faces A Reality Check,374577f2-c537-325f-8f6c-1d4e6743ef03
+2026-12-23T20:03:38Z,EOSE,2026-11-05T12:15:05Z,Zacks,"Eos Energy Enterprises, Inc. (EOSE) Reports Q3 Loss, Beats Revenue Estimates",117e883f-5977-32dd-b31d-fda8cc62e59e
+2026-12-23T20:03:38Z,EOSE,2026-11-05T11:45:00Z,GlobeNewswire,"Eos Energy Enterprises Reports Third Quarter 2026 Revenue of $82.7 Million, Up 171% Year Over Year, with Gross Margin Improving 58 Percentage Points",ef58e699-55a3-31c5-91af-86894dd3eb2f
+2026-12-23T20:03:38Z,EOSE,2026-11-04T21:50:06Z,Zacks,LegalZoom (LZ) Lags Q3 Earnings Estimates,22998925-41fb-3c32-8ee4-1f694fdff4a7
+2026-12-23T20:03:38Z,ESYN,2026-09-28T13:10:00Z,GlobeNewswire,EnerSyn Global Inc. Announces Second Nigeria Energy Investment: Lagos CNG Mother Station Project,dee690a0-3267-3bfd-9dba-201ba12568c3
+2026-12-23T20:03:38Z,EVGO,2026-12-23T16:50:29Z,MT Newswires,EVgo Shares Rise After Soros Fund Management Reports Stake,a66426e3-471c-3820-9738-629235c1cbcf
+2026-12-23T20:03:38Z,EVGO,2026-12-16T12:28:00Z,Zacks,3 EV Charging Stocks to Power Up Your Portfolio in 2027,292763f7-ed57-3a07-9768-f253a43de01a
+2026-12-23T20:03:38Z,EVGO,2026-12-02T14:08:00Z,Zacks,Can Tesla's Services Business Become a Key Earnings Driver?,8d24a76e-efd5-3aea-a7de-63720f220221
+2026-12-23T20:03:38Z,EVGO,2026-11-16T03:04:37Z,Insider Monkey,Sell Alert: 5 Stocks Analysts Downgraded on Thursday,f65ece8c-08f5-3a52-97f0-a4e984a7a390
+2026-12-23T20:03:38Z,EVGO,2026-11-16T00:19:33Z,Simply Wall St.,EVgo (EVGO) Stock Fair Value Moves Lower After LS Power Bid And Guidance Reset,1e958efb-7cbd-37bc-a82a-661474d555cd
+2026-12-23T20:03:38Z,EVGO,2026-11-12T19:41:37Z,MT Newswires,EVgo Shares Fall After Stifel Downgrade,07a0379d-d8db-33d4-ad6a-30ef30348eea
+2026-12-23T20:03:38Z,EVGO,2026-11-12T12:25:47Z,MT Newswires,"Stifel Downgrades EVgo to Hold From Buy, Price Target is $2.50",31461006-ffdf-32b4-886f-9f6cb2770728
+2026-12-23T20:03:38Z,EVGO,2026-11-10T20:25:30Z,MT Newswires,"EVgo Shares Fall After Downgrades From BMO Capital, Roth Capital, RBC",11575d47-1ebc-3dfb-b0e4-41737d4523d5
+2026-12-23T20:03:38Z,EVGO,2026-11-10T14:46:58Z,The Fly,"DraftKings downgraded, Sarepta upgraded: Wall Street's top analyst calls",27e114c5-78c8-3133-ac6e-43a92f33d1d9
+2026-12-23T20:03:38Z,EVGO,2026-11-10T12:46:00Z,Zacks,Is CNH Industrials Stock Worth Buying After Q3 2026 Results?,a2ed3330-2029-329c-861e-8b666c597377
+2026-12-23T20:03:38Z,EVGO,2026-11-10T12:42:00Z,Zacks,Honda's $3B Ohio Plant to Boost US Vehicle Production Capacity,e3b889b4-63d9-3170-9acb-ea22e2084413
+2026-12-23T20:03:38Z,EVGO,2026-11-10T12:13:13Z,MT Newswires,"Roth Capital Downgrades EVgo to Neutral From Buy, $2 Price Target",1895876b-5088-387f-9413-095f4951030f
+2026-12-23T20:03:38Z,EVGO,2026-11-10T12:11:50Z,MT Newswires,"BMO Capital Downgrades EVgo to Sell From Hold, $7.79 Price Target",3b9ea06d-7b21-371e-8dee-26b0415050a3
+2026-12-23T20:03:38Z,EVGO,2026-11-10T11:21:34Z,MT Newswires,"RBC Downgrades EVgo to Sector Perform From Outperform, Lifts Price Target to $2 From $1.75 Amid LS Power Deal, Keeps Speculative Risk",ddb0e885-ac2a-3132-9e6c-fbd6736ec21b
+2026-12-23T20:03:38Z,EVGO,2026-11-10T05:56:08Z,Motley Fool,EVgo: 3 Key Takeaways for Long-Term Investors,c9644d95-ef3f-3960-aa64-8c9751d6a506
+2026-12-23T20:03:38Z,EVGO,2026-11-09T23:03:25Z,GuruFocus.com,EVgo Inc (EVGO) Q3 2026 Earnings Call Highlights: Charging Revenue Jumps 29% as Margins Expand ...,e440b379-d5f0-3461-849c-16a0a2532dbb
+2026-12-23T20:03:38Z,EVGO,2026-11-09T18:28:57Z,Motley Fool,EVgo (EVGO) Q3 2026 Earnings Call Transcript,0f604278-31b4-3c47-bba2-0e9ddc1dd8c4
+2026-12-23T20:03:38Z,EVGO,2026-11-09T16:15:11Z,MarketBeat,EVgo Q3 Earnings Call Highlights,c5fb54d7-21e7-3314-a0d6-ef3f91db4793
+2026-12-23T20:03:38Z,EVGO,2026-11-09T13:30:04Z,Zacks,EVgo (EVGO) Q3 Earnings: How Key Metrics Compare to Wall Street Estimates,a9f376e0-4017-3cff-8783-d1202c3f275e
+2026-12-23T20:03:38Z,EVGO,2026-11-09T11:21:39Z,StockStory,EVgo (NASDAQ:EVGO) reports sales below analyst estimates in Q3 2026 earnings,a7cd30b4-9500-39c7-8bc1-d38c0415b1ad
+2026-12-23T20:03:38Z,FABC,2026-12-23T13:31:00Z,GlobeNewswire,Kopin and Fabric.AI to Showcase New Neural I/o™ Ultra High-Speed Optical Interconnect Technology for Data Centers at CES 2027,88407327-3342-3df3-91fb-cf2d90f4fc05
+2026-12-23T20:03:38Z,FABC,2026-12-23T13:31:00Z,Business Wire,Kopin and Fabric.AI to Showcase New Neural I/o™ Ultra High-Speed Optical Interconnect Technology for Data Centers at CES 2027,ef8cc7a9-f487-3ab1-ab09-c5b5b0d4ab5a
+2026-12-23T20:03:38Z,FABC,2026-11-16T14:15:00Z,GlobeNewswire,"Fabric.AI Provides Corporate Update, Reports Over $20 Million in Cash",1623ccb3-4ab0-3f20-922f-6224db177ce6
+2026-12-23T20:03:38Z,FABC,2026-11-11T14:15:00Z,GlobeNewswire,Fabric.AI Files U.S. Patent Application to Put Surplus MicroLED Channels to Work for Fault Tolerance and Faster GPU Synchronization,a59202e7-e2a6-3821-984e-b19bf16e002b
+2026-12-23T20:03:38Z,FABC,2026-10-19T12:30:00Z,GlobeNewswire,Beyond Copper: Fabric.AI and Kopin Model Up to 60% Increase in GPU Utilization in a Neural I/o™-Powered Data Center,af23c5eb-6e22-3941-8810-fce08d34030a
+2026-12-23T20:03:38Z,FABC,2026-10-16T12:45:00Z,GlobeNewswire,Fabric.AI to Participate in Live YouTube “Ask Me Anything” Panel from Nasdaq MarketSite on the Future of AI Infrastructure,6571afb1-8f36-3cd6-be63-8160272eae3f
+2026-12-23T20:03:38Z,FABC,2026-10-06T13:15:00Z,GlobeNewswire,Fabric.AI Engages Renowned Global Consulting Firm Kearney to Utilize Its World-Class Infrastructure and Supply Chain Expertise to Lead Commercialization Strategy for Neural I/o™ Optical Interconnect Platform,5a1ceb09-fa76-32d5-9b7b-519ad5d8e00f
+2026-12-23T20:03:38Z,FRMI,2026-12-21T23:54:14Z,Motley Fool,3 Key Takeaways Investors Should Know About Fermi Stock,233e7b01-f8f3-3b81-94b4-03ac40127632
+2026-12-23T20:03:38Z,FRMI,2026-12-13T17:13:42Z,Insider Monkey,5 Dirt-Cheap Activist Stocks Down 25% or More Since Campaigns Began,d12fdbd3-0ebd-32e1-9994-01f2daecb613
+2026-12-23T20:03:38Z,FRMI,2026-12-11T03:16:37Z,Insider Monkey,Applied Digital (APLD) is Taking Another Hit. Here’s What Happened,00e9473f-177f-3753-92e7-0f7ddacbcdbe
+2026-12-23T20:03:38Z,FRMI,2026-12-10T14:51:41Z,MT Newswires,Fermi Says Unit Awarded $50 Million Through Texas Advanced Nuclear Development Fund,f671135b-425f-369c-a134-45e1898dd47a
+2026-12-23T20:03:38Z,FRMI,2026-12-10T14:25:00Z,ACCESS Newswire,Fermi America Selected for up to $50 Million State of Texas Advanced Nuclear Construction Award,d5713bb2-2b75-3b2a-ac8b-dee12eac2588
+2026-12-23T20:03:38Z,FRMI,2026-12-07T23:00:00Z,ACCESS Newswire,Fermi America Adds Power Industry Veterans to Lead Project Execution,f637fd59-24fc-30c6-b176-a3ed1670bc94
+2026-12-23T20:03:38Z,FRMI,2026-12-07T22:33:33Z,MT Newswires,Fermi Names Carlos Aguilar Chief Operating Officer,22495ef4-6a00-3aaf-a6cf-7cb7a9686f88
+2026-12-23T20:03:38Z,FRMI,2026-12-07T08:52:59Z,Power Technology,Fermi America begins construction on Firebirds gas power plant,26980ef2-64ad-3112-ad12-760c77fffbb7
+2026-12-23T20:03:38Z,FRMI,2026-12-06T00:59:28Z,Insider Monkey,5 Best All-Time Low Stocks to Buy for 2027,4f6f4c24-e3e4-351e-943a-faf73a22e23c
+2026-12-23T20:03:38Z,FRMI,2026-12-05T01:43:15Z,Insider Monkey,Fermi (FRMI) Investors Are Now Cutting Exposure: What’s Denting Sentiment?,98f11569-8965-3319-854a-8754c08598f2
+2026-12-23T20:03:38Z,FRMI,2026-12-03T08:35:55Z,Insider Monkey,Why Is Wall Street Suddenly Watching Fermi (FRMI)?,90ddc219-6051-3b17-aaa4-d005129d5827
+2026-12-23T20:03:38Z,FRMI,2026-11-26T19:10:44Z,Simply Wall St.,"Fermi (FRMI) Reports Fresh Losses, Is The Stock A Bargain?",c9775ac6-96b0-3a42-b1d2-de9986b74a4d
+2026-12-23T20:03:38Z,FRMI,2026-11-26T14:15:36Z,Simply Wall St.,Fermi (FRMI) Stock May Be Below Fair Value Despite Texas Court Ruling,6c75dbc6-6b27-3586-98c1-025242ae13be
+2026-12-23T20:03:38Z,FRMI,2026-11-25T21:27:12Z,Insider Monkey,5 Must-Buy Penny Stocks for 2027,0a44525f-346b-3a4b-a5b2-191835efd0d8
+2026-12-23T20:03:38Z,FRMI,2026-11-23T19:00:39Z,The Real Deal,Texas Tech chair’s Fermi dispute puts Project Matador land deal under scrutiny,634cffc0-ec89-32a7-94a9-9c29df27862f
+2026-12-23T20:03:38Z,FRMI,2026-11-23T17:43:54Z,Insider Monkey,Situational Awareness Stock Portfolio: Top 10 Picks,564e0ca0-0a84-3674-8d26-2a0ab5d73d1f
+2026-12-23T20:03:38Z,FRMI,2026-11-23T14:11:17Z,Simply Wall St.,3 AI Infrastructure REITs Retail Investors Are Watching After The Market Selloff,116b73ae-bd57-3f14-804a-54005ec244cd
+2026-12-23T20:03:38Z,FRMI,2026-11-21T08:15:15Z,Simply Wall St.,What Does Fermi (FRMI) Court Backing Of Its 70% Bylaw Change?,1d5ba035-a3e0-30e6-8f2c-66bd5ad5db92
+2026-12-23T20:03:38Z,FRMI,2026-11-17T19:19:39Z,Barchart,Fermi Stock Drops After Q3 Results: How a $200M Hyperscaler Deal Could Drive a Recovery,6178ffb6-ba0a-3f32-aeb6-1acad220bb1d
+2026-12-23T20:03:38Z,FRMI,2026-11-17T09:19:10Z,Simply Wall St.,Fermi (FRMI) Stock Sees Modest Fair Value Cut As Analysts Weigh Matador Financing,4d9bc7d5-e5cd-3ddf-b9ec-6789d6df8260
+2026-12-23T20:03:38Z,GLSI,2026-12-22T19:30:16Z,MT Newswires,Update: Greenwich LifeSciences Shares Fall After Entering $1 Million Private Placement With Chairman,19f515e1-1125-3f38-b992-6c3641d1e9a1
+2026-12-23T20:03:38Z,GLSI,2026-12-22T18:54:52Z,MT Newswires,Greenwich LifeSciences Enters $1 Million Private Placement With Chairman,9dbaabca-3b0d-387a-a8da-9e65ec444f8f
+2026-12-23T20:03:38Z,GLSI,2026-12-22T11:00:00Z,GlobeNewswire,Greenwich LifeSciences Announces $1.0 Million Private Placement with Lock Up,f835ed4f-5183-3a88-88aa-0f886e68e9ef
+2026-12-23T20:03:38Z,GLSI,2026-12-09T13:36:35Z,Stocktwits,Greenwich LifeSciences’ Breast Cancer Vaccine Shows Promise In Patients Without HLA-A*02 – CEO Sees Potential For GP2 Market To Double To $10B,0c01da72-a873-375b-8524-1d7c50c8f7e8
+2026-12-23T20:03:38Z,GLSI,2026-12-09T13:26:49Z,InvestorsHub,Greenwich LifeSciences Reports Preliminary Phase III FLAMINGO-01 Data Showing 98.3% One-Year Invasive Breast Cancer-Free Survival,4b908c96-f785-35e7-bff6-2281269d5611
+2026-12-23T20:03:38Z,GLSI,2026-12-09T11:00:00Z,GlobeNewswire,Greenwich LifeSciences Announces SABCS 2026 Poster Presentation Showing Reduced Recurrence Rate and Well Tolerated Safety for Open Label Arm of FLAMINGO-01,96efb27e-ac1d-3a65-a603-8005cdb93b42
+2026-12-23T20:03:38Z,GLSI,2026-11-17T17:06:51Z,Stocktwits,Greenwich LifeSciences Gears Up For Two Breast Cancer Vaccine Presentations — Retail Says ‘Peptide Vaccine Works’ After SLS Trial Success,b619e272-54e2-386f-bc34-6690c316eab3
+2026-12-23T20:03:38Z,GLSI,2026-11-17T11:00:00Z,GlobeNewswire,Greenwich LifeSciences Announces Acceptance of Abstracts at SABCS 2026,d8495d57-2b2b-3b67-81bd-4378c79f64eb
+2026-12-23T20:03:38Z,GLSI,2026-11-13T14:00:00Z,ACCESS Newswire,"Greenwich LifeSciences Interview to Air Nationally on the RedChip Small Stocks, Big Money(TM) Show on CNBC and Bloomberg TV",893cf04d-344e-3303-a020-9d47b283b11d
+2026-12-23T20:03:38Z,GOVX,2026-12-09T21:05:00Z,TMX Newsfile,GeoVax Gets Approval for Phase 3 Trial of Mpox and Smallpox Vaccine,89feefdb-55b4-3522-9029-79b381ed648d
+2026-12-23T20:03:38Z,GOVX,2026-12-09T19:40:00Z,TMX Newsfile,GeoVax Announces Closing of Upsized $5.92 Million Underwritten Public Offering,454b20c1-f0b4-3fc7-92db-358f8b32f41c
+2026-12-23T20:03:38Z,GOVX,2026-12-09T18:30:00Z,GlobeNewswire,"E.F. Hutton & Co. Serves as Sole Book-Running Manager for GeoVax Labs, Inc.’s Upsized Underwritten Public Offering of Approximately $5.92 Million",56b9184e-5614-3988-966c-287588460f9d
+2026-12-23T20:03:38Z,GOVX,2026-12-07T19:46:36Z,MT Newswires,Top Midday Decliners,1baeb5ce-d894-3e76-b98a-084eb285d882
+2026-12-23T20:03:38Z,GOVX,2026-12-07T12:25:38Z,MT Newswires,Top Premarket Decliners,a9d73ee4-d1a5-35b7-81a9-bc7d2a594507
+2026-12-23T20:03:38Z,GOVX,2026-12-04T20:49:00Z,TMX Newsfile,GeoVax Announces Pricing of Upsized $5.92 Million Underwritten Public Offering,57aeb7b7-a168-316a-99fa-fd2e9e61b244
+2026-12-23T20:03:38Z,GOVX,2026-11-10T03:14:35Z,MarketBeat,What Siga Technologies (SIGA) Said on Its Q3 Earnings Call,40c0793b-7e17-3d1b-97f3-94db288271c2
+2026-12-23T20:03:38Z,GOVX,2026-11-09T13:30:00Z,NewMediaWire,GeoVax Announces 1-for-24 Reverse Stock Split to Regain Compliance With Nasdaq Minimum Bid Requirement,ec6bccb3-5092-3025-abdf-75021cbcd502
+2026-12-23T20:03:38Z,GOVX,2026-10-27T12:30:00Z,NewMediaWire,Update - GeoVax Enters Into $1 Million Revolving Loan Agreement,1344c5a3-a78d-344e-98aa-1a46e2935742
+2026-12-23T20:03:38Z,GOVX,2026-10-26T21:27:56Z,NewMediaWire,GeoVax Enters Into $1 Million Revolving Loan Agreement,c20be340-20a0-3334-972f-861b0033e8a4
+2026-12-23T20:03:38Z,GOVX,2026-10-06T12:37:00Z,NewMediaWire,GeoVax to Highlight Next-Generation MVA Vaccine and Manufacturing Advances at World Vaccine Congress Europe 2026,98a94f76-91c8-389d-8fca-04d890507333
+2026-12-23T20:03:38Z,GOVX,2026-09-29T12:37:00Z,NewMediaWire,GeoVax Highlights Likely Sustained Clade Ib Mpox Transmission in the United States,60f64974-92ff-359d-93cc-e9f70335a085
+2026-12-23T20:03:38Z,GPRO,2026-11-16T21:40:25Z,Associated Press,GoPro: Q3 Earnings Snapshot,420e6f3b-e778-38f3-83db-481e4e8b71ad
+2026-12-23T20:03:38Z,GPRO,2026-11-16T21:05:00Z,PR Newswire,GoPro Announces Third Quarter Results,ebb840a8-b7d8-3fe7-a330-8512dd7896a3
+2026-12-23T20:03:38Z,GPRO,2026-11-11T11:52:30Z,Investing.com,GoPro: A Brand That Ran Out of Runway,a7cbd5a8-ed16-3ed0-917b-9c8fd40e2971
+2026-12-23T20:03:38Z,GPRO,2026-11-11T09:59:35Z,Stocktwits,"S&P 500, Nasdaq Futures Rise Premarket — CRWV, GPRO, SPCX, NVDA, NLST Stocks In Focus",dc5506fd-bc02-322d-a978-05d104221320
+2026-12-23T20:03:38Z,GPRO,2026-11-11T06:04:02Z,Stocktwits,Why Is GPRO Down 7% Overnight?,6d8f0c9e-578f-30ad-85df-8f0044920a13
+2026-12-23T20:03:38Z,GPRO,2026-11-10T21:20:02Z,Zacks,Sonos (SONO) Q4 Earnings and Revenues Surpass Estimates,9ad3b734-db99-3ae0-9f92-d81496dc84a7
+2026-12-23T20:03:38Z,GPRO,2026-11-10T14:00:00Z,PR Newswire,"GoPro Named Official POV Camera Partner of the Freeride World Tour, the World's Biggest Freeride Ski and Snowboard Competition, Through 2028",91790322-cd1c-3e3d-ad21-2e26685ccc7a
+2026-12-23T20:03:38Z,GPRO,2026-11-06T06:14:37Z,MarketBeat,Fox Factory Q3 Earnings Call Highlights,cff7fd72-3dd6-3c22-b5aa-6dd729d1480a
+2026-12-23T20:03:38Z,GPRO,2026-11-05T10:10:26Z,Stocktwits,"US Futures Mixed After Rally On Wednesday — MU, TSLA, AAPL, MSFT, APP, NVDA, IREN In Focus",9103556b-4a86-33a0-9699-046db7cbbd39
+2026-12-23T20:03:38Z,GPRO,2026-11-03T19:05:13Z,Insider Monkey,"Why GoPro, Inc. (GPRO) Became a Costly Bet for One Investor",2648a94b-63d7-38c2-8d4b-fad049144832
+2026-12-23T20:03:38Z,GPRO,2026-11-03T14:00:00Z,PR Newswire,GoPro to Showcase the New MISSION 1 Series Cameras at DEMA Show 2026,40095916-069c-30b7-9a65-605e0004997a
+2026-12-23T20:03:38Z,GPRO,2026-10-22T13:00:00Z,PR Newswire,GoPro Launches Close-Up Filters That Add Cinematic Depth of Field to MISSION 1 and MISSION 1 PRO Cameras,20eb6513-983d-38c1-a3af-e90636ff8a14
+2026-12-23T20:03:38Z,GPRO,2026-10-21T13:04:00Z,PR Newswire,"GoPro Premieres 'The Line Above,' a Six-Part Series Following Matthias Giraud's Ski BASE Descent Above Chamonix",7d36b4f1-59db-3856-b8d4-05162586b7c1
+2026-12-23T20:03:38Z,GPRO,2026-10-19T13:20:00Z,PR Newswire,GoPro Files Preliminary Proxy Statement; Proposed Merger with Starman Optical on Track,e97f91d1-8301-3b9e-8a68-bf1122441c2f
+2026-12-23T20:03:38Z,GPRO,2026-09-29T16:54:00Z,Barrons.com,Forget ‘Market Uncertainty.’ Here’s the Real Issue Behind Oura’s Halted IPO.,522457dd-d95d-391e-9368-5023ad38f3b9
+2026-12-23T20:03:38Z,GRML,2026-12-22T16:15:00Z,GlobeNewswire,"Greenland Mines Applies to Expand Its Skaergaard License Position to 984 km², Adding Planning Options and Potential for a Different Style of Mineralization",706f18e9-14dd-322a-b2b6-b852c21402f3
+2026-12-23T20:03:38Z,GRML,2026-12-18T19:30:00Z,NewMediaWire,Greenland Mines (GRML) Appoints Sedgman as Process Engineering Adviser for Skaergaard Project,e8d39028-44fc-3b64-961d-a391c2dc958b
+2026-12-23T20:03:38Z,GRML,2026-12-17T16:02:00Z,NewMediaWire,Greenland Mines (GRML) Signs Letter of Intent With HS Orka to Evaluate Renewable Energy for Mineral Processing in Iceland,39086933-7d14-33de-9fd4-02af59e7e3aa
+2026-12-23T20:03:38Z,GRML,2026-12-17T14:00:00Z,GlobeNewswire,Greenland Mines Appoints Sedgman as Process Engineering Advisor for the Skaergaard Palladium-Platinum-Gold Project,2a71c0f6-50c5-3ebf-bdf9-8807a47042bd
+2026-12-23T20:03:38Z,GRML,2026-12-15T14:00:00Z,GlobeNewswire,"Greenland Mines Signs Letter of Intent with HS Orka, Iceland’s Largest Privately Held Power Company, to Evaluate Renewable Energy for Processing and Its North Atlantic Critical Metals Corridor",a0615d90-3178-3c15-b33a-ddf2944614d5
+2026-12-23T20:03:38Z,GRML,2026-12-07T20:30:00Z,NewMediaWire,Greenland Mines (GRML) Highlights AnorTech Refractory Cement Development Milestone,affe4049-9401-3501-8e13-ebc681bc324e
+2026-12-23T20:03:38Z,GRML,2026-12-07T14:00:00Z,GlobeNewswire,"Greenland Mines’ Strategic Investment AnorTech Achieves CO₂-Free Refractory Cement Breakthrough Using Greenland Anorthosite, Targeting $37.7 Billion Global Market",50fa8470-ba9b-3186-be28-eb16e9ff7960
+2026-12-23T20:03:38Z,GRML,2026-12-03T20:00:00Z,NewMediaWire,Greenland Mines (GRML) Highlights Strategic Importance of Sarfartoq Amid Widening Rare Earth Supply Deficit,cd17368d-e0e8-3e3f-acd3-668630d6082a
+2026-12-23T20:03:38Z,GRML,2026-12-03T14:00:00Z,GlobeNewswire,Greenland Mines: Widening Rare Earth Supply Deficit and Rising Global Supply Risks Underscore Strategic Importance of Sarfartoq,55165db8-7d49-3b47-a583-bb6e7e499999
+2026-12-23T20:03:38Z,GRML,2026-12-01T20:51:27Z,NewMediaWire,Greenland Mines (GRML) More Than Doubles Sarfartoq Exploration Footprint With New Mineral Exploration License,874e7935-3852-337b-9425-d0502bb4907d
+2026-12-23T20:03:38Z,GRML,2026-11-30T20:00:00Z,NewMediaWire,Greenland Mines (GRML) President to Join Nordic Critical Minerals Panel in Nuuk,103f1a6f-f98b-38a4-96cd-8584a9580e32
+2026-12-23T20:03:38Z,GRML,2026-11-30T14:00:00Z,GlobeNewswire,Greenland Mines More Than Doubles Sarfartoq Rare Earth District Footprint to 454 km² with New Exploration License,4f1c851f-a090-36a7-a0b1-872f917d0781
+2026-12-23T20:03:38Z,GRML,2026-11-27T14:00:00Z,GlobeNewswire,Greenland Mines President Invited to “Building Nordic Value Chains” Panel at Strategic Raw Materials Conference in Nuuk,e1560def-8a27-3a13-bbcc-9f21fc810257
+2026-12-23T20:03:38Z,GRML,2026-11-23T20:00:00Z,NewMediaWire,Greenland Mines (GRML) to Present Mining Industry Perspective at EU Space Programme Consultation Nov. 26-27,30660ba0-2755-3138-986b-5be291d305bd
+2026-12-23T20:03:38Z,GRML,2026-11-23T14:00:00Z,GlobeNewswire,Greenland Mines President to Represent Raw Materials Users at EUSPA Consultation on the Future of EU Space Services,f44a9336-75f9-3884-b837-0da4df4ab779
+2026-12-23T20:03:38Z,GRML,2026-11-20T20:30:00Z,NewMediaWire,Greenland Mines (GRML) Welcomes Unanimous Danish Parliamentary Approval of Arctic Security Agreement,ea8bd16e-e313-3928-8d4f-2d76fc3e22d7
+2026-12-23T20:03:38Z,GRML,2026-11-20T14:00:00Z,GlobeNewswire,Greenland Mines Applauds Danish Parliament’s Unanimous Approval of Landmark U.S.-Denmark-Greenland Security Agreement,e0ded049-dc28-3a51-8fac-00758e9bc420
+2026-12-23T20:03:38Z,GRML,2026-11-09T19:18:00Z,MT Newswires,AnorTech Closes Final Share Exchange With Greenland Mines,dea33b49-1d5e-3f8a-92f9-32fa69340567
+2026-12-23T20:03:38Z,GRML,2026-11-09T14:00:00Z,GlobeNewswire,AnorTech Closes Final C$7.55 Million Share Exchange; Nasdaq-Listed Greenland Mines Now Holds 19.9%,5b68c7fc-9db4-3577-ab57-5d46db5c3c72
+2026-12-23T20:03:38Z,GRML,2026-11-09T12:30:00Z,GlobeNewswire,Greenland Mines Ltd Provides Early Warning Disclosure Regarding AnorTech Inc.,697a51b3-4c35-37f6-873c-81b040b57420
+2026-12-23T20:03:38Z,HIHO,2026-12-23T15:30:18Z,Associated Press,BC-Most Active Stocks,551adb01-cd28-3562-9180-08b574b51b33
+2026-12-23T20:03:38Z,HIHO,2026-12-23T12:00:00Z,PR Newswire,Highway Holdings Projects Adding US$8.5 Million in Annual Revenue from German Acquisition,db1d2d62-33e5-3e86-9ef9-7d888b401338
+2026-12-23T20:03:38Z,HIHO,2026-12-04T12:08:00Z,PR Newswire,Highway Holdings Receives Bid Price Compliance Letter from Nasdaq,a37d6a1a-cd3d-31a8-be81-46b3ab161fe9
+2026-12-23T20:03:38Z,HIHO,2026-11-18T15:36:46Z,InvestorsHub,Highway Holdings Reports 107% Second-Quarter Revenue Growth to $2.44 Million and Returns to Operating Profit,8cba7b52-107e-392a-929a-63ab648aa0ce
+2026-12-23T20:03:38Z,HIHO,2026-11-18T15:30:23Z,Associated Press,BC-Most Active Stocks,2995d1b8-31f5-3797-974b-fe1bd7df0074
+2026-12-23T20:03:38Z,HIHO,2026-11-18T11:00:00Z,PR Newswire,HIGHWAY HOLDINGS RETURNS TO STRONG REVENUE GROWTH AND OPERATING PROFITABILITY IN SECOND QUARTER FISCAL YEAR 2027,28feb6b4-d078-3d95-80e2-8f003c4948a6
+2026-12-23T20:03:38Z,HIHO,2026-11-16T15:30:19Z,Associated Press,BC-Most Active Stocks,d6078fee-bdc5-3404-beed-bccad34497ec
+2026-12-23T20:03:38Z,HIHO,2026-11-16T12:00:00Z,PR Newswire,HIGHWAY HOLDINGS DECLARES US$0.43228 CASH PER SHARE SPECIAL DIVIDEND,866e8907-d14e-32ef-b18a-77ae2e6f23d0
+2026-12-23T20:03:38Z,HIHO,2026-11-05T12:00:00Z,PR Newswire,Highway Holdings Limited Announces Closing of $7.0 Million Strategic Investment by David Lazar and Planned Spin-Off of Its Legacy Business to Existing Shareholders,081e64ee-3e16-3f1f-a8cd-c6ec6afdf1bf
+2026-12-23T20:03:38Z,HTCR,2026-12-23T17:54:44Z,MT Newswires,Top Midday Gainers,d6d4f045-64e1-3ec1-9979-8d85e8e846de
+2026-12-23T20:03:38Z,HTCR,2026-12-23T15:30:18Z,Associated Press,BC-Most Active Stocks,551adb01-cd28-3562-9180-08b574b51b33
+2026-12-23T20:03:38Z,HTCR,2026-12-23T12:11:11Z,MT Newswires,Top Premarket Gainers,5a6f92ec-4789-34ce-89e6-207cd818a010
+2026-12-23T20:03:38Z,HTCR,2026-12-22T21:43:14Z,MT Newswires,HeartCore Enterprises Signs US Distribution Deal With Japan's Cipher Core,aed0ea0c-d071-3c41-adbb-a4389c04140a
+2026-12-23T20:03:38Z,HTCR,2026-12-22T21:05:00Z,GlobeNewswire,HeartCore Enters into a Distribution Agreement with Cipher Core to Bring “Complete Cipher” Encryption Technology to the U.S. Market,055b6ea3-dbf3-306a-a31a-297ff8a0112e
+2026-12-23T20:03:38Z,HTCR,2026-11-16T13:30:00Z,GlobeNewswire,HeartCore Reports Third Quarter 2026 Financial Results,49886fbd-02da-39c4-915b-79bf1b78d5c5
+2026-12-23T20:03:38Z,HTCR,2026-11-12T13:30:00Z,GlobeNewswire,HeartCore Partners with ONE AI to Bring Physical AI to Existing Industrial Robots in Japan,e7ea9695-6303-3e04-912d-0a404b43212f
+2026-12-23T20:03:38Z,JDZG,2026-12-08T21:15:00Z,GlobeNewswire,JIADE LIMITED Announces 1-for-20 Share Consolidation,f1b9364c-07c6-3f96-8178-aa680a38f3aa
+2026-12-23T20:03:38Z,JDZG,2026-11-10T22:30:00Z,GlobeNewswire,"Univest Securities, LLC Announces Closing of $1.2 Million Registered Direct Offering for its Client JIADE LIMITED (NASDAQ: JDZG)",86e933a4-e870-30f5-92c4-be2b967ce2f6
+2026-12-23T20:03:38Z,JDZG,2026-11-09T18:53:00Z,GlobeNewswire,JIADE LIMITED Announces Pricing of $1.2 Million Registered Direct Offering,73ae9317-bd1b-308e-a6a8-aeced1027789
+2026-12-23T20:03:38Z,JDZG,2026-11-09T15:30:21Z,Associated Press,BC-Most Active Stocks,c0897dfe-5a7d-319b-a640-3ab739bb3ecf
+2026-12-23T20:03:38Z,JDZG,2026-11-05T15:34:22Z,Associated Press,BC-Most Active Stocks,c0915414-eb80-37fe-9bd0-faa3933b1f5c
+2026-12-23T20:03:38Z,JUNS,2026-12-21T13:00:12Z,CanadianMarkets.news,"PharmAla Biotech (CSE: MDMA) Achieves First Profitable Year, Expands Global Rights to ALA-002, and Secures Japanese Patent",efb9bb3d-288f-3de2-836f-b3fa8cebe73e
+2026-12-23T20:03:38Z,JUNS,2026-12-21T12:25:50Z,MT Newswires,Top Premarket Decliners,4891e66a-6619-3b64-a8ba-314c9aeed63f
+2026-12-23T20:03:38Z,JUNS,2026-12-18T22:28:35Z,CanadianMarkets.news,PharmAla Biotech Reclaims U.S. Rights to ALA-002 Following Jupiter Neurosciences Merger (CSE:MDMA),c16a007b-9860-3efc-97e0-0f58a9bdf926
+2026-12-23T20:03:38Z,JUNS,2026-12-18T22:28:00Z,GlobeNewswire,PharmAla Announces Termination of License Agreement with Jupiter Neurosciences and Return of U.S. Rights to ALA-002,51b5c6fd-0744-3a01-a1d8-43ce0357794d
+2026-12-23T20:03:38Z,JUNS,2026-12-18T18:40:05Z,MT Newswires,Sector Update: Healthcare Stocks Mixed in Afternoon Trading,10924ef1-82cd-33b4-8580-9d0312d6e52f
+2026-12-23T20:03:38Z,JUNS,2026-12-18T18:12:32Z,MT Newswires,Top Midday Gainers,bc49994d-6ba3-3060-ab51-7659abc3d814
+2026-12-23T20:03:38Z,JUNS,2026-12-18T15:30:18Z,Associated Press,BC-Most Active Stocks,52ce8aa1-47f1-3440-b55b-357efa0d984f
+2026-12-23T20:03:38Z,JUNS,2026-12-18T15:11:03Z,InvestorsHub,Jupiter Neurosciences Completes Vibes Therapeutics Acquisition and Announces $80 Million Private Placement,7676b04b-fd0e-3e12-9bf5-22f168c1155f
+2026-12-23T20:03:38Z,JUNS,2026-12-18T13:00:00Z,GlobeNewswire,Jupiter Neurosciences Announces Acquisition of Vibes Therapeutics and Concurrent Oversubscribed $80 Million Private Placement to Advance VBX-101 in Multiple High-Value Autoimmune Conditions,278819f7-3718-3469-8a2e-d3cb5e1d3aa7
+2026-12-23T20:03:38Z,JUNS,2026-10-06T19:51:38Z,MT Newswires,Sector Update: Healthcare Stocks Mixed Late Afternoon,4f7b7be3-b58d-31cb-bdd4-38cba55cae97
+2026-12-23T20:03:38Z,JUNS,2026-10-06T17:46:34Z,MT Newswires,Sector Update: Healthcare Stocks Mixed Tuesday Afternoon,71313e12-a683-3d65-a38c-70ea77262765
+2026-12-23T20:03:38Z,JUNS,2026-10-06T15:55:18Z,MT Newswires,Jupiter Neurosciences Explores Strategic Options,0513c2cb-8597-3b71-83f4-a945eb509754
+2026-12-23T20:03:38Z,JUNS,2026-10-06T15:15:00Z,GlobeNewswire,Jupiter Neurosciences Announces First Patient Dosed in Phase 2a RESET Trial in Parkinson’s Disease and Exploration of Strategic Options to Maximize Shareholder Value,fbfc7c20-9744-342e-9dc7-cfc750d6078a
+2026-12-23T20:03:38Z,LFMD,2026-12-21T13:05:00Z,GlobeNewswire,LifeMD Declares Quarterly Dividend on Series A Cumulative Perpetual Preferred Stock,5b3ab08c-fd8d-3647-9a0e-e745c13baa1d
+2026-12-23T20:03:38Z,LFMD,2026-12-18T22:26:05Z,Investing.com,LifeMD stock rises after adding Novo’s Glemway to its platform,df6fcd63-7b44-3956-9973-2f462602a7dd
+2026-12-23T20:03:38Z,LFMD,2026-12-18T21:39:09Z,MT Newswires,LifeMD Partners With Novo Nordisk to Offer Glemway Obesity Treatment,ab468341-652e-33a8-9c8c-13b7d4eab29a
+2026-12-23T20:03:38Z,LFMD,2026-12-18T21:18:00Z,GlobeNewswire,LifeMD Expands Collaboration with Novo to Offer Newly Approved Glemway®,588a2531-ef98-33e4-8e0c-5076759c90a8
+2026-12-23T20:03:38Z,LFMD,2026-11-20T02:11:51Z,Simply Wall St.,LifeMD (LFMD) Stock Sees Fair Value Cut As Analysts Weigh Guidance And Execution Risks,a04138ad-4a1d-3386-af45-376c8413b420
+2026-12-23T20:03:38Z,LFMD,2026-11-15T03:06:04Z,Motley Fool,LifeMD: 3 Key Takeaways for Long-Term Investors,e3a65139-0498-3101-82d5-43ebe36e690e
+2026-12-23T20:03:38Z,LFMD,2026-11-13T15:29:04Z,Motley Fool,LifeMD (LFMD) Q3 2026 Earnings Call Transcript,a16bc288-ff04-3007-bf04-046b3237966f
+2026-12-23T20:03:38Z,LFMD,2026-11-13T13:30:00Z,Moby,"LifeMD, Inc. Q3 2026 Earnings Call Summary",f0b30f3c-ed8c-30e0-8e3f-109fb9a470cb
+2026-12-23T20:03:38Z,LFMD,2026-11-13T11:52:24Z,MT Newswires,"Mizuho Adjusts Price Target on LifeMD to $6 From $7, Maintains Outperform Rating",b7a41827-7b31-3ef3-bedc-1a069f8e89c9
+2026-12-23T20:03:38Z,LFMD,2026-11-13T05:04:54Z,GuruFocus.com,LifeMD Inc (LFMD) (Q3 2026) Earnings Call Highlights: Revenue Misses Guidance as Branded GLP-1 ...,e7de99ed-1dc9-30e7-a962-480550fc42ca
+2026-12-23T20:03:38Z,LFMD,2026-11-12T23:14:27Z,MarketBeat,What LifeMD (LFMD) Said on Its Q3 Earnings Call,558cd4c2-e703-36da-92ce-6d961fc23801
+2026-12-23T20:03:38Z,LFMD,2026-11-12T22:05:04Z,Zacks,"LifeMD, Inc. (LFMD) Reports Q3 Loss, Misses Revenue Estimates",1dbfd9be-e3e5-3cca-8fa6-7bf0523bc8b9
+2026-12-23T20:03:38Z,LFMD,2026-11-12T21:55:14Z,MT Newswires,"LifeMD Q3 Net Loss Widens, Revenue Falls",d259c6e9-d487-355f-bfcb-17af60de946d
+2026-12-23T20:03:38Z,LFMD,2026-11-12T21:05:00Z,GlobeNewswire,LifeMD Reports Third Quarter 2026 Results,322cae83-e371-3ccb-9fc5-ac9d69a6c095
+2026-12-23T20:03:38Z,LFMD,2026-11-09T15:10:15Z,Simply Wall St.,Eli Lilly (LLY) Opens Digital Access To Obesity Drugs Across The US,cecbaa7e-27a4-30ef-a088-31cf78e6367e
+2026-12-23T20:03:38Z,LFMD,2026-11-07T00:25:00Z,GlobeNewswire,"LifeMD Reschedules Third Quarter 2026 Earnings Release and Conference Call to November 12, 2026",b71785a7-c992-3914-a8bf-8e2d6c946d89
+2026-12-23T20:03:38Z,LFMD,2026-11-06T12:30:47Z,GuruFocus.com,Earnings To Watch: LifeMD Inc (LFMD) Q3 2026 -- GF Value Sees 195% Upside,3f085801-0a3c-3d56-80f6-8b3a619ef95a
+2026-12-23T20:03:38Z,LFMD,2026-11-05T21:45:12Z,Zacks,"Omada Health, Inc. (OMDA) Q3 Earnings and Revenues Beat Estimates",8c67cfd4-eba0-3448-b182-98771404e484
+2026-12-23T20:03:38Z,LFMD,2026-11-05T18:28:52Z,MT Newswires,Sector Update: Healthcare Stocks Retreat in Afternoon Trading,7c535d53-9ec4-37b9-a2a6-87e6b6ea2798
+2026-12-23T20:03:38Z,LFMD,2026-11-05T15:41:18Z,MT Newswires,LifeMD to Directly Ship Eli Lilly's Self-Pay GLP-1 Medicines Across the US,0be6c257-8d0e-3548-9851-e73b5e065ced
+2026-12-23T20:03:38Z,LGHL,2026-12-21T14:15:00Z,PR Newswire,Lion Group Notes Results of Special General Meeting of Skyfame Realty (Holdings) Limited (Provisional Liquidators Appointed) (For Restructuring Purposes),d88b94e2-b10d-3db6-8d6b-e1a1ab6d878d
+2026-12-23T20:03:38Z,LGHL,2026-09-30T19:09:39Z,24/7 Wall St.,Lion Group Sells Solana to Invest in Hyperliquid: A Smart Move or a Risky One?,18d4368b-fd7b-32a4-aab0-cea3ad97009d
+2026-12-23T20:03:38Z,LGHL,2026-09-30T18:42:51Z,MT Newswires,Top Midday Decliners,306f813d-f2d0-3687-9d10-64e5caebf670
+2026-12-23T20:03:38Z,LGO,2026-12-21T22:22:46Z,MT Newswires,Largo Physical Vanadium Appoints Alonso Checa as Co-CEO,1fc4ee2c-bfdd-38fe-a700-d9f3b821dc20
+2026-12-23T20:03:38Z,LGO,2026-12-21T22:00:05Z,CanadianMarkets.news,Largo Physical Vanadium Corp. (TSX.V:VAND) Appoints Alonso Checa Gomez-Sanchez as Co-Chief Executive Officer,6aa57388-f7b6-302a-9bf5-2803abea0147
+2026-12-23T20:03:38Z,LGO,2026-12-21T22:00:00Z,ACCESS Newswire,Largo Physical Vanadium Appoints Alonso Checa Gomez Sanchez as Co-CEO,74c59841-ebc1-371c-9446-7f0425bc09f2
+2026-12-23T20:03:38Z,LGO,2026-11-17T00:33:00Z,TMX Newsfile,"Largo Reports Q3 2026 Financial Results Start to Reflect Diversification into Copper, Gold and Platinum Group Metals as By-Product of Its Core Vanadium Business and $3.5 Million in Operating Cash Flow",e48b3589-377d-3e04-9e7c-1d8121666a33
+2026-12-23T20:03:38Z,LGO,2026-10-31T14:13:46Z,Investing.com,"Russia extends diesel export ban through January, allows limited shipments",c3cfba7b-5626-3f77-a555-740527f40f49
+2026-12-23T20:03:38Z,LGO,2026-10-30T14:16:37Z,InvestorsHub,"Largo Begins Copper, Gold and PGM Production in Q3 2026, Revises Vanadium Guidance",a9d5cfd3-0c07-3a69-82fd-cde4d7988428
+2026-12-23T20:03:38Z,LGO,2026-10-30T10:51:00Z,TMX Newsfile,"Largo Reports Q3 2026 Production and Sales Results Reflecting Vanadium Diversification with First Production of Copper, Gold and Platinum Group Metals; Advances Commercial Bank Debt Restructuring",df6eb25e-15a1-3e4a-b45c-35f0a20b8fa1
+2026-12-23T20:03:38Z,LGO,2026-10-08T10:38:00Z,TMX Newsfile,Largo Receives Environmental Permit for GAN Open Pit Vanadium-Copper-Gold-PGM Mine Development,d8dd033e-331b-3044-8382-62752dfb4e5d
+2026-12-23T20:03:38Z,LGO,2026-10-02T23:53:00Z,GlobeNewswire,ARCF IV Participates in US$5.7 million Registered Direct Offering,77dc9ec4-4236-3452-816b-41a3619db179
+2026-12-23T20:03:38Z,LGO,2026-09-29T21:01:00Z,TMX Newsfile,Largo Announces Closing of US$5.7 Million Registered Direct Offering,21cd0da5-3247-3f8a-8ccb-e0f34e7865d0
+2026-12-23T20:03:38Z,LGO,2026-09-25T12:00:00Z,CNW Group,LARGO ANNOUNCES PRICING OF US$5.7 MILLION REGISTERED DIRECT OFFERING,ca02b554-9f45-30bd-b3d1-8298115bd4b6
+2026-12-23T20:03:38Z,LONA,2026-12-23T13:00:00Z,GlobeNewswire,LeonaBio Announces Financing of over $80 Million Backed by Leading Life Sciences Investors and Appoints Dawn Carter Bir as Chief Executive Officer,b3a3858d-af59-3500-8839-36b0ef93bcdd
+2026-12-23T20:03:38Z,LONA,2026-11-16T21:05:00Z,GlobeNewswire,LeonaBio Reports Third Quarter 2026 Financial Results and Provides Business Update,57ec898f-1b3b-325d-adde-218afe6fca5a
+2026-12-23T20:03:38Z,LONA,2026-10-29T07:35:17Z,MT Newswires,"LeonaBio Insider Bought Shares Worth $9,919,161,281, According to a Recent SEC Filing",99a8893e-b993-3906-ae4c-e292b56e0a54
+2026-12-23T20:03:38Z,LX,2026-12-23T15:41:26Z,MT Newswires,Asian Equities Traded in the US as American Depositary Receipts Softer in Wednesday Trading,c2b5313d-af4e-3231-9b32-50476c81347d
+2026-12-23T20:03:38Z,LX,2026-12-21T15:46:19Z,MT Newswires,Asian Equities Traded in the US as American Depositary Receipts Advance in Monday Trading,e583d57d-0d01-3095-b791-edc81d0add15
+2026-12-23T20:03:38Z,LX,2026-12-16T16:06:39Z,MT Newswires,Asian Equities Traded in the US as American Depositary Receipts Decline in Wednesday Trading,0c205532-300e-3fa6-94f2-729458d4da3c
+2026-12-23T20:03:38Z,LX,2026-12-11T15:39:27Z,MT Newswires,Asian Equities Traded in the US as American Depositary Receipts Rise in Friday Trading,80c43a74-fb14-307d-ab3e-c4172764205d
+2026-12-23T20:03:38Z,LX,2026-12-07T15:40:38Z,MT Newswires,Asian Equities Traded in the US as American Depositary Receipts Decline in Monday Trading,8f0012ec-d0d4-344e-a187-db297e439b63
+2026-12-23T20:03:38Z,LX,2026-12-06T17:51:25Z,Motley Fool,LexinFintech: 3 Key Takeaways for Long-Term Investors,2ac183f1-2a6d-3ba9-b725-324269f82305
+2026-12-23T20:03:38Z,LX,2026-12-04T15:47:44Z,MT Newswires,Asian Equities Traded in the US as American Depositary Receipts Fall in Friday Trading,cdf80368-9e37-3b09-90ab-bbea0eb7d4c2
+2026-12-23T20:03:38Z,LX,2026-12-04T14:28:12Z,Motley Fool,LexinFintech (LX) Q3 2026 Earnings Call Transcript,d2c01e13-97b6-3088-a09b-aed0c8589935
+2026-12-23T20:03:38Z,LX,2026-12-04T08:13:45Z,Simply Wall St.,Tuya And 2 Other Top Penny Stocks,dcac1c08-dd81-3209-bed3-4e803bc1d9ce
+2026-12-23T20:03:38Z,LX,2026-12-04T05:12:29Z,MarketBeat,LexinFintech Q3 Earnings Call Highlights,4027c304-1778-33e1-9529-1c796c064f7b
+2026-12-23T20:03:38Z,LX,2026-12-04T03:20:25Z,GuruFocus.com,LexinFintech Holdings Ltd (LX) (Q3 2026) Earnings Call Highlights: Strategic Transformation ...,c73f6704-0803-3f60-8d17-4e466e88352a
+2026-12-23T20:03:38Z,LX,2026-12-03T22:05:58Z,Associated Press,Lexinfintech: Q3 Earnings Snapshot,d71df8f7-6e87-3e48-ba15-e84cb19ec339
+2026-12-23T20:03:38Z,LX,2026-12-03T22:00:00Z,GlobeNewswire,LexinFintech Holdings Ltd. Reports Third Quarter 2026 Unaudited Financial Results,9f531f20-1117-3f85-9f33-4c3a000a9b53
+2026-12-23T20:03:38Z,LX,2026-11-30T15:40:45Z,MT Newswires,Asian Equities Traded in the US as American Depositary Receipts Rise in Monday Trading,b2569545-50d9-30f6-bf67-fad3842f9e04
+2026-12-23T20:03:38Z,LX,2026-11-25T10:00:00Z,GlobeNewswire,"LexinFintech Holdings Ltd. to Report Third Quarter 2026 Unaudited Financial Results on December 4, 2026 (Beijing time)",6301763f-a2d4-3094-92a4-1c5706aa538a
+2026-12-23T20:03:38Z,LX,2026-11-03T15:49:53Z,MT Newswires,Asian Equities Traded in the US as American Depositary Receipts Higher in Tuesday Trading,284d3861-f6a3-3103-892f-92a1e24d07fb
+2026-12-23T20:03:38Z,LX,2026-10-23T14:40:37Z,MT Newswires,Asian Equities Traded in the US as American Depositary Receipts Decline in Friday Trading,6f0a581f-40fc-3f72-82b2-38b64c2ed8e8
+2026-12-23T20:03:38Z,LX,2026-10-16T20:30:00Z,GlobeNewswire,LexinFintech Holdings Ltd. Announces Receipt of Nasdaq Notification Regarding Minimum Bid Price,8ebee897-58df-3d31-a58d-38f900f7cecb
+2026-12-23T20:03:38Z,LX,2026-10-12T14:40:33Z,MT Newswires,Asian Equities Traded in the US as American Depositary Receipts Start Week Lower,6ff60c8a-00df-3078-8bf9-741ab9164ec1
+2026-12-23T20:03:38Z,MDXG,2026-12-22T23:01:22Z,MT Newswires,"MiMedx Must Give up Hydrelix Distribution Rights to Acquire Sanara, FTC says",546eadaa-a0e4-3f5f-bed4-82a9151abf6e
+2026-12-23T20:03:38Z,MDXG,2026-12-22T23:00:00Z,GlobeNewswire,MIMEDX and Sanara MedTech Announce Termination of FTC Waiting Period in Connection with MIMEDX’s Proposed Acquisition of Sanara MedTech,82f2c7b8-5b50-365e-acaf-6ebb122fa211
+2026-12-23T20:03:38Z,MDXG,2026-12-22T13:00:00Z,GlobeNewswire,MIMEDX Announces FDA 510(k) Clearance for AXIOFILL® NXT,ddb5c836-e997-324b-94ab-59ca4645c25e
+2026-12-23T20:03:38Z,MDXG,2026-11-23T20:20:04Z,Motley Fool,MiMedx: 3 Key Takeaways for Long-Term Investors,24fb290a-fd70-30ed-93ab-3bc069d7bcec
+2026-12-23T20:03:38Z,MDXG,2026-11-23T14:18:12Z,MT Newswires,MiMedx Says FDA Clears Heliogen Antimicrobial Sheet for Wound Management,c1159625-e3ee-3aa8-a85e-fff6c3dcc95f
+2026-12-23T20:03:38Z,MDXG,2026-11-23T13:00:00Z,GlobeNewswire,MIMEDX Announces FDA 510(k) Clearance for HELIOGEN® AMS,aa3b384d-c93a-3b3a-bc8f-0c50cda8c24e
+2026-12-23T20:03:38Z,MDXG,2026-11-16T04:12:03Z,MarketBeat,MiMedx Group Bets on Surgery Growth and Sanara Deal as Wound Care Struggles,d57f6676-0097-30c1-a49a-667f5583253c
+2026-12-23T20:03:38Z,MDXG,2026-11-06T13:00:00Z,GlobeNewswire,MIMEDX to Participate in Upcoming Investor Conferences,c4213ab7-e6a6-3553-ad3a-c1428167f1a2
+2026-12-23T20:03:38Z,MDXG,2026-10-30T20:13:54Z,Simply Wall St.,MiMedx (MDXG) Stock Slips As Q3 Earnings Leave Profit Questions,60151e45-2852-395d-86ac-005eb838fac1
+2026-12-23T20:03:38Z,MDXG,2026-10-29T12:30:00Z,Moby,"MiMedx Group, Inc. Q3 2026 Earnings Call Summary",c9592fa2-9172-3fbf-bfde-156d45a5c262
+2026-12-23T20:03:38Z,MDXG,2026-10-29T05:09:57Z,GuruFocus.com,MiMedx Group Inc (MDXG) (Q3 2026) Earnings Call Highlights: Revenue Jumps 36% as Neurosurgery ...,6f3f2ac2-8fb4-34ad-84dd-62d2d35a7e47
+2026-12-23T20:03:38Z,MDXG,2026-10-29T04:43:32Z,Motley Fool,MiMedx (MDXG) Q3 2026 Earnings Call Transcript,733685f6-f606-3d57-a3c0-a988f0f2029a
+2026-12-23T20:03:38Z,MDXG,2026-10-29T03:04:21Z,MarketBeat,What MiMedx Group (MDXG) Said on Its Q3 Earnings Call,c0c715e6-69b6-3c9f-b1b8-f0ee823ec5b5
+2026-12-23T20:03:38Z,MDXG,2026-10-28T20:56:25Z,Associated Press,MiMedx: Q3 Earnings Snapshot,009c08f0-a434-359b-a03c-64aa55e20e8a
+2026-12-23T20:03:38Z,MDXG,2026-10-28T20:03:00Z,GlobeNewswire,MIMEDX Announces Third Quarter 2026 Operating & Financial Results,fdd0cc5c-1f42-365e-b485-df4286ad7317
+2026-12-23T20:03:38Z,MDXG,2026-10-28T20:01:00Z,GlobeNewswire,MIMEDX Announces $25 Million Patent License Agreement,a7326bb8-86d1-3db2-ae25-246111711e2b
+2026-12-23T20:03:38Z,MDXG,2026-10-16T17:00:12Z,Stocktwits,MiMedx-Sanara Merger Faces Fresh Regulatory Obstacle – SMTI Stock Falls Below This Key Support Level For The First Time In 4 Months,1c6ee41e-33ba-334b-93b1-841dd2e46988
+2026-12-23T20:03:38Z,MDXG,2026-10-14T20:01:00Z,GlobeNewswire,"MIMEDX to Host Third Quarter 2026 Operating and Financial Results Conference Call on October 28, 2026",64998246-66eb-373a-a8f7-3a2404e7fedf
+2026-12-23T20:03:38Z,MP,2026-12-23T18:44:23Z,Reuters,US rare earth miners rally after Reuters report on China export curbs,e0981198-61a4-3238-a68b-cf315e24fccf
+2026-12-23T20:03:38Z,MP,2026-12-23T18:09:34Z,Simply Wall St.,MP Materials (MP) Shares Jump On China Rare Earth Export Risk,f40f77fc-f98d-3b5f-b04a-39aab33d0d08
+2026-12-23T20:03:38Z,MP,2026-12-23T16:48:03Z,GuruFocus.com,Rare Earth Stocks Jump as China Threatens New Export Controls in AI Chip Battle,5ec57383-1bd2-378f-aa43-d9e8f850df8c
+2026-12-23T20:03:38Z,MP,2026-12-23T16:33:00Z,Proactive,Rare earth stocks rally as China weighs export ban in retaliation for chip curbs,6b626a84-4170-3643-9021-19f87b877d1a
+2026-12-23T20:03:38Z,MP,2026-12-23T16:27:09Z,24/7 Wall St.,United States Antimony Stock Is Up 60% in 4 Sessions. China Could Decide What Happens Next,5e5066b6-87bd-3c00-9183-6e4d3d2d76cc
+2026-12-23T20:03:38Z,MP,2026-12-23T16:21:42Z,TIKR,"MP Materials Soars 33% in a Week as China Says U.S. Is “Hurting Itself.” Take Profits, or Buy More?",4d0efca4-1b1d-3c18-86e7-401f2d5eb785
+2026-12-23T20:03:38Z,MP,2026-12-23T16:00:06Z,Trefis,One Reason To Buy MP Materials Stock Now,d061a46f-fe20-3d16-9c75-b3aefd4e37d4
+2026-12-23T20:03:38Z,MP,2026-12-23T15:29:24Z,Yahoo Finance,Rare earth stocks jump on prospects of US-China trade tension flare-up,369151a4-4116-4482-9065-2fe96c4924aa
+2026-12-23T20:03:38Z,MP,2026-12-23T15:11:08Z,TIKR,MP Materials Climbs 6% as China Weighs Rare Earth Ban: Gavin Baker Calls DUV Curbs “Ill-Conceived”,c84cd798-c0c1-38f7-98ed-4af9e1ad90ed
+2026-12-23T20:03:38Z,MP,2026-12-23T14:06:17Z,24/7 Wall St.,"A 65-Year-Old Who Bought 1,000 MP Materials Shares at $20 Just Watched a Possible Chinese Rare-Earth Ban Send It Up 6%. Here’s How Much His Gain Has Grown",7195a87a-27e2-3fd5-835f-4447befa000a
+2026-12-23T20:03:38Z,MP,2026-12-23T13:57:10Z,Investing.com,Rare earth stocks rally on China curb fears. Which setups stand out?,3effb178-4850-3210-a494-06738fdb9a9d
+2026-12-23T20:03:38Z,MP,2026-12-23T12:28:44Z,GuruFocus.com,MP Materials Stock Soars as China Rare Earth Risk Returns,57f9e2ca-828f-38ef-8f53-330e672e4c02
+2026-12-23T20:03:38Z,MP,2026-12-23T12:16:00Z,Proactive,"MARKETS LIVE: Wall Street shrugs off stubborn inflation, FTSE finishes strongly",0674bcac-d689-30df-9e46-d315fe242536
+2026-12-23T20:03:38Z,MP,2026-12-23T12:14:53Z,Benzinga,Why Is MP Materials Stock Trading Higher on Wednesday?,d4fb5ab8-7a65-31a5-97c5-405982bb7507
+2026-12-23T20:03:38Z,MP,2026-12-23T11:28:16Z,Stocktwits,"MP, USAR, CRML  Rise As China Reportedly Weighs Broader Rare-Earth Curbs Over US Chip Bill, Including Possible Outright Ban",ad0bc2ab-9e4a-3386-b880-c2af30dd97d5
+2026-12-23T20:03:38Z,MP,2026-12-23T09:25:12Z,Investing.com,China weighs rare earth export ban in retaliation for U.S. chip bill - report,cab2c8fd-3beb-3782-bdd4-ac64003c8e4d
+2026-12-23T20:03:38Z,MP,2026-12-23T08:08:05Z,Simply Wall St.,MP Materials Stock And Other Rare Earth Shares In Focus As China Supply Risks Return,5287bc8a-583b-39aa-8646-b425104da329
+2026-12-23T20:03:38Z,MP,2026-12-23T05:35:21Z,Investing.com,Rare earth stocks rally on U.S. chip curbs as China retaliation fears grow,58d7bfcb-8a21-3749-9f37-e9a04b0df254
+2026-12-23T20:03:38Z,MP,2026-12-22T18:24:03Z,Motley Fool,"Stock Market Midday, Dec. 22: Nvidia Drops 4%, Marvell Plunges 9% as New China Chip Restrictions Rattle Wall Street",cac3ae54-e7f7-355e-9422-cd650cbb0c69
+2026-12-23T20:03:38Z,MP,2026-12-22T17:08:12Z,Simply Wall St.,MP Materials (MP) Stock Looks Above Fair Value Following Its 78% Run,f953fc92-292c-3056-a3a6-b5e7d6683452
+2026-12-23T20:03:38Z,NB,2026-12-20T04:11:43Z,Simply Wall St.,NioCorp Developments (NB) Stock Sees Fair Value Cut As Analysts Turn More Cautious,43308abc-b917-33b0-aab7-f1b42a902ead
+2026-12-23T20:03:38Z,NB,2026-12-17T12:00:00Z,ACCESS Newswire,Congress Passes Legislation to Reauthorize the U.S. Export-Import Bank Through 2031,680c3797-d49b-3f9b-ade7-fd0a4b2d1ae7
+2026-12-23T20:03:38Z,NB,2026-12-15T15:19:00Z,Zacks,3 Rare Earth Stocks for 2027 as Supply Security Stays in Sharp Focus,cb440246-2fe9-380b-81a9-b9107b515834
+2026-12-23T20:03:38Z,NB,2026-12-11T04:27:24Z,Simply Wall St.,Critical Metals And 2 Other Rare Earth Stocks To Watch,a839d27e-6374-3b3d-a816-fb98545e2b50
+2026-12-23T20:03:38Z,NB,2026-12-06T03:15:25Z,Simply Wall St.,NioCorp Developments (NB) Stock Fair Value Rises As Analysts Weigh EXIM And Offtake Support,713983c0-e9e6-30d4-acab-dff62303146f
+2026-12-23T20:03:38Z,NB,2026-12-05T18:19:44Z,Insider Monkey,8 Rare Earth Stocks To Buy for 2027 According to Hedge Funds,e68c5159-bb2a-3011-a460-9cf956234706
+2026-12-23T20:03:38Z,NB,2026-12-04T03:14:21Z,Simply Wall St.,3 Rare Earth Stocks With Revenue Growth Up To 62%,e7055c31-29e7-3ee1-bda7-cfab5e894b52
+2026-12-23T20:03:38Z,NB,2026-12-02T14:39:00Z,GlobeNewswire,"Global Scandium Market Forecast to Reach US$958.4 Million by 2032 as Aerospace and Clean Energy Demand Accelerates - Rio Tinto, NioCorp Developments, Scandium Canada and Anhui Fitech Battle for Share",4ed91594-b00f-3a40-9953-87b847362ff3
+2026-12-23T20:03:38Z,NB,2026-12-01T15:32:19Z,InvestorsHub,NioCorp Announces Four Executive Appointments as Elk Creek Critical Minerals Project Advances Towards Construction,b3ca743b-98ae-347a-8f68-2d9bc2a2cf78
+2026-12-23T20:03:38Z,NB,2026-11-30T21:00:00Z,ACCESS Newswire,NioCorp Strengthens Executive Team in Preparation for Full-Scale Construction and Operations,c5d13bc0-aeac-3a87-987e-41e20b2f4411
+2026-12-23T20:03:38Z,NB,2026-11-27T02:14:44Z,Simply Wall St.,Top 3 Rare Earth Stocks To Watch In November 2026,8a69e31c-cdb1-3992-a31a-7b574e5dbc05
+2026-12-23T20:03:38Z,NB,2026-11-20T12:43:25Z,MT Newswires,"B. Riley Adjusts NioCorp Developments Price Target to $8 From $12, Maintains Buy Rating",b00d9ebe-dc36-34ae-8f61-d625ad39cb41
+2026-12-23T20:03:38Z,NB,2026-11-19T20:14:06Z,Simply Wall St.,Top 3 Rare Earth Stocks With Market Caps Over $369 Million To Watch,ad43c32b-3fc0-3e18-a177-37174a1975c1
+2026-12-23T20:03:38Z,NB,2026-11-18T02:00:00Z,Oilprice.com,In 45 Days Defense Giants Must Prove Their Magnets Are China-Free,800f5858-923c-307e-954c-0cf857b89323
+2026-12-23T20:03:38Z,NB,2026-11-17T19:28:47Z,Trefis,How Risky Is USA Rare Earth Stock?,ab3e9aac-ecfa-3787-b396-dc730bc127af
+2026-12-23T20:03:38Z,NB,2026-11-13T19:15:00Z,ACCESS Newswire,U.S. Export-Import Bank Features NioCorp's Elk Creek Critical Minerals Project in EXIM's Factory Floor Fridays Initiative,b0c0fc4e-0fd2-31c3-be42-e64a6425f9c9
+2026-12-23T20:03:38Z,NB,2026-11-12T18:11:20Z,Simply Wall St.,3 Rare Earth Stocks To Watch In November 2026,2684f2e9-81da-3788-ba8c-110dc2e4ec39
+2026-12-23T20:03:38Z,NB,2026-11-09T12:49:00Z,Zacks,"HUN Q3 Earnings Miss Estimates, Sales Beat on Higher Prices",fed1a6bb-a150-35d3-a593-9e717d46a307
+2026-12-23T20:03:38Z,NB,2026-11-08T22:08:11Z,Insider Monkey,5 Best Materials Stocks to Invest In According to Wall Street Analysts,1d0d127a-9541-370b-b7a5-77c705b506aa
+2026-12-23T20:03:38Z,NB,2026-11-06T11:52:00Z,Zacks,Cabot Q4 Earnings Beat on Performance Chemicals Strength,4ac0d8a4-7df9-3153-a1fd-0744339af072
+2026-12-23T20:03:38Z,NCT,2026-11-11T15:30:19Z,Associated Press,BC-Most Active Stocks,767481f0-f8b4-36ff-9aa5-8c2f44a97b5c
+2026-12-23T20:03:38Z,NCT,2026-11-10T15:00:00Z,GlobeNewswire,Intercont (Cayman) Limited Announces Effective Time of Share Consolidation/Reverse Share Split,bd97bfb8-ba83-33a2-9a07-c15440fca810
+2026-12-23T20:03:38Z,NKLR,2026-12-23T13:00:00Z,GlobeNewswire,Terra Innovatum Advances SOLO™ Manufacturing and Commercialization Readiness with New Graphite Machining Equipment at Mersen Facility,e14abb25-49ef-3d18-8220-19d680e2c61b
+2026-12-23T20:03:38Z,NKLR,2026-12-15T13:00:00Z,GlobeNewswire,Terra Innovatum Founders and Senior Leadership Reinforce Long-Term Conviction Through Open-Market Share Purchases,66deabe0-1672-30d0-abd9-77b46496cc85
+2026-12-23T20:03:38Z,NKLR,2026-12-11T23:00:08Z,MT Newswires,"Terra Innovatum Global Insider Bought Shares Worth $740,583, According to a Recent SEC Filing",ee4c50d1-a99f-3de3-b2f9-5c45338b000d
+2026-12-23T20:03:38Z,NKLR,2026-12-05T22:08:54Z,Simply Wall St.,These Nuclear Stocks Are Top Of The Class For December 2026,0b2d129d-fced-37ce-b9d6-7ec554b64e33
+2026-12-23T20:03:38Z,NKLR,2026-11-23T14:02:36Z,MT Newswires,Terra Innovatum Global Signs Contract With Alcen Unit to Advance Medical Radioisotope Production of Platform,b5368a25-d767-35bd-84c5-28e2990fe509
+2026-12-23T20:03:38Z,NKLR,2026-11-23T13:00:00Z,GlobeNewswire,Terra Innovatum and ALSYMEX Sign Engineering Contract to Advance SOLO™ Medical Radioisotope Production Capabilities,9518cc9f-0d10-3d0f-a9eb-341588b1fee2
+2026-12-23T20:03:38Z,NKLR,2026-11-19T17:02:03Z,GuruFocus.com,Terra Innovatum Global NV (NKLR) (Q3 2026) Earnings Call Highlights: First Reactor Fully Funded ...,ab4ffa36-069f-3991-8975-7a3564472889
+2026-12-23T20:03:38Z,NKLR,2026-11-18T21:29:21Z,Motley Fool,Terra (NKLR) Q3 2026 Earnings Call Transcript,1e697e46-2c64-3209-a709-7589a1921bdd
+2026-12-23T20:03:38Z,NKLR,2026-11-18T17:17:19Z,MarketBeat,What Terra Innovatum Global S.R.L. (NKLR) Said on Its Q3 Earnings Call,2bb0505a-1341-3b04-ac62-14c259cff66b
+2026-12-23T20:03:38Z,NKLR,2026-11-17T13:30:00Z,Moby,Terra Innovatum Global N.V. Ordinary shares Q3 2026 Earnings Call Summary,f17473dd-446e-3613-a74c-934c78dcdf57
+2026-12-23T20:03:38Z,NKLR,2026-11-16T22:30:00Z,GlobeNewswire,Terra Innovatum Reports Third Quarter 2026 Financial Results and Continued Progress Toward First Solo™ Reactor Deployment,8c426f06-1657-32a0-801a-13ca2c7fde17
+2026-12-23T20:03:38Z,NKLR,2026-11-12T13:30:00Z,GlobeNewswire,"Terra Innovatum to Provide Third Quarter 2026 Business and Financial Update on Monday, November 16",f103305a-4b33-38da-9997-881d02987516
+2026-12-23T20:03:38Z,NKLR,2026-11-04T13:30:00Z,GlobeNewswire,"Terra Innovatum Achieves Key NRC Licensing Milestone, Delivers All 18 SOLO™ PSAR Chapters for Readiness Review as it Advances Toward 2027 First Reactor Deployment",dcedac71-99fc-31c5-b5de-a0b967b36e2b
+2026-12-23T20:03:38Z,NKLR,2026-10-22T13:17:00Z,GlobeNewswire,"Terra Innovatum Advances SOLO™ Construction Permit Application and Reactor Procurement, Reaffirms Fully Funded Path to 2027 First-Of-A-Kind Deployment",ee7187f0-3b67-31ba-b6f2-cb7c964d570b
+2026-12-23T20:03:38Z,NKLR,2026-10-14T12:15:00Z,GlobeNewswire,Terra Innovatum Advances Solo™ Industrial Manufacturing Program With ATB and Boldrocchi,f1255116-a6c9-324f-beff-aea64cb9da32
+2026-12-23T20:03:38Z,NKLR,2026-09-30T12:11:00Z,GlobeNewswire,Terra Innovatum Announces Upcoming Investor Conference Schedule,087db816-2c53-3bb8-b001-614100533da7
+2026-12-23T20:03:38Z,NUAI,2026-12-23T18:53:10Z,24/7 Wall St.,Cathie Wood’s ARK Holds Anthropic in Four Funds. Today ANT Is Jumping 10% as VanEck’s Matthew Sigel Ties It to a $5.2 Billion Data Center Lease,d4355623-1d4b-3650-a84b-4e764e7f18e5
+2026-12-23T20:03:38Z,NUAI,2026-12-23T16:25:51Z,GuruFocus.com,A $5.2 Billion Reason Why New Era Energy Stock Is Jumping Today,8299bfd2-504a-35c1-af12-8734a57f94c8
+2026-12-23T20:03:38Z,NUAI,2026-12-23T16:06:54Z,Stocktwits,"NUAI Stock Rallies After New Era Energy Signs $5.2B AI Data Center Lease – Tenant Is ‘Likely Anthropic,’ Says Analyst",e29a6e81-ef0a-3e3c-b7b8-0b5f7bbb3935
+2026-12-23T20:03:38Z,NUAI,2026-12-23T13:52:49Z,Investing.com,New Era Energy shares jump on $5.2B Texas data center deal,d7befd51-f573-345a-9f74-170f5c97972c
+2026-12-23T20:03:38Z,NUAI,2026-12-23T13:51:00Z,Proactive,New Era Energy & Digital shares jump on $5.2B AI data center lease in Texas,1560103e-c06d-397d-bf5e-8969349abb5b
+2026-12-23T20:03:38Z,NUAI,2026-12-23T13:33:56Z,MT Newswires,New Era Energy & Digital Signs $5.2 Billion Powered Land Lease for Texas Data Center Campus,8711ca3e-6d86-388a-98d9-a2487e84e983
+2026-12-23T20:03:38Z,NUAI,2026-12-23T13:00:00Z,GlobeNewswire,New Era Energy & Digital Signs 15-Year Triple-Net Powered Land Lease with a Leading AI Company,afb91d1b-da60-3022-9568-6c0081fcb664
+2026-12-23T20:03:38Z,NUAI,2026-12-23T12:16:00Z,Proactive,"MARKETS LIVE: Wall Street shrugs off stubborn inflation, FTSE finishes strongly",0674bcac-d689-30df-9e46-d315fe242536
+2026-12-23T20:03:38Z,NUAI,2026-12-14T12:38:02Z,Motley Fool,New Era Energy Stock Almost Tripled in 1 Month. Here's Why It Matters for Neocloud Investors,5514ba32-3c97-304d-a2c3-d1045c042cd5
+2026-12-23T20:03:38Z,NUAI,2026-11-18T14:15:42Z,Investing.com,New Era Energy: A closer look,4b635dfc-eb19-31d6-99b3-16596ac35e9a
+2026-12-23T20:03:38Z,NUAI,2026-11-18T04:32:28Z,Simply Wall St.,New Era Energy & Digital (NUAI) Stock Sees Modest Fair Value Cut As Funding Caution Weighs,3b5a3dd1-20f5-36ba-98c1-019b60c35448
+2026-12-23T20:03:38Z,NUAI,2026-11-15T02:49:50Z,Motley Fool,New Era Energy & Digital: 3 Key Takeaways for Long-Term Investors,4d7d7070-e548-3391-80ee-e1e8be199bb9
+2026-12-23T20:03:38Z,NUAI,2026-11-13T01:26:41Z,Moby,"New Era Energy & Digital, Inc. Q3 2026 Earnings Call Summary",97cb3797-0af1-39ce-b2d9-78b0f43aac49
+2026-12-23T20:03:38Z,NUAI,2026-11-12T23:07:39Z,GuruFocus.com,"New Era Energy & Digital Inc (NUAI) (Q3 2026) Earnings Call Highlights: $187 Million Cash, ...",b6b999d4-e9a6-3820-be68-01a40f2a8048
+2026-12-23T20:03:38Z,NUAI,2026-11-12T19:14:51Z,MarketBeat,New Era Energy & Digital Q3 Earnings Call Highlights,aaaa4a50-9952-3de5-9ab9-9b391014f7a1
+2026-12-23T20:03:38Z,NUAI,2026-11-12T14:18:00Z,Proactive,New Era Energy & Digital contracts up to 207 MW of power for Texas data center campus,c8df3cc2-bdc0-38dd-bff7-fdda24515c69
+2026-12-23T20:03:38Z,NUAI,2026-11-12T11:50:01Z,Zacks,"New Era Energy & Digital, Inc. (NUAI) Reports Q3 Loss, Beats Revenue Estimates",fbff195d-d8f2-3c16-bc0e-90e31c40700a
+2026-12-23T20:03:38Z,NUAI,2026-11-12T11:30:00Z,GlobeNewswire,New Era Energy & Digital Provides Business Update and Reports Q3 2026 Results,ed6580dc-a3cc-369b-a943-ee99d903be20
+2026-12-23T20:03:38Z,NUAI,2026-11-11T12:51:38Z,GuruFocus.com,New Era Energy & Digital Inc (NUAI) Q3 2026 Earnings Report Preview: What To Expect,d8a60bd9-0af3-3910-b277-2ed3709f16a2
+2026-12-23T20:03:38Z,NWCL,2026-12-21T13:39:40Z,MT Newswires,"Newcleo, Exodys to Assess Usage of Recycled Nuclear Materials for MOX Fuel Fabrication",c11ac0b1-e48d-33d7-9929-e2523786a9b5
+2026-12-23T20:03:38Z,NWCL,2026-12-21T13:00:00Z,GlobeNewswire,newcleo and Exodys partner on Recycled Nuclear Materials for MOX Fuel Fabrication,1502699a-6d55-3bb0-8095-70823e3cb3b2
+2026-12-23T20:03:38Z,NWCL,2026-12-19T13:18:41Z,24/7 Wall St.,Nuclear Stock newcleo Soars 61% in a Day,cbf00490-132e-3188-b1a9-a486e1de9d32
+2026-12-23T20:03:38Z,NWCL,2026-12-16T13:00:00Z,GlobeNewswire,"newcleo Launches World’s Most Powerful Advanced Reactor Demo, Paving the Way for Commercialization",60d78f16-f5da-3adc-a2a6-257599f1dc36
+2026-12-23T20:03:38Z,NWCL,2026-12-10T13:00:00Z,GlobeNewswire,newcleo consolidates proposed French projects within single site in Nogent following public debate process and site assessment,8ab416e9-be82-3d6a-b345-ff276c2173e5
+2026-12-23T20:03:38Z,NWCL,2026-12-09T12:00:00Z,GlobeNewswire,Presenting on Emerging Growth Conference 98 Day 2 on December 10; Register to live stream,dc44cdb9-5d4b-3294-93f9-3ee64c3f478c
+2026-12-23T20:03:38Z,NWCL,2026-11-23T13:00:00Z,GlobeNewswire,newcleo to Participate in Upcoming Winter Investor Conferences,6de88890-9eef-3655-8c92-ad01f8139c40
+2026-12-23T20:03:38Z,NWCL,2026-11-20T11:11:54Z,Simply Wall St.,3 Founder Led Stocks To Own In November 2026,a14b93d3-f373-3629-8deb-2abe3f7461c7
+2026-12-23T20:03:38Z,NWCL,2026-11-18T12:05:00Z,GlobeNewswire,newcleo plc Provides Third Quarter 2026 Business and Preliminary Financial Update,09c5465c-b856-314f-9b79-cc5642e450ba
+2026-12-23T20:03:38Z,NWCL,2026-11-16T12:00:00Z,GlobeNewswire,newcleo and Curio Announce Collaboration to Advance the Supply of Recycled Nuclear Materials for Next-Generation MOX Fuel,e1036187-f95e-3586-b1ad-8f7c3c8626eb
+2026-12-23T20:03:38Z,NWCL,2026-11-11T13:00:00Z,GlobeNewswire,"newcleo to Host Q3 2026 Business Update Call on November 18, 2026",39a13c6d-8021-3146-8c62-a63599b80dbe
+2026-12-23T20:03:38Z,NWCL,2026-11-02T13:30:00Z,GlobeNewswire,"newcleo Completes Acquisition of Bonifait Pesage, Bringing Nuclear-Grade Scales In-House",5b6647c4-24cd-3a17-8b2e-d8af3418d294
+2026-12-23T20:03:38Z,NWCL,2026-10-19T13:13:15Z,Simply Wall St.,newcleo And 2 Founder Led Stocks To Watch,2ac4c174-2d19-3dba-aaef-93fbe3c0ed98
+2026-12-23T20:03:38Z,NWCL,2026-10-18T03:18:01Z,Simply Wall St.,3 Founder Led Stocks With Up To 31% ROE,f0555929-27e6-32ac-8088-2b1508db2ae1
+2026-12-23T20:03:38Z,NWCL,2026-10-14T12:30:00Z,GlobeNewswire,"newcleo Inaugurates Advanced Nuclear Fuel Engineering and Testing Center in France, Furthering the Industrial Deployment of its MOX Fuel Program.",1757a183-5c94-3b52-a4ea-a104a0ba820d
+2026-12-23T20:03:38Z,NWCL,2026-10-02T13:27:00Z,GlobeNewswire,newcleo plc Reports First Half 2026 Financial and Operational Results,43552bcd-b8e6-31ac-af67-9dfdf4da909d
+2026-12-23T20:03:38Z,NWCL,2026-09-30T13:22:00Z,GlobeNewswire,"Former U.S. NRC Commissioner and U.S. DOE Nuclear Chief William D. Magwood, IV to Join newcleo’s Board of Directors in January 2027",92cf88be-69fd-385c-a48b-d32d718b533b
+2026-12-23T20:03:38Z,NWCL,2026-09-25T12:30:00Z,GlobeNewswire,"Rütschi celebrates 80 years of industrial expertise rooted in Alsace, serving the French and international nuclear industry",8866217f-53bf-3b86-b87a-f22e66ffa664
+2026-12-23T20:03:38Z,PLAY,2026-12-18T21:05:00Z,GlobeNewswire,Dave & Buster’s Announces Inducement Grants Under Nasdaq Listing Rule 5635(c)(4),5e5ef987-cb36-326e-a144-e57bfda85225
+2026-12-23T20:03:38Z,PLAY,2026-12-17T05:09:39Z,Simply Wall St.,Dave And Buster's Entertainment (PLAY) Stock Sees Fair Value Cut As Turnaround Questions Persist,f9f54eee-fcc3-399b-bc89-ea88ba7b1e8b
+2026-12-23T20:03:38Z,PLAY,2026-12-16T13:15:00Z,MarketBeat,Dave & Buster’s Rallies From Near Pandemic-Era Lows: Is a Short Squeeze Next?,319ccf62-8242-3073-90b0-d9b38276ef01
+2026-12-23T20:03:38Z,PLAY,2026-12-15T23:05:31Z,Motley Fool,Why Dave & Buster's Stock Trounced the Market Today,c5544a1c-198a-3f80-8aac-50dd55a5b5f3
+2026-12-23T20:03:38Z,PLAY,2026-12-15T20:42:00Z,Motley Fool,Dave & Buster's Stock: 3 Key Takeaways Investors Should Know,adadfd6e-efc1-392f-91b8-fc3fc07a45de
+2026-12-23T20:03:38Z,PLAY,2026-12-15T16:15:28Z,Motley Fool,Dave & Buster's (PLAY) Q3 2026 Earnings Call Transcript,7f1f98ea-9ed8-3cfd-b22d-859fe56eb68e
+2026-12-23T20:03:38Z,PLAY,2026-12-15T14:39:09Z,MT Newswires,"UBS Adjusts Price Target on Dave & Buster's Entertainment to $6.50 From $9, Keeps Neutral Rating",f633a209-f9de-3554-a886-fc799b2336e4
+2026-12-23T20:03:38Z,PLAY,2026-12-15T13:34:00Z,Proactive,Dave & Buster’s gets a lift from cost cuts and EBITDA beat,9335d2e5-b592-3ca4-bc2d-2227bd129bcc
+2026-12-23T20:03:38Z,PLAY,2026-12-15T13:30:00Z,Moby,"Dave & Buster's Entertainment, Inc. Q3 2026 Earnings Call Summary",4d00f2cf-4f98-3489-9ecd-22d65da8d861
+2026-12-23T20:03:38Z,PLAY,2026-12-15T09:47:55Z,MT Newswires,Update: Dave & Buster's Entertainment Shares Up Pre-Bell on Fiscal Q3 Revenue Beat,6490771f-3514-3f5e-ab1c-04de80f1ba91
+2026-12-23T20:03:38Z,PLAY,2026-12-15T00:13:09Z,MarketBeat,What Dave & Buster's Entertainment (PLAY) Said on Its Q3 Earnings Call,2cd0f23d-0362-3942-8d82-5e04fac3277f
+2026-12-23T20:03:38Z,PLAY,2026-12-14T23:20:14Z,GuruFocus.com,Dave & Buster's Entertainment Inc (PLAY) (Q3 2026) Earnings Call Highlights: $45 Million ...,ee802e3e-b494-369b-8dd9-aa17eeb81229
+2026-12-23T20:03:38Z,PLAY,2026-12-14T22:00:03Z,Zacks,Dave & Buster's (PLAY) Q3 Earnings: Taking a Look at Key Metrics Versus Estimates,d09ece9c-4ddf-3122-842c-27bbfbc88523
+2026-12-23T20:03:38Z,PLAY,2026-12-14T21:55:02Z,Zacks,"Dave & Buster's (PLAY) Reports Q3 Loss, Lags Revenue Estimates",ffc35028-f1b0-3029-a9ad-a1972a01c332
+2026-12-23T20:03:38Z,PLAY,2026-12-14T21:49:26Z,Associated Press,Dave & Buster's: Fiscal Q3 Earnings Snapshot,2605af23-e7f8-3112-8fdc-8978fdc6bde6
+2026-12-23T20:03:38Z,PLAY,2026-12-14T21:19:43Z,MT Newswires,"Dave & Buster's Q3 Loss Widens, Revenue Rises; Shares Gain After Hours",91ba63f6-77f6-31e9-94ad-387dae57764f
+2026-12-23T20:03:38Z,PLAY,2026-12-14T21:05:00Z,GlobeNewswire,Dave & Buster’s Reports Third Quarter 2026 Financial Results,03edf31f-f80a-3f11-a583-5dffb3283101
+2026-12-23T20:03:38Z,PLAY,2026-12-14T10:17:35Z,Yahoo Finance,"AI trade set for 2 key rebuttals, Lutnick heads for Congress, G20 kicks off: What to watch this week",206bd896-8e1f-443e-af07-152902bef537
+2026-12-23T20:03:38Z,PLAY,2026-12-11T14:00:03Z,Zacks,Darden Restaurants (DRI) Reports Next Week: Wall Street Expects Earnings Growth,5a31b678-9ba8-3d16-9216-9267083e2e68
+2026-12-23T20:03:38Z,PLAY,2026-12-10T22:08:09Z,CFO Dive,Dave & Buster’s taps Southwest alum Reid Grandle as CFO,5e80c5e9-ddbd-301b-bec7-4f939cbe808c
+2026-12-23T20:03:38Z,PLBL,2026-11-23T17:03:42Z,GuruFocus.com,Polibeli Stock Sinks 18% Without Company-Specific News on Monday,f3e9f56b-1647-3072-b58a-a2e3e13c3f85
+2026-12-23T20:03:38Z,PLBL,2026-10-21T03:41:00Z,TMX Newsfile,Polibeli Teams Up with Tencent WorkBuddy to Pursue a Global AI Agent Market Projected to Reach $182.9 Billion by 2033,4df22702-5fdf-3a98-8008-7f17ab3c81dc
+2026-12-23T20:03:38Z,RAIL,2026-12-21T21:56:57Z,MT Newswires,FreightCar America Amends Term Loan to Enhance Financial Flexibility,36088519-ed61-343e-8b3c-7b69d14a8bd3
+2026-12-23T20:03:38Z,RAIL,2026-12-21T21:15:00Z,GlobeNewswire,FreightCar America Amends Term Loan Agreement to Enhance Financial Flexibility,3f10f256-b9b5-3f53-a8c6-7bd6d019533f
+2026-12-23T20:03:38Z,RAIL,2026-12-09T21:15:00Z,GlobeNewswire,"FreightCar America, Inc. to Attend Noble Virtual Equity Conference",8fb793b7-c620-3112-ad2f-b5425409d748
+2026-12-23T20:03:38Z,RAIL,2026-11-26T22:47:20Z,Motley Fool,FreightCar America: 3 Key Takeaways for Long-Term Investors,180bfec2-d552-3314-ba71-67e0907c24fd
+2026-12-23T20:03:38Z,RAIL,2026-11-11T15:04:13Z,GuruFocus.com,FreightCar America Inc (RAIL) Q3 2026 Earnings Call Highlights: Aftermarket Growth and Record ...,bd564603-6559-38b7-924e-cde1c466c4b6
+2026-12-23T20:03:38Z,RAIL,2026-11-10T21:01:50Z,Motley Fool,FreightCar America (RAIL) Q3 2026 Earnings Call Transcript,42b4e73a-a0ca-3e05-88b4-99a4bc7f2ef2
+2026-12-23T20:03:38Z,RAIL,2026-11-10T18:15:11Z,MarketBeat,What Freightcar America (RAIL) Said on Its Q3 Earnings Call,da6df1e9-a4c9-31de-94f8-19177b18a2cf
+2026-12-23T20:03:38Z,RAIL,2026-11-10T13:30:00Z,Moby,"FreightCar America, Inc. Q3 2026 Earnings Call Summary",99a5c87e-d677-3c27-b54a-86a303d9e484
+2026-12-23T20:03:38Z,RAIL,2026-11-09T21:15:00Z,GlobeNewswire,"FreightCar America, Inc. Reports Third Quarter 2026 Results",9e675ca3-3cbf-3a8a-b22f-2eaa6387fa75
+2026-12-23T20:03:38Z,RAIL,2026-11-05T07:06:00Z,Zacks,Localiza Rent A Car SA - Sponsored ADR (LZRFY) Surges 6.8%: Is This an Indication of Further Gains?,b21a80c7-b4b9-3a30-b3e1-e4f48e9a76b2
+2026-12-23T20:03:38Z,RAIL,2026-10-28T11:35:03Z,Zacks,AerCap (AER) Q3 Earnings and Revenues Beat Estimates,0f7bcdb5-c507-3869-8c3f-c70c09057d67
+2026-12-23T20:03:38Z,RAIL,2026-10-26T20:15:00Z,GlobeNewswire,"FreightCar America, Inc. To Release Third Quarter 2026 Results On November 9, 2026",b97e5ec7-817e-382f-8a52-8906345a5cfe
+2026-12-23T20:03:38Z,RAIL,2026-10-20T20:57:15Z,MT Newswires,FreightCar America Acquires Trinity Equipment,f6060886-5d2b-349b-a283-9b6632791967
+2026-12-23T20:03:38Z,RAIL,2026-10-20T20:15:00Z,GlobeNewswire,FreightCar America Advances Aftermarket Growth Strategy with Third Acquisition in Less Than a Year,2cd16c5c-1853-35ca-aefc-e83312490a0a
+2026-12-23T20:03:38Z,RAIL,2026-10-20T18:26:47Z,MT Newswires,Top Midday Decliners,a20673c1-cade-32d6-a2ca-73f5289d6274
+2026-12-23T20:03:38Z,RAIL,2026-10-20T11:41:23Z,MT Newswires,Top Premarket Decliners,048e3141-d1e9-3e36-9b95-f7d1eca24f0f
+2026-12-23T20:03:38Z,RAIL,2026-10-19T21:05:53Z,MT Newswires,"FreightCar America Reports Q3 Preliminary Results, Lowers Full-Year 2026 Outlook",05521d4a-4d59-3092-9a4a-5ed45acbf16c
+2026-12-23T20:03:38Z,RAIL,2026-10-19T20:45:00Z,GlobeNewswire,"FreightCar America, Inc. Updates Full-Year 2026 Outlook and Reports Preliminary Third Quarter 2026 Results",b068f672-0709-3f63-90dc-e46031b57334
+2026-12-23T20:03:38Z,RAIL,2026-10-02T08:08:41Z,Simply Wall St.,3 Industrial Stocks With Pricing Power as Tariffs Reshape Metal Heavy Manufacturing,2e885eef-cb6f-36f7-8d40-ddc6d120fc5b
+2026-12-23T20:03:38Z,REA,2026-12-16T13:55:00Z,PR Newswire,Rare Earths Americas' Homer-A Grew 193% Since September: NYSE Content Update,0efcefad-517c-3d16-81f3-c94db1a1a9ec
+2026-12-23T20:03:38Z,REA,2026-12-16T13:55:00Z,CNW Group,Rare Earths Americas' Homer-A Grew 193% Since September: NYSE Content Update,1ed77cdf-93c5-3ad4-8e37-2a1f153947e0
+2026-12-23T20:03:38Z,REA,2026-12-16T13:55:00Z,PR Newswire,Rare Earths Americas' Homer-A Grew 193% Since September: NYSE Content Update,624d1693-1e40-3d7e-b74c-934480be26bd
+2026-12-23T20:03:38Z,REA,2026-12-16T12:00:00Z,Business Wire,Rare Earths Americas Expands Homer-A Discovery Nearly Threefold Since September; Reports Highest-Grade Intercepts and Expanding Heavy Rare Earth Zones,9a4423a6-dbc1-3626-b1a8-2b3d33190367
+2026-12-23T20:03:38Z,REA,2026-12-15T11:30:00Z,Fortune,Rare Earths Americas CEO: trade deals can’t secure America’s rare earth future,a8ea4c0b-1b64-37f2-93c4-1c54667b8fc2
+2026-12-23T20:03:38Z,REA,2026-12-01T15:00:00Z,Barrons.com,USA Rare Earth Caught a Downgrade. Why the Stock Rose Anyway.,e0a78dba-64a0-36d3-a7cf-dcc279b781ab
+2026-12-23T20:03:38Z,REA,2026-12-01T13:36:43Z,InvestorsHub,Rare Earths Americas Reports Further Rare Earth Mineralisation in Georgia Ahead of Q1 2027 Resource Estimate,364d2a4e-b59e-361c-9329-b1b53b777560
+2026-12-23T20:03:38Z,REA,2026-12-01T12:05:00Z,Business Wire,Rare Earths Americas Intersects Elevated Yttrium and Potential for Deeper Mineralization at the Foothills Rare Earth District; Advances Toward Q1 2027 Initial Mineral Resource Estimate,6efc2010-1ed6-3a80-9486-b58b3559a547
+2026-12-23T20:03:38Z,REA,2026-11-24T20:39:00Z,Barrons.com,MP Materials Exec Makes First Stock Purchase Amid Insider Buying Spree,0401dd6e-5061-3ce6-aa42-dc73470c60c3
+2026-12-23T20:03:38Z,REA,2026-11-24T16:39:00Z,Barrons.com,Rare-Earth Stock Moves Hint at China’s Fading Dominance,d1964044-82d9-39db-b740-367bd040d31e
+2026-12-23T20:03:38Z,REA,2026-11-16T16:49:00Z,Barrons.com,One Downgrade Brings Down All Rare-Earth Stocks Ahead of Trump-Xi Meeting,d62c9fc9-851e-3c0d-95c4-092756ed8eaa
+2026-12-23T20:03:38Z,REA,2026-11-11T12:05:00Z,Business Wire,Rare Earths Americas Expands Homer-A Mineralized Zone by More Than 60% and Identifies Strongest Heavy Rare Earth Enrichment to Date,8fa45b11-282c-3224-819e-3d0f9c5df57d
+2026-12-23T20:03:38Z,REA,2026-11-02T12:05:00Z,Business Wire,Rare Earths Americas Reports 48% Improvement in Rare Earth Leach Recovery at Alpha as Initial Assessment Nears Completion,83e12ce1-a1b5-33c2-9e96-07e686639503
+2026-12-23T20:03:38Z,REA,2026-11-02T11:36:01Z,Investing.com,Exclusive: Rare Earths Americas in U.S. supply talks as Brazil lab results improve,e30f3960-4af6-3403-8362-1514644029bb
+2026-12-23T20:03:38Z,REA,2026-10-07T11:59:32Z,Investing.com,Rare Earths Americas CEO weighs in as race to secure rare earth supplies outside China intensifies,b54e1d86-039d-3f67-9be5-92799be5edc1
+2026-12-23T20:03:38Z,REA,2026-10-07T11:05:00Z,Business Wire,Rare Earths Americas Launches Initial Assessment at Constellation in Poços de Caldas Amid Growing Strategic Focus on Brazilian Ionic Clay Rare Earths,1454059e-5c36-3800-9d23-83c304d05046
+2026-12-23T20:03:38Z,RETO,2026-12-17T15:30:17Z,Associated Press,BC-Most Active Stocks,f9921f7a-1ad2-30e0-bf9a-190bbc50dac4
+2026-12-23T20:03:38Z,RETO,2026-12-17T13:30:00Z,PR Newswire,"ReTo Eco-Solutions, Inc. Announces Share Consolidation",75f95887-57fd-3fd7-8201-36ecbd6eeae8
+2026-12-23T20:03:38Z,RETO,2026-12-07T22:30:00Z,GlobeNewswire,"Univest Securities, LLC Announces Closing of Approximately $10.0 Million Registered Direct Offering for its Client ReTo Eco-Solutions, Inc. (NASDAQ: RETO)",5c21a309-cb30-3db7-8b39-5c6b0ab8b27c
+2026-12-23T20:03:38Z,RETO,2026-12-04T14:15:00Z,PR Newswire,"ReTo Eco-Solutions, Inc. Announces Pricing of $10 Million Registered Direct Offering",830ae78f-b3e5-3845-806f-4d53c27ff856
+2026-12-23T20:03:38Z,RETO,2026-12-04T12:46:01Z,MT Newswires,Top Premarket Decliners,505f4089-625d-32bf-a6be-df58ef078c8d
+2026-12-23T20:03:38Z,RETO,2026-11-20T11:27:42Z,InvestorsHub,Why Is ReTo Eco-Solutions Stock Rising 8% Today?,c7137487-7f1f-32a8-986c-ce8b5c093cef
+2026-12-23T20:03:38Z,RETO,2026-10-29T12:30:00Z,PR Newswire,"ReTo Eco-Solutions, Inc. Announces Share Consolidation",fe9dc361-b931-3532-bd1d-d8f29e2b071a
+2026-12-23T20:03:38Z,RETO,2026-09-30T14:30:26Z,Associated Press,BC-Most Active Stocks,770d773e-c3a7-3c58-8765-19dbf63bc2ad
+2026-12-23T20:03:38Z,RETO,2026-09-30T11:15:38Z,MT Newswires,Top Premarket Gainers,036d9bbe-b2ad-3f6e-aacb-14d61ac78ffe
+2026-12-23T20:03:38Z,RETO,2026-09-29T15:00:00Z,PR Newswire,"ReTo Eco-Solutions, Inc. Announces Share Consolidation",f997d0bc-57f4-3a45-bcd7-d000ed5f130f
+2026-12-23T20:03:38Z,RETO,2026-09-29T14:30:21Z,Associated Press,BC-Most Active Stocks,4577ca58-2da2-3583-901b-e93e44093627
+2026-12-23T20:03:38Z,SA,2026-12-23T17:05:00Z,Proactive,Seabridge Gold jumps 12% as British Columbia restores key mining approval,a568866c-79b8-3605-91a6-4d2acff5174e
+2026-12-23T20:03:38Z,SA,2026-12-23T16:38:13Z,Investing.com,Seabridge Gold stock jumps as BC reaffirms KSM mine certificate,fcfbbf43-629b-301f-a2b0-5d88827b9dc7
+2026-12-23T20:03:38Z,SA,2026-12-23T15:45:55Z,MT Newswires,"S&P/TSX Composite Index Advances Mid-Morning Wednesday as Utilities, Base Metals Shares Climb",4a8862ef-fc39-30ff-b592-0795e2a29e84
+2026-12-23T20:03:38Z,SA,2026-12-23T13:29:55Z,MT Newswires,Seabridge Gold Gets Regulatory Certainty to Advance KSM Project in British Columbia,142c1c01-ed77-384b-a758-fd947908996d
+2026-12-23T20:03:38Z,SA,2026-12-23T13:00:00Z,CNW Group,Province's Failure to Follow B.C. Supreme Court-ordered Consultation on Seabridge's KSM Mine Means New Legal Challenge from TSKLH,86dfca73-606f-3f9b-8185-360d775f893d
+2026-12-23T20:03:38Z,SA,2026-12-23T12:32:20Z,CanadianMarkets.news,Seabridge Gold Inc. (TSX:SEA) KSM Project Reconfirmed as Substantially Started by BC Environmental Assessment Office,9fca98ab-8a87-3d7f-a299-c06330e87723
+2026-12-23T20:03:38Z,SA,2026-12-23T12:30:00Z,TMX Newsfile,Seabridge Gold's KSM Project Determined to be Substantially Started,3210f2e8-1b01-3d52-bce8-5f247c451be3
+2026-12-23T20:03:38Z,SA,2026-12-23T12:16:00Z,Proactive,"MARKETS LIVE: Wall Street shrugs off stubborn inflation, FTSE finishes strongly",0674bcac-d689-30df-9e46-d315fe242536
+2026-12-23T20:03:38Z,SA,2026-12-23T07:10:26Z,Simply Wall St.,Seabridge Gold (TSX:SEA) Stock Could Look Expensive On Its Earnings Story,adb5491f-00a4-332c-ac45-57601416c387
+2026-12-23T20:03:38Z,SA,2026-12-23T06:09:07Z,Simply Wall St.,Seabridge Gold (TSX:SEA) Rallies On Analyst Optimism But Is The Valuation Already Priced In,4932eec3-9799-35c4-b6bc-94c48363f10a
+2026-12-23T20:03:38Z,SA,2026-12-22T13:55:04Z,Zacks,Wall Street Analysts Predict a 166.47% Upside in Seabridge Gold Inc. (SA): Here's  What You Should Know,347327c8-5220-374d-832e-812af6d1564b
+2026-12-23T20:03:38Z,SA,2026-12-21T08:34:00Z,Zacks,"Zacks.com featured highlights include Seabridge Gold, Torex and Octave Intelligence",1e93e031-1be9-397e-bccd-f7ccb8c3ee9b
+2026-12-23T20:03:38Z,SA,2026-12-18T15:07:00Z,Zacks,3 Stocks That Could Benefit From New Analyst Coverage,a2a39bd5-8a6b-3b21-895e-2334a04db5d6
+2026-12-23T20:03:38Z,SA,2026-12-04T20:11:12Z,Simply Wall St.,"Seabridge Gold (TSX:SEA) Shares Jumped, So What Is Drawing Attention Now?",f76e07c7-16e3-3bff-b3ad-628566304192
+2026-12-23T20:03:38Z,SA,2026-12-04T06:15:06Z,Simply Wall St.,Can Seabridge Gold (TSX:SEA) Still Justify Its Price On Earnings?,3a1c40d8-70f9-32d8-bb30-89cdfde642bd
+2026-12-23T20:03:38Z,SA,2026-12-03T08:13:32Z,Simply Wall St.,Seabridge Gold (TSX:SEA) Wins Nisga'a And Tahltan Support For KSM Review,adcd3ff7-505e-3946-b44c-da800825cf6d
+2026-12-23T20:03:38Z,SA,2026-12-03T01:00:00Z,TMX Newsfile,Goldrea Adds Another Golden Triangle Property,f30a3faf-d16b-3773-80f0-b261094432de
+2026-12-23T20:03:38Z,SA,2026-12-01T10:00:00Z,TMX Newsfile,"Goldstorm Metals Intersects High-Grade Gold, Silver and Copper in the Final Four Holes at the Crown Property, on Trend with KSM and Treaty Creek Deposits in British Columbia's Golden Triangle",b98aedf5-e327-346d-9adc-11c3caf03a66
+2026-12-23T20:03:38Z,SA,2026-11-27T17:58:00Z,The Wall Street Journal,Basic Materials Roundup: Market Talk,431eeac2-4b84-305a-bb4a-ee793380c1c4
+2026-12-23T20:03:38Z,SA,2026-11-25T18:22:05Z,Insider Monkey,Fund Trims and Adds Seabridge Gold (SA) on Volatility,b239fc15-a56a-33ed-a9d7-476f538d9212
+2026-12-23T20:03:38Z,SDHC,2026-12-16T07:34:00Z,Zacks,"The Zacks Analyst Blog Highlights Green Brick Partners, Toll Brothers and Smith Douglas Homes",8055d4b0-fa05-3bca-be3f-5ec03c5e2583
+2026-12-23T20:03:38Z,SDHC,2026-12-15T15:58:00Z,Zacks,3 Homebuilder Stocks for 2027 as Rate Risks Test U.S. Housing Demand,b5bf4222-d9a5-3f4d-a94a-f82042960e16
+2026-12-23T20:03:38Z,SDHC,2026-12-08T16:43:00Z,Zacks,3 Homebuilder Stocks for 2027 as Tech Tools Target Costs & Cycle Times,0600aa18-e549-30d6-8a86-81776c6502aa
+2026-12-23T20:03:38Z,SDHC,2026-11-08T09:14:21Z,MarketBeat,Smith Douglas Homes Q3 Earnings Call Highlights,28d3fae6-e451-3a3e-8da4-5f27ddca9b5d
+2026-12-23T20:03:38Z,SDHC,2026-11-04T22:29:01Z,Moby,Smith Douglas Homes Corp. Q3 2026 Earnings Call Summary,46124ea8-bc8b-3ab4-9caf-e207091fee9a
+2026-12-23T20:03:38Z,SDHC,2026-11-04T21:10:57Z,GuruFocus.com,Smith Douglas Homes Corp (SDHC) (Q3 2026) Earnings Call Highlights: Order Growth and Community ...,6018eae4-c95e-3458-a2fa-611088a46e39
+2026-12-23T20:03:38Z,SDHC,2026-11-04T19:33:25Z,Motley Fool,Smith Douglas (SDHC) Q3 2026 Earnings Call Transcript,c7550bbe-2c6b-397d-b8d2-afa9749189c7
+2026-12-23T20:03:38Z,SDHC,2026-11-04T12:00:00Z,Business Wire,Smith Douglas Homes Reports Third Quarter 2026 Results,3293ebb5-323f-3987-853a-bd40512758a0
+2026-12-23T20:03:38Z,SDHC,2026-11-03T12:51:45Z,GuruFocus.com,Earnings To Watch: Smith Douglas Homes Corp (SDHC) Q3 2026 -- GF Value Sees 140% Upside,e8945575-09c5-32db-aa53-6bdb1c6412c2
+2026-12-23T20:03:38Z,SDHC,2026-10-21T21:13:00Z,Business Wire,Smith Douglas Homes Schedules Third Quarter of 2026 Earnings Call and Webcast,4683174c-d814-37e2-be49-dc0f08a04124
+2026-12-23T20:03:38Z,SDHC,2026-10-15T12:19:37Z,MT Newswires,"RBC Capital Adjusts Price Target on Smith Douglas Homes to $10 From $15, Keeps Sector Perform Rating",b8a062ef-c03a-3fad-87d5-6bf614e1f5a3
+2026-12-23T20:03:38Z,SEAT,2026-12-20T02:07:38Z,Simply Wall St.,Vivid Seats (SEAT) Stock Sees Fair Value Cut After Analyst Target Resets,3a6284e3-b0a3-347a-a07e-c9e23b711700
+2026-12-23T20:03:38Z,SEAT,2026-11-28T03:09:50Z,Simply Wall St.,Carlyle (CG) Stock Looks Expensive On Its 33% Slump,e4ff9007-d68f-3736-a0e3-a1010955ba0d
+2026-12-23T20:03:38Z,SEAT,2026-11-27T11:10:23Z,Simply Wall St.,Vivid Seats (SEAT) Stock Sees Fair Value Cut As Analysts Weigh Recapitalization Risks,4049997d-8918-37f9-a744-0bb5f5d37323
+2026-12-23T20:03:38Z,SEAT,2026-11-20T09:39:57Z,MT Newswires,"Market Chatter: Blackstone, Carlyle Among Lenders to Take Over Vivid Seats in Debt Deal",8599afcf-bdf0-36bd-ae84-6c5b47af359c
+2026-12-23T20:03:38Z,SEAT,2026-11-19T19:34:40Z,MT Newswires,Top Midday Gainers,a0881633-026c-353c-860f-ae8064a407f6
+2026-12-23T20:03:38Z,SEAT,2026-11-19T15:30:21Z,Associated Press,BC-Most Active Stocks,3fbee995-9b9f-32d6-85ce-cd29e9e794f4
+2026-12-23T20:03:38Z,SEAT,2026-11-19T12:19:01Z,MT Newswires,Top Premarket Gainers,45378688-870f-314a-be8e-277e564cf8b8
+2026-12-23T20:03:38Z,SEAT,2026-11-19T11:30:00Z,GlobeNewswire,Vivid Seats Enters Into Transaction Support Agreement for Comprehensive Recapitalization,f17c8938-3ffc-3cb3-b11f-011793b21190
+2026-12-23T20:03:38Z,SEAT,2026-11-13T05:16:20Z,Simply Wall St.,Vivid Seats (SEAT) Stock Sees Fair Value Cut As Analysts Turn More Cautious,294c905d-c7d6-3145-8545-d71de5c8d492
+2026-12-23T20:03:38Z,SEAT,2026-11-11T03:01:19Z,GuruFocus.com,"Vivid Seats Inc (SEAT) (Q3 2026) Earnings Call Highlights: Return to Growth, $200 Million Debt ...",536e0b4b-b33c-3dbe-bbbc-323999595599
+2026-12-23T20:03:38Z,SEAT,2026-11-10T22:12:00Z,The Wall Street Journal,Ticket Resale Grew With Sold-Out Stadiums. Now It’s Marking Up Poetry Slams.,900ec8a8-fed5-39f9-b3d1-4140a527a67e
+2026-12-23T20:03:38Z,SEAT,2026-11-10T12:53:47Z,MT Newswires,"Deutsche Bank Adjusts Vivid Seats Price Target to $1.75 From $7.50, Maintains Hold Rating",ed61fe1f-69f7-3763-8c45-24d1a637e5d1
+2026-12-23T20:03:38Z,SEAT,2026-11-10T12:47:30Z,MT Newswires,"RBC Cuts Price Target on Vivid Seats to $4 From $9, Keeps Sector Perform Rating",b6a64720-e26b-3a69-a51b-39d76f377af2
+2026-12-23T20:03:38Z,SEAT,2026-11-09T22:05:08Z,Moby,Vivid Seats Inc. Q3 2026 Earnings Call Summary,128d3ea4-e48e-3967-a7b6-fd27279873bd
+2026-12-23T20:03:38Z,SEAT,2026-11-09T21:14:42Z,Motley Fool,Vivid Seats (SEAT) Q3 2026 Earnings Call Transcript,461f95f5-005a-3f2d-99ba-c68183ef16ff
+2026-12-23T20:03:38Z,SEAT,2026-11-09T11:55:02Z,Zacks,"Vivid Seats Inc. (SEAT) Reports Q3 Loss, Misses Revenue Estimates",d7dc4c0a-b7e8-3e2b-b98b-723a5f369114
+2026-12-23T20:03:38Z,SEAT,2026-11-09T11:30:00Z,GlobeNewswire,Vivid Seats Reports Third Quarter 2026 Results,d07928af-3e56-3076-9693-0ec8213b221c
+2026-12-23T20:03:38Z,SEAT,2026-11-06T12:32:34Z,GuruFocus.com,Earnings To Watch: Vivid Seats Inc (SEAT) Q3 2026 -- GF Value Sees 1223% Upside,8aab8231-2ae6-3cda-8535-243d86977419
+2026-12-23T20:03:38Z,SEAT,2026-11-05T21:45:12Z,Zacks,Cloudflare (NET) Surpasses Q3 Earnings and Revenue Estimates,98ce86de-60a3-3184-b9a2-4f8fe18eb58d
+2026-12-23T20:03:38Z,SEAT,2026-10-28T21:01:00Z,GlobeNewswire,Vivid Seats to Report Third Quarter 2026 Financial Results,ba86c224-f901-36cc-99a6-7c798b992ee3
+2026-12-23T20:03:38Z,SHMD,2026-11-23T10:53:00Z,GlobeNewswire,SCHMID Launches QuantumLine P+ for Void-Free Bottom-Up Copper Filling of Through-Glass Vias,0acc7c90-10e8-3981-a13f-df85eeb8ee0c
+2026-12-23T20:03:38Z,SHMD,2026-11-09T13:13:00Z,GlobeNewswire,SCHMID Group Secures Key Wet-Process Equipment Order for South Asia’s First Glass Core Substrate Manufacturing Facility,257d912b-88c3-3b67-8bf0-1e3ae0435f44
+2026-12-23T20:03:38Z,SHMD,2026-10-21T11:21:07Z,Investing.com,"Premarket movers: Super Micro, SCHMID Group and SpaceX surge",d894e7cc-a377-32e7-a024-83afa47a976b
+2026-12-23T20:03:38Z,SHMD,2026-10-21T09:48:00Z,GlobeNewswire,SCHMID Group N.V. Provides Third Quarter 2026 Business Update and Increases Order Intake Guidance,4f9faf66-e8d5-32a6-a98d-06c050355586
+2026-12-23T20:03:38Z,SHMD,2026-10-21T09:40:00Z,GlobeNewswire,SCHMID Group Reaches Agreement on Significant Equipment Order to Support HDI Capacity Expansion in Malaysia,ba81956c-660a-39c5-a605-352cb5b67414
+2026-12-23T20:03:38Z,SHMD,2026-09-28T11:24:12Z,MT Newswires,Top Premarket Gainers,3370aecf-ab53-317d-b637-18efd476f7c1
+2026-12-23T20:03:38Z,SNOA,2026-12-16T13:30:00Z,ACCESS Newswire,Sonoma Pharmaceuticals to Showcase Its Proprietary HOCl Technology on National Television With Dr. Drew,d92873e0-be8b-3de1-8e09-f5292cf5e84f
+2026-12-23T20:03:38Z,SNOA,2026-12-09T21:01:00Z,ACCESS Newswire,"Sonoma Pharmaceuticals Expands Longstanding Distribution Partnership in India and South Asia, Adding New Product Applications and $1 Million in Royalties",26e6a9e7-bdbb-36fd-a122-3d52e528f711
+2026-12-23T20:03:38Z,SNOA,2026-12-02T21:01:00Z,ACCESS Newswire,Sonoma Pharmaceuticals Expands International Commercialization of its GramaDerm(R) Acne Product with Vietnamese Distribution Partner,16276167-795b-3670-afe7-2038a158ef05
+2026-12-23T20:03:38Z,SNOA,2026-11-10T21:10:00Z,ACCESS Newswire,"Sonoma Pharmaceuticals Reports Second Fiscal Quarter 2027 Financial Results, Delivering First-ever Net Income Before Income Tax",ead433d7-b911-3578-9fe2-f9540945b869
+2026-12-23T20:03:38Z,SOC,2026-12-22T13:46:00Z,Business Wire,"Sable Offshore Corp. Announces Approximately $102 Million Private Placement, $91 Million Near-Term Debt Relief Package and Corporate Update",540b207b-a745-3d83-9b14-dfdb224775af
+2026-12-23T20:03:38Z,SOC,2026-12-18T01:21:38Z,Insider Monkey,"5 Best Stocks to Buy With $1,000 Heading Into 2027",309a57bc-458f-3374-b9a3-b00021079412
+2026-12-23T20:03:38Z,SOC,2026-12-11T03:17:36Z,Simply Wall St.,Sable Offshore (SOC) Stock Sees Fair Value Cut As Liquidity Risks Split Analysts,0ebacaa2-af7b-3946-9582-7e5bbf6c7a91
+2026-12-23T20:03:38Z,SOC,2026-12-09T20:53:26Z,MT Newswires,Sable Offshore Shares Fall After JPMorgan Downgrade,9629b195-5165-3136-a073-62af96b31376
+2026-12-23T20:03:38Z,SOC,2026-12-09T11:00:28Z,MT Newswires,JPMorgan Downgrades Sable Offshore to Neutral From Overweight,523325d7-9a5b-3676-af14-0f6a551d254e
+2026-12-23T20:03:38Z,SOC,2026-11-25T21:22:24Z,Insider Monkey,"Sable Offshore (SOC): Analysts See 1,706% Upside, but Cash Is Running Short",014c7cbd-f4b0-35e7-9f7b-3ec79a4af0cb
+2026-12-23T20:03:38Z,SOC,2026-11-12T01:00:00Z,Oilprice.com,Who Will Buy Sable’s Oil if California Keeps Closing Refineries?,a695990a-fa13-3c0e-8d8b-7d7c28b1c286
+2026-12-23T20:03:38Z,SOC,2026-11-11T13:01:27Z,GuruFocus.com,"Sable Offshore Corp (SOC) (Q3 2026) Earnings Call Highlights: Surging Volumes, Hondo Restart ...",9d6f6b8e-f70a-3afe-b0ce-f4528c1c306a
+2026-12-23T20:03:38Z,SOC,2026-11-10T05:38:24Z,Stocktwits,"Why Did SOC, OPEN, TRIP Stocks Plunge To 52-Week Lows Today?",687549e7-fdf5-37a9-9bf5-4d8acd347f14
+2026-12-23T20:03:38Z,SOC,2026-11-09T19:15:04Z,MarketBeat,What Sable Offshore (SOC) Said on Its Q3 Earnings Call,bce02092-c5f5-399f-be6d-5bf5d3b0346d
+2026-12-23T20:03:38Z,SOC,2026-11-09T16:25:17Z,MT Newswires,"Sable Offshore Shares Plunge After Q3 Miss, Crude Sales Disruption",82866a8a-b149-3ec7-9c31-ca3d18520d1d
+2026-12-23T20:03:38Z,SOC,2026-11-09T15:55:00Z,Proactive,Sable Offshore shares plunge 60% as crude sales disruption raises going-concern doubts,a8c5d9e8-01b0-3cbe-b6bd-3bd413efa685
+2026-12-23T20:03:38Z,SOC,2026-11-09T14:10:14Z,Investing.com,Sable Offshore tumbles 75% as crude oil sales halted in October,b3543f5b-e59f-3081-ab21-8cc7ab0b1680
+2026-12-23T20:03:38Z,SOC,2026-11-09T13:58:49Z,InvestorsHub,Sable Offshore Shares Fall 75% as Oil Sales Disruption Adds to Working Capital Pressures,ef78143b-5f8e-306e-be38-42de3d4c2190
+2026-12-23T20:03:38Z,SOC,2026-11-09T13:04:19Z,MT Newswires,Top Premarket Decliners,1b209873-1ed7-3bdd-9f73-ed17bbb50444
+2026-12-23T20:03:38Z,SOC,2026-11-09T11:40:02Z,Zacks,"Sable Offshore Corp. (SOC) Reports Q3 Loss, Beats Revenue Estimates",18950896-aa66-3b9a-885d-06814441ff06
+2026-12-23T20:03:38Z,SOC,2026-11-09T11:32:00Z,Business Wire,Sable Offshore Corp. Reports Third Quarter 2026 Financial and Operational Results,1ab038e0-770b-3bba-bbba-f85d8bb52b4d
+2026-12-23T20:03:38Z,SOC,2026-10-26T10:00:00Z,Business Wire,Sable Offshore Corp. Announces Third Quarter 2026 Earnings Release Date and Conference Call,7b91660d-ef8e-30b8-8dc2-6098f4595756
+2026-12-23T20:03:38Z,SOC,2026-10-07T14:30:47Z,24/7 Wall St.,"Houston’s Highest-Paid Executive Gets $69 Million in Stock, a $3.9 Million Bonus and a $1.3 Million Salary. Social Security Can Treat the Pieces Differently",4e401d74-ee2f-3e52-935d-326cbd7b716c
+2026-12-23T20:03:38Z,SOC,2026-10-05T13:44:12Z,The Fly,"Microsoft upgraded, HubSpot downgraded: Wall Street's top analyst calls",31f0594e-2bcd-3672-b338-8a13cbbbfeb3
+2026-12-23T20:03:38Z,SRFM,2026-12-22T15:24:13Z,MT Newswires,Surf Air Mobility Shares Rise After Flexjet Software Deal,eb56ebdd-5420-3557-8e01-b5ef158b0967
+2026-12-23T20:03:38Z,SRFM,2026-12-22T11:30:00Z,Business Wire,Surf Air Mobility Announces SurfOS Enterprise Agreement with Flexjet and its Portfolio of Companies Worth Up To $51 Million,29c675e7-31c6-3f36-bb9f-6aaf0188151f
+2026-12-23T20:03:38Z,SRFM,2026-12-15T20:00:50Z,Reuters,Exclusive-US airlines seek higher subsidies for small-town flights as fuel costs soar,1c7a76ec-5af2-3376-a164-90ea12e23294
+2026-12-23T20:03:38Z,SRFM,2026-12-10T21:05:00Z,Business Wire,Surf Air Mobility Outlines Near-Term Strategic Priorities,7114df43-f5cf-323c-8ea9-6ae73d165dd1
+2026-12-23T20:03:38Z,SRFM,2026-12-04T11:30:00Z,Business Wire,Surf Air Mobility Provides Commercial Progress Update and Highlights SurfOS Efficiencies For On Demand and Airline Businesses,72792fcc-2385-389f-be8b-43f23502d910
+2026-12-23T20:03:38Z,SRFM,2026-12-03T11:30:00Z,Business Wire,Surf Air Mobility Launches OwnerOS Commercially with Stratus 9 as First Customer,87469592-666f-3945-b8ba-deff519bf85c
+2026-12-23T20:03:38Z,SRFM,2026-12-01T11:30:00Z,Business Wire,Surf Air Mobility Signs OperatorOS Contract with QuikCharter,066e92a8-55c9-3cc1-ab85-37fe3620207f
+2026-12-23T20:03:38Z,SRFM,2026-11-07T18:14:12Z,MarketBeat,What Surf Air Mobility (SRFM) Said on Its Q3 Earnings Call,e5a356af-2717-33a7-a142-d6ea60822fc5
+2026-12-23T20:03:38Z,SRFM,2026-11-07T11:09:52Z,GuruFocus.com,Surf Air Mobility Inc (SRFM) Q3 2026 Earnings Call Highlights: Record Revenue and SurfOS ...,31182086-ee3a-338a-b3cf-3412d59bd2f2
+2026-12-23T20:03:38Z,SRFM,2026-11-06T06:46:23Z,Motley Fool,Surf Air (SRFM) Q3 2026 Earnings Call Transcript,e1ea84d6-fba7-325b-8798-efd2acfeac30
+2026-12-23T20:03:38Z,SRFM,2026-11-06T00:00:10Z,Zacks,"Surf Air Mobility Inc. (SRFM) Reports Q3 Loss, Beats Revenue Estimates",74810d38-4797-3d8f-9241-cd0bb050f2e5
+2026-12-23T20:03:38Z,SRFM,2026-11-05T21:05:00Z,Business Wire,"Surf Air Mobility Reports Third Quarter 2026 Financial Results, Meeting Revenue and Adjusted EBITDA Guidance",db932073-dc31-30e6-b830-b3dd997397c2
+2026-12-23T20:03:38Z,SRFM,2026-11-04T23:45:13Z,Zacks,Global Crossing Airlines Group Inc. (JETMF) Reports Break-Even Earnings for Q3,ff55f4e9-5431-3b9d-9505-8a289025e947
+2026-12-23T20:03:38Z,SRFM,2026-11-04T13:14:09Z,GuruFocus.com,Surf Air Mobility Inc (SRFM) Q3 2026 Earnings Report Preview: What To Expect,81cb74cc-962a-3f68-9a40-33a50eeb102b
+2026-12-23T20:03:38Z,SRFM,2026-10-29T22:05:03Z,Zacks,Air Canada (ACDVF) Q3 Earnings and Revenues Surpass Estimates,1de49857-7d14-3f6c-b0c2-2ec23658f984
+2026-12-23T20:03:38Z,SRFM,2026-10-29T10:30:00Z,Business Wire,"Surf Air Mobility Provides SurfOS Business Update, Highlighting OperatorOS Commercial Launch and Enterprise Growth Priorities",0baa6240-e5dd-3d11-9af2-579d98f3d3ad
+2026-12-23T20:03:38Z,SRFM,2026-10-23T20:10:00Z,Business Wire,"Surf Air Mobility to Announce Third Quarter 2026 Financial Results on November 5, 2026",5f31c98d-977e-35a3-83cd-6905e1b77262
+2026-12-23T20:03:38Z,SRFM,2026-10-22T16:16:25Z,GuruFocus.com,Palantir Wants More U.S. Customers -- Aplos Data Could Help Open the Door,f61c06b6-6c84-3f40-9cc5-184f1e60a9e1
+2026-12-23T20:03:38Z,SRFM,2026-10-15T14:27:37Z,Benzinga,Surf Air Mobility Expands Palantir-Powered AI Push With Fifth Aviation Software Deal,b89e19c9-06f0-3d3f-8631-006ebc3b48b1
+2026-12-23T20:03:38Z,SRFM,2026-10-15T12:35:30Z,InvestorsHub,Surf Air Mobility Secures Fifth OperatorOS Agreement With Flying Zebra,8bd40d1e-627e-32c8-bdbf-0042732edd12
+2026-12-23T20:03:38Z,TLSI,2026-12-21T22:12:12Z,MarketBeat,"TriSalus Life Sciences Reports Early Survival Signals, Seeks Partners for Cancer Drug Development",50397ac4-fa85-37b4-8ea3-6afc659682ff
+2026-12-23T20:03:38Z,TLSI,2026-12-18T21:10:17Z,MT Newswires,"Trisalus Life Sciences Insider Bought Shares Worth $321,500, According to a Recent SEC Filing",e41f14dc-b745-300c-95c5-98f063d412a1
+2026-12-23T20:03:38Z,TLSI,2026-12-03T21:05:00Z,Business Wire,"TriSalus Life Sciences to Host Virtual KOL Event to Discuss Results from the PERIO Trials of Nelitolimod in Liver and Pancreatic Cancers on December 14, 2026",d54cf635-8029-3292-82a2-855b6d16566c
+2026-12-23T20:03:38Z,TLSI,2026-11-17T21:05:00Z,Business Wire,"TriSalus Life Sciences to Participate in the 38th Annual Piper Sandler Healthcare Conference on December 1, 2026",a7d6272b-64d4-3400-930d-bfff7c82d09f
+2026-12-23T20:03:38Z,TLSI,2026-11-14T12:09:53Z,Simply Wall St.,TriSalus Life Sciences (TLSI) Stock Fair Value Moves Lower After Q3 Miss And Guidance Reset,4b7da4ff-896b-30db-bd82-ba6fc425116f
+2026-12-23T20:03:38Z,TLSI,2026-11-12T23:02:49Z,GuruFocus.com,"TriSalus Life Sciences Inc (TLSI) (Q3 2026) Earnings Call Highlights: Revenue Miss, TriNav ...",a4abf71b-7a1e-3e25-926b-121b6bedf601
+2026-12-23T20:03:38Z,TLSI,2026-11-10T22:12:38Z,Moby,"TriSalus Life Sciences, Inc. Q3 2026 Earnings Call Summary",94fcf66b-91f6-3930-a054-022df4653678
+2026-12-23T20:03:38Z,TLSI,2026-11-10T21:16:30Z,Motley Fool,TriSalus: 3 Key Takeaways for Long-Term Investors,3c5bbe0b-f01d-363c-bbbd-7f7c4d489cdb
+2026-12-23T20:03:38Z,TLSI,2026-11-10T20:49:22Z,Motley Fool,TriSalus (TLSI) Q3 2026 Earnings Call Transcript,93cfd18a-c4a0-3cd9-a900-b3261f16a38f
+2026-12-23T20:03:38Z,TLSI,2026-11-10T19:15:03Z,MarketBeat,TriSalus Life Sciences Q3 Earnings Call Highlights,7fb55ef2-7b48-3c57-9f71-93f9654d4f40
+2026-12-23T20:03:38Z,TLSI,2026-11-10T15:50:52Z,InvestorsHub,"TriSalus Life Sciences Reports 11.3% Q3 Revenue Growth to $12.9 Million, Revises 2026 Guidance",f279bbda-fb2b-3980-b0a2-378a03091891
+2026-12-23T20:03:38Z,TLSI,2026-11-10T13:05:00Z,Business Wire,TriSalus Life Sciences Reports Third Quarter 2026 Results,b097578a-c49c-37f0-adcd-08999e95ce28
+2026-12-23T20:03:38Z,TLSI,2026-11-09T12:35:10Z,GuruFocus.com,Earnings to Watch: TriSalus Life Sciences Inc (TLSI) Q3 2026 -- GF Value Sees 57% Upside,ef34d158-ccf7-3a96-919c-7c2cbb53dcd7
+2026-12-23T20:03:38Z,TLSI,2026-11-04T12:10:04Z,Zacks,Insulet (PODD) Q3 Earnings and Revenues Surpass Estimates,00d5f6d0-30f3-342c-b681-1b80d360e0a2
+2026-12-23T20:03:38Z,TLSI,2026-10-29T20:05:00Z,Business Wire,"TriSalus Life Sciences to Participate in the Canaccord Genuity MedTech, Diagnostics, and Digital Health and Services Forum",cd6b40ef-38bf-37ca-bd16-e11d25bb8af7
+2026-12-23T20:03:38Z,TLSI,2026-10-29T13:30:08Z,Zacks,"Verano Holdings Corp. (VRNO) Reports Q3 Loss, Lags Revenue Estimates",7c803c6b-a373-3167-8be0-840680e346f2
+2026-12-23T20:03:38Z,TLSI,2026-10-20T20:32:00Z,Business Wire,TriSalus Life Sciences to Host Third Quarter 2026 Financial Results Conference Call,a4ece1ad-5be6-3199-bf9e-c99f0856ec1c
+2026-12-23T20:03:38Z,TREO,2026-12-16T13:30:00Z,Business Wire,Tactical Resources Advances Permitting Roadmap for Rare Earth Processing in Texas,ed761361-c8aa-3a57-97e4-bba42f605675
+2026-12-23T20:03:38Z,TREO,2026-12-01T13:30:00Z,Business Wire,Tactical Resources Appoints Wall Street Investment Veteran Hilary Kramer as Strategic Advisor,ca8800eb-0922-3cdf-b559-952ec5460a3a
+2026-12-23T20:03:38Z,TREO,2026-11-17T13:30:00Z,Business Wire,Tactical Resources Corp. Advances Peak Project Work Program Through 2027,ff1463cf-a48b-3e15-8453-9ae370d3e48f
+2026-12-23T20:03:38Z,TREO,2026-11-11T09:30:05Z,Simply Wall St.,What Makes Heavy Rare Earths A Critical Element For America?,f0b90a0d-84f8-3b20-9174-1c6c5b8f06be
+2026-12-23T20:03:38Z,TREO,2026-10-31T10:00:05Z,Simply Wall St.,This US-Based Rare Earths Company Is Different From Most,25a0872d-c979-3e98-af96-d1ebe87f17af
+2026-12-23T20:03:38Z,TREO,2026-10-30T09:30:05Z,Simply Wall St.,Why The U.S. Is So Focused On Building Its Own Rare Earths Supply Chain,e914b81e-4931-3d4b-8cb3-9eb9c017d946
+2026-12-23T20:03:38Z,TREO,2026-10-16T07:59:20Z,Simply Wall St.,How Rare Earth Metals Power The World's Most Important Innovations,488590f1-c1e7-388c-a524-c892c71e9e5c
+2026-12-23T20:03:38Z,TREO,2026-09-29T13:00:00Z,CNW Group,Texas Emerges as a Hub for America's Rare Earth Supply Chain,4c73f7e0-03f4-37a4-8060-9ffb0d4c6070
+2026-12-23T20:03:38Z,TREO,2026-09-29T12:30:00Z,Business Wire,"Tactical Resources Appoints P. Lourcey Sams, Chairman of the Pecos River Commission, as Special Advisor",460e6652-9a62-3264-9b6b-244c47fdccdb
+2026-12-23T20:03:38Z,UP,2026-11-05T11:57:00Z,PR Newswire,Wheels Up Announces Third Quarter Results,40e1b1e7-6513-33ca-96d0-55ce46117834
+2026-12-23T20:03:38Z,UP,2026-11-05T11:55:00Z,PR Newswire,Wheels Up to Further Expand Premium Fleet with Order of Six Factory-New Embraer Phenom 300E Jets,80892b4f-f943-3aa4-932a-7e9d0acebda7
+2026-12-23T20:03:38Z,UPC,2026-09-29T21:24:36Z,MT Newswires,Universe Pharmaceuticals Files $200 Million Mixed Shelf,c23e7ce3-ff53-39e4-aa08-04188fa3f086
+2026-12-23T20:03:38Z,USAR,2026-12-23T18:44:23Z,Reuters,US rare earth miners rally after Reuters report on China export curbs,e0981198-61a4-3238-a68b-cf315e24fccf
+2026-12-23T20:03:38Z,USAR,2026-12-23T16:48:03Z,GuruFocus.com,Rare Earth Stocks Jump as China Threatens New Export Controls in AI Chip Battle,5ec57383-1bd2-378f-aa43-d9e8f850df8c
+2026-12-23T20:03:38Z,USAR,2026-12-23T16:33:00Z,Proactive,Rare earth stocks rally as China weighs export ban in retaliation for chip curbs,6b626a84-4170-3643-9021-19f87b877d1a
+2026-12-23T20:03:38Z,USAR,2026-12-23T16:21:42Z,TIKR,"MP Materials Soars 33% in a Week as China Says U.S. Is “Hurting Itself.” Take Profits, or Buy More?",4d0efca4-1b1d-3c18-86e7-401f2d5eb785
+2026-12-23T20:03:38Z,USAR,2026-12-23T16:00:56Z,Investing.com,USAR jumps as China eyes rare earth export ban,4bf1cdcc-e773-37d0-b06f-d7ff96b9bfa5
+2026-12-23T20:03:38Z,USAR,2026-12-23T16:00:06Z,Trefis,One Reason To Buy MP Materials Stock Now,d061a46f-fe20-3d16-9c75-b3aefd4e37d4
+2026-12-23T20:03:38Z,USAR,2026-12-23T15:49:27Z,Motley Fool,Why USA Rare Earth Stock Popped on Wednesday,93b404f6-077c-37bb-aeec-b8a852a71cf2
+2026-12-23T20:03:38Z,USAR,2026-12-23T15:30:18Z,Associated Press,BC-Most Active Stocks,551adb01-cd28-3562-9180-08b574b51b33
+2026-12-23T20:03:38Z,USAR,2026-12-23T15:29:24Z,Yahoo Finance,Rare earth stocks jump on prospects of US-China trade tension flare-up,369151a4-4116-4482-9065-2fe96c4924aa
+2026-12-23T20:03:38Z,USAR,2026-12-23T14:53:43Z,TIKR,USA Rare Earth Soars 19% as China Weighs Rare Earth Export Ban Over U.S. Chip Bill,ffbe116d-a6ab-3da8-9320-f9807ed965d8
+2026-12-23T20:03:38Z,USAR,2026-12-23T14:06:17Z,24/7 Wall St.,"A 65-Year-Old Who Bought 1,000 MP Materials Shares at $20 Just Watched a Possible Chinese Rare-Earth Ban Send It Up 6%. Here’s How Much His Gain Has Grown",7195a87a-27e2-3fd5-835f-4447befa000a
+2026-12-23T20:03:38Z,USAR,2026-12-23T13:57:10Z,Investing.com,Rare earth stocks rally on China curb fears. Which setups stand out?,3effb178-4850-3210-a494-06738fdb9a9d
+2026-12-23T20:03:38Z,USAR,2026-12-23T13:02:01Z,Motley Fool,Is USA Rare Earth at $5.50 a Bargain or a Trap?,ce2a6ef6-b6dd-3d30-b0d9-a010985f3562
+2026-12-23T20:03:38Z,USAR,2026-12-23T12:16:00Z,Proactive,"MARKETS LIVE: Wall Street shrugs off stubborn inflation, FTSE finishes strongly",0674bcac-d689-30df-9e46-d315fe242536
+2026-12-23T20:03:38Z,USAR,2026-12-23T11:28:16Z,Stocktwits,"MP, USAR, CRML  Rise As China Reportedly Weighs Broader Rare-Earth Curbs Over US Chip Bill, Including Possible Outright Ban",ad0bc2ab-9e4a-3386-b880-c2af30dd97d5
+2026-12-23T20:03:38Z,USAR,2026-12-23T10:07:09Z,Simply Wall St.,Rare Earth Stocks to Watch If China Tightens Supply Again,1639baf4-8572-3ab4-adcf-a090d6bb50e6
+2026-12-23T20:03:38Z,USAR,2026-12-22T18:12:22Z,Simply Wall St.,Why Did USA Rare Earth (USAR) Move Today?,04a4ea4c-f9f7-3827-ac62-f9ec6dfe6a4b
+2026-12-23T20:03:38Z,USAR,2026-12-22T16:11:41Z,TIKR,MP Materials Soars 11% on Rare Earth Retaliation Positioning as China Says U.S. Is “Hurting Itself”,e46e18f8-e268-33de-970d-044c5b80cc22
+2026-12-23T20:03:38Z,USAR,2026-12-22T15:04:16Z,24/7 Wall St.,MP Materials Is Up 7% as Traders Bet China Could Retaliate With Rare Earths. What Will It Take to Get MP Stock Back to $50?,b3b92c5e-7ff6-32eb-a62b-77cf0d88bc7a
+2026-12-23T20:03:38Z,USAR,2026-12-22T14:49:00Z,Proactive,USA Rare Earth warns of default risk on $1.6 billion government financing deal,f6ee983e-daff-3f55-b164-c4cc5f413474
+2026-12-23T20:03:38Z,UUUU,2026-12-23T15:31:20Z,Motley Fool,Why Energy Fuels Stock Popped on Wednesday,369b232f-38f8-3787-880e-06b592a90575
+2026-12-23T20:03:38Z,UUUU,2026-12-23T15:11:08Z,TIKR,MP Materials Climbs 6% as China Weighs Rare Earth Ban: Gavin Baker Calls DUV Curbs “Ill-Conceived”,c84cd798-c0c1-38f7-98ed-4af9e1ad90ed
+2026-12-23T20:03:38Z,UUUU,2026-12-23T13:10:36Z,Simply Wall St.,Canadian Stock Market Today: TSX Futures Steady As Oil Driven Inflation Risks Return,50e2a39d-58e0-3f28-a70c-aee15ca08fe7
+2026-12-23T20:03:38Z,UUUU,2026-12-22T16:11:41Z,TIKR,MP Materials Soars 11% on Rare Earth Retaliation Positioning as China Says U.S. Is “Hurting Itself”,e46e18f8-e268-33de-970d-044c5b80cc22
+2026-12-23T20:03:38Z,UUUU,2026-12-22T09:42:30Z,Mining Technology,Energy Fuels agrees Australian monazite purchase for White Mesa,86e6bf67-a28b-3b05-91d2-db5fde351eda
+2026-12-23T20:03:38Z,UUUU,2026-12-21T16:16:48Z,Motley Fool,Why Energy Fuels Stock Popped Then Dropped Today,f17e7368-0891-38b1-86c7-1fd8620d1f59
+2026-12-23T20:03:38Z,UUUU,2026-12-21T15:07:00Z,Zacks,UUUU Secures Monazite Supply: Can It Strengthen Its Rare Earth Business?,2d1814a5-80a7-3d42-b7ab-50a7f8157f41
+2026-12-23T20:03:38Z,UUUU,2026-12-21T14:30:00Z,Zacks,MP vs. UUUU: Which Rare Earth Stock is a Better Pick Now?,4eb69a93-66e0-3386-b48b-26aa60248ba1
+2026-12-23T20:03:38Z,UUUU,2026-12-21T13:29:28Z,Stocktwits,"UUUU Stock Gains After Energy Fuels Lands Australian Supply Deal For 1,048 Tonnes Of Rare Earth Feedstock",7698b87c-2bb4-366a-9e18-841479fa7c1e
+2026-12-23T20:03:38Z,UUUU,2026-12-21T12:09:11Z,MT Newswires,Energy Fuels Buys Australian Monazite to Boost Rare Earth Magnet Supply Chain,7831f08a-6244-307d-9c44-edcdc72cc7fc
+2026-12-23T20:03:38Z,UUUU,2026-12-21T11:55:07Z,MT Newswires,"Energy Fuels Secures 1,048 Tonnes of Australian Monazite for Rare Earth Supply Chain",5fbe970a-3284-3fc5-a7a0-95f4c877169c
+2026-12-23T20:03:38Z,UUUU,2026-12-21T11:15:05Z,CanadianMarkets.news,Energy Fuels Inc. (NYSE American: UUUU) Expands Rare Earth Feedstock Supply with Additional Australian Monazite Purchase,00da301d-fb24-3607-9371-d75352321f7a
+2026-12-23T20:03:38Z,UUUU,2026-12-21T11:15:00Z,PR Newswire,Energy Fuels Announces Australian Monazite Purchase Agreement to Support Rare Earth Magnet Supply Chain,29730fbb-469e-31fd-bb5e-427905649395
+2026-12-23T20:03:38Z,UUUU,2026-12-21T11:15:00Z,CNW Group,Energy Fuels Announces Australian Monazite Purchase Agreement to Support Rare Earth Magnet Supply Chain,b2720edf-e0d2-30fd-a620-f6b2430f26cc
+2026-12-23T20:03:38Z,UUUU,2026-12-18T13:09:21Z,Simply Wall St.,Canadian Stock Market Today: TSX Futures Nudge Higher On Oil Spike And Retail Test,8471a7eb-cd3f-3ac9-a482-2bb8ae470df2
+2026-12-23T20:03:38Z,UUUU,2026-12-17T23:18:48Z,Simply Wall St.,Energy Fuels Stock Has The Bull Case Changed After German Magnet Expansion Talks?,f0d9cefd-9135-32e3-83d5-9d629dd11d9a
+2026-12-23T20:03:38Z,UUUU,2026-12-17T11:10:27Z,Simply Wall St.,Energy Fuels (TSX:EFR) Stock May Still Look Rich Following Germany Magnet Expansion,a7d4b204-fc61-3025-a169-40f7e6c19300
+2026-12-23T20:03:38Z,UUUU,2026-12-17T10:15:00Z,Moneywise,Pentagon invests $500M in a scrappy startup recycling e-waste into rare earth metals to cut China's dominance,23b08f4c-a5f9-32b0-8377-1e21d6bb0e65
+2026-12-23T20:03:38Z,UUUU,2026-12-17T10:08:34Z,Simply Wall St.,Is Energy Fuels (TSX:EFR) Undervalued As Its Germany Rare Earth Magnet Push Expands?,81e4216f-f35f-339e-b39c-d66163e19f29
+2026-12-23T20:03:38Z,UUUU,2026-12-16T19:47:41Z,Zacks,Wall Street Bulls Look Optimistic About Energy Fuels (UUUU): Should You Buy?,8da55267-5642-3932-9356-f31d1e8026b4
+2026-12-23T20:03:38Z,XRTX,2026-11-24T22:02:18Z,MT Newswires,XORTX Therapeutics Targets Fourth-Quarter FDA and Health Canada Submissions,572fdc24-4a89-3434-b1df-01bdf731ea77
+2026-12-23T20:03:38Z,XRTX,2026-11-24T21:05:00Z,GlobeNewswire,"XORTX Advances Planned Health Canada and FDA Submissions for XORLO™ Clinical Trial,  Targeted for Year End 2026",de73992e-7b9b-3d36-a82c-7377a084868b
+2026-12-23T20:03:38Z,XRTX,2026-11-16T13:05:00Z,GlobeNewswire,XORTX Completes Manufacturing of Clinical Drug Supply,c0dda3b8-714a-3f2a-ab41-f2c117aed675
+2026-12-23T20:03:38Z,XRTX,2026-11-13T17:58:27Z,MT Newswires,Xortx Therapeutics Gets Japanese Patent for XRx-101 Program,35188bad-1dac-32b7-bb05-e2d33ea415cf
+2026-12-23T20:03:38Z,XRTX,2026-11-13T17:00:00Z,GlobeNewswire,XORTX Patent Allowed for XRx-101 Program by Japan Patent Office,93ea8c55-9ca8-35ac-82e2-edf8c5781c65
+2026-12-23T20:03:38Z,XRTX,2026-10-08T20:00:00Z,GlobeNewswire,XORTX Outlines Anticipated Health Canada Clinical Trial Application for XRx-026 for Gout,4efc302c-5920-3cbf-a9ce-d1a6a733713c
+2026-12-23T20:03:38Z,XRX,2026-12-23T18:32:49Z,24/7 Wall St.,Xerox Stock Is Up 127% in 4 Days as AI Hackers Make Paper Cool Again,cfea816c-291e-3b0a-9ea2-fed586bf0329
+2026-12-23T20:03:38Z,XRX,2026-12-23T17:36:46Z,Yahoo Finance,"These 2 analog stocks are finishing the year on a hot streak, thanks to AI fears",e93173c7-b45b-4630-8753-aa520b62be84
+2026-12-23T20:03:38Z,XRX,2026-12-23T11:35:39Z,MT Newswires,"Social Buzz: Wallstreetbets Stocks Mixed Pre-Bell; Xerox, SpaceX to Open Higher",413e60e9-7777-318b-ac98-40ab16f44c92
+2026-12-23T20:03:38Z,XRX,2026-12-22T18:01:43Z,GuruFocus.com,Xerox Stock Surges On Unexpected Twist,e6864653-47ea-3221-a400-33ed22f8fa9c
+2026-12-23T20:03:38Z,XRX,2026-12-22T15:30:18Z,Associated Press,BC-Most Active Stocks,f84a5d13-af78-32ef-bd0c-42748743cc9a
+2026-12-23T20:03:38Z,XRX,2026-12-22T10:30:47Z,BeInCrypto,Xerox Stock Jumps 42% as AI Cyberattacks Spark an Unexpected Paper Boom,7aed1bcd-bdd7-3567-b823-b8a7b3240a18
+2026-12-23T20:03:38Z,XRX,2026-12-18T01:31:44Z,Insider Monkey,"Xerox Holdings Corporation (XRX): Among the Top Stocks to Buy With $1,000 Heading Into 2027",7c81c208-14a5-386b-bff9-7391219d9d34
+2026-12-23T20:03:38Z,XRX,2026-12-03T15:30:00Z,Zacks,Here's Why You Should Retain XRX Stock in Your Portfolio for Now,e6af13c8-e33b-316b-9b84-5da747b6a69f
+2026-12-23T20:03:38Z,XRX,2026-12-02T14:50:00Z,GlobeNewswire,"Global Multifunctional Printer Market Report and Forecast to 2035 | $64 Billion Opportunity Driven by Managed Print Services, AI, Cloud Security, and Sustainability",f62f40fc-9ea2-3cde-9446-78ed588ef48c
+2026-12-23T20:03:38Z,XRX,2026-11-23T23:58:29Z,Trefis,Own HP Stock? Memory Costs Are The Risk,9f88220d-f1fb-3d18-b69f-1aab1237f51f
+2026-12-23T20:03:38Z,XRX,2026-11-23T06:36:15Z,Motley Fool,Xerox: 3 Key Takeaways for Long-Term Investors,21f3a4ed-87d0-330b-838b-8971e580bf86
+2026-12-23T20:03:38Z,XRX,2026-11-20T14:30:00Z,GlobeNewswire,"Global Printers, Scanners and Imaging Market Report 2026: $97.63 Billion Forecast to 2030 | HP, Canon, Seiko Epson and Xerox Accelerate AI, Cloud and Sustainable Workflows",daf4213f-87a3-3c6f-a9a5-c34c42eeef6d
+2026-12-23T20:03:38Z,XRX,2026-11-20T09:50:51Z,TIKR,"TSMC Is 28% Below Its High. Another Director Just Bought $500,000 of Stock as Demand Stays “Extremely Robust”",6c59551b-ebdd-33a4-a487-ee91d3165c25
+2026-12-23T20:03:38Z,XRX,2026-11-19T14:39:00Z,GlobeNewswire,"Global Multi-Functional Printer Market Forecast and Opportunities to 2035 | HP, Canon, Xerox, Brother and Ricoh Accelerate AI, Cloud and Inkjet Growth Toward $56.44 Billion",14296240-74d8-3a5a-8fe9-ac3e277a029c
+2026-12-23T20:03:38Z,XRX,2026-11-17T15:10:53Z,Trefis,What Does SMCI Stock Offer That HP Does Not?,3f3abea1-ef0c-3506-85a1-da36be147c10
+2026-12-23T20:03:38Z,XRX,2026-11-16T14:30:00Z,Fortune,I led Xerox through a massive industry shift. Here’s what I learned,010811c9-4942-3a87-9c93-21f7e0af9c3c
+2026-12-23T20:03:38Z,XRX,2026-11-09T13:15:02Z,Zacks,Investing in Xerox (XRX)? Don't Miss Assessing Its International Revenue Trends,aff8fff0-f95f-3871-8d28-70d7acb23685
