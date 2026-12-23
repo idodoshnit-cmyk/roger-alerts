@@ -2696,3 +2696,10 @@ combo|77|XRX|15:35,15:42,open
 combo|121|XRX|15:35,15:42,open
 combo|133|XRX|15:35,15:42,open
 batch|244|LONA|15:25,15:42,open
+candle|195|DDL|14:40,16:07,close
+candle|190|DDL|14:45,16:07,close
+batch|259|DDL|14:35,16:07,target
+batch|249|UUUU|14:40,16:07,stop
+batch|237|REA|15:00,16:07,own_exit
+batch|236|DDL|15:15,16:07,close
+batch|431|UP|15:25,16:07,target
