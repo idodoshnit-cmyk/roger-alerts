@@ -1,13 +1,13 @@
 date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
-2026-12-24,B33 ORB5,own,own,0,0,0,,,0,0,0,
-2026-12-24,B34 ORB15,own,own,0,0,0,,,0,0,0,
-2026-12-24,B35 ORB30,own,own,0,0,0,,,0,0,0,
-2026-12-24,B36 GAPGO,own,own,0,0,0,,,0,0,0,
-2026-12-24,B37 MICRO,own,own,0,0,0,,,0,0,0,
-2026-12-24,B38 VWAPPB,own,own,0,0,0,,,0,0,0,
-2026-12-24,B39 SHANNON,own,own,0,0,0,,,0,0,0,
-2026-12-24,B40 FLAG,own,own,0,0,0,,,0,0,0,
-2026-12-24,B41 R2G,own,own,0,0,0,,,0,0,0,
-2026-12-24,B42 FIRSTPB,own,own,0,0,0,,,0,0,0,
-2026-12-24,B43 ELEPHANT,own,own,0,0,0,,,0,0,0,
-2026-12-24,B44 DIPCH,own,own,0,0,0,,,0,0,0,
+2026-12-24,B33 ORB5,own,own,0,2,1,50.0,1.0,2.0,5,0,AGLT JUNS
+2026-12-24,B34 ORB15,own,own,0,2,1,50.0,-2.085,-4.17,9,0,JDZG AGLT
+2026-12-24,B35 ORB30,own,own,0,2,1,50.0,-0.605,-1.21,7,0,AGLT ASST
+2026-12-24,B36 GAPGO,own,own,0,0,0,,,0.0,0,0,
+2026-12-24,B37 MICRO,own,own,0,1,0,0.0,-3.82,-3.82,1,0,RGP
+2026-12-24,B38 VWAPPB,own,own,0,2,1,50.0,0.885,1.77,9,0,GFUZ AGLT
+2026-12-24,B39 SHANNON,own,own,0,1,0,0.0,-0.69,-0.69,1,0,AGLT
+2026-12-24,B40 FLAG,own,own,0,0,0,,,0.0,0,0,
+2026-12-24,B41 R2G,own,own,0,2,1,50.0,0.935,1.87,9,0,PRLD ASST
+2026-12-24,B42 FIRSTPB,own,own,0,2,0,0.0,-6.38,-12.76,7,0,EHGO LICN
+2026-12-24,B43 ELEPHANT,own,own,0,2,0,0.0,-0.94,-1.88,6,0,ASST PRLD
+2026-12-24,B44 DIPCH,own,own,0,0,0,,,0.0,0,0,
