@@ -1,1 +1,1 @@
-15:42 ET bot_check: 14/19 OK | FAIL: board_rows_batch: 208/211 missing [414, 435, 436] | board_rows_committee: 0/5 missing [354, 355, 356, 357, 358] | collector(quotes.csv): 1000000000 min | fresh_committee_trades: 1000000000 min | bars_files: 0
+15:47 ET bot_check: 14/19 OK | FAIL: board_rows_batch: 208/211 missing [414, 435, 436] | board_rows_committee: 0/5 missing [354, 355, 356, 357, 358] | collector(quotes.csv): 1000000000 min | fresh_committee_trades: 1000000000 min | bars_files: 0

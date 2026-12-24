@@ -284,3 +284,22 @@ check_et,item,status,detail
 2026-12-24T15:42,fresh_committee_trades,FAIL,1000000000 min
 2026-12-24T15:42,bars_files,FAIL,0
 2026-12-24T15:42,lab_emails,OK,taken [] sent [] missing []
+2026-12-24T15:47,board_rows_strat,OK,12/12
+2026-12-24T15:47,board_rows_combo,OK,101/101
+2026-12-24T15:47,board_rows_guide,OK,38/38
+2026-12-24T15:47,board_rows_candle,OK,25/25
+2026-12-24T15:47,board_rows_batch,FAIL,"208/211 missing [414, 435, 436]"
+2026-12-24T15:47,board_rows_tuned,OK,12/12
+2026-12-24T15:47,board_rows_committee,FAIL,"0/5 missing [354, 355, 356, 357, 358]"
+2026-12-24T15:47,board_unknown_bots,OK,[]
+2026-12-24T15:47,roger_shadow_live(heartbeat),OK,1000000000 min
+2026-12-24T15:47,collector(quotes.csv),FAIL,1000000000 min
+2026-12-24T15:47,fresh_strat_trades,OK,0 min
+2026-12-24T15:47,fresh_combo_trades,OK,0 min
+2026-12-24T15:47,fresh_guide_trades,OK,0 min
+2026-12-24T15:47,fresh_candle_trades,OK,0 min
+2026-12-24T15:47,fresh_batch_trades,OK,0 min
+2026-12-24T15:47,fresh_tuned_trades,OK,0 min
+2026-12-24T15:47,fresh_committee_trades,FAIL,1000000000 min
+2026-12-24T15:47,bars_files,FAIL,0
+2026-12-24T15:47,lab_emails,OK,taken [] sent [] missing []
