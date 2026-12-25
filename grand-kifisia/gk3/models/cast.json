@@ -1,0 +1,202 @@
+{
+ "version": 1,
+ "_doc": "Named characters of Grand Kifisia. Format: docs/CHARACTERS.md. 'player' is the hero; 'characters' are placed in the street by 75_npc.js.",
+ "player": {
+  "av": "m16",
+  "name": "You",
+  "scale": 1.0
+ },
+ "characters": [
+  {
+   "id": "homeless",
+   "name": "Mr. Lefteris",
+   "av": "m05",
+   "scale": 0.985,
+   "build": 0.97,
+   "tint": [
+    "#8d8a80",
+    "#6f6a62"
+   ],
+   "posture": 0.1,
+   "at": {
+    "poi": "Sephora",
+    "fallback": "Hondos center",
+    "xz": [
+     268,
+     -1
+    ],
+    "side": 2.6,
+    "out": 0.62
+   },
+   "does": "sit_ground",
+   "props": [
+    "cardboard",
+    "blanket",
+    "bag",
+    "cup"
+   ],
+   "lines": [
+    "Kalimera, my friend. Don't mind me — I am only watching Kifisia go by.",
+    "Forty years I was a typesetter at a newspaper on Sofokleous Street. Then the machines came, and then the crisis.",
+    "The girls from the shop bring me water when it is hot. Good kids.",
+    "If you pass Mythos, the smell alone is half a meal. Ah… a pita gyro with everything.",
+    "A man can lose a house and still keep his manners. Have a beautiful day."
+   ],
+   "thanks": {
+    "coin": [
+     "God bless you, paidi mou. Truly.",
+     "Again? You have a good heart. Thank you."
+    ],
+    "food": [
+     "For me? …Thank you. I will remember this, my friend.",
+     "You are spoiling an old man. Efharisto poli."
+    ],
+    "any": [
+     "Thank you. Na eisai kala."
+    ]
+   },
+   "mission": "stranger"
+  },
+  {
+   "name": "ISA IB Student",
+   "label": "ISA IB Student",
+   "linesRandom": true,
+   "lines": [
+    "IB is destroying me. Three IAs due Friday.",
+    "Extended Essay, TOK essay, CAS hours... I haven't slept since September.",
+    "HL Math AA. Don't ask.",
+    "I have a TOK presentation tomorrow and I still don't know what knowledge is.",
+    "Predicted grades come out next week. Pray for me.",
+    "CAS reflection number fourteen: I am reflecting on how tired I am.",
+    "My IA word count is 2,203. The limit is 2,200. I'm in crisis.",
+    "People say IB prepares you for university. University is a vacation compared to this.",
+    "Paper 2 is in nine days. I've started crying in advance.",
+    "If you see my Extended Essay supervisor, I'm not here.",
+    "I opened my Chemistry IA document and closed it again. That counts as progress, right?",
+    "Someone asked me what I do for fun. I said 'internal assessments'. I wasn't joking.",
+    "My Language A commentary is due at midnight. It is 11:40. Do not distract me.",
+    "TOK says 'how do we know what we know?'. I know I'm tired.",
+    "Forty-five points. I just want forty. I'd take thirty-eight. Okay, thirty-five."
+   ],
+   "wear": "backpack",
+   "protected": true,
+   "_doc": "fictional teenage IB student (OWNER_BRIEF item 13), not based on a real person",
+   "id": "ib_gate",
+   "av": "f12",
+   "scale": 0.97,
+   "build": 0.97,
+   "at": {
+    "isaGate": true,
+    "dist": 6
+   },
+   "does": "text",
+   "hours": [
+    7,
+    20.5
+   ],
+   "only": {
+    "ask": "So… how is IB going?",
+    "bye": "Good luck. You've got this!"
+   }
+  },
+  {
+   "name": "ISA IB Student",
+   "label": "ISA IB Student",
+   "linesRandom": true,
+   "lines": [
+    "IB is destroying me. Three IAs due Friday.",
+    "Extended Essay, TOK essay, CAS hours... I haven't slept since September.",
+    "HL Math AA. Don't ask.",
+    "I have a TOK presentation tomorrow and I still don't know what knowledge is.",
+    "Predicted grades come out next week. Pray for me.",
+    "CAS reflection number fourteen: I am reflecting on how tired I am.",
+    "My IA word count is 2,203. The limit is 2,200. I'm in crisis.",
+    "People say IB prepares you for university. University is a vacation compared to this.",
+    "Paper 2 is in nine days. I've started crying in advance.",
+    "If you see my Extended Essay supervisor, I'm not here.",
+    "I opened my Chemistry IA document and closed it again. That counts as progress, right?",
+    "Someone asked me what I do for fun. I said 'internal assessments'. I wasn't joking.",
+    "My Language A commentary is due at midnight. It is 11:40. Do not distract me.",
+    "TOK says 'how do we know what we know?'. I know I'm tired.",
+    "Forty-five points. I just want forty. I'd take thirty-eight. Okay, thirty-five."
+   ],
+   "wear": "backpack",
+   "protected": true,
+   "_doc": "fictional teenage IB student (OWNER_BRIEF item 13), not based on a real person",
+   "id": "ib_starbucks",
+   "av": "m11",
+   "scale": 0.98,
+   "build": 0.95,
+   "at": {
+    "seat": "Starbucks",
+    "alt": {
+     "poi": "Starbucks",
+     "side": 3.2,
+     "out": 1.4
+    },
+    "own": true
+   },
+   "does": "sit_table",
+   "props": [
+    "laptop"
+   ],
+   "altDoes": "text",
+   "only": {
+    "ask": "So… how is IB going?",
+    "bye": "Good luck. You've got this!"
+   }
+  },
+  {
+   "name": "ISA IB Student",
+   "label": "ISA IB Student",
+   "linesRandom": true,
+   "lines": [
+    "IB is destroying me. Three IAs due Friday.",
+    "Extended Essay, TOK essay, CAS hours... I haven't slept since September.",
+    "HL Math AA. Don't ask.",
+    "I have a TOK presentation tomorrow and I still don't know what knowledge is.",
+    "Predicted grades come out next week. Pray for me.",
+    "CAS reflection number fourteen: I am reflecting on how tired I am.",
+    "My IA word count is 2,203. The limit is 2,200. I'm in crisis.",
+    "People say IB prepares you for university. University is a vacation compared to this.",
+    "Paper 2 is in nine days. I've started crying in advance.",
+    "If you see my Extended Essay supervisor, I'm not here.",
+    "I opened my Chemistry IA document and closed it again. That counts as progress, right?",
+    "Someone asked me what I do for fun. I said 'internal assessments'. I wasn't joking.",
+    "My Language A commentary is due at midnight. It is 11:40. Do not distract me.",
+    "TOK says 'how do we know what we know?'. I know I'm tired.",
+    "Forty-five points. I just want forty. I'd take thirty-eight. Okay, thirty-five."
+   ],
+   "wear": "backpack",
+   "protected": true,
+   "_doc": "fictional teenage IB student (OWNER_BRIEF item 13), not based on a real person",
+   "id": "ib_platform",
+   "av": "f03",
+   "scale": 0.96,
+   "at": {
+    "role": "platform",
+    "near": [
+     -375,
+     -100
+    ],
+    "alt": {
+     "key": "station",
+     "offset": [
+      0,
+      0
+     ]
+    }
+   },
+   "does": "phone",
+   "hours": [
+    6,
+    23.5
+   ],
+   "altDoes": "phone",
+   "only": {
+    "ask": "So… how is IB going?",
+    "bye": "Good luck. You've got this!"
+   }
+  }
+ ]
+}

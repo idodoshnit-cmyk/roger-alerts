@@ -1,3 +1,5 @@
+> **DEAD TASK (2026-12-05): do not do this.** The owner declined a Google Map Tiles API key, and Google 3D Tiles would also need public hosting. Google imagery/tiles are not used in this project.
+
 # g3d — prototype: Grand Kifisia on Google Photorealistic 3D Tiles (owner, 2026-11-21 13:40)
 Owner: "I want a real 1:1 copy of the surface, everything super realistic as if I'm really walking in the street, best there is."
 Build a SEPARATE prototype in scratchpad/gk3d/ (you own gk3d/**, tools/g3d/**, docs/G3D.md). Do not touch gk3/.

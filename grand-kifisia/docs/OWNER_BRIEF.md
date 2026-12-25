@@ -93,3 +93,9 @@ Kifisia, responsible for making it a copy-paste of the real one."
 "Time to make the best game in the world. Go over all the chats, see what my complaints were, and don't you dare come back to me until every
 single thing is 100%, the best there is." -> docs/MASTER_CHECKLIST.md is the list of every complaint since day one with an acceptance test
 for each. The commander scores every line every round; nothing is "done" until it passes its test with screenshot/JSON evidence.
+
+## 20. (2026-12-05) Owner: "this time really do it well"
+"No no no — the car is still hard to drive; from the moment I enter the map it's hard to get out; the game still doesn't look nearly realistic
+enough — make it 1000x more realistic; the driving is very very very broken; the streets are not how they really are; the buildings don't look
+like what I asked for. Do whatever it takes. This time really do it well." -> priorities: driving (E1/E2), map exit + GPS (G3), realism (C1),
+streets (A1), buildings (B1). Specs: docs/qa/drive_SPEC.md, docs/qa/mapctl_SPEC.md.
