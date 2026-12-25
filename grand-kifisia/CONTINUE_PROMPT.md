@@ -4,7 +4,9 @@ STEP 1 — get the code (public GitHub repo, no login needed):
   git clone --depth 1 -b claude/friendly-pasteur-5edxg6 https://github.com/idodoshnit-cmyk/roger-alerts.git
   cd roger-alerts/grand-kifisia
 (If this session already has the repo roger-alerts: check out branch claude/friendly-pasteur-5edxg6 and cd grand-kifisia.
- If I uploaded grand-kifisia-game.zip instead: unzip it and cd grand-kifisia.)
+ If I uploaded zip files instead: unzip ALL of them into the same folder (gk-code.zip = code, docs, tools, bot logs and the unintegrated
+  work files; gk-assets-models.zip + gk-assets-textures.zip = the 3D people/cars and the textures), then cd grand-kifisia.
+  If git is available, run git init there and commit, so your work can be pushed later.)
 Commit and push your work regularly so nothing is lost (`bash tools/backup.sh "<label>"` commits + pushes this folder).
 
 STEP 2 — read completely before changing anything: HANDOFF_PROMPT.md (full context, rules, file map, how to test),
