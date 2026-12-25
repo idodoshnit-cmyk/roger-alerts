@@ -896,3 +896,23 @@ check_et,item,status,detail
 2026-12-25T13:27,bars_files,OK,57
 2026-12-25T13:27,bars_feed_alive,FAIL,"newest bar 17:00, 0% of 57 tickers have a bar in the last 25 min"
 2026-12-25T13:27,lab_emails,OK,taken [] sent [] missing []
+2026-12-25T13:32,board_rows_strat,OK,12/12
+2026-12-25T13:32,board_rows_combo,OK,101/101
+2026-12-25T13:32,board_rows_guide,OK,38/38
+2026-12-25T13:32,board_rows_candle,OK,25/25
+2026-12-25T13:32,board_rows_batch,FAIL,"208/211 missing [414, 435, 436]"
+2026-12-25T13:32,board_rows_tuned,OK,12/12
+2026-12-25T13:32,board_rows_committee,FAIL,"0/5 missing [354, 355, 356, 357, 358]"
+2026-12-25T13:32,board_unknown_bots,OK,[]
+2026-12-25T13:32,roger_shadow_live(heartbeat),OK,2 min
+2026-12-25T13:32,collector(quotes.csv),OK,1 min
+2026-12-25T13:32,fresh_strat_trades,OK,0 min
+2026-12-25T13:32,fresh_combo_trades,OK,0 min
+2026-12-25T13:32,fresh_guide_trades,OK,0 min
+2026-12-25T13:32,fresh_candle_trades,OK,0 min
+2026-12-25T13:32,fresh_batch_trades,OK,0 min
+2026-12-25T13:32,fresh_tuned_trades,OK,0 min
+2026-12-25T13:32,fresh_committee_trades,FAIL,1000000000 min
+2026-12-25T13:32,bars_files,OK,57
+2026-12-25T13:32,bars_feed_alive,FAIL,"newest bar 17:00, 0% of 57 tickers have a bar in the last 25 min"
+2026-12-25T13:32,lab_emails,OK,taken [] sent [] missing []
