@@ -1,0 +1,28 @@
+name: Keeper (starts the bot at 13:00Z)
+
+# 12-25 audit A87: GitHub crons fired ~6 h late on 12-22..24, so the 10:30 signals were lost.
+# This workflow keeps a chain of sleeping runs alive and dispatches alerts.yml + shadow.yml
+# at 13:00Z on weekdays, only if no run of them is already queued or running today.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 22 * * 0-4"   # restarts the chain if it ever breaks (late is fine)
+
+concurrency:
+  group: keeper
+  cancel-in-progress: true   # the newest keeper wins, so the chain never forks
+
+permissions:
+  actions: write
+
+jobs:
+  keep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: python3 tools/keeper.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
