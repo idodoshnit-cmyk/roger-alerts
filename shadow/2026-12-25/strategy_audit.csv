@@ -1,13 +1,13 @@
 bot,ticker,time,status,detail
 MICRO,GFUZ,09:45,MISSED,spec entry 5.33 stop 5.18
 VWAPPB,GFUZ,10:10,MISSED,spec entry 5.39 stop 5.274
-ORB15,NWCL,10:00,MISSED,spec entry 3.43 stop 3.23
-ORB30,NWCL,10:00,MISSED,spec entry 3.43 stop 3.23
-R2G,NWCL,10:00,MISSED,spec entry 3.43 stop 3.23
-FIRSTPB,NWCL,09:40,MISSED,spec entry 3.35 stop 3.281
 ORB15,EHGO,10:00,MISSED,spec entry 3.92 stop 3.65
 ORB30,EHGO,10:00,MISSED,spec entry 3.92 stop 3.528
 VWAPPB,EHGO,13:55,MISSED,spec entry 3.75 stop 3.671
 R2G,EHGO,10:00,MISSED,spec entry 3.791 stop 3.5
 FIRSTPB,EHGO,09:40,MISSED,spec entry 3.85 stop 3.65
 ELEPHANT,EHGO,13:10,MISSED,spec entry 3.66 stop 3.54
+ORB15,NWCL,10:00,MISSED,spec entry 3.43 stop 3.23
+ORB30,NWCL,10:00,MISSED,spec entry 3.43 stop 3.23
+R2G,NWCL,10:00,MISSED,spec entry 3.43 stop 3.23
+FIRSTPB,NWCL,09:40,MISSED,spec entry 3.35 stop 3.281
