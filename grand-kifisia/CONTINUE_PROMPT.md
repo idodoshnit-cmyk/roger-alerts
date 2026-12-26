@@ -1,13 +1,11 @@
 Continue my game "Grand Kifisia" EXACTLY where the previous Claude stopped. Answer me in Hebrew (the game itself stays in English).
 
-STEP 1 — get the code (public GitHub repo, no login needed):
-  git clone --depth 1 -b claude/friendly-pasteur-5edxg6 https://github.com/idodoshnit-cmyk/roger-alerts.git
-  cd roger-alerts/grand-kifisia
-(If this session already has the repo roger-alerts: check out branch claude/friendly-pasteur-5edxg6 and cd grand-kifisia.
- If I uploaded zip files instead: unzip ALL of them into the same folder (gk-code.zip = code, docs, tools, bot logs and the unintegrated
-  work files; gk-assets-models.zip + gk-assets-textures.zip = the 3D people/cars and the textures), then cd grand-kifisia.
-  If git is available, run git init there and commit, so your work can be pushed later.)
-Commit and push your work regularly so nothing is lost (`bash tools/backup.sh "<label>"` commits + pushes this folder).
+STEP 1 — get the code. Everything is in ONE file I gave you: grand-kifisia.zip (the full game incl. 3D models and textures, all docs,
+tools, bot logs and the unfinished work). Unzip it into a new empty folder; you get START_HERE.md (this text) and the folder grand-kifisia/.
+  cd grand-kifisia && git init && git add -A && git commit -qm "Grand Kifisia: start from handoff"   (so every change can be saved/pushed later)
+(Same code, if the zip is missing: git clone --depth 1 -b claude/friendly-pasteur-5edxg6 https://github.com/idodoshnit-cmyk/roger-alerts.git
+ and cd roger-alerts/grand-kifisia.) Commit regularly; if the folder has a git remote, `bash tools/backup.sh "<label>"` commits + pushes it.
+Note: work/<bot>/ in the zip holds only each bot's PROGRESS.md and the unfinished files listed below (the stale copies were left out).
 
 STEP 2 — read completely before changing anything: HANDOFF_PROMPT.md (full context, rules, file map, how to test),
 docs/OWNER_BRIEF.md (everything I asked for, items 1–20), docs/MASTER_CHECKLIST.md (acceptance test per complaint),
