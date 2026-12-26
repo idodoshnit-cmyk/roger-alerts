@@ -1,11 +1,12 @@
 Continue my game "Grand Kifisia" EXACTLY where the previous Claude stopped. Answer me in Hebrew (the game itself stays in English).
 
-STEP 1 — get the code. Everything is in ONE file I gave you: grand-kifisia.zip (the full game incl. 3D models and textures, all docs,
-tools, bot logs and the unfinished work). Unzip it into a new empty folder; you get START_HERE.md (this text) and the folder grand-kifisia/.
-  cd grand-kifisia && git init && git add -A && git commit -qm "Grand Kifisia: start from handoff"   (so every change can be saved/pushed later)
-(Same code, if the zip is missing: git clone --depth 1 -b claude/friendly-pasteur-5edxg6 https://github.com/idodoshnit-cmyk/roger-alerts.git
- and cd roger-alerts/grand-kifisia.) Commit regularly; if the folder has a git remote, `bash tools/backup.sh "<label>"` commits + pushes it.
-Note: work/<bot>/ in the zip holds only each bot's PROGRESS.md and the unfinished files listed below (the stale copies were left out).
+STEP 1 — get the code yourself (public GitHub repo, no login needed; I do not need to upload anything):
+  git clone --depth 1 -b claude/friendly-pasteur-5edxg6 https://github.com/idodoshnit-cmyk/roger-alerts.git
+  cd roger-alerts/grand-kifisia
+If git clone is blocked, download https://codeload.github.com/idodoshnit-cmyk/roger-alerts/tar.gz/refs/heads/claude/friendly-pasteur-5edxg6
+and extract only the grand-kifisia folder. (If I uploaded grand-kifisia.zip instead: unzip it; it has START_HERE.md + grand-kifisia/.)
+The folder grand-kifisia/ is the whole project. Work only inside it. Commit your changes regularly with git so nothing is lost
+(if you can push, `bash tools/backup.sh "<label>"` commits + pushes). Ignore the rest of the roger-alerts repo (unrelated).
 
 STEP 2 — read completely before changing anything: HANDOFF_PROMPT.md (full context, rules, file map, how to test),
 docs/OWNER_BRIEF.md (everything I asked for, items 1–20), docs/MASTER_CHECKLIST.md (acceptance test per complaint),
