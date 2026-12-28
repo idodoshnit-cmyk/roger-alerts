@@ -1,0 +1,4 @@
+fetched 104 of 104 10:30:21
+early 2026-12-28 10:30: 1 bar files have the 10:30 candle, stand-ins 77 (rmp 52)
+step done strat_bots.py 10:30:23.32
+step done combo_bots.py 10:30:24.07
