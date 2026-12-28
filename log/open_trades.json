@@ -1,28 +1,25 @@
 {
- "date": "2026-12-23",
- "day_r": 0.42,
+ "date": "2026-12-28",
+ "day_r": 0.0,
  "stopped": false,
  "trades": [
   {
-   "ticker": "HTCR",
-   "setup": "holy_grail",
-   "entry": 2.38,
-   "stop": 2.142,
-   "target": 2.856,
-   "i": 59,
-   "open": false,
-   "r": 0.42,
-   "p": 0.5711750136371091,
+   "ticker": "GFUZ",
+   "setup": "orb15",
+   "entry": 5.145,
+   "stop": 4.6305,
+   "target": 6.1739999999999995,
+   "i": 3,
+   "open": true,
+   "r": null,
+   "p": 0.6271209709834317,
    "plan": "tp20",
-   "shares": 21,
-   "k": 75,
+   "shares": 9,
+   "k": 40,
    "half": false,
    "bank": 0.0,
-   "risk": 0.238,
-   "warned": true,
-   "how": "close",
-   "pct": 0.04201681473675901
+   "risk": 0.5145
   }
  ],
- "done": true
+ "done": false
 }
