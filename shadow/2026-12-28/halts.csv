@@ -109,3 +109,4 @@ first_seen_utc,symbol,name,market,reason,halt_date,halt_time,pause_price,resume_
 2026-12-28T17:22:53Z,TDTH,Trident Dgtl Tch Hld Cl B Ords,NASDAQ,LUDP,12/28/2026,12:19:07.636,,12/28/2026,12:19:07,
 2026-12-28T17:22:53Z,DPU,Nexpu Ltd Class A Ordinary Shs,NASDAQ,LUDP,12/28/2026,12:17:42.093,,12/28/2026,12:17:42,
 2026-12-28T17:22:53Z,UCAR,U Pwr Ltd Ord Shs A,NASDAQ,LUDP,12/28/2026,12:11:16.443,,12/28/2026,12:11:16,12:21:16
+2026-12-28T17:27:56Z,MWHS,Skylar Electricity Futures ETF,NYSE Arca,M,12/28/2026,12:12:59.090,,12/28/2026,12:22:59,12:22:59
