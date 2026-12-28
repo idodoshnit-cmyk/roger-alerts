@@ -1,13 +1,13 @@
 date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
-2026-12-28,B33 ORB5,own,own,0,1,1,100.0,5.1,5.1,1,1,EHGO
-2026-12-28,B34 ORB15,own,own,0,0,0,,,0.0,0,0,
+2026-12-28,B33 ORB5,own,own,0,2,2,100.0,8.98,17.96,2,2,EHGO COOT
+2026-12-28,B34 ORB15,own,own,0,2,1,50.0,3.875,7.75,3,2,COOT EHGO
 2026-12-28,B35 ORB30,own,own,0,0,0,,,0.0,0,0,
 2026-12-28,B36 GAPGO,own,own,0,0,0,,,0.0,0,0,
 2026-12-28,B37 MICRO,own,own,0,0,0,,,0.0,0,0,
 2026-12-28,B38 VWAPPB,own,own,0,0,0,,,0.0,0,0,
 2026-12-28,B39 SHANNON,own,own,0,0,0,,,0.0,0,0,
 2026-12-28,B40 FLAG,own,own,0,0,0,,,0.0,0,0,
-2026-12-28,B41 R2G,own,own,0,0,0,,,0.0,0,0,
-2026-12-28,B42 FIRSTPB,own,own,0,1,1,100.0,0.19,0.19,1,1,GFUZ
+2026-12-28,B41 R2G,own,own,0,2,1,50.0,4.99,9.98,2,1,COOT UAMY
+2026-12-28,B42 FIRSTPB,own,own,0,2,2,100.0,1.97,3.94,2,1,GFUZ UUUU
 2026-12-28,B43 ELEPHANT,own,own,0,0,0,,,0.0,0,0,
 2026-12-28,B44 DIPCH,own,own,0,0,0,,,0.0,0,0,
