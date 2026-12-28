@@ -2,3 +2,17 @@ key,first_seen,exit_first
 strat|33|EHGO|09:35,09:42,open
 combo|123|EHGO|09:35,09:42,open
 combo|135|EHGO|09:35,09:42,open
+strat|42|GFUZ|09:40,09:47,open
+combo|86|EHGO|09:40,09:47,open
+combo|118|GFUZ|09:40,09:47,open
+combo|130|GFUZ|09:40,09:47,open
+batch|211|COOT|09:35,09:47,stop
+batch|212|SGLY|09:35,09:47,open
+batch|210|USAR|09:35,09:47,stop
+batch|228|EHGO|09:40,09:47,open
+batch|214|GFUZ|09:40,09:47,open
+batch|384|GFUZ|09:40,09:47,open
+batch|404|GFUZ|09:40,09:47,open
+batch|211|XRX|09:40,09:47,open
+batch|384|XRX|09:40,09:47,open
+batch|404|XRX|09:40,09:47,open
