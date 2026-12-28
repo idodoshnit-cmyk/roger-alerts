@@ -73,6 +73,8 @@ SAVER=$!
 # new live data types for the 12-11 overhaul (quotes 1 min, halts 5 min, news 30 min, premarket 09:31/09:46); sends nothing
 (cd /tmp && python3 $BASE/shadow/collector.py $OUT > /tmp/collector.log 2>&1) &
 COLL=$!
+# C2 critic (12-28 month program): Nasdaq second price for each new TAKEN within ~1 min -> $OUT/second_px.csv; log only
+(cd /tmp && python3 $BASE/shadow/second_px.py $OUT > /tmp/second_px.log 2>&1) &
 
 if [ "$HM" -lt 1330 ]; then
   STOP=$(( $(TZ=America/New_York date -d "$DAY 14:00" +%s) - $(date +%s) ))
