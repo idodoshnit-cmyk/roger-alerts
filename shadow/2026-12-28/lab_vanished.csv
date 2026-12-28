@@ -1,0 +1,8 @@
+date,family,num,bot,side,ticker,entry_time,entry,stop,target,vanished,first_logged_et,first_status,real_entry,real_ret_abs,real_exit_abs,known_time,real_entry_k,real_ret_abs_k,real_exit_abs_k,live_univ,live_at_log,cap_taken_first,real_ret_abs_k_v2,real_exit_abs_k_v2,exit_v2_path
+2026-12-28,combo,106,106 J4 BEST_EXITS,L,UAMY,09:45,2.97,2.74,3.43,1,09:52:22,TAKEN,2.859800100326538,,open,09:53,,,none,1,1.0,1.0,,none,
+2026-12-28,combo,117,117 R2G_X_FIT,L,UAMY,09:45,2.97,2.8215,3.267,1,09:52:22,TAKEN,2.859800100326538,-1.54,stop,09:53,,,none,1,1.0,1.0,,none,
+2026-12-28,combo,129,129 R2G_X_WIDE,L,UAMY,09:45,2.97,2.6136,3.564,1,09:52:22,TAKEN,2.859800100326538,,open,09:53,,,none,1,1.0,1.0,,none,
+2026-12-28,combo,56,56 R2G R10,L,UAMY,09:45,2.97,2.673,3.564,1,09:52:22,TAKEN,2.859800100326538,,open,09:53,,,none,1,1.0,1.0,,none,
+2026-12-28,combo,79,79 BEST4,L,UAMY,09:45,2.97,2.74,3.43,1,09:52:22,TAKEN,2.859800100326538,,open,09:53,,,none,1,1.0,1.0,,none,
+2026-12-28,combo,80,80 BEST4 R10,L,UAMY,09:45,2.97,2.673,3.564,1,09:52:22,TAKEN,2.859800100326538,,open,09:53,,,none,1,1.0,1.0,,none,
+2026-12-28,strat,41,41 R2G,L,UAMY,09:45,2.97,2.74,3.43,1,09:52:22,TAKEN,2.859800100326538,,open,09:53,,,none,1,1.0,1.0,,none,
