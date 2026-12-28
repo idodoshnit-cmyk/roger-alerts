@@ -1,5 +1,5 @@
 family,num,bot,n,avg_real,avg_real_abs,n_abs,avg_lab,n_stop_already,n_target_already,n_live,date
-batch,209,209 A_PMH_RETEST,1,2.4,,0,-1.5,1,0,0,2026-12-28
+batch,209,209 A_PMH_RETEST,2,2.545,2.69,1,0.515,1,0,1,2026-12-28
 batch,211,211 A_PM_MID_HOLD,1,11.01,12.51,1,-5.81,0,0,0,2026-12-28
 batch,212,212 A_GAP_FULLFILL_REV,2,5.075,7.3,2,8.81,0,0,1,2026-12-28
 batch,228,228 A_ROUND_RECLAIM,1,-6.32,-7.15,1,-6.32,0,0,1,2026-12-28
