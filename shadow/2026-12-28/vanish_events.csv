@@ -10,3 +10,4 @@ date,time_et,family,num,ticker,entry_time,event
 2026-12-28,10:17:22,batch,320,UAMY,10:05,VANISH
 2026-12-28,11:12:23,batch,221,UAMY,11:00,VANISH
 2026-12-28,11:17:24,batch,280,UAMY,11:05,VANISH
+2026-12-28,12:27:24,candle,195,UAMY,12:15,VANISH
