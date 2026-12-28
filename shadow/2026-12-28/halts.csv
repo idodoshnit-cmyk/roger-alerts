@@ -87,3 +87,4 @@ first_seen_utc,symbol,name,market,reason,halt_date,halt_time,pause_price,resume_
 2026-12-28T16:17:23Z,TDTH,Trident Dgtl Tch Hld Cl B Ords,NASDAQ,LUDP,12/28/2026,11:12:59.190,,12/28/2026,11:12:59,
 2026-12-28T16:17:23Z,DPU,Nexpu Ltd Class A Ordinary Shs,NASDAQ,LUDP,12/28/2026,11:11:45.740,,12/28/2026,11:11:45,
 2026-12-28T16:17:23Z,PW,Power REIT (MD) Common Stock,AMEX,M,12/28/2026,11:09:33.483,,12/28/2026,11:14:33,11:14:33
+2026-12-28T16:22:26Z,TDTH,Trident Dgtl Tch Hld Cl B Ords,NASDAQ,LUDP,12/28/2026,11:12:59.190,,12/28/2026,11:12:59,11:17:59
