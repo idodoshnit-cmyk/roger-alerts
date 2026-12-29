@@ -1488,3 +1488,8 @@ batch|261|SGLY|14:00,14:07,open
 batch|365|SGLY|14:00,14:07,open
 batch|372|SGLY|14:00,14:07,open
 batch|241|SNTI|14:00,14:07,stop
+guide|168|MDXG|14:05,14:12,stop
+guide|175|MOBX|14:05,14:12,stop
+guide|148|SGLY|14:05,14:12,open
+batch|259|BDAI|14:05,14:12,open
+batch|245|SNTI|14:05,14:12,open
