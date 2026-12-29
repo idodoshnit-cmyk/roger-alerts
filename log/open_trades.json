@@ -1,28 +1,42 @@
 {
- "date": "2026-12-28",
- "day_r": 0.52,
+ "date": "2026-12-29",
+ "day_r": 0.0,
  "stopped": false,
  "trades": [
   {
-   "ticker": "GFUZ",
+   "ticker": "ADGM",
    "setup": "orb15",
-   "entry": 5.145,
-   "stop": 4.6305,
-   "target": 6.1739999999999995,
-   "i": 3,
-   "open": false,
-   "r": 0.52,
-   "p": 0.6271209709834317,
+   "entry": 1.018,
+   "stop": 0.9162,
+   "target": 1.2216,
+   "i": 4,
+   "open": true,
+   "r": null,
+   "p": 0.6096944629135636,
    "plan": "tp20",
-   "shares": 9,
-   "k": 70,
+   "shares": 49,
+   "k": 31,
    "half": false,
    "bank": 0.0,
-   "risk": 0.5145,
-   "warned": true,
-   "how": "close",
-   "pct": 0.051506287154929026
+   "risk": 0.1018
+  },
+  {
+   "ticker": "LEE",
+   "setup": "orb30",
+   "entry": 8.069999694824219,
+   "stop": 7.262999725341797,
+   "target": 9.683999633789062,
+   "i": 8,
+   "open": true,
+   "r": null,
+   "p": 0.5918174578320631,
+   "plan": "tp20",
+   "shares": 6,
+   "k": 22,
+   "half": false,
+   "bank": 0.0,
+   "risk": 0.8069999694824217
   }
  ],
- "done": true
+ "done": false
 }
