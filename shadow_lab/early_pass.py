@@ -35,6 +35,16 @@ if "--fetch" in sys.argv:  # 12-15 shadow test (user: send at ~10:30:45): own fr
             _m = res.get("meta", {}); RMP[t] = (_m.get("regularMarketPrice"), _m.get("regularMarketTime"))
             idx = pd.to_datetime(res["timestamp"], unit="s", utc=True).tz_convert("America/New_York")
             b = pd.DataFrame({"Open": q["open"], "High": q["high"], "Low": q["low"], "Close": q["close"], "Volume": q["volume"]}, index=idx).dropna(subset=["Close"])
+            # audit A88 (12-29): at ~10:30:05 Yahoo's 10:25 candle can still miss its last prints (COOT: C 1.75 green vs final 1.7311 red).
+            # If the last trade before the cut is inside that candle (rmp_time in [cut-5m, cut)), use it as the candle's close and widen H/L.
+            # Volume stays as fetched. Logged in early_rmp_override_*.csv. Kill switch EARLY_RMP_OVERRIDE=0.
+            _pc = pd.Timestamp(f"{day} {BAR}", tz="America/New_York") - pd.Timedelta(minutes=5)
+            if os.environ.get("EARLY_RMP_OVERRIDE", "1") == "1" and RMP[t][0] and RMP[t][1] and _pc in b.index:
+                _rt = pd.Timestamp(RMP[t][1], unit="s", tz="UTC").tz_convert("America/New_York")
+                if _pc <= _rt < _pc + pd.Timedelta(minutes=5):
+                    _v = float(RMP[t][0]); _o = b.loc[_pc, ["High", "Low", "Close"]].tolist()
+                    b.loc[_pc, "Close"] = _v; b.loc[_pc, "High"] = max(_o[0], _v); b.loc[_pc, "Low"] = min(_o[1], _v)
+                    OVR.append([t, _pc.strftime("%H:%M"), _rt.strftime("%H:%M:%S"), *_o, _v])
             if len(b): b.to_csv(os.path.join(FB, f"{t}.csv"))
             # audit 12-15 (1): the candle before the cut + the cut candle as fetched, with the fetch time, so revisions can be proven later
             _p = pd.Timestamp(f"{day} {BAR}", tz="America/New_York"); _r = []
@@ -45,11 +55,13 @@ if "--fetch" in sys.argv:  # 12-15 shadow test (user: send at ~10:30:45): own fr
                           [RMP[t][0], "" if not RMP[t][1] else pd.Timestamp(RMP[t][1], unit="s", tz="UTC").tz_convert("America/New_York").strftime("%H:%M:%S")])
             FETCHLOG.extend(_r)
         except Exception: pass
-    FETCHLOG = []
+    FETCHLOG = []; OVR = []
     _tk = [os.path.basename(f)[:-4] for f in glob.glob(os.path.join(src, "*.csv"))]
     with ThreadPoolExecutor(16) as ex: list(ex.map(_f, _tk))
     pd.DataFrame(FETCHLOG, columns=["ticker", "bar", "fetch_utc", "Open", "High", "Low", "Close", "Volume", "rmp", "rmp_time_et"]).to_csv(
         os.path.join(D, f"early_fetch_bars_{BAR.replace(':', '')}{TAG}.csv"), index=False)
+    pd.DataFrame(OVR, columns=["ticker", "bar", "rmp_time_et", "High", "Low", "Close", "rmp"]).to_csv(
+        os.path.join(D, f"early_rmp_override_{BAR.replace(':', '')}{TAG}.csv"), index=False)
     print("fetched", len(os.listdir(FB)), "of", len(_tk), pd.Timestamp.now(tz="America/New_York").strftime("%H:%M:%S"), flush=True)
     src = FB
 cut = pd.Timestamp(f"{day} {BAR}", tz="America/New_York")
