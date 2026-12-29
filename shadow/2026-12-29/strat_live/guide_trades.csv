@@ -1,4 +1,4 @@
 bot,num,ticker,entry_time,entry,stop,target,result_pct,exit,taken
-154 QULLA_EP_ORB,154,MOBX,09:35,1.32,1.2501,,-0.58,open,1
+154 QULLA_EP_ORB,154,MOBX,09:35,1.32,1.2501,,-5.5,stop,1
 154 QULLA_EP_ORB,154,POAS,09:35,1.06,1.01,,-4.92,stop,1
-154 QULLA_EP_ORB,154,BDAI,09:45,2.92,2.7601,,-0.54,open,0
+154 QULLA_EP_ORB,154,BDAI,09:45,2.92,2.7601,,-5.68,stop,0
