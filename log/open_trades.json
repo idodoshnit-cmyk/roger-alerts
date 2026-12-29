@@ -1,6 +1,6 @@
 {
  "date": "2026-12-29",
- "day_r": 0.0,
+ "day_r": -0.78,
  "stopped": false,
  "trades": [
   {
@@ -10,15 +10,18 @@
    "stop": 0.9162,
    "target": 1.2216,
    "i": 4,
-   "open": true,
-   "r": null,
+   "open": false,
+   "r": 0.22,
    "p": 0.6096944629135636,
    "plan": "tp20",
    "shares": 49,
-   "k": 31,
+   "k": 50,
    "half": false,
    "bank": 0.0,
-   "risk": 0.1018
+   "risk": 0.1018,
+   "warned": true,
+   "how": "close",
+   "pct": 0.0216109644921683
   },
   {
    "ticker": "LEE",
@@ -27,16 +30,18 @@
    "stop": 7.262999725341797,
    "target": 9.683999633789062,
    "i": 8,
-   "open": true,
-   "r": null,
+   "open": false,
+   "r": -1.0,
    "p": 0.5918174578320631,
    "plan": "tp20",
    "shares": 6,
-   "k": 22,
+   "k": 47,
    "half": false,
    "bank": 0.0,
-   "risk": 0.8069999694824217
+   "risk": 0.8069999694824217,
+   "how": "stop",
+   "pct": -0.09999999999999998
   }
  ],
- "done": false
+ "done": true
 }
