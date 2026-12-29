@@ -60,14 +60,14 @@ html.menu-open{overflow:hidden}
 .hs img{object-fit:cover;transform:scale(1.02);will-change:transform}
 .s1 img{object-position:50% 50%}
 .js .s1 img{transform:scale(1.13)}
-.hero-go .hs img{animation:kb 16s linear infinite}
-.hero-go .s2,.hero-go .s3{animation:show 16s linear infinite}
-.hero-go .s4{animation:show-last 16s linear infinite}
-.hero-go .s2,.hero-go .s2 img{animation-delay:4s}.hero-go .s3,.hero-go .s3 img{animation-delay:8s}.hero-go .s4,.hero-go .s4 img{animation-delay:12s}
+.hero-go .hs img{animation:kb 13.5s linear infinite}
+.hero-go .s2{animation:show 13.5s linear infinite}
+.hero-go .s3{animation:show-last 13.5s linear infinite}
+.hero-go .s2,.hero-go .s2 img{animation-delay:4.5s}.hero-go .s3,.hero-go .s3 img{animation-delay:9s}
 .hero-off .hs,.hero-off .hs img,.hero-off .dots i{animation-play-state:paused!important}
-@keyframes kb{0%{transform:scale(1.13)}33%{transform:scale(1.02)}100%{transform:scale(1.02)}}
-@keyframes show{0%{opacity:0}8%{opacity:1}33.4%{opacity:1}33.5%,100%{opacity:0}}
-@keyframes show-last{0%{opacity:0}8%{opacity:1}25%{opacity:1}33%,100%{opacity:0}}
+@keyframes kb{0%{transform:scale(1.13)}43%,100%{transform:scale(1.02)}}
+@keyframes show{0%{opacity:0}9%{opacity:1}42.9%{opacity:1}43%,100%{opacity:0}}
+@keyframes show-last{0%{opacity:0}9%{opacity:1}33.33%{opacity:1}42.33%,100%{opacity:0}}
 .hero-shade{position:absolute;inset:0;background:linear-gradient(to top,var(--bg) 0%,rgba(15,14,12,.6) 12%,rgba(15,14,12,0) 34%),linear-gradient(to bottom,rgba(15,14,12,.66) 0%,rgba(15,14,12,.44) 12%,rgba(15,14,12,.2) 26%,rgba(15,14,12,.06) 38%,rgba(15,14,12,0) 48%),radial-gradient(ellipse 78% 36% at 50% 50%,rgba(15,14,12,.52) 0%,rgba(15,14,12,.24) 58%,rgba(15,14,12,0) 100%),rgba(15,14,12,.14)}
 .grain{position:absolute;inset:0;background:url(media/grain.png) 0 0/128px;opacity:.07;pointer-events:none;-webkit-mask-image:linear-gradient(to top,transparent,#000 30%);mask-image:linear-gradient(to top,transparent,#000 30%)}
 .hero-c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:92px 20px 84px;gap:16px}
@@ -80,9 +80,9 @@ html.menu-open{overflow:hidden}
 .dots{position:absolute;bottom:40px;right:0;left:0;display:flex;justify-content:center;gap:10px}
 .dots b{width:44px;height:2px;border-radius:2px;background:rgba(241,236,225,.26);overflow:hidden}
 .dots i{display:block;height:100%;background:var(--gold);transform-origin:right;transform:scaleX(0)}
-.hero-go .dots i{animation:pg 16s linear infinite}
-.hero-go .d2 i{animation-delay:4s}.hero-go .d3 i{animation-delay:8s}.hero-go .d4 i{animation-delay:12s}
-@keyframes pg{0%{transform:scaleX(0)}25%{transform:scaleX(1);opacity:1}30%{transform:scaleX(1);opacity:0}30.1%,100%{transform:scaleX(0);opacity:1}}
+.hero-go .dots i{animation:pg 13.5s linear infinite}
+.hero-go .d2 i{animation-delay:4.5s}.hero-go .d3 i{animation-delay:9s}
+@keyframes pg{0%{transform:scaleX(0)}33.33%{transform:scaleX(1);opacity:1}39%{transform:scaleX(1);opacity:0}39.1%,100%{transform:scaleX(0);opacity:1}}
 
 /* the outlined pill */
 .lux{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:14px;height:62px;padding:0 9px 0 30px;border-radius:999px;border:1px solid var(--hair-hi);background:rgba(15,14,12,.36);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#F6F1E6;font-size:18px;font-weight:400;line-height:1;transition:transform .35s ease,background-color .35s,border-color .35s}

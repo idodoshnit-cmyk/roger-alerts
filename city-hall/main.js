@@ -57,7 +57,7 @@
 
   /* ---------- row of pictures: moves by itself, and by hand ---------- */
   (function () {
-    var sl = $('#sl'), track = $('.track', sl), n = track.children.length, x = 0, raf = 0, timer = 0, seen = false, down = null;
+    var sl = $('#sl'), track = $('.track', sl), n = track.children.length, x = 0, raf = 0, timer = 0, seen = false, down = null, keys = false;
     all('.card', track).forEach(function (c) { c = c.cloneNode(true); c.setAttribute('aria-hidden', 'true'); $('img', c).alt = ''; track.appendChild(c); });
     function step() { var c = track.children; return Math.abs(c[1].getBoundingClientRect().left - c[0].getBoundingClientRect().left); }
     function put() { x = ((x % n) + n) % n; track.style.transform = 'translate3d(' + (x * step()).toFixed(2) + 'px,0,0)'; }
@@ -70,7 +70,7 @@
       });
     }
     var soft = function (p) { return p < .5 ? 4 * p * p * p : 1 - Math.pow(2 - 2 * p, 3) / 2; }, out = function (p) { return 1 - Math.pow(1 - p, 3); };
-    function rest(ms) { clearTimeout(timer); if (seen && !calm) timer = setTimeout(function () { if (!down) glide(Math.round(x) + 1, 1100, soft); }, ms); }
+    function rest(ms) { clearTimeout(timer); if (seen && !calm && !keys) timer = setTimeout(function () { if (!down) glide(Math.round(x) + 1, 1100, soft); }, ms); }
     sl.addEventListener('pointerdown', function (e) {
       if (e.button) return; stop(); down = { id: e.pointerId, x: e.clientX, y: e.clientY, from: x, step: step(), last: e.clientX, t: e.timeStamp, v: 0 };
     });
@@ -90,15 +90,21 @@
       glide(Math.max(Math.floor(x) - 1, Math.min(Math.ceil(x) + 1, to)), 620, out);
     }
     addEventListener('pointerup', up); addEventListener('pointercancel', up);
-    sl.addEventListener('scroll', function () { sl.scrollLeft = 0; });            /* touch-15: only the track moves, never the box */
+    sl.addEventListener('scroll', function () { sl.scrollLeft = 0; });            /* only the track moves, never the box */
     var turned = -600, last = -600, size = 0;
-    sl.addEventListener('wheel', function (e) {                                    /* touch-7: two fingers sideways on a laptop = one picture */
+    sl.addEventListener('wheel', function (e) {                                    /* two fingers sideways on a laptop: one picture */
       var d = Math.abs(e.deltaX); if (d <= Math.abs(e.deltaY)) return; e.preventDefault();
       var tail = e.timeStamp - last < 150 && d <= size + 2; last = e.timeStamp; size = d;   /* the swipe is running out, it is not a new one */
       if (tail || d < 8 || e.timeStamp - turned < 600) return;
       turned = e.timeStamp; glide(Math.round(x) + (e.deltaX < 0 ? 1 : -1), 620, out);
     }, { passive: false });
-    watch(sl, function (on) { if (on) all('img', track).forEach(function (i) { i.loading = 'eager'; }); }, { rootMargin: '800px 0px' });   /* touch-6 */
+    watch(sl, function (on) { if (on) all('img', track).forEach(function (i) { i.loading = 'eager'; }); }, { rootMargin: '800px 0px' });   /* ready before they slide in */
+    sl.tabIndex = 0; sl.setAttribute('role', 'group'); sl.setAttribute('aria-label', 'תמונות');
+    sl.addEventListener('keydown', function (e) {                                  /* arrow keys; while they are used the row waits */
+      var to = e.key === 'ArrowLeft' ? 1 : e.key === 'ArrowRight' ? -1 : 0; if (!to) return;
+      e.preventDefault(); keys = true; glide(Math.round(x) + to, calm ? 1 : 620, out);
+    });
+    sl.addEventListener('blur', function () { if (keys) { keys = false; rest(1600); } });
     addEventListener('resize', put);
     watch(sl, function (on) { seen = on; if (on) { if (!raf) rest(1600); } else if (!down) { stop(); x = Math.round(x); put(); } }, { threshold: .25 });
   })();
@@ -402,5 +408,5 @@
     if (wide.addEventListener) wide.addEventListener('change', function () { sync(); if (!wide.matches) vc.scrollLeft += mid(figs[cur]) - mid(vc); });
     window.cityClips = clips;                          /* for tests */
   })();
-  document.addEventListener('touchstart', function () {}, { passive: true });     /* touch-17: lets Safari show :active */
+  document.addEventListener('touchstart', function () {}, { passive: true });     /* lets Safari show the pressed look */
 })();
