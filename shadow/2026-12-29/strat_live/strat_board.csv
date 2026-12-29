@@ -1,7 +1,7 @@
 date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
-2026-12-29,B33 ORB5,own,own,0,2,0,0.0,-4.375,-8.75,7,1,ARQQ BODI
+2026-12-29,B33 ORB5,own,own,0,2,0,0.0,-3.81,-7.62,7,1,ARQQ BODI
 2026-12-29,B34 ORB15,own,own,0,2,0,0.0,-5.115,-10.23,9,0,ARQQ BDAI
-2026-12-29,B35 ORB30,own,own,0,2,0,0.0,-6.19,-12.38,8,2,CRML MOBX
+2026-12-29,B35 ORB30,own,own,0,2,0,0.0,-5.81,-11.62,8,2,CRML MOBX
 2026-12-29,B36 GAPGO,own,own,0,0,0,,,0.0,0,0,
 2026-12-29,B37 MICRO,own,own,0,0,0,,,0.0,0,0,
 2026-12-29,B38 VWAPPB,own,own,0,2,0,0.0,-3.415,-6.83,8,0,ARQQ MOBX
@@ -10,4 +10,4 @@ date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
 2026-12-29,B41 R2G,own,own,0,2,2,100.0,10.74,21.48,5,0,BDAI SGLY
 2026-12-29,B42 FIRSTPB,own,own,0,2,0,0.0,-3.23,-6.46,5,0,MOBX CRML
 2026-12-29,B43 ELEPHANT,own,own,0,2,0,0.0,-3.615,-7.23,10,0,CNTN JEM
-2026-12-29,B44 DIPCH,own,own,0,2,0,0.0,-2.86,-5.72,2,2,COOT PETS
+2026-12-29,B44 DIPCH,own,own,0,2,0,0.0,-2.235,-4.47,2,2,COOT PETS
