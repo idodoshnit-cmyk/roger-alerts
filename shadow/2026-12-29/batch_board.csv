@@ -1,5 +1,5 @@
 date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
-2026-12-29,B209 A_PMH_RETEST,own,own,0,2,0,0.0,-0.655,-1.31,8,1,SMX CNTN
+2026-12-29,B209 A_PMH_RETEST,own,own,0,2,0,0.0,-1.515,-3.03,8,0,SMX CNTN
 2026-12-29,B210 A_PML_RECLAIM,own,own,0,2,0,0.0,-2.1,-4.2,4,0,XCUR MITT
 2026-12-29,B211 A_PM_MID_HOLD,own,own,0,2,1,50.0,1.235,2.47,11,0,CLRO CNTN
 2026-12-29,B212 A_GAP_FULLFILL_REV,own,own,0,2,1,50.0,5.225,10.45,6,0,JEM XCUR
@@ -200,7 +200,7 @@ date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
 2026-12-29,B425 S_DTS_ORB15_NEWS,own,own,0,2,0,0.0,-6.805,-13.61,4,0,CRML BODI
 2026-12-29,B426 S_DTS_ORB30,own,own,0,2,0,0.0,-6.95,-13.9,6,0,CRML SGLY
 2026-12-29,B427 S_TM_VCP_INTRADAY,own,own,0,2,1,50.0,-0.59,-1.18,2,0,CNTN MITT
-2026-12-29,B428 S_TM_BREAKOUT_PREPLACE,own,own,0,1,0,0.0,-0.24,-0.24,1,1,SMX
+2026-12-29,B428 S_TM_BREAKOUT_PREPLACE,own,own,0,1,0,0.0,-1.97,-1.97,1,0,SMX
 2026-12-29,B429 S_SB_EP_DAY1,own,own,0,0,0,,,0.0,0,0,
 2026-12-29,B430 S_SB_EP_DAY1_2R,own,own,0,0,0,,,0.0,0,0,
 2026-12-29,B431 S_SB_MOMENTUM_BURST,own,own,0,2,0,0.0,-5.775,-11.55,21,0,SMX BODI
