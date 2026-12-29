@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>סיטי הול ירושלים</title>
+<meta name="claude:search" content="דף הבית של סיטי הול ירושלים, אולם בוטיק לאירועים ל־160 איש בסינמה סיטי ירושלים. בר מצווה: ארוחה אחרי הכותל ב־139 ₪ למנה, כולל הכול. חינה ל־100 איש ב־25,000 ₪, כולל הכול. שני סרטונים, נוף על ירושלים וטלפון ליצירת קשר.">
+<meta name="description" content="סיטי הול ירושלים, אולם בוטיק לאירועים בסינמה סיטי ירושלים. 160 איש. בר מצווה, חינה. ‎+972 52-860-0930">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="סיטי הול ירושלים">
+<meta property="og:description" content="אולם בוטיק לאירועים">
+<meta property="og:locale" content="he_IL">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Cpath d='M16 0v10' stroke='%23f1ece3' stroke-width='1.6'/%3E%3Ccircle cx='16' cy='18.500' r='8.500' fill='none' stroke='%23f1ece3' stroke-width='1.8'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/assistant-hebrew.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="media/hall-tall.webp" as="image" media="(max-width:1099px)">
+<link rel="preload" href="media/hall-wide.webp" as="image" media="(min-width:1100px)">
+<style>
+@font-face{font-family:Assistant;src:url(fonts/assistant-hebrew.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:Assistant;src:url(fonts/assistant-latin.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0000-00FF}
+
+:root{
+  --black:#000;--ink:#f1ece3;
+  --text:clamp(18px,.5vw + 10.8px,22px);   /* body size */
+  --m:6vw;                                 /* page margin */
+  --hair:1.3px;                            /* the one line everything is drawn with */
+  --clip:80vw;                             /* width of a clip */
+  --gap:16px;                              /* cable to title */
+  --t:calc((100vw - 2*var(--m) - var(--clip)/2 - var(--gap))/6.06);   /* title height: the title fills the space between the cable and the margin */
+}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{background:var(--black);color-scheme:dark;-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--black);color:var(--ink);font:300 var(--text)/1.6 Assistant,Arial,sans-serif;overflow-x:hidden;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a,button{color:inherit;text-decoration:none;background:none;border:0;padding:0;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+img,video,canvas,svg{display:block}
+::selection{background:var(--ink);color:var(--black)}
+:focus-visible{outline:1px solid var(--ink);outline-offset:6px}
+@media (hover:hover){a,button{transition:opacity .4s}a:hover,button:hover{opacity:.62}}
+.line{height:auto;overflow:visible;fill:none;stroke:currentColor;stroke-width:var(--hair);stroke-linejoin:round}
+.line :is(path,circle){vector-effect:non-scaling-stroke}
+.icon{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.15;stroke-linejoin:round;stroke-linecap:round;flex:none}
+.read{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* menu */
+.top{position:absolute;z-index:2;inset:0 0 auto;height:70px;padding:0 var(--m);display:flex;align-items:center;justify-content:space-between;font-size:calc(var(--text) - 2px);font-weight:400}
+.top nav{display:flex;gap:clamp(15px,2.6vw,42px)}
+.top a{display:flex;align-items:center;gap:8px;min-height:44px;white-space:nowrap}
+.top .wide{display:none}
+@media (max-width:359px){.top{font-size:15px}.top nav{gap:11px}.top a{gap:6px}}
+
+/* the hall. The samekh of the name is one of its lamps: it comes down on its cable and the room lights up */
+.hall{position:relative;height:100vh;height:100svh;min-height:600px;padding:0 var(--m) 34px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.hall picture{position:absolute;inset:0;-webkit-mask:linear-gradient(#000 82%,transparent);mask:linear-gradient(#000 82%,transparent)}
+.hall img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.hall picture::after{content:"";position:absolute;inset:0;background:var(--black);opacity:0;animation:light 2.6s .2s ease-out backwards}
+.name{position:relative;width:100%}
+.name .cable{stroke:url(#tall)}
+.lamp{animation:lower 2.8s cubic-bezier(.22,.75,.2,1) backwards}
+.lamp circle{animation:lit 2.4s .3s ease-out backwards}
+@keyframes light{from{opacity:.74}}
+@keyframes lit{from{stroke-opacity:.42}}
+@keyframes lower{from{transform:translateY(-46px) rotate(.5deg)}45%{transform:translateY(-3px) rotate(-.35deg)}72%{transform:rotate(.14deg)}}
+.hall p{position:relative;margin-top:22px;display:flex;justify-content:space-between}
+
+/* two evenings, two clips hanging at different heights */
+.event{--air:104px;--rope:52px;--cable:calc(var(--rope) + var(--t) + 70px);padding:calc(var(--air) + var(--t) + var(--rope)) var(--m) 0}
+.henna{--air:128px;--rope:120px}
+.hang{position:relative;width:var(--clip)}
+.bar .hang{margin-right:auto}
+.hang h2{position:absolute;bottom:calc(100% + var(--rope));left:calc(50% + var(--gap))}
+.hang h2 .line{height:var(--t);width:auto}
+.reel{position:relative;aspect-ratio:648/1162;cursor:pointer;transform-origin:50% calc(var(--cable)*-1)}
+.reel::before{content:"";position:absolute;bottom:100%;left:calc(50% - var(--hair)/2);width:var(--hair);height:var(--cable);background:linear-gradient(to top,var(--ink) 30%,rgb(241 236 227/0))}
+/* silent film: black and white while it is silent, the colour comes with the sound */
+.reel :is(img,video,canvas){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.92) sepia(1) grayscale(1) sepia(.18) contrast(1.04) brightness(.84);transition:filter 1.6s}
+.reel.is-sound :is(img,video,canvas){filter:brightness(1) sepia(0) grayscale(0) sepia(0) contrast(1) brightness(1)}
+.sound{display:flex;align-items:center;gap:10px;min-height:54px;padding-inline-end:28px;font-weight:400}
+.sound .off,.sound .waves,.sound[aria-pressed=true] .on,.sound[aria-pressed=true] .cross{display:none}
+.sound[aria-pressed=true] .off,.sound[aria-pressed=true] .waves{display:inline}
+.facts{margin-top:18px;display:flex;justify-content:space-between;align-items:flex-end}
+.price{text-align:left}
+.price .line{height:34px;width:auto;margin:0 auto 10px 0}
+
+/* the view, the address */
+.view{position:relative;margin-top:96px}
+.view h2{position:absolute;z-index:1;top:0;right:var(--m)}
+.view h2 .line,.end h2 .line{height:calc(var(--t)*1.333);width:auto}
+.view img{width:100%;height:auto;min-height:340px;object-fit:cover;object-position:31% 100%;-webkit-mask:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
+.view div{padding:14px var(--m) 0;display:flex;justify-content:space-between;align-items:flex-start}
+.view a{padding-block:9px;padding-inline-start:30px;margin-block:-9px}
+
+.end{padding:120px var(--m) 56px}
+.end div{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:clamp(12px,2vw,34px)}
+.end div a{display:flex;align-items:center;justify-content:flex-end;min-height:48px;width:60px}
+.number{display:block;padding:8px 0}
+.number .line{width:100%}
+
+@media (min-width:700px){                  /* facts stand beside the clip */
+  :root{--clip:min(50vw,max(300px,50svh));--gap:22px;--side:3vw}
+  .top .wide{display:flex}
+  .name,.end{--hair:1.7px}
+  .event{--air:150px;--rope:80px;--cable:calc(var(--rope) + var(--t) + 120px);display:grid;grid-template-columns:1fr var(--clip);column-gap:var(--side);align-items:end}
+  .henna{--rope:190px}
+  .hang{order:2}
+  .facts{order:1;display:block;padding-bottom:54px}
+  .price{text-align:right;margin-top:34px}
+  .price .line{height:clamp(27px,2.35vw,44px);margin:0 0 12px}
+}
+@media (min-width:1100px){                 /* the two clips side by side */
+  :root{--clip:26vw;--gap:26px;--side:2.2vw;--col:13vw;--t:calc((var(--col) + var(--side) + var(--clip)/2 - var(--gap))/6.06)}
+  .name .cable{stroke:url(#wide)}
+  .hall img{object-position:50% 100%}
+  .events{display:flex;justify-content:space-between;align-items:flex-start;padding:0 var(--m)}
+  .event{--air:170px;--rope:86px;--cable:calc(var(--rope) + var(--t) + 150px);padding-inline:0;grid-template-columns:var(--col) var(--clip)}
+  .henna{--rope:23vw}
+}
+@media (min-width:1100px) and (min-aspect-ratio:19/10){.name .cable{stroke:url(#low)}}   /* low windows: the cable ends below the menu */
+</style>
+</head>
+<body>
+<header class="top">
+  <nav aria-label="תפריט"><a href="#bar-mitzvah">בר מצווה</a><a href="#henna">חינה</a><a href="#view">הנוף</a><a class="wide" href="#contact">יצירת קשר</a></nav>
+  <a href="https://wa.me/972528600930" target="_blank" rel="noopener" aria-label="וואטסאפ ‎+972 52-860-0930">[[whatsapp]][[phone]]</a>
+</header>
+<main>
+  <section class="hall">
+    <picture><source media="(min-width:1100px)" srcset="media/hall-wide.webp" width="1466" height="960"><img src="media/hall-tall.webp" alt="האולם" width="1180" height="2290" fetchpriority="high"></picture>
+    <h1><span class="read">סיטי הול</span>{{name}}</h1>
+    <p><span>אולם בוטיק לאירועים<br>160 איש</span><span>ירושלים</span></p>
+  </section>
+
+  <div class="events">
+    <section class="event bar" id="bar-mitzvah">
+      <div class="hang">
+        <h2><span class="read">בר מצווה</span>{{בר מצווה}}</h2>
+        <div class="reel" id="clip-bar" data-reel="media/barmitzva"><img src="media/barmitzva.webp" alt="" width="648" height="1162" loading="lazy"></div>
+        [[sound clip-bar]]
+      </div>
+      <div class="facts">
+        <p>ארוחה אחרי הכותל<br>תפריט עשיר<br>הגברה<br>תאורה<br>עיצוב<br>קיר צילום במתנה<br>חניה</p>
+        <p class="price"><span class="read">139 ₪</span>{{$ 139|ltr=1|space=26}}למנה<br>כולל הכול</p>
+      </div>
+    </section>
+
+    <section class="event henna" id="henna">
+      <div class="hang">
+        <h2><span class="read">חינה</span>{{חינה}}</h2>
+        <div class="reel" id="clip-henna" data-reel="media/henna"><img src="media/henna.webp" alt="" width="648" height="1162" loading="lazy"></div>
+        [[sound clip-henna]]
+      </div>
+      <div class="facts">
+        <p>תפריט שף<br>DJ<br>צלם<br>תפאורה<br>ביגוד לחתן ולכלה<br>ביגוד לאורחים<br>חניה לאורחים</p>
+        <p class="price"><span class="read">25,000 ₪</span>{{$ 25,000|ltr=1|space=26}}100 איש<br>כולל הכול</p>
+      </div>
+    </section>
+  </div>
+
+  <section class="view" id="view">
+    <h2><span class="read">הנוף</span>{{הנוף|bottom=134}}</h2>
+    <img src="media/jerusalem.webp" alt="נוף על כל ירושלים" width="1866" height="860" loading="lazy">
+    <div><p>סינמה סיטי ירושלים<br>שדרות יצחק רבין 10</p><a href="https://www.google.com/maps/search/?api=1&amp;query=%D7%A1%D7%99%D7%A0%D7%9E%D7%94+%D7%A1%D7%99%D7%98%D7%99+%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D" target="_blank" rel="noopener">ניווט</a></div>
+  </section>
+</main>
+<footer class="end" id="contact">
+  <div><h2><span class="read">יצירת קשר</span>{{יצירת קשר|bottom=134}}</h2><a href="https://wa.me/972528600930" target="_blank" rel="noopener" aria-label="וואטסאפ">[[whatsapp]]</a></div>
+  <a class="number" href="tel:+972528600930"><span class="read" dir="ltr">+972 52-860-0930</span>{{+972 52-860-0930|ltr=1|space=44}}</a>
+</footer>
+<script src="reel.js"></script>
+<script>
+/* whatever hangs from a cable moves a little when the page moves, and comes to rest */
+(function () {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var el = [].slice.call(document.querySelectorAll('.reel')), s = el.map(function () { return { a: 0, v: 0 }; }), y = scrollY, last = 0, run = false;
+  function tick(t) {
+    var dt = Math.min(Math.max((t - last) / 1000, .004), .04), n = scrollY, push = Math.max(-2600, Math.min(2600, (n - y) / dt)), busy = false; last = t; y = n;
+    s.forEach(function (q, i) {
+      q.v += ((i ? -5.6 : -8.4) * q.a - 1.5 * q.v + (i ? -1 : 1) * push * .0022) * dt; q.a += q.v * dt;
+      if (Math.abs(q.a) > .004 || Math.abs(q.v) > .012) busy = true;
+      el[i].style.transform = 'rotate(' + q.a.toFixed(4) + 'deg)';
+    });
+    if (busy) requestAnimationFrame(tick); else { run = false; el.forEach(function (e) { e.style.transform = ''; }); }
+  }
+  addEventListener('scroll', function () { if (!run) { run = true; last = performance.now(); requestAnimationFrame(tick); } }, { passive: true });
+})();
+</script>
+</body>
+</html>
