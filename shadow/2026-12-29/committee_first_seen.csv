@@ -96,3 +96,14 @@ key,first_seen,exit_first
 355|XPEV|10:40,16:07,close
 356|XPEV|10:40,16:07,close
 357|XPEV|10:40,16:07,close
+355|ARQQ|09:40,16:11,close
+356|ARQQ|09:40,16:11,close
+357|ARQQ|09:40,16:11,close
+355|SMX|09:40,16:11,close
+356|SMX|09:40,16:11,stop
+357|SMX|09:40,16:11,close
+354|LEE|11:15,16:11,stop
+355|LEE|11:15,16:11,stop
+356|LEE|11:15,16:11,stop
+357|LEE|11:15,16:11,stop
+358|LEE|11:15,16:11,stop
