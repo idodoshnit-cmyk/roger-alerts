@@ -35,27 +35,12 @@
   }
   menuBtn.addEventListener('click', function () { setMenu(menu.hidden); });
 
-  /* where a link stops: at the top of the section; at the prices a little earlier if the green button would lie on a word */
-  function stopAt(el) {
-    var at = el.getBoundingClientRect().top + scrollY, y = at - (parseFloat(getComputedStyle(el).scrollMarginTop) || 0), list = $('.pl', el);
-    if (!list) return y;
-    var w = $('.wa').getBoundingClientRect(), r = list.getBoundingClientRect(), top = at + (list.offsetParent === el ? list.offsetTop : list.offsetTop - el.offsetTop);
-    var words = [], t, line = document.createRange(), walk = document.createTreeWalker(list, 4), best = 0, least = Infinity, d;
-    while ((t = walk.nextNode())) {
-      if (!t.data.trim()) continue;
-      line.selectNodeContents(t);
-      [].forEach.call(line.getClientRects(), function (b) { if (b.right > w.left && b.left < w.right) words.push(b); });
-    }
-    function under(d) { return words.reduce(function (n, b) { var a = top + b.top - r.top - y + d; return n + Math.max(0, Math.min(a + b.height, w.bottom) - Math.max(a, w.top)); }, 0); }
-    for (d = 0; d <= 80; d += 4) if (under(d) < least - 1) { least = under(d); best = d; }
-    return y - best;
-  }
   addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
   all('a[href^="#"]').forEach(function (a) {
     a.addEventListener('click', function (e) {
       var to = document.getElementById(a.getAttribute('href').slice(1)); if (!to) return;
       e.preventDefault(); setMenu(false); to.tabIndex = -1; to.focus({ preventScroll: true });
-      requestAnimationFrame(function () { scrollTo({ top: stopAt(to), behavior: calm ? 'auto' : 'smooth' }); });
+      requestAnimationFrame(function () { scrollTo({ top: to.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(to).scrollMarginTop) || 0), behavior: calm ? 'auto' : 'smooth' }); });
     });
   });
 
@@ -77,7 +62,7 @@
   var ready = new Promise(function (go) { if (document.readyState === 'complete') go(); else addEventListener('load', go); });
 
   function VideoBack(src, on) {
-    var v = document.createElement('video'), run = false, sound = false, heard = false, blob = false, moved = 0;
+    var v = document.createElement('video'), run = false, sound = false, heard = false, blob = false, free = false, moved = 0;
     v.muted = v.defaultMuted = v.loop = v.playsInline = true; v.preload = 'none';
     v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', '');
     v.setAttribute('aria-hidden', 'true'); v.tabIndex = -1; v.disablePictureInPicture = true; v.disableRemotePlayback = true;
@@ -99,7 +84,10 @@
     this.load = function () { if (v.preload === 'none') v.preload = 'auto'; };
     this.play = function () { if (run && !v.paused) return; run = true; go(); };
     this.pause = function () { run = false; v.pause(); };
-    this.unlock = function () { if (run) return; if (v.readyState) { v.muted = true; var p = v.play(); if (p && p.catch) p.catch(function () {}); v.pause(); } else v.load(); };
+    this.unlock = function () {                        /* one silent start inside a tap: from then on a swipe may bring the clip in with its sound */
+      if (run || free) return; free = true; v.muted = true; var p = v.play();
+      if (p && p.then) p.then(function () { if (!run) v.pause(); }, function () { free = false; }); else v.pause();
+    };
     this.sound = function (yes) {
       if (yes === sound) return; sound = yes;
       if (yes && !heard) { heard = true; if (v.readyState) try { v.currentTime = 0; } catch (e) { /* keeps its place */ } }
