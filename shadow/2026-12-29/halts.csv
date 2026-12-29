@@ -68,3 +68,5 @@ first_seen_utc,symbol,name,market,reason,halt_date,halt_time,pause_price,resume_
 2026-12-29T15:01:20Z,POAS,Phaos Technology Holdings (Cayman) Limited Class A Ordinary Shares,AMEX,M,12/29/2026,09:54:02.746,,12/29/2026,09:59:02,09:59:02
 2026-12-29T15:01:20Z,FLEXV,Flex Ltd. Ex Distr When Issued,NASDAQ,LUDP,12/29/2026,09:49:03.543,,12/29/2026,09:49:03,09:59:04
 2026-12-29T15:01:20Z,SMXT,Solarmax Technology Inc. CS,NASDAQ,LUDP,12/29/2026,09:46:51.276,,12/29/2026,09:46:51,09:56:51
+2026-12-29T15:06:23Z,NXTT,Next Tech Hldg Ord,NASDAQ,LUDP,12/29/2026,10:00:01.906,,12/29/2026,10:00:01,10:05:01
+2026-12-29T15:06:23Z,TDTH,Trident Dgtl Tch Hld Cl B Ords,NASDAQ,LUDP,12/29/2026,09:56:31.050,,12/29/2026,09:56:31,10:01:31
