@@ -1498,3 +1498,11 @@ batch|269|MOBX|14:10,14:17,open
 batch|321|MOBX|14:10,14:17,open
 batch|324|MOBX|14:10,14:17,stop
 batch|226|SNTI|14:10,14:17,open
+guide|167|BDAI|14:10,14:22,open
+guide|169|BODI|14:15,14:22,open
+guide|171|CLRO|14:15,14:22,stop
+guide|172|CLRO|14:15,14:22,stop
+candle|191|SNTI|14:15,14:22,open
+batch|259|JEM|14:10,14:22,open
+batch|323|BDAI|14:15,14:22,open
+batch|432|MDXG|14:15,14:22,open
