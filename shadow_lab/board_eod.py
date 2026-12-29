@@ -72,8 +72,35 @@ BOARD = {
     # 12-16: bot 436 (Hans, spec shadow/specs/roger_filter_436.md md5 18daadc4, coordinator OK 12-16 21:15Z), LOG ONLY, CANDIDATE, live from 12-17:
     # Roger's live take + first_bar_ret <= -0.00274 + green_streak >= 2 (missing = pass), first 2/day, frozen thresholds; shares trades with 435
     "B436 ROGER_REDOPEN_GREENSTREAK": (lambda r: live(r) and (not has(r, "first_bar_ret") or f(r, "first_bar_ret") <= -0.00274) and (not has(r, "green_streak") or f(r, "green_streak") >= 2), 2, None),
+    # 12-29: bot 437 (Hans, spec shadow/specs/roger_filter_437.md, coordinator OK 12-29 22:16Z), LOG ONLY, CANDIDATE, live from 12-30:
+    # Roger's live take + dv_to_signal <= $426,561 (cum. Close*Volume of the 5m bars 09:30..signal bar incl., as research/liq15_1128.py;
+    # missing = pass) + chase3 <= +3% (board chase rule: price at +3 min vs entry; over 3% = skip), first 2/day, frozen thresholds
+    "B437 ROGER_NOCHASE_LOWDV": (lambda r: live(r) and (lambda v: v is None or v <= 426561)(dv_to_signal(r)), 2, 0.03),
 }
 STOPS, TPS, DELAYS = (0.08, 0.10, 0.12), (0.15, 0.20, 0.25), (0, 1, 3)
+
+_dv = {}
+def dv_to_signal(r):
+    """bot 437: cumulative regular-session dollar volume (Close*Volume) of the 5m bars from 09:30 up to and including the signal bar
+    (bar start = bar_close - 5 min), from D/bars/<ticker>.csv; None if missing (missing passes)."""
+    t = r["ticker"]
+    if t not in _dv:
+        _dv[t] = None
+        try:
+            p = os.path.join(D, "bars", f"{t}.csv")
+            if os.path.exists(p):
+                b = pd.read_csv(p, index_col=0); b.index = pd.to_datetime(b.index, utc=True).tz_convert(ET)
+                b = b[(b.index.strftime("%H:%M") >= "09:30") & (b.index.strftime("%H:%M") < "16:00")]
+                b = b[pd.to_numeric(b.Close, errors="coerce").notna()]
+                _dv[t] = (b.index.strftime("%H:%M").tolist(), (b.Close.astype(float) * b.Volume.astype(float)).cumsum().tolist())
+        except Exception:
+            _dv[t] = None
+    x = _dv[t]
+    if not x or not x[0]:
+        return None
+    lim = (datetime.strptime(r["bar_close"], "%H:%M") - timedelta(minutes=5)).strftime("%H:%M")
+    k = [i for i, hm in enumerate(x[0]) if hm <= lim]
+    return x[1][k[-1]] if k else None
 
 _b = {}
 def bars1m(t):

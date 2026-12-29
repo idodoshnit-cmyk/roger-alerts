@@ -436,3 +436,4 @@ num,code,name_he
 420,B420 B_HOD_BREAK,"סקיל: פריצת שיא יומי מבסיס צפוף, יעד 2R (צל בלבד)"
 435,B435 ROGER_REDBAR_REDOPEN,"רוג׳ר + נר אות אדום + נר פתיחה לא ירוק (צל בלבד, CANDIDATE)"
 436,B436 ROGER_REDOPEN_GREENSTREAK,"רוג׳ר + נר פתיחה לא ירוק + לפחות 2 נרות ירוקים ברצף (צל בלבד, CANDIDATE)"
+437,B437 ROGER_NOCHASE_LOWDV,"רוג׳ר + מחזור דולרי נמוך עד האות + בלי מרדף מעל 3% (צל בלבד, CANDIDATE)"
