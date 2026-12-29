@@ -174,7 +174,11 @@
     function load(now) {
       if (asked) return; if (busy && now !== true) { later.push(load); return; }
       asked = mine = true; busy++; pull(0);
-      setTimeout(function () { if (run && !shown) die('slow'); }, 15000);
+      late(2);
+    }
+    function late(n) {                                /* nothing to see yet: keep waiting while the file is still on its way */
+      var was = got;
+      setTimeout(function () { if (!run || shown || dead) return; if (n && (!info || got > was)) late(n - 1); else die('slow'); }, 15000);
     }
     function pull(n) {                                /* n: how often in a row nothing came */
       var was = got; broken = false;
