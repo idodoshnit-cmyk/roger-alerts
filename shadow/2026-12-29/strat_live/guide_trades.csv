@@ -2,3 +2,4 @@ bot,num,ticker,entry_time,entry,stop,target,result_pct,exit,taken
 154 QULLA_EP_ORB,154,MOBX,09:35,1.32,1.2501,,-5.5,stop,1
 154 QULLA_EP_ORB,154,POAS,09:35,1.06,1.01,,-4.92,stop,1
 154 QULLA_EP_ORB,154,BDAI,09:45,2.92,2.7601,,-5.68,stop,0
+159 FISHER_ACD,159,ARQQ,09:55,20.450001,19.585,,-0.98,open,1
