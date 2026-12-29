@@ -3,8 +3,8 @@ date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
 2026-12-29,B147 RASCHKE_ANTI,own,own,0,0,0,,,0.0,0,0,
 2026-12-29,B148 RASCHKE_TURTLESOUP,own,own,0,0,0,,,0.0,0,0,
 2026-12-29,B149 CONNORS_RSI2,own,own,0,0,0,,,0.0,0,0,
-2026-12-29,B150 NISON_ENGULF,own,own,0,1,1,100.0,2.24,2.24,1,1,JEM
-2026-12-29,B151 NISON_HAMMER,own,own,0,1,0,0.0,-0.34,-0.34,1,1,BDAI
+2026-12-29,B150 NISON_ENGULF,own,own,0,1,1,100.0,7.65,7.65,1,0,JEM
+2026-12-29,B151 NISON_HAMMER,own,own,0,1,1,100.0,0.03,0.03,1,1,BDAI
 2026-12-29,B152 BROOKS_H2,own,own,0,0,0,,,0.0,0,0,
 2026-12-29,B153 BROOKS_BOPB,own,own,0,0,0,,,0.0,0,0,
 2026-12-29,B154 QULLA_EP_ORB,own,own,0,2,0,0.0,-5.21,-10.42,3,0,MOBX POAS
@@ -12,7 +12,7 @@ date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
 2026-12-29,B156 GRITTANI_PANICDIP,own,own,0,0,0,,,0.0,0,0,
 2026-12-29,B157 CAMERON_ABCD,own,own,0,0,0,,,0.0,0,0,
 2026-12-29,B158 CARTER_SQUEEZE,own,own,0,0,0,,,0.0,0,0,
-2026-12-29,B159 FISHER_ACD,own,own,0,1,0,0.0,-1.57,-1.57,1,1,ARQQ
+2026-12-29,B159 FISHER_ACD,own,own,0,1,0,0.0,-0.69,-0.69,1,1,ARQQ
 2026-12-29,B160 VOLMAN_BLOCK,own,own,0,0,0,,,0.0,0,0,
 2026-12-29,B161 SCHWARTZ_EMA,own,own,0,0,0,,,0.0,0,0,
 2026-12-29,B162 AZIZ_BOTTOMREV,own,own,0,0,0,,,0.0,0,0,
@@ -22,7 +22,7 @@ date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
 2026-12-29,B166 DARVAS_BOX,own,own,0,0,0,,,0.0,0,0,
 2026-12-29,B167 TURTLE_DONCHIAN,own,own,0,0,0,,,0.0,0,0,
 2026-12-29,B168 DEMARK_TD9,own,own,0,0,0,,,0.0,0,0,
-2026-12-29,B169 WILDER_SAR,own,own,0,1,0,0.0,-0.2,-0.2,1,1,MOBX
+2026-12-29,B169 WILDER_SAR,own,own,0,1,1,100.0,0.97,0.97,1,1,MOBX
 2026-12-29,B170 APPEL_MACD,own,own,0,0,0,,,0.0,0,0,
 2026-12-29,B171 BOLLINGER_REENTRY,own,own,0,0,0,,,0.0,0,0,
 2026-12-29,B172 LANE_STOCH,own,own,0,0,0,,,0.0,0,0,
@@ -35,5 +35,5 @@ date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
 2026-12-29,B179 ZANGER_VOLBO,own,own,0,0,0,,,0.0,0,0,
 2026-12-29,B180 GRIMES_PULLBACK,own,own,0,0,0,,,0.0,0,0,
 2026-12-29,B181 LWILLIAMS_PCTR,own,own,0,0,0,,,0.0,0,0,
-2026-12-29,B182 SMB_VWAP2SD,own,own,0,0,0,,,0.0,0,0,
+2026-12-29,B182 SMB_VWAP2SD,own,own,0,1,0,0.0,-0.95,-0.95,1,0,CNTN
 2026-12-29,B183 SYKES_SUPERNOVA_DIP,own,own,0,0,0,,,0.0,0,0,
