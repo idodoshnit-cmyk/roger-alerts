@@ -43,74 +43,14 @@
     });
   });
 
-  /* ---------- opening pictures: they start changing once all of them are here ---------- */
-  var hero = $('.hero'), left = all('.hs img').map(function (im) { return im.decode ? im.decode().catch(function () {}) : 0; });
-  Promise.all(left).then(function () { root.classList.add('hero-go'); });
-  watch(hero, function (on) { root.classList.toggle('hero-off', !on); });
-
   /* ---------- things that come in while scrolling ---------- */
   all('.rv').forEach(function (el) { watch(el, function (on) { if (on) el.classList.add('in'); }, { rootMargin: '0px 0px -8% 0px' }); });
-  all('.evt').forEach(function (el) { watch(el, function (on) { el.classList.toggle('act', on); }, { rootMargin: '-42% 0px -58% 0px' }); });
 
   /* the moving strip: enough copies for any screen */
   var mq = $('#mq'), one = mq.innerHTML; mq.innerHTML = one + one + one + one;
 
-  /* ---------- row of pictures: moves by itself, and by hand ---------- */
-  (function () {
-    var sl = $('#sl'), track = $('.track', sl), n = track.children.length, x = 0, raf = 0, timer = 0, seen = false, down = null, keys = false;
-    all('.card', track).forEach(function (c) { c = c.cloneNode(true); c.setAttribute('aria-hidden', 'true'); $('img', c).alt = ''; track.appendChild(c); });
-    function step() { var c = track.children; return Math.abs(c[1].getBoundingClientRect().left - c[0].getBoundingClientRect().left); }
-    function put() { x = ((x % n) + n) % n; track.style.transform = 'translate3d(' + (x * step()).toFixed(2) + 'px,0,0)'; }
-    function stop() { cancelAnimationFrame(raf); raf = 0; clearTimeout(timer); }
-    function glide(to, ms, ease) {
-      stop(); var a = x, t0 = 0;
-      raf = requestAnimationFrame(function f(t) {
-        if (!t0) t0 = t; var p = Math.min(1, (t - t0) / ms), v = a + (to - a) * ease(p);
-        var keep = v; x = v; put(); if (p < 1) { x = keep; raf = requestAnimationFrame(f); } else { raf = 0; rest(2000); }
-      });
-    }
-    var soft = function (p) { return p < .5 ? 4 * p * p * p : 1 - Math.pow(2 - 2 * p, 3) / 2; }, out = function (p) { return 1 - Math.pow(1 - p, 3); };
-    function rest(ms) { clearTimeout(timer); if (seen && !calm && !keys) timer = setTimeout(function () { if (!down) glide(Math.round(x) + 1, 1100, soft); }, ms); }
-    sl.addEventListener('pointerdown', function (e) {
-      if (e.button) return; stop(); down = { id: e.pointerId, x: e.clientX, y: e.clientY, from: x, step: step(), last: e.clientX, t: e.timeStamp, v: 0 };
-    });
-    sl.addEventListener('pointermove', function (e) {
-      if (!down || e.pointerId !== down.id) return;
-      if (e.pointerType === 'mouse' && !e.buttons) { up(e); return; }
-      var dx = e.clientX - down.x, dt = e.timeStamp - down.t;
-      if (!down.held && Math.abs(dx) > 5 && Math.abs(dx) > Math.abs(e.clientY - down.y)) { down.held = true; sl.classList.add('drag'); try { sl.setPointerCapture(e.pointerId); } catch (err) { /* gone */ } }
-      if (dt > 0) { down.v = .7 * (e.clientX - down.last) / dt + .3 * down.v; down.last = e.clientX; down.t = e.timeStamp; }
-      if (down.held) { x = down.from + dx / down.step; put(); }
-    });
-    function up(e) {
-      if (!down || e.pointerId !== down.id) return;
-      var d = down, v = e.type === 'pointerup' && e.timeStamp - d.t < 90 ? d.v : 0; down = null; sl.classList.remove('drag');
-      if (!d.held) { glide(Math.round(x), 300, out); return; }
-      var far = Math.round(x + v * 170 / d.step), to = v > .25 ? Math.max(Math.ceil(x), far) : v < -.25 ? Math.min(Math.floor(x), far) : Math.round(x);
-      glide(Math.max(Math.floor(x) - 1, Math.min(Math.ceil(x) + 1, to)), 620, out);
-    }
-    addEventListener('pointerup', up); addEventListener('pointercancel', up);
-    sl.addEventListener('scroll', function () { sl.scrollLeft = 0; });            /* only the track moves, never the box */
-    var turned = -600, last = -600, size = 0;
-    sl.addEventListener('wheel', function (e) {                                    /* two fingers sideways on a laptop: one picture */
-      var d = Math.abs(e.deltaX); if (d <= Math.abs(e.deltaY)) return; e.preventDefault();
-      var tail = e.timeStamp - last < 150 && d <= size + 2; last = e.timeStamp; size = d;   /* the swipe is running out, it is not a new one */
-      if (tail || d < 8 || e.timeStamp - turned < 600) return;
-      turned = e.timeStamp; glide(Math.round(x) + (e.deltaX < 0 ? 1 : -1), 620, out);
-    }, { passive: false });
-    watch(sl, function (on) { if (on) all('img', track).forEach(function (i) { i.loading = 'eager'; }); }, { rootMargin: '800px 0px' });   /* ready before they slide in */
-    sl.tabIndex = 0; sl.setAttribute('role', 'group'); sl.setAttribute('aria-label', 'תמונות');
-    sl.addEventListener('keydown', function (e) {                                  /* arrow keys; while they are used the row waits */
-      var to = e.key === 'ArrowLeft' ? 1 : e.key === 'ArrowRight' ? -1 : 0; if (!to) return;
-      e.preventDefault(); keys = true; glide(Math.round(x) + to, calm ? 1 : 620, out);
-    });
-    sl.addEventListener('blur', function () { if (keys) { keys = false; rest(1600); } });
-    addEventListener('resize', put);
-    watch(sl, function (on) { seen = on; if (on) { if (!raf) rest(1600); } else if (!down) { stop(); x = Math.round(x); put(); } }, { threshold: .25 });
-  })();
-
-  /* ---------- the two clips ----------
-     A muted <video> runs by itself while it is on the screen; the button gives it sound and takes it away.
+  /* ---------- moving pictures ----------
+     A muted <video> runs by itself while it is on the screen; on the clips a button gives it sound and takes it away.
      Where a <video> may not run by itself (battery saver, some in-app viewers) the same file is decoded
      frame by frame onto a canvas, and the sound comes from a plain <audio>. */
   var iOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -150,6 +90,7 @@
       if (yes) go(); else v.muted = true;
     };
     this.at = function () { return v.duration ? v.currentTime / v.duration : 0; };
+    this.coming = function () { return v.readyState > 0 && !v.paused; };        /* the file is on its way */
     this.whole = function () {                         /* a host without byte ranges: take the whole file, then play it */
       if (blob) return false; blob = true; v.removeAttribute('src'); v.load();
       fetch(src + '.mp4').then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) { v.src = URL.createObjectURL(b); if (run) go(); }).catch(function () { on.fail('no file'); });
@@ -310,42 +251,68 @@
     this.whole = function () { return false; };
   }
 
+  /* one box that moves: tries one way of playing, then the other */
+  function player(fig, on) {
+    var c = { back: null, tried: {}, asked: false }, src = fig.getAttribute('data-src'), pic = $('picture', fig) || $('img', fig), slow = 0, live = false;
+    function mount(Kind) {
+      var dead = false, b = new Kind(src, {
+        moving: function () { if (dead) return; clearTimeout(slow); fig.classList.add('is-on'); fig.classList.remove('is-still'); },
+        refused: function () { if (!dead) on.quiet(); },
+        fail: function (why) { if (dead) return; dead = true; next(why); }
+      });
+      c.tried[b.kind] = true; fig.classList.remove('is-on');
+      if (c.back && c.back.el.parentNode) c.back.el.parentNode.removeChild(c.back.el);
+      c.back = b; pic.parentNode.insertBefore(b.el, pic.nextSibling); c.kind = b.kind;
+    }
+    function next(why) {                               /* this way of playing did not work here: take the other one */
+      c.why = why; clearTimeout(slow); var old = c.back; old.sound(false); old.pause();
+      if (old.kind === 'video') { old.el.removeAttribute('src'); old.el.load(); }
+      if (!c.tried.frames && canFrames && force !== 'video') { mount(FrameBack); go(); on.changed(); return; }
+      if (!c.tried.video) { mount(VideoBack); go(); on.changed(); return; }
+      if (c.back.whole && (why === 'error' || why === 'no file') && !c.blob) { c.blob = true; mount(VideoBack); c.back.whole(); go(); on.changed(); return; }
+      on.quiet(); fig.classList.remove('is-on'); fig.classList.add('is-still');
+    }
+    function wait(ms, more) {
+      clearTimeout(slow);
+      slow = setTimeout(function () {
+        if (!live || document.hidden || fig.classList.contains('is-on')) return;
+        if (more && c.back.coming && c.back.coming()) wait(8000, more - 1); else next('slow');
+      }, ms);
+    }
+    function go() {
+      if (!live) return; c.back.play(); clearTimeout(slow);
+      if (c.back.kind === 'video' && canFrames && !c.tried.frames && !fig.classList.contains('is-on')) wait(7000, 2);
+    }
+    if (calm) fig.classList.add('is-still');
+    mount(force === 'frames' && canFrames ? FrameBack : force === 'video' ? VideoBack : inline || !canFrames ? VideoBack : FrameBack);
+    c.run = function (yes) { if (yes === live) { if (yes) c.back.play(); return; } live = yes; if (yes) go(); else { clearTimeout(slow); c.back.pause(); } };
+    c.tap = function () { if (!fig.classList.contains('is-still')) return false; fig.classList.remove('is-still'); c.asked = live = true; if (c.why) { c.tried = {}; c.blob = false; mount(VideoBack); } go(); return true; };
+    return c;
+  }
+
+  /* ---------- the opening: the hall, slowly ---------- */
+  (function () {
+    if (calm) return;
+    var box = $('#open'), seen = false, up = false, none = function () {}, film;
+    if (matchMedia('(min-aspect-ratio: 1001/1000)').matches) box.setAttribute('data-src', box.getAttribute('data-src') + '-wide');
+    film = player(box, { changed: none, quiet: none });
+    function sync() { film.run(up && seen && !document.hidden && !root.classList.contains('menu-open')); }
+    ready.then(function () { up = true; film.back.load(); sync(); });
+    watch($('.hero'), function (on) { seen = on; sync(); });
+    menuFns.push(sync); document.addEventListener('visibilitychange', sync); addEventListener('pageshow', sync);
+    window.cityFilm = film;                            /* for tests */
+  })();
+
+  /* ---------- the clips ---------- */
   (function () {
     var vc = $('#vc'), figs = all('.vs', vc), dots = all('.vdots i'), wide = matchMedia('(min-width: 900px)');
     var cur = 0, loud = false, near = false, raf = 0, lock = -1, lockT = 0, tick = 0;
 
     var clips = figs.map(function (fig, k) {
-      var c = { back: null, tried: {} }, src = fig.getAttribute('data-src'), pic = $('img', fig), slow = 0;
-      function mount(Kind) {
-        var b, dead = false;
-        b = new Kind(src, {
-          moving: function () { if (dead) return; clearTimeout(slow); fig.classList.add('is-on'); fig.classList.remove('is-still'); },
-          refused: function () { if (dead) return; if (k === cur) { loud = false; paint(); } },
-          fail: function (why) { if (dead) return; dead = true; next(why); }
-        });
-        c.tried[b.kind] = true; fig.classList.remove('is-on');
-        if (c.back && c.back.el.parentNode) c.back.el.parentNode.removeChild(c.back.el);
-        c.back = b; pic.parentNode.insertBefore(b.el, pic.nextSibling); c.kind = b.kind;
-      }
-      function next(why) {                             /* this way of playing did not work here: take the other one */
-        c.why = why; clearTimeout(slow); var old = c.back; old.sound(false); old.pause();
-        if (old.kind === 'video') { old.el.removeAttribute('src'); old.el.load(); }
-        if (!c.tried.frames && canFrames && force !== 'video') { mount(FrameBack); go(); sync(); return; }
-        if (!c.tried.video) { mount(VideoBack); go(); sync(); return; }
-        if (c.back.whole && (why === 'error' || why === 'no file') && !c.blob) { c.blob = true; mount(VideoBack); c.back.whole(); go(); sync(); return; }
-        if (k === cur && loud) { loud = false; paint(); }
-        fig.classList.remove('is-on'); fig.classList.add('is-still');
-      }
-      var live = false;
-      function go() {
-        if (!live) return; c.back.play(); clearTimeout(slow);
-        if (c.back.kind === 'video' && canFrames && !c.tried.frames && !fig.classList.contains('is-on')) slow = setTimeout(function () { if (live && !document.hidden && !fig.classList.contains('is-on')) next('slow'); }, 7000);
-      }
-      if (calm) fig.classList.add('is-still');
-      mount(force === 'frames' && canFrames ? FrameBack : force === 'video' ? VideoBack : inline || !canFrames ? VideoBack : FrameBack);
-      c.run = function (yes) { if (yes === live) { if (yes) c.back.play(); return; } live = yes; if (yes) go(); else { clearTimeout(slow); c.back.pause(); } };
-      c.tap = function () { if (!fig.classList.contains('is-still')) return false; fig.classList.remove('is-still'); c.asked = live = true; if (c.why) { c.tried = {}; c.blob = false; mount(VideoBack); } go(); return true; };
-      return c;
+      return player(fig, {
+        changed: function () { sync(); },
+        quiet: function () { if (k === cur && loud) { loud = false; paint(); } }
+      });
     });
 
     function paint() {
@@ -374,7 +341,7 @@
     function goTo(k) {
       k = (k + figs.length) % figs.length; show(k); if (wide.matches) return;
       lock = k; clearTimeout(lockT); lockT = setTimeout(function () { lock = -1; vc.dispatchEvent(new Event('scroll')); }, 1000);
-      vc.scrollBy({ left: mid(figs[k]) - mid(vc), behavior: calm ? 'auto' : 'smooth' });
+      vc.scrollTo({ left: vc.scrollLeft + mid(figs[k]) - mid(vc), behavior: calm ? 'auto' : 'smooth' });   /* scrollBy would stop at the clip in between */
     }
     vc.addEventListener('scroll', function () {
       if (tick || wide.matches) return;
@@ -403,7 +370,7 @@
       raf = near ? requestAnimationFrame(line) : 0;
     }
     watch(vc, function (on, part) { near = on && part >= .3; if (near && !raf) raf = requestAnimationFrame(line); sync(); }, { threshold: [0, .3, .5] });
-    watch(vc, function (on) { if (on) ready.then(function () { clips[0].back.load(); if (wide.matches) clips[1].back.load(); }); }, { rootMargin: '300px 0px' });
+    watch(vc, function (on) { if (on) ready.then(function () { clips.forEach(function (c, k) { if (wide.matches || k === cur) c.back.load(); }); }); }, { rootMargin: '300px 0px' });
     menuFns.push(sync); document.addEventListener('visibilitychange', function () { if (document.hidden) { loud = false; clips.forEach(function (c) { c.back.pause(); }); } sync(); }); addEventListener('pageshow', sync);
     if (wide.addEventListener) wide.addEventListener('change', function () { sync(); if (!wide.matches) vc.scrollLeft += mid(figs[cur]) - mid(vc); });
     window.cityClips = clips;                          /* for tests */
