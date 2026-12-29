@@ -102,3 +102,5 @@ first_seen_utc,symbol,name,market,reason,halt_date,halt_time,pause_price,resume_
 2026-12-29T19:37:40Z,AMTD,"AMTD IDEA Group American Depositary Shares, each representing three hundred sixty (360) Class A Ordinary Shares",NYSE,M,12/29/2026,14:35:35.336,,,,
 2026-12-29T19:42:39Z,DPU,Nexpu Ltd Class A Ordinary Shs,NASDAQ,LUDP,12/29/2026,14:39:10.910,,12/29/2026,14:39:10,
 2026-12-29T19:42:39Z,AMTD,"AMTD IDEA Group American Depositary Shares, each representing three hundred sixty (360) Class A Ordinary Shares",NYSE,M,12/29/2026,14:35:35.336,,12/29/2026,14:40:35,14:40:35
+2026-12-29T19:47:43Z,AMTD,"AMTD IDEA Group American Depositary Shares, each representing three hundred sixty (360) Class A Ordinary Shares",NYSE,M,12/29/2026,14:44:16.226,,,,
+2026-12-29T19:47:43Z,DPU,Nexpu Ltd Class A Ordinary Shs,NASDAQ,LUDP,12/29/2026,14:39:10.910,,12/29/2026,14:39:10,14:44:10
