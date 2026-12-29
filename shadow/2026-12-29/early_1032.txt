@@ -1,0 +1,6 @@
+early 2026-12-29 10:30: 67 bar files have the 10:30 candle, stand-ins 11 (rmp 0)
+step done strat_bots.py 10:32:20.73
+step done combo_bots.py 10:32:21.74
+top mail COOT 204
+top mail NOPRICE PETS (stand-in for ranking only)
+ 

@@ -1,0 +1,6 @@
+time_et,ticker,event,detail
+10:30:10,COOT,PENDING,noprice
+10:30:10,PETS,PENDING,noprice
+10:30:13,COOT,PRICE,rmp 1.752
+10:30:15,COOT,SEND,ok
+10:31:01,PETS,TO_1032,no price by 10:31:00
