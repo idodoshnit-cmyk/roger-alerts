@@ -1,2 +1,2 @@
 date,family,num,bot,side,ticker,entry_time,entry,stop,target,vanished,first_logged_et,first_status,real_entry,real_ret_abs,real_exit_abs,known_time,real_entry_k,real_ret_abs_k,real_exit_abs_k,live_univ,live_at_log,cap_taken_first,real_ret_abs_k_v2,real_exit_abs_k_v2,exit_v2_path
-2026-12-29,batch,217,217 A_TRIPLE_INSIDE_BO,L,SGLY,11:45,6.84,6.64,7.240001,1,11:52:26,TAKEN,6.835000038146973,,open,11:53,,,none,1,1.0,1.0,,none,
+2026-12-29,batch,217,217 A_TRIPLE_INSIDE_BO,L,SGLY,11:45,6.84,6.64,7.240001,1,11:52:26,TAKEN,6.835000038146973,5.73,target,11:53,7.1187,,open,1,1.0,1.0,1.5,target,5m_entry
