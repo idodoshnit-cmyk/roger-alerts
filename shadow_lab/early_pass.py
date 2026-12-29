@@ -38,6 +38,7 @@ if "--fetch" in sys.argv:  # 12-15 shadow test (user: send at ~10:30:45): own fr
             # audit A88 (12-29): at ~10:30:05 Yahoo's 10:25 candle can still miss its last prints (COOT: C 1.75 green vs final 1.7311 red).
             # If the last trade before the cut is inside that candle (rmp_time in [cut-5m, cut)), use it as the candle's close and widen H/L.
             # Volume stays as fetched. Logged in early_rmp_override_*.csv. Kill switch EARLY_RMP_OVERRIDE=0.
+            b_raw = b.copy()  # A88 audit (1): early_fetch_bars keeps the RAW fetched candles
             _pc = pd.Timestamp(f"{day} {BAR}", tz="America/New_York") - pd.Timedelta(minutes=5)
             if os.environ.get("EARLY_RMP_OVERRIDE", "1") == "1" and RMP[t][0] and RMP[t][1] and _pc in b.index:
                 _rt = pd.Timestamp(RMP[t][1], unit="s", tz="UTC").tz_convert("America/New_York")
@@ -49,7 +50,7 @@ if "--fetch" in sys.argv:  # 12-15 shadow test (user: send at ~10:30:45): own fr
             # audit 12-15 (1): the candle before the cut + the cut candle as fetched, with the fetch time, so revisions can be proven later
             _p = pd.Timestamp(f"{day} {BAR}", tz="America/New_York"); _r = []
             for _ts in (_p - pd.Timedelta(minutes=5), _p):
-                _x = b[b.index == _ts]
+                _x = b_raw[b_raw.index == _ts]
                 _r.append([t, _ts.strftime("%H:%M"), pd.Timestamp.now(tz="UTC").strftime("%H:%M:%S.%f")[:12]] +
                           ([*_x.iloc[0][["Open", "High", "Low", "Close", "Volume"]].tolist()] if len(_x) else [""] * 5) +
                           [RMP[t][0], "" if not RMP[t][1] else pd.Timestamp(RMP[t][1], unit="s", tz="UTC").tz_convert("America/New_York").strftime("%H:%M:%S")])
