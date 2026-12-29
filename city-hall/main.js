@@ -34,12 +34,28 @@
     menuFns.forEach(function (f) { f(); });
   }
   menuBtn.addEventListener('click', function () { setMenu(menu.hidden); });
+
+  /* where a link stops: at the top of the section; at the prices a little earlier if the green button would lie on a word */
+  function stopAt(el) {
+    var at = el.getBoundingClientRect().top + scrollY, y = at - (parseFloat(getComputedStyle(el).scrollMarginTop) || 0), list = $('.pl', el);
+    if (!list) return y;
+    var w = $('.wa').getBoundingClientRect(), r = list.getBoundingClientRect(), top = at + (list.offsetParent === el ? list.offsetTop : list.offsetTop - el.offsetTop);
+    var words = [], t, line = document.createRange(), walk = document.createTreeWalker(list, 4), best = 0, least = Infinity, d;
+    while ((t = walk.nextNode())) {
+      if (!t.data.trim()) continue;
+      line.selectNodeContents(t);
+      [].forEach.call(line.getClientRects(), function (b) { if (b.right > w.left && b.left < w.right) words.push(b); });
+    }
+    function under(d) { return words.reduce(function (n, b) { var a = top + b.top - r.top - y + d; return n + Math.max(0, Math.min(a + b.height, w.bottom) - Math.max(a, w.top)); }, 0); }
+    for (d = 0; d <= 80; d += 4) if (under(d) < least - 1) { least = under(d); best = d; }
+    return y - best;
+  }
   addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
   all('a[href^="#"]').forEach(function (a) {
     a.addEventListener('click', function (e) {
       var to = document.getElementById(a.getAttribute('href').slice(1)); if (!to) return;
       e.preventDefault(); setMenu(false); to.tabIndex = -1; to.focus({ preventScroll: true });
-      requestAnimationFrame(function () { to.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' }); });
+      requestAnimationFrame(function () { scrollTo({ top: stopAt(to), behavior: calm ? 'auto' : 'smooth' }); });
     });
   });
 
@@ -332,6 +348,7 @@
       paint();
     }
     function show(k) {
+      if (calm && !clips[k].asked) loud = false;       /* with less motion a clip waits for a tap, so it is silent too */
       cur = k;
       figs.forEach(function (f, i) { f.classList.toggle('on', i === k); });
       dots.forEach(function (d, i) { d.classList.toggle('on', i === k); });
