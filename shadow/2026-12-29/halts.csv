@@ -110,3 +110,5 @@ first_seen_utc,symbol,name,market,reason,halt_date,halt_time,pause_price,resume_
 2026-12-29T19:57:51Z,AMTD,"AMTD IDEA Group American Depositary Shares, each representing three hundred sixty (360) Class A Ordinary Shares",NYSE,M,12/29/2026,14:50:29.086,,12/29/2026,14:55:29,14:55:29
 2026-12-29T20:53:40Z,RIBBU,Ribbon Acq Corp Ut,NASDAQ,LUDP,12/29/2026,15:50:35.080,,12/29/2026,15:50:35,
 2026-12-29T20:53:40Z,NCT,Intercont Cayman Cl A Ord Shs,NASDAQ,LUDP,12/29/2026,15:49:31.770,,12/29/2026,15:49:31,
+2026-12-29T21:03:45Z,RIBBU,Ribbon Acq Corp Ut,NASDAQ,LUDP,12/29/2026,15:50:35.080,,12/29/2026,15:50:35,16:00:00
+2026-12-29T21:03:45Z,NCT,Intercont Cayman Cl A Ord Shs,NASDAQ,LUDP,12/29/2026,15:49:31.770,,12/29/2026,15:49:31,16:00:00
