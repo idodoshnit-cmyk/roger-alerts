@@ -1,0 +1,10 @@
+key,first_seen,exit_first
+strat|33|BODI|09:35,09:42,open
+strat|33|GEMI|09:35,09:42,open
+strat|33|MOBX|09:35,09:42,open
+combo|123|BODI|09:35,09:42,stop
+combo|135|BODI|09:35,09:42,open
+combo|123|GEMI|09:35,09:42,open
+combo|135|GEMI|09:35,09:42,open
+combo|123|MOBX|09:35,09:42,open
+combo|135|MOBX|09:35,09:42,open

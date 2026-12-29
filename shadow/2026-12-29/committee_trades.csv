@@ -1,0 +1,4 @@
+bot,num,ticker,entry_time,entry,stop,target,result_pct,exit,taken,live
+354 COMM2_BOTS_C1,354,BODI,09:35,3.5,3.15,4.2,-4.91,open,1,1
+354 COMM2_BOTS_C1,354,GEMI,09:35,1.7699,1.59291,2.12388,-3.87,open,0,1
+354 COMM2_BOTS_C1,354,MOBX,09:35,1.32,1.188,1.584,-2.5,open,0,1
