@@ -8,7 +8,10 @@
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var watch = function (el, fn, opt) {
     if (!('IntersectionObserver' in window)) { fn(true, 1); return; }
-    new IntersectionObserver(function (e) { e = e[e.length - 1]; fn(e.isIntersecting, e.intersectionRatio); }, opt).observe(el);
+    var see = function (e) { e = e[e.length - 1]; fn(e.isIntersecting, e.intersectionRatio); }, io;
+    try { io = new IntersectionObserver(see, opt && opt.rootMargin ? { rootMargin: opt.rootMargin, root: document } : opt); }   /* inside another site's frame a margin counts only with a named root */
+    catch (e) { io = new IntersectionObserver(see, opt); }
+    io.observe(el);
   };
   $('#year').textContent = Math.max(2026, new Date().getFullYear());
 
@@ -21,11 +24,13 @@
   var menu = $('#menu'), menuBtn = $('#menu-btn'), menuFns = [];
   function setMenu(open) {
     if (open === !menu.hidden) return;
+    var inside = menu.contains(document.activeElement), w = root.clientWidth;
     menu.hidden = !open; root.classList.toggle('menu-open', open);
+    hdr.style.right = open ? root.clientWidth - w + 'px' : '';                 /* the scrollbar goes away: the header stays where it was */
     menuBtn.setAttribute('aria-expanded', open); menuBtn.setAttribute('aria-label', open ? 'סגירת התפריט' : 'תפריט');
     $('.hide-m', menuBtn).textContent = open ? 'סגירה' : 'תפריט';
     all('main, footer').forEach(function (el) { el.inert = open; });
-    if (!open) menuBtn.focus({ preventScroll: true });
+    if (!open && inside) menuBtn.focus({ preventScroll: true });
     menuFns.forEach(function (f) { f(); });
   }
   menuBtn.addEventListener('click', function () { setMenu(menu.hidden); });
@@ -33,7 +38,7 @@
   all('a[href^="#"]').forEach(function (a) {
     a.addEventListener('click', function (e) {
       var to = document.getElementById(a.getAttribute('href').slice(1)); if (!to) return;
-      e.preventDefault(); setMenu(false);
+      e.preventDefault(); setMenu(false); to.tabIndex = -1; to.focus({ preventScroll: true });
       requestAnimationFrame(function () { to.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' }); });
     });
   });
@@ -67,22 +72,33 @@
     var soft = function (p) { return p < .5 ? 4 * p * p * p : 1 - Math.pow(2 - 2 * p, 3) / 2; }, out = function (p) { return 1 - Math.pow(1 - p, 3); };
     function rest(ms) { clearTimeout(timer); if (seen && !calm) timer = setTimeout(function () { if (!down) glide(Math.round(x) + 1, 1100, soft); }, ms); }
     sl.addEventListener('pointerdown', function (e) {
-      if (e.button) return; stop(); down = { id: e.pointerId, x: e.clientX, from: x, step: step(), last: e.clientX, t: e.timeStamp, v: 0 };
+      if (e.button) return; stop(); down = { id: e.pointerId, x: e.clientX, y: e.clientY, from: x, step: step(), last: e.clientX, t: e.timeStamp, v: 0 };
     });
     sl.addEventListener('pointermove', function (e) {
       if (!down || e.pointerId !== down.id) return;
+      if (e.pointerType === 'mouse' && !e.buttons) { up(e); return; }
       var dx = e.clientX - down.x, dt = e.timeStamp - down.t;
-      if (!down.held && Math.abs(dx) > 5) { down.held = true; sl.classList.add('drag'); try { sl.setPointerCapture(e.pointerId); } catch (err) { /* gone */ } }
+      if (!down.held && Math.abs(dx) > 5 && Math.abs(dx) > Math.abs(e.clientY - down.y)) { down.held = true; sl.classList.add('drag'); try { sl.setPointerCapture(e.pointerId); } catch (err) { /* gone */ } }
       if (dt > 0) { down.v = .7 * (e.clientX - down.last) / dt + .3 * down.v; down.last = e.clientX; down.t = e.timeStamp; }
       if (down.held) { x = down.from + dx / down.step; put(); }
     });
     function up(e) {
       if (!down || e.pointerId !== down.id) return;
-      var d = down, still = e.timeStamp - d.t > 90; down = null; sl.classList.remove('drag');
+      var d = down, v = e.type === 'pointerup' && e.timeStamp - d.t < 90 ? d.v : 0; down = null; sl.classList.remove('drag');
       if (!d.held) { glide(Math.round(x), 300, out); return; }
-      var to = Math.round(x + (still ? 0 : d.v * 170 / d.step)); glide(Math.max(Math.floor(x) - 1, Math.min(Math.ceil(x) + 1, to)), 620, out);
+      var far = Math.round(x + v * 170 / d.step), to = v > .25 ? Math.max(Math.ceil(x), far) : v < -.25 ? Math.min(Math.floor(x), far) : Math.round(x);
+      glide(Math.max(Math.floor(x) - 1, Math.min(Math.ceil(x) + 1, to)), 620, out);
     }
-    sl.addEventListener('pointerup', up); sl.addEventListener('pointercancel', up);
+    addEventListener('pointerup', up); addEventListener('pointercancel', up);
+    sl.addEventListener('scroll', function () { sl.scrollLeft = 0; });            /* touch-15: only the track moves, never the box */
+    var turned = -600, last = -600, size = 0;
+    sl.addEventListener('wheel', function (e) {                                    /* touch-7: two fingers sideways on a laptop = one picture */
+      var d = Math.abs(e.deltaX); if (d <= Math.abs(e.deltaY)) return; e.preventDefault();
+      var tail = e.timeStamp - last < 150 && d <= size + 2; last = e.timeStamp; size = d;   /* the swipe is running out, it is not a new one */
+      if (tail || d < 8 || e.timeStamp - turned < 600) return;
+      turned = e.timeStamp; glide(Math.round(x) + (e.deltaX < 0 ? 1 : -1), 620, out);
+    }, { passive: false });
+    watch(sl, function (on) { if (on) all('img', track).forEach(function (i) { i.loading = 'eager'; }); }, { rootMargin: '800px 0px' });   /* touch-6 */
     addEventListener('resize', put);
     watch(sl, function (on) { seen = on; if (on) { if (!raf) rest(1600); } else if (!down) { stop(); x = Math.round(x); put(); } }, { threshold: .25 });
   })();
@@ -108,7 +124,7 @@
     v.addEventListener('playing', function () { if (v.readyState > 2) { moved++; on.moving(); } });
     v.addEventListener('webkitbeginfullscreen', function () { try { v.webkitExitFullscreen(); } catch (e) { /* already out */ } on.fail('full screen'); });
     v.addEventListener('error', function () { on.fail('error'); });
-    v.addEventListener('pause', function () { if (run && !document.hidden) setTimeout(function () { if (run && v.paused && !document.hidden) go(); }, 120); });
+    v.addEventListener('pause', function () { if (run && !document.hidden) setTimeout(function () { if (!run || !v.paused || document.hidden) return; if (sound) { sound = false; on.refused(); } go(); }, 120); });
     function go() {
       v.muted = !sound; var p = v.play();
       if (p && p.catch) p.catch(function (e) {
@@ -129,7 +145,7 @@
     };
     this.at = function () { return v.duration ? v.currentTime / v.duration : 0; };
     this.whole = function () {                         /* a host without byte ranges: take the whole file, then play it */
-      if (blob) return false; blob = true;
+      if (blob) return false; blob = true; v.removeAttribute('src'); v.load();
       fetch(src + '.mp4').then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) { v.src = URL.createObjectURL(b); if (run) go(); }).catch(function () { on.fail('no file'); });
       return true;
     };
@@ -180,7 +196,7 @@
     au.preload = 'none'; au.src = src + '.mp3';
     var hold = false, mine = false, broken = false, info = null, data = null, got = 0, dec = null, asked = false, dead = false, run = false, raf = 0;
     var stale = false, tries = 0, from = 0, pend = 0, fed = 0, gen = 0, queue = [], shown = false, heard = false, sound = false, wait = false;
-    var base = 0, t0 = 0, aT = 0, aAt = 0;            /* silent clock; sound clock */
+    var whole = false, base = 0, t0 = 0, aT = 0, aAt = 0;            /* silent clock; sound clock */
 
     function die(why) { if (dead) return; dead = true; run = false; free(); cancelAnimationFrame(raf); clear(); try { au.pause(); if (dec) dec.close(); } catch (e) { /* closed */ } on.fail(why || 'frames'); }
     function clear() { queue.forEach(function (f) { f.close(); }); queue = []; }
@@ -218,7 +234,7 @@
         })();
       }).catch(function () {
         if (dead) return; if (got > was) n = 0;
-        if (n < 4) setTimeout(function () { if (!dead) pull(n + 1); }, 1000 << n); else if (info) { broken = true; free(); } else die('no file');
+        if (n < (got ? 4 : self.origin === 'null' ? 0 : 2)) setTimeout(function () { if (!dead) pull(n + 1); }, 1000 << n); else if (info) { broken = true; free(); } else die('no file');
       });
     }
     function feed() {
@@ -261,7 +277,12 @@
     }
     au.addEventListener('pause', function () { if (sound && !hold && run && au.paused && !au.ended) quiet(); });
     au.addEventListener('playing', function () { if (!sound) { au.pause(); return; } wait = false; aT = au.currentTime; aAt = performance.now(); });
-    au.addEventListener('error', quiet);
+    au.addEventListener('error', function () {        /* a host without byte ranges: take the whole mp3 */
+      if (!sound || whole) { quiet(); return; } whole = true; wait = true;
+      fetch(src + '.mp3').then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) {
+        au.src = URL.createObjectURL(b); if (!sound) return; if (info && base) au.currentTime = (base % info.list.length) / FPS; au.play().catch(quiet);
+      }).catch(quiet);
+    });
     au.addEventListener('ended', again);
     this.el = cv; this.kind = 'frames';
     this.load = load;
@@ -277,7 +298,7 @@
       wait = true; aT = 0; if (au.error) { au.load(); heard = false; }
       if (!heard) { heard = true; if (au.readyState) au.currentTime = 0; base = 0; fed = 0; if (info) open(); }
       else { try { au.currentTime = (base % info.list.length) / FPS; } catch (e) { /* keeps its own place */ } }
-      var p = au.play(); if (p && p.catch) p.catch(quiet);
+      var p = au.play(); if (p && p.catch) p.catch(function (e) { if (!e || e.name !== 'NotSupportedError') quiet(); });
     };
     this.at = function () { return info ? (base % info.list.length) / info.list.length : 0; };
     this.whole = function () { return false; };
@@ -301,33 +322,36 @@
         c.back = b; pic.parentNode.insertBefore(b.el, pic.nextSibling); c.kind = b.kind;
       }
       function next(why) {                             /* this way of playing did not work here: take the other one */
-        c.why = why; clearTimeout(slow); if (k === cur && loud) { loud = false; paint(); }
-        if (!c.tried.frames && canFrames && force !== 'video') { mount(FrameBack); go(); return; }
-        if (!c.tried.video) { mount(VideoBack); go(); return; }
-        if (c.back.whole && (why === 'error' || why === 'no file') && !c.blob) { c.blob = true; mount(VideoBack); c.back.whole(); go(); return; }
+        c.why = why; clearTimeout(slow); var old = c.back; old.sound(false); old.pause();
+        if (old.kind === 'video') { old.el.removeAttribute('src'); old.el.load(); }
+        if (!c.tried.frames && canFrames && force !== 'video') { mount(FrameBack); go(); sync(); return; }
+        if (!c.tried.video) { mount(VideoBack); go(); sync(); return; }
+        if (c.back.whole && (why === 'error' || why === 'no file') && !c.blob) { c.blob = true; mount(VideoBack); c.back.whole(); go(); sync(); return; }
+        if (k === cur && loud) { loud = false; paint(); }
         fig.classList.remove('is-on'); fig.classList.add('is-still');
       }
       var live = false;
       function go() {
         if (!live) return; c.back.play(); clearTimeout(slow);
-        if (c.back.kind === 'video' && canFrames && !c.tried.frames && !fig.classList.contains('is-on')) slow = setTimeout(function () { if (live && !document.hidden && !fig.classList.contains('is-on')) { try { c.back.pause(); c.back.el.removeAttribute('src'); c.back.el.load(); } catch (e) { /* gone */ } next('slow'); } }, 7000);
+        if (c.back.kind === 'video' && canFrames && !c.tried.frames && !fig.classList.contains('is-on')) slow = setTimeout(function () { if (live && !document.hidden && !fig.classList.contains('is-on')) next('slow'); }, 7000);
       }
+      if (calm) fig.classList.add('is-still');
       mount(force === 'frames' && canFrames ? FrameBack : force === 'video' ? VideoBack : inline || !canFrames ? VideoBack : FrameBack);
       c.run = function (yes) { if (yes === live) { if (yes) c.back.play(); return; } live = yes; if (yes) go(); else { clearTimeout(slow); c.back.pause(); } };
-      c.tap = function () { if (!fig.classList.contains('is-still')) return false; fig.classList.remove('is-still'); live = true; c.tried = {}; c.blob = false; mount(VideoBack); go(); return true; };
+      c.tap = function () { if (!fig.classList.contains('is-still')) return false; fig.classList.remove('is-still'); c.asked = live = true; if (c.why) { c.tried = {}; c.blob = false; mount(VideoBack); } go(); return true; };
       return c;
     });
 
     function paint() {
       figs.forEach(function (f, k) {
         var on = loud && k === cur, b = $('.vsnd', f);
-        f.classList.toggle('is-sound', on); b.setAttribute('aria-pressed', on); $('span', b).textContent = on ? 'השתקה' : 'הפעלת קול';
+        f.classList.toggle('is-sound', on); $('span', b).textContent = on ? 'השתקה' : 'הפעלת קול';
       });
     }
     function sync() {
       var open = root.classList.contains('menu-open');
       clips.forEach(function (c, k) {
-        var run = near && !document.hidden && (wide.matches || k === cur);
+        var run = near && !document.hidden && (wide.matches || k === cur) && (!calm || c.asked);
         if (!run) c.back.sound(false);
         c.run(run);
         if (run) c.back.sound(loud && k === cur && !open);
@@ -343,7 +367,7 @@
     function mid(el) { var r = el.getBoundingClientRect(); return r.left + r.width / 2; }
     function goTo(k) {
       k = (k + figs.length) % figs.length; show(k); if (wide.matches) return;
-      lock = k; clearTimeout(lockT); lockT = setTimeout(function () { lock = -1; }, 1000);
+      lock = k; clearTimeout(lockT); lockT = setTimeout(function () { lock = -1; vc.dispatchEvent(new Event('scroll')); }, 1000);
       vc.scrollBy({ left: mid(figs[k]) - mid(vc), behavior: calm ? 'auto' : 'smooth' });
     }
     vc.addEventListener('scroll', function () {
@@ -358,9 +382,9 @@
     all('.va').forEach(function (b) { b.addEventListener('click', function () { goTo(cur + Number(b.getAttribute('data-d'))); }); });
 
     figs.forEach(function (f, k) {
-      $('.vbox', f).addEventListener('click', function () {
+      $('.vbox', f).addEventListener('click', function (e) {
         if (!wide.matches && k !== cur) { goTo(k); return; }
-        if (clips[k].tap()) return;
+        if (clips[k].tap() && !e.target.closest('.vsnd')) return;
         try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { /* older phones */ }
         var yes = !(loud && k === cur);
         if (yes) clips.forEach(function (c, i) { if (i !== k) { c.back.sound(false); c.back.unlock(); } });
@@ -374,8 +398,9 @@
     }
     watch(vc, function (on, part) { near = on && part >= .3; if (near && !raf) raf = requestAnimationFrame(line); sync(); }, { threshold: [0, .3, .5] });
     watch(vc, function (on) { if (on) ready.then(function () { clips[0].back.load(); if (wide.matches) clips[1].back.load(); }); }, { rootMargin: '300px 0px' });
-    menuFns.push(sync); document.addEventListener('visibilitychange', sync); addEventListener('pageshow', sync);
-    if (wide.addEventListener) wide.addEventListener('change', sync);
+    menuFns.push(sync); document.addEventListener('visibilitychange', function () { if (document.hidden) { loud = false; clips.forEach(function (c) { c.back.pause(); }); } sync(); }); addEventListener('pageshow', sync);
+    if (wide.addEventListener) wide.addEventListener('change', function () { sync(); if (!wide.matches) vc.scrollLeft += mid(figs[cur]) - mid(vc); });
     window.cityClips = clips;                          /* for tests */
   })();
+  document.addEventListener('touchstart', function () {}, { passive: true });     /* touch-17: lets Safari show :active */
 })();

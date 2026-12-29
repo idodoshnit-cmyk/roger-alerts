@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>סיטי הול ירושלים</title>
-<meta name="claude:search" content="סיטי הול, אולם בוטיק לאירועים בסינמה סיטי ירושלים, 160 איש. בר מצווה: 139 ₪ למנה. חינה: 25,000 ₪ ל־100 איש. בדף יש תמונות של האולם, שני סרטונים עם קול, מפה ומספר טלפון לוואטסאפ: ‎+972 52-860-0930.">
+<meta name="claude:search" content="סיטי הול, אולם בוטיק לאירועים בסינמה סיטי ירושלים, 160 איש. בר מצווה: 139 ₪ למנה. חינה: 25,000 ₪ ל־100 איש. בדף יש תמונות של האולם, שני סרטונים עם קול, קישור למפה ומספר טלפון לוואטסאפ: ‎+972 52-860-0930.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="סיטי הול, אולם בוטיק לאירועים בסינמה סיטי ירושלים. 160 איש. בר מצווה, חינה. ‎+972 52-860-0930">
 <meta name="theme-color" content="#0F0E0C">
@@ -45,8 +45,8 @@
   </div>
 </header>
 
-<div class="mo" id="menu" role="dialog" aria-modal="true" aria-label="תפריט" hidden>
-  <nav class="mo-list">
+<div class="mo" id="menu" hidden><div class="mo-in">
+  <nav class="mo-list" aria-label="תפריט">
     <a class="ml" href="#events"><span>אירועים</span><span class="ml-ic"><svg class="ln" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10l-.7 5.6a4.3 4.3 0 0 1-8.6 0zM12 13v7M8 21h8"/></svg></span></a>
     <a class="ml" href="#clips"><span>סרטונים</span><span class="ml-ic"><svg class="ln" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></span></a>
     <a class="ml" href="#hall"><span>תמונות</span><span class="ml-ic"><svg class="ln" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="1.6"/><path d="M21 15l-5-5L5 21"/></svg></span></a>
@@ -56,14 +56,14 @@
     <a class="mo-num serif ltr" href="tel:+972528600930">+972 52-860-0930</a>
     <a class="lux" href="https://wa.me/972528600930" target="_blank" rel="noopener"><span class="bub"><svg width="20" height="20" aria-hidden="true"><use href="#wa"/></svg></span>וואטסאפ</a>
   </div>
-</div>
+</div></div>
 
 <main>
 <section class="hero" id="top">
   <div class="hs s1"><picture><source media="(min-aspect-ratio: 1001/1000)" srcset="media/stage-wide.webp"><img src="media/stage-tall.webp" alt="הבמה באולם: ספה לבנה וזהובה מול וילון בורדו" fetchpriority="high"></picture></div>
   <div class="hs s2"><picture><source media="(min-aspect-ratio: 1001/1000)" srcset="media/hall-wide.webp"><img src="media/hall-tall.webp" alt="האולם: תקרה גבוהה, נברשות וחלונות לרוחב כל הקיר" fetchpriority="low"></picture></div>
   <div class="hs s3"><picture><source media="(min-aspect-ratio: 1001/1000)" srcset="media/view-wide.webp"><img src="media/view-tall.webp" alt="הנוף מהאולם על ירושלים" fetchpriority="low"></picture></div>
-  <div class="hs s4"><picture><source media="(min-aspect-ratio: 1001/1000)" srcset="media/table-wide.webp"><img src="media/table-tall.webp" alt="שולחן ערוך: מפה בורדו, צלחות שחורות ומפיות לבנות" fetchpriority="low"></picture></div>
+  <div class="hs s4"><picture><source media="(min-aspect-ratio: 1001/1000)" srcset="media/arch-wide.webp"><img src="media/arch-tall.webp" alt="קשת בלונים לבנה וזהובה מול וילון לבן" fetchpriority="low"></picture></div>
   <div class="hero-shade" aria-hidden="true"></div>
   <div class="grain" aria-hidden="true"></div>
   <div class="hero-c">
@@ -100,18 +100,18 @@
     <div class="vc" id="vc">
       <figure class="vs on" data-src="media/barmitzva">
         <div class="vbox">
-          <img src="media/barmitzva.webp" alt="קובי מסיטי הול מספר על בר מצווה באולם" width="648" height="1162" loading="lazy">
+          <img src="media/barmitzva.webp" alt="סרטון על בר מצווה בסיטי הול" width="648" height="1162" loading="lazy">
           <button class="vplay" type="button" aria-label="הפעלת הסרטון"><svg width="26" height="26" aria-hidden="true"><use href="#play"/></svg></button>
-          <button class="vsnd" type="button" aria-pressed="false"><svg class="ln ic-off" width="18" height="18" aria-hidden="true"><use href="#mute"/></svg><svg class="ln ic-on" width="18" height="18" aria-hidden="true"><use href="#loud"/></svg><span>הפעלת קול</span></button>
+          <button class="vsnd" type="button"><svg class="ln ic-off" width="18" height="18" aria-hidden="true"><use href="#mute"/></svg><svg class="ln ic-on" width="18" height="18" aria-hidden="true"><use href="#loud"/></svg><span>הפעלת קול</span></button>
           <span class="vbar" aria-hidden="true"><i></i></span>
         </div>
         <figcaption class="serif">בר מצווה</figcaption>
       </figure>
       <figure class="vs" data-src="media/henna">
         <div class="vbox">
-          <img src="media/henna.webp" alt="קובי מסיטי הול מספר על חינה באולם" width="648" height="1162" loading="lazy">
+          <img src="media/henna.webp" alt="סרטון על חינה בסיטי הול" width="648" height="1162" loading="lazy">
           <button class="vplay" type="button" aria-label="הפעלת הסרטון"><svg width="26" height="26" aria-hidden="true"><use href="#play"/></svg></button>
-          <button class="vsnd" type="button" aria-pressed="false"><svg class="ln ic-off" width="18" height="18" aria-hidden="true"><use href="#mute"/></svg><svg class="ln ic-on" width="18" height="18" aria-hidden="true"><use href="#loud"/></svg><span>הפעלת קול</span></button>
+          <button class="vsnd" type="button"><svg class="ln ic-off" width="18" height="18" aria-hidden="true"><use href="#mute"/></svg><svg class="ln ic-on" width="18" height="18" aria-hidden="true"><use href="#loud"/></svg><span>הפעלת קול</span></button>
           <span class="vbar" aria-hidden="true"><i></i></span>
         </div>
         <figcaption class="serif">חינה</figcaption>
@@ -134,7 +134,6 @@
       <div class="card"><img src="media/stage.webp" alt="ספת החינה על הבמה" width="880" height="1100" loading="lazy" draggable="false"></div>
       <div class="card"><img src="media/table.webp" alt="שולחנות ערוכים במפות בורדו" width="880" height="1100" loading="lazy" draggable="false"></div>
       <div class="card"><img src="media/photowall.webp" alt="קיר צילום עם מזמור לתודה" width="880" height="1100" loading="lazy" draggable="false"></div>
-      <div class="card"><img src="media/view.webp" alt="הנוף מהאולם על ירושלים" width="880" height="1100" loading="lazy" draggable="false"></div>
     </div></div>
   </div>
 </section>
@@ -155,6 +154,6 @@
 
 <footer><div class="wrap foot"><span class="serif">סיטי הול</span><span class="ltr">© <span id="year">2026</span></span></div></footer>
 
-<script src="main.js" defer></script>
+<script src="main.js" defer onerror="document.documentElement.className=''"></script>
 </body>
 </html>
