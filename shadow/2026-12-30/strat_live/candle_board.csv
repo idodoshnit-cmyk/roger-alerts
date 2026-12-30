@@ -9,7 +9,7 @@ date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
 2026-12-30,B191 C_HARAMI,own,own,0,0,0,,,0.0,0,0,
 2026-12-30,B192 C_HARAMI_CROSS,own,own,0,0,0,,,0.0,0,0,
 2026-12-30,B193 C_TWEEZER,own,own,0,0,0,,,0.0,0,0,
-2026-12-30,B194 C_DRAGONFLY,own,own,0,1,1,100.0,0.01,0.01,1,1,USDE
+2026-12-30,B194 C_DRAGONFLY,own,own,0,1,0,0.0,-0.4,-0.4,1,1,USDE
 2026-12-30,B195 C_MARUBOZU,own,own,0,0,0,,,0.0,0,0,
 2026-12-30,B196 C_3_INSIDE_UP,own,own,0,0,0,,,0.0,0,0,
 2026-12-30,B197 C_3_OUTSIDE_UP,own,own,0,0,0,,,0.0,0,0,
