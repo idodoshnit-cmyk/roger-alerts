@@ -28,17 +28,24 @@
     toggle.setAttribute('aria-label', paused ? toggle.dataset.labelPlay : toggle.dataset.labelPause);
   }
 
-  function loadVideo() {
-    if (!video || video.dataset.loaded) return;
-    var key = window.matchMedia('(max-width: 767px)').matches ? 'm' : 'd';
-    [['mp4', 'video/mp4']].forEach(function (s) {
-      var source = document.createElement('source');
-      source.src = video.dataset.base + key + '.' + s[0];
-      source.type = s[1];
-      video.appendChild(source);
-    });
+  /* The addresses of the clips are written once, on the <video> itself (index.html), each with its
+     version, so a phone keeps a clip it already has. */
+  var small = window.matchMedia('(max-width: 767px)').matches;
+  function clip(name) { return video ? video.getAttribute('data-' + name) || '' : ''; }
+
+  function setSource(url) {
+    video.textContent = '';
+    var source = document.createElement('source');
+    source.src = url;
+    source.type = 'video/mp4';
+    video.appendChild(source);
     video.dataset.loaded = '1';
     video.load();
+  }
+
+  function loadVideo() {
+    if (!video || video.dataset.loaded) return;
+    setSource(clip(small ? 'm' : 'd'));
   }
 
   /* When the phone will not autoplay video (iPhone low power mode, in-app viewers such as the
@@ -54,20 +61,20 @@
   function showAnim() {
     if (!hero) return;
     if (!anim) {
-      var key = window.matchMedia('(max-width: 767px)').matches ? 'm' : 'd';
-      var base = (video ? video.dataset.base : 'assets/video/hero-') + key + '-anim.';
+      var key = small ? 'm' : 'd';
       anim = document.createElement('picture');
       anim.className = 'hero__anim';
       anim.setAttribute('aria-hidden', 'true');
       var source = document.createElement('source');
       source.type = 'image/avif';
-      source.srcset = base + 'avif';
+      source.srcset = clip(key + '-anim');
       var pic = document.createElement('img');
       pic.alt = '';
       pic.decoding = 'async';
       pic.addEventListener('load', function () { anim.classList.add('is-on'); });
-      pic.src = base + 'webp';
-      anim.appendChild(source);
+      pic.src = clip(key + '-anim-old');
+      /* an iPhone too old for the frame player shows this kind of picture as a still: give it the older kind */
+      if (!isIOS || 'VideoDecoder' in window) anim.appendChild(source);
       anim.appendChild(pic);
       var after = video || $('.hero__poster', hero);
       after.parentNode.insertBefore(anim, after.nextSibling);
@@ -86,14 +93,24 @@
     if (!userPaused) showAnim();
   }
 
-  function play() {
-    if (!video || blocked) return;
-    loadVideo();
-    /* still not moving after a moment (refused without a word, or the file will not load): switch */
-    window.clearTimeout(startTimer);
-    startTimer = window.setTimeout(function () {
-      if (!blocked && !userPaused && heroVisible && (video.paused || video.currentTime < 0.05)) goAnim();
-    }, 2500);
+  /* Not moving yet. Refused by the phone: the animated picture takes over. Only slow to arrive:
+     change to the light copy of the clip, and give it time. */
+  var lightVideo = false;
+  var waits = 0;
+  function checkStart() {
+    if (blocked || userPaused || !heroVisible || document.hidden) return;
+    if (!video.paused && video.currentTime >= 0.05) return;
+    if (video.paused || video.readyState >= 3 || waits > 2) { goAnim(); return; }
+    waits += 1;
+    if (!lightVideo) {
+      lightVideo = true;
+      setSource(clip(small ? 'm-lite' : 'd-lite'));
+      ask();
+    }
+    startTimer = window.setTimeout(checkStart, 4000);
+  }
+
+  function ask() {
     var attempt = video.play();
     if (attempt && attempt.catch) {
       attempt.catch(function (err) {
@@ -102,17 +119,32 @@
     }
   }
 
+  function play() {
+    if (!video || blocked) return;
+    loadVideo();
+    window.clearTimeout(startTimer);
+    startTimer = window.setTimeout(checkStart, 2500);
+    ask();
+  }
+
 
   /* ---- frame player: the clip drawn on a canvas, frame by frame ---- */
   var frames = null;
 
-  function framePlayer(url, onFail) {
+  /* where each key frame (one a second) begins in the light stream, in bytes */
+  var LIGHT_KEYS = [0, 140312, 311231, 510210, 687605, 857054, 1022791, 1187154, 1346673, 1514349, 1676891, 1838776, 2002505, 2167743, 2329738, 2492284, 2653840];
+  var KEY_EVERY = 30;
+
+  function framePlayer(startUrl, restUrl, lightUrl, onFail) {
     var canvas = document.createElement('canvas');
     canvas.className = 'hero__frames';
     canvas.setAttribute('aria-hidden', 'true');
     var ctx = canvas.getContext('2d');
-    var chunks = [];
-    var loaded = false;
+    var FULL = 'avc1.640029';
+    var LIGHT = 'avc1.64001f';
+    var FRAME = 1000 / 30;
+    var chunks = [];                 /* the clip, frame by frame; a slow line fills the end of it with the light copy */
+    var total = 0;                   /* how many frames there are, known once the end has arrived */
     var queue = [];
     var next = 0;
     var running = false;
@@ -120,57 +152,107 @@
     var dead = false;
     var raf = 0;
     var last = 0;
-    var FRAME = 1000 / 30;
-    var decoder;
+    var decoder = null;
+    var codec = '';
+    var repairs = 0;
+    var waited = 0;                  /* time with frames at hand and nothing drawn */
+    var starved = 0;                 /* time spent waiting for the network */
+    var age = 0;
+    var before = 0;
+
+    function drop() {
+      queue.forEach(function (f) { f.close(); });
+      queue = [];
+    }
 
     function fail() {
       if (dead) return;
       dead = true;
       running = false;
       window.cancelAnimationFrame(raf);
-      queue.forEach(function (f) { f.close(); });
-      queue = [];
+      drop();
       try { decoder.close(); } catch (err) { /* ignore */ }
       if (canvas.parentNode) canvas.parentNode.removeChild(canvas);
       onFail();
     }
 
-    try {
-      decoder = new VideoDecoder({
-        output: function (frame) { if (dead) frame.close(); else queue.push(frame); },
-        error: fail
+    function open() {
+      var mine = new VideoDecoder({
+        output: function (frame) { if (dead || mine !== decoder) frame.close(); else queue.push(frame); },
+        error: function () { if (mine === decoder) repair(); }
       });
-      decoder.configure({ codec: 'avc1.640029', optimizeForLatency: true });
-    } catch (err) {
+      decoder = mine;
+      codec = '';
+    }
+
+    /* the phone sometimes takes the decoder back (a call, another app): open a new one and go on
+       from the nearest key frame, instead of giving up */
+    function repair() {
+      if (dead) return;
+      repairs += 1;
+      if (repairs > 3) { fail(); return; }
+      drop();
+      try { decoder.close(); } catch (err) { /* ignore */ }
+      next -= next % KEY_EVERY;
+      waited = 0;
+      try { open(); } catch (err) { fail(); }
+    }
+
+    try { open(); } catch (err) {
       window.setTimeout(fail, 0);
       return null;
     }
 
     function feed() {
-      while (!dead && decoder.state === 'configured' && queue.length + decoder.decodeQueueSize < 8) {
-        if (next >= chunks.length) {
-          if (!loaded || !chunks.length) return;
-          next = 0;                                   /* back to the start: the clip loops */
-        }
-        try { decoder.decode(chunks[next++]); } catch (err) { fail(); return; }
+      while (!dead && queue.length + decoder.decodeQueueSize < 8) {
+        if (total && next >= total) next = 0;         /* back to the start: the clip loops */
+        var c = chunks[next];
+        if (!c) return;
+        try {
+          if (c.codec !== codec) {
+            if (codec) decoder.flush().catch(function () { /* the decoder was closed meanwhile */ });
+            decoder.configure({ codec: c.codec, optimizeForLatency: true });
+            codec = c.codec;
+          }
+          decoder.decode(c.data);
+        } catch (err) { repair(); return; }
+        next += 1;
       }
     }
 
     function tick(t) {
       if (!running || dead) return;
       raf = window.requestAnimationFrame(tick);
+      var step = before ? Math.min(t - before, 100) : 0;
+      before = t;
       feed();
+      if (dead) return;
+      if (!started) {
+        /* frames at hand and nothing on screen: the decoder is stuck. Once more, then the picture. */
+        age += step;
+        if (chunks.length > 3) waited += step;
+        if (waited > (repairs ? 1500 : 1000)) {
+          if (repairs) { fail(); return; }
+          (new Image()).src = clip('m-anim');         /* on its way already, in case it is needed */
+          repair();
+        }
+        if (age > 12000) { fail(); return; }
+      } else if (!queue.length && !chunks[next] && !(total && next >= total)) {
+        starved += step;
+        if (starved > 300) goLight();
+      }
       if (!last) last = t;
       if (t - last < FRAME - 3) return;
-      last = (t - last > FRAME * 4) ? t : last + FRAME;
       var f = queue.shift();
       if (!f) return;
+      last = (t - last > FRAME * 4) ? t : last + FRAME;
       if (canvas.width !== f.displayWidth) {
         canvas.width = f.displayWidth;
         canvas.height = f.displayHeight;
       }
       ctx.drawImage(f, 0, 0, canvas.width, canvas.height);
       f.close();
+      repairs = 0;
       if (!started) {
         started = true;
         canvas.classList.add('is-on');
@@ -178,55 +260,101 @@
     }
 
     /* split the byte stream into frames (each starts with an access-unit delimiter, NAL type 9) */
-    var count = 0;
     function isKey(au) {
       for (var i = 0; i + 3 < au.length; i++) {
         if (au[i] === 0 && au[i + 1] === 0 && au[i + 2] === 1 && (au[i + 3] & 31) === 5) return true;
       }
       return false;
     }
-    function push(au) {
-      chunks.push(new EncodedVideoChunk({ type: isKey(au) ? 'key' : 'delta', timestamp: count++ * 33333, data: au }));
-    }
-    function split(buf, final) {
-      var starts = [];
-      for (var i = 0; i + 3 < buf.length; i++) {
-        if (buf[i] === 0 && buf[i + 1] === 0 && buf[i + 2] === 1 && (buf[i + 3] & 31) === 9) {
-          starts.push(i > 0 && buf[i - 1] === 0 ? i - 1 : i);
-          i += 3;
-        }
-      }
-      for (var k = 0; k + 1 < starts.length; k++) push(buf.subarray(starts[k], starts[k + 1]).slice());
-      if (!starts.length) return final ? new Uint8Array(0) : buf;
-      var rest = buf.subarray(starts[starts.length - 1]);
-      if (final) { if (rest.length) push(rest.slice()); return new Uint8Array(0); }
-      return rest.slice();
-    }
 
-    var early = window.__tevelStream;
-    window.__tevelStream = null;
-    (early || fetch(url)).then(function (res) {
-      if (!res.ok) throw new Error('fetch ' + res.status);
+    /* reads one address into chunks[], from frame number `at` on; watch.stop ends it at that frame */
+    function read(res, at, kind, watch) {
+      var rest = new Uint8Array(0);
+      function push(au) {
+        chunks[at] = {
+          codec: kind,
+          data: new EncodedVideoChunk({ type: isKey(au) ? 'key' : 'delta', timestamp: at * 33333, data: au })
+        };
+        at += 1;
+      }
+      function split(buf, final) {
+        var starts = [];
+        for (var i = 0; i + 3 < buf.length; i++) {
+          if (buf[i] === 0 && buf[i + 1] === 0 && buf[i + 2] === 1 && (buf[i + 3] & 31) === 9) {
+            starts.push(i > 0 && buf[i - 1] === 0 ? i - 1 : i);
+            i += 3;
+          }
+        }
+        for (var k = 0; k + 1 < starts.length; k++) {
+          if (watch && watch.stop && at >= watch.stop) return buf;
+          push(buf.subarray(starts[k], starts[k + 1]).slice());
+        }
+        if (!starts.length) return final ? new Uint8Array(0) : buf;
+        var tail = buf.subarray(starts[starts.length - 1]);
+        if (final) { if (tail.length) push(tail.slice()); return new Uint8Array(0); }
+        return tail.slice();
+      }
       if (!res.body || !res.body.getReader) {
-        return res.arrayBuffer().then(function (ab) { split(new Uint8Array(ab), true); loaded = true; });
+        return res.arrayBuffer().then(function (ab) { split(new Uint8Array(ab), true); return at; });
       }
       var reader = res.body.getReader();
-      var buf = new Uint8Array(0);
       function pump() {
         return reader.read().then(function (r) {
-          if (r.done) { split(buf, true); loaded = true; return; }
-          var joined = new Uint8Array(buf.length + r.value.length);
-          joined.set(buf, 0);
-          joined.set(r.value, buf.length);
-          buf = split(joined, false);
+          if (dead) { reader.cancel().catch(function () { /* already closed */ }); return at; }
+          if (r.done) { split(rest, true); return at; }
+          var joined = new Uint8Array(rest.length + r.value.length);
+          joined.set(rest, 0);
+          joined.set(r.value, rest.length);
+          rest = split(joined, false);
+          if (watch && watch.stop && at >= watch.stop) {
+            reader.cancel().catch(function () { /* already closed */ });
+            return -1;
+          }
           return pump();
         });
       }
       return pump();
-    }).catch(fail);
+    }
 
-    /* nothing on screen after a while: give up and let the fallback take over */
-    window.setTimeout(function () { if (!started) fail(); }, 12000);
+    /* The full clip needs about 4.7 megabits a second. On a line that cannot carry that it would stop
+       and go; once that is felt, the light copy is used from the next key frame on. */
+    var full = { stop: 0 };
+
+    function goLight() {
+      if (full.stop || total || !lightUrl) return;
+      var have = chunks.length;
+      full.stop = Math.max(KEY_EVERY, Math.ceil(have / KEY_EVERY) * KEY_EVERY);
+      if (full.stop / KEY_EVERY >= LIGHT_KEYS.length) full.stop = 0;
+    }
+
+    function light(from) {
+      var k = from / KEY_EVERY;
+      return fetch(lightUrl, { headers: { Range: 'bytes=' + LIGHT_KEYS[k] + '-' } }).then(ok).then(function (res) {
+        return read(res, res.status === 206 ? from : 0, LIGHT, null);
+      });
+    }
+
+    var early = window.__tevelStream;
+    window.__tevelStream = null;
+    function ok(res) {
+      if (!res.ok) throw new Error('fetch ' + res.status);
+      return res;
+    }
+    /* a small first part (half a second), asked for at the very top of the page, then all the rest */
+    (early || fetch(startUrl)).then(ok).then(function (res) {
+      return read(res, 0, FULL, null);
+    }).then(function (n) {
+      return dead ? n : fetch(restUrl).then(ok).then(function (res) { return read(res, n, FULL, full); });
+    }).then(function (n) {
+      return n === -1 ? light(full.stop) : n;
+    }).then(function (n) {
+      if (!dead) total = n;
+    }).catch(function () {
+      /* the line dropped half way: play what has arrived, from key frame to key frame */
+      if (dead) return;
+      var whole = chunks.length - chunks.length % KEY_EVERY;
+      if (whole >= KEY_EVERY * 3) { chunks.length = whole; total = whole; } else fail();
+    });
 
     return {
       canvas: canvas,
@@ -235,6 +363,7 @@
         if (on && !running) {
           running = true;
           last = 0;
+          before = 0;
           raf = window.requestAnimationFrame(tick);
         } else if (!on && running) {
           running = false;
@@ -250,16 +379,11 @@
     if (video) { video.preload = 'none'; video.hidden = true; }
     if (!('VideoDecoder' in window) || !('EncodedVideoChunk' in window)) { showAnim(); return; }
     /* a raw H.264 stream (Annex B, one access-unit delimiter per frame); named .mp4 only so every host serves it */
-    var url = (video ? video.dataset.base : 'assets/video/hero-') + 'm-stream.mp4';
-    var begin = function () {
-      frames = framePlayer(url, function () { frames = null; showAnim(); });
-      if (!frames) return;
-      var after = video || $('.hero__poster', hero);
-      after.parentNode.insertBefore(frames.canvas, after.nextSibling);
-      frames.set(!userPaused && heroVisible);
-      setToggle(userPaused);
-    };
-    begin();
+    frames = framePlayer(clip('m-start'), clip('m-rest'), clip('m-lite-stream'), function () { frames = null; showAnim(); });
+    if (!frames) return;
+    video.parentNode.insertBefore(frames.canvas, video.nextSibling);
+    frames.set(!userPaused && heroVisible);
+    setToggle(userPaused);
   }
 
   if (video) {
