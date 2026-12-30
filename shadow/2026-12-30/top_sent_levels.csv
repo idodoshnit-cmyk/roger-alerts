@@ -1,0 +1,4 @@
+date,sent_et,ticker,num,bot,entry_time,entry,stop,target,email_entry,email_stop,email_target,entry_src
+2026-12-30,10:30,AKAN,46,46 DIPCH+RVOL1,10:30,1.155,1.0395,1.32825,1.16,1.03,1.33,rmp
+2026-12-30,10:30,AKAN,103,103 DIPCH_GAP15,10:30,1.155,1.0395,1.32825,1.16,1.03,1.33,rmp
+2026-12-30,10:30,AKAN,138,138 DIPCH_GAP15_X_FIT,10:30,1.155,1.0395,1.5015,1.16,1.03,1.51,rmp
