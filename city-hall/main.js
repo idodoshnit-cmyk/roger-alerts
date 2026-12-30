@@ -55,32 +55,51 @@
      Where a <video> may not run by itself (battery saver, some in-app viewers) the same file is decoded
      frame by frame onto a canvas, and the sound comes from a plain <audio>. */
   var iOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var phone = iOS || /Android/.test(navigator.userAgent);
   var canFrames = 'VideoDecoder' in window && 'EncodedVideoChunk' in window;
   var inline = !iOS || matchMedia('(-webkit-video-playable-inline)').matches;
   var force = (/[?&]clips=(video|frames)\b/.exec(location.search) || [])[1];
   var busy = 0, later = [];
-  var ready = new Promise(function (go) { if (document.readyState === 'complete') go(); else addEventListener('load', go); });
 
-  /* every film is here twice: .h265.mp4 (newer, sharper for its size) and .mp4 (plays everywhere) */
-  var fine = (function () { try { return document.createElement('video').canPlayType('video/mp4; codecs="hvc1.1.6.L150.90, mp4a.40.2"') === 'probably'; } catch (e) { return false; } })();
+  /* every film is here three times, the lightest first; the little script at the top of the page (cityKinds) knows which ones play here */
+  var kinds = window.cityKinds || ['.mp4'], from = 0;            /* from: the first one that has not failed */
 
-  function VideoBack(src, on) {
-    var v = document.createElement('video'), ext = fine ? '.h265.mp4' : '.mp4', run = false, sound = false, heard = false, blob = false, free = false, moved = 0;
-    v.muted = v.defaultMuted = v.loop = v.playsInline = true; v.preload = 'none';
-    v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', '');
-    v.setAttribute('aria-hidden', 'true'); v.tabIndex = -1; v.disablePictureInPicture = true; v.disableRemotePlayback = true;
-    v.src = src + ext;
-    v.addEventListener('timeupdate', function () { if (run && !v.paused && v.currentTime > 0 && ++moved === 1) on.moving(); });
-    v.addEventListener('playing', function () { if (run && v.readyState > 2) { moved++; on.moving(); } });      /* run: the silent start in unlock() does not count */
-    v.addEventListener('webkitbeginfullscreen', function () { try { v.webkitExitFullscreen(); } catch (e) { /* already out */ } on.fail('full screen'); });
-    function other() {                                 /* the newer file did not work here: the other one, from now on */
-      if (ext === '.mp4' || blob) { on.fail('error'); return; }
-      var t = v.currentTime; fine = false; ext = '.mp4'; v.src = src + ext; if (t) v.currentTime = t; if (run) go();      /* and on from the same place */
+  function VideoBack(src, on, el) {
+    var v = el || document.createElement('video'), ext = kinds[from], run = false, sound = false, heard = false, blob = false, free = false, gone = false, shown = false, asks = false, t1 = -1, came = 0, again = 0, rests = 0, last;
+    v.muted = v.defaultMuted = v.loop = v.playsInline = true;
+    if (!el) {
+      v.preload = 'none'; v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', '');
+      v.setAttribute('aria-hidden', 'true'); v.tabIndex = -1; v.disablePictureInPicture = true; v.disableRemotePlayback = true;
+      v.src = src + ext;
+    } else if (el.cityExt) ext = el.cityExt;
+    /* only a picture that really is on the screen counts: until then the still stays */
+    function look() {
+      if (shown || !run || gone) return; var t = v.currentTime, f = !!v.requestVideoFrameCallback;
+      if (f && !asks) { asks = true; v.requestVideoFrameCallback(function () { asks = false; if (run) seen(); }); }
+      if (t1 < 0 || t < t1) t1 = t; else if (!v.paused && t - t1 > (f ? .6 : .1)) { if (v.videoWidth) seen(); else other(); }
     }
-    v.addEventListener('error', other);
-    v.addEventListener('loadedmetadata', function () { if (!v.videoWidth) other(); });     /* sound without a picture */
+    function seen() { if (shown) return; shown = true; on.moving(); }
+    v.addEventListener('playing', look); v.addEventListener('timeupdate', look);
+    v.addEventListener('progress', function () { came = Date.now(); });
+    v.addEventListener('webkitbeginfullscreen', function () { try { v.webkitExitFullscreen(); } catch (e) { /* already out */ } on.fail('full screen'); });
+    function other() {                                 /* this file did not work here: the next one, from now on */
+      if (gone) return; var n = Math.max(kinds.indexOf(ext) + 1, from);
+      if (n >= kinds.length || blob) { on.fail('error'); return; }
+      from = n; take(v.currentTime); if (run) go(); else if (v.preload === 'auto') me.unlock(true);      /* and on from the same place */
+    }
+    function take(t) { ext = kinds[from]; asks = false; t1 = -1; v.src = src + ext; if (t) v.currentTime = t; }
+    var me = this;
+    v.addEventListener('error', function () {
+      if (!v.error || gone) return; if (v.error.code !== 2 || blob || ++again > 4) { other(); return; }
+      setTimeout(function () { if (gone || !v.error) return; take(v.currentTime); if (run) go(); }, 700 * again);        /* the line broke off: the same file again, from the same place */
+    });
+    if (el && v.error) setTimeout(other);
+    v.addEventListener('loadeddata', function () {     /* sound without a picture? some browsers know the size only a moment later */
+      var f = v.currentSrc; if (!v.videoWidth) setTimeout(function () { if (!v.videoWidth && v.readyState > 1 && v.currentSrc === f) other(); }, 600);
+    });
     v.addEventListener('pause', function () { if (run && !document.hidden) setTimeout(function () { if (!run || !v.paused || document.hidden) return; if (sound) { sound = false; on.refused(); } go(); }, 120); });
     function go() {
+      if (!v.readyState && !blob && kinds.indexOf(ext) < from) take(0);      /* another film has already found out that this kind does not play here */
       v.muted = !sound; var p = v.play();
       if (p && p.catch) p.catch(function (e) {
         if (!run || !e || e.name === 'AbortError' || e.name === 'NotSupportedError') return;      /* a file that does not play: other() sees to it, and the sound stays asked for */
@@ -90,19 +109,36 @@
     }
     this.el = v; this.kind = 'video';
     this.load = function () { if (v.preload === 'none') v.preload = 'auto'; };
-    this.play = function () { if (run && !v.paused) return; run = true; go(); };
+    this.play = function () { if (run && !v.paused) return; run = true; if (rests) { take(rests); rests = 0; } go(); look(); };
     this.pause = function () { run = false; v.pause(); };
-    this.unlock = function () {                        /* one silent start inside a tap: from then on a swipe may bring the clip in with its sound */
-      if (run || free) return; free = true; v.muted = true; var p = v.play();
-      if (p && p.then) p.then(function () { if (!run) v.pause(); }, function () { free = false; }); else v.pause();
+    this.rest = function () {                          /* out of sight on a thin line: it stops arriving, the line is for the others. Later it goes on from the same place */
+      if (run || gone || blob || rests || !v.currentSrc || me.all()) return false;
+      rests = v.currentTime || .01; shown = asks = false; v.removeAttribute('src'); v.load(); return true;
     };
+    /* a silent start that stops by itself. Ahead of time it brings the first seconds in (a phone fetches nothing before a start);
+       inside a tap it also lets a later swipe bring the clip in with its sound */
+    this.unlock = function (early) {
+      if (run || (free && !early)) return; if (early) v.preload = 'auto';
+      if (!phone) return;                              /* a computer needs neither */
+      if (!early) free = true; v.muted = true; var p = v.play();
+      if (p && p.then) p.then(function () { if (!run) v.pause(); }, function (e) { if (!early) free = false; else if (!run && e && e.name === 'NotAllowedError') on.fail('not allowed'); }); else v.pause();
+    };
+    this.got = function () {                           /* 0..1: how much of the first three seconds from here has come */
+      if (v.readyState > 3) return 1;
+      for (var i = 0, t = v.currentTime, b = v.buffered; i < b.length; i++) if (b.start(i) <= t + .1 && b.end(i) > t) return Math.min(1, (b.end(i) - t) / 3);
+      return 0;
+    };
+    this.all = function () { var b = v.buffered; return !!v.duration && b.length > 0 && b.end(b.length - 1) > v.duration - .4; };
     this.sound = function (yes) {
       if (yes === sound) return; sound = yes;
       if (yes && !heard) { heard = true; if (v.readyState) try { v.currentTime = 0; } catch (e) { /* keeps its place */ } }
       if (yes) go(); else v.muted = true;
     };
     this.at = function () { return v.duration ? v.currentTime / v.duration : 0; };
-    this.coming = function () { return v.readyState > 0 && !v.paused; };        /* the file is on its way */
+    this.coming = function () {                        /* is anything still arriving? */
+      var b = v.buffered, m = v.readyState + ':' + (b.length ? b.end(b.length - 1) : 0) + ':' + v.currentTime, yes = m !== last || Date.now() - came < 4500; last = m; return yes;
+    };
+    this.leave = function () { gone = true; run = false; v.removeAttribute('src'); v.load(); };
     this.whole = function () {                         /* a host without byte ranges: take the whole file, then play it */
       if (blob) return false; blob = true; v.removeAttribute('src'); v.load();
       fetch(src + ext).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) { v.src = URL.createObjectURL(b); if (run) go(); }).catch(function () { on.fail('no file'); });
@@ -254,7 +290,9 @@
       run = true; t0 = 0; raf = requestAnimationFrame(tick); if (sound) au.play().catch(quiet);
     };
     this.pause = function () { run = false; if (document.hidden) stale = true; cancelAnimationFrame(raf); au.pause(); };
-    this.unlock = function () { if (!run && !au.readyState) au.load(); };
+    this.unlock = function (early) { if (early) load(true); else if (!run && !au.readyState) au.load(); };
+    this.got = function () { return !info ? 0 : Math.min(1, (function (n) { while (n < info.list.length && info.list[n].at + info.list[n].len <= got) n++; return n - base % info.list.length; })(base % info.list.length) / 15); };
+    this.all = function () { return !!info && !mine; };
     this.sound = function (yes) {
       if (yes === sound) return; sound = yes; hold = false; t0 = 0;
       if (!yes) { wait = false; au.pause(); return; }
@@ -268,40 +306,52 @@
   }
 
   /* one box that moves: tries one way of playing, then the other */
-  function player(fig, on) {
-    var c = { back: null, tried: {}, asked: false }, src = fig.getAttribute('data-src'), pic = $('picture', fig) || $('img', fig), slow = 0, live = false;
-    function mount(Kind) {
+  function player(fig, on, el) {
+    var c = { back: null, tried: {}, asked: false }, src = fig.getAttribute('data-src'), pic = $('picture', fig) || $('img', fig), slow = 0, live = false, look = 0, soon = 0;
+    /* on its way and not here yet: the frame shows it (--load goes from 0 to 1) */
+    function waits(yes) {
+      clearInterval(look); clearTimeout(soon); look = 0;
+      if (!yes) { fig.classList.remove('is-wait'); return; }
+      soon = setTimeout(function () { fig.classList.add('is-wait'); }, 260);                  /* a blink is not worth a light */
+      look = setInterval(function () { fig.style.setProperty('--load', c.back.got().toFixed(3)); }, 120);
+    }
+    function mount(Kind, el) {
       var dead = false, b = new Kind(src, {
-        moving: function () { if (dead) return; clearTimeout(slow); fig.classList.add('is-on'); fig.classList.remove('is-still'); },
+        moving: function () { if (dead) return; clearTimeout(slow); waits(false); fig.classList.add('is-on'); fig.classList.remove('is-still'); if (on.moving) on.moving(); },
         refused: function () { if (!dead) on.quiet(); },
         fail: function (why) { if (dead) return; dead = true; next(why); }
-      });
+      }, el);
       c.tried[b.kind] = true; fig.classList.remove('is-on');
       if (c.back && c.back.el.parentNode) c.back.el.parentNode.removeChild(c.back.el);
-      c.back = b; pic.parentNode.insertBefore(b.el, pic.nextSibling); c.kind = b.kind;
+      c.back = b; if (!el) pic.parentNode.insertBefore(b.el, pic.nextSibling); c.kind = b.kind;
     }
     function next(why) {                               /* this way of playing did not work here: take the other one */
       c.why = why; clearTimeout(slow); var old = c.back; old.sound(false); old.pause();
-      if (old.kind === 'video') { old.el.removeAttribute('src'); old.el.load(); }
+      if (old.leave) old.leave();
       if (!c.tried.frames && canFrames && force !== 'video') { mount(FrameBack); go(); on.changed(); return; }
       if (!c.tried.video) { mount(VideoBack); go(); on.changed(); return; }
       if (c.back.whole && (why === 'error' || why === 'no file') && !c.blob) { c.blob = true; mount(VideoBack); c.back.whole(); go(); on.changed(); return; }
-      on.quiet(); fig.classList.remove('is-on'); fig.classList.add('is-still');
+      on.quiet(); waits(false); fig.classList.remove('is-on'); fig.classList.add('is-still');
     }
-    function wait(ms, more) {
+    function wait(ms) {                                /* a slow line is no reason to begin again with another file; nothing at all is */
       clearTimeout(slow);
       slow = setTimeout(function () {
         if (!live || document.hidden || fig.classList.contains('is-on')) return;
-        if (more && c.back.coming && c.back.coming()) wait(8000, more - 1); else next('slow');
+        if (c.back.coming && c.back.coming()) wait(5000); else next('slow');
       }, ms);
     }
     function go() {
-      if (!live) return; c.back.play(); clearTimeout(slow);
-      if (c.back.kind === 'video' && canFrames && !c.tried.frames && !fig.classList.contains('is-on')) wait(7000, 2);
+      if (!live) { if (!calm && early) c.back.unlock(true); return; }
+      c.back.play(); clearTimeout(slow); if (fig.classList.contains('is-on')) return;
+      waits(true); if (c.back.kind === 'video' && canFrames && !c.tried.frames) wait(9000);
     }
+    var early = false;
     if (calm) fig.classList.add('is-still');
-    mount(force === 'frames' && canFrames ? FrameBack : force === 'video' ? VideoBack : inline || !canFrames ? VideoBack : FrameBack);
-    c.run = function (yes) { if (yes === live) { if (yes) c.back.play(); return; } live = yes; if (yes) go(); else { clearTimeout(slow); c.back.pause(); } };
+    mount(force === 'frames' && canFrames ? FrameBack : force === 'video' ? VideoBack : inline || !canFrames ? VideoBack : FrameBack, force === 'frames' ? null : el);
+    if (c.kind !== 'video' && el && el.parentNode) { el.removeAttribute('src'); el.load(); el.parentNode.removeChild(el); }
+    c.rest = function () { if (!live && c.back.rest && c.back.rest()) fig.classList.remove('is-on'); };
+    c.early = function () { if (early || live || calm) return; early = true; c.back.unlock(true); };      /* the first seconds, before anyone looks */
+    c.run = function (yes) { if (yes === live) { if (yes) c.back.play(); return; } live = yes; if (yes) go(); else { clearTimeout(slow); waits(false); c.back.pause(); } };
     c.tap = function () { if (!fig.classList.contains('is-still')) return false; fig.classList.remove('is-still'); c.asked = live = true; if (c.why) { c.tried = {}; c.blob = false; mount(VideoBack); } go(); return true; };
     return c;
   }
@@ -309,12 +359,11 @@
   /* ---------- the opening: the hall, slowly ---------- */
   (function () {
     if (calm) return;
-    var box = $('#open'), seen = false, up = false, none = function () {}, film;
+    var box = $('#open'), seen = true, none = function () {}, film;
     if (matchMedia('(min-aspect-ratio: 1001/1000)').matches) box.setAttribute('data-src', box.getAttribute('data-src') + '-wide');
-    film = player(box, { changed: none, quiet: none });
-    function sync() { film.run(up && seen && !document.hidden && !root.classList.contains('menu-open')); }
-    ready.then(function () { up = true; film.back.load(); sync(); });
-    watch($('.hero'), function (on) { seen = on; sync(); });
+    film = player(box, { changed: none, quiet: none }, window.cityOpen);       /* the page itself has already sent for it */
+    function sync() { film.run(seen && !document.hidden && !root.classList.contains('menu-open')); }
+    sync(); watch($('.hero'), function (on) { seen = on; sync(); });
     menuFns.push(sync); document.addEventListener('visibilitychange', sync); addEventListener('pageshow', sync);
     window.cityFilm = film;                            /* for tests */
   })();
@@ -386,8 +435,17 @@
       figs.forEach(function (f, k) { if (wide.matches || k === cur) $('.vbar i', f).style.transform = 'scaleX(' + Math.min(1, clips[k].back.at()).toFixed(4) + ')'; });
       raf = near ? requestAnimationFrame(line) : 0;
     }
-    watch(vc, function (on, part) { near = on && part >= .3; if (near && !raf) raf = requestAnimationFrame(line); sync(); }, { threshold: [0, .3, .5] });
-    watch(vc, function (on) { if (on) ready.then(function () { clips.forEach(function (c, k) { if (wide.matches || k === cur) c.back.load(); }); }); }, { rootMargin: '300px 0px' });
+    watch(vc, function (on, part) { near = on && part >= .06; if (near && window.cityFilm && clips[cur].back.got() < 1) cityFilm.rest(); if (near && !raf) raf = requestAnimationFrame(line); sync(); }, { threshold: [0, .06, .3, .5] });
+    /* the first seconds of both clips come in ahead of time: the first as soon as the opening runs well or the visitor sets off, the second after it */
+    var off = 0, first = $('#open img');
+    function stills() { all('.vbox img', vc).forEach(function (i) { i.loading = 'eager'; }); }       /* their pictures: right after the big one */
+    if (first && !first.complete) first.addEventListener('load', stills); else stills();
+    function ahead() {
+      if (off) return; off = 1; stills(); clips[cur].early();
+      var n = 0, t = setInterval(function () { if (clips[cur].back.got() >= 1 || ++n > 24) { clearInterval(t); clips.forEach(function (c) { c.early(); }); } }, 250);
+    }
+    (function look(n) { var f = window.cityFilm; if (off) return; if (!f || f.back.all() || n > 8) ahead(); else setTimeout(look, 250, f.back.got() >= 1 ? n + 1 : n + .5); })(0);
+    addEventListener('scroll', function go() { if (scrollY > innerHeight * .25) { removeEventListener('scroll', go); ahead(); } }, { passive: true });
     menuFns.push(sync); document.addEventListener('visibilitychange', function () { if (document.hidden) { loud = false; clips.forEach(function (c) { c.back.pause(); }); } sync(); }); addEventListener('pageshow', sync);
     if (wide.addEventListener) wide.addEventListener('change', function () { sync(); if (!wide.matches) vc.scrollLeft += mid(figs[cur]) - mid(vc); });
     window.cityClips = clips;                          /* for tests */

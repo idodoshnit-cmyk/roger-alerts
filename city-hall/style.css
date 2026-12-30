@@ -50,6 +50,9 @@ html.menu-open{overflow:hidden}
 /* hero */
 .hero{position:relative;height:100vh;height:100svh;min-height:600px;max-height:1400px;overflow:hidden;background:var(--bg)}
 .open,.open img,.open video,.open canvas{position:absolute;inset:0;width:100%;height:100%}
+/* a tiny picture sits here from the first moment, so nothing is ever empty */
+.open{background:url(data:image/webp;base64,UklGRhQBAABXRUJQVlA4IAgBAADQBgCdASoUACQAPu1qrFCppaQjqqgBMB2JYwC+A5bCMTNbf4CV6YDg7Sbckc+3/tSX5FT5BsTWLBUSLUqn20AA9m4bzGN3CvzQOuhTrxx99gJrXm8E2XNSt+amtR1dNz8GjbvBQCQ2FIwuk/7SaDxDoKNElX1Gg/8+4H02NqrbxTwy3eJ4ttmrbdaZQeGRY+YDnquyXTCq/3BTipR9s4WitUOCTYrFYbLRdlfQwPV0nm1pIhua9amMdHywxy6CfiIxkTxSW4GzoXz6PzHzg52qUDuWlxwNGpEa9BWG3VxPP10CCcfWrkKMXesgHwxrJXkLKMHInaZzk4+Cayj6vgpjzeqYAMYAAAA=) 0 50%/cover}
+@media (min-aspect-ratio:1001/1000){.open{background:url(data:image/webp;base64,UklGRhwBAABXRUJQVlA4IBABAAAwBQCdASogABQAPu1kqU2ppaQiMAgBMB2JQBb4xMA5aRerY3xuaOjJDgZpf91miQ3DwAD+1apaT1RlH/2nP4Pg4DNXSpAkNcHw0M+N+7Nh1gGEz2WmzfEGb4o+pPAsVanqBohx5jbCbz7pfKT8g9ouakmshQuFjECC0vFB9YLxIJrlYhApX2SDIFQ2Jmhkh1dUCnLvotkmZ60X2dWt4ShuyOseUj0CK3OF+QrWacLjUfzOcUwv5qwdbF89fndb/PdCjVqUIyYr1R1XSmHe1nbHOvsUnW48cPbtWDpcEH8jWjCix7BjyOOGnnVVT9t5eJt6QSg6t+ecVz5rHjyltDyp+PToDtgRx69H6+kiTqYAAA==) 50% 50%/cover}}
 .open img,.open video,.open canvas{object-fit:cover;object-position:0 50%}
 @media (min-aspect-ratio:1001/1000){.open img,.open video,.open canvas{object-position:50% 50%}}
 .open video,.open canvas{opacity:0;transition:opacity .9s ease}
@@ -115,7 +118,7 @@ html:not(.js) .mq{animation:none}
 .vc::-webkit-scrollbar{display:none}
 .vc::before,.vc::after{content:"";flex:0 0 calc((100% - var(--vw))/2 - var(--vgap))}
 .vs{flex:0 0 var(--vw);scroll-snap-align:center;scroll-snap-stop:always;text-align:center}
-.vbox{position:relative;isolation:isolate;aspect-ratio:9/16;border-radius:26px;overflow:hidden;background:var(--panel);border:1px solid rgba(201,174,124,.2);opacity:.55;transform:scale(.92);cursor:pointer;transition:opacity .6s ease,transform .7s var(--ease),border-color .6s ease,box-shadow .7s ease}
+.vbox{position:relative;isolation:isolate;aspect-ratio:9/16;border-radius:26px;overflow:hidden;background:var(--panel) center/cover;border:1px solid rgba(201,174,124,.2);opacity:.55;transform:scale(.92);cursor:pointer;transition:opacity .6s ease,transform .7s var(--ease),border-color .6s ease,box-shadow .7s ease}
 .vs.on .vbox{opacity:1;transform:none;border-color:var(--hair-hi);box-shadow:0 26px 46px -22px rgba(0,0,0,.9),0 0 0 5px rgba(201,174,124,.07),0 0 50px rgba(201,174,124,.17)}
 .vbox img,.vbox video,.vbox canvas{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
 .vbox video,.vbox canvas{opacity:0;transition:opacity .5s ease}
