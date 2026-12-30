@@ -1,7 +1,7 @@
 date,family,num,bot,side,ticker,entry_time,entry,stop,target,vanished,first_logged_et,first_status,real_entry,real_ret_abs,real_exit_abs,known_time,real_entry_k,real_ret_abs_k,real_exit_abs_k,live_univ,live_at_log,cap_taken_first,real_ret_abs_k_v2,real_exit_abs_k_v2,exit_v2_path
 2026-12-30,batch,319,319 E_VOTE3,L,BB,09:50,14.165,13.6395,15.216001,1,09:57:24,TAKEN,14.050000190734863,2.75,close,09:58,14.092,2.45,close,1,1.0,1.0,2.45,close,eod
 2026-12-30,combo,84,84 GAPFILL_HOLD,L,GMTL,09:45,3.93,3.895,4.08,1,10:07:25,TAKEN,3.9000000953674316,-0.97,stop,10:08,3.93,-1.73,stop,0,0.0,0.0,-1.73,stop,5m_open
-2026-12-30,batch,245,245 B_VWAP_1SD_PULL,L,BB,10:10,14.1,13.916498,14.467006,1,10:17:25,TAKEN,14.260000228881836,1.27,target,10:18,14.46,-0.15,target,1,1.0,1.0,-0.15,target,5m_entry
+2026-12-30,batch,245,245 B_VWAP_1SD_PULL,L,BB,10:10,14.1,13.916498,14.467006,1,10:17:25,TAKEN,14.260000228881836,1.27,target,10:18,14.46,-0.15,target,1,1.0,1.0,-0.15,target,1m
 2026-12-30,combo,54,54 R2G+BVOL2,L,GMTL,10:10,4.01,3.895,4.240001,1,10:17:25,TAKEN,3.930000066757202,-1.73,stop,10:18,3.9,-0.97,stop,1,1.0,1.0,-0.97,stop,5m_open
 2026-12-30,batch,277,277 M2_RSI_MID_UPVOL,L,GMTL,10:15,3.965,3.9,4.095,1,10:22:24,TAKEN,3.9100000858306885,-1.22,stop,10:23,3.87,,stop_already,1,1.0,1.0,,stop_already,
 2026-12-30,batch,302,302 D_OR_MID_HL_UPVOL_VWAP,L,GMTL,10:15,3.965,3.9,4.095,1,10:22:24,TAKEN,3.9100000858306885,-1.22,stop,10:23,3.87,,stop_already,1,1.0,1.0,,stop_already,
