@@ -45,7 +45,25 @@
   });
 
   /* ---------- things that come in while scrolling ---------- */
-  all('.rv').forEach(function (el) { watch(el, function (on) { if (on) el.classList.add('in'); }, { rootMargin: '0px 0px -8% 0px' }); });
+  (function () {
+    var list = all('.rv'), io;
+    if (!('IntersectionObserver' in window)) { list.forEach(function (el) { el.classList.remove('rv'); }); return; }
+    function come(el, n) {
+      el.style.setProperty('--d', Math.min(n, 5) * .07 + 's'); el.classList.add('in');                 /* lines that arrive together follow one another */
+      el.addEventListener('transitionend', function done(e) {
+        if (e.target !== el || e.propertyName !== 'transform') return;
+        el.removeEventListener('transitionend', done); el.classList.remove('rv', 'in'); el.style.removeProperty('--d');
+      });
+    }
+    io = new IntersectionObserver(function (es) {
+      var n = 0;
+      es.forEach(function (e) {
+        if (e.isIntersecting) come(e.target, n++); else if (e.boundingClientRect.bottom < 0) e.target.classList.remove('rv'); else return;      /* already passed: it simply stands there */
+        io.unobserve(e.target);
+      });
+    });
+    list.forEach(function (el) { io.observe(el); });
+  })();
 
   /* the moving strip: enough copies for any screen */
   var mq = $('#mq'), one = mq.innerHTML; mq.innerHTML = one + one + one + one;
