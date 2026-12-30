@@ -1,5 +1,5 @@
 date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
-2026-12-30,B184 C_HAMMER,own,own,0,0,0,,,0.0,0,0,
+2026-12-30,B184 C_HAMMER,own,own,0,1,0,0.0,-1.59,-1.59,1,0,GMTL
 2026-12-30,B185 C_INV_HAMMER,own,own,0,0,0,,,0.0,0,0,
 2026-12-30,B186 C_ENGULF,own,own,0,0,0,,,0.0,0,0,
 2026-12-30,B187 C_PIERCING,own,own,0,0,0,,,0.0,0,0,
@@ -14,7 +14,7 @@ date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
 2026-12-30,B196 C_3_INSIDE_UP,own,own,0,0,0,,,0.0,0,0,
 2026-12-30,B197 C_3_OUTSIDE_UP,own,own,0,0,0,,,0.0,0,0,
 2026-12-30,B198 C_KICKER,own,own,0,0,0,,,0.0,0,0,
-2026-12-30,B199 C_HAMMER_VWAP,own,own,0,0,0,,,0.0,0,0,
+2026-12-30,B199 C_HAMMER_VWAP,own,own,0,1,0,0.0,-1.59,-1.59,1,0,GMTL
 2026-12-30,B200 C_ENGULF_VOL,own,own,0,0,0,,,0.0,0,0,
 2026-12-30,B201 C_HAMMER_DIPCH,own,own,0,0,0,,,0.0,0,0,
 2026-12-30,B202 C_ENGULF_LOD,own,own,0,0,0,,,0.0,0,0,
@@ -22,5 +22,5 @@ date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
 2026-12-30,B204 C_PIERCING_VWAP,own,own,0,0,0,,,0.0,0,0,
 2026-12-30,B205 C_HAMMER_GAP15,own,own,0,0,0,,,0.0,0,0,
 2026-12-30,B206 C_ENGULF_EARLY,own,own,0,0,0,,,0.0,0,0,
-2026-12-30,B207 C_ANY_BULL_R10,own,own,0,0,0,,,0.0,0,0,
+2026-12-30,B207 C_ANY_BULL_R10,own,own,0,1,0,0.0,-1.33,-1.33,1,1,GMTL
 2026-12-30,B208 C_DRAGONFLY_SUPPORT,own,own,0,0,0,,,0.0,0,0,
