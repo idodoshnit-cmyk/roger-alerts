@@ -61,21 +61,29 @@
   var busy = 0, later = [];
   var ready = new Promise(function (go) { if (document.readyState === 'complete') go(); else addEventListener('load', go); });
 
+  /* every film is here twice: .h265.mp4 (newer, sharper for its size) and .mp4 (plays everywhere) */
+  var fine = (function () { try { return document.createElement('video').canPlayType('video/mp4; codecs="hvc1.1.6.L150.90, mp4a.40.2"') === 'probably'; } catch (e) { return false; } })();
+
   function VideoBack(src, on) {
-    var v = document.createElement('video'), run = false, sound = false, heard = false, blob = false, free = false, moved = 0;
+    var v = document.createElement('video'), ext = fine ? '.h265.mp4' : '.mp4', run = false, sound = false, heard = false, blob = false, free = false, moved = 0;
     v.muted = v.defaultMuted = v.loop = v.playsInline = true; v.preload = 'none';
     v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', '');
     v.setAttribute('aria-hidden', 'true'); v.tabIndex = -1; v.disablePictureInPicture = true; v.disableRemotePlayback = true;
-    v.src = src + '.mp4';
-    v.addEventListener('timeupdate', function () { if (!v.paused && v.currentTime > 0 && ++moved === 1) on.moving(); });
-    v.addEventListener('playing', function () { if (v.readyState > 2) { moved++; on.moving(); } });
+    v.src = src + ext;
+    v.addEventListener('timeupdate', function () { if (run && !v.paused && v.currentTime > 0 && ++moved === 1) on.moving(); });
+    v.addEventListener('playing', function () { if (run && v.readyState > 2) { moved++; on.moving(); } });      /* run: the silent start in unlock() does not count */
     v.addEventListener('webkitbeginfullscreen', function () { try { v.webkitExitFullscreen(); } catch (e) { /* already out */ } on.fail('full screen'); });
-    v.addEventListener('error', function () { on.fail('error'); });
+    function other() {                                 /* the newer file did not work here: the other one, from now on */
+      if (ext === '.mp4' || blob) { on.fail('error'); return; }
+      var t = v.currentTime; fine = false; ext = '.mp4'; v.src = src + ext; if (t) v.currentTime = t; if (run) go();      /* and on from the same place */
+    }
+    v.addEventListener('error', other);
+    v.addEventListener('loadedmetadata', function () { if (!v.videoWidth) other(); });     /* sound without a picture */
     v.addEventListener('pause', function () { if (run && !document.hidden) setTimeout(function () { if (!run || !v.paused || document.hidden) return; if (sound) { sound = false; on.refused(); } go(); }, 120); });
     function go() {
       v.muted = !sound; var p = v.play();
       if (p && p.catch) p.catch(function (e) {
-        if (!run || !e || e.name === 'AbortError') return;
+        if (!run || !e || e.name === 'AbortError' || e.name === 'NotSupportedError') return;      /* a file that does not play: other() sees to it, and the sound stays asked for */
         if (sound) { sound = false; on.refused(); go(); }                     /* no sound right now: the picture goes on */
         else if (e.name === 'NotAllowedError') on.fail('not allowed');
       });
@@ -97,7 +105,7 @@
     this.coming = function () { return v.readyState > 0 && !v.paused; };        /* the file is on its way */
     this.whole = function () {                         /* a host without byte ranges: take the whole file, then play it */
       if (blob) return false; blob = true; v.removeAttribute('src'); v.load();
-      fetch(src + '.mp4').then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) { v.src = URL.createObjectURL(b); if (run) go(); }).catch(function () { on.fail('no file'); });
+      fetch(src + ext).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) { v.src = URL.createObjectURL(b); if (run) go(); }).catch(function () { on.fail('no file'); });
       return true;
     };
   }

@@ -34,7 +34,7 @@ html.menu-open{overflow:hidden}
 @media (hover:hover){.pill:hover{background:var(--gold);border-color:var(--gold);color:var(--bg)}}
 
 /* menu */
-.mo-in{height:100%;display:flex;flex-direction:column;justify-content:space-between;gap:36px;padding:112px max(clamp(16px,4vw,48px),calc((100vw - 1264px)/2)) max(30px,env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain;-webkit-mask-image:linear-gradient(to bottom,transparent 76px,#000 104px);mask-image:linear-gradient(to bottom,transparent 76px,#000 104px)}
+.mo-in{height:100%;display:flex;flex-direction:column;justify-content:space-between;gap:36px;padding:112px max(clamp(16px,4vw,48px),calc((100vw - 1264px)/2)) max(74px,calc(env(safe-area-inset-bottom) + 66px));overflow-y:auto;overscroll-behavior:contain;-webkit-mask-image:linear-gradient(to bottom,transparent 76px,#000 104px);mask-image:linear-gradient(to bottom,transparent 76px,#000 104px)}
 .mo{position:fixed;inset:0;z-index:55;background:radial-gradient(120% 70% at 90% 0%,rgba(201,174,124,.17),rgba(201,174,124,0) 60%),rgba(15,14,12,.9);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);animation:fade .35s ease both}
 .mo[hidden]{display:none}
 .mo-list{display:flex;flex-direction:column;border-top:1px solid var(--hair);width:100%;max-width:760px}
@@ -57,9 +57,10 @@ html.menu-open{overflow:hidden}
 .hero-shade{position:absolute;inset:0;background:linear-gradient(to top,var(--bg) 0%,rgba(15,14,12,.42) 9%,rgba(15,14,12,0) 24%),linear-gradient(to bottom,rgba(15,14,12,.62) 0%,rgba(15,14,12,.36) 12%,rgba(15,14,12,.06) 23%,rgba(15,14,12,0) 30%),radial-gradient(ellipse 92% 35% at 50% 50%,rgba(15,14,12,.54) 0%,rgba(15,14,12,.5) 45%,rgba(15,14,12,.34) 66%,rgba(15,14,12,0) 100%)}
 @media (min-aspect-ratio:1001/1000){.hero-shade{background:linear-gradient(to top,var(--bg) 0%,rgba(15,14,12,.42) 9%,rgba(15,14,12,0) 24%),linear-gradient(to bottom,rgba(15,14,12,.62) 0%,rgba(15,14,12,.36) 12%,rgba(15,14,12,.06) 23%,rgba(15,14,12,0) 30%),radial-gradient(ellipse 50% 47% at 50% 50%,rgba(15,14,12,.54) 0%,rgba(15,14,12,.48) 45%,rgba(15,14,12,.34) 66%,rgba(15,14,12,0) 100%)}}
 .hero-c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:92px 20px 84px;gap:16px}
-.eyebrow{display:flex;align-items:center;gap:16px;color:#F0DFB9;font-size:16px;font-weight:400;letter-spacing:.06em;text-shadow:0 1px 2px rgba(0,0,0,.75),0 0 10px rgba(0,0,0,.6),0 0 22px rgba(0,0,0,.55)}
-.eyebrow i,.area i{width:40px;height:1px;background:var(--gold);display:block}
+.h1-s i,.area i{width:40px;height:1px;background:var(--gold);display:block}
 .h1{font-size:clamp(88px,27.4vw,132px);line-height:.94;letter-spacing:-.012em;filter:drop-shadow(0 2px 3px rgba(0,0,0,.32)) drop-shadow(0 8px 30px rgba(0,0,0,.42))}
+.h1 .gold,.h1-s{display:block}
+.h1-s{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:.34em;font-size:clamp(34px,9.6vw,46px);line-height:1;letter-spacing:.045em;color:#F0DFB9}
 .tags{display:flex;align-items:center;justify-content:center;gap:15px;font-size:19px;line-height:1.5;white-space:nowrap;color:#F1ECE1;text-shadow:0 1px 2px rgba(0,0,0,.75),0 0 10px rgba(0,0,0,.65),0 0 24px rgba(0,0,0,.65)}
 .tags i{width:1px;height:1em;background:var(--gold)}
 .ctas{display:flex;justify-content:center;width:100%;margin-top:14px}
@@ -83,8 +84,8 @@ html.menu-open{overflow:hidden}
 .pp b,.pp i{font-weight:300;font-style:normal;background-image:linear-gradient(180deg,#F7EBCF 22%,#CDAF78 90%)}
 .pp b{letter-spacing:-.022em}
 .pp i{font-size:.54em}
-.pu{margin-top:9px;font-size:20px;line-height:1.35;color:var(--gold-lt)}
-.pi{margin-top:9px;font-size:clamp(16px,calc(var(--col)/12.95),20px);line-height:1.52;color:#D8D2C5}
+.pu{margin-top:9px;font-size:20px;line-height:1.35;color:var(--gold-lt);text-wrap:balance}
+.pi{max-width:calc(var(--col) - 14px);margin:9px auto 0;font-size:clamp(16px,calc(var(--col)/13.7),19px);line-height:1.56;color:#D8D2C5;text-wrap:balance}
 .pi span{display:inline-block}
 
 @media (min-width:700px){
@@ -95,7 +96,7 @@ html.menu-open{overflow:hidden}
   .pc h3{font-size:clamp(34px,3.6vw,50px)}
   .pp{margin-top:10px;font-size:clamp(42px,5.4vw,78px)}
   .pu{margin-top:14px;font-size:clamp(18px,1.6vw,22px)}
-  .pi{margin-top:12px;font-size:clamp(17px,1.5vw,21px);text-wrap:balance}
+  .pi{max-width:none;margin-top:12px;font-size:clamp(17px,1.5vw,21px)}
 }
 
 /* ribbon */
@@ -181,6 +182,7 @@ footer{border-top:1px solid rgba(201,174,124,.2)}
   .mo-foot .lux{width:auto;padding-left:34px}
   .hero-c{gap:24px;padding:84px 48px 100px}
   .h1{font-size:clamp(130px,14.4vw,216px)}
+  .h1-s{font-size:clamp(46px,4.4vw,66px);margin-top:.06em;gap:24px}.h1-s i{width:64px}
   .tags{gap:22px;font-size:21px}
   .pr{padding-top:116px;padding-bottom:128px}
   .lbl{font-size:23px;gap:20px}.lbl i{width:56px}
@@ -209,7 +211,8 @@ footer{border-top:1px solid rgba(201,174,124,.2)}
   .vids{padding-bottom:24px}
   /* the last screen: the line passes above the green button, the name stands beside it */
   .det-c{padding-bottom:100px}
-  .foot{padding-bottom:80px}
+  .foot{flex-direction:column;align-items:center;gap:8px;padding-bottom:62px}
+  .foot .serif{font-size:clamp(14px,4.6vw,19px)}
 }
 @media (max-width:640px) and (max-height:600px){.hero{min-height:520px}}
 @media (max-height:500px) and (orientation:landscape){
@@ -218,7 +221,7 @@ footer{border-top:1px solid rgba(201,174,124,.2)}
   .h1{font-size:min(14vw,92px)}
   .ctas{margin-top:4px}
 }
-@media (max-height:700px){.mo-in{padding-top:96px;padding-bottom:max(20px,env(safe-area-inset-bottom));gap:22px;-webkit-mask-image:linear-gradient(to bottom,transparent 74px,#000 94px);mask-image:linear-gradient(to bottom,transparent 74px,#000 94px)}.ml{padding:11px 0}}
+@media (max-height:700px){.mo-in{padding-top:96px;padding-bottom:max(74px,calc(env(safe-area-inset-bottom) + 66px));gap:22px;-webkit-mask-image:linear-gradient(to bottom,transparent 74px,#000 94px);mask-image:linear-gradient(to bottom,transparent 74px,#000 94px)}.ml{padding:11px 0}}
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
