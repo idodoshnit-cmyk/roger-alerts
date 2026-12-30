@@ -230,7 +230,7 @@
       while (queue.length && no(queue[0]) <= w) { if (f) f.close(); f = queue.shift(); }
       if (!f) { if (!sound && !wait && !queue.length && w - fed > 8) { base = Math.max(base, fed); t0 = t - 4; } return; }   /* starved: the clock waits for the file */
       if (cv.width !== f.displayWidth) { cv.width = f.displayWidth; cv.height = f.displayHeight; }
-      ctx.drawImage(f, 0, 0, cv.width, cv.height); base = no(f); if (!sound) t0 = t - ((w - base) > 3 ? 4 : (t - t0) % (1000 / FPS)); f.close();
+      ctx.drawImage(f, 0, 0, cv.width, cv.height); base = Math.max(base, no(f)); if (!sound) t0 = t - ((w - base) > 3 ? 4 : (t - t0) % (1000 / FPS)); f.close();
       if (!shown) { shown = true; on.moving(); }
     }
     function quiet() { if (!sound) return; sound = false; wait = false; t0 = 0; on.refused(); }
