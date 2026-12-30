@@ -1,5 +1,5 @@
 date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
-2026-12-30,B33 ORB5,own,own,0,2,1,50.0,-0.165,-0.33,3,2,ALLT CYPH
+2026-12-30,B33 ORB5,own,own,0,2,2,100.0,1.335,2.67,3,2,ALLT CYPH
 2026-12-30,B34 ORB15,own,own,0,0,0,,,0.0,0,0,
 2026-12-30,B35 ORB30,own,own,0,0,0,,,0.0,0,0,
 2026-12-30,B36 GAPGO,own,own,0,0,0,,,0.0,0,0,

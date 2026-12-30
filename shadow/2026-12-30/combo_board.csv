@@ -81,7 +81,7 @@ date,brain,side,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,ti
 2026-12-30,B120 VWAPPB_X_FIT,L,own,own,0,0,0,,,0.0,0,0,
 2026-12-30,B121 ELEPHANT_X_FIT,L,own,own,0,0,0,,,0.0,0,0,
 2026-12-30,B122 ORB15_X_FIT,L,own,own,0,0,0,,,0.0,0,0,
-2026-12-30,B123 ORB5_X_FIT,L,own,own,0,2,1,50.0,-0.165,-0.33,3,2,ALLT CYPH
+2026-12-30,B123 ORB5_X_FIT,L,own,own,0,2,2,100.0,1.335,2.67,3,2,ALLT CYPH
 2026-12-30,B124 DIPCH_X_HOLD,L,own,own,0,0,0,,,0.0,0,0,
 2026-12-30,B125 GAPGO_X_WIDE,L,own,own,0,0,0,,,0.0,0,0,
 2026-12-30,B126 SHANNON_X_WIDE,L,own,own,0,0,0,,,0.0,0,0,
@@ -93,7 +93,7 @@ date,brain,side,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,ti
 2026-12-30,B132 VWAPPB_X_WIDE,L,own,own,0,0,0,,,0.0,0,0,
 2026-12-30,B133 ELEPHANT_X_WIDE,L,own,own,0,0,0,,,0.0,0,0,
 2026-12-30,B134 ORB15_X_WIDE,L,own,own,0,0,0,,,0.0,0,0,
-2026-12-30,B135 ORB5_X_WIDE,L,own,own,0,2,1,50.0,-0.165,-0.33,3,2,ALLT CYPH
+2026-12-30,B135 ORB5_X_WIDE,L,own,own,0,2,2,100.0,1.335,2.67,3,2,ALLT CYPH
 2026-12-30,B136 ROGER_X_SCALP,L,own,own,0,0,0,,,0.0,0,0,
 2026-12-30,B137 ROGER_X_HOLD,L,own,own,0,0,0,,,0.0,0,0,
 2026-12-30,B138 DIPCH_GAP15_X_FIT,L,own,own,0,0,0,,,0.0,0,0,
