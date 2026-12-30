@@ -5476,3 +5476,11 @@ body {
 .menu__nav a {
   font-size: clamp(1.75rem, 8.2vw, 2.65rem);
 }
+
+
+/* ======================= v28: the clip first, then the catalogue photos ======================= */
+
+/* set and removed by the first script in index.html, within 2.5 seconds at most */
+.is-first .gal__slide img {
+  display: none;
+}

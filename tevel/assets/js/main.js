@@ -14,6 +14,9 @@
     el.classList.toggle('is-latin', !/[א-ת]/.test(name));
   }
 
+  /* The catalogue photos wait a moment so that the clip has the line to itself (index.html, first script) */
+  function photosToo() { if (window.__tevelPhotos) window.__tevelPhotos(); }
+
   /* ---------- hero video ---------- */
 
   var hero = $('.hero');
@@ -145,6 +148,7 @@
     var FRAME = 1000 / 30;
     var chunks = [];                 /* the clip, frame by frame; a slow line fills the end of it with the light copy */
     var total = 0;                   /* how many frames there are, known once the end has arrived */
+    var better = null;               /* the full clip again, for the next round, after a slow start */
     var queue = [];
     var next = 0;
     var running = false;
@@ -205,7 +209,10 @@
 
     function feed() {
       while (!dead && queue.length + decoder.decodeQueueSize < 8) {
-        if (total && next >= total) next = 0;         /* back to the start: the clip loops */
+        if (total && next >= total) {                 /* back to the start: the clip loops */
+          if (better) { chunks = better; total = better.length; better = null; }
+          next = 0;
+        }
         var c = chunks[next];
         if (!c) return;
         try {
@@ -226,6 +233,7 @@
       var step = before ? Math.min(t - before, 100) : 0;
       before = t;
       feed();
+      if (total || chunks.length - next > 45) photosToo();
       if (dead) return;
       if (!started) {
         /* frames at hand and nothing on screen: the decoder is stuck. Once more, then the picture. */
@@ -237,14 +245,18 @@
           repair();
         }
         if (age > 12000) { fail(); return; }
-      } else if (!queue.length && !chunks[next] && !(total && next >= total)) {
-        starved += step;
-        if (starved > 300) goLight();
       }
       if (!last) last = t;
       if (t - last < FRAME - 3) return;
       var f = queue.shift();
-      if (!f) return;
+      if (!f) {
+        /* a frame is due and has not arrived: too much of that, and the light copy takes over */
+        if (started && !chunks[next] && !(total && next >= total)) {
+          starved += step;
+          if (starved > 300) goLight();
+        }
+        return;
+      }
       last = (t - last > FRAME * 4) ? t : last + FRAME;
       if (canvas.width !== f.displayWidth) {
         canvas.width = f.displayWidth;
@@ -268,10 +280,10 @@
     }
 
     /* reads one address into chunks[], from frame number `at` on; watch.stop ends it at that frame */
-    function read(res, at, kind, watch) {
+    function read(res, at, kind, watch, into) {
       var rest = new Uint8Array(0);
       function push(au) {
-        chunks[at] = {
+        (into || chunks)[at] = {
           codec: kind,
           data: new EncodedVideoChunk({ type: isKey(au) ? 'key' : 'delta', timestamp: at * 33333, data: au })
         };
@@ -319,6 +331,7 @@
     /* The full clip needs about 4.7 megabits a second. On a line that cannot carry that it would stop
        and go; once that is felt, the light copy is used from the next key frame on. */
     var full = { stop: 0 };
+    var startCount = 0;
 
     function goLight() {
       if (full.stop || total || !lightUrl) return;
@@ -329,8 +342,19 @@
 
     function light(from) {
       var k = from / KEY_EVERY;
+      var asked = performance.now();
       return fetch(lightUrl, { headers: { Range: 'bytes=' + LIGHT_KEYS[k] + '-' } }).then(ok).then(function (res) {
         return read(res, res.status === 206 ? from : 0, LIGHT, null);
+      }).then(function (n) {
+        /* the line was only busy for a moment: bring the full clip after all, from the next round on */
+        var speed = (LIGHT_KEYS[16] - LIGHT_KEYS[k]) * 8 / (performance.now() - asked);
+        if (!dead && speed > 5500) {
+          var first = chunks.slice(0, startCount);
+          fetch(restUrl).then(ok).then(function (res) {
+            return read(res, startCount, FULL, null, first);
+          }).then(function (m) { if (m === n) better = first; }).catch(function () { /* the light copy stays */ });
+        }
+        return n;
       });
     }
 
@@ -341,10 +365,17 @@
       return res;
     }
     /* a small first part (half a second), asked for at the very top of the page, then all the rest */
-    (early || fetch(startUrl)).then(ok).then(function (res) {
+    /* the host sometimes refuses a file for a moment: ask once more before giving up */
+    function sure(asked, url) {
+      return asked.then(ok).catch(function () {
+        return new Promise(function (again) { window.setTimeout(again, 500); }).then(function () { return fetch(url); }).then(ok);
+      });
+    }
+    sure(early || fetch(startUrl), startUrl).then(function (res) {
       return read(res, 0, FULL, null);
     }).then(function (n) {
-      return dead ? n : fetch(restUrl).then(ok).then(function (res) { return read(res, n, FULL, full); });
+      startCount = n;
+      return dead ? n : sure(fetch(restUrl), restUrl).then(function (res) { return read(res, n, FULL, full); });
     }).then(function (n) {
       return n === -1 ? light(full.stop) : n;
     }).then(function (n) {
@@ -395,6 +426,7 @@
       window.clearTimeout(startTimer);
       video.classList.add('is-on');
       setToggle(false);
+      photosToo();
     });
     video.addEventListener('error', function () { if (!blocked) goAnim(); }, true);
     /* ready to play but still standing: autoplay was quietly refused */
