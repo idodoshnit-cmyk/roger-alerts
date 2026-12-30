@@ -1,1 +1,9 @@
 family,num,bot,n,avg_real,avg_real_abs,n_abs,avg_lab,n_stop_already,n_target_already,n_live,date
+batch,211,211 A_PM_MID_HOLD,1,-1.38,-1.99,1,-1.38,0,0,1,2026-12-30
+batch,212,212 A_GAP_FULLFILL_REV,1,9.64,7.1,1,9.64,0,0,1,2026-12-30
+batch,228,228 A_ROUND_RECLAIM,1,11.24,,0,-5.92,1,0,0,2026-12-30
+candle,194,194 C_DRAGONFLY,1,-1.38,-1.99,1,-1.38,0,0,1,2026-12-30
+combo,79,79 BEST4,1,-1.59,-1.99,1,-1.59,0,0,1,2026-12-30
+combo,90,90 HOT_HAND,1,-1.59,-1.99,1,-1.59,0,0,1,2026-12-30
+combo,106,106 J4 BEST_EXITS,1,-1.59,-1.99,1,-1.59,0,0,1,2026-12-30
+strat,41,41 R2G,1,-1.59,-1.99,1,-1.59,0,0,1,2026-12-30
