@@ -74,3 +74,7 @@ key,first_seen,exit_first
 355|PARA|10:00,15:02,open
 356|PARA|10:00,15:02,open
 357|PARA|10:00,15:02,open
+354|GMTL|10:05,16:07,close
+355|GMTL|10:05,16:07,close
+356|GMTL|10:05,16:07,stop
+357|GMTL|10:05,16:07,close
