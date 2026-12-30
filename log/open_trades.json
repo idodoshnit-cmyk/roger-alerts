@@ -1,6 +1,6 @@
 {
  "date": "2026-12-30",
- "day_r": 0.0,
+ "day_r": -0.28,
  "stopped": false,
  "trades": [
   {
@@ -10,16 +10,19 @@
    "stop": 9.868500000000001,
    "target": 13.158,
    "i": 9,
-   "open": true,
-   "r": null,
+   "open": false,
+   "r": -0.28,
    "p": 0.5297427367891208,
    "plan": "tp20",
    "shares": 4,
-   "k": 42,
+   "k": 75,
    "half": false,
    "bank": 0.0,
-   "risk": 1.096499999999999
+   "risk": 1.096499999999999,
+   "warned": true,
+   "how": "close",
+   "pct": -0.027815791389684496
   }
  ],
- "done": false
+ "done": true
 }
