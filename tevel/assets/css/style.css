@@ -5460,3 +5460,19 @@ body {
     justify-content: center;
   }
 }
+
+/* ======================= v27: her notes — bolder English names and story title, a smaller menu ======================= */
+
+.card__name .latin,
+.qv__name.is-latin,
+.line__name.is-latin {
+  font-weight: 700;
+}
+
+.story__title {
+  font-weight: 700;
+}
+
+.menu__nav a {
+  font-size: clamp(1.75rem, 8.2vw, 2.65rem);
+}

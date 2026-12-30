@@ -8,6 +8,12 @@
   function $(selector, scope) { return (scope || document).querySelector(selector); }
   function $$(selector, scope) { return Array.prototype.slice.call((scope || document).querySelectorAll(selector)); }
 
+  /* A product name: the English ones are set bolder than the Hebrew ones. */
+  function setName(el, name) {
+    el.textContent = name;
+    el.classList.toggle('is-latin', !/[א-ת]/.test(name));
+  }
+
   /* ---------- hero video ---------- */
 
   var hero = $('.hero');
@@ -558,7 +564,7 @@
       }
     });
     var soldOut = card.dataset.soldout === '1';
-    $('#qv-title', qv).textContent = card.dataset.title || ('דגם ' + card.dataset.name);
+    setName($('#qv-title', qv), card.dataset.title || card.dataset.name);
     $('[data-qv-price]', qv).textContent = soldOut ? 'אזל מהמלאי' : card.dataset.price + '\u00a0₪';
     $('[data-qv-add]', qv).hidden = soldOut;
     $('[data-qv-add]', qv).setAttribute('aria-label', 'הוספה לסל, ' + card.dataset.name);
@@ -834,7 +840,7 @@
     products[el.dataset.product] = {
       id: el.dataset.product,
       name: el.dataset.name,
-      title: el.dataset.title || ('דגם ' + el.dataset.name),
+      title: el.dataset.title || el.dataset.name,
       price: parseInt(el.dataset.price, 10),
       thumb: el.dataset.thumb
     };
@@ -919,12 +925,13 @@
     window.setTimeout(function () { el.classList.remove('is-bump'); }, 520);
   }
 
-  /* The order as one WhatsApp message. Every line opens with a Hebrew word and keeps Latin names away
-     from the numbers, so it reads in the right order inside a right-to-left chat bubble. */
+  /* The order as one WhatsApp message. Every line opens with a Hebrew word or, before a
+     product name, an invisible right-to-left mark, and Latin names stay away from the numbers, so it
+     reads in the right order inside a right-to-left chat bubble. */
   function message() {
     var lines = [];
     items.forEach(function (item) {
-      var line = products[item.id].title + ', כמות ' + item.qty;
+      var line = '\u200F' + products[item.id].title + ', כמות ' + item.qty;
       if (item.emb) line += ', עם רקמה אישית';
       lines.push(line + ' – ' + money(unitPrice(item) * item.qty));
       if (item.emb) lines.push('הטקסט לרקמה: ' + (item.text.trim() || '___'));
@@ -982,7 +989,7 @@
     var img = $('.line__img', li);
     img.src = product.thumb;
     img.alt = '';
-    $('.line__name', li).textContent = product.title;
+    setName($('.line__name', li), product.title);
     /* the mark keeps the plus sign on the left of the number in right-to-left text */
     $('[data-emb-price-label]', li).textContent = '\u200e+' + money(EMB_PRICE);
     $('.qty', li).setAttribute('aria-label', 'כמות, ' + product.name);
