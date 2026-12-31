@@ -531,7 +531,7 @@
     }, { threshold: steps });
     /* the first seconds of both clips come in ahead of time: the first as soon as the opening runs well or the visitor sets off, the second after it */
     var off = 0, first = $('#open img');
-    function stills() { all('.pic img, .vbox img, .view img').forEach(function (i) { i.loading = 'eager'; }); }       /* the pictures of the page: right after the big one */
+    function stills() { all('.th, .vbox img, .view img').forEach(function (i) { i.loading = 'eager'; }); }       /* the pictures of the page: right after the big one */
     if (first && !first.complete) first.addEventListener('load', stills); else stills();
     function ahead() {
       if (off) return; off = 1; stills(); clips[cur].early();

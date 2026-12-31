@@ -10,7 +10,7 @@ M='m-'+hashlib.sha256(b''.join(open(f'{S}/media/{f}','rb').read() for f in sorte
 shutil.copytree(f'{S}/fonts',f'{D}/public/fonts'); shutil.copytree(f'{S}/media',f'{D}/public/{M}')
 def read(f):
     t=open(f'{S}/{f}',encoding='utf-8').read().strip(); assert '</style' not in t and '</script' not in t and '<!--' not in t,f; return t
-# the page, and as long as they are in the folder the other ideas for its price list (2.html, 3.html)
+# every page in the folder (there is one)
 for P in sorted(f for f in os.listdir(S) if f.endswith('.html')):
     h=open(f'{S}/{P}',encoding='utf-8').read()
     h,n=re.subn(r'<meta name="claude:search"[^>]*>\n','',h); assert n==1
