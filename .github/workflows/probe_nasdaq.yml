@@ -14,11 +14,17 @@ jobs:
           HB = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36",
                 "Accept": "application/json, text/plain, */*", "Accept-Language": "en-US,en;q=0.9",
                 "Origin": "https://www.nasdaq.com", "Referer": "https://www.nasdaq.com/"}
-          for name, h in [("bare", {}), ("ua_only", {"User-Agent": HB["User-Agent"]}), ("browser", HB)]:
+          import json
+          T = [("nasdaq_browser", "GET", U, None),
+               ("cboe_delayed", "GET", "https://cdn.cboe.com/api/global/delayed_quotes/quotes/AAPL.json", None),
+               ("stooq", "GET", "https://stooq.com/q/l/?s=aapl.us&f=sd2t2ohlcv&h&e=csv", None),
+               ("tv_scanner", "POST", "https://scanner.tradingview.com/america/scan", json.dumps({"symbols": {"tickers": ["NASDAQ:AAPL"]}, "columns": ["close", "update_mode"]})),
+               ("google_fin", "GET", "https://www.google.com/finance/quote/AAPL:NASDAQ", None)]
+          for name, m, u, body in T:
               t = time.time()
               try:
-                  r = requests.get(U, headers=h, timeout=15)
-                  print(name, "status", r.status_code, "secs", round(time.time() - t, 2), "body", r.text[:160].replace("\n", " "))
+                  r = requests.request(m, u, headers=HB if "nasdaq" in name else {"User-Agent": HB["User-Agent"]}, data=body, timeout=15)
+                  print(name, "status", r.status_code, "secs", round(time.time() - t, 2), "body", r.text[:200].replace("\n", " "))
               except Exception as e:
                   print(name, "ERR", repr(e)[:120], "secs", round(time.time() - t, 2))
           PY
