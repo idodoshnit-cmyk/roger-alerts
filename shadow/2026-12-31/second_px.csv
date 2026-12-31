@@ -578,3 +578,5 @@ logged_utc,logged_et,ticker,num,family,entry_time,decision_logged_et,lag_s,nasda
 2026-12-31T18:53:02Z,13:53:02,SPPP,147,guide,12:55,13:52:24,39,,,10.97,,The read operation timed out
 2026-12-31T18:53:02Z,13:53:02,SPPP,151,guide,10:00,13:52:24,39,,,11.13,,The read operation timed out
 2026-12-31T18:53:02Z,13:53:02,SPPP,33,strat,09:35,13:52:24,39,,,11.21,,The read operation timed out
+2026-12-31T19:07:43Z,14:07:43,KC,230,batch,14:00,14:07:25,18,,,6.6,,The read operation timed out
+2026-12-31T19:07:58Z,14:07:58,PURR,230,batch,14:00,14:07:25,33,,,7.885,,The read operation timed out
