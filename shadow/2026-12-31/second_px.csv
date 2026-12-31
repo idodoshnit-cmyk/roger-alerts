@@ -502,3 +502,7 @@ logged_utc,logged_et,ticker,num,family,entry_time,decision_logged_et,lag_s,nasda
 2026-12-31T17:17:58Z,12:17:58,JEM,244,batch,12:10,12:17:24,35,,,4.375,,The read operation timed out
 2026-12-31T17:18:13Z,12:18:13,IE,305,batch,12:10,12:17:24,50,,,6.285,,The read operation timed out
 2026-12-31T17:18:28Z,12:18:28,OMSW,351,batch,12:10,12:17:24,65,,,1.6502,,The read operation timed out
+2026-12-31T17:22:44Z,12:22:44,SPCE,279,batch,12:15,12:22:24,20,,,1.075,,The read operation timed out
+2026-12-31T17:22:59Z,12:22:59,SPCE,286,batch,12:15,12:22:24,35,,,1.075,,The read operation timed out
+2026-12-31T17:22:59Z,12:22:59,SPCE,304,batch,12:15,12:22:24,35,,,1.075,,The read operation timed out
+2026-12-31T17:22:59Z,12:22:59,OMSW,372,batch,12:15,12:22:24,35,,,1.689,,The read operation timed out
