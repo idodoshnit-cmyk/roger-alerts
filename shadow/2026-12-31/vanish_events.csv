@@ -15,3 +15,4 @@ date,time_et,family,num,ticker,entry_time,event
 2026-12-31,11:12:23,candle,186,POAS,11:00,VANISH
 2026-12-31,11:17:23,batch,229,TGB,11:05,VANISH
 2026-12-31,11:17:23,guide,164,PSLV,11:05,VANISH
+2026-12-31,11:27:23,batch,274,IE,11:15,VANISH
