@@ -463,3 +463,4 @@ logged_utc,logged_et,ticker,num,family,entry_time,decision_logged_et,lag_s,nasda
 2026-12-31T16:38:05Z,11:38:05,HBM,177,guide,11:30,11:37:24,41,,,20.365,,The read operation timed out
 2026-12-31T16:42:40Z,11:42:40,INDO,223,batch,11:35,11:42:23,18,,,1.848,,The read operation timed out
 2026-12-31T16:42:55Z,11:42:55,PSLV,242,batch,11:35,11:42:23,33,,,13.575,,The read operation timed out
+2026-12-31T16:47:30Z,11:47:30,WNW,194,candle,11:30,11:47:23,8,,,3.0,,The read operation timed out
