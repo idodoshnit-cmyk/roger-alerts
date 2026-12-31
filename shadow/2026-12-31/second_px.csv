@@ -1,0 +1,9 @@
+logged_utc,logged_et,ticker,num,family,entry_time,decision_logged_et,lag_s,nasdaq_last,nasdaq_time,lab_entry,diff_pct,err
+2026-12-31T14:42:38Z,09:42:38,POAS,123,combo,09:35,09:42:21,18,,,1.3999,,The read operation timed out
+2026-12-31T14:42:53Z,09:42:53,POAS,135,combo,09:35,09:42:21,33,,,1.3999,,The read operation timed out
+2026-12-31T14:42:53Z,09:42:53,POAS,90,combo,09:35,09:42:21,33,,,1.3999,,The read operation timed out
+2026-12-31T14:42:53Z,09:42:53,POAS,354,committee,09:35,09:42:21,33,,,1.3999,,The read operation timed out
+2026-12-31T14:42:53Z,09:42:53,POAS,355,committee,09:35,09:42:21,33,,,1.3999,,The read operation timed out
+2026-12-31T14:42:53Z,09:42:53,POAS,356,committee,09:35,09:42:21,33,,,1.3999,,The read operation timed out
+2026-12-31T14:42:53Z,09:42:53,POAS,357,committee,09:35,09:42:21,33,,,1.3999,,The read operation timed out
+2026-12-31T14:42:53Z,09:42:53,POAS,33,strat,09:35,09:42:21,33,,,1.3999,,The read operation timed out

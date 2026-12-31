@@ -1,4 +1,6 @@
 date,family,num,bot,n_cap,wins_cap,avg_pct_cap,sum_pct_cap,n_all,wins_all,avg_pct_all,sum_pct_all,n_cap_live,wins_cap_live,avg_pct_cap_live,sum_pct_cap_live
-2026-12-31,strat,33,33 ORB5,1,0,-4.12,-4.12,1,0,-4.12,-4.12,0,0,,
-2026-12-31,combo,90,90 HOT_HAND,1,0,-4.12,-4.12,1,0,-4.12,-4.12,0,0,,
+2026-12-31,strat,33,33 ORB5,1,0,-4.12,-4.12,2,0,-4.995,-9.99,0,0,,
+2026-12-31,combo,90,90 HOT_HAND,1,0,-4.12,-4.12,2,0,-4.995,-9.99,0,0,,
 2026-12-31,combo,123,123 ORB5_X_FIT,1,0,-7.2,-7.2,1,0,-7.2,-7.2,0,0,,
+2026-12-31,batch,211,211 A_PM_MID_HOLD,1,0,-1.41,-1.41,1,0,-1.41,-1.41,0,0,,
+2026-12-31,batch,228,228 A_ROUND_RECLAIM,1,0,-2.94,-2.94,1,0,-2.94,-2.94,0,0,,

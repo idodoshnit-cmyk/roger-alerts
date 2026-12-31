@@ -1,5 +1,5 @@
 date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
-2026-12-31,B33 ORB5,own,own,0,1,0,0.0,-4.12,-4.12,1,0,POAS
+2026-12-31,B33 ORB5,own,own,0,2,0,0.0,-2.505,-5.01,3,1,POAS INDO
 2026-12-31,B34 ORB15,own,own,0,0,0,,,0.0,0,0,
 2026-12-31,B35 ORB30,own,own,0,0,0,,,0.0,0,0,
 2026-12-31,B36 GAPGO,own,own,0,0,0,,,0.0,0,0,
@@ -7,7 +7,7 @@ date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
 2026-12-31,B38 VWAPPB,own,own,0,0,0,,,0.0,0,0,
 2026-12-31,B39 SHANNON,own,own,0,0,0,,,0.0,0,0,
 2026-12-31,B40 FLAG,own,own,0,0,0,,,0.0,0,0,
-2026-12-31,B41 R2G,own,own,0,0,0,,,0.0,0,0,
+2026-12-31,B41 R2G,own,own,0,1,1,100.0,0.58,0.58,1,1,LICN
 2026-12-31,B42 FIRSTPB,own,own,0,0,0,,,0.0,0,0,
 2026-12-31,B43 ELEPHANT,own,own,0,0,0,,,0.0,0,0,
 2026-12-31,B44 DIPCH,own,own,0,0,0,,,0.0,0,0,
