@@ -1094,3 +1094,9 @@ batch|268|PURR|11:35,11:42,open
 batch|318|SQNS|11:35,11:42,open
 batch|298|TMQ|11:35,11:42,open
 batch|247|XXI|11:35,11:42,open
+guide|161|SEV|11:40,11:47,open
+candle|194|WNW|11:30,11:47,open
+candle|207|TGB|11:40,11:47,open
+batch|215|SQNS|11:30,11:47,stop
+batch|216|SQNS|11:30,11:47,stop
+batch|260|PURR|11:40,11:47,open
