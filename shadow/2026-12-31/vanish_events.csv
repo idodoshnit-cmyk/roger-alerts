@@ -20,3 +20,4 @@ date,time_et,family,num,ticker,entry_time,event
 2026-12-31,11:42:23,combo,92,INDO,11:30,VANISH
 2026-12-31,11:57:23,batch,220,INDO,11:45,VANISH
 2026-12-31,11:57:23,batch,305,SQNS,11:45,VANISH
+2026-12-31,12:12:24,batch,305,SQNS,12:00,VANISH
