@@ -7,13 +7,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
 document.documentElement.className = 'js';
-/* Every film is here three times. Which one plays best on this device: Apple says yes to the newest kind only where there is a chip for it;
-   elsewhere the second kind means a chip, and the newest is for strong machines; the last one plays everywhere */
+/* Every film is here in its best quality and three times light. Which light one suits this device: Apple says yes to the newest kind only where
+   there is a chip for it; elsewhere the second kind means a chip, and the newest is for strong machines; the last one plays everywhere */
 window.cityKinds = (function () {
   var v = document.createElement('video'), can = function (t) { try { return v.canPlayType('video/mp4; codecs="' + t + ', mp4a.40.2"') === 'probably'; } catch (e) { return false; } };
-  var a = can('av01.0.08M.10') ? ['.av1.mp4'] : [], h = can('hvc1.1.6.L120.90') ? ['.h265.mp4'] : [];
-  if (!('webkitSupportsPresentationMode' in v)) return h.concat((navigator.hardwareConcurrency || 8) < 8 ? [] : a, '.mp4');
-  return a.concat(h, '.mp4');
+  var a = can('av01.0.08M.10') ? ['.av1.mp4'] : [], h = can('hvc1.1.6.L120.90') ? ['.h265.mp4'] : [], line = navigator.connection || {};
+  var b = can('hvc1.1.6.L150.90') && !line.saveData && !/[23]g/.test(line.effectiveType || '') ? ['.best.mp4'] : [];
+  if (!('webkitSupportsPresentationMode' in v)) return b.concat(h, (navigator.hardwareConcurrency || 8) < 8 ? [] : a, '.mp4');
+  return b.concat(a, h, '.mp4');
 })();
 /* the opening film is sent for before anything else in the page */
 (function (d, w) {
@@ -23,7 +24,7 @@ window.cityKinds = (function () {
   ['muted', 'playsinline', 'webkit-playsinline'].forEach(function (a) { v.setAttribute(a, ''); });
   v.setAttribute('aria-hidden', 'true'); v.tabIndex = -1; v.disablePictureInPicture = true; v.disableRemotePlayback = true;
   v.src = 'media/open' + (w.matchMedia('(min-aspect-ratio: 1001/1000)').matches ? '-wide' : '') + v.cityExt;
-  w.cityOpen = v; p = v.play(); if (p && p.catch) p.catch(function () {});
+  v.cityT = d.hidden ? 0 : performance.now(); w.cityOpen = v; p = v.play(); if (p && p.catch) p.catch(function () {});
 })(document, window);
 </script>
 <meta name="description" content="אולם בוטיק לאירועים, 160 איש. ברית, בר מצווה, חינה. סינימה סיטי ירושלים. ‎+972 52-860-0930">
@@ -111,7 +112,7 @@ window.cityKinds = (function () {
   </div>
 </section>
 
-<div class="rib" aria-hidden="true"><div class="mq serif" id="mq"><span>ברית<svg><use href="#dia"/></svg></span><span>בר מצווה<svg><use href="#dia"/></svg></span><span>חינה<svg><use href="#dia"/></svg></span><span>אולם בוטיק<svg><use href="#dia"/></svg></span><span>160 איש<svg><use href="#dia"/></svg></span><span>נוף על כל ירושלים<svg><use href="#dia"/></svg></span><span>סינימה סיטי<svg><use href="#dia"/></svg></span></div></div>
+<div class="rib" role="img" aria-label="נוף על כל ירושלים"><div class="mq serif" id="mq" aria-hidden="true"><span>ברית<svg><use href="#dia"/></svg></span><span>בר מצווה<svg><use href="#dia"/></svg></span><span>חינה<svg><use href="#dia"/></svg></span><span>אולם בוטיק<svg><use href="#dia"/></svg></span><span>160 איש<svg><use href="#dia"/></svg></span><span>נוף על כל ירושלים<svg><use href="#dia"/></svg></span><span>סינימה סיטי<svg><use href="#dia"/></svg></span></div></div>
 
 <section class="vids" id="clips" aria-label="סרטונים">
   <div class="vstage rv">
