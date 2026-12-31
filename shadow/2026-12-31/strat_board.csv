@@ -1,13 +1,13 @@
 date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
-2026-12-31,B33 ORB5,own,own,0,2,0,0.0,-4.78,-9.56,4,1,POAS TMQ
-2026-12-31,B34 ORB15,own,own,0,2,1,50.0,0.47,0.94,3,2,LICN IE
+2026-12-31,B33 ORB5,own,own,0,2,0,0.0,-5.305,-10.61,4,0,POAS TMQ
+2026-12-31,B34 ORB15,own,own,0,2,1,50.0,0.06,0.12,3,2,LICN IE
 2026-12-31,B35 ORB30,own,own,0,0,0,,,0.0,0,0,
 2026-12-31,B36 GAPGO,own,own,0,0,0,,,0.0,0,0,
-2026-12-31,B37 MICRO,own,own,0,2,1,50.0,-0.13,-0.26,3,2,SQNS TGB
+2026-12-31,B37 MICRO,own,own,0,2,1,50.0,-0.475,-0.95,3,2,SQNS TGB
 2026-12-31,B38 VWAPPB,own,own,0,0,0,,,0.0,0,0,
 2026-12-31,B39 SHANNON,own,own,0,0,0,,,0.0,0,0,
 2026-12-31,B40 FLAG,own,own,0,0,0,,,0.0,0,0,
-2026-12-31,B41 R2G,own,own,0,2,2,100.0,11.815,23.63,3,1,LICN WNW
+2026-12-31,B41 R2G,own,own,0,2,2,100.0,11.35,22.7,4,1,LICN WNW
 2026-12-31,B42 FIRSTPB,own,own,0,0,0,,,0.0,0,0,
 2026-12-31,B43 ELEPHANT,own,own,0,0,0,,,0.0,0,0,
 2026-12-31,B44 DIPCH,own,own,0,0,0,,,0.0,0,0,

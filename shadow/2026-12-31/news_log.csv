@@ -703,3 +703,436 @@ first_seen_utc,ticker,published_utc,publisher,title,uuid
 2026-12-31T14:30:45Z,UAMY,2026-11-25T09:33:52Z,Stocktwits,"USAR, CRML, UAMY, MP Stocks Drop Premarket: China Extends Mineral Export Pause Amid Looming US Tariff Hikes",0becab9c-8a8d-3337-b692-18c1382c2f29
 2026-12-31T14:30:45Z,UAMY,2026-11-23T18:04:05Z,24/7 Wall St.,"USA Rare Earth Jumps 13% as Critical Minerals Rebound With the Market; United States Antimony Rallies 9%, MP Materials Gains 6%",e6be9328-53c7-3f32-ac3a-2794875b130b
 2026-12-31T14:30:45Z,UAMY,2026-11-20T20:24:41Z,Motley Fool,Why United States Antimony Stock Is Tumbling Lower Today,7c4425f7-8b25-35e9-aa6c-b48ce6d8d709
+2026-12-31T15:00:49Z,APVO,2026-12-17T13:05:00Z,ACCESS Newswire,Aptevo Therapeutics Announces 1-for-9 Reverse Stock Split,e2a14923-d45e-3b50-bc0c-d0872be9d564
+2026-12-31T15:00:49Z,APVO,2026-12-11T07:20:00Z,ACCESS Newswire,Alligator Bioscience Publishes Financial Calendar for 2027,9d48cb55-cfc0-3acc-bc28-be1b2ef223cf
+2026-12-31T15:00:49Z,APVO,2026-11-19T14:02:00Z,Zacks Small Cap Research,APVO: RAINIER Phase 1b Dose Optimization Study Completion by Year-End 2026,97bac752-f3dd-323f-8dcf-9e93fdd35d8e
+2026-12-31T15:00:49Z,APVO,2026-11-16T13:30:00Z,ACCESS Newswire,Aptevo Provides 3Q26 Business Update Highlighting Growing Momentum for Mipletamig and Reports Third Quarter Financial Results,b2792753-a4b7-3a93-9316-09169fa2dc0e
+2026-12-31T15:00:49Z,APVO,2026-11-12T21:15:00Z,ACCESS Newswire,Aptevo Therapeutics Announces Closing of Existing Warrants Exercise for $3.0 Million Gross Proceeds,86725f19-2eb3-3a61-86fc-392837a9244b
+2026-12-31T15:00:49Z,APVO,2026-11-11T14:00:00Z,ACCESS Newswire,Aptevo Therapeutics Announces Exercise of Existing Warrants for $3.0 Million Gross Proceeds,aa7543e1-4043-3f73-a505-c413faa21b50
+2026-12-31T15:00:49Z,APVO,2026-11-09T13:30:00Z,ACCESS Newswire,Aptevo Presents Preclinical Data at SITC 2026 Showing Potential to Overcome Immune Suppression in Solid Tumors,5b586426-e699-3c93-848b-697dff8d1f5c
+2026-12-31T15:00:49Z,APVO,2026-11-05T13:30:00Z,ACCESS Newswire,"Aptevo Achieves Key Clinical Development Objective, Significantly Reducing Infusion-Related Reactions with Mipletamig in Frontline AML",5ef12d45-4efd-3505-a7e5-669f2bc0fecd
+2026-12-31T15:00:49Z,APVO,2026-10-27T10:33:00Z,Zacks Small Cap Research,APVO: Mipletamig Combination Therapy Leads to 21% Stem Cell Transplantation Rate,d5f899be-daa8-3bff-a690-77500750ca14
+2026-12-31T15:00:49Z,APVO,2026-10-26T12:05:00Z,ACCESS Newswire,Aptevo Reports Mipletamig Combination Therapy Enabled 21% of Frontline AML Patients to Advance to Potentially Curative Stem Cell Transplant,712824b2-1e4f-37bb-859d-2ebc20857675
+2026-12-31T15:00:49Z,APVO,2026-10-14T12:46:00Z,ACCESS Newswire,Aptevo to Showcase Multispecific Platform at SITC 2026 Annual Meeting,2d0096d5-6942-319c-b432-5857d0ab572b
+2026-12-31T15:00:49Z,ASST,2026-12-30T17:28:08Z,24/7 Wall St.,AT&T Stock Needs 43 Cents by New Year’s Eve to Avoid a Losing Year,ab536d22-b609-3620-af0d-12c6408e168b
+2026-12-31T15:00:49Z,ASST,2026-12-28T19:19:00Z,CryptoProwl,"Strategy Pauses Bitcoin Buying to Fund $243 Million STRC Buyback, Strive Adds 94 BTC",21d5734d-f2ee-3b2d-874a-48f4d0e702ef
+2026-12-31T15:00:49Z,ASST,2026-12-28T14:00:58Z,Unchained,"Strive Lifts Bitcoin Treasury to 44,444 BTC as Stock Sales Raise $26.7 Million",63fd9313-9b3e-3117-bea3-45bea38f1d5b
+2026-12-31T15:00:49Z,ASST,2026-12-28T04:41:18Z,Stocktwits,"Short Sellers Target ASST, MSTR, IBIT – But Bitcoin’s Rebound In December Has Complicated The Trade",fefff411-2b6f-3b1b-a6c3-a89d4a4f8045
+2026-12-31T15:00:49Z,ASST,2026-12-27T20:55:54Z,24/7 Wall St.,Billionaire Carl Icahn Slashed His Stake in a Company With a $20 Billion SpaceX Deal by 64%,61875804-a569-32ac-8c21-28c5f68c0a97
+2026-12-31T15:00:49Z,ASST,2026-12-25T17:43:39Z,24/7 Wall St.,"American Tower Stock Is Up 10 Days in a Row, Tying Its Longest Streak Ever",b424721f-9895-3455-961b-ef5d8f791cad
+2026-12-31T15:00:49Z,ASST,2026-12-23T09:16:57Z,Bloomberg,Bitcoin Rallies After Anthropic Research on Quantum Threat,a54b24fe-be8a-32a4-b351-358c6e123c8d
+2026-12-31T15:00:49Z,ASST,2026-12-22T13:43:00Z,Zacks,Strategy Sees BTC Yield Decline: Can It Reverse the Trend?,d7715326-ba0f-3f48-ad3c-3ca4cc5a054b
+2026-12-31T15:00:49Z,ASST,2026-12-21T16:15:27Z,Unchained,Strive Adds 40 Bitcoin to Its Treasury in a Much Quieter Week of Buying,fe68c6c3-555a-3799-aec3-d7e2e507d827
+2026-12-31T15:00:49Z,ASST,2026-12-18T02:38:59Z,Stocktwits,"MSTR, HOOD, ASST Stocks Rally As Bitcoin Reclaims $45,000: Analyst Sees $50K In Sight, But Coinbase Executive Warns Of More Risks",74f12a91-e3f1-33c6-a3f8-2a05d7c36347
+2026-12-31T15:00:49Z,ASST,2026-12-16T22:31:06Z,Motley Fool,"Stock Market Today, Dec. 16: Strategy Stock Hits Fresh Lows as a $1.18 Billion Bitcoin Transfer Raises Questions",860bc7b5-dbaf-3a85-90d7-b34538ee4423
+2026-12-31T15:00:49Z,ASST,2026-12-14T15:59:00Z,CryptoProwl,Strive Adds Another 100 BTC to Its Growing Bitcoin Stash,405b2310-287d-347d-be7d-db862648cea2
+2026-12-31T15:00:49Z,ASST,2026-12-14T15:00:00Z,Unchained,"Strive Adds About 100 More Bitcoin, Lifting Its Treasury to 44,310 BTC",9fdfc60e-82b2-3281-9b55-3ce6f95fa079
+2026-12-31T15:00:49Z,ASST,2026-12-14T08:09:30Z,99bitcoins,"TD Cowen cuts 2027 Bitcoin forecast to $104,038, slashes Strategy and Strive targets",68c40310-1f51-387a-ac11-15f590596bee
+2026-12-31T15:00:49Z,ASST,2026-12-11T20:52:00Z,CryptoProwl,"TD Cowen Trims Bitcoin, Ether Forecasts After Quantum Selloff, Cuts Crypto Treasury Targets",d3f71756-33d7-3742-8caf-462acf8f5e50
+2026-12-31T15:00:49Z,ASST,2026-12-11T03:13:51Z,Insider Monkey,Strive Inc. (ASST) Investors Head for the Exits. What’s Happening?,8883727a-2a9a-3e5c-985a-658a053795b2
+2026-12-31T15:00:49Z,ASST,2026-12-10T15:57:08Z,24/7 Wall St.,Strategy Is Down 6% Despite Google Research Showing a Bitcoin Quantum Attack Would Need 13 Machines Built on Technology That Doesn’t Exist Yet,79ba41c2-03a0-3256-9760-6a7980db069c
+2026-12-31T15:00:49Z,ASST,2026-12-10T13:17:06Z,24/7 Wall St.,"American Tower Has More Than 3 Times SBA’s Communications Sites, but Bigger Isn’t Necessarily Better",8533333a-ff5e-370e-b613-e6c440160407
+2026-12-31T15:00:49Z,ASST,2026-12-10T01:26:52Z,Stocktwits,"BTC, COIN, MSTR, ASST, HOOD Jump: Google Research Says Bitcoin Quantum Threat Requires 13 Machines Yet To Be Developed",8a356b8f-d089-31da-8e44-58bcd82da488
+2026-12-31T15:00:49Z,ASST,2026-12-09T13:17:26Z,24/7 Wall St.,"Ford and AT&T Both Yield Nearly 5%, but Their Dividends Face Different Risks",fba4a102-0a39-3a44-9bc9-72b8e5195903
+2026-12-31T15:00:49Z,BMNR,2026-12-30T15:25:26Z,TIKR,Bitmine Is Down 63% From Its January High. What Will It Take to Get Back to $34?,6796b085-0e40-3e0e-85ff-1a17ca0273c0
+2026-12-31T15:00:49Z,BMNR,2026-12-29T16:34:37Z,decrypt,"Bitmine Leans on Buybacks, Yield as Ethereum Buying Streak Ends After 76 Weeks",eb4a3010-b226-3120-844e-70cbc36da907
+2026-12-31T15:00:49Z,BMNR,2026-12-28T15:00:02Z,Unchained,Bitmine Buys Back $27 Million of Its Stock After Tom Lee Calls an End to ETH Purchases,b1497178-1d12-3e62-b538-91c1d91f1154
+2026-12-31T15:00:49Z,BMNR,2026-12-28T14:16:56Z,BeInCrypto,Is Bitmine Done Buying Ethereum? Holiday Pause or the End of the Bid,92650ba6-de27-3435-8c4b-af170ce30cfc
+2026-12-31T15:00:49Z,BMNR,2026-12-26T13:28:02Z,Motley Fool,Bitmine Is Done Buying Ethereum. That's Why I'm Not Buying Bitmine.,ca7af1a5-ca46-32cb-9a33-814c429a6692
+2026-12-31T15:00:49Z,BMNR,2026-12-25T16:00:00Z,TheStreet,Christmas carols played on live TV as BMNR chairman explains his paycheck,8df49af9-24d1-33ac-a5eb-a75fb2b42448
+2026-12-31T15:00:49Z,BMNR,2026-12-25T00:12:41Z,Simply Wall St.,Bitmine Immersion Technologies (BMNR) Stock May Be A Bargain Following Pay Package News,0ef05098-66a4-3d03-b0e3-474428aac749
+2026-12-31T15:00:49Z,BMNR,2026-12-24T22:10:38Z,Simply Wall St.,How Ethereum Control Will Impact Bitmine Immersion Technologies (BMNR) Investors,8f118c44-e579-3c50-9a8c-f84a16f8bd1d
+2026-12-31T15:00:49Z,BMNR,2026-12-24T18:39:42Z,Investing.com,"Coinbase, Circle and Block compared amid crypto equity rebound",a35b2b36-8e1e-30fd-b02e-a97d3cd80779
+2026-12-31T15:00:49Z,BMNR,2026-12-24T10:15:33Z,Unchained,"Tom Lee Says Bitmine’s Board, Not He, Designed His $188 Million Pay Package",aea51d75-4b02-3589-987e-d388256b84fb
+2026-12-31T15:00:49Z,BMNR,2026-12-24T04:07:57Z,Stocktwits,"Tom Lee Defends $188M Bitmine Pay Package, But SEC Filing Reveals Millions In Cash Awards Without Performance Targets",528fcedc-b9f2-3a64-a7cc-b0572987dae9
+2026-12-31T15:00:49Z,BMNR,2026-12-23T16:57:17Z,The Paypers,Bitmine forms post-quantum alliance to secure Ethereum validators,51ab33f2-4787-3476-af74-877203eb8005
+2026-12-31T15:00:49Z,BMNR,2026-12-23T06:39:29Z,Stocktwits,"BMNR Has Billions In Staked Ethereum At Stake As It Leads Quantum Security Push With Coinbase, BNY",5f7d91d8-6b94-38c4-add6-ac2af97249f2
+2026-12-31T15:00:49Z,BMNR,2026-12-22T19:35:24Z,Bankless,Tom Lee's Bitmine Hits Its Goal of Owning 5% of ETH Supply,271ac458-6f64-329d-abcf-8f77e64cfe72
+2026-12-31T15:00:49Z,BMNR,2026-12-22T18:37:27Z,MT Newswires,Bitmine Forms Post-Quantum Institutional Alliance for Ethereum,f4c04cb5-6906-3b44-ba93-fe094738b820
+2026-12-31T15:00:49Z,BMNR,2026-12-22T17:00:19Z,Unchained,"BNY, Coinbase Join Bitmine Alliance to Ready Ethereum Validators for Quantum-Safe Keys",eec44228-fe45-3870-b4c6-21a94aa5ef7c
+2026-12-31T15:00:49Z,BMNR,2026-12-22T16:37:00Z,CryptoProwl,"Bitmine Forms Post-Quantum Alliance with Coinbase, BNY",880303ad-9f8a-3ad4-8d1d-42b962e793f2
+2026-12-31T15:00:49Z,BMNR,2026-12-22T15:36:00Z,CryptoProwl,Tom Lee Reiterates That Bitmine Is Done Buying Ethereum,6d637822-8e24-309e-8d12-708446adf813
+2026-12-31T15:00:49Z,BNC,2026-12-29T01:45:00Z,CryptoProwl,"CZ's YZi Labs Buys Nearly 483,000 BNB Standard Shares, SEC Filing Shows",27fc9d07-d5a3-3fdd-998b-b62e2ad846e6
+2026-12-31T15:00:49Z,BNC,2026-10-30T21:36:15Z,Moby,A $6.4 Billion Hack Just Turned Crypto Upside Down,040727cf-31e8-3d37-afd8-792d77d70633
+2026-12-31T15:00:49Z,BNC,2026-10-27T07:24:31Z,99bitcoins,CZ Rings Nasdaq Bell as BNB Pushes Deeper Into Wall Street,91af4068-d5aa-33e0-9cfe-984dc69fa4ec
+2026-12-31T15:00:49Z,BNC,2026-10-26T20:10:29Z,Moby,Binance’s CZ Has the Last Laugh,24514607-6616-3987-919d-ad3c8471c74e
+2026-12-31T15:00:49Z,BNC,2026-10-19T13:50:39Z,MT Newswires,BNB Standard Names Alex Odagiu as CEO,683b06ca-7013-3aa3-a363-7093758ae9ed
+2026-12-31T15:00:49Z,BTU,2026-12-30T15:20:02Z,Motley Fool,"Peabody Energy's Earning Results, Reflected in 3 Key Points",d326f5d7-81bf-33a3-8b5d-f2b8b99c4f02
+2026-12-31T15:00:49Z,BTU,2026-12-26T06:07:27Z,Simply Wall St.,100% Coal Tariff Puts Peabody Energy Stock And U.S. Coal Producers In Focus,44e5de6e-952e-3846-9d31-ceed4353298c
+2026-12-31T15:00:49Z,BTU,2026-12-24T23:14:40Z,Simply Wall St.,Peabody Energy (BTU) Names New COO As Undervalued Narrative Stays In Focus,e85d16b9-d95c-3de3-9192-c187f7a00e5e
+2026-12-31T15:00:49Z,BTU,2026-12-11T16:12:00Z,Zacks,ARLP Has Dropped 11.6% in the Past Month. Can Coal Margins Recover?,22fc14c3-aa66-31a8-94fd-a82cbf37be74
+2026-12-31T15:00:49Z,BTU,2026-12-10T22:49:03Z,MT Newswires,Peabody Energy Names Bryan Quinn as Chief Operating Officer,3e894b7e-d1aa-38c4-8256-590c311bbbc6
+2026-12-31T15:00:49Z,BTU,2026-12-10T22:00:00Z,PR Newswire,Peabody Names Bryan Quinn Executive Vice President and Chief Operating Officer,9d06488a-a892-390e-b266-8f93092b6ffb
+2026-12-31T15:00:49Z,BTU,2026-12-10T04:28:36Z,Simply Wall St.,Peabody Energy (BTU) Stock Looks About Right Even As Sales Stay In Focus,6935ff3d-c8fd-3df7-beb8-1be1abfc6906
+2026-12-31T15:00:49Z,BTU,2026-12-09T17:14:25Z,Trefis,How Long Will Peabody's Cash Last?,0bea6fab-2f58-3a09-9832-36f4355962f6
+2026-12-31T15:00:49Z,BTU,2026-12-08T22:00:00Z,Oilprice.com,5 Energy Stocks to Watch as a Record El Niño Warms the Winter,5db33186-3389-33cd-a932-be73375e84e7
+2026-12-31T15:00:49Z,BTU,2026-12-08T12:44:38Z,MT Newswires,"B. Riley Cuts Price Target on Peabody Energy to $25 From $30, Keeps Buy Rating",900d987a-4ee3-3f3a-aa45-f9c3999380f4
+2026-12-31T15:00:49Z,BTU,2026-11-22T10:30:02Z,Investing.com,Street Calls of the Week,dfe78367-3262-36ff-977d-0c7af3557dab
+2026-12-31T15:00:49Z,BTU,2026-11-19T10:04:05Z,GuruFocus.com,Peabody Energy Corp's Dividend Analysis,1359de0f-39e9-3ab2-a074-34195f73b755
+2026-12-31T15:00:49Z,BTU,2026-11-19T01:29:22Z,Motley Fool,Why Peabody Energy Stock Slumped Today,1ba84de8-6ef9-330d-b5be-195bea2ba573
+2026-12-31T15:00:49Z,BTU,2026-11-18T21:43:21Z,Insider Monkey,5 Stocks Analysts Upgraded On Monday,a0297686-64f4-3935-8890-bcfb32b534b2
+2026-12-31T15:00:49Z,BTU,2026-11-16T12:12:21Z,MT Newswires,"UBS Upgrades Peabody Energy to Buy From Hold, $22 Price Target",5541224f-4f64-3b6a-b30e-dd6584c0f575
+2026-12-31T15:00:49Z,BTU,2026-11-13T18:11:52Z,Trefis,How Much Time Does Peabody's Cash Buy?,0de42c48-7628-38b7-8fc3-86f880b05a8e
+2026-12-31T15:00:49Z,BTU,2026-11-12T20:59:40Z,Insider Monkey,Here’s Why Jefferies Downgraded Peabody Energy (BTU),33542bb6-6dee-365c-9759-74603e4308fb
+2026-12-31T15:00:49Z,BTU,2026-11-10T20:55:51Z,MT Newswires,Sector Update: Energy Stocks Rise Late Afternoon,977b3458-fd52-3621-8c5a-b4333b2ff5b9
+2026-12-31T15:00:49Z,BTU,2026-11-10T20:37:36Z,MT Newswires,Sector Update: Energy,49c05c55-6ff9-3d21-ad22-ad1ae773e46f
+2026-12-31T15:00:49Z,BTU,2026-11-10T20:08:11Z,MT Newswires,Peabody Energy Shares Fall After Jefferies Downgrade,c85ba382-479a-3f69-b5d1-0efa8a78c616
+2026-12-31T15:00:49Z,COPR,2026-12-14T13:31:00Z,GlobeNewswire,Idaho Copper Announces $10.0 Million Stock Repurchase Program,654652c3-f0d1-3c23-8f76-8c0ff711c13f
+2026-12-31T15:00:49Z,COPR,2026-12-11T13:00:00Z,GlobeNewswire,Diamond Equity Research Releases Update Note on Idaho Copper Corporation (NYSE American: COPR),7c1d132d-2b86-3657-a8ae-6b9588b5c7cc
+2026-12-31T15:00:49Z,COPR,2026-12-08T16:20:00Z,ACCESS Newswire,"Sidoti Events, LLC's December Year-End Virtual Investor Conference",e9dadbd3-79e7-37d4-8f6a-944e455dd07c
+2026-12-31T15:00:49Z,COPR,2026-12-07T13:31:00Z,GlobeNewswire,Idaho Copper Provides Third Quarter 2026 Corporate Update,dd423b3a-8cb0-3677-a1f6-a29cec5fe1db
+2026-12-31T15:00:49Z,COPR,2026-12-04T13:35:00Z,GlobeNewswire,Precious Metals & Critical Minerals Virtual Investor Conference Presentations Now Available On Demand,ba587632-3b8e-3e21-b0d7-100449eaf1da
+2026-12-31T15:00:49Z,COPR,2026-11-24T21:25:00Z,GlobeNewswire,Precious Metals & Critical Minerals Virtual Investor Conference Agenda Announced for December 1–3,7fbb04fe-37f2-382f-bd5e-5ab086f8a778
+2026-12-31T15:00:49Z,COPR,2026-11-04T13:31:00Z,GlobeNewswire,"Idaho Copper to Host Virtual Investor Webinar on Wednesday, November 16, 2026",6a72657d-3c0e-3e09-8aba-c48567133a88
+2026-12-31T15:00:49Z,COPR,2026-10-27T11:00:00Z,InvestorsHub,A long-life copper opportunity emerging amid a tightening global market,dc466a71-5634-3a42-9ea1-300939073478
+2026-12-31T15:00:49Z,COPR,2026-10-22T12:00:00Z,GlobeNewswire,Diamond Equity Research Releases Update Note on Idaho Copper Corporation (NYSE American: COPR),ff5553e1-a55d-38c3-8a6b-a80d98b182d2
+2026-12-31T15:00:49Z,COPR,2026-10-14T12:31:00Z,GlobeNewswire,"Idaho Copper Announces Results of Updated Preliminary Economic Assessment for the CuMo Project: After-Tax NPV of US$1.88 billion, 18.5% IRR and a 46-Year Mine Life",e41d91f5-5c74-3ce4-a342-c8e011338582
+2026-12-31T15:00:49Z,CRCL,2026-12-30T19:42:00Z,Motley Fool,Circle Internet vs. Strategy: Which Cryptoccurrency Business Has the Better Revenue Trend?,088fbbce-225f-3058-803f-8e2b13b8b864
+2026-12-31T15:00:49Z,CRCL,2026-12-30T14:51:47Z,TIKR,Circle Is Down 68% From Its May High. What Will It Take to Get Back to $140?,010b6df3-5c95-336e-a7b5-5c866e06a9c9
+2026-12-31T15:00:49Z,CRCL,2026-12-30T12:09:26Z,Simply Wall St.,Circle (CRCL) Stock Still Trades At A Premium Despite A 46% Fall,c39832df-25b3-3b1d-b19b-e336a46dd003
+2026-12-31T15:00:49Z,CRCL,2026-12-30T02:10:20Z,Simply Wall St.,Should Circle Internet Group (CRCL) Change The Case With Its 2027 Security Plan?,36bd72d8-0875-31d3-ab23-7ab6defe9f98
+2026-12-31T15:00:49Z,CRCL,2026-12-29T16:05:01Z,Motley Fool,The Investor's Guide to Circle's Earnings: 3 Points,9e8484de-6ede-3a9f-9067-e9d1dd5b67f1
+2026-12-31T15:00:49Z,CRCL,2026-12-29T14:19:00Z,Zacks,3 Crypto Stocks to Watch as Investors Seek Sustainable Revenues in 2027,1a183ed6-c269-34ef-838e-9119797c75f2
+2026-12-31T15:00:49Z,CRCL,2026-12-29T12:46:56Z,TIKR,"Quantum Means “a Weakening of Elliptic Curve Cryptography,” Not a Break. Coinbase Still Has Time to Upgrade",c81cbc05-c27f-34c7-b2ed-c4b53a7dd405
+2026-12-31T15:00:49Z,CRCL,2026-12-28T17:33:39Z,TIKR,Strategy Falls 4% as Bitcoin Slides Below $50K: Schiff Says Saylor “Forced Shareholders to Sell Their Bitcoin”,9a18999c-0a11-356a-b8c1-5cb0dca3e266
+2026-12-31T15:00:49Z,CRCL,2026-12-28T14:25:00Z,Zacks,3 Fintech Stocks for 2027 as Stablecoins Create Payment Opportunities,4dd546cf-d9cc-343d-9429-3e7d1f56f817
+2026-12-31T15:00:49Z,CRCL,2026-12-28T13:12:00Z,Investing.com,"Crypto-linked stocks fall as bitcoin retreats amid Cuba strikes, chip export bill",60f1b2f0-2863-3fce-add1-d7a5f7cc80f0
+2026-12-31T15:00:49Z,CRCL,2026-12-28T12:01:03Z,decrypt,The Year in Stablecoins 2026: Wall Street Moves In as Supply Shrinks,ec5e110f-816b-38a6-b1cd-f39df3d0afee
+2026-12-31T15:00:49Z,CRCL,2026-12-28T09:41:53Z,Stocktwits,"Coinbase, Robinhood And Circle Stocks Give Back Christmas Gains As Bitcoin Slides Below $50K Amid US Strikes On Cuba",c3f1fecc-7e37-3504-90ba-273ed806963b
+2026-12-31T15:00:49Z,CRCL,2026-12-27T09:57:54Z,TIKR,Coinbase’s Christmas Hack “Could Be Costly.” Circle Has 31% of USDC Riding on Coinbase,78d7201a-a943-3117-8260-3fa24219248f
+2026-12-31T15:00:49Z,CRCL,2026-12-25T11:00:00Z,TheStreet,"Bitcoin crashed, but these 3 crypto projects made billions",4608c975-23d6-3aba-a585-61eb9f77fb17
+2026-12-31T15:00:49Z,CRCL,2026-12-24T18:39:42Z,Investing.com,"Coinbase, Circle and Block compared amid crypto equity rebound",a35b2b36-8e1e-30fd-b02e-a97d3cd80779
+2026-12-31T15:00:49Z,CRCL,2026-12-24T17:30:00Z,TheStreet,Retail giant with stores in 40+ countries tests 24/7 payments,fdc1fa3f-91c8-3fce-8b36-03193cc51844
+2026-12-31T15:00:49Z,CRCL,2026-12-24T17:13:47Z,TIKR,Trump Wants “the Lowest Interest Rates Anywhere in the World.” Each Point Would Cut Berkshire’s Operating Earnings About 6%,8d5d266d-ce08-3088-b875-6d03681250b2
+2026-12-31T15:00:49Z,CRCL,2026-12-24T14:24:00Z,CryptoProwl,OCC Weighs Softer Stablecoin Rules in Shift Ahead of GENIUS Act,b7415d2c-2aa0-31d9-8ecf-88dfa3915bdf
+2026-12-31T15:00:49Z,CRCL,2026-12-24T12:01:54Z,The Wolf Den,Circle Is Betting $300 Million on Moving Wall Street Onchain,0e991b9f-86c1-35e1-a2db-b9ad9bf813d4
+2026-12-31T15:00:49Z,CRCL,2026-12-24T11:00:11Z,Stocktwits,"Coinbase, Circle, Robinhood And Strategy All Sank In 2026 — Who Lost The Most?",88375c3d-8184-3dac-9b14-2a51e265b03f
+2026-12-31T15:00:49Z,ERO,2026-12-21T11:57:49Z,MT Newswires,"Ero Copper Submits Tucuma Remediation Plan, Awaits Approval to Restart Mining",eb382ae5-897f-303e-8c3b-8f58f79313e5
+2026-12-31T15:00:49Z,ERO,2026-12-21T11:00:05Z,CanadianMarkets.news,Ero Copper Corp. (TSX: ERO) Provides Update on Tucumã Operation Remediation and Regulatory Engagement,41d16380-6ae7-3a79-a69f-01d90fea0f02
+2026-12-31T15:00:49Z,ERO,2026-12-21T11:00:00Z,GlobeNewswire,Update on the Tucumã Operation,a6d13d9d-73f2-3245-bc56-ed926657645a
+2026-12-31T15:00:49Z,ERO,2026-12-17T10:37:59Z,MT Newswires,JPMorgan Initiates Ero Copper at Neutral With CA$34.72 Price Target,fe8f025b-2d91-32c3-97bb-fb0c5523d53e
+2026-12-31T15:00:49Z,ERO,2026-12-15T21:10:01Z,Simply Wall St.,3 Critical Minerals Stocks Investors Are Watching After The Brazil Canada Mexico Pact,315158e6-64a1-3846-b663-8b351cc32004
+2026-12-31T15:00:49Z,ERO,2026-12-10T23:16:55Z,Simply Wall St.,"Ero Copper (TSX:ERO) Halts Tucuma Production, Is The Stock A Bargain?",499c405f-e3c2-3137-b930-73ee06bda581
+2026-12-31T15:00:49Z,ERO,2026-12-10T08:08:00Z,Zacks,New Strong Sell Stocks for December 10th,88c2e0e4-3b1e-3c1f-9abb-8f6864c036e9
+2026-12-31T15:00:49Z,ERO,2026-12-01T12:57:29Z,MT Newswires,Ero Copper to File Remediation Plan for Tucuma Operation in Brazil,d16f69be-5881-38ca-807c-8ee6e6a89ce7
+2026-12-31T15:00:49Z,ERO,2026-12-01T12:33:50Z,MT Newswires,Ero Copper to Submit Tucuma Remediation Plan for Regulatory Review,0ab551cc-288c-3536-96ad-ad5b96461acc
+2026-12-31T15:00:49Z,ERO,2026-12-01T12:00:00Z,GlobeNewswire,Tucumã Remediation Plan and Operations Update,b85dd451-5602-313b-b80e-191efb8e4866
+2026-12-31T15:00:49Z,ERO,2026-11-27T16:06:00Z,Proactive,ERO Copper shares fall as Tucumã suspension halts production,c22db476-57f5-3555-97f0-4594b1fb9b37
+2026-12-31T15:00:49Z,ERO,2026-11-27T15:24:32Z,MT Newswires,"S&P/TSX Composite Index Higher Mid-Morning as Base Metals, Information Technology Lead Gains",f5993950-16c0-3499-b252-a59db178447e
+2026-12-31T15:00:49Z,ERO,2026-11-27T13:35:12Z,Mining Technology,Ero Copper temporarily suspends mining and processing at Tucumã,06de713f-bcb8-3f7e-81b0-663a04b01151
+2026-12-31T15:00:49Z,ERO,2026-11-27T11:41:04Z,MT Newswires,"Ero Copper Suspends Northern Brazil Mine Operations, Pays Fine After Flooding",a01acc5b-c703-3942-9d6a-5235a17fc4ac
+2026-12-31T15:00:49Z,ERO,2026-11-27T10:35:03Z,MT Newswires,"Ero Copper Suspends Mining, Processing Activities at Tucuma Operation",b6c78846-fae4-3622-8117-b9d426e0e34f
+2026-12-31T15:00:49Z,ERO,2026-11-27T03:17:00Z,GlobeNewswire,Suspension of Mining and Processing Activities at the Tucumã Operation,31bec6fe-86a2-3a68-a428-4bf95803d943
+2026-12-31T15:00:49Z,ERO,2026-11-25T16:04:00Z,Zacks,Are Options Traders Betting on a Big Move in Ero Copper Stock?,14fd345b-207b-394e-8ff1-c7d4e082f35f
+2026-12-31T15:00:49Z,ERO,2026-11-23T15:41:01Z,Insider Monkey,Michael Burry’s Latest Top 10 Stock Picks Amid AI Crash,2adcc3aa-1f33-3c4c-942e-2ce7ef9dde64
+2026-12-31T15:00:49Z,ERO,2026-11-19T21:06:31Z,Stocktwits,Michael Burry Adds To Tesla Rival BYD At Five-Year Lows,6e2bfa39-64e6-3013-abc2-27ea65038f52
+2026-12-31T15:00:49Z,ERO,2026-11-19T13:12:29Z,Simply Wall St.,Canadian Stock Market Today: TSX Futures Hold Steady As Hawkish Fed Lifts Dollar,2a2f7341-71cd-3a86-8b38-c6938510d434
+2026-12-31T15:00:49Z,FCX,2026-12-31T14:45:55Z,Reuters,"Wall St headed for weakest year since 2022 as AI jitters, rate hikes dent appetite",5d1c2b48-54d3-3334-a74c-a9b468daaba4
+2026-12-31T15:00:49Z,FCX,2026-12-31T14:40:45Z,MT Newswires,Copper Stocks Rally as Trump Imposes Tariffs on Refined Copper Imports,9bf1cc49-f007-3718-9777-02c17f145ab3
+2026-12-31T15:00:49Z,FCX,2026-12-31T13:25:12Z,Trefis,What's The One Risk Freeport-McMoRan Investors Should Know?,464ad822-d6f7-3744-a79f-497f35ce4b8b
+2026-12-31T15:00:49Z,FCX,2026-12-31T13:10:09Z,Trefis,A Calmer Year Can Still Hurt Barrick Holders,3252d56c-194c-3270-b3d7-89d56a810dd4
+2026-12-31T15:00:49Z,FCX,2026-12-31T13:00:05Z,Zacks,Investors Heavily Search Freeport-McMoRan Inc. (FCX): Here is What You Need to Know,619728bb-ed93-32e2-912c-3d698456db67
+2026-12-31T15:00:49Z,FCX,2026-12-31T12:37:28Z,24/7 Wall St.,Trump’s Tariff Flipped Copper’s Whole Year in One Night,487e9361-97e8-3746-9914-fd5aa452045d
+2026-12-31T15:00:49Z,FCX,2026-12-31T12:02:03Z,24/7 Wall St.,Copper Is Next. Here’s What Tariffs Did to Steel and Aluminum Stocks,f3697a3d-dd10-3f8d-b3a4-400d21f4de20
+2026-12-31T15:00:49Z,FCX,2026-12-31T11:54:22Z,MT Newswires,Top Premarket Gainers,8b53737f-7dc6-3216-a131-b5291589d649
+2026-12-31T15:00:49Z,FCX,2026-12-31T11:15:24Z,MT Newswires,"Oil Prices, Treasury Yields Pressure Wall Street Pre-Bell; Asia Off, Europe Flat",5f887f48-73ad-3311-bb1a-09ea22a04672
+2026-12-31T15:00:49Z,FCX,2026-12-31T11:01:05Z,MT Newswires,Copper Stocks Rise Pre-Bell After Trump Imposes 15% Tariff on Refined Copper Imports,88dbb950-25dc-31d9-a1b1-9a913f376111
+2026-12-31T15:00:49Z,FCX,2026-12-31T06:02:50Z,Investing.com,Global copper stocks soar as U.S. tariff decision lifts metal prices,bfbef880-aeae-3307-a199-a9cbd71019bc
+2026-12-31T15:00:49Z,FCX,2026-12-29T21:45:04Z,Zacks,Freeport-McMoRan (FCX) Sees a More Significant Dip Than Broader Market: Some Facts to Know,9bafcb68-48dd-3321-bb84-c1f0b94be815
+2026-12-31T15:00:49Z,FCX,2026-12-29T15:09:00Z,Business Wire,PT Freeport Indonesia Completes Redemption of 4.763% Senior Notes Due 2027,d7e6cb64-6653-3c7e-90bb-c6c8a805e57a
+2026-12-31T15:00:49Z,FCX,2026-12-29T12:17:30Z,24/7 Wall St.,These 3 Mining Stocks Pay Dividends and One Is Selling Copper for Nearly 40% More Than a Year Ago,cece7390-4660-3840-8751-23b73e4411b8
+2026-12-31T15:00:49Z,FCX,2026-12-28T16:20:06Z,Trefis,"Gold, Silver Or Copper For $100,000 In 2027?",38f9dd10-c1a9-3e02-9c1a-e38fe0ca26c0
+2026-12-31T15:00:49Z,FCX,2026-12-28T15:12:49Z,24/7 Wall St.,Freeport Stock Is 36% Off Its High With a 15% Copper Tariff Hanging Over New Year’s,bb2181d5-a3b6-3ab8-890c-245b6d289bba
+2026-12-31T15:00:49Z,FCX,2026-12-28T13:06:00Z,Zacks,Will Southern Copper's Investment Plan Drive Production Growth?,ad17b400-d1df-305b-a2d6-e81c44309e2c
+2026-12-31T15:00:49Z,FCX,2026-12-26T21:30:13Z,Insider Monkey,Why Morgan Stanley and Wells Fargo Disagree on Freeport-McMoRan (FCX),10ef0c54-e73c-36ae-91c2-6753f948aaa1
+2026-12-31T15:00:49Z,FCX,2026-12-26T00:11:49Z,Simply Wall St.,Freeport McMoRan (FCX) Stock May Trade At A Discount On Copper Price Rebound,cca6fbff-6d41-3840-a9f3-fafd23b874c7
+2026-12-31T15:00:49Z,FCX,2026-12-25T23:09:23Z,Simply Wall St.,Freeport McMoRan (FCX) Stock Fair Value Edges Lower As Analysts Trim Multiples,a0bed3cd-3f48-323b-92b5-fc63f3725cff
+2026-12-31T15:00:49Z,FWDI,2026-12-21T08:29:09Z,Cryptonews,Forward Industries confirms $548M loss in audited 10-K as Solana treasury halves,2cdc1260-5bc1-3b1c-9514-306f4bd04f71
+2026-12-31T15:00:49Z,FWDI,2026-12-19T06:26:06Z,Investing.com,"Bitcoin climbs above $47,000 as dormant wallets stir, exchange curbs tighten",d9cd0774-23e5-36c5-b6fb-c95efe7d7ea4
+2026-12-31T15:00:49Z,FWDI,2026-12-18T13:19:17Z,BeInCrypto,Largest Solana Treasury Reports $548 Million Annual Loss as Rivals Sell or Restructure,d46a16f5-a2fa-3ab3-9921-bb88aec87815
+2026-12-31T15:00:49Z,FWDI,2026-12-17T23:20:49Z,GuruFocus.com,Forward Industries (FWDI) Q4 Call: SOL Per Share Up 10.4%,a5437b68-0870-3fd7-bf29-dd6767701882
+2026-12-31T15:00:49Z,FWDI,2026-12-17T23:13:45Z,MarketBeat,What Forward Industries (FWDI) Said on Its Q4 Earnings Call,61f4426d-fc6a-35ae-a066-6e0684d0b1c2
+2026-12-31T15:00:49Z,FWDI,2026-12-17T21:37:07Z,MT Newswires,"Forward Industries Fiscal Q4 Swings to Earnings, Revenue Rises",7f7f12af-9df0-3bc4-96ce-7caeadb17b5b
+2026-12-31T15:00:49Z,FWDI,2026-12-07T19:00:00Z,CryptoProwl,"DeFi Development Adds 4,918 SOL as Shares Trade Below Treasury Value",72bd246f-46f7-3be8-a63b-79f7bdea2a9e
+2026-12-31T15:00:49Z,FWDI,2026-12-07T04:19:06Z,BeInCrypto,Forward Industries Chairman's “Mega Long” Solana Stance Meets a $53M Wallet Trail,9b66938b-b0ca-39e2-8736-69c78b50ae28
+2026-12-31T15:00:49Z,FWDI,2026-11-23T16:49:00Z,CryptoProwl,"DeFi Dev Corp Adds 5,180 SOL, Extends Treasury Streak to 11 Weeks",7a9ceb7f-247c-37d5-9b2c-5976943d6120
+2026-12-31T15:00:49Z,FWDI,2026-11-13T01:09:00Z,CryptoProwl,Forward Industries to Take Up to $30M Stake in GromaCoin Ahead of Solana Launch,16ac1a17-e3ea-3c79-b8e4-97713743e238
+2026-12-31T15:00:49Z,FWDI,2026-11-10T22:19:00Z,CryptoProwl,"Forward Industries Expands SOL Treasury to 8.7M, Secures $50M Credit Line",da1bf527-f3e1-3ffb-b961-ab375cca5621
+2026-12-31T15:00:49Z,FWDI,2026-11-10T16:44:38Z,MT Newswires,Forward Industries Commits Up to $50 Million to USHP,38a7dbec-1ff7-3a9a-aba7-80076a7f9b91
+2026-12-31T15:00:49Z,FWDI,2026-11-10T00:01:00Z,CryptoProwl,Formation Securities Plans Tokenized Stock Venue on Solana,fd0ad667-8300-323f-80a5-da0f91f4f1bd
+2026-12-31T15:00:49Z,FWDI,2026-11-09T17:46:02Z,decrypt,Solana Set for Another Tokenized Stock Venue as Formation Notifies the SEC,6c5c3ed0-d856-30ea-aa5f-4f687bc826e9
+2026-12-31T15:00:49Z,FWDI,2026-11-09T16:25:00Z,Unchained,"Galaxy, Exodus Tokenized Shares Headed to Orca-Powered Solana Venue in 2027",36d4ce3e-d13e-3e9b-8745-15e656da1f71
+2026-12-31T15:00:49Z,FWDI,2026-10-20T15:00:03Z,24/7 Wall St.,SkyAI Sold Its Entire Solana Treasury as Bitmine Topped 6 Million ETH. Which Coin Is the Better Buy?,635300c7-aad8-30fd-b8f8-538995a3e69c
+2026-12-31T15:00:49Z,FWDI,2026-10-14T19:53:00Z,CryptoProwl,SkyAI Under Pressure Over Solana Sales as Treasury Plunges 70% in a Month,add010b9-8b83-3db1-a489-cf17c55eeccc
+2026-12-31T15:00:49Z,FWDI,2026-10-12T14:58:24Z,InvestorsHub,"SkyAI Plans $201 Million Cash Tender Offer at $3 Per Share, Rejects Forward Industries Bid",ca5cf317-b48d-3578-99a6-c0dcd0c9b623
+2026-12-31T15:00:49Z,FWDI,2026-10-12T08:04:47Z,MT Newswires,SkyAI Plans $201 Million Tender Offer; Rejects Forward Industries Acquisition Bid,866b6084-a227-382a-8a37-f893cf0b6dbc
+2026-12-31T15:00:49Z,GEMI,2026-12-30T21:09:42Z,Simply Wall St.,3 US Exchange Stocks In Focus After Perpetual Futures Crackdown,788a0ff1-fd04-33d4-9854-c20201e0b663
+2026-12-31T15:00:49Z,GEMI,2026-12-29T19:09:00Z,CryptoProwl,"Zcash Will Be ""Fully"" Post-Quantum by End of January, Cameron Winklevoss Says",667455ee-8308-3961-be7b-bf1aabf4ed31
+2026-12-31T15:00:49Z,GEMI,2026-12-29T16:11:15Z,Coinspeaker,"Nasdaq sold Gemini shares to the Winklevoss fund at $1.25, a 95% loss on its 2025 price",5ec70b07-23de-3b3c-89fd-567782931aad
+2026-12-31T15:00:49Z,GEMI,2026-12-29T11:53:14Z,MT Newswires,Top Premarket Gainers,afd04555-8587-3fe8-b3da-c401ba5cd93f
+2026-12-31T15:00:49Z,GEMI,2026-12-29T09:40:17Z,MT Newswires,Correction: Gemini Space Station's Winklevoss Capital Reports $1.48 Million Share Purchase,500b7899-8c7b-30dd-87cb-20cc0c249213
+2026-12-31T15:00:49Z,GEMI,2026-12-29T09:26:09Z,MT Newswires,Gemini Space Station's Winklevoss Capital Agrees to Buy 1.18 Million Shares From Nasdaq,a4567459-f603-35e6-85c9-a0bb3efaed8d
+2026-12-31T15:00:49Z,GEMI,2026-12-29T04:58:53Z,Stocktwits,Winklevoss Twins Buy More Gemini Stock — Far Below Their May Investment Price,ef533572-2dfa-3d96-853c-ae98bf3020ff
+2026-12-31T15:00:49Z,GEMI,2026-12-29T03:30:00Z,CryptoProwl,Winklevoss Twins Buy More Gemini Shares as Stock Trades Near Record Lows,ffb29cf3-6ad1-374a-8e43-54fcc5c394d7
+2026-12-31T15:00:49Z,GEMI,2026-12-24T20:00:00Z,TheStreet,Beloved toy retailer's comeback draws cheers from billionaire twins,a9c5ea24-3745-307d-971e-fce1147d0e08
+2026-12-31T15:00:49Z,GEMI,2026-12-22T08:58:25Z,Stocktwits,"KEEL, CIFR, CORZ, GEMI, CLSK, RIOT — Keefe Bruyette Turns Cautious On Crypto Stocks, Slashes Price Targets As Quantum Fears Cloud 2027 Outlook",96e2a88e-5ea4-3c19-a56c-9531d74ea4e7
+2026-12-31T15:00:49Z,GEMI,2026-12-20T06:32:49Z,Stocktwits,Tyler Winklevoss Says Zcash Is 'Leading The Way To A Post-Quantum World' But On-Chain Migration Remains Limited,d7337c10-10f7-3291-9d33-e48504cacf0b
+2026-12-31T15:00:49Z,GEMI,2026-12-18T23:54:00Z,CryptoProwl,Weekly Wrap: Bitcoin Posts Another Losing Week,04159ca1-696c-336d-b358-a081ea415ec7
+2026-12-31T15:00:49Z,GEMI,2026-12-17T17:53:07Z,24/7 Wall St.,Why Is a Senator Asking Ripple About Its Donation to Trump’s Ballroom?,b8136ce9-672d-35e9-8e05-ec2aebeb9088
+2026-12-31T15:00:49Z,GEMI,2026-12-16T14:19:00Z,CryptoProwl,Gemini Warns It May Sell Bitcoin To Meet Redemption Request,8b7e78ce-a6ce-371b-a140-151eb2972950
+2026-12-31T15:00:49Z,GEMI,2026-12-16T13:47:16Z,CCN,Gemini May Sell Bitcoin to Repay Investors in Proposed $50M Retail Yield Product,8c8b7224-92d1-37cc-81ed-68a74d87c486
+2026-12-31T15:00:49Z,GEMI,2026-12-16T11:00:50Z,Unchained,Gemini Adds Bitcoin Sales as a Fallback for Repaying Its Planned $50 Million Yield Notes,abb0acdc-8d17-31ae-beaa-2dd9081fd3c8
+2026-12-31T15:00:49Z,GEMI,2026-12-14T16:04:00Z,CryptoProwl,Crypto Acquisitions Set to Rise in 2027 as IPOs Struggle,a90c4e03-4ce7-3ccc-9bac-87471fec81b1
+2026-12-31T15:00:49Z,GEMI,2026-12-08T04:30:28Z,Simply Wall St.,Gemini Space Station (GEMI) Stock Fair Value Moves Lower As Analysts Cut Estimates,721f5cea-3db5-3ca6-b68f-2b3a2e973c96
+2026-12-31T15:00:49Z,GEMI,2026-12-07T15:57:09Z,TheStreet,Before the bell: Crypto has a new night owl friend,466e30d2-619d-3972-bd77-d4a86dc34c43
+2026-12-31T15:00:49Z,GEMI,2026-12-04T22:45:00Z,TheStreet,"Morgan Stanley sends sharp warning on Circle, Coinbase",70ae5b19-d7a0-32bd-beee-30b0d8d72b11
+2026-12-31T15:00:49Z,HBM,2026-12-31T14:45:55Z,Reuters,"Wall St headed for weakest year since 2022 as AI jitters, rate hikes dent appetite",5d1c2b48-54d3-3334-a74c-a9b468daaba4
+2026-12-31T15:00:49Z,HBM,2026-12-31T14:40:45Z,MT Newswires,Copper Stocks Rally as Trump Imposes Tariffs on Refined Copper Imports,9bf1cc49-f007-3718-9777-02c17f145ab3
+2026-12-31T15:00:49Z,HKD,2026-12-31T13:30:00Z,Business Wire,"AMTD Digital’s Total Assets Exceeded US$1.4 Billion, with Solid Footprint and Diversity in Global Hospitality",b774d802-e08b-31dd-99a2-350d486d97a8
+2026-12-31T15:00:49Z,HKD,2026-12-29T15:45:50Z,MT Newswires,Asian Equities Traded in the US as American Depositary Receipts Decline in Tuesday Trading,3cbb500c-5dda-3a6b-bd62-551b151ec3af
+2026-12-31T15:00:49Z,HKD,2026-12-28T15:50:38Z,MT Newswires,Asian Equities Traded in the US as American Depositary Receipts Fall in Monday Trading,bad1c667-a684-31ba-8fd9-6a43e4b8f38d
+2026-12-31T15:00:49Z,HKD,2026-12-24T02:20:00Z,Business Wire,AMTD Digital Inc. Announces ADS Ratio Change,8deff337-28c1-36d2-a069-a4b86be0a88a
+2026-12-31T15:00:49Z,HKD,2026-12-21T12:00:00Z,PR Newswire,AMTD Digital's subsidiary TGE Announces Key Leadership Appointments for Media Segment,92285a52-403b-3f43-a2d1-41b8ad28c586
+2026-12-31T15:00:49Z,HKD,2026-12-15T16:07:43Z,MT Newswires,European Equities Traded in the US as American Depositary Receipts Drop in Tuesday Trading,772e5e35-ad7a-3592-b3dd-7798e623293b
+2026-12-31T15:00:49Z,HKD,2026-12-11T16:11:57Z,MT Newswires,"European Equities Traded in the US as American Depositary Receipts Fall in Friday Trading, Shed Over 3% for Week",1879978d-715e-325b-bc97-c233e9ed2c6c
+2026-12-31T15:00:49Z,HKD,2026-12-08T16:10:46Z,MT Newswires,European Equities Traded in the US as American Depositary Receipts Decline in Tuesday Trading,b143fe76-428b-3a98-9396-df6aff864feb
+2026-12-31T15:00:49Z,HKD,2026-12-07T21:06:00Z,PR Newswire,"AMTD Digital's Subsidiary, The Generation Essentials Group, Announces Results of the Extraordinary General Meeting Held on December 7, 2026",b2ad0ac6-072a-3704-a06e-e7f458ececad
+2026-12-31T15:00:49Z,HKD,2026-12-07T16:11:38Z,MT Newswires,European Equities Traded in the US as American Depositary Receipts Rise in Monday Trading,6e20f113-f2b7-3845-966f-fd9ac8c6d359
+2026-12-31T15:00:49Z,HKD,2026-12-03T16:31:00Z,MT Newswires,European Equities Traded in the US as American Depositary Receipts Edge Higher in Thursday Trading,410cc309-f5ea-3775-9f42-677cd2e0afbd
+2026-12-31T15:00:49Z,HKD,2026-12-02T16:19:49Z,MT Newswires,European Equities Traded in the US as American Depositary Receipts Rise Sharply in Wednesday Trading,2ff7bbc7-363d-3cef-875c-a387dcab3dbe
+2026-12-31T15:00:49Z,HKD,2026-12-02T13:35:00Z,PR Newswire,AMTD Digital's subsidiary TGE Announces Expansion on Taiwan Strategy,49928533-0ec6-37b8-9942-d711e2f91113
+2026-12-31T15:00:49Z,HKD,2026-12-01T16:07:49Z,MT Newswires,European Equities Traded in the US as American Depositary Receipts Track Higher in Tuesday Trading,4aa86e2b-046e-3672-8085-94e9cf512c7d
+2026-12-31T15:00:49Z,HKD,2026-12-01T14:36:00Z,PR Newswire,AMTD Digital's subsidiary TGE Adds UK and Taiwan as Newest Editions for L'Officiel,7fe68f7b-0b4c-3db0-aab3-4e452d3a1ddb
+2026-12-31T15:00:49Z,HKD,2026-11-27T15:41:35Z,MT Newswires,Asian Equities Traded in the US as American Depositary Receipts Rise Sharply in Friday Trading,0cf696a9-257d-36ff-aed5-1d4179ca9c36
+2026-12-31T15:00:49Z,HKD,2026-11-25T15:46:25Z,MT Newswires,Asian Equities Traded in the US as American Depositary Receipts Tumble in Wednesday Trading,10374110-b3d2-3b54-93f5-25fb68171aae
+2026-12-31T15:00:49Z,HKD,2026-11-12T15:44:18Z,MT Newswires,Asian Equities Traded in the US as American Depositary Receipts Drop Sharply in Thursday Trading,28868290-7398-357e-b5db-4d5fbf2fee67
+2026-12-31T15:00:49Z,HKD,2026-11-06T21:05:00Z,PR Newswire,"AMTD IDEA, AMTD Digital and TGE Jointly Announce the Injection of Four Premium Hotel Assets into TGE",444a3d6b-99ce-3985-ae90-460a70c32fe9
+2026-12-31T15:00:49Z,HKD,2026-10-30T20:05:00Z,Business Wire,AMTD Digital’s Change of Fiscal Year End to Align with Group’s Reporting Schedule,d9661f6c-74d8-3a73-b863-55abd3889696
+2026-12-31T15:00:49Z,KC,2026-12-23T15:41:26Z,MT Newswires,Asian Equities Traded in the US as American Depositary Receipts Softer in Wednesday Trading,c2b5313d-af4e-3231-9b32-50476c81347d
+2026-12-31T15:00:49Z,KC,2026-12-13T18:13:37Z,Motley Fool,Kingsoft Cloud: 3 Key Takeaways for Long-Term Investors,1d89f53b-6c4a-36c2-9bd9-a85660d35df6
+2026-12-31T15:00:49Z,KC,2026-12-08T23:21:06Z,Simply Wall St.,Top 3 AI Cloud Stocks To Watch In December 2026,86371031-19de-3b6e-8d69-248de157ab0f
+2026-12-31T15:00:49Z,KC,2026-11-27T11:56:22Z,MT Newswires,"Citigroup Adjusts Price Target on Kingsoft Cloud to $11 From $18, Maintains Buy Rating",e08ab4e0-67a9-3830-a884-2e4f7c430957
+2026-12-31T15:00:49Z,KC,2026-11-27T11:08:48Z,Simply Wall St.,How Investors May Respond To Kingsoft Cloud Holdings Stock After Narrowing Nine Month Loss,caa8eeec-0276-3062-ad91-88a2cadcaf5e
+2026-12-31T15:00:49Z,KC,2026-11-24T20:32:18Z,Motley Fool,Kingsoft (KC) Q3 2026 Earnings Call Transcript,99af7063-2d57-338c-9575-2468c3c7b9c2
+2026-12-31T15:00:49Z,KC,2026-11-24T16:20:42Z,GuruFocus.com,Kingsoft Cloud Holdings Ltd (KC) (Q3 2026) Earnings Call Highlights: Record 40% Revenue Growth ...,7e3d51e0-7e66-36be-8d18-1252b9145910
+2026-12-31T15:00:49Z,KC,2026-11-24T16:16:26Z,MarketBeat,Kingsoft Cloud Q3 Earnings Call Highlights,0edd3963-4db7-3a1c-9570-07ebc344aff0
+2026-12-31T15:00:49Z,KC,2026-11-24T11:04:47Z,MT Newswires,"Kingsoft Cloud Fiscal Q3 Loss Widens, Revenue Rises",0a50b207-91ee-3d1d-9967-43f103f26eb0
+2026-12-31T15:00:49Z,KC,2026-11-24T10:33:00Z,PR Newswire,Kingsoft Cloud Announces Unaudited Third Quarter 2026 Financial Results,ff4dc2ed-5b06-3fa5-b6c3-bbd8dda86ffe
+2026-12-31T15:00:49Z,KC,2026-11-20T10:10:39Z,Simply Wall St.,Kingsoft Cloud (KC) Stock Looks In Line With Cash Flow Despite GPU Access News,4e3e249a-4d1a-36d8-a847-1e04baed15d1
+2026-12-31T15:00:49Z,KC,2026-11-12T22:14:37Z,Simply Wall St.,Why Retail Investors Are Watching AI Infrastructure Stocks After Tesla SpaceX Merger Talk,7414d35e-79ee-3cd0-8595-732ca45612ee
+2026-12-31T15:00:49Z,KC,2026-11-06T05:15:43Z,Simply Wall St.,Kingsoft Cloud Holdings (KC) Stock Still Looks Overvalued After A 64% Five Year Slump,1fe6e49c-3271-366e-9476-fb002575fd9f
+2026-12-31T15:00:49Z,KC,2026-10-29T11:26:00Z,PR Newswire,"Kingsoft Cloud to Report Third Quarter 2026 Financial Results on November 24, 2026",c836e975-5a1e-3f1d-8f88-e550b846673c
+2026-12-31T15:00:49Z,KC,2026-10-21T00:20:29Z,Simply Wall St.,3 Cloud Infrastructure Stocks Investors May Watch After The London Outage,fd5058d7-be4f-357f-bfc5-d5ca5cd65215
+2026-12-31T15:00:49Z,KC,2026-10-19T13:08:00Z,PR Newswire,"Kingsoft Cloud Upgraded to ""AAA"" in MSCI ESG Rating",4d40304c-cec1-3b42-b957-c9933fba0e20
+2026-12-31T15:00:49Z,KC,2026-10-14T08:30:00Z,Zacks,New Strong Buy Stocks for October 14th,c1a31bb3-2b4c-340f-8172-4dac06199f61
+2026-12-31T15:00:49Z,KC,2026-10-09T16:15:17Z,Simply Wall St.,3 Stocks Riding The OpenAI Spending Wave In Enterprise AI Infrastructure,b00e7083-0bf0-3f2e-94f2-5a6ef4b62a34
+2026-12-31T15:00:49Z,MSTR,2026-12-31T12:22:00Z,Zacks,Strategy vs. Riot Platforms: Which Bitcoin Stock Has the Edge in 2027?,a3d5f9a0-ca72-393d-b4c1-db9461a59093
+2026-12-31T15:00:49Z,MSTR,2026-12-31T11:54:22Z,MT Newswires,Top Premarket Gainers,8b53737f-7dc6-3216-a131-b5291589d649
+2026-12-31T15:00:49Z,MSTR,2026-12-30T19:42:00Z,Motley Fool,Circle Internet vs. Strategy: Which Cryptoccurrency Business Has the Better Revenue Trend?,088fbbce-225f-3058-803f-8e2b13b8b864
+2026-12-31T15:00:49Z,MSTR,2026-12-30T18:23:45Z,Yahoo Finance,Bitcoin is headed for its first back-to-back losing years ever: ' The depths of despair',d709c6a7-1f5e-4bd0-9538-d032e5ebcd3b
+2026-12-31T15:00:49Z,MSTR,2026-12-30T18:05:50Z,Barchart,Strategy’s CEO Says It Bought Too Much Bitcoin. Now a $6 Billion Debt Cliff Looms.,64da569e-1e8c-3eac-afe1-411fb1234100
+2026-12-31T15:00:49Z,MSTR,2026-12-30T16:40:41Z,TIKR,Strategy Is Down 21% in a Month. What Will It Take to Get MSTR Stock Back to $80?,8b0b9f4a-e631-3bff-bfe7-9101ced871e3
+2026-12-31T15:00:49Z,MSTR,2026-12-30T15:25:26Z,TIKR,Bitmine Is Down 63% From Its January High. What Will It Take to Get Back to $34?,6796b085-0e40-3e0e-85ff-1a17ca0273c0
+2026-12-31T15:00:49Z,MSTR,2026-12-30T10:35:11Z,Barchart,How to Play MicroStrategy Stock as Shares Plunge 15% Over the Past Month,168a43c3-e306-34f8-a3d1-1b18bd56d8cf
+2026-12-31T15:00:49Z,MSTR,2026-12-29T22:16:52Z,CanadianMarkets.news,Tony G Corp. (CSE: TONY) Announces Significant Digital Asset and Equity Acquisitions,c4d144fa-b9ad-3717-b324-bf2d627e2370
+2026-12-31T15:00:49Z,MSTR,2026-12-29T21:50:04Z,Zacks,Why Strategy (MSTR) Dipped More Than Broader Market Today,2af03ebe-f529-3973-99e7-a6104ca809bf
+2026-12-31T15:00:49Z,MSTR,2026-12-29T19:56:49Z,Trefis,Coinbase's Estimated $86 Million Theft Is A Small Bill,df43355d-9f7f-3585-ac38-1bd22e429815
+2026-12-31T15:00:49Z,MSTR,2026-12-29T19:32:41Z,24/7 Wall St.,Saylor’s Strategy Spent 10 Times More Buying Back Preferred Stock Than Buying Bitcoin,7b303d17-5412-3cfa-8d36-dfb830f63604
+2026-12-31T15:00:49Z,MSTR,2026-12-29T18:03:53Z,Yahoo Finance,Bitcoin's 45% crash may be masking an even bigger threat to crypto,2502de9b-32f5-46c3-a03a-b7a5bfadf4d6
+2026-12-31T15:00:49Z,MSTR,2026-12-29T14:06:39Z,Simply Wall St.,Strategy (MSTR) Stock Is Under Pressure From New US China Chip Curbs,1f37e037-331b-38ed-a358-0a195ff57a44
+2026-12-31T15:00:49Z,MSTR,2026-12-29T14:02:09Z,TIKR,Strategy’s CEO Says STRC “Can Absolutely Be a Multi-Trillion-Dollar Product.” Common Holders Foot the Dividend Bill,21f73333-0e27-383e-a4e4-49efbb2fe2bd
+2026-12-31T15:00:49Z,MSTR,2026-12-29T12:46:56Z,TIKR,"Quantum Means “a Weakening of Elliptic Curve Cryptography,” Not a Break. Coinbase Still Has Time to Upgrade",c81cbc05-c27f-34c7-b2ed-c4b53a7dd405
+2026-12-31T15:00:49Z,MSTR,2026-12-29T10:18:43Z,TIKR,"Strategy Should “Admit Its Business Model Failed,” per Peter Schiff. Adam Back Says Buy More Bitcoin. Who’s Right?",e038ad6a-f28a-3893-bcd5-37d4b0822309
+2026-12-31T15:00:49Z,MSTR,2026-12-28T22:16:55Z,Motley Fool,"Stock Market Today, Dec. 28: Stocks Slip as Tensions with Cuba and New AI Chip Export Curbs Weigh on Tech",12b00251-a9a8-358d-b944-6e9f2d1f4f1b
+2026-12-31T15:00:49Z,MSTR,2026-12-28T19:51:53Z,BeInCrypto,Peter Schiff Sees a Disaster Brewing at MicroStrategy After Latest Bitcoin Move,67cd223a-ed7e-3b9a-ac51-c9449e4d3d0a
+2026-12-31T15:00:49Z,NAMI,2026-12-29T13:30:00Z,PR Newswire,"Jinxin Technology (NASDAQ: NAMI) Huixue AI Cloud: 100+ Clients, 5,000+ Books in 3 Months; Replicable AI Platform Sparks Global Ed's Second Growth Curve, Targeting 2027 Tens of Millions RMB Incremental Revenue",efa8c129-ed2a-3eea-a193-248b9e33d03a
+2026-12-31T15:00:49Z,NAMI,2026-12-28T15:50:38Z,MT Newswires,Asian Equities Traded in the US as American Depositary Receipts Fall in Monday Trading,bad1c667-a684-31ba-8fd9-6a43e4b8f38d
+2026-12-31T15:00:49Z,NAMI,2026-12-28T14:00:00Z,PR Newswire,"Jinxin Technology Holding Company to Hold Extraordinary General Meeting on January 28, 2027",65bebcb8-c644-32c9-80b9-74eb2f8a07b8
+2026-12-31T15:00:49Z,NAMI,2026-12-24T15:38:42Z,MT Newswires,Asian Equities Traded in the US as American Depositary Receipts Edge Lower in Thursday Trading,fb667e44-f994-3a97-bc13-eacd7475135a
+2026-12-31T15:00:49Z,NAMI,2026-12-23T15:41:26Z,MT Newswires,Asian Equities Traded in the US as American Depositary Receipts Softer in Wednesday Trading,c2b5313d-af4e-3231-9b32-50476c81347d
+2026-12-31T15:00:49Z,NAMI,2026-12-22T15:45:51Z,MT Newswires,Asian Equities Traded in the US as American Depositary Receipts Fall in Tuesday Trading,e14458c9-9028-3e37-9abe-b1b59e74ad88
+2026-12-31T15:00:49Z,NAMI,2026-12-15T14:00:00Z,PR Newswire,"Jinxin Technology Reports Cumulative GMV of RMB 22 Million for AI Companion Offerings; Second‑Gen Proactive Agentic AI to Launch in 2027, with Three‑Tier ""Hardware + Agent Subscription + Membership"" Monetization and Two Original IPs Powering Growth",10711228-be54-355f-a4a1-806448891e10
+2026-12-31T15:00:49Z,OI,2026-12-28T09:05:45Z,Simply Wall St.,What Investors Got Wrong About O-I Glass (OI) Before A 71% Slide,9385ef59-5b2b-3e01-9bd3-2a086cc3e7f2
+2026-12-31T15:00:49Z,OI,2026-12-13T12:06:52Z,Simply Wall St.,What O-I Glass Doubters Saw Before A 74% Fall,a74bab5d-40e9-334b-9e31-81423478306b
+2026-12-31T15:00:49Z,OI,2026-12-10T14:12:00Z,Zacks,Are Options Traders Betting on a Big Move in OI Glass Stock?,cf4fd892-c7e6-3099-a0e3-9d6c66cafb70
+2026-12-31T15:00:49Z,OI,2026-12-10T11:45:00Z,GlobeNewswire,O-I Glass Appoints Sean Fallmann to Board of Directors,885aaac9-4b1a-32a6-b644-baf0d9477654
+2026-12-31T15:00:49Z,OI,2026-12-08T13:33:32Z,MT Newswires,"BofA Securities Adjusts Price Target on O-I Glass to $5 From $6, Maintains Underperform Rating",dbeae05e-7450-3edf-becf-292696bb69cc
+2026-12-31T15:00:49Z,OI,2026-11-29T03:14:16Z,Simply Wall St.,Did O-I Glass's 67% Drop Catch You Out? What Investors Missed,608739ff-4c21-3bd6-b5c0-ed6a81ec60f4
+2026-12-31T15:00:49Z,OI,2026-11-26T15:30:15Z,Zacks,Why Is O-I Glass (OI) Down 14% Since Last Earnings Report?,c0ef8460-0a3e-3fb3-8b0f-bd87f06c0d14
+2026-12-31T15:00:49Z,OI,2026-11-24T20:45:49Z,GuruFocus.com,O-I Glass (OI) Stock Is Up 7.3% Today Without Company News,84d8ef33-a3c1-31b3-94dc-d69b426bde29
+2026-12-31T15:00:49Z,OI,2026-11-20T18:20:02Z,Motley Fool,O-I: 3 Key Takeaways for Long-Term Investors,e051965c-3e47-3124-836d-eb25074e11b6
+2026-12-31T15:00:49Z,OI,2026-11-02T21:16:08Z,Trefis,Can Crown Stock Compound Your Money?,a1da6ceb-9ac8-3c03-8aab-ed7a5bf45e0f
+2026-12-31T15:00:49Z,OI,2026-11-02T16:40:00Z,Packaging Dive,O-I Glass served with class action lawsuit alleging securities fraud,07f48b29-41ca-3871-912a-45ddadfd0200
+2026-12-31T15:00:49Z,OI,2026-10-31T14:19:36Z,Trefis,What Just Happened To Smurfit WestRock Stock?,cb0d4315-c95e-3f13-bd54-07bcc631a396
+2026-12-31T15:00:49Z,OI,2026-10-29T18:21:07Z,Trefis,Why Is Smurfit WestRock Stock Falling?,401c74a1-1096-32cb-8b9c-6d63af1bcb69
+2026-12-31T15:00:49Z,OI,2026-10-29T09:59:19Z,MT Newswires,"Truist Securities Adjusts Price Target on O-I Glass to $7 From $8, Keeps Buy Rating",2a6cf7c0-012e-3896-82eb-13213ab93187
+2026-12-31T15:00:49Z,OI,2026-10-29T04:04:16Z,MarketBeat,What O-I Glass (OI) Said on Its Q3 Earnings Call,ed8a9f0f-c2f6-381c-8788-d17d98929084
+2026-12-31T15:00:49Z,OI,2026-10-28T19:05:28Z,GuruFocus.com,O-I Glass Inc (OI) (Q3 2026) Earnings Call Highlights: Europe Struggles Weigh on Results as ...,1651c4d2-3dcd-3cbb-b4d1-3fd2ae629b8a
+2026-12-31T15:00:49Z,OI,2026-10-28T18:34:23Z,Associated Press,O-I Glass: Q3 Earnings Snapshot,135c3a2a-356d-30b0-b9f1-5d17b1b584ae
+2026-12-31T15:00:49Z,OI,2026-10-28T15:19:11Z,Motley Fool,O-I Glass (OI) Q3 2026 Earnings Call Transcript,53b8981b-a618-3b88-a71b-7db38822ddbb
+2026-12-31T15:00:49Z,OI,2026-10-28T12:30:00Z,Moby,"O-I Glass, Inc. Q3 2026 Earnings Call Summary",b1f90df5-8323-3792-9925-1080324f7f77
+2026-12-31T15:00:49Z,OI,2026-10-28T07:26:00Z,Zacks,"Zacks Industry Outlook Highlights O-I Glass, Inc. and Apogee Enterprises",9aece031-e90d-381e-a443-51a9b4f13e75
+2026-12-31T15:00:49Z,PURR,2026-12-30T02:18:58Z,Insider Monkey,Hyperliquid (PURR) Takes Massive Hit as Court Ruling Poses Threat to US Expansion,e6dae4a7-8988-3d71-bf99-0aa772c610cb
+2026-12-31T15:00:49Z,PURR,2026-12-29T22:16:52Z,CanadianMarkets.news,Tony G Corp. (CSE: TONY) Announces Significant Digital Asset and Equity Acquisitions,c4d144fa-b9ad-3717-b324-bf2d627e2370
+2026-12-31T15:00:49Z,PURR,2026-12-29T20:13:01Z,Yahoo Finance,"Judge temporarily halts stock perpetuals, finding Trump's CFTC likely overstepped",83300c45-9830-42a7-b310-bef30017be81
+2026-12-31T15:00:49Z,PURR,2026-12-21T09:01:32Z,MT Newswires,"Hyperliquid Strategies Insider Sold Shares Worth $1,522,620, According to a Recent SEC Filing",619eed51-0f36-3b42-a02e-712816b117f4
+2026-12-31T15:00:49Z,PURR,2026-12-15T16:02:49Z,Insider Monkey,Sharp Rally in HYPE Token Drives Outperformance for Hyperliquid Strategies (PURR),d9155d4a-ee62-39d2-93c1-d0e3027f5d7a
+2026-12-31T15:00:49Z,PURR,2026-12-10T00:32:34Z,Insider Monkey,Hyperliquid (PURR) Roars Back. Here’s What Fueled Optimism,4a629037-8934-33f0-860d-e1d4e42fd540
+2026-12-31T15:00:49Z,PURR,2026-12-03T14:39:04Z,GuruFocus.com,Strategy Leads Crypto Bloodbath -- Bitcoin Suffers Its Steepest Sell-Off in Months,0e3a368a-6d14-3a81-915c-06acb9b22511
+2026-12-31T15:00:49Z,PURR,2026-11-25T14:09:26Z,Simply Wall St.,Hyperliquid Strategies (PURR) Stock Still Looks Undervalued Following Its 125% Run,f55f7337-9658-304b-b990-612ba8ef65ff
+2026-12-31T15:00:49Z,PURR,2026-11-25T11:09:05Z,Simply Wall St.,Hyperliquid Strategies (PURR) Could Be A Bargain Following Its HYPE Treasury Pivot,e068380d-c9b6-3fa1-8502-30847568e3bd
+2026-12-31T15:00:49Z,PURR,2026-11-24T20:36:56Z,Insider Monkey,5 Best Bitcoin and Blockchain Stocks to Buy According to Wall Street Analysts,3977ac47-350d-3983-aaa0-732654ac18a1
+2026-12-31T15:00:49Z,PURR,2026-11-24T08:49:27Z,Stocktwits,Why Hyperliquid CEO Rejected The Michael Saylor-Style Bitcoin Treasury Model — And Bet On HYPE Instead,455b09f3-428e-3a2e-865f-0f8983936c18
+2026-12-31T15:00:49Z,PURR,2026-11-23T21:21:30Z,Insider Monkey,10 Cheapest Stocks Billionaire Druckenmiller is Betting on,6bd8888d-210a-3ea4-8fbf-bd736c354ced
+2026-12-31T15:00:49Z,PURR,2026-11-17T01:01:20Z,GuruFocus.com,Hyperliquid Strategies Inc (PURR) (Q1 2027) Earnings Call Highlights: HYPE Treasury Triples to ...,6fc1bb9c-1c44-391c-ae89-c1efc91113d5
+2026-12-31T15:00:49Z,PURR,2026-11-06T10:00:00Z,Unchained,"Hyperliquid Strategies Posts $620.6 Million Profit, Applies to Become a Futures Broker",e4755f91-0f64-3c57-afdd-2d38681f3bdc
+2026-12-31T15:00:49Z,PURR,2026-11-06T04:14:26Z,MarketBeat,Hyperliquid Strategies Q1 Earnings Call Highlights,379de20e-ffb3-3adf-8adb-072933cdefb0
+2026-12-31T15:00:49Z,PURR,2026-11-05T23:49:00Z,CryptoProwl,Hyperliquid Strategies Files for FCM Status as Quarterly Revenue Tops $13M,7e4422a0-d667-3949-b6ed-ed004d84dcb3
+2026-12-31T15:00:49Z,PURR,2026-11-02T11:45:09Z,Benzinga,Elon Musk Notes 'Interesting' Hyperliquid Deal After Druckenmiller Endorsement,d9b97576-c5d6-30a0-9d47-27b29a00794f
+2026-12-31T15:00:49Z,PURR,2026-10-30T01:00:11Z,BeInCrypto,Musk and a Wall Street Billionaire Eye a Market Bitwise Says 99.9% of Americans Don't Know,6d0680d5-9856-3285-80e7-2b880222e745
+2026-12-31T15:00:49Z,PURR,2026-10-29T21:20:01Z,Motley Fool,"Stock Market Today, Oct. 29: Hyperliquid Strategies Stock Surges 23% as Wall Street Giant and Billionaire Stanley Druckenmiller Back Hyperliquid",d4275a0a-282e-336e-becf-34f13420ed62
+2026-12-31T15:00:49Z,PURR,2026-10-29T14:30:51Z,Associated Press,BC-Most Active Stocks,c4442ae2-5e35-3b3f-a831-8319d7fda857
+2026-12-31T15:00:49Z,SCCO,2026-12-31T14:45:55Z,Reuters,"Wall St headed for weakest year since 2022 as AI jitters, rate hikes dent appetite",5d1c2b48-54d3-3334-a74c-a9b468daaba4
+2026-12-31T15:00:49Z,SCCO,2026-12-31T14:40:45Z,MT Newswires,Copper Stocks Rally as Trump Imposes Tariffs on Refined Copper Imports,9bf1cc49-f007-3718-9777-02c17f145ab3
+2026-12-31T15:00:49Z,SCCO,2026-12-31T13:25:12Z,Trefis,What's The One Risk Freeport-McMoRan Investors Should Know?,464ad822-d6f7-3744-a79f-497f35ce4b8b
+2026-12-31T15:00:49Z,SCCO,2026-12-31T11:01:05Z,MT Newswires,Copper Stocks Rise Pre-Bell After Trump Imposes 15% Tariff on Refined Copper Imports,88dbb950-25dc-31d9-a1b1-9a913f376111
+2026-12-31T15:00:49Z,SCCO,2026-12-31T06:02:50Z,Investing.com,Global copper stocks soar as U.S. tariff decision lifts metal prices,bfbef880-aeae-3307-a199-a9cbd71019bc
+2026-12-31T15:00:49Z,SCCO,2026-12-29T21:50:05Z,Zacks,Southern Copper (SCCO) Registers a Bigger Fall Than the Market: Important Facts to Note,4ecb9137-fd74-3839-9359-21ae812b7e5f
+2026-12-31T15:00:49Z,SCCO,2026-12-29T12:17:30Z,24/7 Wall St.,These 3 Mining Stocks Pay Dividends and One Is Selling Copper for Nearly 40% More Than a Year Ago,cece7390-4660-3840-8751-23b73e4411b8
+2026-12-31T15:00:49Z,SCCO,2026-12-28T13:06:00Z,Zacks,Will Southern Copper's Investment Plan Drive Production Growth?,ad17b400-d1df-305b-a2d6-e81c44309e2c
+2026-12-31T15:00:49Z,SCCO,2026-12-23T14:20:11Z,Trefis,Is Southern Copper Stock Paying You Enough For The Swings?,c0317139-6701-38ea-be19-24b96ea1078d
+2026-12-31T15:00:49Z,SCCO,2026-12-23T03:12:20Z,Simply Wall St.,3 Copper Stocks With Pricing Power as Supply Risks Hit the Market,59a4f3de-1115-39de-b97f-26ba3d445d7a
+2026-12-31T15:00:49Z,SCCO,2026-12-21T21:26:09Z,Investing.com,Mining stocks outlook for 2027: Kinross Gold leads on valuation,5e7df4e5-9004-3fcc-a011-d2de0ed81af4
+2026-12-31T15:00:49Z,SCCO,2026-12-18T13:52:14Z,24/7 Wall St.,"Friday’s Biggest Dividend Stock Calls From Wall Street: Citigroup, DT Midstream, Southern Copper, Wells Fargo and More",9b0ade4a-1a1a-3e4d-ab13-8e1f2ada639c
+2026-12-31T15:00:49Z,SCCO,2026-12-18T11:04:00Z,Zacks,Southern Copper (SCCO) Soars 4.1%: Is Further Upside Left in the Stock?,2739f0b7-ada9-3956-a8bb-ca143f0ed410
+2026-12-31T15:00:49Z,SCCO,2026-12-18T10:30:19Z,MT Newswires,"JPMorgan Upgrades Southern Copper to Neutral From Underweight, Price Target is $151",a306421d-34f0-3032-82d6-fea07bea0fc7
+2026-12-31T15:00:49Z,SCCO,2026-12-17T12:05:00Z,Zacks,FCX vs. SCCO: Which Copper Mining Giant Is a Better Pick Now?,79093f91-79c4-3da8-8746-1083cb8c0aef
+2026-12-31T15:00:49Z,SCCO,2026-12-16T23:23:45Z,Simply Wall St.,How Investors May Respond To Southern Copper (SCCO) Smelter Output Cuts,90be71f4-be98-3285-8678-9c6ffd3ebd0f
+2026-12-31T15:00:49Z,SCCO,2026-12-16T19:11:36Z,Simply Wall St.,Southern Copper (SCCO) Stock Looks Fairly Valued After Project Delays,a1c76b0c-e29b-3071-9c5b-0a10b2ca6201
+2026-12-31T15:00:49Z,SCCO,2026-12-16T18:18:27Z,Simply Wall St.,Is Southern Copper (SCCO) Undervalued As Its Stock Falls In The Copper Selloff?,64907811-4f62-3cf4-bdb4-fe0804d78937
+2026-12-31T15:00:49Z,SCCO,2026-12-16T17:13:07Z,Simply Wall St.,Southern Copper (SCCO) Faces Its Toughest Quarter Since 2022,1cb4d808-307e-361e-98ea-ad1e84ae3ef4
+2026-12-31T15:00:49Z,SCCO,2026-12-15T21:50:05Z,Zacks,Southern Copper (SCCO) Declines More Than Market: Some Information for Investors,a692a9f4-5dbf-30f7-91e3-c93433cbc358
+2026-12-31T15:00:49Z,SEV,2026-12-30T16:21:09Z,Investing.com,Aptera Motors stock falls after $10M share offering at discount,23473d91-f817-3585-9b13-1a5804434822
+2026-12-31T15:00:49Z,SEV,2026-12-30T15:55:58Z,MT Newswires,Aptera Motors Prices $10 Million Direct Offering and Concurrent Private Placement,1475370c-61d7-3189-aad3-a8e95133ca5c
+2026-12-31T15:00:49Z,SEV,2026-12-30T15:30:00Z,GlobeNewswire,Aptera Announces Pricing of $10 Million Registered Direct Offering and Concurrent Private Placement Priced At-Market,ee5d4b4d-ffec-327a-a07e-6f6b07df46b0
+2026-12-31T15:00:49Z,SEV,2026-12-16T13:00:00Z,GlobeNewswire,Sono Group N.V. Shareholders Overwhelmingly Approve Redomiciliation to Delaware,beafca44-baa4-3049-879c-e007387c8197
+2026-12-31T15:00:49Z,SEV,2026-11-27T21:05:00Z,GlobeNewswire,Aptera Motors Corp. Announces 2026 Annual Meeting,6a4c3de7-2d6c-3193-b831-c9279cd4d559
+2026-12-31T15:00:49Z,SEV,2026-11-19T13:02:00Z,Zacks Small Cap Research,SEV: Delivers Its First Vehicle. Will 2027 Finally Be Aptera’s Year?,5e8d66d6-f745-3803-80a2-8484ab17c4e8
+2026-12-31T15:00:49Z,SEV,2026-11-19T13:00:00Z,GlobeNewswire,Aptera Completes Its First Solar Electric Vehicle for Customer Delivery,4adfaaef-cdfd-3c12-9475-fe1a822306d7
+2026-12-31T15:00:49Z,SEV,2026-11-13T21:05:00Z,GlobeNewswire,Aptera Motors Reports Third Quarter and First Nine Months 2026 Financial Results,003774d2-9cdf-3465-abf4-18245f26d86e
+2026-12-31T15:00:49Z,SEV,2026-11-10T13:02:00Z,Zacks Small Cap Research,SEV: Prices a Financing While Early Deliveries Remain on the Horizon.,4086d064-6520-33d7-ad23-2f84a1a7c0b2
+2026-12-31T15:00:49Z,SEV,2026-11-10T13:00:00Z,GlobeNewswire,Aptera Motors Announces Pricing of $6 Million Registered Direct Offering and Concurrent Private Placement,4e697182-d6de-3b0c-affd-0f00ce818375
+2026-12-31T15:00:49Z,SEV,2026-11-10T11:30:00Z,GlobeNewswire,Sono Group N.V. Reports Third Quarter 2026 Results: Swings to Net Income in First Full Quarter as Only a Bitcoin Treasury Company,f05e5289-f697-3552-8db5-1f6a33c00ed6
+2026-12-31T15:00:49Z,SEV,2026-10-15T11:00:00Z,PR Newswire,HPQ Silicon Signs Cell Evaluation Agreement with Aptera Motors for HPQ ENDURA+ High-Capacity Battery Cells,1fea41c4-ec24-3528-8041-2fd239e07b95
+2026-12-31T15:00:49Z,SEV,2026-10-15T11:00:00Z,CNW Group,HPQ Silicon Signs Cell Evaluation Agreement with Aptera Motors for HPQ ENDURA+ High-Capacity Battery Cells,d8683d6e-2119-32a6-bae2-0d2bb7de1596
+2026-12-31T15:00:49Z,SPCE,2026-12-29T15:46:00Z,Barchart,‘We Made A Pot Of Tea And Sat Outside Under The Stars’: Richard Branson Says He Found Elon Musk in His Kitchen at 2:30 A.M. With His Baby,13b07128-da32-3564-9c80-4c303ae86e68
+2026-12-31T15:00:49Z,SPCE,2026-12-14T12:45:00Z,Business Wire,Virgin Galactic and Abu Dhabi Investment Office to Jointly Explore the Feasibility of Spaceflight Operations in Abu Dhabi,d528f3ed-7fc0-3edc-9ee5-5e21726cbef9
+2026-12-31T15:00:49Z,SPCE,2026-11-24T09:30:16Z,Stocktwits,"US Futures Mixed After Monday’s Nvidia-Led Chip Rally — ZM, HPE, AMD, BABA In Focus",89e6faf9-2188-3e1a-8b68-7001acf090be
+2026-12-31T15:00:49Z,SPCE,2026-11-18T01:10:49Z,Simply Wall St.,Virgin Galactic (SPCE) Stock Sees Fair Value Cut After Flight Delay Drives Analyst Target Cuts,089672a6-8661-3d8b-8ca9-90594fa1ef01
+2026-12-31T15:00:49Z,SPCE,2026-11-14T23:50:45Z,Motley Fool,Virgin Galactic: 3 Key Takeaways for Long-Term Investors,9663e383-84f2-3bfd-9d06-0b96c5e3ec72
+2026-12-31T15:00:49Z,SPCE,2026-11-14T05:17:04Z,Simply Wall St.,Is Virgin Galactic Holdings (SPCE) Undervalued As Earnings And A $250 Million Equity Plan Stir Doubts?,9d680b71-224c-3b96-8441-164127eb326d
+2026-12-31T15:00:49Z,SPCE,2026-11-14T04:22:49Z,Simply Wall St.,Does Virgin Galactic Holdings (SPCE) Merit A Discount To Book Value?,a8e6649a-b7f3-3b0e-8d6d-d8558746d490
+2026-12-31T15:00:49Z,SPCE,2026-11-13T19:50:02Z,Barchart,SPCE Stock Alert: What to Know as Virgin Galactic Raises Ticket Prices to $850K,e04a20a5-ae93-3e90-ac54-75156d7f4e61
+2026-12-31T15:00:49Z,SPCE,2026-11-13T18:04:44Z,MT Newswires,Virgin Galactic Shares Fall After Apeiron Testing Update,cc268640-9986-359c-8cac-2beab931d5b5
+2026-12-31T15:00:49Z,SPCE,2026-11-13T16:41:32Z,Motley Fool,Why Virgin Galactic Stock Just Crashed,4df504c0-bf32-3cc7-9604-dcfe40b84216
+2026-12-31T15:00:49Z,SPCE,2026-11-13T13:30:00Z,Moby,"Virgin Galactic Holdings, Inc. Q3 2026 Earnings Call Summary",f9bd7b52-27e0-356e-984a-7e93b0e76ebd
+2026-12-31T15:00:49Z,SPCE,2026-11-13T05:59:23Z,Motley Fool,Virgin Galactic (SPCE) Q3 2026 Earnings Call Transcript,b47cddd1-b5fb-3b36-ae89-f40b4fc853ca
+2026-12-31T15:00:49Z,SPCE,2026-11-13T05:02:29Z,GuruFocus.com,Virgin Galactic Holdings Inc (SPCE) (Q3 2026) Earnings Call Highlights: First Delta Spaceship ...,7b9eac21-d650-36dc-9251-0b9e5672665a
+2026-12-31T15:00:49Z,SPCE,2026-11-13T04:01:00Z,"Albuquerque Journal, N.M.","Virgin Galactic to raise ticket price to $850,000 as it burns cash",44cdc41e-c831-3f15-80a9-5b4780228634
+2026-12-31T15:00:49Z,SPCE,2026-11-12T22:05:06Z,Zacks,"Virgin Galactic (SPCE) Reports Q3 Loss, Tops Revenue Estimates",fecaec97-902b-3a5b-b0d5-94f063e6fe14
+2026-12-31T15:00:49Z,SPCE,2026-11-12T21:30:09Z,Associated Press,Virgin Galactic: Q3 Earnings Snapshot,22c4d908-e180-37df-9c7c-88920a264625
+2026-12-31T15:00:49Z,SPCE,2026-11-12T21:05:00Z,Business Wire,Virgin Galactic Announces Third Quarter 2026 Financial Results and Provides Business Update,57f1db5c-2b08-3f52-b0e7-5512258a0c0e
+2026-12-31T15:00:49Z,SPCE,2026-11-12T10:27:55Z,Stocktwits,"NVDA Turmoil Weighs On Nasdaq Futures — INTC, BABA, NBIS, ONDS In Focus",6a31752f-f286-36f1-a5e3-81e22f57f461
+2026-12-31T15:00:49Z,SPCE,2026-11-10T22:05:03Z,Zacks,"Spire Global, Inc. (SPIR) Reports Q3 Loss, Misses Revenue Estimates",748f418c-0e50-33db-87e2-1b7af23f3616
+2026-12-31T15:00:49Z,SPCE,2026-11-09T21:35:02Z,Zacks,"Archer Aviation Inc. (ACHR) Reports Q3 Loss, Tops Revenue Estimates",8036853f-d4d1-337b-852a-7f7651a2eb33
+2026-12-31T15:00:49Z,SPMC,2026-12-21T21:39:00Z,Business Wire,"Sound Point Meridian Capital, Inc. Announces Conversion to Delaware Statutory Trust Effective December 31, 2026",5bee9264-5593-3a84-a22f-b161d14dc64f
+2026-12-31T15:00:49Z,SPMC,2026-11-13T13:14:52Z,MarketBeat,What Sound Point Meridian Capital (SPMC) Said on Its Q2 Earnings Call,77187f2d-4108-3ab2-886d-7efc6bcfd9b5
+2026-12-31T15:00:49Z,SPMC,2026-11-13T07:51:00Z,Zacks,New Strong Buy Stocks for November 13th,e6f32dab-cc55-3e07-9950-4d5482bd94d7
+2026-12-31T15:00:49Z,SPMC,2026-11-13T07:21:00Z,Zacks,Best Income Stocks to Buy for November 13th,bbe8da20-7e56-3306-9ed4-5a80b8bdb79b
+2026-12-31T15:00:49Z,SPMC,2026-11-13T01:36:18Z,Moby,Sound Point Meridian Capital Inc Q2 2027 Earnings Call Summary,6147b68e-f202-3845-9081-6bd390aeab47
+2026-12-31T15:00:49Z,SPMC,2026-11-12T12:30:02Z,Zacks,"Sound Point Meridian Capital, Inc. (SPMC) Lags Q2 Earnings and Revenue Estimates",0dc5695d-ab16-3c80-81be-6d1b2ced9b97
+2026-12-31T15:00:49Z,SPMC,2026-11-12T12:00:00Z,Business Wire,"Sound Point Meridian Capital, Inc. Announces Fourth Fiscal Quarter 2027 Common and Preferred Distributions and Results for the Second Fiscal Quarter Ended September 30, 2026",91d623a4-49d3-3cce-83d7-ff9964f21d2e
+2026-12-31T15:00:49Z,SPMC,2026-10-29T11:00:00Z,Business Wire,"Sound Point Meridian Capital, Inc. Schedules Second Fiscal Quarter Ended September 30, 2026 Earnings Release and Conference Call",c414fdfe-cacd-3d50-8c26-35550915bda5
+2026-12-31T15:00:49Z,SPMC,2026-10-13T12:35:01Z,Zacks,"Sound Point Meridian Capital, Inc. (SPMC) Loses 20.6% in 4 Weeks, Here's Why a Trend Reversal May be Around the Corner",7b350683-137a-313e-9559-6ec22a439691
+2026-12-31T15:00:49Z,TECK,2026-12-31T14:45:55Z,Reuters,"Wall St headed for weakest year since 2022 as AI jitters, rate hikes dent appetite",5d1c2b48-54d3-3334-a74c-a9b468daaba4
+2026-12-31T15:00:49Z,TECK,2026-12-31T14:40:45Z,MT Newswires,Copper Stocks Rally as Trump Imposes Tariffs on Refined Copper Imports,9bf1cc49-f007-3718-9777-02c17f145ab3
+2026-12-31T15:00:49Z,TECK,2026-12-31T13:25:12Z,Trefis,What's The One Risk Freeport-McMoRan Investors Should Know?,464ad822-d6f7-3744-a79f-497f35ce4b8b
+2026-12-31T15:00:49Z,TECK,2026-12-31T11:01:05Z,MT Newswires,Copper Stocks Rise Pre-Bell After Trump Imposes 15% Tariff on Refined Copper Imports,88dbb950-25dc-31d9-a1b1-9a913f376111
+2026-12-31T15:00:49Z,TECK,2026-12-31T11:00:00Z,GlobeNewswire,Snowline Gold Strengthens Mangement Team with Appointment of VP Business Development and Investor Relations,8a4d339a-6ed8-3501-97b5-7de30f5ffea6
+2026-12-31T15:00:49Z,TECK,2026-12-31T06:02:50Z,Investing.com,Global copper stocks soar as U.S. tariff decision lifts metal prices,bfbef880-aeae-3307-a199-a9cbd71019bc
+2026-12-31T15:00:49Z,TECK,2026-12-29T13:42:00Z,Zacks,Can NEXA Maintain Its Zinc Production Momentum in Upcoming Quarters?,2eee7936-1565-3e5c-a2b9-4615f15795ad
+2026-12-31T15:00:49Z,TECK,2026-12-29T10:41:03Z,TIKR,A $4.8 Billion Fund Bought These 3 Stocks Last Quarter,4d018f24-8e7f-3ed0-836d-edeb4dff0828
+2026-12-31T15:00:49Z,TECK,2026-12-28T13:06:00Z,Zacks,Will Southern Copper's Investment Plan Drive Production Growth?,ad17b400-d1df-305b-a2d6-e81c44309e2c
+2026-12-31T15:00:49Z,TECK,2026-12-23T23:57:41Z,InvestorsHub,Chile Extends Shutdown of Anglo American’s Los Bronces Copper Mine After Missed Safety Deadline,5fac4aa8-c286-327e-9b44-7cb0c64928b2
+2026-12-31T15:00:49Z,TECK,2026-12-23T14:10:03Z,Trefis,Is Freeport-McMoRan Stock Increasing Your Market Risk?,c9100b4a-a43c-3a53-9b7a-ca531b19a4a4
+2026-12-31T15:00:49Z,TECK,2026-12-23T13:40:05Z,Zacks,Should Value Investors Buy Teck Resources (TECK) Stock?,87ebdea2-d4b0-3efd-8e19-08a4004cc426
+2026-12-31T15:00:49Z,TECK,2026-12-22T15:40:04Z,Zacks,TECK vs. BHP: Which Stock Should Value Investors Buy Now?,6c87fddd-fd8a-33a2-a79b-e8f38cdf772c
+2026-12-31T15:00:49Z,TECK,2026-12-22T13:40:02Z,Zacks,Is Dow (DOW) Outperforming Other Basic Materials Stocks This Year?,f74f1966-c9f5-3293-9b76-0d82b8f05e2e
+2026-12-31T15:00:49Z,TECK,2026-12-20T22:06:38Z,Simply Wall St.,3 Canadian Export Stocks Retail Investors Should Watch Now,2ad39b75-26ef-3c68-bd6d-28d270c63cfb
+2026-12-31T15:00:49Z,TECK,2026-12-14T12:00:00Z,TMX Newsfile,Kay Copper Announces Completion of Go-Public Transaction and Approval to List on the TSXV,d02eb3ed-fc67-3a97-b2c4-9ea04b610f93
+2026-12-31T15:00:49Z,TECK,2026-12-14T11:00:00Z,TMX Newsfile,Kodiak Copper Announces Kay Copper's Completion of Go-Public Transaction and Approval to List on the TSXV,d1fcc4a1-e208-3af9-82d5-1d2239d54104
+2026-12-31T15:00:49Z,TECK,2026-12-13T01:11:18Z,Simply Wall St.,Teck Resources Stock And 2 Exporters Tied To Canada India Trade Growth,9c76f916-9d41-38f9-b7dd-75213389f55a
+2026-12-31T15:00:49Z,TECK,2026-12-11T14:54:32Z,MT Newswires,"UBS Adjusts Price Target on Teck Resources to CA$110 From CA$115, Keeps Buy Rating",72d88e42-5704-3868-b313-6e75ce8ddb81
+2026-12-31T15:00:49Z,TMQ,2026-12-28T13:26:51Z,Yahoo Finance,"Uncle Sam's Intel roller coaster: +$52B, -$36B, with a China chip showdown up next — Chart of the Day",59bdeece-f098-413d-a06c-acfc786af078
+2026-12-31T15:00:49Z,TMQ,2026-12-09T13:28:12Z,InvestorsHub,Trilogy Metals Reports Copper Equivalent Grades of Up to 8.17% at Alaska Arctic Project,2369f836-f49c-392f-a622-2c4111f2d640
+2026-12-31T15:00:49Z,TMQ,2026-12-09T11:30:00Z,CNW Group,Trilogy Metals Reports High-Grade Copper-Zinc-Silver-Gold-Lead Drill Results at the Arctic Project in Alaska,2a7a81dc-3a65-3d67-a25a-78bfff6f4f25
+2026-12-31T15:00:49Z,TMQ,2026-12-09T11:30:00Z,PR Newswire,Trilogy Metals Reports High-Grade Copper-Zinc-Silver-Gold-Lead Drill Results at the Arctic Project in Alaska,7c2b7eeb-5038-352f-8972-28a907b5a42b
+2026-12-31T15:00:49Z,TMQ,2026-12-08T11:30:00Z,CNW Group,Trilogy Metals Welcomes NANA Partnership with AIDEA on the Ambler Access Project in Alaska,2adeb7a3-f043-30a9-8292-b594dc8ecaa7
+2026-12-31T15:00:49Z,TMQ,2026-12-08T11:30:00Z,PR Newswire,Trilogy Metals Welcomes NANA Partnership with AIDEA on the Ambler Access Project in Alaska,7a97833b-4972-3c29-b956-463cbf40e0a5
+2026-12-31T15:00:49Z,TMQ,2026-11-03T19:15:00Z,GlobeNewswire,The Pentagon Just Bought a Piece of an Alaska Mining Project.,9a7a96e3-f0e0-32ba-bf28-1f0e2410c742
+2026-12-31T15:00:49Z,TMQ,2026-10-21T12:40:21Z,MT Newswires,Trilogy Metals Reports Completion of 2026 Summer Field Program at Upper Kobuk Mineral Projects,29bc3a4b-07ae-3d11-84bc-ae0688c9bfe7
+2026-12-31T15:00:49Z,TMQ,2026-10-21T10:30:00Z,CNW Group,"Trilogy Metals Announces Completion of 2026 Field Program at the Upper Kobuk Mineral Projects, Appointment of David Thomas as Senior Vice President, Project Development of Ambler Metals",43432c47-e0e6-3c92-b8fd-b343256699f1
+2026-12-31T15:00:49Z,TMQ,2026-10-21T10:30:00Z,PR Newswire,"Trilogy Metals Announces Completion of 2026 Field Program at the Upper Kobuk Mineral Projects, Appointment of David Thomas as Senior Vice President, Project Development of Ambler Metals",8a7cdc5a-e8da-3bc5-9bdf-234e0077cf86
+2026-12-31T15:00:49Z,TMQ,2026-10-05T18:28:00Z,CNW Group,Nasdaq Hits Fresh Highs While Dow Slips and Small Caps Struggle for Direction,6897617a-cc7b-3b95-8cf5-ac71521dbd20
+2026-12-31T15:00:49Z,TMQ,2026-10-03T11:00:00Z,CNW Group,"Nasdaq Hits Fresh Ground on Chip and Software Strength as Dow, Small Caps Lag for the Week",8838f00b-dc72-3660-bf0e-6c8fa4dfd08b
+2026-12-31T15:00:49Z,VIVK,2026-12-08T14:00:00Z,GlobeNewswire,Vivakor Advances its Plans for Renewable Natural Gas and Clean Hydrogen Project at Major Texas Airport,e9316381-3789-3a16-9c8e-9ecc97fa0b39
+2026-12-31T15:00:49Z,VIVK,2026-11-27T15:29:45Z,InvestorsHub,Vivakor Highlights Direct Midstream’s Texas Water Infrastructure Expansion Ahead of Planned Acquisition,1c0177e2-66c1-31c6-92e2-237df09eb5b5
+2026-12-31T15:00:49Z,VIVK,2026-11-27T14:00:00Z,GlobeNewswire,Vivakor Highlights Direct Midstream's Strategic Expansion of Water Infrastructure Platform Across Texas,110d3cca-8a98-3389-9c9f-866893906434
+2026-12-31T15:00:49Z,VIVK,2026-11-27T12:24:23Z,MT Newswires,Top Premarket Decliners,9da6a700-7b3c-3f0a-a9e2-8afda8e690cd
+2026-12-31T15:00:49Z,VIVK,2026-11-25T23:08:00Z,GlobeNewswire,Vivakor Announces 1-for-15 Reverse Stock Split,a3537860-0731-3147-a4e0-24b40372edee
+2026-12-31T15:00:49Z,VIVK,2026-11-25T15:28:28Z,InvestorsHub,Vivakor Reports Third-Quarter Revenue of $303.6 Million as Net Loss Narrows to $7.6 Million,6612aa1d-386b-30a9-afcb-ccf0ff7ddbe5
+2026-12-31T15:00:49Z,VIVK,2026-11-25T14:00:00Z,GlobeNewswire,Vivakor Reports $303.6 Million Revenue and 30% Increase in Gross Profit for Third Quarter 2026,06093026-f708-3c7b-a965-16d71ba858a8
+2026-12-31T15:00:49Z,VIVK,2026-11-23T14:00:00Z,GlobeNewswire,Vivakor Signs Definitive Agreement for $40 Million Acquisition of Direct Midstream,0f53ac1d-a59e-3a0e-8252-cf02e5e56c98
+2026-12-31T15:00:49Z,VIVK,2026-11-11T14:00:00Z,GlobeNewswire,Vivakor Acquisition Target Direct Midstream Reports Definitive Operating Agreements for 52-Well New Mexico Portfolio,70c2852b-e35b-3dd5-ac2d-21899ace117a
+2026-12-31T15:00:49Z,VIVK,2026-11-09T13:30:00Z,GlobeNewswire,Vivakor Completes Retirement of Convertible Notes Totaling $15.2 Million,64cff55b-3e69-398b-a583-17c00cb179bf
+2026-12-31T15:00:49Z,VIVK,2026-11-05T14:00:00Z,GlobeNewswire,Vivakor Engages Energy Infrastructure Executive Bernard Brown to Advance Airport Hydrogen Project,d6d1eb2b-2985-3c5e-ae74-3a1756814e7a
+2026-12-31T15:00:49Z,VIVK,2026-11-04T14:00:00Z,GlobeNewswire,Vivakor Highlights Direct Midstream’s New Mexico Operating Agreement as Proposed Acquisition Advances,26b5d4d7-c7fb-3d12-a518-b7ba7a310150
+2026-12-31T15:00:49Z,VIVK,2026-11-03T14:00:00Z,GlobeNewswire,Vivakor Engages International Business Strategist to Advance Proposed Airport Energy Infrastructure Project,3f189740-8b13-3c44-9ac4-9b3b7944315b
+2026-12-31T15:00:49Z,VIVK,2026-10-30T13:15:00Z,GlobeNewswire,Vivakor Announces Proposed Hydrogen Plant and Fueling Station at a Texas International Airport,52aa9f5f-66bb-3fd6-bac7-a7bc3a0cf5bb
+2026-12-31T15:00:49Z,VIVK,2026-10-23T13:00:00Z,GlobeNewswire,"Vivakor Completes Direct Midstream Due Diligence, Advancing Proposed $40 Million Acquisition Toward Definitive Agreement",427dfd91-bd49-37e9-8be1-8d551e967f4d
+2026-12-31T15:00:49Z,VIVK,2026-10-22T13:00:00Z,GlobeNewswire,Vivakor Advances Houston Remediation Processing Center Toward Q1 2027 Commercial Operations,187972c1-9d45-3a7d-9294-06a9520d62a6
+2026-12-31T15:00:49Z,VIVK,2026-10-09T15:04:59Z,Stocktwits,VIVK Stock Rockets Today: Retail Eyes Over 12X Upside After Vivakor Unveils Proposed Direct Midstream Deal,3c4327cd-f202-39b8-b220-6f821c866c59
+2026-12-31T15:00:49Z,VIVK,2026-10-09T13:52:10Z,InvestorsHub,Vivakor Signs LOI for Proposed $40 Million Direct Midstream Acquisition in Permian Basin,1307d1ca-b1cb-3423-980c-7f4842d9da1f
+2026-12-31T15:00:49Z,VIVK,2026-10-09T13:00:00Z,GlobeNewswire,Vivakor Signs LOI for Proposed $40 Million Acquisition of Direct Midstream,e5dbee6d-f5c1-30cc-b78b-82878f4bee01
+2026-12-31T15:00:49Z,VIVK,2026-10-06T13:00:00Z,GlobeNewswire,Vivakor Enters into Indication of Interest to Acquire Direct Midstream,a03b224d-40df-38ce-b2a6-5239eba93993
+2026-12-31T15:00:49Z,WNW,2026-12-24T15:30:18Z,Associated Press,BC-Most Active Stocks,19473963-839a-3eb0-b93d-6b98715083f1
+2026-12-31T15:00:49Z,XXI,2026-12-23T23:17:30Z,Insider Monkey,Here is Why Hedge Funds Are Piling On Twenty One Capital (XXI),7900444f-8e45-34a9-95f0-ef9a941f8bfa
+2026-12-31T15:00:49Z,XXI,2026-12-22T13:43:00Z,Zacks,Strategy Sees BTC Yield Decline: Can It Reverse the Trend?,d7715326-ba0f-3f48-ad3c-3ca4cc5a054b
+2026-12-31T15:00:49Z,XXI,2026-12-20T18:44:48Z,Motley Fool,3 Things to Know About Twenty One Capital's Q3,a9689a78-d129-3b2b-94e5-9472868a5fc2
+2026-12-31T15:00:49Z,XXI,2026-12-07T16:45:57Z,Unchained,Strive Climbs to No. 2 Among Public Bitcoin Treasury Companies After $30 Million Buy,f6c126ba-9473-3639-b6a6-79adf56ea8e9
+2026-12-31T15:00:49Z,XXI,2026-12-07T16:08:00Z,CryptoProwl,Strive Buys $34.6M in Bitcoin Despite AI Fears and Market Sell-Off,82c151d1-0cae-3452-90bb-ea8d983b99e6
+2026-12-31T15:00:49Z,XXI,2026-12-04T21:42:21Z,MT Newswires,Twenty One Capital Boosts Holdings of Bitcoin,b8f97242-f5d9-32b6-8c40-561aa7352f00
+2026-12-31T15:00:49Z,XXI,2026-12-04T13:16:00Z,Zacks,MSTR's Bitcoin Treasury Expands: Is the Growth Potential Rising?,82dd918f-7940-3b0f-a70a-82e9587b6e0a
+2026-12-31T15:00:49Z,XXI,2026-12-03T16:04:00Z,CryptoProwl,"Strategy, Coinbase Shares Plunge Amid Quantum Security Fears, Gold Surges",3a9a4fb1-74df-3197-9797-fefa8d638803
+2026-12-31T15:00:49Z,XXI,2026-11-20T21:46:45Z,MT Newswires,Twenty One Capital Buys Additional $10 Million of Bitcoin,92399afe-0351-321b-8654-3ad148336d09
+2026-12-31T15:00:49Z,XXI,2026-11-20T19:22:16Z,TheStreet,Bitcoin crashes below key level as extreme fear grips market,aded2057-fdb1-36ff-9d84-cefee66d926e
+2026-12-31T15:00:49Z,XXI,2026-11-20T17:55:16Z,Investing.com,"Exclusive: Twenty One CEO on Bitcoin, acquisitions, and building value",25e23dd7-fb5b-30c3-b601-62b70d908180
+2026-12-31T15:00:49Z,XXI,2026-11-20T14:16:00Z,Zacks,Strategy's Growing USD Reserves: Is Financial Flexibility Improving?,f9a60b61-bb26-3f6e-8b26-bb910f78b9b6
+2026-12-31T15:00:49Z,XXI,2026-11-17T08:36:57Z,BeInCrypto,Tether’s Bitcoin Firm Bought the Dip While Its Own Stock Sank,cde722a5-be71-311f-8b3d-ca6605e608b1
+2026-12-31T15:00:49Z,XXI,2026-11-17T07:12:08Z,Stocktwits,XXI Stock Closes At Lowest Level Since Early August Even As Twenty One Adds More Bitcoin,d7e2e21a-c822-3635-af0a-7bc37ddc47ad
+2026-12-31T15:00:49Z,XXI,2026-11-16T21:47:44Z,MT Newswires,Twenty One Capital Acquires $10 Million of Bitcoin,11990c62-5c29-3a2a-99f4-7e29da5a2f84
+2026-12-31T15:00:49Z,XXI,2026-11-14T07:49:06Z,Stocktwits,Twenty One Capital CEO Says ‘A Balance Sheet Is Not A Business’ After $1 Billion Bitcoin-Driven Gain,dc7a7a80-b952-3883-9ac9-30e367330e41
+2026-12-31T15:00:49Z,XXI,2026-11-13T22:11:16Z,Moby,Twenty One Capital Inc Q3 2026 Earnings Call Summary,53d89832-7151-33fe-80fa-72681891ca56
+2026-12-31T15:00:49Z,XXI,2026-11-13T20:43:26Z,Motley Fool,Twenty One Capital (XXI) Q3 2026 Earnings Call Transcript,b244e445-2df3-3f06-b9cf-f6251babd67b
+2026-12-31T15:00:49Z,XXI,2026-11-13T19:34:41Z,BeInCrypto,Twenty One Capital Made $1 Billion in Bitcoin Profit. 60% is Already Gone,187c06df-4266-3481-938c-0153329b591a
+2026-12-31T15:00:49Z,XXI,2026-11-13T19:15:15Z,MarketBeat,Twenty One Capital Q3 Earnings Call Highlights,d561d296-a20b-3858-9f2c-d33847dfa045
+2026-12-31T15:00:49Z,YSG,2026-12-21T13:05:55Z,Simply Wall St.,What Yatsen (YSG) Holders Got Wrong Before The Slide,c1213df2-9016-3eba-9955-3aaefcbc53c0
+2026-12-31T15:00:49Z,YSG,2026-12-14T01:53:51Z,Motley Fool,Yatsen: 3 Key Takeaways for Long-Term Investors,f3b79fed-40ab-3008-91de-73196fda6bc3
+2026-12-31T15:00:49Z,YSG,2026-11-25T18:28:06Z,Motley Fool,Yatsen (YSG) Q3 2026 Earnings Call Transcript,966ed129-fe4c-328f-821e-b9f67a60729f
+2026-12-31T15:00:49Z,YSG,2026-11-25T14:20:37Z,GuruFocus.com,Yatsen Holding Ltd (YSG) (Q3 2026) Earnings Call Highlights: Skincare Surge Offsets Color ...,e49671df-6825-3fb6-8f36-d95edf63adb9
+2026-12-31T15:00:49Z,YSG,2026-11-25T14:13:49Z,MarketBeat,What Yatsen (YSG) Said on Its Q3 Earnings Call,122ac5bf-43a3-34d7-8236-147ae9d792d9
+2026-12-31T15:00:49Z,YSG,2026-11-25T10:00:00Z,PR Newswire,Yatsen Announces Third Quarter 2026 Financial Results,1bbf653f-0399-38de-a4ce-991170024ca5
+2026-12-31T15:00:49Z,YSG,2026-11-20T08:08:53Z,Simply Wall St.,Yatsen Fell 69% While Sales Rose,954fd0bc-fedf-38d5-b7b3-c1e92f0d8365
+2026-12-31T15:00:49Z,YSG,2026-11-18T10:00:00Z,PR Newswire,"Yatsen to Announce Third Quarter 2026 Financial Results on November 25, 2026",d342c5e9-9f70-3385-911a-836e4b435ada
+2026-12-31T15:00:49Z,YSG,2026-10-15T05:39:00Z,PR Newswire,Yatsen Group Expands Scientific Presence at Prestigious IFSCC Cosmetics Congress with Record 20 Research Presentations,d21ccbd4-8797-33d4-b238-145526824a28
+2026-12-31T15:00:49Z,YSG,2026-10-15T05:30:00Z,PR Newswire,Yatsen Group Expands Scientific Presence at Prestigious IFSCC Cosmetics Congress with Record 20 Research Presentations,e5d0c98b-6c66-3a5e-8987-a2d8ee42643d
