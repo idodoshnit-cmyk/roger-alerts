@@ -22,5 +22,5 @@ date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
 2026-12-31,B204 C_PIERCING_VWAP,own,own,0,0,0,,,0.0,0,0,
 2026-12-31,B205 C_HAMMER_GAP15,own,own,0,2,0,0.0,-3.08,-6.16,2,0,VEEA LICN
 2026-12-31,B206 C_ENGULF_EARLY,own,own,0,1,0,0.0,-1.21,-1.21,1,0,ASST
-2026-12-31,B207 C_ANY_BULL_R10,own,own,0,2,0,0.0,-2.875,-5.75,16,2,ASST CLRO
+2026-12-31,B207 C_ANY_BULL_R10,own,own,0,2,0,0.0,-3.095,-6.19,16,2,ASST CLRO
 2026-12-31,B208 C_DRAGONFLY_SUPPORT,own,own,0,1,0,0.0,-1.65,-1.65,1,0,SEV
