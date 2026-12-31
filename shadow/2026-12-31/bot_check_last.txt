@@ -1,1 +1,1 @@
-10:32 ET bot_check: 24/26 OK | FAIL: board_rows_batch: 208/212 missing [414, 435, 436, 437] | trades_batch: 125 taken; entry price not in bar/prev close ['419 B_RED_TO_GREEN:VRAX']
+10:37 ET bot_check: 24/26 OK | FAIL: board_rows_batch: 208/212 missing [414, 435, 436, 437] | trades_batch: 146 taken; entry price not in bar/prev close ['419 B_RED_TO_GREEN:VRAX']
