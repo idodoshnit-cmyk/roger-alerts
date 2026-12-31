@@ -545,3 +545,7 @@ logged_utc,logged_et,ticker,num,family,entry_time,decision_logged_et,lag_s,nasda
 2026-12-31T17:57:55Z,12:57:55,CYCU,366,batch,12:50,12:57:25,31,,,1.7701,,The read operation timed out
 2026-12-31T17:58:10Z,12:58:10,CYCU,372,batch,12:50,12:57:25,46,,,1.7701,,The read operation timed out
 2026-12-31T18:02:31Z,13:02:31,SPCE,304,batch,12:50,13:02:25,6,,,1.0791,,The read operation timed out
+2026-12-31T18:07:26Z,13:07:26,BNC,222,batch,13:00,13:07:24,2,,,2.785,,The read operation timed out
+2026-12-31T18:07:41Z,13:07:41,SPCE,222,batch,13:00,13:07:24,17,,,1.085,,The read operation timed out
+2026-12-31T18:07:56Z,13:07:56,TMQ,292,batch,13:00,13:07:24,32,,,1.4059,,The read operation timed out
+2026-12-31T18:08:11Z,13:08:11,BMNR,147,guide,13:00,13:07:24,48,,,12.5,,The read operation timed out
