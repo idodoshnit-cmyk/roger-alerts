@@ -24,3 +24,4 @@ date,time_et,family,num,ticker,entry_time,event
 2026-12-31,12:27:24,batch,279,SPCE,12:15,VANISH
 2026-12-31,12:27:24,batch,304,SPCE,12:15,VANISH
 2026-12-31,12:37:24,batch,274,TGB,12:25,VANISH
+2026-12-31,13:27:24,candle,201,POAS,13:15,VANISH
