@@ -1,6 +1,6 @@
 date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
 2026-12-31,B334 T314_PERSONAL,own,own,0,1,0,0.0,-10.2,-10.2,1,0,OMSW
-2026-12-31,B335 T253_PERSONAL,own,own,0,1,0,0.0,-1.13,-1.13,2,1,LICN
+2026-12-31,B335 T253_PERSONAL,own,own,0,1,0,0.0,-0.33,-0.33,2,1,LICN
 2026-12-31,B336 T230_PERSONAL,own,own,0,0,0,,,0.0,0,0,
 2026-12-31,B337 T166_PERSONAL,own,own,0,0,0,,,0.0,0,0,
 2026-12-31,B338 T172_PERSONAL,own,own,0,0,0,,,0.0,0,0,
