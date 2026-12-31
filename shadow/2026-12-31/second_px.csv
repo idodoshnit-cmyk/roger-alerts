@@ -610,3 +610,4 @@ logged_utc,logged_et,ticker,num,family,entry_time,decision_logged_et,lag_s,nasda
 2026-12-31T20:32:46Z,15:32:46,JDZG,285,batch,10:00,15:32:25,21,,,1.22,,The read operation timed out
 2026-12-31T20:32:46Z,15:32:46,SQNS,368,batch,15:25,15:32:25,21,,,2.11,,The read operation timed out
 2026-12-31T20:33:01Z,15:33:01,JDZG,152,guide,11:05,15:32:25,37,,,1.311,,The read operation timed out
+2026-12-31T20:37:41Z,15:37:41,BMNR,368,batch,15:30,15:37:25,17,,,12.695,,The read operation timed out
