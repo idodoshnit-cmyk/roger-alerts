@@ -8,10 +8,14 @@ os.makedirs(D+'/public')
 # the films and pictures get a folder name of their own for every version, so that a phone may keep them for good
 M='m-'+hashlib.sha256(b''.join(open(f'{S}/media/{f}','rb').read() for f in sorted(os.listdir(S+'/media')))).hexdigest()[:8]
 shutil.copytree(f'{S}/fonts',f'{D}/public/fonts'); shutil.copytree(f'{S}/media',f'{D}/public/{M}')
-h=open(f'{S}/index.html',encoding='utf-8').read()
-h,n=re.subn(r'<meta name="claude:search"[^>]*>\n','',h); assert n==1
-desc=re.search(r'<meta name="description" content="([^"]*)">',h).group(1)
-og=f'''<link rel="canonical" href="{URL}">
+def read(f):
+    t=open(f'{S}/{f}',encoding='utf-8').read().strip(); assert '</style' not in t and '</script' not in t and '<!--' not in t,f; return t
+# the page, and as long as they are in the folder the other ideas for its price list (2.html, 3.html)
+for P in sorted(f for f in os.listdir(S) if f.endswith('.html')):
+    h=open(f'{S}/{P}',encoding='utf-8').read()
+    h,n=re.subn(r'<meta name="claude:search"[^>]*>\n','',h); assert n==1
+    desc=re.search(r'<meta name="description" content="([^"]*)">',h).group(1)
+    og=f'''<link rel="canonical" href="{URL}">
 <link rel="apple-touch-icon" href="touch.png">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="he_IL">
@@ -26,17 +30,15 @@ og=f'''<link rel="canonical" href="{URL}">
 <meta property="og:image:alt" content="סיטי הול ירושלים">
 <meta name="twitter:card" content="summary_large_image">
 '''
-a='<meta name="theme-color"'; assert h.count(a)==1; h=h.replace(a,og+a)
-# letters, looks and movement go into the page itself: one request instead of six, so the first picture is there right away
-def read(f):
-    t=open(f'{S}/{f}',encoding='utf-8').read().strip(); assert '</style' not in t and '</script' not in t and '<!--' not in t,f; return t
-sheets=re.findall(r'<link rel="stylesheet" href="([^":]+)">\n',h); assert sheets
-h=h.replace(f'<link rel="stylesheet" href="{sheets[0]}">\n','<style>\n'+'\n'.join(read(f) for f in sheets)+'\n</style>\n',1)
-for f in sheets[1:]: h=h.replace(f'<link rel="stylesheet" href="{f}">\n','')
-scripts=re.findall(r'<script src="([^":]+)"[^>]*></script>\n',h); assert scripts
-for f in scripts: h=re.sub(r'<script src="'+re.escape(f)+r'"[^>]*></script>\n',lambda m:'<script>\n'+read(f)+'\n</script>\n',h,count=1)
-h=h.replace('"media/',f'"{M}/').replace("'media/",f"'{M}/"); assert 'media/' not in h
-open(f'{D}/public/index.html','w',encoding='utf-8').write(h)
+    a='<meta name="theme-color"'; assert h.count(a)==1; h=h.replace(a,og+a)
+    # letters, looks and movement go into the page itself: one request instead of six, so the first picture is there right away
+    sheets=re.findall(r'<link rel="stylesheet" href="([^":]+)">\n',h); assert sheets
+    h=h.replace(f'<link rel="stylesheet" href="{sheets[0]}">\n','<style>\n'+'\n'.join(read(f) for f in sheets)+'\n</style>\n',1)
+    for f in sheets[1:]: h=h.replace(f'<link rel="stylesheet" href="{f}">\n','')
+    scripts=re.findall(r'<script src="([^":]+)"[^>]*></script>\n',h); assert scripts
+    for f in scripts: h=re.sub(r'<script src="'+re.escape(f)+r'"[^>]*></script>\n',lambda m:'<script>\n'+read(f)+'\n</script>\n',h,count=1)
+    h=h.replace('"media/',f'"{M}/').replace("'media/",f"'{M}/"); assert 'media/' not in h
+    open(f'{D}/public/{P}','w',encoding='utf-8').write(h)
 for f in ('card.jpg','touch.png'): shutil.copy(f'{H}/{f}',f'{D}/public/{f}')
 open(f'{D}/public/_headers','w').write(f'''/*
   X-Robots-Tag: noindex

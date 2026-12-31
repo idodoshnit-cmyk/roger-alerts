@@ -65,9 +65,6 @@
     list.forEach(function (el) { io.observe(el); });
   })();
 
-  /* the moving strip: enough copies for any screen */
-  var mq = $('#mq'), one = mq.innerHTML; mq.innerHTML = one + one + one + one;
-
   /* ---------- moving pictures ----------
      A muted <video> runs by itself while it is on the screen; on the clips a button gives it sound and takes it away.
      Where a <video> may not run by itself (battery saver, some in-app viewers) the same file is decoded
@@ -450,7 +447,7 @@
 
   /* ---------- the clips ---------- */
   (function () {
-    var vc = $('#vc'), figs = all('.vs', vc), dots = all('.vdots i'), wide = matchMedia('(min-width: 900px), (min-width: 700px) and (min-height: 600px)');
+    var vc = $('#vc'), figs = all('.vs', vc), dots = all('.vdots i'), light = all('.amb i'), wide = matchMedia('(min-width: 700px)');
     var cur = 0, loud = false, near = false, heard = false, raf = 0, lock = -1, lockT = 0, tick = 0;
 
     var clips = figs.map(function (fig, k) {
@@ -488,7 +485,7 @@
       if (calm && !clips[k].asked) loud = false;       /* with less motion a clip waits for a tap, so it is silent too */
       cur = k;
       figs.forEach(function (f, i) { f.classList.toggle('on', i === k); });
-      dots.forEach(function (d, i) { d.classList.toggle('on', i === k); });
+      dots.concat(light).forEach(function (d, i) { d.classList.toggle('on', i % figs.length === k); });
       sync(); if (near) alone();
     }
     function mid(el) { var r = el.getBoundingClientRect(); return r.left + r.width / 2; }
@@ -534,7 +531,7 @@
     }, { threshold: steps });
     /* the first seconds of both clips come in ahead of time: the first as soon as the opening runs well or the visitor sets off, the second after it */
     var off = 0, first = $('#open img');
-    function stills() { all('.vbox img', vc).forEach(function (i) { i.loading = 'eager'; }); }       /* their pictures: right after the big one */
+    function stills() { all('.pic img, .vbox img, .view img').forEach(function (i) { i.loading = 'eager'; }); }       /* the pictures of the page: right after the big one */
     if (first && !first.complete) first.addEventListener('load', stills); else stills();
     function ahead() {
       if (off) return; off = 1; stills(); clips[cur].early();
