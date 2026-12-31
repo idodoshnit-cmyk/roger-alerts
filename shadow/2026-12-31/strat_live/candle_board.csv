@@ -13,7 +13,7 @@ date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
 2026-12-31,B195 C_MARUBOZU,own,own,0,2,0,0.0,-3.97,-7.94,3,0,YTRA CYCU
 2026-12-31,B196 C_3_INSIDE_UP,own,own,0,2,0,0.0,-1.705,-3.41,2,0,PURR XXI
 2026-12-31,B197 C_3_OUTSIDE_UP,own,own,0,2,1,50.0,-0.025,-0.05,3,0,IE VEEA
-2026-12-31,B198 C_KICKER,own,own,0,1,1,100.0,4.38,4.38,1,1,LICN
+2026-12-31,B198 C_KICKER,own,own,0,1,1,100.0,2.19,2.19,1,1,LICN
 2026-12-31,B199 C_HAMMER_VWAP,own,own,0,0,0,,,0.0,0,0,
 2026-12-31,B200 C_ENGULF_VOL,own,own,0,1,0,0.0,-10.07,-10.07,1,0,DFLI
 2026-12-31,B201 C_HAMMER_DIPCH,own,own,0,0,0,,,0.0,0,0,
@@ -22,5 +22,5 @@ date,brain,stop,tp,delay,n,wins,win_pct,avg_pct,sum_pct,signals_all,open,tickers
 2026-12-31,B204 C_PIERCING_VWAP,own,own,0,0,0,,,0.0,0,0,
 2026-12-31,B205 C_HAMMER_GAP15,own,own,0,2,0,0.0,-3.08,-6.16,3,0,VEEA LICN
 2026-12-31,B206 C_ENGULF_EARLY,own,own,0,1,0,0.0,-1.21,-1.21,1,0,ASST
-2026-12-31,B207 C_ANY_BULL_R10,own,own,0,2,0,0.0,-3.81,-7.62,18,2,ASST CLRO
+2026-12-31,B207 C_ANY_BULL_R10,own,own,0,2,0,0.0,-3.875,-7.75,18,2,ASST CLRO
 2026-12-31,B208 C_DRAGONFLY_SUPPORT,own,own,0,1,0,0.0,-1.65,-1.65,1,0,SEV
