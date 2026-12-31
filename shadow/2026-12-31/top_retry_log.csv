@@ -1,0 +1,7 @@
+time_et,ticker,event,detail
+10:30:09,LICN,PENDING,noprice
+10:30:09,OMSW,PENDING,noprice
+10:30:12,LICN,PRICE,rmp 1.27
+10:30:14,LICN,SEND,ok
+10:30:17,OMSW,PRICE,rmp 1.83
+10:30:19,OMSW,SEND,ok

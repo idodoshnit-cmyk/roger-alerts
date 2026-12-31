@@ -1,0 +1,4 @@
+early 2026-12-31 10:30: 66 bar files have the 10:30 candle, stand-ins 18 (rmp 0)
+step done strat_bots.py 10:32:20.30
+step done combo_bots.py 10:32:20.94
+ 
