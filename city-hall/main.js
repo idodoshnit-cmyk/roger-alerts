@@ -57,6 +57,36 @@
     [b, name].forEach(function (el) { el.addEventListener('click', function () { set(!pc.classList.contains('is-open')); }); });
   });
 
+  /* ---------- leaving details: the lines become a message, and WhatsApp opens with it ---------- */
+  (function () {
+    var f = $('#lead'), lines = $('.fls', f), boxes = all('input, textarea', f), msg = $('textarea', f), said = $('.said', f), wa = $('.wa'), busy = false;
+    var go = document.createElement('a'), b = $('.send', f);      /* the button becomes a real link: a press on it goes to WhatsApp just as from the green button, also inside another site's frame, where forms may be shut */
+    go.className = b.className; go.innerHTML = b.innerHTML; go.href = f.action; go.target = '_blank'; go.rel = 'noopener'; b.replaceWith(go);
+    function name(el) { return $('label', el.parentNode).textContent; }
+    function check(el) {                                  /* what is missing is written under its own line */
+      if (!el.required) return true;
+      var v = el.value.trim(), n = v.replace(/\D/g, '').length, no = !v ? 'חסר ' + name(el) : el.type === 'tel' && (n < 9 || n > 15) ? 'מספר לא תקין' : '';
+      $('.er', el.parentNode).textContent = no; el.setAttribute('aria-invalid', !!no); return !no;
+    }
+    boxes.forEach(function (el, i) {
+      el.addEventListener('input', function () { said.textContent = ''; if (el.getAttribute('aria-invalid') === 'true') check(el); });
+      if (el !== msg) el.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); boxes[i + 1].focus(); } });      /* "next" on the phone's keyboard */
+    });
+    msg.addEventListener('input', function () { msg.style.height = ''; msg.style.height = Math.max(msg.offsetHeight, msg.scrollHeight + 1) + 'px'; });      /* the line makes room for what is written */
+    go.addEventListener('click', function (e) {
+      var bad = boxes.filter(function (el) { return !check(el); })[0]; if (bad) { e.preventDefault(); bad.focus(); return; }
+      var t = boxes.filter(function (el) { return el.value.trim(); }).map(function (el) { return name(el) + ': ' + el.value.trim(); });
+      go.href = f.action + '?text=' + encodeURIComponent('שלום, הגעתי מהאתר.\n' + t.join('\n')); said.textContent = 'נשאר ללחוץ שליחה בוואטסאפ'; way();
+    });
+    /* on a phone the green button makes way for the lines when they reach it, and for whoever writes on them */
+    function way() {
+      var w = wa.getBoundingClientRect();
+      wa.classList.toggle('away', busy || [lines, go, said].some(function (el) { var r = el.getBoundingClientRect(); return r.right > w.left - 12 && r.top < w.bottom + 12 && r.bottom > w.top - 12; }));
+    }
+    f.addEventListener('focusin', function (e) { busy = e.target !== go; way(); }); f.addEventListener('focusout', function () { busy = false; way(); });
+    addEventListener('scroll', way, { passive: true }); addEventListener('resize', way); way();
+  })();
+
   /* ---------- things that come in while scrolling ---------- */
   (function () {
     var list = all('.rv'), io;
@@ -544,7 +574,7 @@
     }, { threshold: steps });
     /* the first seconds of both clips come in ahead of time: the first as soon as the opening runs well or the visitor sets off, the second after it */
     var off = 0, first = $('#open img');
-    function stills() { all('.vbox img, .view img').forEach(function (i) { i.loading = 'eager'; }); }       /* the pictures of the page: right after the big one */
+    function stills() { all('.vbox img').forEach(function (i) { i.loading = 'eager'; }); }       /* the pictures of the page: right after the big one */
     if (first && !first.complete) first.addEventListener('load', stills); else stills();
     function ahead() {
       if (off) return; off = 1; stills(); clips[cur].early();

@@ -10,6 +10,7 @@ M='m-'+hashlib.sha256(b''.join(open(f'{S}/media/{f}','rb').read() for f in sorte
 shutil.copytree(f'{S}/fonts',f'{D}/public/fonts'); shutil.copytree(f'{S}/media',f'{D}/public/{M}')
 def read(f):
     t=open(f'{S}/{f}',encoding='utf-8').read().strip(); assert '</style' not in t and '</script' not in t and '<!--' not in t,f; return t
+C=hashlib.sha256(open(H+'/card.jpg','rb').read()).hexdigest()[:6]      # a new share picture gets a new address
 # every page in the folder (there is one)
 for P in sorted(f for f in os.listdir(S) if f.endswith('.html')):
     h=open(f'{S}/{P}',encoding='utf-8').read()
@@ -23,7 +24,7 @@ for P in sorted(f for f in os.listdir(S) if f.endswith('.html')):
 <meta property="og:title" content="סיטי הול ירושלים">
 <meta property="og:description" content="אולם בוטיק לאירועים, 160 איש. סינימה סיטי ירושלים">
 <meta property="og:url" content="{URL}">
-<meta property="og:image" content="{URL}card.jpg">
+<meta property="og:image" content="{URL}card.jpg?v={C}">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
