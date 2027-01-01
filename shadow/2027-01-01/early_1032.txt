@@ -1,0 +1,4 @@
+early 2027-01-01 10:30: 0 bar files have the 10:30 candle, stand-ins 0 (rmp 0)
+step done strat_bots.py 10:32:18.86
+step done combo_bots.py 10:32:19.37
+ 
