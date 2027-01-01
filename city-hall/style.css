@@ -5,6 +5,7 @@
   /* the lettering. Two voices: the serif for names, places and numbers (its figures are more finely drawn than its own would be, see fonts.css),
      the light sans for everything that explains. One scale, each step about a quarter bigger than the one before it */
   --serif:'Noto Serif Hebrew','Bellefair','Frank Ruhl Libre','David',Georgia,serif;
+  --hand:'City Hand','Noto Serif Hebrew','David',serif;
   --sans:'Assistant',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
   --t1:17px; --t2:20px; --t3:26px; --t4:32px; --t5:42px; --t6:54px; --t7:76px; --t8:90px;
 }
@@ -90,40 +91,37 @@ html.menu-open{overflow:hidden}
 @media (hover:hover){.lux:hover{transform:translateY(-2px);background:rgba(50,43,31,.62);border-color:var(--gold)}.lux:hover .bub{background:var(--gold);color:var(--bg)}}
 .lux:active{background:rgba(62,53,38,.66)}
 
-/* prices: a plain list. The small round pictures stand in the column of the green button, so the button never lies on a word */
+/* prices: only the three names, written with a fine pen; "see more" opens what is included */
 .pr{padding-top:40px;scroll-margin-top:62px}
 .lbl{display:flex;align-items:center;justify-content:center;gap:16px;color:var(--gold-lt);font-family:var(--serif);font-size:var(--t3);font-weight:400;line-height:1.2;letter-spacing:.03em}
 .lbl i{width:40px;height:1px;background:var(--gold);position:relative;top:-.03em}
 .h1-s i{position:relative;top:-.012em}
-.pl{max-width:560px;margin:24px auto 0;padding:0 16px}
-.pc{--f:min(18px,calc((100vw - 104px)/16));display:grid;grid-template-columns:58px minmax(0,1fr) auto;column-gap:14px;align-items:baseline;padding:28px 0;border-top:1px solid var(--hair)}
-.pc:last-child{border-bottom:1px solid var(--hair)}
-.th{grid-area:1/1/3/2;align-self:center;width:58px;height:58px;border-radius:50%;border:1px solid rgba(201,174,124,.55);object-fit:cover;background:var(--panel)}
-.pc h3{grid-area:1/2;font-family:var(--serif);font-size:min(34px,8.8vw);line-height:1;color:#F6F1E6;white-space:nowrap}
-.pp{grid-area:1/3;display:flex;align-items:baseline;justify-content:flex-end;gap:.14em;font-family:var(--serif);font-size:min(39px,10vw);line-height:1;color:var(--gold-lt);white-space:nowrap}
+.pl{margin-top:30px;text-align:center}
+.pc+.pc{margin-top:36px}
+.pc h3{font-family:var(--hand);font-size:min(78px,calc((100vw - 176px)/3.24));line-height:1.08;white-space:nowrap;cursor:pointer;-webkit-user-select:none;user-select:none}
+.pc h3 span{display:inline-block;padding:0 .45em;margin:0 -.45em;background:linear-gradient(180deg,#F9F3E6 24%,#D2B887 84%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.more{padding:8px 26px 12px;border:0;background:none;cursor:pointer;font-size:18px;line-height:1.3;color:var(--gold-lt)}
+.more span{display:block;padding-bottom:5px;border-bottom:1px solid rgba(201,174,124,.5);transition:border-color .3s}
+@media (hover:hover){.pc h3:hover~.more span,.more:hover span{border-color:var(--gold-lt)}}
+.pd{display:grid;grid-template-rows:1fr}
+.pd>div{min-height:0;overflow:hidden}
+.js .pd{grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows .5s cubic-bezier(.35,.1,.15,1),opacity .25s ease,visibility 0s .5s}
+.js .is-open .pd{grid-template-rows:1fr;opacity:1;visibility:visible;transition:grid-template-rows .65s cubic-bezier(.35,.1,.15,1),opacity .55s ease .08s,visibility 0s}
+.pp{display:flex;align-items:baseline;justify-content:center;gap:.14em;padding-top:12px;font-family:var(--serif);font-size:48px;line-height:1;color:var(--gold-lt);white-space:nowrap}
 .pp b,.pp i{font-weight:300;font-style:normal}
 .pp i{font-size:.56em}
-.pa{grid-area:2/2}.pu{grid-area:2/3;text-align:end}
-.pa,.pu{margin-top:9px;font-size:var(--f);line-height:1.2;color:var(--gold-lt);white-space:nowrap}
-.pi{grid-area:3/2/4/4;display:grid;grid-template-columns:minmax(0,1fr) calc(var(--f)*8);row-gap:.86em;margin-top:21px;font-size:var(--f);line-height:1;color:#D6D0C3;white-space:nowrap}
-@media (max-width:349px){.pc{--f:17px}.pi{grid-template-columns:1fr}}
+.pu{margin-top:8px;font-size:min(18px,5.4vw);line-height:1.3;color:var(--gold-lt)}
+.pi{padding:14px 0 6px;font-size:min(18px,5.4vw);line-height:2;color:#D6D0C3}
+html:not(.js) .more{display:none}
 
 @media (min-width:700px){
-  /* tablets: the same, larger, and what is included in three columns */
-  .pl{max-width:none;width:min(1180px,calc(100vw - 180px));margin-top:40px;padding:0}
-  .pc{--f:min(18.5px,calc((100vw - 292px)/23.4));grid-template-columns:84px minmax(0,1fr) auto;column-gap:28px;padding:36px 0}
-  .th{width:84px;height:84px}
-  .pc h3{font-size:44px}.pp{font-size:54px}.pa,.pu{margin-top:10px}
-  .pi{grid-template-columns:7em 8em 5.6em;justify-content:space-between;margin-top:26px}
+  /* tablets and computers: the three names side by side */
+  .pl{display:grid;grid-template-columns:repeat(3,1fr);align-items:start;width:min(1180px,calc(100vw - 140px));margin:34px auto 0}
+  .pc+.pc{margin-top:0}
+  .pc h3{font-size:clamp(50px,calc((100vw - 140px)/10.6),96px)}
+  .more{margin-top:4px}
+  .pp{font-size:54px}.pu,.pi{font-size:19px}
 }
-@media (min-width:1024px){
-  /* computers: every event is one row, and what is included stands in the middle between the name and the price */
-  .pc{--f:19px;grid-template:1fr auto auto 1fr/96px minmax(0,1fr) auto minmax(0,1fr);column-gap:30px;padding:34px 0}
-  .th{grid-area:1/1/5/2;width:96px;height:96px}
-  .pc h3{grid-area:2/2}.pa{grid-area:3/2}.pp{grid-area:2/4;font-size:50px}.pu{grid-area:3/4}
-  .pi{grid-area:1/3/5/4;align-self:center;grid-template-columns:7.3em 8em;column-gap:1em;margin:0}
-}
-@media (min-width:1180px){.pp{font-size:54px}.pi{grid-template-columns:7em 8em 5.6em;column-gap:1.4em}}
 
 html:not(.js) #menu-btn{visibility:hidden}html:not(.js) .hdr{background:var(--bg)}
 

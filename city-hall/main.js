@@ -44,6 +44,19 @@
     });
   });
 
+  /* ---------- prices: "see more" opens what is included ---------- */
+  all('.pc').forEach(function (pc) {
+    var b = $('.more', pc), tx = $('span', b), name = $('h3', pc), box = $('.pd', pc).firstElementChild;
+    function set(open) {
+      var top = name.getBoundingClientRect().top - hdr.offsetHeight - 20, need = b.getBoundingClientRect().bottom + box.scrollHeight + 70 - innerHeight;
+      var by = !open ? Math.min(0, top) : need > 0 && top > 0 ? (innerWidth < 700 ? top : Math.min(top, need)) : 0;
+      pc.classList.toggle('is-open', open); b.setAttribute('aria-expanded', open);
+      tx.textContent = open ? 'ראה פחות' : 'ראה עוד'; b.setAttribute('aria-label', tx.textContent + ', ' + name.textContent);
+      if (by) scrollBy({ top: by, behavior: calm ? 'auto' : 'smooth' });          /* what opened is seen whole; what closed stays in sight */
+    }
+    [b, name].forEach(function (el) { el.addEventListener('click', function () { set(!pc.classList.contains('is-open')); }); });
+  });
+
   /* ---------- things that come in while scrolling ---------- */
   (function () {
     var list = all('.rv'), io;
@@ -531,7 +544,7 @@
     }, { threshold: steps });
     /* the first seconds of both clips come in ahead of time: the first as soon as the opening runs well or the visitor sets off, the second after it */
     var off = 0, first = $('#open img');
-    function stills() { all('.th, .vbox img, .view img').forEach(function (i) { i.loading = 'eager'; }); }       /* the pictures of the page: right after the big one */
+    function stills() { all('.vbox img, .view img').forEach(function (i) { i.loading = 'eager'; }); }       /* the pictures of the page: right after the big one */
     if (first && !first.complete) first.addEventListener('load', stills); else stills();
     function ahead() {
       if (off) return; off = 1; stills(); clips[cur].early();
