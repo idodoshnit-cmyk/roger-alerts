@@ -1,0 +1,11 @@
+bot,ticker,time,status,detail
+ELEPHANT,CLRO,12:50,MISSED,spec entry 4.05 stop 4.02
+VWAPPB,SEV,11:50,MISSED,spec entry 1.04 stop 1.01
+ELEPHANT,SEV,10:50,MISSED,spec entry 0.9999 stop 0.995
+DIPCH,SEV,10:30,MISSED,spec entry 0.9901 stop 0.8911
+ORB15,SQNS,10:35,MISSED,spec entry 2.25 stop 2.161
+ORB30,SQNS,10:35,MISSED,spec entry 2.25 stop 2.161
+MICRO,SQNS,09:45,MISSED,spec entry 2.22 stop 2.161
+VWAPPB,SQNS,10:55,MISSED,spec entry 2.318 stop 2.195
+R2G,SQNS,10:35,MISSED,spec entry 2.2 stop 2.161
+ELEPHANT,SQNS,10:55,MISSED,spec entry 2.318 stop 2.265
